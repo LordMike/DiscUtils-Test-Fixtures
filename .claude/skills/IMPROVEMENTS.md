@@ -24,7 +24,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-015 | corpus-pipeline, corpus-version-survey | Orchestrator settles a person's decision itself when the question goes unanswered | applied (99e04d8) |
 | SI-016 | environments, corpus-discover (step 2) | Tool prerequisites unlisted; orchestrator installs them itself | open |
 | SI-017 | corpus-discover (step 1 paths, coverage rule) | "Pin broadly" plus "read every file" makes coverage expensive | applied (95cd98f) |
-| SI-018 | conventions (case record), lint | `requires`/`excludes` written as free text, so Phase 2 cannot pack by script | applied (this round) |
+| SI-018 | conventions (case record), lint | `requires`/`excludes` written as free text, so Phase 2 cannot pack by script | applied (9cd6256) |
 
 ---
 
@@ -470,6 +470,6 @@ options or other cases".
 **Why it matters.** corpus-plan packs images and checks constraints by script. Free text forces a judgement step there, which is
 where an exclusion gets misread.
 
-**Applied (this round).** The field is now structured: `{"option": "<tool>:<option>", "value": ...}` keyed to the tool-options
+**Applied (9cd6256).** The field is now structured: `{"option": "<tool>:<option>", "value": ...}` keyed to the tool-options
 anchor list, `{"mount": ...}`, or `{"case": ...}`; non-option conditions belong in `trigger`. The example is fixed. The lint
 reports any entry that is not in one of those forms.
