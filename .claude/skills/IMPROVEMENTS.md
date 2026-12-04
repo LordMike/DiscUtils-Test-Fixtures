@@ -26,8 +26,8 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-017 | corpus-discover (step 1 paths, coverage rule) | "Pin broadly" plus "read every file" makes coverage expensive | applied (95cd98f) |
 | SI-018 | conventions (case record), lint | `requires`/`excludes` written as free text, so Phase 2 cannot pack by script | applied (9cd6256) |
 | SI-019 | conventions (layout, section 0), all skills | Phase 1 leaves ~150 files: work files and briefs mixed with the output | open (follow-up) |
-| SI-020 | corpus-discover (step 6a) | No rule for test suites: nearly all e2fsprogs test directories go to full reading | applied (this round), via SI-021 |
-| SI-021 | new skill corpus-invariants, conventions, DESIGN | No place for failure cases (corrupt volumes, strict vs lenient) | applied (this round) |
+| SI-020 | corpus-discover (step 6a) | No rule for test suites: nearly all e2fsprogs test directories go to full reading | applied (5ce91e4), via SI-021 |
+| SI-021 | new skill corpus-invariants, conventions, DESIGN | No place for failure cases (corrupt volumes, strict vs lenient) | applied (5ce91e4) |
 
 ---
 
@@ -518,7 +518,7 @@ the driver writes, a state, or an old-version image is a lead and gets a case, o
 tests are set aside together as "repair scenario, not an origin-built form". This needs the user's view on whether repair
 scenarios are in scope at all.
 
-**Resolved (this round) by SI-021.** The checker's test suite is set aside in discover's coverage triage as a whole, with the reason
+**Resolved (5ce91e4) by SI-021.** The checker's test suite is set aside in discover's coverage triage as a whole, with the reason
 "read by corpus-invariants". Its damaged images are failure cases; a test that describes a driver-written form is passed back as a
 feature-case lead.
 
@@ -531,7 +531,7 @@ feature-case lead.
 stops) and a lenient mode (lenient checks pass, strict ones such as loop guards still fail), and the corpus had nowhere to record
 which rules exist and how a reader should treat each. Counting failures by bit flips is unbounded.
 
-**Applied (this round), as agreed: Phase 1, separate artifact.**
+**Applied (5ce91e4), as agreed: Phase 1, separate artifact.**
 - New skill `corpus-invariants`: one case per rule, not per bit, in `catalog/<fs>/invariants.jsonl` (IDs `<FS>-INV-<AREA>-<NNN>`),
   each with a `break` (one targeted edit on a corpus image), the enforcing check, and `expected` for strict and lenient. The class
   comes from the reference: refused by the driver means strict; tolerated, or fixed by the checker without loss, means lenient;
