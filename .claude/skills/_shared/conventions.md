@@ -5,12 +5,64 @@ form in IDs.
 
 ## Contents
 
+0. Roles: orchestrator and workers
 1. Repository layout
 2. IDs
 3. The case record
 4. Script contracts (trigger, proof)
 5. Rules that keep agent work honest
 6. Fitting in with the existing dataset
+
+## 0. Roles: orchestrator and workers
+
+Every `corpus-*` skill runs as an orchestrator with workers. This is how the skills are meant to work, not an optimisation. The source
+material is large and the corpus is large; a single context that reads kernel source, debugs scripts and then merges hundreds of cases
+runs out of room exactly when the merge needs it.
+
+**The orchestrator** is the session that loaded the skill. It:
+
+- reads the skill and these conventions, and records decisions (pins, budgets, scope) in the repository
+- splits the work into units and writes one brief per unit
+- dispatches workers, in parallel where units are independent
+- merges worker output files with a script, and runs the mechanical checks (unmapped anchors, constraint checks, proof exit codes)
+- asks the user the questions only a person decides, and writes the report
+
+The orchestrator does **not** fetch or read driver source, parse dumps, write or debug extraction scripts, write triggers or proofs, or
+build images itself. If it notices itself doing one of those, that is a unit it should have handed to a worker. Reading a worker's
+summary, a merged file's line count or a check script's output is fine; reading the raw material a worker was given is not.
+
+**A worker** is a subagent with one bounded unit. It gets a brief and only the inputs that unit needs. It writes its result to the file
+the brief names, in the format the brief names, and returns a summary of a few lines: what it wrote, counts, and anything it could not
+resolve. It does not return the content itself; the orchestrator reads files, not replies.
+
+**Briefs and outputs live in the repository**, so a rerun, or the next filesystem, can reuse them:
+
+```
+catalog/<fs>/briefs/_common.md            text every brief for this filesystem shares (pins, conventions, rules)
+catalog/<fs>/briefs/<step>-<unit>.md      one brief per unit
+catalog/<fs>/work/<step>/<unit>.jsonl     the unit's output, merged by script into the catalog files
+catalog/<fs>/work/<step>/<unit>.log.md    the worker's notes: what it tried, what it could not resolve
+```
+
+A brief states: the goal of the unit; the exact inputs (pinned source paths, anchor-list slice, case IDs); the output file and its
+format, with one example record; the rules from section 5 that apply; and what "done" means for the unit.
+
+**Models and parallelism.** Unless the user says otherwise:
+
+| Work | Model tier |
+|---|---|
+| Research that reads driver source or documentation and decides what a case is | mid (e.g. Sonnet) |
+| Writing and debugging scripts: fetchers, extractors, triggers, proofs, walkers | mid |
+| Mechanical work with a clear rule: second-reader check of one citation, anchor-map gap filling, merge checks | small (e.g. Haiku) |
+
+Run at most 10 to 15 workers at once. Size a unit so it finishes in one worker's context with room to spare. If a worker reports that
+it ran short of room or skipped part of its input, split the unit and rerun it.
+
+**Verification stays mechanical.** A worker's claim is checked by a file, a script, or a second worker that was given the source and
+not the first worker's conclusion. The orchestrator never settles a disagreement by reading the source itself; it dispatches a worker
+to look.
+
+Each skill has a "Workers" section naming its units. Those are the default split; a finer split is fine, a coarser one is not.
 
 ## 1. Repository layout
 
@@ -24,6 +76,8 @@ catalog/<fs>/
   evidence/<CASE-ID>/     scratch recipe, dumps and proof output from proving the case
   plan.json               image plan (Phase 2)
   not-covered.md          cases deliberately left out, with reasons
+  briefs/                 one brief per worker unit (section 0)
+  work/<step>/            worker outputs and notes, merged by script into the files above
 tools/corpus/<fs>/
   anchors/                the scripts that extract the anchor lists
   triggers/<CASE-ID>.sh   how to make the driver produce the case
