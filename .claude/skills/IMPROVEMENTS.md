@@ -194,6 +194,10 @@ to know the script is complete.
 
 **Applied (2877c80).** Discover step 2: extractors use a real C parser for structs, exit non-zero on anything not found, and self-check against an independent count (pahole, the documentation tables, or a plain count of `#define` lines).
 
+**Validated (ext4 redo).** The rebuilt `tool-options` extractor caught a real error in the regex version: six tune2fs tokens
+(`usr`, `grp`, `prj`, with and without `^`) were filed under `-E` instead of `-Q`. The rebuilt `ioctls` list matched the old one
+(49 items), with both self-checks passing.
+
 ## SI-009: No orchestrator/worker split: the main session does worker jobs itself
 
 **Skill:** all `corpus-*` skills, especially corpus-discover; `_shared/conventions.md`
