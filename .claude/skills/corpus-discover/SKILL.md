@@ -41,8 +41,10 @@ Decide the pins and write `catalog/<fs>/sources.json` (format in conventions sec
 format tools at an exact version, the format documentation at an exact commit or date. Every citation later points into these. On a
 rerun, keep the old file's content as `previous` and add the new versions, so the difference between the two is the work to do.
 
-**Default pins, no question needed:** the newest non-rc release tag of the driver, the newest release of the format tools, and the
-documentation at the driver's tag. Ask only if the user has said otherwise, or the newest release is less than a week old.
+**Work off now; do not ask which version to pin.** The pins are the newest non-rc release tag of the driver, the newest release of
+the format tools, and the documentation at the driver's tag. Older versions are not a choice made here: they come in through `since`,
+past forms (step 3) and `corpus-version-survey`, which reads older releases for the specific changes found. Fetch the driver with
+history (`--filter=blob:none`, no `--depth`), because `since` is found from it.
 
 **Paths.** Each entry lists the source paths that matter: the driver's own directory, the journal or log code it uses, the headers
 that define its on-disk structures and ioctls (including `uapi` headers), shared code it calls for encryption, verity or name
@@ -53,7 +55,7 @@ folding, the format documentation, and the format tools' structure header and fo
 
 Then dispatch one worker to write `tools/corpus/<fs>/fetch-sources.sh`. The script reads `sources.json`, fetches each pinned source
 into a cache outside the repository (`${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<tag>`) with
-`git clone --depth 1 --branch <tag> --filter=blob:none --sparse` followed by `git sparse-checkout set --no-cone <paths>` (cone mode
+`git clone --branch <tag> --filter=blob:none --sparse` followed by `git sparse-checkout set --no-cone <paths>` (cone mode
 rejects single files), writes the commit each tag resolved to back into `sources.json`, and fails if any listed path is missing. Every
 later script and brief refers to the cache path, never to a session's temporary folder.
 
@@ -136,9 +138,15 @@ Two things in the record are easy to leave for later, and must not be:
 - **Variants.** When a case is about a volume-wide setting and a reader has to handle each of its values (a hash's signedness, a
   checksum type, a block size), list the values in `variants`. That is what makes Phase 2 build one image per value; a remark in the
   worker's summary does not.
-- **Version claims.** Fill `since` and `written_by` only from a citation that names the version. A claim the worker remembers but
-  cannot find in the pinned source or its history goes to `ledger-candidates.jsonl` as `unverified`, and the field stays empty. Put
-  this rule in the research brief.
+- **Since, on every case.** Every case says which version introduced it, from a citation that names the version. With source
+  history, the worker finds it by script: the first commit containing the defining symbol (`git log -S'<SYMBOL>' --reverse`, which
+  follows content across renamed files) and the first release containing that commit (`git describe --contains`). A claim the worker
+  remembers but cannot find goes to `ledger-candidates.jsonl` as `unverified`, and the field stays `null` until a follow-up worker
+  settles it. Put this rule in the research brief.
+- **Past forms.** When today's code says "in the past we did X" (a compatibility branch, a legacy flag, a fallback for old
+  volumes, a comment about older kernels or tools), the worker records two cases: the past form X and the current form, linked by
+  `supersedes` / `superseded_by`. Both get tested. The past form's version range may be incomplete here; `corpus-version-survey`
+  completes it.
 - **Everything version-dependent.** Whenever the source shows that something depends on version (a flag with an introducing
   release, a compatibility path that reads an older form, a migration, a deprecated or removed option, a changed default), the
   worker appends a line to `ledger-candidates.jsonl`: the case ID if there is one, what differs, the evidence, and `verified` or
@@ -184,7 +192,7 @@ settled: the settling worker finds a citation that names the version, or empties
 Phase 1 is finished when all of these hold, each checked by script:
 
 - `python tools/corpus/common/lint-catalog.py catalog/<fs>/cases.jsonl` reports nothing: no hedged wording, no "unknown" values,
-  no case without a citation, no version field without a version-naming citation
+  no case without a citation or without `since`, no version field without a version-naming citation
 - every file under the `paths` in `sources.json` was read by a worker (its log says so) or is in `sources-skipped.tsv` with a reason
 - the unmapped-anchor report is empty
 - every case has at least one citation, and every disagreement from step 6 is resolved in the record

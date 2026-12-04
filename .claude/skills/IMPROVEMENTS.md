@@ -20,7 +20,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-011 | corpus-discover, conventions | Version claims written from recall with only a general citation | applied (454d628) |
 | SI-012 | conventions, corpus-discover, corpus-pipeline | Phase 1 output is full of maybes | applied (e528606), revised (2877c80) |
 | SI-013 | corpus-discover (step 3, merge) | Parallel areas duplicate shared topics and guess each other's IDs | applied (2877c80) |
-| SI-014 | corpus-discover, corpus-version-survey, DESIGN | Phase 1 researches one pinned version, but the format is a history | open |
+| SI-014 | corpus-discover, corpus-version-survey, DESIGN | Phase 1 researches one pinned version, but the format is a history | applied (this round) |
 
 ---
 
@@ -364,12 +364,16 @@ one tree to cite.
 over its history, not one driver release. Researching one release and then surveying history afterwards does the reading twice,
 and makes every version claim the hard case (recall, no citation) instead of the normal one.
 
-**Proposed change.** Make the version range part of Phase 1 from the start:
-- Step 1 pins a range: the cut-off (asked first, as a person's decision) and the newest release, with full history of the pinned
-  paths fetched (blob-less, not depth 1), plus release tags in between (each LTS) as checkpoints.
-- Step 2 extracts the anchor lists at every checkpoint and merges them with first-seen and last-seen columns, so added, removed and
-  redefined flags and fields show up mechanically.
-- Step 3 gives each area worker the newest source plus the history of its files since the cut-off (`git log` on those paths), and
-  `written_by` from/to is filled from commits, as a normal part of each case.
-- The version survey keeps its decision part (which driver builds which form), starting from cases that already carry their
-  version range, instead of rediscovering the changes.
+**Applied (this round), as agreed with the user.** Commit classification and full-history scans were considered and rejected:
+too costly, and they rely on disciplined history that many filesystems lack. Instead:
+- Work off "now". Discover pins the newest releases without asking (this also removes the "which version should we pin?"
+  question the session asked at the start), and fetches with history.
+- `since` is required on every case ("introduced in vX.Y"), found mechanically with `git log -S` on the defining symbol (follows
+  content across renamed files) and `git describe --contains`; the lint checks it.
+- Where today's code says "in the past we did X", both X and the current form become cases, linked by the new
+  `supersedes` / `superseded_by` fields.
+- corpus-version-survey is rewritten: the user sets a cut-off (effort to discover and to implement, against the likelihood of meeting
+  volumes that old; typically 10 to 15 years); a script derives change points from `since`, past forms and ledger candidates; the
+  checkpoint releases are those just before each change point, plus the cut-off; one worker per checkpoint reads that release for the
+  identified changes (by symbol, not file name), writes the past-form cases and diffs that release's anchor lists against today's.
+- DESIGN.md has a new subsection, "How history is found".

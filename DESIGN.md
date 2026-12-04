@@ -326,6 +326,16 @@ Where the change is not recorded on disk at all, the only test is to build the s
 
 One question is left open here: how far back each filesystem's history is in scope. A cut-off version per filesystem keeps the ledger finite.
 
+### How history is found (revised after the first ext4 run)
+
+Discovery works off "now", the newest driver, and nobody is asked which version to pin. Versions enter in three ways:
+
+1. **Every case records when it was introduced** (`since`, e.g. "introduced in v3.8"), found mechanically where source history exists: the first commit containing the defining symbol, which follows content across renamed files, and the first release containing it.
+2. **Past forms seen in today's code.** Where the current driver says "in the past we did X" (a compatibility branch, a legacy flag, a fallback for old volumes), both X and the current form become cases.
+3. **Checkpoints.** A person sets a cut-off, balancing effort against the likelihood of meeting volumes that old; effort counts both discovering old forms and implementing readers for them. The version-survey step reads `since` and the past forms, derives the releases at which something changed, and reads only those releases, for only those changes, to describe the past forms. Their anchor lists are also diffed against today's.
+
+The first ext4 run showed why: research on a single pinned release immediately met version-dependent forms (the xattr hash changed meaning in Linux 6.2), and had no place to put them.
+
 ## Phase 2: Plan
 
 Phase 2 turns the catalog into an image plan: a table of which image covers which case IDs. It is a packing problem, constrained by the requires and excludes fields from Phase 1.
@@ -672,7 +682,7 @@ Producing cases, images and proofs by hand is slow, and much of what existing fi
 | Work | Why it is slow by hand | Unit an agent can take |
 | --- | --- | --- |
 | Finding cases | Reading format documentation and driver source for every flag, field and option | One anchor list, or one feature area |
-| Version survey | Comparing each release with the one before | One pair of adjacent versions |
+| Version survey | Reading a checkpoint release for the changes found at it | One checkpoint release |
 | Writing a trigger | Finding the sequence of operations that makes the driver produce a given structure | One case |
 | Writing a proof | Working out what in a structure dump shows the case is present | One case |
 | Getting the image right | Build, dump, find the case did not materialise, adjust, repeat | One image |
@@ -719,7 +729,7 @@ Agents make confident mistakes, and an agent asked to confirm something tends to
 
 | Phase | Agents do | Checked by |
 | --- | --- | --- |
-| 1. Discover | Research cases per anchor list; diff adjacent versions for the ledger | Scripted anchor mapping; second-agent source check; catalog lint |
+| 1. Discover | Research cases per anchor list on the newest driver; read the checkpoint releases for past forms | Scripted anchor mapping; second-agent source check; catalog lint |
 | 2. Prove and plan | Run the build loop per case; propose a packing from requires and excludes | The proof; constraint check by script; a human sets the budget |
 | 3. Build | Assemble proven triggers into image recipes; run them | Build record and image hash |
 | 4. Describe | Run the oracles; investigate oracle disagreements | Evidence report, hash before and after |

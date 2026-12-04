@@ -55,6 +55,8 @@ def lint(record, final):
         if not VERSIONED.search(cites):
             problems.append(f"{case}: version field filled but no citation names a version or commit")
     status = record.get("status")
+    if status not in ("retired", "not-relevant") and not record.get("since"):
+        problems.append(f"{case}: no 'since' (the version that introduced it, or '<= <cut-off>')")
     if final and status == "hypothesis":
         problems.append(f"{case}: still a hypothesis after proving")
     if final and status in ("proven", "could-not-trigger"):

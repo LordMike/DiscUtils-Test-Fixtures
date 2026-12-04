@@ -129,9 +129,11 @@ One JSON object per line in `cases.jsonl`:
   "status": "proven",
   "basis": "observed",
   "source": [{"kind": "kernel", "ref": "fs/ext4/inode.c: ext4_inode_is_fast_symlink", "at": "v6.12"}],
-  "since": null,
+  "since": "<= v4.19",
   "version_signal": "none",
   "written_by": {"from": null, "to": null, "option": null},
+  "supersedes": null,
+  "superseded_by": null,
   "applies_to": ["symlink"],
   "interacts_with": ["EXT4-SYMLINK-001", "EXT4-XATTR-002"],
   "producible_by": "latest-driver",
@@ -151,7 +153,8 @@ One JSON object per line in `cases.jsonl`:
 | `producible_by` | Filled in Phase 2. How an image with this case can be made, as established by proving it: `latest-driver`, `latest-tools-option` (name the option), `older-driver` (name the version), `format-tools-only` (e.g. `debugfs`, name the command), `none` (only by editing bytes). Required for `proven` and `could-not-trigger` |
 | `basis` | `specified` (the format documentation says so) or `observed` (seen in driver behaviour or source only) |
 | `source` | Citations a second reader can open: document + section, or file + symbol, each pinned to a version |
-| `since` | Driver or format version that introduced it. Only with a citation that names the version (section 5); otherwise `null` |
+| `since` | Driver or format version that introduced it ("introduced in v3.8"). Required on every case, with a citation that names the version (section 5). Where source history exists, find it mechanically: the first commit containing the defining symbol (`git log -S'<SYMBOL>' --reverse`, which searches content and so survives renamed files) and the first release containing that commit (`git describe --contains`). For closed drivers, the first documented or observed OS build. If the form is older than the cut-off, write `"<= <cut-off>"` |
+| `supersedes` / `superseded_by` | Links between a past form and the form that replaced it. When code says "in the past we did X" (a compatibility branch, a legacy flag, a fallback for old volumes), record two cases: the past form X, with `written_by.to` set to the last version that wrote it, and the current form. Both get tested |
 | `version_signal` | How it is recorded on disk: `version-number`, `flag:compat`, `flag:ro_compat`, `flag:incompat`, `structure-version`, `none` |
 | `written_by` | Range of driver versions that produce it, and the option needed if the latest still can. Same citation rule as `since` |
 | `applies_to` | Kinds of object the case can sit on. Used by the plan's placement rule; do not create one case per kind |
