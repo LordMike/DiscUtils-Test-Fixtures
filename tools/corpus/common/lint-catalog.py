@@ -54,6 +54,10 @@ def lint(record, final):
         cites = json.dumps(record.get("source", []))
         if not VERSIONED.search(cites):
             problems.append(f"{case}: version field filled but no citation names a version or commit")
+    for field in ("requires", "excludes"):
+        for entry in record.get(field) or []:
+            if not (isinstance(entry, dict) and (("option" in entry and "value" in entry) or "mount" in entry or "case" in entry)):
+                problems.append(f"{case} {field}: not machine-readable: {json.dumps(entry)[:100]}")
     status = record.get("status")
     if status not in ("retired", "not-relevant") and not record.get("since"):
         problems.append(f"{case}: no 'since' (the version that introduced it, or '<= <cut-off>')")

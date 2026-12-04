@@ -137,8 +137,8 @@ One JSON object per line in `cases.jsonl`:
   "applies_to": ["symlink"],
   "interacts_with": ["EXT4-SYMLINK-001", "EXT4-XATTR-002"],
   "producible_by": "latest-driver",
-  "requires": ["inode too small to hold the xattr in-inode"],
-  "excludes": [],
+  "requires": [{"option": "mkfs.ext4:-I", "value": "128"}],
+  "excludes": [{"option": "mkfs.ext4:-O", "value": "inline_data"}],
   "variants": [],
   "trigger": "tools/corpus/ext4/triggers/EXT4-SYMLINK-004.sh",
   "proof": "tools/corpus/ext4/proofs/EXT4-SYMLINK-004.sh",
@@ -159,7 +159,7 @@ One JSON object per line in `cases.jsonl`:
 | `written_by` | Range of driver versions that produce it, and the option needed if the latest still can. Same citation rule as `since` |
 | `applies_to` | Kinds of object the case can sit on. Used by the plan's placement rule; do not create one case per kind |
 | `interacts_with` | Other cases whose on-disk form or reading logic changes in combination. Only for real interactions (a shared field or space) |
-| `requires` / `excludes` | Format options or other cases. These drive the packing in Phase 2 |
+| `requires` / `excludes` | Machine-readable, because Phase 2 packs images from them by script. Each entry is either a format option, `{"option": "<tool>:<option>", "value": "<value>"}` with the option key taken from the tool-options anchor list (`mkfs.ext4:-O` with value `bigalloc`, or `^bigalloc` for off), a mount option `{"mount": "<option>"}`, or another case `{"case": "<CASE-ID>"}`. Never free text; a condition that is not an option (a file larger than the inode can hold) belongs in `trigger` |
 | `variants` | Volume-wide settings for which *every* listed value must appear in some image, e.g. `[{"setting": "directory hash signedness", "values": ["signed", "unsigned"]}]`. Use it when the point of the case is that a reader handles each value; one image per value follows in Phase 2 |
 | `logical_effect` | What a correct reader should expose |
 

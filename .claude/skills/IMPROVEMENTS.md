@@ -24,6 +24,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-015 | corpus-pipeline, corpus-version-survey | Orchestrator settles a person's decision itself when the question goes unanswered | applied (99e04d8) |
 | SI-016 | environments, corpus-discover (step 2) | Tool prerequisites unlisted; orchestrator installs them itself | open |
 | SI-017 | corpus-discover (step 1 paths, coverage rule) | "Pin broadly" plus "read every file" makes coverage expensive | applied (95cd98f) |
+| SI-018 | conventions (case record), lint | `requires`/`excludes` written as free text, so Phase 2 cannot pack by script | applied (this round) |
 
 ---
 
@@ -356,6 +357,11 @@ cross-reference that happens to match a real ID points at the wrong case without
 
 **Applied (2877c80).** Discover step 3: `_common.md` lists cross-area topics with one owning area; cross-area references use `ref:<area>:<topic>` placeholders; the merge script resolves them, fails on unresolved ones, and reports likely duplicates for a worker without deleting anything.
 
+**Seen again (ext4 redo).** The review of the 91 duplicates removed by judgement found 90 real and one wrong: EXT4-TIME-021
+(`i_extra_isize` 0, which v7.3 treats as 32 and decodes timestamp bytes from) was a distinct state and had to be restored.
+Another case (directory names with bytes 0x80 and up) had been folded into EXT4-SUPER-019 as extra trigger text and is being
+split out again. Both are what the "report, never delete" merge rule is for.
+
 ## SI-014: Phase 1 researches one pinned version, but the format is a history
 
 **Skill:** corpus-discover (steps 1-3), corpus-version-survey, DESIGN.md (Phase 1)
@@ -450,3 +456,20 @@ for files with no hits (bulk or whole-directory set-aside with a reason; unsure 
 10,000 lines. Conventions section 5: the rule is now "accounted for", set-aside decided by triage, and citations must name files.
 Step 1 keeps broad paths (adds e2fsprogs `lib/support/`). Step 2 also asks each extractor worker to show the non-zero exit by
 running against a wrong source root, as the ext4 feature-flags worker did unprompted.
+
+## SI-018: `requires`/`excludes` written as free text, so Phase 2 cannot pack by script
+
+**Skill:** `_shared/conventions.md` (section 3), lint
+**Run:** ext4 phase 1 redo, 4 December 2026
+
+**Observed.** The 693 cases hold 325 distinct `requires`/`excludes` values as free text ("mkfs -O bigalloc,extents -b 4096").
+The session found it while checking cross-references and planned a worker to normalise them. The cause is in the skill: the
+record example itself had free text (`"inode too small to hold the xattr in-inode"`) and the field was described only as "format
+options or other cases".
+
+**Why it matters.** corpus-plan packs images and checks constraints by script. Free text forces a judgement step there, which is
+where an exclusion gets misread.
+
+**Applied (this round).** The field is now structured: `{"option": "<tool>:<option>", "value": ...}` keyed to the tool-options
+anchor list, `{"mount": ...}`, or `{"case": ...}`; non-option conditions belong in `trigger`. The example is fixed. The lint
+reports any entry that is not in one of those forms.
