@@ -29,6 +29,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-020 | corpus-discover (step 6a) | No rule for test suites: nearly all e2fsprogs test directories go to full reading | applied (5ce91e4), via SI-021 |
 | SI-021 | new skill corpus-invariants, conventions, DESIGN | No place for failure cases (corrupt volumes, strict vs lenient) | applied (5ce91e4) |
 | SI-022 | corpus-discover (step 2), corpus-invariants (step 1), conventions section 5 | Whole-tree libclang scan never finishes; worker fills in guessed names | open |
+| SI-023 | corpus-version-survey (steps 2-3) | Every `since` counted as a change point, so checkpoints approach one release each | applied (this round) |
 
 ---
 
@@ -565,3 +566,22 @@ to prevent; nothing flagged the guessed rows as guessed.
 - Conventions section 5: a worker that cannot finish reports "incomplete" with what is missing, and writes no rows it did not
   extract. A guessed row is worse than a missing one, because the completeness check cannot see it.
 - Each extractor records, per row, how it was found (`parsed`, `pre-filter only`), so a self-check can count the two.
+
+## SI-023: Every `since` counted as a change point, so checkpoints approach one release each
+
+**Skill:** corpus-version-survey (steps 2 and 3)
+**Run:** ext4 version survey, first provisional run, 5 December 2026
+
+**Observed.** The change-points script found 66 change points and picked 48 releases to read, before most cases even had their
+`since` values (677 more are about to be applied). Following the skill as written, the count would grow towards one checkpoint per
+release in 2.6.28 to v7.3.
+
+**Why it matters.** The skill's step 2 listed "every case's `since`" as a change point. A plain "introduced in vX" has no older form
+to read: older releases simply did not write the feature, which the version range already records. Counting those makes the survey
+read almost every release, which is the cost SI-014 set out to avoid. Step 3's "merge neighbouring ones" gave no rule.
+
+**Applied (this round).** Step 2: a change point is a change in the form, meaning or default of something already in scope (past-form
+cases, ledger candidates describing a changed form, a new value in an existing field); a plain `since` is not one. Each change point
+carries the range of releases that wrote the older form. Step 3: choose the smallest set of releases with one inside every range
+(greedy by range end, preferring long-term releases), plus the cut-off; a list approaching one release per change point is a
+warning sign.

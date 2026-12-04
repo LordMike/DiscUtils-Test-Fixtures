@@ -39,19 +39,26 @@ older than it is out of scope: a case whose form predates it has `since: "<= <cu
 
 ## 2. Collect the change points
 
-A change point is a version at which something in the catalog changed. Collect them by script from what discover already recorded:
+A change point is a version at which the on-disk form of something already in scope changed, so that an older release wrote it
+differently. Collect them by script from what discover already recorded:
 
-- every case's `since` that falls after the cut-off
 - every past-form case (`supersedes` set) and its `written_by.to`
-- every line in `ledger-candidates.jsonl`
+- every line in `ledger-candidates.jsonl` that describes a changed form, meaning or default (not merely "introduced in")
+- every `since` of a case that adds a value to an existing field or flag set, where older releases wrote that field differently
 
-One line per change point: the version, the cases involved, and what changed.
+A plain `since` on a new feature is **not** a change point. "Introduced in v4.4" means older releases did not write the feature at
+all, which the case's version range already says; there is no older form to read. Those cases only tell Phase 2 which driver
+versions can build them.
+
+One line per change point: the version, the cases involved, what changed, and the range of releases that wrote the older form.
 
 ## 3. Choose the checkpoints
 
-The checkpoints are the releases worth reading: the release just before each change point (where the past form still was), plus
-the cut-off release itself. Many change points share a release, so this is a short list; merge neighbouring ones where nothing in
-between matters. Compute it by script and write it to `checkpoints.json` with, per release, the change points it covers.
+The checkpoints are the releases worth reading. Each change point needs one release inside the range that wrote its older form;
+choose the smallest set of releases that has one inside every range (sort the ranges by their end, take each range's last release
+unless an already-chosen release falls inside it). Prefer long-term releases when a range contains one. Add the cut-off release. Compute
+it by script and write it to `checkpoints.json` with, per release, the change points it covers. The list should be short: if it
+approaches one release per change point, check that plain `since` values have not been counted as change points.
 
 ## 4. Read each checkpoint for the identified changes
 
