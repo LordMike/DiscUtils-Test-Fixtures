@@ -20,7 +20,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-011 | corpus-discover, conventions | Version claims written from recall with only a general citation | applied (454d628) |
 | SI-012 | conventions, corpus-discover, corpus-pipeline | Phase 1 output is full of maybes | applied (e528606), revised (2877c80) |
 | SI-013 | corpus-discover (step 3, merge) | Parallel areas duplicate shared topics and guess each other's IDs | applied (2877c80) |
-| SI-014 | corpus-discover, corpus-version-survey, DESIGN | Phase 1 researches one pinned version, but the format is a history | applied (this round) |
+| SI-014 | corpus-discover, corpus-version-survey, DESIGN | Phase 1 researches one pinned version, but the format is a history | applied (aaab39a) |
 
 ---
 
@@ -364,7 +364,7 @@ one tree to cite.
 over its history, not one driver release. Researching one release and then surveying history afterwards does the reading twice,
 and makes every version claim the hard case (recall, no citation) instead of the normal one.
 
-**Applied (this round), as agreed with the user.** Commit classification and full-history scans were considered and rejected:
+**Applied (aaab39a), as agreed with the user.** Commit classification and full-history scans were considered and rejected:
 too costly, and they rely on disciplined history that many filesystems lack. Instead:
 - Work off "now". Discover pins the newest releases without asking (this also removes the "which version should we pin?"
   question the session asked at the start), and fetches with history.
