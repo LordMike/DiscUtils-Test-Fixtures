@@ -19,6 +19,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-010 | conventions (case record), corpus-discover, corpus-plan | No way to say a case needs one image per value of a volume-wide setting | applied (454d628) |
 | SI-011 | corpus-discover, conventions | Version claims written from recall with only a general citation | applied (454d628) |
 | SI-012 | conventions, corpus-discover, corpus-pipeline | Phase 1 output is full of maybes | applied (e528606) |
+| SI-013 | corpus-discover (step 3, merge) | Parallel areas duplicate shared topics and guess each other's IDs | open |
 
 ---
 
@@ -301,3 +302,24 @@ exactly what decides whether it needs an image of its own, an older driver, or g
 **Open.** The ext4 staging files predate this rule and need a pass: 226 cases are still `hypothesis`, and the hedged fields above need
 a worker each. The lint flags a few legitimate uses (`0 means unknown` for `EXT4_FT_UNKNOWN`, "a reader may verify" for optional
 checks); the research brief now says to write identifiers in backticks and to say "optional" for optional reader behaviour.
+
+## SI-013: Parallel areas duplicate shared topics and guess each other's IDs
+
+**Skill:** corpus-discover (step 3 briefs, and the merge)
+**Run:** ext4 phase 1, 4 December 2026
+
+**Observed.** After all 15 area workers finished (782 staged cases), the merge had to remove duplicates and repair references by
+hand. Several areas wrote the same case: revision 0, the directory-hash signedness flag, fast symlinks with an xattr block, inline
+data combined with encryption. Their `interacts_with` fields held guessed IDs for cases in other areas, because a worker cannot see
+what another worker numbers in parallel. The orchestrator gave the merge to one agent working by judgement, not to a script.
+
+**Why it matters.** Deduplicating by judgement after the fact can drop a distinct case that only looks like a duplicate, and a guessed
+cross-reference that happens to match a real ID points at the wrong case without any error.
+
+**Proposed change.**
+- Step 3 briefs: give each area an ownership list for the topics that sit between areas (who owns hash signedness, revision 0, inline
+  plus encryption). A worker that meets a topic owned elsewhere records a reference, not a case.
+- Cross-area references use a placeholder of the form `ref:<area>:<topic>`, never a guessed ID. The merge script resolves placeholders
+  against the owning area's output and fails on any it cannot resolve.
+- The merge is a script (it already says so): it reports duplicate titles and overlapping anchor mappings for a worker to settle, and
+  does not delete anything itself.
