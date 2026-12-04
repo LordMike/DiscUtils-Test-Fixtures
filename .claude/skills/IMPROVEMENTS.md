@@ -29,7 +29,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-020 | corpus-discover (step 6a) | No rule for test suites: nearly all e2fsprogs test directories go to full reading | applied (5ce91e4), via SI-021 |
 | SI-021 | new skill corpus-invariants, conventions, DESIGN | No place for failure cases (corrupt volumes, strict vs lenient) | applied (5ce91e4) |
 | SI-022 | corpus-discover (step 2), corpus-invariants (step 1), conventions section 5 | Whole-tree libclang scan never finishes; worker fills in guessed names | open |
-| SI-023 | corpus-version-survey (steps 2-3) | Every `since` counted as a change point, so checkpoints approach one release each | applied (this round) |
+| SI-023 | corpus-version-survey (steps 2-3) | Every `since` counted as a change point, so checkpoints approach one release each | applied (11337a0) |
 
 ---
 
@@ -580,7 +580,7 @@ release in 2.6.28 to v7.3.
 to read: older releases simply did not write the feature, which the version range already records. Counting those makes the survey
 read almost every release, which is the cost SI-014 set out to avoid. Step 3's "merge neighbouring ones" gave no rule.
 
-**Applied (this round).** Step 2: a change point is a change in the form, meaning or default of something already in scope (past-form
+**Applied (11337a0).** Step 2: a change point is a change in the form, meaning or default of something already in scope (past-form
 cases, ledger candidates describing a changed form, a new value in an existing field); a plain `since` is not one. Each change point
 carries the range of releases that wrote the older form. Step 3: choose the smallest set of releases with one inside every range
 (greedy by range end, preferring long-term releases), plus the cut-off; a list approaching one release per change point is a
