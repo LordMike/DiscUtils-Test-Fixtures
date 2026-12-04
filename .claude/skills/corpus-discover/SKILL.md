@@ -12,7 +12,10 @@ a case exists because the filesystem has it, whether or not anything reads it to
 Read [../_shared/conventions.md](../_shared/conventions.md) first: it defines the layout, the IDs, the case record and, in section 0,
 the orchestrator and worker roles this skill is written for.
 
-This skill ends with cases in status `hypothesis`. Proving them is `corpus-prove-case`; history is `corpus-version-survey`.
+Phase 1's output is the complete scenario list, with every record definite. This skill writes the cases (status `hypothesis`);
+Phase 1 also includes `corpus-version-survey` (history) and `corpus-prove-case` (each case tried on a scratch image), and it is not
+finished until no case is left in `hypothesis`. A question such as "can the driver produce this at all?" is answered here, by
+trying it, not carried to Phase 2 as "may be impossible".
 
 ## Workers
 
@@ -92,6 +95,13 @@ Also cover what the anchor lists do not catch:
 For each case fill in the record as far as research allows. `trigger` and `proof` may be a sentence at this stage; they become scripts
 in `corpus-prove-case`. Mark `basis` honestly: `specified` only if the format documentation says it; otherwise `observed`.
 
+Every sentence in a record is a statement, not a guess (conventions section 5). When a worker meets a question it cannot settle from
+the source, it says so in its summary and leaves the record out or the field `null`; you dispatch a follow-up unit for it (read
+further, or prove it on a scratch image). Write this into the research brief, with two examples of the difference: "Probably becomes
+an htree directory" is a guess; "Becomes an htree directory when the entries no longer fit one block (`ext4_add_entry`, namei.c)" is
+a statement. Name identifiers in backticks (`EXT4_FT_UNKNOWN`) so they are not read as hedges, and say "optional" for a check a
+reader is allowed but not required to make.
+
 Two things in the record are easy to leave for later, and must not be:
 
 - **Variants.** When a case is about a volume-wide setting and a reader has to handle each of its values (a hash's signedness, a
@@ -140,6 +150,8 @@ settled: the settling worker finds a citation that names the version, or empties
 
 Phase 1 is finished when all of these hold, each checked by script:
 
+- `python tools/corpus/common/lint-catalog.py catalog/<fs>/cases.jsonl --final` reports nothing: no hedged wording, no "unknown"
+  values, no case left in `hypothesis`, every proven or untriggerable case says how it is produced (`producible_by`)
 - the unmapped-anchor report is empty
 - every case has at least one citation, and every disagreement from step 6 is resolved in the record
 - no `since` or `written_by` is filled without a version-naming citation

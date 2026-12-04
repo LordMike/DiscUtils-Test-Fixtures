@@ -35,9 +35,12 @@ Report it as a short table: phase, state, the one number that matters. The headl
 
 Take the first line that applies:
 
+Steps 1-3 together are Phase 1. Its output is the complete, definite scenario list: Phase 2 does not start while any of them applies
+or `lint-catalog.py --final` reports anything.
+
 1. No `sources.json`, or unmapped anchor items remain: `corpus-discover`.
 2. No ledger, or ledger rows undecided: `corpus-version-survey`.
-3. Cases in `hypothesis`: `corpus-prove-case`, one case per run. These are independent, so several can run in parallel.
+3. Cases in `hypothesis`: `corpus-prove-case`, one worker per case. These are independent, so several run in parallel.
 4. Proven cases not in the plan: `corpus-plan`.
 5. Planned images not built: `corpus-build`.
 6. Built images without manifests or evidence: `corpus-describe`.

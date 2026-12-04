@@ -121,6 +121,7 @@ One JSON object per line in `cases.jsonl`:
   "written_by": {"from": null, "to": null, "option": null},
   "applies_to": ["symlink"],
   "interacts_with": ["EXT4-SYMLINK-001", "EXT4-XATTR-002"],
+  "producible_by": "latest-driver",
   "requires": ["inode too small to hold the xattr in-inode"],
   "excludes": [],
   "variants": [],
@@ -133,7 +134,8 @@ One JSON object per line in `cases.jsonl`:
 
 | Field | Meaning |
 |---|---|
-| `status` | `hypothesis` (found, not yet proven), `proven`, `could-not-trigger`, `not-relevant`, `retired`. Anything but `proven` carries a reason in `notes` |
+| `status` | `hypothesis` (found, not yet proven), `proven`, `could-not-trigger`, `not-relevant`, `retired`. Anything but `proven` carries a reason in `notes`. `hypothesis` exists only while Phase 1 runs; none is left when it ends |
+| `producible_by` | How an image with this case can be made, as established by proving it: `latest-driver`, `latest-tools-option` (name the option), `older-driver` (name the version), `format-tools-only` (e.g. `debugfs`, name the command), `none` (only by editing bytes). Required for `proven` and `could-not-trigger` |
 | `basis` | `specified` (the format documentation says so) or `observed` (seen in driver behaviour or source only) |
 | `source` | Citations a second reader can open: document + section, or file + symbol, each pinned to a version |
 | `since` | Driver or format version that introduced it. Only with a citation that names the version (section 5); otherwise `null` |
@@ -176,6 +178,11 @@ A proof must exit 0 on `subject` and 1 on `control`. A proof that passes on both
 Agents make confident mistakes, and an agent asked to confirm something tends to confirm it. These rules stop that from reaching the
 corpus.
 
+- **The catalog states facts, not maybes.** Phase 1's output is the complete scenario list, and every record in it is definite. No
+  "may", "possibly", "likely", "probably", "seems", "unclear", "unknown" or "TBD" in a record's own words; quoting a source or a tool
+  message that contains them is fine, inside quotation marks. A question a worker cannot answer from the source is not written down
+  as a hedge: it becomes a unit for another worker (read further, or try it on a scratch image) and the record waits until the answer
+  is in. A missing value is `null`, never the string "unknown". `tools/corpus/common/lint-catalog.py` checks this.
 - **Recall is a lead, never a citation.** Anything an agent remembers rather than read in the pinned source must be found in the
   source before it goes into a record. Version claims are the usual case: `since`, `written_by`, or a description of an older form
   needs a citation that names the version (the introducing commit, a release note, a dated documentation section). If none can be

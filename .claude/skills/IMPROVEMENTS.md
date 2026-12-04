@@ -18,6 +18,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-009 | all skills | No orchestrator/worker split: the main session does worker jobs itself | applied (8f05568, 59940d7, a79b5ef) |
 | SI-010 | conventions (case record), corpus-discover, corpus-plan | No way to say a case needs one image per value of a volume-wide setting | applied (454d628) |
 | SI-011 | corpus-discover, conventions | Version claims written from recall with only a general citation | applied (454d628) |
+| SI-012 | conventions, corpus-discover, corpus-pipeline | Phase 1 output is full of maybes | applied (see entry) |
 
 ---
 
@@ -261,3 +262,42 @@ second-reader check verifies what a citation says; it cannot verify a claim whos
   with the claim moved to `ledger-candidates.jsonl` as `unverified`.
 - corpus-discover step 3 puts the rule in the research brief; step 6 treats a citation that does not support the claim as a
   disagreement, settled by a worker in Phase 1; "Done means" checks no version field is filled without such a citation.
+
+## SI-012: Phase 1 output is full of maybes
+
+**Skill:** corpus-discover (steps 3 and Done means), `_shared/conventions.md` (sections 3 and 5), corpus-pipeline
+**Run:** ext4 phase 1, 4 December 2026
+
+**Observed.** The staged area files (`catalog/ext4/staging/*.cases.jsonl`) carry open questions as prose. A first lint run found 34
+hedged fields outside quotations, plus "unknown" used as a value. Examples:
+- EXT4-DIR-014: "May be impossible to leave in place … Possibly 'could-not-trigger'"
+- EXT4-NAMES-018: "Probably becomes an htree dir"
+- EXT4-BLOCKMAP-016: "Probably could-not-trigger with the real driver"
+- EXT4-BLOCKMAP-021: "Expensive to prove; may end as could-not-trigger"
+- EXT4-XATTR-027: "likely could-not-trigger without manual editing"
+- EXT4-BLOCKMAP-001/002: "Since unknown"
+
+**Why it matters.** Phase 1's output is the full scenario list, and it must be complete and definite. A "maybe" is a question handed to
+Phase 2, which has no means to answer it: it reads `cases.jsonl` and packs images. Whether a case can be produced at all, and how, is
+exactly what decides whether it needs an image of its own, an older driver, or goes on the not-covered list.
+
+**Proposed change.**
+- Conventions section 5: records state facts. No hedged wording outside quotations; a missing value is `null`, never "unknown"; a
+  question a worker cannot answer becomes a follow-up unit, not a sentence in the record.
+- Proving belongs to Phase 1: the phase ends with no case in `hypothesis`, so "may be impossible" is settled by trying it.
+- New field `producible_by` (latest driver, latest tools with an option, older driver, format tools only, none), so how a case is made
+  is recorded instead of guessed.
+- A lint script that checks all of this, run in "Done means".
+
+**Applied (this commit).**
+- conventions: rule "The catalog states facts, not maybes"; `producible_by` in the record and the example; `hypothesis` exists only
+  while Phase 1 runs.
+- corpus-discover: intro says Phase 1 includes the version survey and proving; step 3 puts the rule and an example pair in the
+  research brief; "Done means" runs the lint with `--final`.
+- corpus-pipeline: steps 1-3 are Phase 1, and Phase 2 does not start until the lint passes.
+- `tools/corpus/common/lint-catalog.py`: hedges (ignoring quoted text), "unknown" values, missing citations, version fields without a
+  version-naming citation; with `--final`, cases still in `hypothesis` and proven cases without `producible_by`.
+
+**Open.** The ext4 staging files predate this rule and need a pass: 226 cases are still `hypothesis`, and the hedged fields above need
+a worker each. The lint flags a few legitimate uses (`0 means unknown` for `EXT4_FT_UNKNOWN`, "a reader may verify" for optional
+checks); the research brief now says to write identifiers in backticks and to say "optional" for optional reader behaviour.
