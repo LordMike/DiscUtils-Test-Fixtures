@@ -22,6 +22,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-013 | corpus-discover (step 3, merge) | Parallel areas duplicate shared topics and guess each other's IDs | applied (2877c80) |
 | SI-014 | corpus-discover, corpus-version-survey, DESIGN | Phase 1 researches one pinned version, but the format is a history | applied (aaab39a) |
 | SI-015 | corpus-pipeline, corpus-version-survey | Orchestrator settles a person's decision itself when the question goes unanswered | applied (99e04d8) |
+| SI-016 | environments, corpus-discover (step 2) | Tool prerequisites unlisted; orchestrator installs them itself | open |
 
 ---
 
@@ -394,3 +395,23 @@ taken silently by an agent looks the same in the files as a decision the user ma
 **Applied (99e04d8).** corpus-pipeline: do not settle a person's decision yourself, not even with your own recommended option;
 carry on with independent work and ask again. corpus-version-survey step 1: same, and record who gave the cut-off. (The proving
 environment is no longer a question at all, after SI-004.)
+
+## SI-016: Tool prerequisites unlisted; orchestrator installs them itself
+
+**Skill:** `_shared/environments.md`, corpus-discover (step 2), conventions section 0
+**Run:** ext4 phase 1, 4 December 2026
+
+**Observed.** After the anchor-extractor rule changed to "use a real C parser" (SI-008), the orchestrator checked WSL itself: no
+`clang`, and `sudo` needs a password. It then tried to install `libclang` and `pycparser` into a venv under the source cache; the
+first attempt failed (PEP 668 / a venv on `/mnt/c`), and it retried with a venv in the WSL home directory. All of this ran in the
+orchestrator, not a worker.
+
+**Why it matters.** Setup trial-and-error is worker work (SI-009) and fills the orchestrator's context. The skills name tools
+(`clang`, `pahole`, LKL, e2fsprogs from source) without saying what must be present or how to get them without root.
+
+**Proposed change.**
+- `environments.md`: a "Prerequisites" table per route (Python packages, compilers, `pahole`, build dependencies for e2fsprogs and
+  LKL), with a no-root way for each: a venv in the Linux home directory (not on `/mnt/c`), `pip install libclang pycparser`, building
+  into `$HOME/.local`.
+- Make environment setup a worker unit in discover too (step 2 needs the parser), writing `tools/corpus/<fs>/env/` scripts, and have
+  the orchestrator only check its report. Ask the user only for what needs root.
