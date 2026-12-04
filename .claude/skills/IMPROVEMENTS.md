@@ -21,7 +21,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-012 | conventions, corpus-discover, corpus-pipeline | Phase 1 output is full of maybes | applied (e528606), revised (2877c80) |
 | SI-013 | corpus-discover (step 3, merge) | Parallel areas duplicate shared topics and guess each other's IDs | applied (2877c80) |
 | SI-014 | corpus-discover, corpus-version-survey, DESIGN | Phase 1 researches one pinned version, but the format is a history | applied (aaab39a) |
-| SI-015 | corpus-pipeline, corpus-version-survey | Orchestrator settles a person's decision itself when the question goes unanswered | applied (this round) |
+| SI-015 | corpus-pipeline, corpus-version-survey | Orchestrator settles a person's decision itself when the question goes unanswered | applied (99e04d8) |
 
 ---
 
@@ -391,6 +391,6 @@ as a decision only a person makes.
 **Why it matters.** The cut-off sets the size of the version work and of every reader that implements the old forms. A default
 taken silently by an agent looks the same in the files as a decision the user made.
 
-**Applied (this round).** corpus-pipeline: do not settle a person's decision yourself, not even with your own recommended option;
+**Applied (99e04d8).** corpus-pipeline: do not settle a person's decision yourself, not even with your own recommended option;
 carry on with independent work and ask again. corpus-version-survey step 1: same, and record who gave the cut-off. (The proving
 environment is no longer a question at all, after SI-004.)
