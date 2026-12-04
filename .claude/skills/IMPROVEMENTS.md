@@ -11,13 +11,13 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-002 | corpus-discover | No list of which source paths to fetch | open |
 | SI-003 | corpus-discover | No default rule for choosing the pins | open |
 | SI-004 | environments, corpus-prove-case | Installed format tools differ from the pinned version | open |
-| SI-005 | corpus-discover | Version-dependent findings only go into the final report | open |
+| SI-005 | corpus-discover | Version-dependent findings only go into the final report | partly applied (454d628) |
 | SI-006 | corpus-discover | No guidance on agent models or parallelism | applied (8f05568) |
 | SI-007 | repository | "Phase 1" cannot be found from `main` | open |
 | SI-008 | corpus-discover | Regex anchor extractor silently misses struct fields | open |
 | SI-009 | all skills | No orchestrator/worker split: the main session does worker jobs itself | applied (8f05568, 59940d7, a79b5ef) |
-| SI-010 | conventions (case record), corpus-plan | No way to say a case needs one image per value of a volume-wide setting | open |
-| SI-011 | corpus-discover, conventions | Version claims written from recall with only a general citation | open |
+| SI-010 | conventions (case record), corpus-discover, corpus-plan | No way to say a case needs one image per value of a volume-wide setting | applied (454d628) |
+| SI-011 | corpus-discover, conventions | Version claims written from recall with only a general citation | applied (454d628) |
 
 ---
 
@@ -111,6 +111,8 @@ the docs, a compat shim). If it is not written down then, the version survey has
   (old-format readers, migrations, deprecated options).
 - Have discover append each such item to `catalog/<fs>/ledger-candidates.jsonl` (case ID, what changed, evidence). The version survey
   starts from that file.
+
+**Partly applied (454d628).** `ledger-candidates.jsonl` now exists in the conventions and discover, for unverified version claims. Still open: asking research workers to record every version-dependent item they see (not only unverified claims) there.
 
 ## SI-006: No guidance on agent models or parallelism
 
@@ -227,6 +229,14 @@ correctly will be placed on one image and look covered. The note that it needs t
 - General rule for the orchestrator: anything a worker reports that a later phase needs goes into a record or file, never only into
   the reply to the user.
 
+**Applied (454d628), in Phase 1 rather than Phase 2.** The user pointed out that the session meant to hand this to Phase 2 as a
+remark, and that it belongs in Phase 1. So the fix is in the catalog, and Phase 2 only reads it:
+- conventions: a `variants` field in the case record, and the rule that everything a later phase needs is in the record, never only in
+  a reply.
+- corpus-discover: research workers fill `variants`; a new "Done means" section checks by script that every multi-valued volume-wide
+  case has it, and that nothing is left as "pass to phase 2".
+- corpus-plan: reads `variants` as required values and checks them, and sends a case back to Phase 1 rather than assuming.
+
 ## SI-011: Version claims written from recall with only a general citation
 
 **Skill:** corpus-discover (step 3), `_shared/conventions.md` (sections 3 and 5)
@@ -246,3 +256,8 @@ second-reader check verifies what a citation says; it cannot verify a claim whos
 - Research briefs: say that recall is allowed as a lead but never as a citation.
 - Second-reader check: report a citation that does not support the specific claim as a failure, not as "unconfirmed".
 
+**Applied (454d628), in Phase 1.** Version claims are settled before Phase 1 ends, not left for later:
+- conventions section 5: "recall is a lead, never a citation"; `since` and `written_by` need a version-naming citation or stay empty,
+  with the claim moved to `ledger-candidates.jsonl` as `unverified`.
+- corpus-discover step 3 puts the rule in the research brief; step 6 treats a citation that does not support the claim as a
+  disagreement, settled by a worker in Phase 1; "Done means" checks no version field is filled without such a citation.
