@@ -203,6 +203,9 @@ to know the script is complete.
 **Validated (ext4 redo).** The rebuilt `tool-options` extractor caught a real error in the regex version: six tune2fs tokens
 (`usr`, `grp`, `prj`, with and without `^`) were filed under `-E` instead of `-Q`. The rebuilt `ioctls` list matched the old one
 (49 items), with both self-checks passing.
+Later lists: `inode-flags` found `EXT4_INODE_COMPRBLK` (bit 9) that the regex missed; `enum-values` found 6 new items
+(242 total); `struct-fields` grew from 343 to 380 fields across 49 structs, every struct's self-check passing. `special-inodes`,
+`mount-options`, `feature-flags` and `xattr-namespaces` came out identical.
 
 ## SI-009: No orchestrator/worker split: the main session does worker jobs itself
 
