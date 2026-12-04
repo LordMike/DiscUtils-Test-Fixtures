@@ -28,6 +28,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-019 | conventions (layout, section 0), all skills | Phase 1 leaves ~150 files: work files and briefs mixed with the output | open (follow-up) |
 | SI-020 | corpus-discover (step 6a) | No rule for test suites: nearly all e2fsprogs test directories go to full reading | applied (5ce91e4), via SI-021 |
 | SI-021 | new skill corpus-invariants, conventions, DESIGN | No place for failure cases (corrupt volumes, strict vs lenient) | applied (5ce91e4) |
+| SI-022 | corpus-discover (step 2), corpus-invariants (step 1), conventions section 5 | Whole-tree libclang scan never finishes; worker fills in guessed names | open |
 
 ---
 
@@ -541,3 +542,23 @@ which rules exist and how a reader should treat each. Counting failures by bit f
 - Random bit flips stay with fuzzing in Phase 5.
 - DESIGN.md has a subsection "Failure cases: a second Phase 1 artifact"; the pipeline runs it alongside the version survey.
 - Not yet done: how Phase 2 builds the failure images and how Phase 5 consumes them (both follow from `break` and `expected`).
+
+## SI-022: Whole-tree libclang scan never finishes; worker fills in guessed names
+
+**Skill:** corpus-discover (step 2), corpus-invariants (step 1), conventions section 5
+**Run:** ext4 phase 1, invariants list "checksums", 5 December 2026
+
+**Observed.** The checksums list worker wrote a libclang-based script, but its first scan was still running after many minutes and
+never completed. The worker stopped, and had put some function names in from guesswork instead of from the scan.
+
+**Why it matters.** The SI-008 rule ("use a real C parser") did not say how to keep it affordable, and parsing every kernel file with
+full includes is slow. Worse, a worker that runs out of road filled the gap from memory, which is exactly what the anchor lists exist
+to prevent; nothing flagged the guessed rows as guessed.
+
+**Proposed change.**
+- Step 2 (and invariants step 1): narrow first, parse second. A plain text pre-filter (grep for the symbol pattern, e.g.
+  `_csum`, `crc32c`) picks the few files to parse; only those go through the C parser, one file at a time, with a per-file time
+  limit and a total limit in the brief. Parse headers on their own where the structs live.
+- Conventions section 5: a worker that cannot finish reports "incomplete" with what is missing, and writes no rows it did not
+  extract. A guessed row is worse than a missing one, because the completeness check cannot see it.
+- Each extractor records, per row, how it was found (`parsed`, `pre-filter only`), so a self-check can count the two.
