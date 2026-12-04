@@ -1,0 +1,206 @@
+# Skill improvement ledger
+
+Issues found while running the `corpus-*` skills for real, and the change each one suggests. One entry per issue; newest last.
+Entries are observations from watching sessions. The status column says whether a change has reached the skills.
+
+Status values: `open` (not applied), `partly applied`, `applied` (skill changed, commit noted), `rejected` (with reason).
+
+| ID | Skill | Issue | Status |
+|---|---|---|---|
+| SI-001 | corpus-discover, conventions | Pinned source checkouts live in a temp folder | partly applied (59940d7) |
+| SI-002 | corpus-discover | No list of which source paths to fetch | open |
+| SI-003 | corpus-discover | No default rule for choosing the pins | open |
+| SI-004 | environments, corpus-prove-case | Installed format tools differ from the pinned version | open |
+| SI-005 | corpus-discover | Version-dependent findings only go into the final report | open |
+| SI-006 | corpus-discover | No guidance on agent models or parallelism | applied (8f05568) |
+| SI-007 | repository | "Phase 1" cannot be found from `main` | open |
+| SI-008 | corpus-discover | Regex anchor extractor silently misses struct fields | open |
+| SI-009 | all skills | No orchestrator/worker split: the main session does worker jobs itself | applied (8f05568, 59940d7, a79b5ef) |
+
+---
+
+## SI-001: Pinned source checkouts live in a temp folder
+
+**Skill:** corpus-discover (step 1, step 2), `_shared/conventions.md`
+**Run:** ext4 phase 1, 4 December 2026
+
+**Observed.** The session cloned the pinned kernel into its own session scratchpad
+(`%TEMP%\claude\...\scratchpad\src\linux`) and is writing the anchor scripts against that path. The skill says where `sources.json`
+goes but not where the source trees themselves live.
+
+**Why it matters.** The anchor scripts are meant to be rerun on a newer version ("Rerunning", step 1). A script that points into a
+deleted temp folder cannot be rerun, and another agent or person cannot reproduce the anchor lists.
+
+**Proposed change.**
+- Add `tools/corpus/<fs>/fetch-sources.sh` to the layout: it reads `sources.json` and fetches each pinned source into a cache outside
+  the repository, `${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<tag>`.
+- Anchor scripts take the source root as their first argument and never contain an absolute path.
+- Record in `sources.json` the commit hash each tag resolved to, so a moved tag is detected.
+
+**Applied, in part (59940d7).** corpus-discover step 1 now has a worker write `tools/corpus/<fs>/fetch-sources.sh`, which fetches into `${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<tag>` and records resolved commits; briefs and scripts refer to the cache path. Not yet done: the `sources.json` field for resolved commits, and the layout entry in the conventions.
+
+## SI-002: No list of which source paths to fetch
+
+**Skill:** corpus-discover (step 1, step 2)
+**Run:** ext4 phase 1, 4 December 2026
+
+**Observed.** The session did a sparse clone of the kernel and took three attempts to get the right paths. Cone-mode sparse checkout
+rejected a single header (`include/linux/jbd2.h`), and after switching modes the `include/` headers were still missing.
+
+**Why it matters.** Time lost on every filesystem and every rerun, and a risk that an anchor list silently misses a header that was
+never fetched (for example uapi ioctl definitions).
+
+**Proposed change.**
+- Per filesystem, a `references/<fs>-sources.md` (or a `paths` list in `sources.json`) naming the source paths that matter. For ext4:
+  `fs/ext4/`, `fs/jbd2/`, `include/linux/jbd2.h`, `include/uapi/linux/fs.h`, `include/uapi/linux/fscrypt.h`,
+  `include/uapi/linux/fsverity.h`, `fs/crypto/`, `fs/verity/`, `fs/unicode/`, `Documentation/filesystems/ext4/`; e2fsprogs
+  `lib/ext2fs/ext2_fs.h`, `lib/ext2fs/kernel-jbd.h`, `misc/mke2fs.c`, `misc/tune2fs.c`, `misc/mke2fs.conf.in`.
+- Give the fetch command in `fetch-sources.sh`: `git clone --depth 1 --branch <tag> --filter=blob:none --sparse`, then
+  `git sparse-checkout set --no-cone <paths>`.
+- Each anchor script fails loudly when an input file is missing, instead of producing a short list.
+
+## SI-003: No default rule for choosing the pins
+
+**Skill:** corpus-discover (step 1)
+**Run:** ext4 phase 1, 4 December 2026
+
+**Observed.** The session stopped to ask which kernel tag to pin (newest release or an LTS kernel). The user chose the newest release,
+v7.3, with e2fsprogs 1.47.4.
+
+**Why it matters.** It's a reasonable question, but the design already says "latest is the default", so the skill should apply that
+and only ask when there is a reason to deviate.
+
+**Proposed change.** State the default in step 1: the newest non-rc release tag of the driver, the newest release of the format tools,
+and the documentation at the same tag as the driver. Ask only when the user has said otherwise or when the newest release is less than
+a week old.
+
+## SI-004: Installed format tools differ from the pinned version
+
+**Skill:** `_shared/environments.md`, corpus-prove-case, corpus-build
+**Run:** ext4 phase 1, 4 December 2026
+
+**Observed.** WSL Ubuntu has e2fsprogs 1.47.0 and kernel 6.6.114.1-microsoft-standard-WSL2. The catalog is pinned to e2fsprogs
+1.47.4 and kernel v7.3.
+
+**Why it matters.** Phase 1 only reads source, so it is unaffected. But `corpus-prove-case` will run the installed `mkfs.ext4` and
+`debugfs`, and mount on the WSL kernel, so a case cited against v7.3 is proven on 6.6. A difference in defaults or behaviour would
+show up as a puzzling "could not trigger".
+
+**Proposed change.**
+- `environments.md`: say that proving and building use the pinned versions. Build e2fsprogs from the pinned tag (it builds in
+  minutes), and use LKL or a QEMU VM on the pinned kernel when the host kernel differs.
+- `corpus-prove-case`: before the loop, record the actual kernel and tools versions, and stop to ask if they differ from
+  `sources.json`.
+
+## SI-005: Version-dependent findings only go into the final report
+
+**Skill:** corpus-discover (step 3, report), corpus-version-survey
+**Run:** ext4 phase 1, 4 December 2026
+
+**Observed.** The user asked the session to "track items that are version dependent so we can create test scenarios when that
+matters". The discover skill only says to mention ledger candidates in the final report; the case record has `since` and
+`version_signal`, but the skill does not ask for them to be filled during research.
+
+**Why it matters.** Research agents see the version history while reading the source (a flag's introducing release, a "since" note in
+the docs, a compat shim). If it is not written down then, the version survey has to rediscover it.
+
+**Proposed change.**
+- In step 3, ask research agents to fill `since` and `version_signal` whenever the source shows them, and to note compatibility code
+  (old-format readers, migrations, deprecated options).
+- Have discover append each such item to `catalog/<fs>/ledger-candidates.jsonl` (case ID, what changed, evidence). The version survey
+  starts from that file.
+
+## SI-006: No guidance on agent models or parallelism
+
+**Skill:** corpus-discover (step 3, step 6)
+**Run:** ext4 phase 1, 4 December 2026
+
+**Observed.** The user had to specify "sonnet for agents, haiku if applicable, 10-15 in parallel". The session's own plan estimated
+15-20 agents.
+
+**Why it matters.** Without guidance a session either asks or picks expensive defaults. Different steps need different strength:
+reading kernel source for cases needs a capable model; the source check and anchor mapping are narrower.
+
+**Proposed change.** Add a short "Running agents" note to the skill: research per feature area on a mid-tier model, second-reader
+checks and mechanical mapping on a small model, at most 10-15 in parallel, each agent given only its area's anchor lists. Leave the
+user's instruction to override it.
+
+**Applied (8f05568).** The conventions' section 0 gives model tiers per kind of work (mid for research and scripting, small for mechanical checks) and a limit of 10 to 15 workers at once, overridable by the user. Each skill's Workers table names the tier per unit.
+
+## SI-007: "Phase 1" cannot be found from `main`
+
+**Skill:** repository (README), corpus-pipeline
+**Run:** first ext4 attempt, 4 December 2026
+
+**Observed.** The first run started on `main`, where neither `DESIGN.md` nor the skills exist. The session searched the repo, sibling
+folders and git history, found nothing defining "phase 1", and had to be told to look at other branches. It also found the index had
+every file staged as deleted, and spent turns on repo hygiene and LFS settings.
+
+**Why it matters.** Mostly a consequence of the work being on an unmerged branch, so it will fix itself on merge. Two small things
+would still help.
+
+**Proposed change.**
+- Root `README.md`: one paragraph pointing to `DESIGN.md` and `.claude/skills/README.md`, so "phase N" resolves from the front page.
+- `_shared/conventions.md`: say that phases 1 and 2 need no LFS content, so a pointer-only checkout is fine.
+
+## SI-008: Regex anchor extractor silently misses struct fields
+
+**Skill:** corpus-discover (step 2)
+**Run:** ext4 phase 1, 4 December 2026
+
+**Observed.** The session wrote `tools/corpus/ext4/anchors/extract.py`, which parses C headers with regular expressions. Its first run
+reported 343 struct fields and 3 structs "NOT FOUND" (the ACL entry structs are typedefs). Spot-checking by hand, the session found
+superblock fields missing as well, which the script had not reported. It is now patching the parser. (On the good side, the script
+already takes the source checkouts as arguments, which covers half of SI-001.)
+
+**Why it matters.** The anchor lists are the completeness check for the whole catalog. A field the extractor drops never appears as
+"unmapped", so the hole is invisible: exactly the failure the anchors exist to prevent. The skill says "extract by script" but not how
+to know the script is complete.
+
+**Proposed change.**
+- Require a self-check for every anchor list: count the members of each struct a second, independent way and fail on a mismatch.
+  Candidates: `pahole` or `bpftool btf dump` against a kernel built with BTF, `clang -Xclang -ast-dump=json` on the header, or the
+  field tables in the format documentation.
+- Prefer a real C front end (clang AST or pycparser on preprocessed headers) over regular expressions for struct fields; unions,
+  several declarators on one line, arrays, typedefs and `#ifdef` blocks all trip regexes.
+- Have the extractor exit non-zero on any "not found", so a partial list cannot be mistaken for a complete one.
+
+## SI-009: No orchestrator/worker split: the main session does worker jobs itself
+
+**Skill:** all `corpus-*` skills, especially corpus-discover; `_shared/conventions.md`
+**Run:** ext4 phase 1, 4 December 2026
+
+**Observed.** About 250 transcript entries into the run, the session had launched no subagents. It fetched the sources, wrote and
+debugged the anchor extractor, hand-checked struct fields against the headers, and wrote `sources.json`, all in its own context. Only
+then did it write a brief and announce 15 research agents. The brief went into its temporary scratchpad, not the repository.
+
+**Why it matters.** The user requires an orchestrator/worker pattern. The skills only mention parallel agents for feature research
+(discover step 3) and the second-reader check (step 6), and say nothing about what the orchestrator itself should and should not do.
+So the main session spends its context on grep output and parser debugging, and is already heavily loaded before the large merge and
+mapping steps, where it most needs room. Briefs kept in a temp folder cannot be reused on a rerun or by another filesystem.
+
+**Proposed change.**
+- Add a "Roles" section to `_shared/conventions.md`, referenced from every skill:
+  - **Orchestrator** (the main session): reads the skill, pins and records decisions, writes briefs, dispatches workers, merges
+    their output files, runs the mechanical checks (unmapped report, constraint checks), and reports. It does not read driver
+    source, parse dumps or debug scripts itself.
+  - **Workers** (subagents): one bounded unit each, given a brief and only the inputs for that unit. They write their results to a
+    file in the agreed format and return a short summary, not the content.
+- Name the worker units per skill:
+  - discover: fetch sources; one worker per anchor list (extract + self-check, see SI-008); one per feature area; one per area for
+    the second-reader check; anchor-map gap filling per list.
+  - version-survey: one worker per adjacent version pair.
+  - prove-case: one worker per case (the skill is already shaped this way).
+  - plan: one worker proposes the packing; the orchestrator runs the constraint check.
+  - build / describe: one worker per image.
+  - consume: one worker per image's diff for triage.
+- Store briefs in the repository, `catalog/<fs>/briefs/<step>-<unit>.md`, and worker outputs in `catalog/<fs>/work/<step>/<unit>.jsonl`,
+  so a rerun reuses them and the merge step is a script over files, not over agent replies.
+- State the default models and parallelism with the roles (see SI-006).
+
+**Applied.**
+- 8f05568: conventions section 0, "Roles: orchestrator and workers": what the orchestrator does and must not do, what a worker gets and returns, briefs in `catalog/<fs>/briefs/`, outputs in `catalog/<fs>/work/<step>/`, model tiers, parallelism, mechanical verification.
+- 59940d7: corpus-discover restructured; every step names its owner, with a Workers table, ID ranges allocated in briefs, and merges by script.
+- a79b5ef: Workers sections in corpus-version-survey, corpus-prove-case, corpus-plan, corpus-build, corpus-describe and corpus-consume; corpus-pipeline tells the next session to start as orchestrator.
+
+The running ext4 session was told by the user to switch to coordinating only, and did so before these commits; it is still working from its own temp brief.
