@@ -96,6 +96,12 @@ show up as a puzzling "could not trigger".
 - `corpus-prove-case`: before the loop, record the actual kernel and tools versions, and stop to ask if they differ from
   `sources.json`.
 
+**Seen again (22:17).** Before proving, the orchestrator stopped and asked the user which environment to use, because WSL runs
+kernel 6.6.114 and the pin is v7.3 (options: QEMU with a v7.3 build, WSL 6.6, LKL). The skills give no default, so the session waited
+on a question the skills could have answered: prove on the pinned driver, which means building it and booting it under QEMU or
+virtme-ng, and use the host kernel only for cases its version is recorded as covering. Proposed: state that default in
+`_shared/environments.md` and corpus-prove-case, with one worker that sets the environment up before the per-case workers start.
+
 ## SI-005: Version-dependent findings only go into the final report
 
 **Skill:** corpus-discover (step 3, report), corpus-version-survey
