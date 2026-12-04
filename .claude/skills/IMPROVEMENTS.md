@@ -7,19 +7,19 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 
 | ID | Skill | Issue | Status |
 |---|---|---|---|
-| SI-001 | corpus-discover, conventions | Pinned source checkouts live in a temp folder | partly applied (59940d7) |
-| SI-002 | corpus-discover | No list of which source paths to fetch | open |
-| SI-003 | corpus-discover | No default rule for choosing the pins | open |
-| SI-004 | environments, corpus-prove-case | Installed format tools differ from the pinned version | open |
-| SI-005 | corpus-discover | Version-dependent findings only go into the final report | partly applied (454d628) |
+| SI-001 | corpus-discover, conventions | Pinned source checkouts live in a temp folder | applied (59940d7, this round) |
+| SI-002 | corpus-discover | No list of which source paths to fetch | applied (this round) |
+| SI-003 | corpus-discover | No default rule for choosing the pins | applied (this round) |
+| SI-004 | environments, corpus-prove-case | Installed format tools differ from the pinned version | applied (this round) |
+| SI-005 | corpus-discover | Version-dependent findings only go into the final report | applied (454d628, this round) |
 | SI-006 | corpus-discover | No guidance on agent models or parallelism | applied (8f05568) |
-| SI-007 | repository | "Phase 1" cannot be found from `main` | open |
-| SI-008 | corpus-discover | Regex anchor extractor silently misses struct fields | open |
+| SI-007 | repository | "Phase 1" cannot be found from `main` | applied (this round) |
+| SI-008 | corpus-discover | Regex anchor extractor silently misses struct fields | applied (this round) |
 | SI-009 | all skills | No orchestrator/worker split: the main session does worker jobs itself | applied (8f05568, 59940d7, a79b5ef) |
 | SI-010 | conventions (case record), corpus-discover, corpus-plan | No way to say a case needs one image per value of a volume-wide setting | applied (454d628) |
 | SI-011 | corpus-discover, conventions | Version claims written from recall with only a general citation | applied (454d628) |
-| SI-012 | conventions, corpus-discover, corpus-pipeline | Phase 1 output is full of maybes | applied (e528606) |
-| SI-013 | corpus-discover (step 3, merge) | Parallel areas duplicate shared topics and guess each other's IDs | open |
+| SI-012 | conventions, corpus-discover, corpus-pipeline | Phase 1 output is full of maybes | applied (e528606), revised (this round) |
+| SI-013 | corpus-discover (step 3, merge) | Parallel areas duplicate shared topics and guess each other's IDs | applied (this round) |
 
 ---
 
@@ -43,6 +43,8 @@ deleted temp folder cannot be rerun, and another agent or person cannot reproduc
 
 **Applied, in part (59940d7).** corpus-discover step 1 now has a worker write `tools/corpus/<fs>/fetch-sources.sh`, which fetches into `${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<tag>` and records resolved commits; briefs and scripts refer to the cache path. Not yet done: the `sources.json` field for resolved commits, and the layout entry in the conventions.
 
+**Applied in full (this round).** Conventions section 1 lists `fetch-sources.sh` and `env/` in the layout, says source trees live only in the cache, and gives the `sources.json` entry format with the resolved `commit`.
+
 ## SI-002: No list of which source paths to fetch
 
 **Skill:** corpus-discover (step 1, step 2)
@@ -63,6 +65,8 @@ never fetched (for example uapi ioctl definitions).
   `git sparse-checkout set --no-cone <paths>`.
 - Each anchor script fails loudly when an input file is missing, instead of producing a short list.
 
+**Applied (this round).** Each `sources.json` entry has `paths`; discover step 1 says what kinds of path to include, gives the ext4 list, and the `--no-cone` sparse fetch; `fetch-sources.sh` fails on a missing path.
+
 ## SI-003: No default rule for choosing the pins
 
 **Skill:** corpus-discover (step 1)
@@ -77,6 +81,8 @@ and only ask when there is a reason to deviate.
 **Proposed change.** State the default in step 1: the newest non-rc release tag of the driver, the newest release of the format tools,
 and the documentation at the same tag as the driver. Ask only when the user has said otherwise or when the newest release is less than
 a week old.
+
+**Applied (this round).** Discover step 1 states the default pins (newest non-rc driver tag, newest tools release, docs at the driver tag) and when to ask.
 
 ## SI-004: Installed format tools differ from the pinned version
 
@@ -102,6 +108,8 @@ on a question the skills could have answered: prove on the pinned driver, which 
 virtme-ng, and use the host kernel only for cases its version is recorded as covering. Proposed: state that default in
 `_shared/environments.md` and corpus-prove-case, with one worker that sets the environment up before the per-case workers start.
 
+**Applied (this round), per the user's answer:** no single route is prescribed; get as close to the pinned origin driver as possible and record what ran. `environments.md` now says so, adds building the format tools from the pinned tag and LKL built from the pinned kernel tag, and gives ext4 as WSL plus LKL (QEMU only where a whole kernel is needed). One worker sets up `tools/corpus/<fs>/env/` before proving; corpus-prove-case says not to ask the user to pick a route.
+
 ## SI-005: Version-dependent findings only go into the final report
 
 **Skill:** corpus-discover (step 3, report), corpus-version-survey
@@ -121,6 +129,8 @@ the docs, a compat shim). If it is not written down then, the version survey has
   starts from that file.
 
 **Partly applied (454d628).** `ledger-candidates.jsonl` now exists in the conventions and discover, for unverified version claims. Still open: asking research workers to record every version-dependent item they see (not only unverified claims) there.
+
+**Applied in full (this round).** Discover step 3: research workers append every version-dependent item they see to `ledger-candidates.jsonl`, marked verified or unverified.
 
 ## SI-006: No guidance on agent models or parallelism
 
@@ -155,6 +165,8 @@ would still help.
 - Root `README.md`: one paragraph pointing to `DESIGN.md` and `.claude/skills/README.md`, so "phase N" resolves from the front page.
 - `_shared/conventions.md`: say that phases 1 and 2 need no LFS content, so a pointer-only checkout is fine.
 
+**Applied (this round).** Root README points to DESIGN.md and the skills, and says Phases 1 and 2 need no LFS content; conventions section 1 says the same.
+
 ## SI-008: Regex anchor extractor silently misses struct fields
 
 **Skill:** corpus-discover (step 2)
@@ -176,6 +188,8 @@ to know the script is complete.
 - Prefer a real C front end (clang AST or pycparser on preprocessed headers) over regular expressions for struct fields; unions,
   several declarators on one line, arrays, typedefs and `#ifdef` blocks all trip regexes.
 - Have the extractor exit non-zero on any "not found", so a partial list cannot be mistaken for a complete one.
+
+**Applied (this round).** Discover step 2: extractors use a real C parser for structs, exit non-zero on anything not found, and self-check against an independent count (pahole, the documentation tables, or a plain count of `#define` lines).
 
 ## SI-009: No orchestrator/worker split: the main session does worker jobs itself
 
@@ -309,6 +323,8 @@ exactly what decides whether it needs an image of its own, an older driver, or g
 a worker each. The lint flags a few legitimate uses (`0 means unknown` for `EXT4_FT_UNKNOWN`, "a reader may verify" for optional
 checks); the research brief now says to write identifiers in backticks and to say "optional" for optional reader behaviour.
 
+**Revised (this round), per the user:** proving stays out of Phase 1. Phase 1 (discover and version survey) ends with a document nobody has to doubt: every claim cited from a source actually read, none from memory, no source skipped. Cases leave it as `hypothesis` (cited, not yet produced). Phase 2 is now "Prove and plan": corpus-prove-case then corpus-plan. The lint runs plain at the end of Phase 1 and with `--proved` (renamed from `--final`) at the end of proving. Records make no forecast about producibility. New rule and check: every file under the pinned `paths` is read by some worker or listed in `sources-skipped.tsv` with a reason. DESIGN.md, the skills README and corpus-pipeline follow the new phase split.
+
 ## SI-013: Parallel areas duplicate shared topics and guess each other's IDs
 
 **Skill:** corpus-discover (step 3 briefs, and the merge)
@@ -329,3 +345,5 @@ cross-reference that happens to match a real ID points at the wrong case without
   against the owning area's output and fails on any it cannot resolve.
 - The merge is a script (it already says so): it reports duplicate titles and overlapping anchor mappings for a worker to settle, and
   does not delete anything itself.
+
+**Applied (this round).** Discover step 3: `_common.md` lists cross-area topics with one owning area; cross-area references use `ref:<area>:<topic>` placeholders; the merge script resolves them, fails on unresolved ones, and reports likely duplicates for a worker without deleting anything.

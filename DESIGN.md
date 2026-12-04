@@ -87,7 +87,7 @@ The work is a pipeline of five phases. Each phase produces one artefact, and the
 ```mermaid
 flowchart LR
     V([New driver version]) -. rerun, append cases .-> P1
-    P1["1 Discover<br/>Feature catalog, per filesystem"] --> P2["2 Plan<br/>Image plan + not-covered list"]
+    P1["1 Discover<br/>Feature catalog, per filesystem"] --> P2["2 Prove and plan<br/>Proven cases, image plan + not-covered list"]
     P2 --> P3["3 Build<br/>Images + build record"]
     P3 --> P4["4 Describe<br/>Manifests + evidence report"]
     P4 --> P5["5 Consume<br/>Deviation list + snapshots"]
@@ -99,8 +99,8 @@ Solid arrows are the forward flow; dashed arrows are feedback. Phases 1 to 4 are
 
 | Phase | What it does | Artefact | Nature of the work |
 | --- | --- | --- | --- |
-| 1. Discover | Research the filesystem and list every feature, case and state | Feature catalog, one per filesystem | Research-heavy, rerunnable |
-| 2. Plan | Pack the cases into as few images as possible | Image plan | Needs human judgement on image count |
+| 1. Discover | Research the filesystem and list every feature, case and state, from the sources alone | Feature catalog, one per filesystem: definite, every claim cited | Research-heavy, rerunnable |
+| 2. Prove and plan | Produce each case on a scratch image with the origin driver, then pack the proven cases into as few images as possible | Proven cases, image plan | Proving is mechanical; the image count needs human judgement |
 | 3. Build | Run recipes against the origin driver | Images plus build provenance | Mostly mechanical |
 | 4. Describe | Dump each image with independent oracles, and prove each case is really present | Manifests plus evidence report | Mostly mechanical |
 | 5. Consume | Run a parser against the images and compare with the manifests | Deviation list and snapshots | Per parser; DiscUtils first |
@@ -719,8 +719,8 @@ Agents make confident mistakes, and an agent asked to confirm something tends to
 
 | Phase | Agents do | Checked by |
 | --- | --- | --- |
-| 1. Discover | Research cases per anchor list; diff adjacent versions for the ledger; run the build loop per case | Scripted anchor mapping; second-agent source check; the proof |
-| 2. Plan | Propose a packing from requires and excludes | Constraint check by script; a human sets the budget |
+| 1. Discover | Research cases per anchor list; diff adjacent versions for the ledger | Scripted anchor mapping; second-agent source check; catalog lint |
+| 2. Prove and plan | Run the build loop per case; propose a packing from requires and excludes | The proof; constraint check by script; a human sets the budget |
 | 3. Build | Assemble proven triggers into image recipes; run them | Build record and image hash |
 | 4. Describe | Run the oracles; investigate oracle disagreements | Evidence report, hash before and after |
 | 5. Consume | Write the dumper and tests; triage differences | Manifest comparison; a human confirms bugs |

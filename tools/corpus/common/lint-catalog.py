@@ -2,10 +2,10 @@
 """Check a filesystem catalog for records that are not definite.
 
 Usage:
-    python lint-catalog.py catalog/<fs>/cases.jsonl [--final]
+    python lint-catalog.py catalog/<fs>/cases.jsonl [--proved]
 
-Without --final, reports hedged wording, "unknown" strings, missing citations and version fields filled without a
-version-naming citation. With --final (the end of Phase 1), also fails on any case still in status `hypothesis` and on
+Without --proved, reports hedged wording, "unknown" strings, missing citations and version fields filled without a
+version-naming citation. With --proved (the end of proving, in Phase 2), also fails on any case still in status `hypothesis` and on
 `proven` or `could-not-trigger` cases without `producible_by`.
 
 Text inside single or double quotation marks is ignored when looking for hedges, so quoted documentation and tool
@@ -56,7 +56,7 @@ def lint(record, final):
             problems.append(f"{case}: version field filled but no citation names a version or commit")
     status = record.get("status")
     if final and status == "hypothesis":
-        problems.append(f"{case}: still a hypothesis at the end of Phase 1")
+        problems.append(f"{case}: still a hypothesis after proving")
     if final and status in ("proven", "could-not-trigger"):
         producible = str(record.get("producible_by") or "")
         if not producible.startswith(PRODUCIBLE):
@@ -66,7 +66,7 @@ def lint(record, final):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    final = "--final" in sys.argv
+    final = "--proved" in sys.argv
     if len(args) != 1:
         sys.exit(__doc__)
     problems = []

@@ -68,7 +68,8 @@ Each skill has a "Workers" section naming its units. Those are the default split
 
 ```
 catalog/<fs>/
-  sources.json            pinned sources the catalog was built from (kernel tag, tools version, doc commit)
+  sources.json            pinned sources: per source its repo, tag, resolved commit and the paths fetched (see below)
+  ledger-candidates.jsonl version-dependent items seen during research, input to the version survey
   anchors/                anchor lists extracted by script: one TSV per list (feature-flags.tsv, inode-flags.tsv, ...)
   anchor-map.tsv          anchor item -> case IDs, or "not-relevant" + reason
   cases.jsonl             one case record per line, sorted by ID
@@ -79,6 +80,8 @@ catalog/<fs>/
   briefs/                 one brief per worker unit (section 0)
   work/<step>/            worker outputs and notes, merged by script into the files above
 tools/corpus/<fs>/
+  fetch-sources.sh        fetches every pinned source into the cache below, records resolved commits
+  env/                    sets up the proving and build environment on the pinned versions (environments.md)
   anchors/                the scripts that extract the anchor lists
   triggers/<CASE-ID>.sh   how to make the driver produce the case
   proofs/<CASE-ID>.sh     how to show the case is present in an image
@@ -92,6 +95,16 @@ dataset/<fs>/
   <image>.evidence.json   proof result per planned case
   manifest.json           the provider inventory the existing loader expects (see section 6)
 ```
+
+Source trees never live in the repository or in a session's temporary folder. They are fetched into
+`${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<tag>`, and every script takes that root as an argument. A `sources.json` entry:
+
+```json
+{"name": "linux", "repo": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git", "tag": "v7.3",
+ "commit": "<filled by fetch-sources.sh>", "paths": ["fs/ext4/", "fs/jbd2/", "include/linux/jbd2.h"]}
+```
+
+Phases 1 and 2 read only `catalog/` and `tools/`, so a checkout without the LFS image content is enough for them.
 
 ## 2. IDs
 
@@ -134,8 +147,8 @@ One JSON object per line in `cases.jsonl`:
 
 | Field | Meaning |
 |---|---|
-| `status` | `hypothesis` (found, not yet proven), `proven`, `could-not-trigger`, `not-relevant`, `retired`. Anything but `proven` carries a reason in `notes`. `hypothesis` exists only while Phase 1 runs; none is left when it ends |
-| `producible_by` | How an image with this case can be made, as established by proving it: `latest-driver`, `latest-tools-option` (name the option), `older-driver` (name the version), `format-tools-only` (e.g. `debugfs`, name the command), `none` (only by editing bytes). Required for `proven` and `could-not-trigger` |
+| `status` | `hypothesis` (found, not yet proven), `proven`, `could-not-trigger`, `not-relevant`, `retired`. Anything but `proven` carries a reason in `notes`. `hypothesis` means cited from the source and not yet produced on disk; proving it is Phase 2 |
+| `producible_by` | Filled in Phase 2. How an image with this case can be made, as established by proving it: `latest-driver`, `latest-tools-option` (name the option), `older-driver` (name the version), `format-tools-only` (e.g. `debugfs`, name the command), `none` (only by editing bytes). Required for `proven` and `could-not-trigger` |
 | `basis` | `specified` (the format documentation says so) or `observed` (seen in driver behaviour or source only) |
 | `source` | Citations a second reader can open: document + section, or file + symbol, each pinned to a version |
 | `since` | Driver or format version that introduced it. Only with a citation that names the version (section 5); otherwise `null` |
@@ -181,8 +194,13 @@ corpus.
 - **The catalog states facts, not maybes.** Phase 1's output is the complete scenario list, and every record in it is definite. No
   "may", "possibly", "likely", "probably", "seems", "unclear", "unknown" or "TBD" in a record's own words; quoting a source or a tool
   message that contains them is fine, inside quotation marks. A question a worker cannot answer from the source is not written down
-  as a hedge: it becomes a unit for another worker (read further, or try it on a scratch image) and the record waits until the answer
-  is in. A missing value is `null`, never the string "unknown". `tools/corpus/common/lint-catalog.py` checks this.
+  as a hedge: it becomes a unit for another worker (read further in the source, its history or the documentation) and the record
+  waits until the answer is in. Whether the driver can actually produce a case is not a Phase 1 question: Phase 1 records what the
+  source says, and proving (Phase 2) finds out what the driver does. So a record makes no forecast about that ("may end as
+  could-not-trigger"). A missing value is `null`, never the string "unknown". `tools/corpus/common/lint-catalog.py` checks this.
+- **Every pinned source is read, none skipped.** Each research worker lists in its log the files it read. A script checks that every
+  file under the `paths` in `sources.json` was read by some worker, or is set aside with a reason in `catalog/<fs>/sources-skipped.tsv`
+  (build glue, unrelated architectures). Phase 1 is not finished while a file is neither.
 - **Recall is a lead, never a citation.** Anything an agent remembers rather than read in the pinned source must be found in the
   source before it goes into a record. Version claims are the usual case: `since`, `written_by`, or a description of an older form
   needs a citation that names the version (the introducing commit, a release note, a dated documentation section). If none can be

@@ -1,12 +1,25 @@
 # Getting an origin driver to run
 
 An image is "origin built" when the filesystem's own driver code wrote it. How that code is hosted does not matter, as long as the
-build record says exactly which version it was. Pick the lightest route that reaches the case.
+build record says exactly which version it was. No route is mandatory: the rule is to get as close to the pinned origin driver as the
+case allows, and to record what was actually run.
+
+- **Closest first.** Prefer the driver at the pinned version (`sources.json`) over whatever the host happens to run. A host kernel or
+  tool of another version is acceptable for a case only when the record says so, and a case whose cited behaviour is newer than the
+  host must use the pinned version.
+- **Combine routes.** One route rarely fits every case. For ext4, for example: WSL for the format tools and quick iteration, plus LKL
+  built from the pinned kernel tag to run that exact ext4 in userspace, plus a QEMU VM only for what needs a whole kernel (device
+  mapper crash states). Choose per case; do not stop and ask which single route to use.
+- **Set up once, by a worker.** Before proving starts, one worker builds the pinned format tools and the chosen driver hosts, writes
+  the setup as scripts in `tools/corpus/<fs>/env/`, and records the versions they report. Case workers use those scripts.
+- **Versions in every result.** Each proof and build records the driver version, the tools version and the route, as reported by the
+  running code (`uname -r`, the LKL build's version string, `mkfs.ext4 -V`), not as intended.
 
 | Need | Route | Notes |
 |---|---|---|
-| Latest Linux driver, fast iteration | WSL2 (or any Linux) loop mount as root | The kernel is whatever the host runs. Record `uname -r` |
-| No root, many builds in parallel | LKL (Linux Kernel Library) | Real kernel code as a userspace library. Tracks one kernel release; record which |
+| Format tools at the pinned version | Build them from the pinned tag on WSL2 or any Linux | e2fsprogs builds in minutes; do not use the distribution's package unless its version matches |
+| Fast iteration when the host kernel matches the pin, or the case predates the host | WSL2 (or any Linux) loop mount as root | The kernel is whatever the host runs. Record `uname -r` |
+| The pinned driver without a VM; no root; many runs in parallel | LKL (Linux Kernel Library) built from the pinned tag | Real kernel code as a userspace library. Record the tag it was built from |
 | A specific older or newer kernel | QEMU VM booting that kernel | Also runs inside WSL2 |
 | Crash states (`dm-log-writes`, `dm-flakey`) | QEMU VM | The host kernel may lack these modules |
 | NTFS, ReFS, exFAT | Windows VM, driven by `tools/lab` | See `tools/lab/README.md`; reuse its orchestrator and generators |

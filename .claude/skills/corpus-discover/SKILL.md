@@ -12,10 +12,10 @@ a case exists because the filesystem has it, whether or not anything reads it to
 Read [../_shared/conventions.md](../_shared/conventions.md) first: it defines the layout, the IDs, the case record and, in section 0,
 the orchestrator and worker roles this skill is written for.
 
-Phase 1's output is the complete scenario list, with every record definite. This skill writes the cases (status `hypothesis`);
-Phase 1 also includes `corpus-version-survey` (history) and `corpus-prove-case` (each case tried on a scratch image), and it is not
-finished until no case is left in `hypothesis`. A question such as "can the driver produce this at all?" is answered here, by
-trying it, not carried to Phase 2 as "may be impossible".
+Phase 1 (this skill and `corpus-version-survey`) ends with a document nobody has to doubt: the complete scenario list, every claim
+in it cited from a source that was actually read, none from memory, and no source skipped. Cases leave Phase 1 in status
+`hypothesis`, meaning cited and not yet produced on disk. Producing them is Phase 2 (`corpus-prove-case`), so a record here says what
+the source says and makes no forecast about whether the driver will cooperate.
 
 ## Workers
 
@@ -37,13 +37,25 @@ with one example, the rules from conventions section 5, and the instruction to r
 
 ## 1. Pin the sources (orchestrator), then fetch them (worker)
 
-Decide the pins and write `catalog/<fs>/sources.json`: the driver source at an exact tag, the format tools at an exact version, the
-format documentation at an exact commit or date. Every citation later points into these. On a rerun, keep the old file's content as
-`previous` and add the new versions, so the difference between the two is the work to do.
+Decide the pins and write `catalog/<fs>/sources.json` (format in conventions section 1): the driver source at an exact tag, the
+format tools at an exact version, the format documentation at an exact commit or date. Every citation later points into these. On a
+rerun, keep the old file's content as `previous` and add the new versions, so the difference between the two is the work to do.
+
+**Default pins, no question needed:** the newest non-rc release tag of the driver, the newest release of the format tools, and the
+documentation at the driver's tag. Ask only if the user has said otherwise, or the newest release is less than a week old.
+
+**Paths.** Each entry lists the source paths that matter: the driver's own directory, the journal or log code it uses, the headers
+that define its on-disk structures and ioctls (including `uapi` headers), shared code it calls for encryption, verity or name
+folding, the format documentation, and the format tools' structure header and format, tune and check programs. For ext4 on Linux:
+`fs/ext4/`, `fs/jbd2/`, `include/linux/jbd2.h`, `include/uapi/linux/fs.h`, `include/uapi/linux/fscrypt.h`,
+`include/uapi/linux/fsverity.h`, `fs/crypto/`, `fs/verity/`, `fs/unicode/`, `Documentation/filesystems/ext4/`; e2fsprogs
+`lib/ext2fs/`, `misc/`, `e2fsck/`, `debugfs/`. Too many is cheap; one missing header makes an anchor list silently short.
 
 Then dispatch one worker to write `tools/corpus/<fs>/fetch-sources.sh`. The script reads `sources.json`, fetches each pinned source
-into a cache outside the repository (`${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<tag>`), and records the commit each tag resolved
-to. Every later script and brief refers to the cache path, never to a session's temporary folder.
+into a cache outside the repository (`${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<tag>`) with
+`git clone --depth 1 --branch <tag> --filter=blob:none --sparse` followed by `git sparse-checkout set --no-cone <paths>` (cone mode
+rejects single files), writes the commit each tag resolved to back into `sources.json`, and fails if any listed path is missing. Every
+later script and brief refers to the cache path, never to a session's temporary folder.
 
 ## 2. Extract the anchor lists by script (workers, one per list)
 
@@ -66,6 +78,14 @@ Give each list to its own worker. The brief names the list, the source files it 
 worker to take the source root as an argument (no absolute paths in the script). You check each worker's result by its line count and
 its self-check, not by reading the TSV against the headers.
 
+An anchor list is only useful if it is complete, because an item the extractor drops never shows up as unmapped. So every extractor:
+
+- uses a real C parser for struct fields (clang's AST dump, or pycparser on preprocessed headers), not regular expressions, which
+  trip on unions, typedefs, arrays, several declarators on one line and `#ifdef` blocks
+- exits non-zero when any expected input file, struct or enum is not found, so a short list cannot pass as a complete one
+- has a self-check that counts the same items a second, independent way (for structs: `pahole` on a BTF-enabled build, or the field
+  tables in the format documentation; for flags: a plain count of the `#define` lines with the flag prefix) and fails on a mismatch
+
 ## 3. Research cases, one feature area at a time (workers, one per area)
 
 For each area (file data layout, directories, names, links, attributes, timestamps, journal or log, allocation, quotas, encryption,
@@ -78,10 +98,19 @@ a case.
 
 Feature areas are independent: dispatch one worker per area, in parallel. The brief for an area gives the source paths that matter for
 it, its slice of the anchor lists, the first free case number for each feature in it, and its output file
-`catalog/<fs>/work/research/<area>.jsonl`. Allocating number ranges in the brief keeps two workers from taking the same ID.
+`catalog/<fs>/work/research/<area>.jsonl`. Allocating number ranges in the brief keeps two workers from taking the same ID. Every
+source file goes to some area's brief, so that together the briefs cover all of `sources.json`; each worker lists the files it read
+in its `.log.md`.
 
-When the workers are done, merge their files into `cases.jsonl` with a script that checks for duplicate IDs, invalid records and
-missing citations. Do not merge by reading the files into your own context.
+**Topics between areas.** Some topics touch several areas (a hash's signedness: directories and xattrs; revision 0: superblock and
+inodes; inline data with encryption). Before dispatching, list these topics in `_common.md` with the one area that owns each. A
+worker that meets a topic owned elsewhere does not write a case for it. When a case needs to point at a case in another area
+(`interacts_with`, `requires`), it writes a placeholder `ref:<area>:<short topic>`, never a guessed ID.
+
+When the workers are done, merge their files into `cases.jsonl` with a script. It checks for duplicate IDs, invalid records and
+missing citations, resolves each `ref:` placeholder against the owning area's cases and fails on any it cannot resolve, and reports
+pairs of cases from different areas with near-identical titles or the same anchor items. Those pairs go to a worker to settle; the
+script deletes nothing. Do not merge by reading the files into your own context.
 
 Also cover what the anchor lists do not catch:
 
@@ -97,7 +126,7 @@ in `corpus-prove-case`. Mark `basis` honestly: `specified` only if the format do
 
 Every sentence in a record is a statement, not a guess (conventions section 5). When a worker meets a question it cannot settle from
 the source, it says so in its summary and leaves the record out or the field `null`; you dispatch a follow-up unit for it (read
-further, or prove it on a scratch image). Write this into the research brief, with two examples of the difference: "Probably becomes
+further in the source, its history or the documentation). Write this into the research brief, with two examples of the difference: "Probably becomes
 an htree directory" is a guess; "Becomes an htree directory when the entries no longer fit one block (`ext4_add_entry`, namei.c)" is
 a statement. Name identifiers in backticks (`EXT4_FT_UNKNOWN`) so they are not read as hedges, and say "optional" for a check a
 reader is allowed but not required to make.
@@ -110,6 +139,10 @@ Two things in the record are easy to leave for later, and must not be:
 - **Version claims.** Fill `since` and `written_by` only from a citation that names the version. A claim the worker remembers but
   cannot find in the pinned source or its history goes to `ledger-candidates.jsonl` as `unverified`, and the field stays empty. Put
   this rule in the research brief.
+- **Everything version-dependent.** Whenever the source shows that something depends on version (a flag with an introducing
+  release, a compatibility path that reads an older form, a migration, a deprecated or removed option, a changed default), the
+  worker appends a line to `ledger-candidates.jsonl`: the case ID if there is one, what differs, the evidence, and `verified` or
+  `unverified`. The version survey starts from this file, so nothing seen here has to be found twice.
 
 ## 4. Handle overlap without multiplying cases (research workers, then one worker per shared resource)
 
@@ -150,8 +183,9 @@ settled: the settling worker finds a citation that names the version, or empties
 
 Phase 1 is finished when all of these hold, each checked by script:
 
-- `python tools/corpus/common/lint-catalog.py catalog/<fs>/cases.jsonl --final` reports nothing: no hedged wording, no "unknown"
-  values, no case left in `hypothesis`, every proven or untriggerable case says how it is produced (`producible_by`)
+- `python tools/corpus/common/lint-catalog.py catalog/<fs>/cases.jsonl` reports nothing: no hedged wording, no "unknown" values,
+  no case without a citation, no version field without a version-naming citation
+- every file under the `paths` in `sources.json` was read by a worker (its log says so) or is in `sources-skipped.tsv` with a reason
 - the unmapped-anchor report is empty
 - every case has at least one citation, and every disagreement from step 6 is resolved in the record
 - no `since` or `written_by` is filled without a version-naming citation

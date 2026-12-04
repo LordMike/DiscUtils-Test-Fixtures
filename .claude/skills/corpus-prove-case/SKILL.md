@@ -16,6 +16,14 @@ Read [../_shared/conventions.md](../_shared/conventions.md) for the trigger and 
 The loop below is one worker's job: **one worker per case**. Cases are independent, so run them in parallel, up to the limit in the
 conventions.
 
+Proving is the first half of Phase 2. It starts from the Phase 1 catalog and ends when
+`python tools/corpus/common/lint-catalog.py catalog/<fs>/cases.jsonl --proved` reports nothing: no case left in `hypothesis`, and
+every proven or untriggerable case has `producible_by`.
+
+Before the first case, dispatch one worker to set up the environment as [environments.md](../_shared/environments.md) describes:
+the pinned format tools and the driver hosts closest to the pinned version, as scripts in `tools/corpus/<fs>/env/`. Do not ask the
+user to pick a single route; pick per case, closest to the pinned driver.
+
 When this skill is loaded to prove many cases, you are the orchestrator. Select the `hypothesis` cases, write one brief per case (the
 case record, its citation, the pinned versions, the environment to use, the attempt limit), and dispatch. Each worker writes its
 scripts, its evidence folder and `work/prove/<CASE-ID>.json` with the outcome; a script merges the outcomes into `cases.jsonl`. You do
@@ -48,6 +56,8 @@ object is the cheapest way to find that out. If no meaningful control exists (a 
 scratch image built without the trigger.
 
 ## Outcomes
+
+Every outcome records the driver version, tools version and route actually used, and sets `producible_by`.
 
 **Proven.** Set `status: proven`, point `trigger` and `proof` at the scripts, and fill in anything the run taught you: the real
 threshold, a format option that turned out to be required (`requires`), a feature that prevents it (`excludes`).
