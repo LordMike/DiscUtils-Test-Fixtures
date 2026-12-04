@@ -23,7 +23,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-014 | corpus-discover, corpus-version-survey, DESIGN | Phase 1 researches one pinned version, but the format is a history | applied (aaab39a) |
 | SI-015 | corpus-pipeline, corpus-version-survey | Orchestrator settles a person's decision itself when the question goes unanswered | applied (99e04d8) |
 | SI-016 | environments, corpus-discover (step 2) | Tool prerequisites unlisted; orchestrator installs them itself | open |
-| SI-017 | corpus-discover (step 1 paths, coverage rule) | "Pin broadly" plus "read every file" makes coverage expensive | applied (this round) |
+| SI-017 | corpus-discover (step 1 paths, coverage rule) | "Pin broadly" plus "read every file" makes coverage expensive | applied (95cd98f) |
 
 ---
 
@@ -444,7 +444,7 @@ but each costs a reading worker. Narrowing the paths would bring back the risk S
 - Citations name files, not directories; the merge script rejects a directory citation, and a cited file outside `paths` is
   added to `paths`.
 
-**Applied (this round).** corpus-discover has a new step 6a, "Source coverage": list by script (reporting directory citations and
+**Applied (95cd98f).** corpus-discover has a new step 6a, "Source coverage": list by script (reporting directory citations and
 cited files outside `paths`), pre-sort uncited files by anchor-symbol and block-I/O hits, a small-tier triage worker per directory
 for files with no hits (bulk or whole-directory set-aside with a reason; unsure means read), then mid-tier reading groups of about
 10,000 lines. Conventions section 5: the rule is now "accounted for", set-aside decided by triage, and citations must name files.
