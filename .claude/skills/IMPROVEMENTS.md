@@ -18,7 +18,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-009 | all skills | No orchestrator/worker split: the main session does worker jobs itself | applied (8f05568, 59940d7, a79b5ef) |
 | SI-010 | conventions (case record), corpus-discover, corpus-plan | No way to say a case needs one image per value of a volume-wide setting | applied (454d628) |
 | SI-011 | corpus-discover, conventions | Version claims written from recall with only a general citation | applied (454d628) |
-| SI-012 | conventions, corpus-discover, corpus-pipeline | Phase 1 output is full of maybes | applied (see entry) |
+| SI-012 | conventions, corpus-discover, corpus-pipeline | Phase 1 output is full of maybes | applied (e528606) |
 
 ---
 
@@ -289,7 +289,7 @@ exactly what decides whether it needs an image of its own, an older driver, or g
   is recorded instead of guessed.
 - A lint script that checks all of this, run in "Done means".
 
-**Applied (this commit).**
+**Applied (e528606).**
 - conventions: rule "The catalog states facts, not maybes"; `producible_by` in the record and the example; `hypothesis` exists only
   while Phase 1 runs.
 - corpus-discover: intro says Phase 1 includes the version survey and proving; step 3 puts the rule and an example pair in the
