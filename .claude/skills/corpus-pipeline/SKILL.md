@@ -50,7 +50,8 @@ Steps 1-2 are Phase 1. Its output is the complete, definite scenario list: Phase
 
 ## Things only a person decides
 
-Raise these as questions; do not settle them yourself:
+Raise these as questions; do not settle them yourself, not even by taking your own recommended option when no answer comes. While
+one is unanswered, carry on with work that does not depend on it, and ask again when you report:
 
 - how many images per filesystem are acceptable
 - how far back the filesystem's version history is in scope

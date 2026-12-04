@@ -32,7 +32,9 @@ script and report.
 How far back to go is a person's decision: a balance between effort and the likelihood of ever meeting a volume that old. Effort is
 counted twice: discovering the old forms now, and implementing a reader for each of them later. Propose a release about 10 to 15
 years back with the reason (the oldest release a maintained distribution or OS still ships, or a release where the format took the
-shape it has today), say what an older cut-off would add, and ask. Record the answer as `cutoff` in `checkpoints.json`. Everything
+shape it has today), say what an older cut-off would add, and ask. Do not adopt the proposal yourself if no answer comes; steps
+2 and the reading of change points after the newest checkpoint can go ahead meanwhile. Record the answer, and who gave it, as
+`cutoff` in `checkpoints.json`. Everything
 older than it is out of scope: a case whose form predates it has `since: "<= <cutoff>"`.
 
 ## 2. Collect the change points

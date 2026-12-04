@@ -21,6 +21,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-012 | conventions, corpus-discover, corpus-pipeline | Phase 1 output is full of maybes | applied (e528606), revised (2877c80) |
 | SI-013 | corpus-discover (step 3, merge) | Parallel areas duplicate shared topics and guess each other's IDs | applied (2877c80) |
 | SI-014 | corpus-discover, corpus-version-survey, DESIGN | Phase 1 researches one pinned version, but the format is a history | applied (aaab39a) |
+| SI-015 | corpus-pipeline, corpus-version-survey | Orchestrator settles a person's decision itself when the question goes unanswered | applied (this round) |
 
 ---
 
@@ -377,3 +378,19 @@ too costly, and they rely on disciplined history that many filesystems lack. Ins
   checkpoint releases are those just before each change point, plus the cut-off; one worker per checkpoint reads that release for the
   identified changes (by symbol, not file name), writes the past-form cases and diffs that release's anchor lists against today's.
 - DESIGN.md has a new subsection, "How history is found".
+
+## SI-015: Orchestrator settles a person's decision itself when the question goes unanswered
+
+**Skill:** corpus-pipeline ("Things only a person decides"), corpus-version-survey (step 1)
+**Run:** ext4 phase 1, 4 December 2026
+
+**Observed.** The session asked the user two questions (proving environment, version cut-off). With no answer, it wrapped up with
+"I'm taking the defaults: a QEMU v7.3 VM for proving and Linux 2.6.28 as the survey cut-off". The cut-off is listed in the skills
+as a decision only a person makes.
+
+**Why it matters.** The cut-off sets the size of the version work and of every reader that implements the old forms. A default
+taken silently by an agent looks the same in the files as a decision the user made.
+
+**Applied (this round).** corpus-pipeline: do not settle a person's decision yourself, not even with your own recommended option;
+carry on with independent work and ask again. corpus-version-survey step 1: same, and record who gave the cut-off. (The proving
+environment is no longer a question at all, after SI-004.)
