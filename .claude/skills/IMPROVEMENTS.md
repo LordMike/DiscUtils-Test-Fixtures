@@ -16,6 +16,8 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-007 | repository | "Phase 1" cannot be found from `main` | open |
 | SI-008 | corpus-discover | Regex anchor extractor silently misses struct fields | open |
 | SI-009 | all skills | No orchestrator/worker split: the main session does worker jobs itself | applied (8f05568, 59940d7, a79b5ef) |
+| SI-010 | conventions (case record), corpus-plan | No way to say a case needs one image per value of a volume-wide setting | open |
+| SI-011 | corpus-discover, conventions | Version claims written from recall with only a general citation | open |
 
 ---
 
@@ -204,3 +206,43 @@ mapping steps, where it most needs room. Briefs kept in a temp folder cannot be 
 - a79b5ef: Workers sections in corpus-version-survey, corpus-prove-case, corpus-plan, corpus-build, corpus-describe and corpus-consume; corpus-pipeline tells the next session to start as orchestrator.
 
 The running ext4 session was told by the user to switch to coordinating only, and did so before these commits; it is still working from its own temp brief.
+
+## SI-010: No way to say a case needs one image per value of a volume-wide setting
+
+**Skill:** `_shared/conventions.md` (case record), corpus-plan
+**Run:** ext4 phase 1, 4 December 2026
+
+**Observed.** The names-area worker wrote `EXT4-NAMES-015` for the directory hash's signed/unsigned flag. That flag is set once per
+filesystem, so covering the case takes two images, one with each value. The record has nowhere to say so; the orchestrator noted it
+in its own reply ("I'll pass that to phase 2"), which lives only in that session's context.
+
+**Why it matters.** `requires` describes one condition. A case whose point is that both values of a volume-wide setting must be read
+correctly will be placed on one image and look covered. The note that it needs two exists only in a transcript.
+
+**Proposed change.**
+- Add `variants` to the case record: a list of volume-wide settings whose every listed value must appear in some image, e.g.
+  `"variants": [{"setting": "s_flags.hash_signedness", "values": ["signed", "unsigned"]}]`.
+- `corpus-plan`: treat each value as its own placement requirement; the constraint check fails if any value is missing from every
+  image.
+- General rule for the orchestrator: anything a worker reports that a later phase needs goes into a record or file, never only into
+  the reply to the user.
+
+## SI-011: Version claims written from recall with only a general citation
+
+**Skill:** corpus-discover (step 3), `_shared/conventions.md` (sections 3 and 5)
+**Run:** ext4 phase 1, 4 December 2026
+
+**Observed.** The names-area worker stated that the old directory-entry format stored name lengths in 16 bits, citing only the general
+directory documentation. The orchestrator flagged it as "the agent's recall" and left it for the second-reader check.
+
+**Why it matters.** Version claims feed the decision to load an older driver, which is expensive. A wrong `since` or a wrong
+description of an old format sends the version survey after something that does not exist, or hides something that does. The
+second-reader check verifies what a citation says; it cannot verify a claim whose citation does not cover it.
+
+**Proposed change.**
+- Conventions section 5: a version claim (`since`, `written_by`, a description of an older form) needs a citation that names the
+  version: the introducing commit, a release note, or a dated documentation section. Without one, leave the field empty and write the
+  claim to `ledger-candidates.jsonl` as unverified.
+- Research briefs: say that recall is allowed as a lead but never as a citation.
+- Second-reader check: report a citation that does not support the specific claim as a failure, not as "unconfirmed".
+
