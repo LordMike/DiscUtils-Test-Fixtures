@@ -8,6 +8,7 @@ description of what it holds. The design is in [DESIGN.md](../../DESIGN.md); rea
 | 0 | `corpus-pipeline` | Entry point | Tells you where a filesystem stands and which skill to run next |
 | 1 | `corpus-discover` | 1 Discover | Feature catalog: cases, anchor mapping |
 | 2 | `corpus-version-survey` | 1 Discover | Version ledger, and the cases that come from format history |
+| 2b | `corpus-invariants` | 1 Discover | Failure-case catalog: the rules structures obey, how to break each, strict or lenient |
 | 3 | `corpus-prove-case` | 2 Prove and plan | One case taken from hypothesis to proven (trigger + proof), or to could-not-trigger |
 | 4 | `corpus-plan` | 2 Prove and plan | Image plan and not-covered list |
 | 5 | `corpus-build` | 3 Build | Images and build records |

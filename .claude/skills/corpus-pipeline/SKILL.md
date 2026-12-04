@@ -39,7 +39,8 @@ Steps 1-2 are Phase 1. Its output is the complete, definite scenario list: Phase
 `lint-catalog.py` reports anything. Steps 3-4 are Phase 2.
 
 1. No `sources.json`, unmapped anchor items, or unread source files: `corpus-discover`.
-2. No ledger, or ledger rows undecided: `corpus-version-survey`.
+2. No ledger, or ledger rows undecided: `corpus-version-survey`. No `invariants.jsonl`, or unmapped invariant list items:
+   `corpus-invariants` (independent of the version survey; both can run at once).
 3. Cases in `hypothesis`: `corpus-prove-case`, one worker per case. These are independent, so several run in parallel. Done when
    `lint-catalog.py --proved` reports nothing.
 4. Proven cases not in the plan: `corpus-plan`.

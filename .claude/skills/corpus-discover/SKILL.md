@@ -191,7 +191,9 @@ driver's core cannot change the catalog, so sort them before anyone reads them i
    anchor lists) and of block I/O calls. Files with hits go to reading. Files with none go to step 3.
 3. **Triage (small tier, one worker per directory).** The worker looks at the files with no hits, by name and a quick skim, and sets
    aside those that cannot affect the on-disk format: build glue, translations, man pages, test harness code and test expectations,
-   in-memory-only code. A whole directory may be set aside with one reason. Anything it is not sure about goes to reading. It writes
+   in-memory-only code. The checker's test suite (e2fsprogs `tests/`) is set aside here as a whole with the reason "read by
+   corpus-invariants": its damaged images are failure cases. A test that describes a form the driver writes is picked up there and
+   passed back as a feature-case lead. A whole directory may be set aside with one reason. Anything it is not sure about goes to reading. It writes
    `work/coverage/triage-<dir>.tsv`; a script appends the set-aside rows to `sources-skipped.tsv`.
 4. **Read (mid tier).** The remaining files go to reading groups of about 10,000 lines each, one worker per group. Each worker reads
    its files in full and either adds cases (with the same rules as step 3) or sets a file aside with a specific reason.

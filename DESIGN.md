@@ -326,6 +326,18 @@ Where the change is not recorded on disk at all, the only test is to build the s
 
 One question is left open here: how far back each filesystem's history is in scope. A cut-off version per filesystem keeps the ledger finite.
 
+### Failure cases: a second Phase 1 artifact
+
+The feature catalog covers what the driver writes. A reader also has to cope with volumes that break the format's rules, and a
+parser may offer a strict mode (every violation is an error) and a lenient mode (tolerable violations are passed and reported,
+while loops and impossible structures still fail). Counting bit flips would give trillions of cases; almost every flip breaks one
+of a few hundred rules, so Phase 1 also produces `invariants.jsonl`: one case per rule, with how to break it by a single targeted
+edit on a corpus image, the check in the reference driver or checker that enforces it, and the expected result in each mode. The
+class comes from the reference implementation: what the driver refuses is strict, what it tolerates or the checker fixes without
+loss is lenient. The rules are checked for completeness against lists extracted by script, such as e2fsck's problem table and the
+driver's corruption-report sites. These failure images are the one place where editing bytes is the point; the origin-built
+corpus itself never does it. Random bit flips stay with fuzzing in Phase 5.
+
 ### How history is found (revised after the first ext4 run)
 
 Discovery works off "now", the newest driver, and nobody is asked which version to pin. Versions enter in three ways:

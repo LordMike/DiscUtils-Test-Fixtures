@@ -73,6 +73,8 @@ catalog/<fs>/
   anchors/                anchor lists extracted by script: one TSV per list (feature-flags.tsv, inode-flags.tsv, ...)
   anchor-map.tsv          anchor item -> case IDs, or "not-relevant" + reason
   cases.jsonl             one case record per line, sorted by ID
+  invariants.jsonl        failure cases: one rule per line, with how to break it and strict/lenient (corpus-invariants)
+  invariants/             the lists invariants are checked against (checker problem codes, driver check sites)
   ledger.jsonl            version ledger, one change per line
   evidence/<CASE-ID>/     scratch recipe, dumps and proof output from proving the case
   plan.json               image plan (Phase 2)
