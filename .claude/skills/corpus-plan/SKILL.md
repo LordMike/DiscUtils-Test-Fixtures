@@ -40,8 +40,10 @@ propose a number with the trade-off (what the next image would buy) and ask. Do 
 
 ## Steps
 
-1. **Collect the format-time axes.** From `requires` and `excludes`, list every option fixed at format time (block size, inode size,
-   feature flags, checksum type, journal placement, ...) and its values.
+1. **Collect the format-time axes.** From `requires`, `excludes` and `variants`, list every option fixed at format time (block size,
+   inode size, feature flags, checksum type, journal placement, ...) and its values. Each value a case lists in `variants` is a value
+   some configuration must have. Everything needed here is in `cases.jsonl`; if it is not, the case goes back to Phase 1, not into
+   this plan as an assumption.
 2. **Choose format configurations by pairwise covering.** Pick a small set of configurations such that every pair of option values
    appears together at least once, skipping pairs the catalog marks as excluded. This covers interactions between options without
    building every combination. Each configuration becomes the kitchen-sink image or a format variant.
@@ -57,7 +59,8 @@ propose a number with the trade-off (what the next image would buy) and ask. Do 
    are captured with the filesystem's metadata imaging tool (`e2image`, `xfs_metadump`, `btrfs-image`, `ntfsclone --metadata`).
    Record in the plan that file data reads back as zeros, so content checks do not apply to that image.
 8. **Check the result by script.** Verify mechanically that no image contains two cases that exclude each other, that every image's
-   format options satisfy every case in it, and that every proven case is either in an image or in `not-covered.md`.
+   format options satisfy every case in it, that every value of every case's `variants` appears in at least one image holding that
+   case, and that every proven case is either in an image or in `not-covered.md`.
 
 ## plan.json
 

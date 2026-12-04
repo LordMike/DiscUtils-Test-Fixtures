@@ -123,6 +123,7 @@ One JSON object per line in `cases.jsonl`:
   "interacts_with": ["EXT4-SYMLINK-001", "EXT4-XATTR-002"],
   "requires": ["inode too small to hold the xattr in-inode"],
   "excludes": [],
+  "variants": [],
   "trigger": "tools/corpus/ext4/triggers/EXT4-SYMLINK-004.sh",
   "proof": "tools/corpus/ext4/proofs/EXT4-SYMLINK-004.sh",
   "logical_effect": "readlink returns the short target; one xattr trusted.big",
@@ -135,13 +136,18 @@ One JSON object per line in `cases.jsonl`:
 | `status` | `hypothesis` (found, not yet proven), `proven`, `could-not-trigger`, `not-relevant`, `retired`. Anything but `proven` carries a reason in `notes` |
 | `basis` | `specified` (the format documentation says so) or `observed` (seen in driver behaviour or source only) |
 | `source` | Citations a second reader can open: document + section, or file + symbol, each pinned to a version |
-| `since` | Driver or format version that introduced it, when known |
+| `since` | Driver or format version that introduced it. Only with a citation that names the version (section 5); otherwise `null` |
 | `version_signal` | How it is recorded on disk: `version-number`, `flag:compat`, `flag:ro_compat`, `flag:incompat`, `structure-version`, `none` |
-| `written_by` | Range of driver versions that produce it, and the option needed if the latest still can |
+| `written_by` | Range of driver versions that produce it, and the option needed if the latest still can. Same citation rule as `since` |
 | `applies_to` | Kinds of object the case can sit on. Used by the plan's placement rule; do not create one case per kind |
 | `interacts_with` | Other cases whose on-disk form or reading logic changes in combination. Only for real interactions (a shared field or space) |
 | `requires` / `excludes` | Format options or other cases. These drive the packing in Phase 2 |
+| `variants` | Volume-wide settings for which *every* listed value must appear in some image, e.g. `[{"setting": "directory hash signedness", "values": ["signed", "unsigned"]}]`. Use it when the point of the case is that a reader handles each value; one image per value follows in Phase 2 |
 | `logical_effect` | What a correct reader should expose |
+
+**Everything a later phase needs is in the record.** If a case needs two images, depends on an unverified claim, or must be revisited
+in another phase, that goes in a field or in `notes`, never only in a worker's reply or the orchestrator's message to the user. Phase 2
+reads `cases.jsonl` and nothing else from Phase 1.
 
 ## 4. Script contracts
 
@@ -170,6 +176,10 @@ A proof must exit 0 on `subject` and 1 on `control`. A proof that passes on both
 Agents make confident mistakes, and an agent asked to confirm something tends to confirm it. These rules stop that from reaching the
 corpus.
 
+- **Recall is a lead, never a citation.** Anything an agent remembers rather than read in the pinned source must be found in the
+  source before it goes into a record. Version claims are the usual case: `since`, `written_by`, or a description of an older form
+  needs a citation that names the version (the introducing commit, a release note, a dated documentation section). If none can be
+  found, leave the field empty and write the claim to `catalog/<fs>/ledger-candidates.jsonl` marked `unverified`.
 - **Write recipes and assertions, never expected values.** Manifest content comes only from the oracle tools. If you find yourself
   typing a size, hash, timestamp or block number into a manifest, stop: run the tool that reports it.
 - **Coverage is decided by the proof's exit code.** "I created a sparse file, so the sparse case is covered" does not count.

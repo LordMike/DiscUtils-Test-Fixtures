@@ -92,6 +92,15 @@ Also cover what the anchor lists do not catch:
 For each case fill in the record as far as research allows. `trigger` and `proof` may be a sentence at this stage; they become scripts
 in `corpus-prove-case`. Mark `basis` honestly: `specified` only if the format documentation says it; otherwise `observed`.
 
+Two things in the record are easy to leave for later, and must not be:
+
+- **Variants.** When a case is about a volume-wide setting and a reader has to handle each of its values (a hash's signedness, a
+  checksum type, a block size), list the values in `variants`. That is what makes Phase 2 build one image per value; a remark in the
+  worker's summary does not.
+- **Version claims.** Fill `since` and `written_by` only from a citation that names the version. A claim the worker remembers but
+  cannot find in the pinned source or its history goes to `ledger-candidates.jsonl` as `unverified`, and the field stays empty. Put
+  this rule in the research brief.
+
 ## 4. Handle overlap without multiplying cases (research workers, then one worker per shared resource)
 
 A feature that applies to several kinds of object (an extended attribute on a file, a directory, a symlink) is still one set of cases.
@@ -122,6 +131,24 @@ For each case, a second worker gets the citation and the pinned source, and is a
 not shown the case's wording. One worker per feature area handles all of that area's cases and writes its answers to
 `work/check/<area>.jsonl`. A script compares the answers with the cases; dispatch a worker to settle each disagreement and fix or
 annotate the case. This catches the case that sounds right but misreads the code.
+
+A citation that does not support the specific claim counts as a disagreement, not as "unconfirmed". This is where version claims are
+settled: the settling worker finds a citation that names the version, or empties the field and moves the claim to
+`ledger-candidates.jsonl` as `unverified`. None of this is left for a later phase.
+
+## Done means
+
+Phase 1 is finished when all of these hold, each checked by script:
+
+- the unmapped-anchor report is empty
+- every case has at least one citation, and every disagreement from step 6 is resolved in the record
+- no `since` or `written_by` is filled without a version-naming citation
+- every case whose subject is a volume-wide setting with several values has `variants`
+- nothing that a later phase needs exists only in a reply: worker summaries and your own notes to the user have been turned into
+  fields, `notes`, or `ledger-candidates.jsonl`
+
+If the report you are about to write contains "pass to phase 2" or "the next phase will check", that item belongs in the catalog
+instead.
 
 ## Rerunning
 
