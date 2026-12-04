@@ -25,6 +25,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-016 | environments, corpus-discover (step 2) | Tool prerequisites unlisted; orchestrator installs them itself | open |
 | SI-017 | corpus-discover (step 1 paths, coverage rule) | "Pin broadly" plus "read every file" makes coverage expensive | applied (95cd98f) |
 | SI-018 | conventions (case record), lint | `requires`/`excludes` written as free text, so Phase 2 cannot pack by script | applied (9cd6256) |
+| SI-019 | conventions (layout, section 0), all skills | Phase 1 leaves ~150 files: work files and briefs mixed with the output | open (follow-up) |
 
 ---
 
@@ -473,3 +474,25 @@ where an exclusion gets misread.
 **Applied (9cd6256).** The field is now structured: `{"option": "<tool>:<option>", "value": ...}` keyed to the tool-options
 anchor list, `{"mount": ...}`, or `{"case": ...}`; non-option conditions belong in `trigger`. The example is fixed. The lint
 reports any entry that is not in one of those forms.
+
+## SI-019: Phase 1 leaves ~150 files: work files and briefs mixed with the output
+
+**Skill:** `_shared/conventions.md` (section 1 layout, section 0 briefs and work), every skill's Workers section
+**Run:** ext4 phase 1 redo, 4 December 2026. Raised by the user; to be followed up, not changed mid-run.
+
+**Observed.** 148 untracked files under `catalog/ext4/` and `tools/corpus/ext4/`: 6 top-level catalog files, 11 anchor lists,
+9 briefs, about 100 worker outputs under `work/` (research 45, anchors 21, check 16, coverage 6, since 5, xref 4, ...), and 23
+scripts, some of them in the catalog. The user expected Phase 1's output to be a small set of text documents. The skills caused
+this: conventions section 0 and the layout put `briefs/` and `work/<step>/` inside `catalog/<fs>/`.
+
+**Why it matters.** The catalog is what later phases and people read; intermediate worker files make it hard to see, and committing
+them adds noise for no reuse. Briefs are either generic (and belong in the skills as templates) or one-off (and belong in scratch).
+
+**Proposed change (to decide after the run).**
+- Define Phase 1's output exactly: `sources.json`, `anchors/*.tsv`, `anchor-map.tsv`, `cases.jsonl`, `ledger-candidates.jsonl`,
+  `checkpoints.json`, `sources-skipped.tsv`, plus perhaps one readable summary. Nothing else in `catalog/<fs>/`.
+- Scripts only in `tools/corpus/<fs>/` (or `common/`), never in `catalog/`; keep only the ones a rerun needs (fetch, anchors,
+  merge, lint, since, coverage) and drop one-off helpers.
+- Worker briefs and outputs go to an untracked work folder (for example `.corpus-work/<fs>/`, git-ignored). Generic brief text
+  that every run repeats moves into the skills as templates.
+- A "Done means" check that `catalog/<fs>/` holds only the listed files.
