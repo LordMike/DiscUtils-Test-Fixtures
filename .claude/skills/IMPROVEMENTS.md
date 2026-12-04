@@ -23,6 +23,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-014 | corpus-discover, corpus-version-survey, DESIGN | Phase 1 researches one pinned version, but the format is a history | applied (aaab39a) |
 | SI-015 | corpus-pipeline, corpus-version-survey | Orchestrator settles a person's decision itself when the question goes unanswered | applied (99e04d8) |
 | SI-016 | environments, corpus-discover (step 2) | Tool prerequisites unlisted; orchestrator installs them itself | open |
+| SI-017 | corpus-discover (step 1 paths, coverage rule) | "Pin broadly" plus "read every file" makes coverage expensive | open |
 
 ---
 
@@ -419,3 +420,26 @@ orchestrator, not a worker.
   into `$HOME/.local`.
 - Make environment setup a worker unit in discover too (step 2 needs the parser), writing `tools/corpus/<fs>/env/` scripts, and have
   the orchestrator only check its report. Ask the user only for what needs root.
+
+## SI-017: "Pin broadly" plus "read every file" makes coverage expensive
+
+**Skill:** corpus-discover (step 1 paths; Done means), conventions section 5 (every pinned source is read)
+**Run:** ext4 phase 1 redo, 4 December 2026
+
+**Observed.** The coverage script found 2,004 files in scope (about 357k lines). 155 are cited by a case and 846 (about 211k lines)
+are uncited, which the session split into 30 reading groups for 30 workers. The paths list is broad because SI-002 said "too many is
+cheap", which stopped being true once SI-012 required every file under the paths to be read. The script also hit citation forms it
+could not match: a directory (`fs/jbd2`), a test directory not split into files, a file outside the pinned paths (e2fsprogs
+`lib/support/quotaio*.c`), and a cited test missing from the cache.
+
+**Why it matters.** Most of those files cannot change the catalog (build glue, translations, test harnesses, in-memory-only code),
+but each costs a reading worker. Narrowing the paths would bring back the risk SI-002 was about.
+
+**Proposed change.**
+- Keep the paths broad, but triage before reading: a small-tier worker per directory sorts files by whether they touch the on-disk
+  format (they use an on-disk struct, flag or constant from the anchor lists, or read or write a block), with a mechanical pre-pass
+  that greps for anchor symbols. Files with no anchor symbol and no I/O go to `sources-skipped.tsv` in bulk with the reason;
+  only the rest get a full reading.
+- Allow a skip by directory (`e2fsprogs/po/`, `tests/*/expect*`) with one reason.
+- Citations name files, not directories; the merge script rejects a directory citation, and a cited file outside `paths` is
+  added to `paths`.
