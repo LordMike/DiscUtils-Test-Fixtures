@@ -30,6 +30,8 @@ briefs, dispatch, merge by script and report. You do not read the driver source 
 | 3. Research | one worker per feature area | `work/research/<area>.jsonl` (case records) | mid |
 | 4. Interactions | one worker per shared resource found in the anchors | `work/interactions/<resource>.jsonl` | mid |
 | 5. Map | one worker per anchor list with unmapped items | `work/map/<list>.tsv` | small |
+| 6a. Coverage triage | one worker per directory of uncited files with no anchor hits | `work/coverage/triage-<dir>.tsv` | small |
+| 6a. Coverage reading | one worker per reading group of about 10,000 lines | `work/coverage/<group>.jsonl` (new cases), skips | mid |
 | 6. Source check | one worker per feature area | `work/check/<area>.jsonl` | small |
 
 Write `catalog/<fs>/briefs/_common.md` once, before the first dispatch: the pins, the path of the source cache, the case record format
@@ -51,7 +53,8 @@ that define its on-disk structures and ioctls (including `uapi` headers), shared
 folding, the format documentation, and the format tools' structure header and format, tune and check programs. For ext4 on Linux:
 `fs/ext4/`, `fs/jbd2/`, `include/linux/jbd2.h`, `include/uapi/linux/fs.h`, `include/uapi/linux/fscrypt.h`,
 `include/uapi/linux/fsverity.h`, `fs/crypto/`, `fs/verity/`, `fs/unicode/`, `Documentation/filesystems/ext4/`; e2fsprogs
-`lib/ext2fs/`, `misc/`, `e2fsck/`, `debugfs/`. Too many is cheap; one missing header makes an anchor list silently short.
+`lib/ext2fs/`, `lib/support/`, `misc/`, `e2fsck/`, `debugfs/`. Err on the side of too many: one missing header makes an anchor list
+silently short, and triage (step 6a) keeps the cost of extra files low.
 
 Then dispatch one worker to write `tools/corpus/<fs>/fetch-sources.sh`. The script reads `sources.json`, fetches each pinned source
 into a cache outside the repository (`${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<tag>`) with
@@ -84,7 +87,8 @@ An anchor list is only useful if it is complete, because an item the extractor d
 
 - uses a real C parser for struct fields (clang's AST dump, or pycparser on preprocessed headers), not regular expressions, which
   trip on unions, typedefs, arrays, several declarators on one line and `#ifdef` blocks
-- exits non-zero when any expected input file, struct or enum is not found, so a short list cannot pass as a complete one
+- exits non-zero when any expected input file, struct or enum is not found, so a short list cannot pass as a complete one; the
+  worker shows this by running it once against a wrong source root and recording the exit code
 - has a self-check that counts the same items a second, independent way (for structs: `pahole` on a BTF-enabled build, or the field
   tables in the format documentation; for flags: a plain count of the `#define` lines with the flag prefix) and fails on a mismatch
 
@@ -176,6 +180,22 @@ defined but never implemented", "in-memory only"). Research workers fill most of
 unmapped items. For each anchor list with unmapped items, dispatch one worker with those items and the cases already written; it maps
 each item or writes the missing case. Repeat until the report is empty. The catalog is not complete while it is not.
 
+## 6a. Source coverage: triage, then read what matters (script, small workers, then reading workers)
+
+Every file under the pinned `paths` must be read or set aside with a reason (conventions section 5). Most files outside the
+driver's core cannot change the catalog, so sort them before anyone reads them in full:
+
+1. **List by script.** Every file under `paths`, marked `cited` if a case cites it. Citations that name a directory, or a file
+   outside `paths`, are reported: fix the citation, or add the path.
+2. **Pre-sort by script.** For each uncited file, count its uses of anchor symbols (any struct, flag, constant or ioctl in the
+   anchor lists) and of block I/O calls. Files with hits go to reading. Files with none go to step 3.
+3. **Triage (small tier, one worker per directory).** The worker looks at the files with no hits, by name and a quick skim, and sets
+   aside those that cannot affect the on-disk format: build glue, translations, man pages, test harness code and test expectations,
+   in-memory-only code. A whole directory may be set aside with one reason. Anything it is not sure about goes to reading. It writes
+   `work/coverage/triage-<dir>.tsv`; a script appends the set-aside rows to `sources-skipped.tsv`.
+4. **Read (mid tier).** The remaining files go to reading groups of about 10,000 lines each, one worker per group. Each worker reads
+   its files in full and either adds cases (with the same rules as step 3) or sets a file aside with a specific reason.
+
 ## 6. Have the cases checked from the source (workers, one per area)
 
 For each case, a second worker gets the citation and the pinned source, and is asked what the source says about that structure. It is
@@ -193,7 +213,8 @@ Phase 1 is finished when all of these hold, each checked by script:
 
 - `python tools/corpus/common/lint-catalog.py catalog/<fs>/cases.jsonl` reports nothing: no hedged wording, no "unknown" values,
   no case without a citation or without `since`, no version field without a version-naming citation
-- every file under the `paths` in `sources.json` was read by a worker (its log says so) or is in `sources-skipped.tsv` with a reason
+- every file under the `paths` in `sources.json` was read by a worker (its log says so) or is in `sources-skipped.tsv` with a reason,
+  and every citation names a file inside `paths` (step 6a)
 - the unmapped-anchor report is empty
 - every case has at least one citation, and every disagreement from step 6 is resolved in the record
 - no `since` or `written_by` is filled without a version-naming citation

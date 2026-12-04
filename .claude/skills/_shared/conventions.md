@@ -201,9 +201,13 @@ corpus.
   waits until the answer is in. Whether the driver can actually produce a case is not a Phase 1 question: Phase 1 records what the
   source says, and proving (Phase 2) finds out what the driver does. So a record makes no forecast about that ("may end as
   could-not-trigger"). A missing value is `null`, never the string "unknown". `tools/corpus/common/lint-catalog.py` checks this.
-- **Every pinned source is read, none skipped.** Each research worker lists in its log the files it read. A script checks that every
-  file under the `paths` in `sources.json` was read by some worker, or is set aside with a reason in `catalog/<fs>/sources-skipped.tsv`
-  (build glue, unrelated architectures). Phase 1 is not finished while a file is neither.
+- **Every pinned source is accounted for, none skipped silently.** Each research worker lists in its log the files it read. A script
+  checks that every file under the `paths` in `sources.json` was read by some worker, or is set aside with a reason in
+  `catalog/<fs>/sources-skipped.tsv`. Setting aside is decided by triage (corpus-discover, "Source coverage"), not by a worker's
+  impression: a file that touches the on-disk format is read in full. A whole directory may be set aside with one reason. Phase 1 is
+  not finished while a file is neither read nor set aside.
+- **Citations name files.** A citation points at a file (and a function, struct or line), never only at a directory. A cited file
+  outside the `paths` in `sources.json` means the paths are incomplete: add it.
 - **Recall is a lead, never a citation.** Anything an agent remembers rather than read in the pinned source must be found in the
   source before it goes into a record. Version claims are the usual case: `since`, `written_by`, or a description of an older form
   needs a citation that names the version (the introducing commit, a release note, a dated documentation section). If none can be
