@@ -1,0 +1,111 @@
+---
+name: corpus-consume
+description: Phase 5 of the filesystem conformance corpus - test a filesystem parser (DiscUtils first) against the corpus images and manifests. Use this when asked to write conformance, regression, golden-file or Verify-style snapshot tests for a filesystem reader against these fixtures, to compare a parser's output with a manifest, to triage differences between a parser and the manifest, to maintain a known-deviations list, to check images a parser wrote against the real driver, or to use the corpus as fuzzing seeds.
+---
+
+# Consume: test a parser against the corpus
+
+Phases 1 to 4 know nothing about any parser. This is the only phase where one appears. The work happens in the parser's repository;
+this repository only supplies images and manifests.
+
+For DiscUtils, read its `AGENTS.md`, `CONTRIBUTING.md`, `IMPLEMENTATION_GUIDELINES.md` (section 8) and `BUILD.md` first. Its rules on
+test evidence apply to everything below, and the "what upstream expects" list at the end summarises the ones most easily missed.
+
+## 1. One dumper
+
+Write a single test helper that opens an image with the parser, enumerates the filesystem completely, and emits what it finds in the
+logical manifest's schema (see `corpus-describe`). Every test below builds on it.
+
+Emit only what the parser actually reports. Where it has no way to expose a field, emit "not captured" for that field, not a guess.
+
+## 2. Conformance: parser against manifest
+
+Compare the dumper's output with `<image>.logical.jsonl`. This answers whether the parser is on par with the original filesystem.
+
+A parser will not match on day one. Record known differences in a checked-in deviations file, per image, each with a reason and, where
+it can be tied to one, the case ID:
+
+```json
+{"image": "ext4-kitchen-4k", "path": "*", "field": "xattrs", "case": "EXT4-XATTR-*", "reason": "extended attributes not exposed"}
+```
+
+- A difference listed in the file passes.
+- A difference not listed fails the test.
+- An entry that no longer matches any difference also fails, so the file can only shrink.
+
+That file is the parity backlog. Do not add an entry to make a failing test pass without first working out what kind of difference it
+is (next section).
+
+For images with two descriptions (unclean, or built by an older driver), the parser declares which view it implements and is compared
+with that one. Ask which, if it has not been decided.
+
+## 3. Triage a difference
+
+Each difference is one of four things. Decide which before touching the deviations file:
+
+| Kind | Sign | Action |
+|---|---|---|
+| Parser bug | Both oracles agree with each other and disagree with the parser | Deviation entry marked as a bug; report it |
+| Parser gap | The parser has no way to expose the field | Deviation entry marked as unsupported |
+| Oracle problem | The oracles disagree, or the manifest value is implausible | Back to `corpus-describe`; no deviation entry |
+| Schema gap | The parser reports something the schema cannot express | Raise it; the schema grows |
+
+Use the physical manifest and the case's notes to explain a parser bug: knowing that the object is, say, a fast symlink with an xattr
+block usually points straight at the faulty assumption. A person confirms before a difference is filed as a parser bug.
+
+## 4. Snapshots: parser against its earlier self
+
+Store the dumper's full output, including anything beyond the manifest, as a snapshot, and require later runs to match. This catches a
+refactor that invents or loses something.
+
+Keep the two kinds apart in what you claim for them. Conformance compares the parser with the truth. A snapshot compares it with its
+earlier self and would faithfully preserve an existing bug. Snapshots are supplementary evidence, never proof of correctness.
+
+## 5. Beyond a full walk
+
+Enumeration plus sequential reads leaves code paths untouched. Also test:
+
+- opening objects directly by path, without listing the parent
+- random-access reads at seeded offsets, across extent boundaries and into holes, checked against the deterministic content function
+- reads at and past end of file, and zero-length reads
+- every name form the manifest gives for an object (long, short, each hardlink)
+- synchronous and asynchronous paths with the same scenarios, where the parser has both
+
+## 6. Coverage, as a gap finder only
+
+Measure the parser's code coverage while running the corpus. A branch no image reaches is dead code or a missing case; report the
+second kind so it goes back to `corpus-discover`. Do not use coverage to remove images: an image the parser ignores today is the one
+that shows a feature it lacks.
+
+## 7. The write path
+
+For a parser that also writes, run the pipeline in reverse:
+
+1. the parser creates an image and writes a known set of objects
+2. the filesystem's own checker validates it in no-change mode
+3. the origin driver mounts a copy and the same walker from `corpus-describe` describes it
+4. compare that description with what the parser was asked to write
+
+Step 2 runs anywhere the format tools are installed. Step 3 needs the origin driver, so make it an optional test that skips cleanly
+when the driver is unavailable.
+
+## 8. Fuzzing seeds
+
+Valid images that exercise every feature are good seeds for a mutation fuzzer. The invariant is safe failure: for any input the parser
+returns or throws an expected exception type, and never hangs, exhausts memory or overflows the stack. With metadata checksums on,
+most mutations are rejected at the first check, so recompute checksums after mutating or seed from images built without them. Prefer
+the micro-images: fuzzers work faster on small inputs.
+
+## What upstream DiscUtils expects of such tests
+
+- tests through the generic APIs and format detection as well as format-specific paths
+- all test target frameworks, not only the newest; check that any snapshot library used supports the oldest one
+- an unconfigured dataset may skip, but a configured dataset with a listed file missing must fail
+- negative tests: truncated, malformed and unsupported images fail cleanly
+- reference images are opened read-only; anything that mutates works on a private copy
+- report which tests actually ran, on which frameworks and platforms, and what was skipped
+
+## Report
+
+Finish with: images tested, differences by kind, the deviations file's length before and after, and any case suggested back to
+`corpus-discover`.

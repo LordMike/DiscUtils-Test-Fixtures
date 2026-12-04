@@ -1,0 +1,137 @@
+# Corpus conventions
+
+Shared by all `corpus-*` skills. `<fs>` is the lowercase filesystem name (`ext4`, `btrfs`, `xfs`, `ntfs`, ...), `<FS>` its uppercase
+form in IDs.
+
+## Contents
+
+1. Repository layout
+2. IDs
+3. The case record
+4. Script contracts (trigger, proof)
+5. Rules that keep agent work honest
+6. Fitting in with the existing dataset
+
+## 1. Repository layout
+
+```
+catalog/<fs>/
+  sources.json            pinned sources the catalog was built from (kernel tag, tools version, doc commit)
+  anchors/                anchor lists extracted by script: one TSV per list (feature-flags.tsv, inode-flags.tsv, ...)
+  anchor-map.tsv          anchor item -> case IDs, or "not-relevant" + reason
+  cases.jsonl             one case record per line, sorted by ID
+  ledger.jsonl            version ledger, one change per line
+  evidence/<CASE-ID>/     scratch recipe, dumps and proof output from proving the case
+  plan.json               image plan (Phase 2)
+  not-covered.md          cases deliberately left out, with reasons
+tools/corpus/<fs>/
+  anchors/                the scripts that extract the anchor lists
+  triggers/<CASE-ID>.sh   how to make the driver produce the case
+  proofs/<CASE-ID>.sh     how to show the case is present in an image
+  recipes/<image>.sh      generated: assembles triggers into one image
+  walker/                 the mounted walker (logical manifest)
+dataset/<fs>/
+  <image>.<ext>           the image (Git LFS)
+  <image>.build.json      build record: recipe, driver and tool versions, format command, SHA-256, manipulations
+  <image>.logical.jsonl   logical manifest, from the mounted walker
+  <image>.physical.jsonl  physical manifest, from the offline dumper
+  <image>.evidence.json   proof result per planned case
+  manifest.json           the provider inventory the existing loader expects (see section 6)
+```
+
+## 2. IDs
+
+- Feature: `<FS>-<FEATURE>`, e.g. `EXT4-EXTENTS`.
+- Case: `<FS>-<FEATURE>-<NNN>`, e.g. `EXT4-EXTENTS-003`. Three digits, allocated in order within the feature.
+- Ledger row: `<FS>-V-<NNN>`.
+
+IDs are permanent. Never renumber, never reuse. A wrong or obsolete case gets `status: retired` and keeps its ID, because plans,
+recipes, manifests and parser deviation lists all point at IDs and may live in other repositories.
+
+To allocate a new ID, take the highest existing number in that feature (including retired ones) and add one.
+
+## 3. The case record
+
+One JSON object per line in `cases.jsonl`:
+
+```json
+{
+  "id": "EXT4-SYMLINK-004",
+  "feature": "EXT4-SYMLINK",
+  "name": "Fast symlink that also owns an external xattr block",
+  "status": "proven",
+  "basis": "observed",
+  "source": [{"kind": "kernel", "ref": "fs/ext4/inode.c: ext4_inode_is_fast_symlink", "at": "v6.12"}],
+  "since": null,
+  "version_signal": "none",
+  "written_by": {"from": null, "to": null, "option": null},
+  "applies_to": ["symlink"],
+  "interacts_with": ["EXT4-SYMLINK-001", "EXT4-XATTR-002"],
+  "requires": ["inode too small to hold the xattr in-inode"],
+  "excludes": [],
+  "trigger": "tools/corpus/ext4/triggers/EXT4-SYMLINK-004.sh",
+  "proof": "tools/corpus/ext4/proofs/EXT4-SYMLINK-004.sh",
+  "logical_effect": "readlink returns the short target; one xattr trusted.big",
+  "notes": "A reader that decides fast-vs-slow from block count == 0 misreads this."
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `status` | `hypothesis` (found, not yet proven), `proven`, `could-not-trigger`, `not-relevant`, `retired`. Anything but `proven` carries a reason in `notes` |
+| `basis` | `specified` (the format documentation says so) or `observed` (seen in driver behaviour or source only) |
+| `source` | Citations a second reader can open: document + section, or file + symbol, each pinned to a version |
+| `since` | Driver or format version that introduced it, when known |
+| `version_signal` | How it is recorded on disk: `version-number`, `flag:compat`, `flag:ro_compat`, `flag:incompat`, `structure-version`, `none` |
+| `written_by` | Range of driver versions that produce it, and the option needed if the latest still can |
+| `applies_to` | Kinds of object the case can sit on. Used by the plan's placement rule; do not create one case per kind |
+| `interacts_with` | Other cases whose on-disk form or reading logic changes in combination. Only for real interactions (a shared field or space) |
+| `requires` / `excludes` | Format options or other cases. These drive the packing in Phase 2 |
+| `logical_effect` | What a correct reader should expose |
+
+## 4. Script contracts
+
+Triggers and proofs are small shell scripts so that both people and agents can run them one at a time, and so that Phase 3 can assemble
+triggers without understanding them.
+
+**Trigger** `triggers/<CASE-ID>.sh`
+
+- Input: `$MNT`, the mount point of a freshly formatted filesystem. Format-time needs are not the trigger's job; they go in `requires`.
+- Writes everything under `$MNT/cases/<CASE-ID>/`. The object that carries the case is named `subject`.
+- Where it makes sense, also writes `control`: the nearest object that does *not* have the case. The proof is tested against it.
+- File content comes from the deterministic content generator (see `corpus-build`), never from host files.
+- Ends with `sync`. Leaves the filesystem mounted.
+
+**Proof** `proofs/<CASE-ID>.sh`
+
+- Input: `$IMG`, the unmounted image, and `$OBJ`, the path of the object inside it (default `/cases/<CASE-ID>/subject`).
+- Uses the offline dumper only (`debugfs`, `dumpe2fs`, `btrfs inspect-internal`, `xfs_db`, ...). It does not mount.
+- Exit 0: the case is present. Exit 1: absent. Exit 2: the proof could not run.
+- Prints the dump lines it relied on, so a reviewer sees why it decided what it did.
+
+A proof must exit 0 on `subject` and 1 on `control`. A proof that passes on both proves nothing.
+
+## 5. Rules that keep agent work honest
+
+Agents make confident mistakes, and an agent asked to confirm something tends to confirm it. These rules stop that from reaching the
+corpus.
+
+- **Write recipes and assertions, never expected values.** Manifest content comes only from the oracle tools. If you find yourself
+  typing a size, hash, timestamp or block number into a manifest, stop: run the tool that reports it.
+- **Coverage is decided by the proof's exit code.** "I created a sparse file, so the sparse case is covered" does not count.
+- **Second reader gets the source, not the conclusion.** When a case is checked by another agent, hand it the citation and ask what the
+  source says. Compare afterwards. Do not ask "is this right?".
+- **Anchor lists come from scripts.** Never retype a flag list from memory; extract it from the pinned source so nothing is skipped.
+- **Clean environment per build.** A scratch image from an earlier attempt is not reused.
+- **Report what happened.** `could-not-trigger` with the attempts attached is a good result. A `proven` status without a passing proof
+  on file is not.
+
+## 6. Fitting in with the existing dataset
+
+This repository already holds NTFS and ReFS datasets built by `tools/lab`, with their own per-image `<stem>.manifest.json` schema and a
+provider inventory `dataset/<provider>/manifest.json` that the DiscUtils test loader reads. Do not change those.
+
+- New sidecars use other suffixes (`.logical.jsonl`, `.physical.jsonl`, `.build.json`, `.evidence.json`) so nothing collides.
+- Image stems must be unique within a provider, and names are stable: a rebuilt image that has already been published gets a new stem.
+- After adding or removing files in a provider folder, regenerate its inventory (`lab-orchestrator manifest --path dataset/<fs>`).
+- Whether the two manifest schemas should merge is an open question in DESIGN.md. Until it is settled, keep both.
