@@ -10,7 +10,20 @@ The catalog's `requires` and `excludes` fields make this a packing problem.
 
 Input: `catalog/<fs>/cases.jsonl` (cases with `status: proven`) and `ledger.jsonl`.
 Output: `catalog/<fs>/plan.json` and `catalog/<fs>/not-covered.md`.
-Layout and IDs: [../_shared/conventions.md](../_shared/conventions.md).
+Layout, IDs and the orchestrator and worker roles: [../_shared/conventions.md](../_shared/conventions.md).
+
+## Workers
+
+You are the orchestrator: you get the budget from the user, dispatch, run the checks and report.
+
+| Step | Unit | Worker writes | Model tier |
+|---|---|---|---|
+| Axes and configurations (steps 1-2) | one worker | `work/plan/configurations.json` | mid |
+| Assignment and placement (steps 3-7) | one worker | `work/plan/plan.json`, `work/plan/not-covered.md` | mid |
+| Constraint check (step 8) | a script, written by a worker once and kept in `tools/corpus/common/` | its report | mid |
+
+Review the check's output and the not-covered list, not the case-by-case assignment. If the check fails, send its report back to the
+assignment worker.
 
 ## Ask for the budget first
 

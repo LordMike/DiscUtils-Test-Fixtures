@@ -10,7 +10,23 @@ version, what each value means, and which changes need cases of their own. Its m
 so that an older one has to be loaded to build an image?
 
 Output: `catalog/<fs>/ledger.jsonl`, plus new `hypothesis` cases in `cases.jsonl`. See
-[../_shared/conventions.md](../_shared/conventions.md) for layout and IDs.
+[../_shared/conventions.md](../_shared/conventions.md) for layout and IDs, and its section 0 for the orchestrator and worker roles.
+
+## Workers
+
+You are the orchestrator: you agree the cut-off version with the user, write briefs, dispatch, merge by script and report. Workers read
+the source and its history.
+
+| Step | Unit | Worker writes | Model tier |
+|---|---|---|---|
+| 1. Signals | one worker for all four kinds of version signal | `work/version/signals.jsonl` | mid |
+| 2. Changes | one worker per adjacent pair of driver versions back to the cut-off | `work/version/<from>-<to>.jsonl` | mid |
+| 3. Decide | one worker per ledger row that needs a test build (step 2 of section 3, or a no-signal change) | the row's decision and its evidence | mid |
+| 4. Cases | one worker per batch of decided rows | `work/version/cases-<batch>.jsonl` | mid |
+
+Start the change workers from `catalog/<fs>/ledger-candidates.jsonl` where discover left one: it lists changes research workers saw
+already. Merge worker files into `ledger.jsonl` and `cases.jsonl` with a script that checks for duplicate IDs and rows without a
+citation.
 
 ## 1. Find where versions are recorded
 

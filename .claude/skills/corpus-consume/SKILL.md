@@ -11,6 +11,21 @@ this repository only supplies images and manifests.
 For DiscUtils, read its `AGENTS.md`, `CONTRIBUTING.md`, `IMPLEMENTATION_GUIDELINES.md` (section 8) and `BUILD.md` first. Its rules on
 test evidence apply to everything below, and the "what upstream expects" list at the end summarises the ones most easily missed.
 
+## Workers
+
+You are the orchestrator; the roles are in this repository's `.claude/skills/_shared/conventions.md`, section 0.
+
+| Unit | Worker does | Model tier |
+|---|---|---|
+| The dumper (section 1) | writes and tests the helper | mid |
+| Conformance tests (section 2) | one worker per filesystem | mid |
+| Triage (section 3) | one worker per image's diff | mid |
+| Beyond a full walk (section 5) | one worker per filesystem | mid |
+| Write path (section 7) | one worker per filesystem | mid |
+
+You keep the deviations file's rules, collect triage results, and put suspected parser bugs to a person. You do not read diffs or
+write tests yourself.
+
 ## 1. One dumper
 
 Write a single test helper that opens an image with the parser, enumerates the filesystem completely, and emits what it finds in the

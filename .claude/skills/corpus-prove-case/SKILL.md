@@ -8,10 +8,20 @@ description: Take one filesystem test case from hypothesis to proven by writing 
 A case in the catalog is a claim: the driver can produce this structure, and here is how to recognise it. This skill tests the claim
 on a real image. It is where most surprises turn up, because drivers have thresholds and defaults that documentation does not mention.
 
-Work on exactly one case per run. Cases are independent, so many runs can go in parallel.
+Read [../_shared/conventions.md](../_shared/conventions.md) for the trigger and proof contracts and the orchestrator and worker roles
+(section 0), and [../_shared/environments.md](../_shared/environments.md) for how to run the driver.
 
-Read [../_shared/conventions.md](../_shared/conventions.md) for the trigger and proof contracts, and
-[../_shared/environments.md](../_shared/environments.md) for how to run the driver.
+## Workers
+
+The loop below is one worker's job: **one worker per case**. Cases are independent, so run them in parallel, up to the limit in the
+conventions.
+
+When this skill is loaded to prove many cases, you are the orchestrator. Select the `hypothesis` cases, write one brief per case (the
+case record, its citation, the pinned versions, the environment to use, the attempt limit), and dispatch. Each worker writes its
+scripts, its evidence folder and `work/prove/<CASE-ID>.json` with the outcome; a script merges the outcomes into `cases.jsonl`. You do
+not write triggers or proofs, build scratch images or read dumps yourself.
+
+A worker that is given one case runs the loop directly.
 
 ## The loop
 

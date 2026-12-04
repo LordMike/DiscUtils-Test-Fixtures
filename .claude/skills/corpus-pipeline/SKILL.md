@@ -10,6 +10,10 @@ come and what to do next. It does no building itself.
 
 Read [DESIGN.md](../../../DESIGN.md) if you have not, and [../_shared/conventions.md](../_shared/conventions.md) for the file layout.
 
+Every phase skill runs as an orchestrator with workers (conventions section 0). When you hand over to one, the session that loads it
+becomes the orchestrator: it coordinates, and subagents do the reading, scripting and building. Say so when you name the next skill,
+so the session starts in that mode instead of doing the first steps itself.
+
 ## Work out the state
 
 For the filesystem in question, check which artefacts exist and how complete they are:

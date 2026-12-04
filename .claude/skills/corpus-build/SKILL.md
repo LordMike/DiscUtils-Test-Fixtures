@@ -15,6 +15,15 @@ Read [../_shared/conventions.md](../_shared/conventions.md) and [../_shared/envi
 For NTFS and ReFS, this repository already has generators and an orchestrator in `tools/lab`. Extend those; do not build a second
 mechanism beside them.
 
+## Workers
+
+You are the orchestrator (see conventions section 0). **One worker per image** runs sections 1 to 6 for that image: it generates the
+recipe, runs it in a clean environment, writes the build record, and returns the image's hash and size. A shared piece of tooling that
+does not exist yet, such as the deterministic content generator, is its own unit and is done before the image workers start.
+
+Images are independent, so run them in parallel, but no more at once than the build hosts can take. You check each worker's result by
+its build record, then hand the image to `corpus-describe`. You do not run recipes or inspect images yourself.
+
 ## 1. Generate the recipe
 
 For each image in the plan, generate `tools/corpus/<fs>/recipes/<image>.sh`. It:

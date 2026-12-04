@@ -13,8 +13,22 @@ Input: `dataset/<fs>/<image>.<ext>`, its build record, the plan and the proofs.
 Output: `<image>.logical.jsonl`, `<image>.physical.jsonl`, `<image>.evidence.json`.
 Read [../_shared/conventions.md](../_shared/conventions.md) and [../_shared/environments.md](../_shared/environments.md).
 
-**You never write manifest content yourself.** Every value in a manifest comes from a tool's output. Your work is to run the oracles,
+**No agent writes manifest content by hand.** Every value in a manifest comes from a tool's output. The work is to run the oracles,
 write the code that transforms their output, and investigate disagreements. A hand-typed size or hash defeats the purpose.
+
+## Workers
+
+You are the orchestrator (see conventions section 0).
+
+| Unit | Worker writes | When |
+|---|---|---|
+| Mounted walker for the filesystem | `tools/corpus/<fs>/walker/` | once per filesystem, before any image |
+| Physical dumper transform | `tools/corpus/<fs>/physical/` | once per filesystem |
+| Describe one image (sections 1 to 7) | the image's manifests and evidence | one worker per image, in parallel |
+| Investigate one oracle disagreement | a note in the manifest, or a fix to a tool | one worker per disagreement |
+
+You read each image worker's summary: evidence figure, disagreements, checker verdict, hash check. A disagreement goes to its own
+worker; a case not proven goes back to `corpus-build`.
 
 ## 1. Protect the image
 
