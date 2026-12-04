@@ -26,6 +26,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-017 | corpus-discover (step 1 paths, coverage rule) | "Pin broadly" plus "read every file" makes coverage expensive | applied (95cd98f) |
 | SI-018 | conventions (case record), lint | `requires`/`excludes` written as free text, so Phase 2 cannot pack by script | applied (9cd6256) |
 | SI-019 | conventions (layout, section 0), all skills | Phase 1 leaves ~150 files: work files and briefs mixed with the output | open (follow-up) |
+| SI-020 | corpus-discover (step 6a) | No rule for test suites: nearly all e2fsprogs test directories go to full reading | open |
 
 ---
 
@@ -496,3 +497,22 @@ them adds noise for no reuse. Briefs are either generic (and belong in the skill
 - Worker briefs and outputs go to an untracked work folder (for example `.corpus-work/<fs>/`, git-ignored). Generic brief text
   that every run repeats moves into the skills as templates.
 - A "Done means" check that `catalog/<fs>/` holds only the listed files.
+
+## SI-020: No rule for test suites: nearly all e2fsprogs test directories go to full reading
+
+**Skill:** corpus-discover (step 6a triage), conventions section 5
+**Run:** ext4 phase 1 redo, 5 December 2026
+
+**Observed.** The triage of the e2fsprogs test suite (one of three parts, 122 test directories) kept 116 for reading and set aside 6.
+Most e2fsprogs tests are a small, often deliberately corrupted image plus the expected e2fsck output. The triage brief had no rule
+for them, so "unsure means read" kept nearly all.
+
+**Why it matters.** The corpus is origin-built: it covers forms the driver writes, not hand-damaged images. A corruption test
+tells us what e2fsck repairs, which is mostly outside Phase 1. But some tests are the only record of a rare state or an old form
+(images made by old kernels, interrupted resize, odd feature combinations), so setting them all aside would lose leads.
+
+**Proposed change.** Decide per filesystem how test suites count, and state it in the triage brief. A default: a test directory is
+read only for its name and description (`name` file, script header), not its image or expected output. A test that describes a form
+the driver writes, a state, or an old-version image is a lead and gets a case, or a past-form case citing the test. Corruption-only
+tests are set aside together as "repair scenario, not an origin-built form". This needs the user's view on whether repair
+scenarios are in scope at all.
