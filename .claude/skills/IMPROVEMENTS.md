@@ -41,6 +41,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-032 | corpus-version-survey (steps 1, 3) | Stable back-ports and point releases between checkpoints are out of view | decided, not applied |
 | SI-033 | conventions (layout), all skills | Which scripts are kept, and they must run on another machine | decided, not applied |
 | SI-034 | conventions section 5, all skills, lint | Gaps pass silently: guesses, empty fields and "not found" look like results | decided, not applied |
+| SI-035 | conventions section 0 and 5, every skill's steps and Done means | No required review: second-reader checks were improvised by the session | decided, not applied (threshold open) |
 
 ---
 
@@ -926,4 +927,33 @@ could not do. The hedge lint only covers wording; it does not cover data that is
 - **Lint grows with it:** required fields may not be null (SI-028 makes `written_by` required); `incomplete` is a status the
   `--proved` and Phase 1 Done checks count; a negative claim without `searched` is an error.
 - **Done means** in every skill states the counts: records found, checked-absent, incomplete (must be 0 or raised as questions).
+
+## SI-035: No required review: second-reader checks were improvised by the session
+
+**Skill:** conventions sections 0 (workers) and 5 (evidence), every skill's steps and "Done means"
+**Run:** ext4 Phase 1, check rounds 1 and 2, 5 December 2026
+
+**Observed.** The skills ask for citations but not for anyone to check them. The ext4 session added check rounds on its own:
+- round 1 found 5 wrong citations in 472 (state and directory areas);
+- round 2 read 551 citations and found none invented, but found wrong dates, a wrong function name, and claims that said more or
+  less than the cited code.
+Invented sources are rare by now; the usual mistake is a real citation with a slightly wrong claim on it. Only an independent reader
+catches that.
+
+**Why it matters.** SI-034: nobody can check the corpus by hand. Review has to be part of every step, with a measured error rate,
+not something a session may or may not think of.
+
+**Decision (user, 5 December 2026).** Review rounds with fresh agents are part of the skills, using small models (Haiku).
+- **Mechanical checks first, on every record (scripts, no model):** the citation's file exists at the tag and contains the quoted
+  text near the cited line; `since` recomputed by `git log -S` and `git describe --contains` matches; extractor counts match an
+  independent count. A citation carries a short `quote` for this.
+- **Review round after every worker step that writes records** (discover areas, version-survey checkpoints and decisions,
+  invariants lists, and Phase 2 outcomes): a fresh Haiku agent per batch receives only the record and the cited source text,
+  never the worker's notes or reasoning, and answers per claim: `agrees`, `disagrees` (what the source says instead), or
+  `cannot tell` (what is missing). Small batches (about 20 claims) so the agent reads each source.
+- **Disagreements are settled by a mid-tier model** (Sonnet), which reads both sides and the source, and either corrects the
+  record or overrules the reviewer. A Haiku verdict alone never changes a record. `cannot tell` counts as incomplete (SI-034).
+- **Each round reports its error rate** per area and per worker, and the round's counts go in the Done means.
+- **Open: the redo threshold.** Proposed: above 2% confirmed errors in a worker's batch, the whole batch is redone by a fresh
+  worker, because the same worker likely made the same mistake elsewhere. The user has not set the number.
 
