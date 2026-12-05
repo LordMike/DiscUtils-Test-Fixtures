@@ -42,7 +42,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-033 | conventions (layout), all skills | Which scripts are kept, and they must run on another machine | applied (9cd257d) |
 | SI-034 | conventions section 5, all skills, lint | Gaps pass silently: guesses, empty fields and "not found" look like results | applied (9cd257d) |
 | SI-035 | conventions section 0 and 5, every skill's steps and Done means | No required review: second-reader checks were improvised by the session | applied (9cd257d) |
-| SI-036 | conventions section 0, corpus-pipeline | Model split not explicit: orchestrator model unnamed, dispatches could inherit Opus | applied (PENDING) |
+| SI-036 | conventions section 0, corpus-pipeline | Model split not explicit: orchestrator model unnamed, dispatches could inherit Opus | applied (69f2da6) |
 
 ---
 
