@@ -30,7 +30,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-021 | new skill corpus-invariants, conventions, DESIGN | No place for failure cases (corrupt volumes, strict vs lenient) | applied (5ce91e4) |
 | SI-022 | corpus-discover (step 2), corpus-invariants (step 1), conventions section 5 | Whole-tree libclang scan never finishes; worker fills in guessed names | open |
 | SI-023 | corpus-version-survey (steps 2-3) | Every `since` counted as a change point, so checkpoints approach one release each | applied (11337a0) |
-| SI-024 | corpus-invariants (strict and lenient) | Class rule does not cover checks that only fire on write paths | open |
+| SI-024 | corpus-invariants (strict and lenient) | Class rule does not cover checks that only fire on write paths | decided, not applied (replaced by recording behaviour) |
 | SI-025 | _shared/conventions (section 0, workers) | A worker cleared the shared output folder other workers write to | open |
 | SI-026 | conventions (`since`, `written_by`), corpus-discover | No definition of a "writer", so `since` means different things in different cases | decided, not applied |
 | SI-027 | conventions (status), corpus-discover, corpus-invariants | No rule for where a form goes: feature case, invariant, or retired | decided, not applied |
@@ -631,6 +631,21 @@ applied to reading. Update the record example and the table.
 - **What counts as data loss:** e2fsck dropping orphan entries is counted as no loss (lenient); dropping quota limits as loss (strict).
 The `read`/`write` split above would settle the first two. The other two need a sentence each in the skill. These are report
 questions 17 to 21, 31 and 32.
+
+**Decision (user, 5 December 2026).** Strict and lenient are a reader's policy, and they mean different things for a recovery reader
+(read as much as possible; the user's SQLite reader) and for a driver that aims to behave like the official one (DiscUtils). The
+corpus does not choose. The proposed read/write split is dropped too.
+
+Each invariant records, as cited facts, what the official programs do (SI-026):
+- **Kernel action:** refuses the mount; mounts read-only only; mounts, then fails on access to the object (`EIO`, `EFSCORRUPTED`);
+  remounts read-only on meeting it; logs and carries on; does not notice. Read and write paths separately where they differ (a
+  check made only on allocate, free or lazy init).
+- **Mount settings it depends on**, such as `errors=continue` against `errors=remount-ro`.
+- **Checker action:** fixes it without loss; fixes it and discards data; reports only; aborts.
+
+The `expected` strict/lenient field and the class table in corpus-invariants go. A consumer derives its own policy from these facts
+later (for DiscUtils, a driver mode that follows the kernel column). The session's 16 "class readings" and report questions 17 to
+21, 31 and 32 become moot; the facts behind them are kept.
 
 ## SI-025: A worker cleared the shared output folder other workers write to
 
