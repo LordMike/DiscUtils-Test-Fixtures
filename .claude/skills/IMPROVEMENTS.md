@@ -41,7 +41,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-032 | corpus-version-survey (steps 1, 3) | Stable back-ports and point releases between checkpoints are out of view | decided, not applied |
 | SI-033 | conventions (layout), all skills | Which scripts are kept, and they must run on another machine | decided, not applied |
 | SI-034 | conventions section 5, all skills, lint | Gaps pass silently: guesses, empty fields and "not found" look like results | decided, not applied |
-| SI-035 | conventions section 0 and 5, every skill's steps and Done means | No required review: second-reader checks were improvised by the session | decided, not applied (threshold open) |
+| SI-035 | conventions section 0 and 5, every skill's steps and Done means | No required review: second-reader checks were improvised by the session | decided, not applied |
 
 ---
 
@@ -954,6 +954,12 @@ not something a session may or may not think of.
 - **Disagreements are settled by a mid-tier model** (Sonnet), which reads both sides and the source, and either corrects the
   record or overrules the reviewer. A Haiku verdict alone never changes a record. `cannot tell` counts as incomplete (SI-034).
 - **Each round reports its error rate** per area and per worker, and the round's counts go in the Done means.
-- **Open: the redo threshold.** Proposed: above 2% confirmed errors in a worker's batch, the whole batch is redone by a fresh
-  worker, because the same worker likely made the same mistake elsewhere. The user has not set the number.
+- **Redo threshold (user):** 1% of a worker's claims, counting confirmed errors (after the Sonnet step).
+  - At or below 1%: fix the flagged records only.
+  - Above 1%: a fresh worker redoes the whole unit from the brief, without seeing the first output. A script diffs the two
+    versions claim by claim. Claims that agree stand. Claims that differ go to the Sonnet step with both versions and the source.
+  - The diff is the measurement: if the redo matches the corrected first version, the first worker's errors were isolated and
+    the unit is done. If the redo differs widely, the brief or the step is at fault; that is reported as a skill issue, not
+    retried again.
+  - Each round records which path it took and the agreement rate, so error rates per step can be compared across runs.
 
