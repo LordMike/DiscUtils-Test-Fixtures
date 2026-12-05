@@ -30,6 +30,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-021 | new skill corpus-invariants, conventions, DESIGN | No place for failure cases (corrupt volumes, strict vs lenient) | applied (5ce91e4) |
 | SI-022 | corpus-discover (step 2), corpus-invariants (step 1), conventions section 5 | Whole-tree libclang scan never finishes; worker fills in guessed names | open |
 | SI-023 | corpus-version-survey (steps 2-3) | Every `since` counted as a change point, so checkpoints approach one release each | applied (11337a0) |
+| SI-024 | corpus-invariants (strict and lenient) | Class rule does not cover checks that only fire on write paths | open |
 
 ---
 
@@ -588,3 +589,21 @@ warning sign.
 
 **Validated (ext4).** Rerun under the new rule on the current catalog: 34 change points and 4 checkpoint releases to read (plus the
 cut-off), against 66 change points and 48 releases before. Excluding plain `since` values removed 139 cases from the change points.
+
+## SI-024: Class rule does not cover checks that only fire on write paths
+
+**Skill:** corpus-invariants ("Strict and lenient")
+**Run:** ext4 invariants, GROUPS area, 5 December 2026
+
+**Observed.** The GROUPS worker left a dozen rules with no settled class (GROUPS-013, -014, -020, -022, -024, -025, -033 to -037). For
+some, the kernel reports the error only on the allocate, free or lazy-init paths, never while reading. For others, only e2fsck
+notices. The skill's table classes by "the driver refuses it" against "tolerates it", which has no answer for a check the driver
+makes only when it writes.
+
+**Why it matters.** A reader that only reads never reaches those paths, so treating such a rule as strict makes it reject volumes
+the reference driver mounts and reads happily. A reader that also writes (DiscUtils does) must not allocate from a corrupt bitmap.
+
+**Proposed change.** Class per access mode: `expected` gets `read` and `write` sides, each with strict and lenient. A check the
+kernel makes only on write paths is lenient for reading (tolerate and report) and strict for writing (refuse to write, or refuse
+read-write mount). A rule only e2fsck notices follows the existing rule (fix without loss: lenient; fix discards data: strict),
+applied to reading. Update the record example and the table.
