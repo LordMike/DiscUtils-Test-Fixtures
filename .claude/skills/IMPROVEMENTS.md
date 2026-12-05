@@ -25,7 +25,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-016 | environments, corpus-discover (step 2) | Tool prerequisites unlisted; orchestrator installs them itself | open |
 | SI-017 | corpus-discover (step 1 paths, coverage rule) | "Pin broadly" plus "read every file" makes coverage expensive | applied (95cd98f) |
 | SI-018 | conventions (case record), lint | `requires`/`excludes` written as free text, so Phase 2 cannot pack by script | applied (9cd6256) |
-| SI-019 | conventions (layout, section 0), all skills | Phase 1 leaves ~150 files: work files and briefs mixed with the output | open (follow-up) |
+| SI-019 | conventions (layout, section 0), all skills | Phase 1 leaves ~150 files: work files and briefs mixed with the output | decided, not applied |
 | SI-020 | corpus-discover (step 6a) | No rule for test suites: nearly all e2fsprogs test directories go to full reading | applied (5ce91e4), via SI-021 |
 | SI-021 | new skill corpus-invariants, conventions, DESIGN | No place for failure cases (corrupt volumes, strict vs lenient) | applied (5ce91e4) |
 | SI-022 | corpus-discover (step 2), corpus-invariants (step 1), conventions section 5 | Whole-tree libclang scan never finishes; worker fills in guessed names | open |
@@ -518,6 +518,19 @@ them adds noise for no reuse. Briefs are either generic (and belong in the skill
 lines, with 32 questions in section 8 and four appendices. It is a complete record, but not a document a person reads in one sitting.
 The questions a person must answer are buried in it. Proposed addition: Phase 1 ends with a short summary (counts, drivers needed)
 and a separate `questions.md` with one line per decision, each linking to the detail; the long report stays as reference.
+
+**Decision (user, 5 December 2026).** The committed output must hold the test cases and their details, enough for two uses:
+building images and writing parser tests from them, and finding out later whether a given feature of the official driver is
+covered by a case. Everything else is working material.
+- **Committed in `catalog/<fs>/`:** `sources.json`, `anchors/*.tsv`, `anchor-map.tsv` (driver feature to case: the coverage
+  lookup), `cases.jsonl`, `invariants.jsonl`, `ledger.jsonl`, `checkpoints.json`, `sources-skipped.tsv`, a short `summary.md`
+  (counts, drivers needed) and `questions.md` (one line per open decision, linking to its detail). Text only.
+- **Committed in `tools/corpus/<fs>/` and `tools/corpus/common/`:** the scripts a rerun needs (fetch, extractors, merge, checks).
+  One-off helpers are not kept.
+- **Not committed:** worker briefs, worker outputs, logs and the long report, in a git-ignored `.corpus-work/<fs>/` in the
+  repository. The long report is regenerated from the committed files by script when wanted. Brief text that every run repeats
+  becomes a template in the skills.
+- "Done means" gains a check that `catalog/<fs>/` holds only the listed files.
 
 ## SI-020: No rule for test suites: nearly all e2fsprogs test directories go to full reading
 
