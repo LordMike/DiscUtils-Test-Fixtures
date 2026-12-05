@@ -1,0 +1,10 @@
+repo	path	decision	reason
+linux	fs/unicode/.gitignore	skip	VCS ignore list naming the generated mkutf8data and utf8data.c outputs; no format content
+linux	fs/unicode/Kconfig	skip	build configuration: declares UNICODE and UNICODE_NORMALIZATION_KUNIT_TEST and their help text; no on-disk structure or format content
+linux	fs/unicode/Makefile	skip	build glue: object lists, REGENERATE_UTF8DATA rule and copy rule only; no format content
+linux	fs/unicode/mkutf8data.c	read	generator for utf8data.c from the UCD text files (CaseFolding, NormalizationTest, UnicodeData, DerivedCombiningClass and others); defines the casefold and normalization tables that determine the bytes hashed for casefolded directory names
+linux	fs/unicode/utf8-norm.c	read	UTF-8 normalization and casefold lookup (utf8nlen, utf8ncursor, utf8byte, utf8lookup) that produces the folded byte sequence used for casefolded names, hence the htree hash input
+linux	fs/unicode/utf8data.c_shipped	read	generated casefold and normalization data table shipped as utf8data.c; the table contents determine folded names, so it must be read
+linux	fs/unicode/utf8n.h	read	header defining struct utf8cursor, utf8 normalization enum and the utf8nlen and utf8version_is_supported interface used by utf8-norm.c and the data table
+linux	fs/unicode/tests/.kunitconfig	skip	KUnit harness config enabling test options; test harness, no format content
+linux	fs/unicode/tests/utf8_kunit.c	skip	KUnit test code for normalization and casefold vectors; test code that exercises the library and defines no on-disk structure

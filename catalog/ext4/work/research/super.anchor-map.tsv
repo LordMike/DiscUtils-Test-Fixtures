@@ -1,0 +1,260 @@
+item	list	cases	reason
+EXT2_FEATURE_COMPAT_DIR_PREALLOC	feature-flags	EXT4-FEATURES-006	
+EXT2_FEATURE_COMPAT_EXCLUDE_BITMAP	feature-flags	EXT4-FEATURES-007	
+EXT2_FEATURE_COMPAT_IMAGIC_INODES	feature-flags	EXT4-FEATURES-006	
+EXT2_FEATURE_COMPAT_LAZY_BG	feature-flags	EXT4-FEATURES-007	
+EXT2_FEATURE_COMPAT_SUPP	feature-flags	EXT4-FEATURES-003	ext2-era list of supported compat features (0): unknown compat bit handling
+EXT2_FEATURE_INCOMPAT_COMPRESSION	feature-flags	EXT4-FEATURES-012	
+EXT4_FEATURE_COMPAT_DIR_PREALLOC	feature-flags	EXT4-FEATURES-006	
+EXT4_FEATURE_COMPAT_IMAGIC_INODES	feature-flags	EXT4-FEATURES-006	
+EXT4_FEATURE_COMPAT_STABLE_INODES	feature-flags	EXT4-FEATURES-014	
+EXT4_FEATURE_INCOMPAT_64BIT	feature-flags	EXT4-SUPER-059,EXT4-SUPER-060,EXT4-SUPER-061,EXT4-SUPER-062	superblock hi/lo split; group descriptor size is the layout area's
+EXT4_FEATURE_INCOMPAT_COMPRESSION	feature-flags	EXT4-FEATURES-012	
+EXT4_FEATURE_INCOMPAT_CSUM_SEED	feature-flags	EXT4-FEATURES-015,EXT4-FEATURES-016	csum_seed feature; checksum area owns the checksum algorithm
+EXT4_FEATURE_INCOMPAT_DIRDATA	feature-flags	EXT4-FEATURES-013	
+EXT4_FEATURE_INCOMPAT_MMP	feature-flags	EXT4-MMP-001,EXT4-MMP-002,EXT4-MMP-003,EXT4-MMP-004,EXT4-MMP-005,EXT4-MMP-006,EXT4-MMP-009,EXT4-MMP-010,EXT4-MMP-011,EXT4-MMP-012	
+EXT4_FEATURE_RO_COMPAT_BTREE_DIR	feature-flags	EXT4-FEATURES-008	
+EXT4_FEATURE_RO_COMPAT_HAS_SNAPSHOT	feature-flags	EXT4-FEATURES-009	
+EXT4_FEATURE_RO_COMPAT_READONLY	feature-flags	EXT4-FEATURES-011	
+EXT4_FEATURE_RO_COMPAT_REPLICA	feature-flags	EXT4-FEATURES-009	
+EXT4_FEATURE_RO_COMPAT_SHARED_BLOCKS	feature-flags	EXT4-FEATURES-010	
+e2p:64bit	feature-flags	EXT4-SUPER-059,EXT4-SUPER-060,EXT4-SUPER-061,EXT4-SUPER-062	superblock hi/lo split; group descriptor size is the layout area's
+e2p:compression	feature-flags	EXT4-FEATURES-012	
+e2p:dir_prealloc	feature-flags	EXT4-FEATURES-006	
+e2p:dirdata	feature-flags	EXT4-FEATURES-013	
+e2p:imagic_inodes	feature-flags	EXT4-FEATURES-006	
+e2p:lazy_bg	feature-flags	EXT4-FEATURES-007	
+e2p:metadata_csum_seed	feature-flags	EXT4-FEATURES-015,EXT4-FEATURES-016	csum_seed feature; checksum area owns the checksum algorithm
+e2p:mmp	feature-flags	EXT4-MMP-001,EXT4-MMP-002,EXT4-MMP-003,EXT4-MMP-004,EXT4-MMP-005,EXT4-MMP-006,EXT4-MMP-009,EXT4-MMP-010,EXT4-MMP-011,EXT4-MMP-012	
+e2p:read-only	feature-flags	EXT4-FEATURES-011	
+e2p:replica	feature-flags	EXT4-FEATURES-009	
+e2p:shared_blocks	feature-flags	EXT4-FEATURES-010	
+e2p:snapshot_bitmap	feature-flags	EXT4-FEATURES-007	
+e2p:stable_inodes	feature-flags	EXT4-FEATURES-014	
+DX_HASH_LAST	enum-values	EXT4-SUPER-026	upper bound check on s_def_hash_version
+DX_HASH_SIPHASH	enum-values	EXT4-SUPER-026	invalid as s_def_hash_version; per-directory use is the htree area's
+EXT2_FLAGS_SIGNED_HASH	enum-values	EXT4-SUPER-019,EXT4-SUPER-021,EXT4-SUPER-022	
+EXT2_FLAGS_TEST_FILESYS	enum-values	EXT4-SUPER-023	
+EXT2_FLAGS_UNSIGNED_HASH	enum-values	EXT4-SUPER-020,EXT4-SUPER-021,EXT4-SUPER-022	
+EXT4_DEFM_ACL	enum-values	EXT4-SUPER-027	
+EXT4_DEFM_BLOCK_VALIDITY	enum-values	EXT4-SUPER-030	
+EXT4_DEFM_BSDGROUPS	enum-values	EXT4-SUPER-030	
+EXT4_DEFM_DEBUG	enum-values	EXT4-SUPER-030	
+EXT4_DEFM_DISCARD	enum-values	EXT4-SUPER-030	
+EXT4_DEFM_JMODE	enum-values	EXT4-SUPER-029	
+EXT4_DEFM_JMODE_DATA	enum-values	EXT4-SUPER-029	
+EXT4_DEFM_JMODE_ORDERED	enum-values	EXT4-SUPER-029	
+EXT4_DEFM_JMODE_WBACK	enum-values	EXT4-SUPER-029	
+EXT4_DEFM_NOBARRIER	enum-values	EXT4-SUPER-030	
+EXT4_DEFM_NODELALLOC	enum-values	EXT4-SUPER-030	
+EXT4_DEFM_UID16	enum-values	EXT4-SUPER-030	
+EXT4_DEFM_XATTR_USER	enum-values	EXT4-SUPER-027	
+EXT4_DYNAMIC_REV	enum-values	EXT4-SUPER-002	
+EXT4_ERRORS_CONTINUE	enum-values	EXT4-SUPER-015	
+EXT4_ERRORS_DEFAULT	enum-values	EXT4-SUPER-015	alias for continue
+EXT4_ERRORS_PANIC	enum-values	EXT4-SUPER-017	
+EXT4_ERRORS_RO	enum-values	EXT4-SUPER-016	
+EXT4_ERROR_FS	enum-values	EXT4-SUPER-014	
+EXT4_ERR_EBUSY	enum-values	EXT4-SUPER-052	
+EXT4_ERR_EEXIST	enum-values	EXT4-SUPER-052	
+EXT4_ERR_EFAULT	enum-values	EXT4-SUPER-052	
+EXT4_ERR_EFBIG	enum-values	EXT4-SUPER-052	
+EXT4_ERR_EFSBADCRC	enum-values	EXT4-SUPER-052	
+EXT4_ERR_EFSCORRUPTED	enum-values	EXT4-SUPER-052	
+EXT4_ERR_EIO	enum-values	EXT4-SUPER-052	
+EXT4_ERR_ENOKEY	enum-values	EXT4-SUPER-052	
+EXT4_ERR_ENOMEM	enum-values	EXT4-SUPER-052	
+EXT4_ERR_ENOSPC	enum-values	EXT4-SUPER-052	
+EXT4_ERR_ENOTDIR	enum-values	EXT4-SUPER-052	
+EXT4_ERR_ENOTEMPTY	enum-values	EXT4-SUPER-052	
+EXT4_ERR_EOVERFLOW	enum-values	EXT4-SUPER-052	
+EXT4_ERR_ERANGE	enum-values	EXT4-SUPER-052	
+EXT4_ERR_EROFS	enum-values	EXT4-SUPER-052	
+EXT4_ERR_ESHUTDOWN	enum-values	EXT4-SUPER-052	
+EXT4_ERR_UNKNOWN	enum-values	EXT4-SUPER-052	
+EXT4_FC_REPLAY	enum-values	not-relevant	in-memory only: masked out of s_state at load (s_mount_state & ~EXT4_FC_REPLAY)
+EXT4_GOOD_OLD_REV	enum-values	EXT4-SUPER-003,EXT4-SUPER-004	
+EXT4_MMP_CHECK_MULT	enum-values	EXT4-MMP-006	kernel wait/check interval is a multiple of the update interval; no separate on-disk form
+EXT4_MMP_MAGIC	enum-values	EXT4-MMP-001,EXT4-MMP-010	
+EXT4_MMP_MAX_CHECK_INTERVAL	enum-values	EXT4-MMP-008	
+EXT4_MMP_MIN_CHECK_INTERVAL	enum-values	EXT4-MMP-007	
+EXT4_MMP_SEQ_CLEAN	enum-values	EXT4-MMP-001	
+EXT4_MMP_SEQ_FSCK	enum-values	EXT4-MMP-003	
+EXT4_MMP_SEQ_MAX	enum-values	EXT4-MMP-002,EXT4-MMP-004,EXT4-MMP-005	
+EXT4_ORPHAN_FS	enum-values	not-relevant	in-memory only: set in s_mount_state during orphan cleanup, never persisted by Linux; e2fsprogs only defines it
+EXT4_OS_FREEBSD	enum-values	EXT4-SUPER-011	
+EXT4_OS_HURD	enum-values	EXT4-SUPER-010	
+EXT4_OS_LINUX	enum-values	EXT4-SUPER-009	
+EXT4_OS_LITES	enum-values	EXT4-SUPER-011	
+EXT4_OS_MASIX	enum-values	EXT4-SUPER-011	
+EXT4_VALID_FS	enum-values	EXT4-SUPER-012,EXT4-SUPER-013	
+ext4_super_block.s_algorithm_usage_bitmap	struct-fields	EXT4-SUPER-076	never used by Linux or e2fsprogs; compression was never implemented
+ext4_super_block.s_backup_bgs	struct-fields		see-area:layout
+ext4_super_block.s_block_group_nr	struct-fields	EXT4-SUPER-073,EXT4-SUPER-075	
+ext4_super_block.s_blocks_count_hi	struct-fields	EXT4-SUPER-059,EXT4-SUPER-060,EXT4-SUPER-061	
+ext4_super_block.s_blocks_count_lo	struct-fields	EXT4-SUPER-059,EXT4-SUPER-060,EXT4-SUPER-061	lo half of the 64bit split; geometry see-area:layout
+ext4_super_block.s_blocks_per_group	struct-fields		see-area:layout
+ext4_super_block.s_checkinterval	struct-fields	EXT4-SUPER-043	
+ext4_super_block.s_checksum	struct-fields		see-area:integrity (backup copies carry their own, see EXT4-SUPER-073)
+ext4_super_block.s_checksum_seed	struct-fields	EXT4-FEATURES-015,EXT4-FEATURES-016	
+ext4_super_block.s_checksum_type	struct-fields		see-area:integrity
+ext4_super_block.s_clusters_per_group	struct-fields		see-area:layout
+ext4_super_block.s_creator_os	struct-fields	EXT4-SUPER-009,EXT4-SUPER-010,EXT4-SUPER-011	
+ext4_super_block.s_def_hash_version	struct-fields	EXT4-SUPER-024,EXT4-SUPER-026	per-directory hash versions see-area:dir
+ext4_super_block.s_def_resgid	struct-fields	EXT4-SUPER-064,EXT4-SUPER-065	
+ext4_super_block.s_def_resgid_hi	struct-fields	EXT4-SUPER-065	
+ext4_super_block.s_def_resuid	struct-fields	EXT4-SUPER-064,EXT4-SUPER-065	
+ext4_super_block.s_def_resuid_hi	struct-fields	EXT4-SUPER-065	
+ext4_super_block.s_default_mount_opts	struct-fields	EXT4-SUPER-027,EXT4-SUPER-028,EXT4-SUPER-029,EXT4-SUPER-030	
+ext4_super_block.s_desc_size	struct-fields	EXT4-SUPER-059,EXT4-SUPER-060	descriptor size forms see-area:layout
+ext4_super_block.s_encoding	struct-fields		see-area:crypt
+ext4_super_block.s_encoding_flags	struct-fields		see-area:crypt
+ext4_super_block.s_encrypt_algos	struct-fields		see-area:crypt
+ext4_super_block.s_encrypt_pw_salt	struct-fields		see-area:crypt
+ext4_super_block.s_encryption_level	struct-fields		see-area:crypt
+ext4_super_block.s_error_count	struct-fields	EXT4-SUPER-049,EXT4-SUPER-050,EXT4-SUPER-051	
+ext4_super_block.s_errors	struct-fields	EXT4-SUPER-015,EXT4-SUPER-016,EXT4-SUPER-017,EXT4-SUPER-018	
+ext4_super_block.s_feature_compat	struct-fields	EXT4-FEATURES-001,EXT4-FEATURES-002,EXT4-FEATURES-003,EXT4-FEATURES-006,EXT4-FEATURES-007,EXT4-FEATURES-014	individual compat flags owned by the area of the feature
+ext4_super_block.s_feature_incompat	struct-fields	EXT4-FEATURES-001,EXT4-FEATURES-002,EXT4-FEATURES-005,EXT4-FEATURES-012,EXT4-FEATURES-013,EXT4-FEATURES-015,EXT4-FEATURES-016	individual incompat flags owned by the area of the feature
+ext4_super_block.s_feature_ro_compat	struct-fields	EXT4-FEATURES-004,EXT4-FEATURES-008,EXT4-FEATURES-009,EXT4-FEATURES-010,EXT4-FEATURES-011,EXT4-FEATURES-017	individual ro_compat flags owned by the area of the feature
+ext4_super_block.s_first_data_block	struct-fields		see-area:layout
+ext4_super_block.s_first_error_block	struct-fields	EXT4-SUPER-050	
+ext4_super_block.s_first_error_errcode	struct-fields	EXT4-SUPER-052	
+ext4_super_block.s_first_error_func	struct-fields	EXT4-SUPER-050,EXT4-SUPER-053	
+ext4_super_block.s_first_error_ino	struct-fields	EXT4-SUPER-050	
+ext4_super_block.s_first_error_line	struct-fields	EXT4-SUPER-050	
+ext4_super_block.s_first_error_time	struct-fields	EXT4-SUPER-050,EXT4-SUPER-051	
+ext4_super_block.s_first_error_time_hi	struct-fields	EXT4-SUPER-045	
+ext4_super_block.s_first_ino	struct-fields	EXT4-SUPER-002,EXT4-SUPER-003,EXT4-SUPER-004,EXT4-SUPER-005,EXT4-SUPER-006	special inode numbering see-area:layout
+ext4_super_block.s_first_meta_bg	struct-fields	EXT4-SUPER-056,EXT4-SUPER-057,EXT4-SUPER-058	descriptor placement see-area:layout
+ext4_super_block.s_flags	struct-fields	EXT4-SUPER-019,EXT4-SUPER-020,EXT4-SUPER-021,EXT4-SUPER-022,EXT4-SUPER-023	
+ext4_super_block.s_free_blocks_count_hi	struct-fields	EXT4-SUPER-059,EXT4-SUPER-062	
+ext4_super_block.s_free_blocks_count_lo	struct-fields	EXT4-SUPER-062,EXT4-SUPER-066	
+ext4_super_block.s_free_inodes_count	struct-fields	EXT4-SUPER-066	
+ext4_super_block.s_grp_quota_inum	struct-fields		see-area:integrity
+ext4_super_block.s_hash_seed	struct-fields	EXT4-SUPER-024,EXT4-SUPER-025	
+ext4_super_block.s_inode_size	struct-fields	EXT4-SUPER-002,EXT4-SUPER-003,EXT4-SUPER-004	inode size forms see-area:inode
+ext4_super_block.s_inodes_count	struct-fields		see-area:layout
+ext4_super_block.s_inodes_per_group	struct-fields		see-area:layout
+ext4_super_block.s_jnl_backup_type	struct-fields	EXT4-SUPER-069,EXT4-SUPER-070,EXT4-SUPER-071,EXT4-SUPER-072	
+ext4_super_block.s_jnl_blocks	struct-fields	EXT4-SUPER-069,EXT4-SUPER-070,EXT4-SUPER-071,EXT4-SUPER-072	
+ext4_super_block.s_journal_dev	struct-fields		see-area:journal
+ext4_super_block.s_journal_inum	struct-fields		see-area:journal
+ext4_super_block.s_journal_uuid	struct-fields		see-area:journal
+ext4_super_block.s_kbytes_written	struct-fields	EXT4-SUPER-046,EXT4-SUPER-047,EXT4-SUPER-048	
+ext4_super_block.s_last_error_block	struct-fields	EXT4-SUPER-050,EXT4-SUPER-051	
+ext4_super_block.s_last_error_errcode	struct-fields	EXT4-SUPER-052	
+ext4_super_block.s_last_error_func	struct-fields	EXT4-SUPER-050,EXT4-SUPER-053	
+ext4_super_block.s_last_error_ino	struct-fields	EXT4-SUPER-050,EXT4-SUPER-051	
+ext4_super_block.s_last_error_line	struct-fields	EXT4-SUPER-050,EXT4-SUPER-051	
+ext4_super_block.s_last_error_time	struct-fields	EXT4-SUPER-050,EXT4-SUPER-051	
+ext4_super_block.s_last_error_time_hi	struct-fields	EXT4-SUPER-045	
+ext4_super_block.s_last_mounted	struct-fields	EXT4-SUPER-037,EXT4-SUPER-038,EXT4-SUPER-039	
+ext4_super_block.s_last_orphan	struct-fields		see-area:state
+ext4_super_block.s_lastcheck	struct-fields	EXT4-SUPER-043,EXT4-SUPER-045	
+ext4_super_block.s_lastcheck_hi	struct-fields	EXT4-SUPER-045	
+ext4_super_block.s_log_block_size	struct-fields		see-area:layout
+ext4_super_block.s_log_cluster_size	struct-fields		see-area:layout
+ext4_super_block.s_log_groups_per_flex	struct-fields		see-area:layout
+ext4_super_block.s_lpf_ino	struct-fields	EXT4-SUPER-076	no writer in Linux or e2fsprogs (only debugfs can set it)
+ext4_super_block.s_magic	struct-fields	EXT4-SUPER-001	
+ext4_super_block.s_max_mnt_count	struct-fields	EXT4-SUPER-040,EXT4-SUPER-041,EXT4-SUPER-042	
+ext4_super_block.s_min_extra_isize	struct-fields		see-area:inode
+ext4_super_block.s_minor_rev_level	struct-fields	EXT4-SUPER-008	
+ext4_super_block.s_mkfs_time	struct-fields	EXT4-SUPER-044,EXT4-SUPER-045	
+ext4_super_block.s_mkfs_time_hi	struct-fields	EXT4-SUPER-045	
+ext4_super_block.s_mmp_block	struct-fields	EXT4-MMP-001,EXT4-MMP-009	
+ext4_super_block.s_mmp_update_interval	struct-fields	EXT4-MMP-006,EXT4-MMP-007,EXT4-MMP-008	
+ext4_super_block.s_mnt_count	struct-fields	EXT4-SUPER-041,EXT4-SUPER-044	
+ext4_super_block.s_mount_opts	struct-fields	EXT4-SUPER-031,EXT4-SUPER-032	
+ext4_super_block.s_mtime	struct-fields	EXT4-SUPER-044,EXT4-SUPER-045	
+ext4_super_block.s_mtime_hi	struct-fields	EXT4-SUPER-045	
+ext4_super_block.s_orphan_file_inum	struct-fields		see-area:state
+ext4_super_block.s_overhead_clusters	struct-fields	EXT4-SUPER-054,EXT4-SUPER-055	
+ext4_super_block.s_prealloc_blocks	struct-fields	EXT4-SUPER-076	never used
+ext4_super_block.s_prealloc_dir_blocks	struct-fields	EXT4-SUPER-076,EXT4-FEATURES-006	only e2fsck's directory-size check reads it
+ext4_super_block.s_prj_quota_inum	struct-fields		see-area:integrity
+ext4_super_block.s_r_blocks_count_hi	struct-fields	EXT4-SUPER-059,EXT4-SUPER-062	
+ext4_super_block.s_r_blocks_count_lo	struct-fields	EXT4-SUPER-062,EXT4-SUPER-063	
+ext4_super_block.s_raid_stride	struct-fields	EXT4-SUPER-067,EXT4-SUPER-068	
+ext4_super_block.s_raid_stripe_width	struct-fields	EXT4-SUPER-067,EXT4-SUPER-068	
+ext4_super_block.s_reserved	struct-fields	EXT4-SUPER-076	padding, never used
+ext4_super_block.s_reserved_gdt_blocks	struct-fields		see-area:layout
+ext4_super_block.s_reserved_pad	struct-fields	EXT4-SUPER-076	padding byte, never used
+ext4_super_block.s_rev_level	struct-fields	EXT4-SUPER-002,EXT4-SUPER-003,EXT4-SUPER-004,EXT4-SUPER-007	
+ext4_super_block.s_snapshot_id	struct-fields	EXT4-SUPER-076	ext3 snapshot patch field, never written by Linux or e2fsprogs
+ext4_super_block.s_snapshot_inum	struct-fields	EXT4-SUPER-076	ext3 snapshot patch field, never written by Linux or e2fsprogs
+ext4_super_block.s_snapshot_list	struct-fields	EXT4-SUPER-076	ext3 snapshot patch field, never written by Linux or e2fsprogs
+ext4_super_block.s_snapshot_r_blocks_count	struct-fields	EXT4-SUPER-076	ext3 snapshot patch field, never written by Linux or e2fsprogs
+ext4_super_block.s_state	struct-fields	EXT4-SUPER-012,EXT4-SUPER-013,EXT4-SUPER-014	
+ext4_super_block.s_usr_quota_inum	struct-fields		see-area:integrity
+ext4_super_block.s_uuid	struct-fields	EXT4-SUPER-035,EXT4-SUPER-036	
+ext4_super_block.s_volume_name	struct-fields	EXT4-SUPER-033,EXT4-SUPER-034	
+ext4_super_block.s_want_extra_isize	struct-fields		see-area:inode
+ext4_super_block.s_wtime	struct-fields	EXT4-SUPER-045,EXT4-SUPER-074	
+ext4_super_block.s_wtime_hi	struct-fields	EXT4-SUPER-045	
+mmp_struct.mmp_bdevname	struct-fields	EXT4-MMP-001,EXT4-MMP-002	
+mmp_struct.mmp_check_interval	struct-fields	EXT4-MMP-002,EXT4-MMP-006,EXT4-MMP-007,EXT4-MMP-008	
+mmp_struct.mmp_checksum	struct-fields	EXT4-MMP-011,EXT4-MMP-012	
+mmp_struct.mmp_magic	struct-fields	EXT4-MMP-001,EXT4-MMP-010	
+mmp_struct.mmp_nodename	struct-fields	EXT4-MMP-001,EXT4-MMP-002	
+mmp_struct.mmp_pad1	struct-fields	not-relevant	padding, always zero
+mmp_struct.mmp_pad2	struct-fields	not-relevant	padding, always zero
+mmp_struct.mmp_seq	struct-fields	EXT4-MMP-001,EXT4-MMP-002,EXT4-MMP-003,EXT4-MMP-004,EXT4-MMP-005	
+mmp_struct.mmp_time	struct-fields	EXT4-MMP-001,EXT4-MMP-002	
+defm:acl	mount-options	EXT4-SUPER-027	
+defm:block_validity	mount-options	EXT4-SUPER-030	
+defm:bsdgroups	mount-options	EXT4-SUPER-030	
+defm:debug	mount-options	EXT4-SUPER-030	
+defm:discard	mount-options	EXT4-SUPER-030	
+defm:journal_data	mount-options	EXT4-SUPER-029	
+defm:journal_data_ordered	mount-options	EXT4-SUPER-029	
+defm:journal_data_writeback	mount-options	EXT4-SUPER-029	
+defm:nobarrier	mount-options	EXT4-SUPER-030	
+defm:nodelalloc	mount-options	EXT4-SUPER-030	
+defm:uid16	mount-options	EXT4-SUPER-030	
+defm:user_xattr	mount-options	EXT4-SUPER-027	
+mke2fs:-E hash_seed	tool-options	EXT4-SUPER-024,EXT4-SUPER-025	
+mke2fs:-E mmp_update_interval	tool-options	EXT4-MMP-006,EXT4-MMP-007,EXT4-MMP-008	
+mke2fs:-E revision	tool-options	EXT4-SUPER-003	
+mke2fs:-E stride	tool-options	EXT4-SUPER-067	
+mke2fs:-E stripe-width	tool-options	EXT4-SUPER-067,EXT4-SUPER-068	
+mke2fs:-E stripe_width	tool-options	EXT4-SUPER-067,EXT4-SUPER-068	
+mke2fs:-E test_fs	tool-options	EXT4-SUPER-023	
+mke2fs:-L	tool-options	EXT4-SUPER-033,EXT4-SUPER-034	
+mke2fs:-M	tool-options	EXT4-SUPER-037,EXT4-SUPER-039	
+mke2fs:-O	tool-options	EXT4-FEATURES-001,EXT4-FEATURES-002,EXT4-FEATURES-006,EXT4-FEATURES-007,EXT4-FEATURES-009,EXT4-FEATURES-010,EXT4-FEATURES-011,EXT4-FEATURES-012,EXT4-FEATURES-013,EXT4-FEATURES-014,EXT4-FEATURES-015,EXT4-MMP-001,EXT4-SUPER-059,EXT4-SUPER-060,EXT4-SUPER-061	feature selection; each feature's own area owns its cases
+mke2fs:-U	tool-options	EXT4-SUPER-035,EXT4-SUPER-036	
+mke2fs:-e	tool-options	EXT4-SUPER-015,EXT4-SUPER-016,EXT4-SUPER-017	
+mke2fs:-m	tool-options	EXT4-SUPER-063	
+mke2fs:-o	tool-options	EXT4-SUPER-009,EXT4-SUPER-010,EXT4-SUPER-011	
+mke2fs:-r	tool-options	EXT4-SUPER-003	-r only accepts 1; revision 0 is made with -E revision=0
+mke2fs:-t	tool-options	EXT4-FEATURES-001,EXT4-FEATURES-002	filesystem type picks the feature set
+tune2fs:-C	tool-options	EXT4-SUPER-041	
+tune2fs:-E ^test_fs	tool-options	EXT4-SUPER-023	
+tune2fs:-E clear-mmp	tool-options	EXT4-MMP-003	
+tune2fs:-E clear_mmp	tool-options	EXT4-MMP-003	
+tune2fs:-E force_fsck	tool-options	EXT4-SUPER-014	
+tune2fs:-E hash-alg	tool-options	EXT4-SUPER-024,EXT4-SUPER-026	
+tune2fs:-E hash_alg	tool-options	EXT4-SUPER-024,EXT4-SUPER-026	
+tune2fs:-E mmp_update_interval	tool-options	EXT4-MMP-006,EXT4-MMP-007,EXT4-MMP-008	
+tune2fs:-E mount_opts	tool-options	EXT4-SUPER-031,EXT4-SUPER-032	
+tune2fs:-E stride	tool-options	EXT4-SUPER-067	
+tune2fs:-E stripe-width	tool-options	EXT4-SUPER-067,EXT4-SUPER-068	
+tune2fs:-E stripe_width	tool-options	EXT4-SUPER-067,EXT4-SUPER-068	
+tune2fs:-E test_fs	tool-options	EXT4-SUPER-023	
+tune2fs:-L	tool-options	EXT4-SUPER-033,EXT4-SUPER-034	
+tune2fs:-M	tool-options	EXT4-SUPER-038,EXT4-SUPER-039	
+tune2fs:-O	tool-options	EXT4-FEATURES-001,EXT4-FEATURES-002,EXT4-FEATURES-006,EXT4-FEATURES-007,EXT4-FEATURES-009,EXT4-FEATURES-010,EXT4-FEATURES-011,EXT4-FEATURES-012,EXT4-FEATURES-013,EXT4-FEATURES-014,EXT4-FEATURES-015,EXT4-FEATURES-017,EXT4-MMP-001,EXT4-SUPER-059,EXT4-SUPER-060,EXT4-SUPER-061	feature toggling; each feature's own area owns its cases
+tune2fs:-T	tool-options	EXT4-SUPER-043	
+tune2fs:-U	tool-options	EXT4-SUPER-035,EXT4-SUPER-036,EXT4-FEATURES-016	
+tune2fs:-c	tool-options	EXT4-SUPER-040,EXT4-SUPER-041,EXT4-SUPER-042	
+tune2fs:-e	tool-options	EXT4-SUPER-015,EXT4-SUPER-016,EXT4-SUPER-017	
+tune2fs:-f	tool-options	not-relevant	force flag; no on-disk form of its own
+tune2fs:-g	tool-options	EXT4-SUPER-064	
+tune2fs:-i	tool-options	EXT4-SUPER-043	
+tune2fs:-l	tool-options	not-relevant	list only; no change to the image
+tune2fs:-m	tool-options	EXT4-SUPER-063	
+tune2fs:-o	tool-options	EXT4-SUPER-027,EXT4-SUPER-028,EXT4-SUPER-029,EXT4-SUPER-030	
+tune2fs:-r	tool-options	EXT4-SUPER-063	reserved block count in blocks
+tune2fs:-u	tool-options	EXT4-SUPER-064	

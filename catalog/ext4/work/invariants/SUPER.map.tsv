@@ -1,0 +1,246 @@
+list	item	invariant_ids
+problem-codes	PR_0_SB_CORRUPT	set-aside: summary message printed after an open failure; the individual rules are mapped from the ext2fs_open2 and kernel sites
+problem-codes	PR_0_FS_SIZE_WRONG	EXT4-INV-SUPER-011
+problem-codes	PR_0_NO_FRAGMENTS	set-aside: defined in problem.c with no call site in e2fsck v1.47.4; the rule is covered by EXT4-INV-SUPER-003
+problem-codes	PR_0_BLOCKS_PER_GROUP	set-aside: defined in problem.c with no call site in e2fsck v1.47.4; the rule is covered by EXT4-INV-SUPER-004
+problem-codes	PR_0_FIRST_DATA_BLOCK	EXT4-INV-SUPER-010, EXT4-INV-SUPER-028
+problem-codes	PR_0_ADD_UUID	EXT4-INV-SUPER-043
+problem-codes	PR_0_RELOCATE_HINT	set-aside: hint text printed after relocation prompts, not a rule
+problem-codes	PR_0_MISC_CORRUPT_SUPER	EXT4-INV-SUPER-002, EXT4-INV-SUPER-003, EXT4-INV-SUPER-004, EXT4-INV-SUPER-005, EXT4-INV-SUPER-006, EXT4-INV-SUPER-007, EXT4-INV-SUPER-009, EXT4-INV-SUPER-012, EXT4-INV-SUPER-013, EXT4-INV-SUPER-014, EXT4-INV-SUPER-019, EXT4-INV-SUPER-020, EXT4-INV-SUPER-021
+problem-codes	PR_0_GETSIZE_ERROR	set-aside: error reading the device size (I/O), not a format rule
+problem-codes	PR_0_INODE_COUNT_WRONG	EXT4-INV-SUPER-007
+problem-codes	PR_0_HURD_CLEAR_FILETYPE	EXT4-INV-SUPER-034
+problem-codes	PR_0_FS_REV_LEVEL	EXT4-INV-SUPER-023
+problem-codes	PR_0_NONZERO_RESERVED_GDT_BLOCKS	EXT4-INV-SUPER-015
+problem-codes	PR_0_CLEAR_RESIZE_INODE	EXT4-INV-SUPER-018
+problem-codes	PR_0_RESIZE_INODE_INVALID	EXT4-INV-SUPER-017
+problem-codes	PR_0_FUTURE_SB_LAST_MOUNT	EXT4-INV-SUPER-042
+problem-codes	PR_0_FUTURE_SB_LAST_WRITE	EXT4-INV-SUPER-042
+problem-codes	PR_0_CLEAR_TESTFS_FLAG	set-aside: policy prompt: clears the test_fs flag when the ext4 driver is available; the flag is not a corruption
+problem-codes	PR_0_FUTURE_SB_LAST_MOUNT_FUDGED	EXT4-INV-SUPER-042
+problem-codes	PR_0_FUTURE_SB_LAST_WRITE_FUDGED	EXT4-INV-SUPER-042
+problem-codes	PR_0_MMP_INVALID_BLK	EXT4-INV-SUPER-039
+problem-codes	PR_0_MMP_INVALID_MAGIC	EXT4-INV-SUPER-040
+problem-codes	PR_0_OPEN_FAILED	set-aside: wrapper message for any ext2fs_open2 error; the individual rules are mapped from the open sites (EXT4-INV-SUPER-001, EXT4-INV-SUPER-002, EXT4-INV-SUPER-003, EXT4-INV-SUPER-019, EXT4-INV-SUPER-020, EXT4-INV-SUPER-022, EXT4-INV-SUPER-024, EXT4-INV-SUPER-025, EXT4-INV-SUPER-026, EXT4-INV-SUPER-031, EXT4-INV-SUPER-032, EXT4-INV-SUPER-038)
+problem-codes	PR_0_META_AND_GDT_CSUM_SET	EXT4-INV-SUPER-029
+problem-codes	PR_0_MMP_CSUM_INVALID	EXT4-INV-SUPER-041
+problem-codes	PR_0_FIRST_META_BG_TOO_BIG	EXT4-INV-SUPER-038
+problem-codes	PR_0_CSUM_SEED_WITHOUT_META_CSUM	EXT4-INV-SUPER-030
+problem-codes	PR_0_BAD_MIN_EXTRA_ISIZE	EXT4-INV-SUPER-036, EXT4-INV-SUPER-037
+problem-codes	PR_0_BAD_WANT_EXTRA_ISIZE	EXT4-INV-SUPER-036, EXT4-INV-SUPER-037
+problem-codes	PR_0_INODE_COUNT_BIG	EXT4-INV-SUPER-008
+problem-codes	PR_0_DISABLE_RESIZE_INODE	EXT4-INV-SUPER-016
+problem-codes	PR_1_FS_REV_LEVEL	EXT4-INV-SUPER-023
+problem-codes	PR_1_RESIZE_INODE_CREATE	set-aside: failure to recreate the resize inode (I/O or space), not a format rule
+problem-codes	PR_1_TREAT_AS_DIRECTORY	set-aside: inode-level heuristic (inode typed as another kind that looks like a directory); belongs to the INODE/DIR areas, reached here by name only
+problem-codes	PR_6_FLUSH_FILESYSTEM	set-aside: error writing the filesystem at the end of the run (I/O)
+problem-codes	PR_6_IO_FLUSH	set-aside: error flushing writes (I/O)
+kernel-checks	fs/ext4/ioctl.c:ext4_update_superblocks_fn:247	EXT4-INV-SUPER-045
+kernel-checks	fs/ext4/ioctl.c:ext4_force_shutdown:843	set-aside: forced shutdown ioctl, journal abort; not a format rule
+kernel-checks	fs/ext4/ioctl.c:ext4_force_shutdown:848	set-aside: forced shutdown ioctl, journal abort; not a format rule
+kernel-checks	fs/ext4/ioctl.c:__ext4_ioctl:1563	set-aside: warning about an unsupported ioctl request, not about corruption
+kernel-checks	fs/ext4/mmp.c:read_mmp_block:98	EXT4-INV-SUPER-040
+kernel-checks	fs/ext4/mmp.c:read_mmp_block:102	EXT4-INV-SUPER-041
+kernel-checks	fs/ext4/mmp.c:read_mmp_block:109	set-aside: I/O error while reading the MMP block
+kernel-checks	fs/ext4/mmp.c:__dump_mmp_msg:120	set-aside: message printing only
+kernel-checks	fs/ext4/mmp.c:__dump_mmp_msg:121	set-aside: message printing only
+kernel-checks	fs/ext4/mmp.c:kmmpd:162	set-aside: kmmpd thread runtime event, not a format rule
+kernel-checks	fs/ext4/mmp.c:kmmpd:180	set-aside: I/O error writing the MMP block
+kernel-checks	fs/ext4/mmp.c:kmmpd:203	set-aside: I/O error reading MMP data at runtime
+kernel-checks	fs/ext4/mmp.c:kmmpd:217	set-aside: kmmpd abort at runtime
+kernel-checks	fs/ext4/mmp.c:ext4_multi_mount_protect:287	EXT4-INV-SUPER-039
+kernel-checks	fs/ext4/mmp.c:ext4_multi_mount_protect:323	set-aside: warning about the wait time for an MMP sequence in use (runtime state, not corruption)
+kernel-checks	fs/ext4/mmp.c:ext4_multi_mount_protect:327	set-aside: mount interrupted by a signal
+kernel-checks	fs/ext4/mmp.c:ext4_multi_mount_protect:362	set-aside: mount interrupted by a signal
+kernel-checks	fs/ext4/mmp.c:ext4_multi_mount_protect:392	set-aside: kernel thread creation failure
+kernel-checks	fs/ext4/resize.c:ext4_resize_begin:60	EXT4-INV-SUPER-015
+kernel-checks	fs/ext4/resize.c:ext4_resize_begin:61	EXT4-INV-SUPER-015
+kernel-checks	fs/ext4/resize.c:ext4_resize_begin:71	set-aside: online resize refused when mounted from a backup superblock; request policy, not a stored-structure rule
+kernel-checks	fs/ext4/resize.c:ext4_resize_begin:81	set-aside: online resize refused on a filesystem with recorded errors; request policy
+kernel-checks	fs/ext4/resize.c:verify_group_input:136	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:156	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:158	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:161	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:166	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:169	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:172	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:176	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:179	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:182	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:187	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:192	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:196	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:201	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_reserved_gdb:791	EXT4-INV-SUPER-017
+kernel-checks	fs/ext4/resize.c:add_new_gdb:859	EXT4-INV-SUPER-017
+kernel-checks	fs/ext4/resize.c:add_new_gdb:892	set-aside: out of memory
+kernel-checks	fs/ext4/resize.c:add_new_gdb_meta_bg:979	set-aside: out of memory
+kernel-checks	fs/ext4/resize.c:reserve_backup_gdb:1053	EXT4-INV-SUPER-017
+kernel-checks	fs/ext4/resize.c:update_backups:1234	set-aside: I/O failure updating backups during a resize
+kernel-checks	fs/ext4/resize.c:ext4_group_add:1715	set-aside: online resize policy: non-sparse filesystems are not grown
+kernel-checks	fs/ext4/resize.c:ext4_group_add:1721	set-aside: validation of the resize request (overflow)
+kernel-checks	fs/ext4/resize.c:ext4_group_add:1727	set-aside: validation of the resize request (overflow)
+kernel-checks	fs/ext4/resize.c:ext4_group_add:1734	set-aside: online resize policy: needs reserved GDT blocks
+kernel-checks	fs/ext4/resize.c:ext4_group_add:1740	EXT4-INV-SUPER-017
+kernel-checks	fs/ext4/resize.c:ext4_group_extend_no_check:1783	set-aside: journal error during a resize
+kernel-checks	fs/ext4/resize.c:ext4_group_extend_no_check:1791	set-aside: journal error during a resize
+kernel-checks	fs/ext4/resize.c:ext4_group_extend:1861	set-aside: validation of the resize request
+kernel-checks	fs/ext4/resize.c:ext4_group_extend:1869	set-aside: validation of the resize request
+kernel-checks	fs/ext4/resize.c:ext4_group_extend:1876	set-aside: validation of the resize request
+kernel-checks	fs/ext4/resize.c:ext4_group_extend:1884	set-aside: validation of the resize request
+kernel-checks	fs/ext4/resize.c:ext4_group_extend:1890	set-aside: validation of the resize request
+kernel-checks	fs/ext4/resize.c:ext4_convert_meta_bg:1922	EXT4-INV-SUPER-015
+kernel-checks	fs/ext4/resize.c:ext4_convert_meta_bg:1986	EXT4-INV-SUPER-017
+kernel-checks	fs/ext4/resize.c:ext4_resize_fs:2018	set-aside: validation of the resize request
+kernel-checks	fs/ext4/resize.c:ext4_resize_fs:2041	set-aside: validation of the resize request
+kernel-checks	fs/ext4/resize.c:ext4_resize_fs:2051	set-aside: validation of the resize request
+kernel-checks	fs/ext4/resize.c:ext4_resize_fs:2063	EXT4-INV-SUPER-016
+kernel-checks	fs/ext4/resize.c:ext4_resize_fs:2083	EXT4-INV-SUPER-017
+kernel-checks	fs/ext4/resize.c:ext4_resize_fs:2187	set-aside: generic resize failure report
+kernel-checks	fs/ext4/super.c:-:621	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:-:622	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:save_error_info:655	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:ext4_handle_error:708	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:__ext4_error:834	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:__ext4_error_inode:868	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:__ext4_error_file:909	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:__ext4_error_file:911	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:ext4_decode_error:921	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:ext4_decode_error:924	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:__ext4_std_error:978	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:__ext4_grp_locked_error:1083	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:__ext4_grp_locked_error:1090	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:ext4_update_dynamic_rev:1145	set-aside: runtime upgrade of a rev 0 superblock when a feature flag is set; an action, not a validation
+kernel-checks	fs/ext4/super.c:ext4_put_super:1325	set-aside: I/O error cleaning up the journal at unmount
+kernel-checks	fs/ext4/super.c:ext4_init_metadata_csum:4709	EXT4-INV-SUPER-029
+kernel-checks	fs/ext4/super.c:ext4_init_metadata_csum:4725	EXT4-INV-SUPER-032
+kernel-checks	fs/ext4/super.c:__ext4_fill_super:5640	EXT4-INV-SUPER-047
+kernel-checks	fs/ext4/super.c:__ext4_remount:6777	set-aside: group descriptor checksum on remount; belongs to the GROUPS area
+kernel-checks	fs/ext4/super.c:__ext4_remount:6882	set-aside: abort forced by the user
+kernel-checks	fs/ext4/sysfs.c:trigger_test_error:130	set-aside: test hook that injects an error from sysfs
+kernel-validators	fs/ext4/resize.c:verify_group_input	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+checksums	superblock	EXT4-INV-SUPER-032
+checksums	mmp	EXT4-INV-SUPER-041
+tests	tests/d_bad_ostype	set-aside: dumpe2fs/debugfs display behaviour, no violated rule
+tests	tests/d_dumpe2fs_group_only	set-aside: dumpe2fs/debugfs display behaviour, no violated rule
+tests	tests/f_16384_block	set-aside: valid filesystem with large block sizes; no violated rule
+tests	tests/f_8192_block	set-aside: valid filesystem with large block sizes; no violated rule
+tests	tests/f_boundscheck	set-aside: group-level or bitmap rule; belongs to the GROUPS area
+tests	tests/f_crashdisk	EXT4-INV-SUPER-002
+tests	tests/f_desc_size_zero	EXT4-INV-SUPER-019
+tests	tests/f_detect_junk	EXT4-INV-SUPER-001
+tests	tests/f_detect_xfs	EXT4-INV-SUPER-001
+tests	tests/f_dup_resize	EXT4-INV-SUPER-017
+tests	tests/f_first_meta_bg_too_big	EXT4-INV-SUPER-038
+tests	tests/f_hurd	EXT4-INV-SUPER-034
+tests	tests/f_illbbitmap	set-aside: group-level or bitmap rule; belongs to the GROUPS area
+tests	tests/f_illibitmap	set-aside: group-level or bitmap rule; belongs to the GROUPS area
+tests	tests/f_illitable	set-aside: group-level or bitmap rule; belongs to the GROUPS area
+tests	tests/f_mke2fs_baddisk	set-aside: mke2fs on a device that returns I/O errors; not a format rule
+tests	tests/f_mmp	set-aside: MMP sequence left at the fsck value by a killed e2fsck: runtime state, not corruption
+tests	tests/f_mmp_garbage	EXT4-INV-SUPER-040
+tests	tests/f_preen	set-aside: preen mode keeping backup superblocks intact; tool behaviour
+tests	tests/f_resize_inode	EXT4-INV-SUPER-017
+tests	tests/f_resize_inode_meta_bg	EXT4-INV-SUPER-016, EXT4-INV-SUPER-018
+tests	tests/f_sb_extra_isize	EXT4-INV-SUPER-036, EXT4-INV-SUPER-037
+tests	tests/f_super_bad_csum	EXT4-INV-SUPER-032
+tests	tests/f_zero_inode_size	EXT4-INV-SUPER-020
+tests	tests/f_zero_super	EXT4-INV-SUPER-001
+tests	tests/i_bad_csum	set-aside: e2image behaviour on a valid or checksum-damaged image; no single superblock rule
+tests	tests/i_qcow	set-aside: e2image behaviour on a valid or checksum-damaged image; no single superblock rule
+tests	tests/j_corrupt_revoke_block	set-aside: journal-level scenario; belongs to the JOURNAL area
+tests	tests/j_ext_dumpe2fs	set-aside: journal-level scenario; belongs to the JOURNAL area
+tests	tests/j_ext_long_trans	set-aside: journal-level scenario; belongs to the JOURNAL area
+tests	tests/j_long_trans	set-aside: journal-level scenario; belongs to the JOURNAL area
+tests	tests/j_long_trans_mcsum_32bit	set-aside: journal-level scenario; belongs to the JOURNAL area
+tests	tests/j_long_trans_mcsum_64bit	set-aside: journal-level scenario; belongs to the JOURNAL area
+tests	tests/m_64bit_flexbg	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_assume_storage_prezeroed	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_dasd_bs	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_devdir	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_error_behavior	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_hugefile	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_hugefile_slack	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_image_mmp	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_large_file	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_meta_bg	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_minrootdir	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_mkfs_overhead	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_mmp	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_mmp_bad_csum	EXT4-INV-SUPER-041
+tests	tests/m_mmp_bad_magic	EXT4-INV-SUPER-040
+tests	tests/m_no_opt	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_offset	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_raid_opt	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_resize_inode_meta_bg	EXT4-INV-SUPER-016
+tests	tests/m_root_perms	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_root_selinux	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_rootdir	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_rootgnutar	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_rootpaxtar	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_roottar	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_std	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/r_1024_small_bg	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_32to64bit_expand_full	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_32to64bit_meta	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_64bit_big_expand	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_64to32bit_meta	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_corrupt_fs	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_expand_full	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_ext4_big_expand	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_ext4_small_bg	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_fixup_lastbg	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_fixup_lastbg_big	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_meta_bg_shrink	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_resize_inode	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/t_change_uuid	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_change_uuid_mcsum	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_change_uuid_mcsum_mounted	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_change_uuid_mcsum_seed_mounted	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_change_uuid_mounted	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_disable_changed_csum_seed	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_disable_changed_csum_seed_mounted	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_disable_csum_seed	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_disable_mcsum	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_disable_meta_csum_and_seed	EXT4-INV-SUPER-030
+tests	tests/t_enable_csum_seed	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_enable_mcsum	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_enable_mcsum_ext3	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_format_csum_seed	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_mmp_1on	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_mmp_2off	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_mmp_fail	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_project_1on	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_project_2off	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_project_3on	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_project_4off	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/u_bounce_io	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_compound_bad_rollback	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_compound_rollback	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_corrupt_blk_csum	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_corrupt_blk_csum_force	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_corrupt_hdr_csum	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_corrupt_key_csum	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_debugfs_opt	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_direct_io	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_dryrun	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_e2fsck_opt	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_errorout	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_force	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_force_dryrun	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_incomplete	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_mke2fs	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_mke2fs_opt	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_mke2fs_opt_oddsize	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_mke2fs_opt_offset	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_not_undo	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_offset	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_onefile_bad	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_resize2fs_opt	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_revert_64bitmcsum_onefile	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_revert_all_onefile	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_revert_upgrade_to_64bitmcsum	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_tune2fs	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_tune2fs_opt	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_undo_undo	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_wrong_fs	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)

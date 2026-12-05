@@ -1,0 +1,44 @@
+list	item	diff	at_v1.43.9	today_v1.47.4	source
+enum-values	EXT2_HASH_SIPHASH	absent-at-tag		field=s_def_hash_version (e2fsprogs names) | value=6 | comment=	lib/ext2fs/ext2_fs.h:253
+enum-values	JBD2_FC_BLOCK	absent-at-tag		field=journal block type (fast commit, e2fsprogs) | value=6 | comment=	lib/ext2fs/kernel-jbd.h:83
+enum-values	V2_VERSION_R0	absent-at-tag		field=quota file version | value=0 | comment=	lib/support/quotaio_v2.h:17
+enum-values	V2_VERSION_R1	absent-at-tag		field=quota file version | value=1 | comment=	lib/support/quotaio_v2.h:16
+feature-flags	EXT4_FEATURE_COMPAT_FAST_COMMIT	absent-at-tag		scope=ext4 | class=compat | value=0x0400 | comment=	lib/ext2fs/ext2_fs.h:834
+feature-flags	EXT4_FEATURE_COMPAT_ORPHAN_FILE	absent-at-tag		scope=ext4 | class=compat | value=0x1000 | comment=	lib/ext2fs/ext2_fs.h:836
+feature-flags	EXT4_FEATURE_COMPAT_STABLE_INODES	absent-at-tag		scope=ext4 | class=compat | value=0x0800 | comment=	lib/ext2fs/ext2_fs.h:835
+feature-flags	EXT4_FEATURE_INCOMPAT_CASEFOLD	absent-at-tag		scope=ext4 | class=incompat | value=0x20000 | comment=	lib/ext2fs/ext2_fs.h:876
+feature-flags	EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT	absent-at-tag		scope=ext4 | class=ro_compat | value=0x10000 | comment=	lib/ext2fs/ext2_fs.h:859
+feature-flags	EXT4_FEATURE_RO_COMPAT_SHARED_BLOCKS	absent-at-tag		scope=ext4 | class=ro_compat | value=0x4000 | comment=	lib/ext2fs/ext2_fs.h:857
+feature-flags	EXT4_FEATURE_RO_COMPAT_VERITY	absent-at-tag		scope=ext4 | class=ro_compat | value=0x8000 | comment=	lib/ext2fs/ext2_fs.h:858
+feature-flags	e2p:casefold	absent-at-tag		scope=ext4-name | class=incompat | value=EXT4_FEATURE_INCOMPAT_CASEFOLD | comment=mke2fs/tune2fs feature name	lib/e2p/feature.c:120
+feature-flags	e2p:fast_commit	absent-at-tag		scope=ext4-name | class=compat | value=EXT4_FEATURE_COMPAT_FAST_COMMIT | comment=mke2fs/tune2fs feature name	lib/e2p/feature.c:48
+feature-flags	e2p:fname_encoding	absent-at-tag		scope=ext4-name | class=incompat | value=EXT4_FEATURE_INCOMPAT_CASEFOLD | comment=mke2fs/tune2fs feature name	lib/e2p/feature.c:122
+feature-flags	e2p:journal_64bit	changed	scope=ext4-name | class=incompat | value=JFS_FEATURE_INCOMPAT_64BIT | comment=mke2fs/tune2fs feature name	scope=ext4-name | class=incompat | value=JBD2_FEATURE_INCOMPAT_64BIT | comment=mke2fs/tune2fs feature name	lib/e2p/feature.c:133 <- lib/e2p/feature.c:117
+feature-flags	e2p:journal_async_commit	changed	scope=ext4-name | class=incompat | value=JFS_FEATURE_INCOMPAT_ASYNC_COMMIT | comment=mke2fs/tune2fs feature name	scope=ext4-name | class=incompat | value=JBD2_FEATURE_INCOMPAT_ASYNC_COMMIT | comment=mke2fs/tune2fs feature name	lib/e2p/feature.c:135 <- lib/e2p/feature.c:119
+feature-flags	e2p:journal_checksum	changed	scope=ext4-name | class=compat | value=JFS_FEATURE_COMPAT_CHECKSUM | comment=mke2fs/tune2fs feature name	scope=ext4-name | class=compat | value=JBD2_FEATURE_COMPAT_CHECKSUM | comment=mke2fs/tune2fs feature name	lib/e2p/feature.c:128 <- lib/e2p/feature.c:112
+feature-flags	e2p:journal_checksum_v2	changed	scope=ext4-name | class=incompat | value=JFS_FEATURE_INCOMPAT_CSUM_V2 | comment=mke2fs/tune2fs feature name	scope=ext4-name | class=incompat | value=JBD2_FEATURE_INCOMPAT_CSUM_V2 | comment=mke2fs/tune2fs feature name	lib/e2p/feature.c:137 <- lib/e2p/feature.c:121
+feature-flags	e2p:journal_checksum_v3	changed	scope=ext4-name | class=incompat | value=JFS_FEATURE_INCOMPAT_CSUM_V3 | comment=mke2fs/tune2fs feature name	scope=ext4-name | class=incompat | value=JBD2_FEATURE_INCOMPAT_CSUM_V3 | comment=mke2fs/tune2fs feature name	lib/e2p/feature.c:139 <- lib/e2p/feature.c:123
+feature-flags	e2p:journal_incompat_revoke	changed	scope=ext4-name | class=incompat | value=JFS_FEATURE_INCOMPAT_REVOKE | comment=mke2fs/tune2fs feature name	scope=ext4-name | class=incompat | value=JBD2_FEATURE_INCOMPAT_REVOKE | comment=mke2fs/tune2fs feature name	lib/e2p/feature.c:131 <- lib/e2p/feature.c:115
+feature-flags	e2p:orphan_file	absent-at-tag		scope=ext4-name | class=compat | value=EXT4_FEATURE_COMPAT_ORPHAN_FILE | comment=mke2fs/tune2fs feature name	lib/e2p/feature.c:52
+feature-flags	e2p:orphan_present	absent-at-tag		scope=ext4-name | class=ro_compat | value=EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT | comment=mke2fs/tune2fs feature name	lib/e2p/feature.c:85
+feature-flags	e2p:shared_blocks	absent-at-tag		scope=ext4-name | class=ro_compat | value=EXT4_FEATURE_RO_COMPAT_SHARED_BLOCKS | comment=mke2fs/tune2fs feature name	lib/e2p/feature.c:81
+feature-flags	e2p:stable_inodes	absent-at-tag		scope=ext4-name | class=compat | value=EXT4_FEATURE_COMPAT_STABLE_INODES | comment=mke2fs/tune2fs feature name	lib/e2p/feature.c:50
+feature-flags	e2p:verity	absent-at-tag		scope=ext4-name | class=ro_compat | value=EXT4_FEATURE_RO_COMPAT_VERITY | comment=mke2fs/tune2fs feature name	lib/e2p/feature.c:83
+inode-flags	EXT4_CASEFOLD_FL	absent-at-tag		value=0x40000000 | comment=Casefolded file | kind=literal	lib/ext2fs/ext2_fs.h:355
+inode-flags	EXT4_ENC_STRICT_MODE_FL	absent-at-tag		value=(1 << 0) | comment=Reject invalid sequences | kind=literal	lib/ext2fs/ext2_fs.h:1203
+inode-flags	EXT4_VERITY_FL	absent-at-tag		value=0x00100000 | comment=Verity protected inode | kind=literal	lib/ext2fs/ext2_fs.h:345
+inode-flags	FS_DAX_FL	absent-at-tag		value=0x02000000 | comment=Inode is DAX | kind=literal	lib/ext2fs/ext2_fs.h:350
+tool-options	mke2fs:-E android_sparse	absent-at-tag		tool=mke2fs | kind=extended | arg=	misc/mke2fs.c:1163
+tool-options	mke2fs:-E assume_storage_prezeroed	absent-at-tag		tool=mke2fs | kind=extended | arg=	misc/mke2fs.c:1084
+tool-options	mke2fs:-E encoding	absent-at-tag		tool=mke2fs | kind=extended | arg=	misc/mke2fs.c:1165
+tool-options	mke2fs:-E encoding_flags	absent-at-tag		tool=mke2fs | kind=extended | arg=	misc/mke2fs.c:1179
+tool-options	mke2fs:-E hash_seed	absent-at-tag		tool=mke2fs | kind=extended | arg=	misc/mke2fs.c:908
+tool-options	mke2fs:-E no_copy_xattrs	absent-at-tag		tool=mke2fs | kind=extended | arg=	misc/mke2fs.c:948
+tool-options	mke2fs:-E orphan_file_size	absent-at-tag		tool=mke2fs | kind=extended | arg=	misc/mke2fs.c:1185
+tool-options	mke2fs:-E revision	absent-at-tag		tool=mke2fs | kind=extended | arg=	misc/mke2fs.c:1059
+tool-options	mke2fs:-E root_perms	absent-at-tag		tool=mke2fs | kind=extended | arg=	misc/mke2fs.c:1118
+tool-options	mke2fs:-E root_selinux	absent-at-tag		tool=mke2fs | kind=extended | arg=	misc/mke2fs.c:1122
+tool-options	tune2fs:-E encoding	absent-at-tag		tool=tune2fs | kind=extended | arg=	misc/tune2fs.c:2396
+tool-options	tune2fs:-E encoding_flags	absent-at-tag		tool=tune2fs | kind=extended | arg=	misc/tune2fs.c:2423
+tool-options	tune2fs:-E force_fsck	absent-at-tag		tool=tune2fs | kind=extended | arg=	misc/tune2fs.c:2325
+tool-options	tune2fs:-E orphan_file_size	absent-at-tag		tool=tune2fs | kind=extended | arg=	misc/tune2fs.c:2429

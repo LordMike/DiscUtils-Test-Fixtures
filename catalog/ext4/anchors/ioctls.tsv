@@ -1,0 +1,50 @@
+item	path	source
+FS_IOC_GETFSMAP	ext4_ioctl switch	fs/ext4/ioctl.c:1547
+EXT4_IOC_GETVERSION	ext4_ioctl switch	fs/ext4/ioctl.c:1549
+EXT4_IOC_GETVERSION_OLD	ext4_ioctl switch	fs/ext4/ioctl.c:1550
+EXT4_IOC_SETVERSION	ext4_ioctl switch	fs/ext4/ioctl.c:1552
+EXT4_IOC_SETVERSION_OLD	ext4_ioctl switch	fs/ext4/ioctl.c:1553
+EXT4_IOC_GROUP_EXTEND	ext4_ioctl switch	fs/ext4/ioctl.c:1597
+EXT4_IOC_MOVE_EXT	ext4_ioctl switch	fs/ext4/ioctl.c:1639
+EXT4_IOC_GROUP_ADD	ext4_ioctl switch	fs/ext4/ioctl.c:1676
+EXT4_IOC_MIGRATE	ext4_ioctl switch	fs/ext4/ioctl.c:1686
+EXT4_IOC_ALLOC_DA_BLKS	ext4_ioctl switch	fs/ext4/ioctl.c:1708
+EXT4_IOC_SWAP_BOOT	ext4_ioctl switch	fs/ext4/ioctl.c:1722
+EXT4_IOC_RESIZE_FS	ext4_ioctl switch	fs/ext4/ioctl.c:1735
+FITRIM	ext4_ioctl switch	fs/ext4/ioctl.c:1775
+EXT4_IOC_PRECACHE_EXTENTS	ext4_ioctl switch	fs/ext4/ioctl.c:1807
+FS_IOC_SET_ENCRYPTION_POLICY	ext4_ioctl switch	fs/ext4/ioctl.c:1816
+FS_IOC_GET_ENCRYPTION_PWSALT	ext4_ioctl switch	fs/ext4/ioctl.c:1821
+FS_IOC_GET_ENCRYPTION_POLICY	ext4_ioctl switch	fs/ext4/ioctl.c:1824
+FS_IOC_GET_ENCRYPTION_POLICY_EX	ext4_ioctl switch	fs/ext4/ioctl.c:1829
+FS_IOC_ADD_ENCRYPTION_KEY	ext4_ioctl switch	fs/ext4/ioctl.c:1834
+FS_IOC_REMOVE_ENCRYPTION_KEY	ext4_ioctl switch	fs/ext4/ioctl.c:1839
+FS_IOC_REMOVE_ENCRYPTION_KEY_ALL_USERS	ext4_ioctl switch	fs/ext4/ioctl.c:1844
+FS_IOC_GET_ENCRYPTION_KEY_STATUS	ext4_ioctl switch	fs/ext4/ioctl.c:1849
+FS_IOC_GET_ENCRYPTION_NONCE	ext4_ioctl switch	fs/ext4/ioctl.c:1854
+EXT4_IOC_CLEAR_ES_CACHE	ext4_ioctl switch	fs/ext4/ioctl.c:1859
+EXT4_IOC_GETSTATE	ext4_ioctl switch	fs/ext4/ioctl.c:1867
+EXT4_IOC_GET_ES_CACHE	ext4_ioctl switch	fs/ext4/ioctl.c:1883
+EXT4_IOC_SHUTDOWN	ext4_ioctl switch	fs/ext4/ioctl.c:1886
+FS_IOC_ENABLE_VERITY	ext4_ioctl switch	fs/ext4/ioctl.c:1889
+FS_IOC_MEASURE_VERITY	ext4_ioctl switch	fs/ext4/ioctl.c:1894
+FS_IOC_READ_VERITY_METADATA	ext4_ioctl switch	fs/ext4/ioctl.c:1899
+EXT4_IOC_CHECKPOINT	ext4_ioctl switch	fs/ext4/ioctl.c:1905
+FS_IOC_GETFSLABEL	ext4_ioctl switch	fs/ext4/ioctl.c:1908
+FS_IOC_SETFSLABEL	ext4_ioctl switch	fs/ext4/ioctl.c:1911
+EXT4_IOC_GETFSUUID	ext4_ioctl switch	fs/ext4/ioctl.c:1915
+EXT4_IOC_SETFSUUID	ext4_ioctl switch	fs/ext4/ioctl.c:1917
+EXT4_IOC_GET_TUNE_SB_PARAM	ext4_ioctl switch	fs/ext4/ioctl.c:1919
+EXT4_IOC_SET_TUNE_SB_PARAM	ext4_ioctl switch	fs/ext4/ioctl.c:1922
+FS_IOC_SETFLAGS	VFS via ext4_fileattr_set	fs/ext4/ioctl.c:1011
+FS_IOC_FSSETXATTR	VFS via ext4_fileattr_set	fs/ext4/ioctl.c:1011
+FS_IOC_GETFLAGS	VFS via ext4_fileattr_get	fs/ext4/ioctl.c:995
+FS_IOC_FSGETXATTR	VFS via ext4_fileattr_get	fs/ext4/ioctl.c:995
+FALLOC_FL_KEEP_SIZE	fallocate mode	fs/ext4/extents.c:4798
+FALLOC_FL_WRITE_ZEROES	fallocate mode	fs/ext4/extents.c:4839
+FALLOC_FL_COLLAPSE_RANGE	fallocate mode	fs/ext4/extents.c:4962
+FALLOC_FL_INSERT_RANGE	fallocate mode	fs/ext4/extents.c:4962
+FALLOC_FL_PUNCH_HOLE	fallocate mode	fs/ext4/extents.c:4973
+FALLOC_FL_ZERO_RANGE	fallocate mode	fs/ext4/extents.c:4974
+FALLOC_FL_MODE_MASK	fallocate mode	fs/ext4/extents.c:4990
+FALLOC_FL_ALLOCATE_RANGE	fallocate mode	fs/ext4/extents.c:4990

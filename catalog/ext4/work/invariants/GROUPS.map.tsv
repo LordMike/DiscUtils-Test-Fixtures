@@ -1,0 +1,264 @@
+list	item	invariant_ids
+problem-codes	PR_0_BB_NOT_GROUP	EXT4-INV-GROUPS-001
+problem-codes	PR_0_IB_NOT_GROUP	EXT4-INV-GROUPS-002
+problem-codes	PR_0_ITABLE_NOT_GROUP	EXT4-INV-GROUPS-003
+problem-codes	PR_0_GDT_CSUM	EXT4-INV-GROUPS-006
+problem-codes	PR_0_GDT_UNINIT	EXT4-INV-GROUPS-012
+problem-codes	PR_0_GDT_ITABLE_UNUSED	EXT4-INV-GROUPS-013,EXT4-INV-GROUPS-014
+problem-codes	PR_0_BB_UNINIT_LAST	EXT4-INV-GROUPS-011
+problem-codes	PR_0_GDT_CSUM_LATCH	EXT4-INV-GROUPS-006
+problem-codes	PR_0_FREE_INODE_COUNT	EXT4-INV-GROUPS-029
+problem-codes	PR_0_FREE_BLOCK_COUNT	EXT4-INV-GROUPS-028
+problem-codes	PR_0_CHECK_DESC_FAILED	EXT4-INV-GROUPS-001,EXT4-INV-GROUPS-002,EXT4-INV-GROUPS-003,EXT4-INV-GROUPS-004,EXT4-INV-GROUPS-005
+problem-codes	PR_1_BB_CONFLICT	EXT4-INV-GROUPS-004,EXT4-INV-GROUPS-005
+problem-codes	PR_1_IB_CONFLICT	EXT4-INV-GROUPS-004,EXT4-INV-GROUPS-005
+problem-codes	PR_1_ITABLE_CONFLICT	EXT4-INV-GROUPS-004,EXT4-INV-GROUPS-005
+problem-codes	PR_1_BB_BAD_BLOCK	EXT4-INV-GROUPS-035
+problem-codes	PR_1_IB_BAD_BLOCK	EXT4-INV-GROUPS-035
+problem-codes	PR_1_BB_ILLEGAL_BLOCK_NUM	EXT4-INV-GROUPS-033
+problem-codes	PR_1_BBINODE_BAD_METABLOCK	EXT4-INV-GROUPS-034
+problem-codes	PR_1_BBINODE_BAD_METABLOCK_PROMPT	set-aside: prompt text printed after PR_1_BBINODE_BAD_METABLOCK; the rule is EXT4-INV-GROUPS-034
+problem-codes	PR_1_BAD_PRIMARY_BLOCK	set-aside: message printed after PR_1_BAD_PRIMARY_SUPERBLOCK or PR_1_BAD_PRIMARY_GROUP_DESCRIPTOR (PR_AFTER_CODE); the rule is EXT4-INV-GROUPS-035
+problem-codes	PR_1_BAD_PRIMARY_BLOCK_PROMPT	set-aside: prompt for the removal offered after PR_1_BAD_PRIMARY_BLOCK; the rule is EXT4-INV-GROUPS-035
+problem-codes	PR_1_BAD_PRIMARY_SUPERBLOCK	EXT4-INV-GROUPS-035
+problem-codes	PR_1_BAD_PRIMARY_GROUP_DESCRIPTOR	EXT4-INV-GROUPS-035
+problem-codes	PR_1_BAD_SUPERBLOCK	EXT4-INV-GROUPS-035
+problem-codes	PR_1_BAD_GROUP_DESCRIPTORS	EXT4-INV-GROUPS-035
+problem-codes	PR_1_RELOC_BLOCK_ALLOCATE	set-aside: checker action error (allocation, read or write failure while relocating a table); not a rule about the on-disk format
+problem-codes	PR_1_RELOC_MEMORY_ALLOCATE	set-aside: checker action error (allocation, read or write failure while relocating a table); not a rule about the on-disk format
+problem-codes	PR_1_RELOC_FROM_TO	set-aside: progress message of the relocation that PR_*_NOT_GROUP and PR_1_*_CONFLICT trigger; not a rule
+problem-codes	PR_1_RELOC_TO	set-aside: progress message of the relocation that PR_*_NOT_GROUP and PR_1_*_CONFLICT trigger; not a rule
+problem-codes	PR_1_RELOC_READ_ERR	set-aside: checker action error (allocation, read or write failure while relocating a table); not a rule about the on-disk format
+problem-codes	PR_1_RELOC_WRITE_ERR	set-aside: checker action error (allocation, read or write failure while relocating a table); not a rule about the on-disk format
+problem-codes	PR_1_ALLOCATE_IBITMAP_ERROR	set-aside: checker memory allocation failure (PR_FATAL); not a rule about the on-disk format
+problem-codes	PR_1_ALLOCATE_BBITMAP_ERROR	set-aside: checker memory allocation failure (PR_FATAL); not a rule about the on-disk format
+problem-codes	PR_1_BB_FS_BLOCK	EXT4-INV-GROUPS-034
+problem-codes	PR_1_CRITICAL_METADATA_COLLISION	EXT4-INV-GROUPS-031,EXT4-INV-GROUPS-032
+problem-codes	PR_1_MISALIGNED_CLUSTER	EXT4-INV-GROUPS-036
+problem-codes	PR_1_NO_BIGALLOC_BLOCKMAP_FILES	EXT4-INV-GROUPS-037
+problem-codes	PR_1B_ALLOCATE_IBITMAP_ERROR	set-aside: checker memory allocation failure (PR_FATAL); not a rule about the on-disk format
+problem-codes	PR_2_INOREF_BG_INO_UNINIT	EXT4-INV-GROUPS-015
+problem-codes	PR_3_ALLOCATE_IBITMAP_ERROR	set-aside: checker memory allocation failure (PR_FATAL); not a rule about the on-disk format
+problem-codes	PR_5_PASS_HEADER	set-aside: pass header
+problem-codes	PR_5_INODE_BMAP_PADDING	EXT4-INV-GROUPS-018
+problem-codes	PR_5_BLOCK_BMAP_PADDING	EXT4-INV-GROUPS-017
+problem-codes	PR_5_BLOCK_BITMAP_HEADER	set-aside: header of the block bitmap difference list; the rules are the PR_5_BLOCK_USED and PR_5_BLOCK_UNUSED ones
+problem-codes	PR_5_BLOCK_UNUSED	EXT4-INV-GROUPS-021
+problem-codes	PR_5_BLOCK_USED	EXT4-INV-GROUPS-020,EXT4-INV-GROUPS-019
+problem-codes	PR_5_BLOCK_BITMAP_END	set-aside: end line and fix prompt of the block bitmap difference list
+problem-codes	PR_5_INODE_BITMAP_HEADER	set-aside: header of the inode bitmap difference list; the rules are the PR_5_INODE_USED and PR_5_INODE_UNUSED ones
+problem-codes	PR_5_INODE_UNUSED	EXT4-INV-GROUPS-023
+problem-codes	PR_5_INODE_USED	EXT4-INV-GROUPS-022,EXT4-INV-GROUPS-024
+problem-codes	PR_5_INODE_BITMAP_END	set-aside: end line and fix prompt of the inode bitmap difference list
+problem-codes	PR_5_FREE_INODE_COUNT_GROUP	EXT4-INV-GROUPS-026
+problem-codes	PR_5_FREE_DIR_COUNT_GROUP	EXT4-INV-GROUPS-027
+problem-codes	PR_5_FREE_INODE_COUNT	EXT4-INV-GROUPS-029
+problem-codes	PR_5_FREE_BLOCK_COUNT_GROUP	EXT4-INV-GROUPS-025
+problem-codes	PR_5_FREE_BLOCK_COUNT	EXT4-INV-GROUPS-028
+problem-codes	PR_5_BMAP_ENDPOINTS	set-aside: checker internal error (PR_FATAL: programming error or bitmap fudge failure); not a rule about the on-disk format
+problem-codes	PR_5_FUDGE_BITMAP_ERROR	set-aside: checker internal error (PR_FATAL: programming error or bitmap fudge failure); not a rule about the on-disk format
+problem-codes	PR_5_COPY_IBITMAP_ERROR	set-aside: checker action error (copying the replacement bitmap failed); not a rule about the on-disk format
+problem-codes	PR_5_COPY_BBITMAP_ERROR	set-aside: checker action error (copying the replacement bitmap failed); not a rule about the on-disk format
+problem-codes	PR_5_BLOCK_RANGE_UNUSED	EXT4-INV-GROUPS-021
+problem-codes	PR_5_BLOCK_RANGE_USED	EXT4-INV-GROUPS-020,EXT4-INV-GROUPS-019
+problem-codes	PR_5_INODE_RANGE_UNUSED	EXT4-INV-GROUPS-023
+problem-codes	PR_5_INODE_RANGE_USED	EXT4-INV-GROUPS-022
+problem-codes	PR_5_BLOCK_UNINIT	EXT4-INV-GROUPS-016
+problem-codes	PR_5_INODE_UNINIT	EXT4-INV-GROUPS-015
+problem-codes	PR_5_INODE_BITMAP_CSUM_INVALID	EXT4-INV-GROUPS-008
+problem-codes	PR_5_BLOCK_BITMAP_CSUM_INVALID	EXT4-INV-GROUPS-007
+problem-codes	PR_6_SET_BG_CHECKSUM	set-aside: checker error while writing the group checksum (PR_FATAL); not a rule about the on-disk format
+kernel-checks	fs/ext4/balloc.c:ext4_init_block_bitmap:194	EXT4-INV-GROUPS-006
+kernel-checks	fs/ext4/balloc.c:ext4_init_block_bitmap:197	EXT4-INV-GROUPS-006
+kernel-checks	fs/ext4/balloc.c:ext4_init_block_bitmap:203	EXT4-INV-GROUPS-030
+kernel-checks	fs/ext4/balloc.c:ext4_get_group_desc:280	set-aside: argument check: a caller passed a group number past the group count; the on-disk rule is the one that produced the bad number
+kernel-checks	fs/ext4/balloc.c:ext4_get_group_desc:296	set-aside: in-memory descriptor array not loaded; not an on-disk rule
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:419	set-aside: consequence: the group is already marked corrupt in memory by an earlier check
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:427	EXT4-INV-GROUPS-007
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:428	EXT4-INV-GROUPS-007
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:430	EXT4-INV-GROUPS-007
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:435	EXT4-INV-GROUPS-019,EXT4-INV-GROUPS-001,EXT4-INV-GROUPS-002,EXT4-INV-GROUPS-003
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:437	EXT4-INV-GROUPS-019,EXT4-INV-GROUPS-001,EXT4-INV-GROUPS-002,EXT4-INV-GROUPS-003
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:439	EXT4-INV-GROUPS-019,EXT4-INV-GROUPS-001,EXT4-INV-GROUPS-002,EXT4-INV-GROUPS-003
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:444	EXT4-INV-GROUPS-017
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:446	EXT4-INV-GROUPS-017
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:448	EXT4-INV-GROUPS-017
+kernel-checks	fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:482	set-aside: consequence: ext4_get_group_desc returned NULL for a group number past the group count
+kernel-checks	fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:486	EXT4-INV-GROUPS-001
+kernel-checks	fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:488	EXT4-INV-GROUPS-001
+kernel-checks	fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:490	EXT4-INV-GROUPS-001
+kernel-checks	fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:494	set-aside: memory allocation failure (no buffer for the bitmap block); not a format rule
+kernel-checks	fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:520	EXT4-INV-GROUPS-009
+kernel-checks	fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:522	EXT4-INV-GROUPS-009
+kernel-checks	fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:529	EXT4-INV-GROUPS-006,EXT4-INV-GROUPS-030
+kernel-checks	fs/ext4/balloc.c:ext4_wait_block_bitmap:583	set-aside: consequence: ext4_get_group_desc returned NULL for a group number past the group count
+kernel-checks	fs/ext4/balloc.c:ext4_wait_block_bitmap:586	set-aside: I/O error reading the bitmap block; not a format rule
+kernel-checks	fs/ext4/balloc.c:ext4_wait_block_bitmap:589	set-aside: I/O error reading the bitmap block (corruption flag set after it); not a format rule
+kernel-checks	fs/ext4/block_validity.c:add_system_zone:85	EXT4-INV-GROUPS-005,EXT4-INV-GROUPS-004,EXT4-INV-GROUPS-031
+kernel-checks	fs/ext4/block_validity.c:ext4_protect_reserved_inode:178	EXT4-INV-GROUPS-031
+kernel-checks	fs/ext4/block_validity.c:ext4_protect_reserved_inode:179	EXT4-INV-GROUPS-031
+kernel-checks	fs/ext4/fsmap.c:ext4_getfsmap_find_fixed_metadata:483	set-aside: consequence: ext4_get_group_desc returned NULL for a group number past the group count
+kernel-checks	fs/ext4/ialloc.c:ext4_validate_inode_bitmap:97	set-aside: consequence: the group is already marked corrupt in memory by an earlier check
+kernel-checks	fs/ext4/ialloc.c:ext4_validate_inode_bitmap:106	EXT4-INV-GROUPS-008
+kernel-checks	fs/ext4/ialloc.c:ext4_validate_inode_bitmap:108	EXT4-INV-GROUPS-008
+kernel-checks	fs/ext4/ialloc.c:ext4_validate_inode_bitmap:110	EXT4-INV-GROUPS-008
+kernel-checks	fs/ext4/ialloc.c:ext4_read_inode_bitmap:135	set-aside: consequence: ext4_get_group_desc returned NULL for a group number past the group count
+kernel-checks	fs/ext4/ialloc.c:ext4_read_inode_bitmap:140	EXT4-INV-GROUPS-002
+kernel-checks	fs/ext4/ialloc.c:ext4_read_inode_bitmap:142	EXT4-INV-GROUPS-002
+kernel-checks	fs/ext4/ialloc.c:ext4_read_inode_bitmap:144	EXT4-INV-GROUPS-002
+kernel-checks	fs/ext4/ialloc.c:ext4_read_inode_bitmap:148	set-aside: memory allocation failure (no buffer for the bitmap block); not a format rule
+kernel-checks	fs/ext4/ialloc.c:ext4_read_inode_bitmap:168	EXT4-INV-GROUPS-010
+kernel-checks	fs/ext4/ialloc.c:ext4_read_inode_bitmap:170	EXT4-INV-GROUPS-010
+kernel-checks	fs/ext4/ialloc.c:ext4_read_inode_bitmap:203	set-aside: I/O error reading the bitmap block; not a format rule
+kernel-checks	fs/ext4/ialloc.c:ext4_read_inode_bitmap:206	set-aside: I/O error reading the bitmap block (corruption flag set after it); not a format rule
+kernel-checks	fs/ext4/ialloc.c:ext4_free_inode:284	set-aside: argument check on the inode number being freed (reserved or past the inode count); the number comes from the caller, not from a group structure
+kernel-checks	fs/ext4/ialloc.c:ext4_free_inode:299	set-aside: consequence: the inode bitmap of the group is already marked corrupt in memory
+kernel-checks	fs/ext4/ialloc.c:ext4_free_inode:356	EXT4-INV-GROUPS-022
+kernel-checks	fs/ext4/ialloc.c:ext4_free_inode:357	EXT4-INV-GROUPS-022
+kernel-checks	fs/ext4/ialloc.c:ext4_mark_inode_used:771	set-aside: argument check on the inode number during fast-commit replay; not a group structure rule
+kernel-checks	fs/ext4/ialloc.c:__ext4_new_inode:1082	EXT4-INV-GROUPS-024
+kernel-checks	fs/ext4/ialloc.c:__ext4_new_inode:1084	EXT4-INV-GROUPS-024
+kernel-checks	fs/ext4/ialloc.c:__ext4_new_inode:1198	set-aside: consequence: the group info of the group is missing in memory
+kernel-checks	fs/ext4/ialloc.c:__ext4_new_inode:1288	EXT4-INV-GROUPS-022
+kernel-checks	fs/ext4/ialloc.c:__ext4_new_inode:1290	EXT4-INV-GROUPS-022
+kernel-checks	fs/ext4/ialloc.c:ext4_init_inode_table:1565	EXT4-INV-GROUPS-013
+kernel-checks	fs/ext4/ialloc.c:ext4_init_inode_table:1581	EXT4-INV-GROUPS-014
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_generate_buddy:1314	EXT4-INV-GROUPS-025
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_generate_buddy:1323	EXT4-INV-GROUPS-025
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_init_cache:1480	set-aside: consequence: the group info of the group is missing in memory
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_init_group:1617	set-aside: consequence: the group info of the group is missing in memory
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_load_buddy_gfp:1691	set-aside: consequence: the group info of the group is missing in memory
+kernel-checks	fs/ext4/mballoc.c:mb_free_blocks:2044	EXT4-INV-GROUPS-020
+kernel-checks	fs/ext4/mballoc.c:mb_free_blocks:2046	EXT4-INV-GROUPS-020
+kernel-checks	fs/ext4/mballoc.c:mb_find_extent:2135	set-aside: inconsistency of the in-memory buddy cache (extent past the group end), not a rule about an on-disk structure
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_find_by_goal:2441	set-aside: consequence: the group info of the group is missing in memory
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_simple_scan_group:2525	EXT4-INV-GROUPS-025
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_simple_scan_group:2528	EXT4-INV-GROUPS-025
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_complex_scan_group:2581	EXT4-INV-GROUPS-025
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_complex_scan_group:2583	EXT4-INV-GROUPS-025
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_complex_scan_group:2612	EXT4-INV-GROUPS-025
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_complex_scan_group:2614	EXT4-INV-GROUPS-025
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_good_group_nolock:2788	set-aside: consequence: the group info of the group is missing in memory
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_mark_diskspace_used:4222	EXT4-INV-GROUPS-032
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_mark_diskspace_used:4234	EXT4-INV-GROUPS-032
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_mark_bb:4284	EXT4-INV-GROUPS-032
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_mark_pa_deleted:5126	set-aside: in-memory preallocation bookkeeping; not an on-disk structure
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_release_inode_pa:5459	set-aside: in-memory preallocation bookkeeping; not an on-disk structure
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_release_group_pa:5481	set-aside: in-memory preallocation bookkeeping; not an on-disk structure
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_discard_group_preallocations:5521	set-aside: I/O or consequence error while reading the bitmap for preallocation discard; not a format rule
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_discard_group_preallocations:5529	set-aside: error loading the in-memory buddy cache; consequence of an earlier bitmap check
+kernel-checks	fs/ext4/mballoc.c:ext4_discard_preallocations:5689	set-aside: error loading the in-memory buddy cache; consequence of an earlier bitmap check
+kernel-checks	fs/ext4/mballoc.c:ext4_discard_preallocations:5697	set-aside: I/O or consequence error while reading the bitmap for preallocation discard; not a format rule
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_discard_lg_preallocations:5995	set-aside: error loading the in-memory buddy cache; consequence of an earlier bitmap check
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_free_metadata:6472	set-aside: in-memory list of blocks to free; not an on-disk structure
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_clear_bb:6551	EXT4-INV-GROUPS-032
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_clear_bb:6588	EXT4-INV-GROUPS-032
+kernel-checks	fs/ext4/mballoc.c:ext4_free_blocks:6718	EXT4-INV-GROUPS-032
+kernel-checks	fs/ext4/mballoc.c:ext4_group_add_blocks:6819	set-aside: online resize bookkeeping (blocks added past the group end); not a rule about an existing structure
+kernel-checks	fs/ext4/mballoc.c:ext4_group_add_blocks:6830	EXT4-INV-GROUPS-032
+kernel-checks	fs/ext4/mballoc.c:ext4_group_add_blocks:6844	set-aside: online resize path: bit already clear while adding blocks to a group; not a rule about an existing structure
+kernel-checks	fs/ext4/mballoc.c:ext4_trim_all_free:7004	set-aside: error loading the in-memory buddy cache during FITRIM; consequence of an earlier bitmap check
+kernel-checks	fs/ext4/super.c:count_overhead:4240	EXT4-INV-GROUPS-030
+kernel-checks	fs/ext4/super.c:ext4_group_desc_init:4975	EXT4-INV-GROUPS-001,EXT4-INV-GROUPS-002,EXT4-INV-GROUPS-003,EXT4-INV-GROUPS-004,EXT4-INV-GROUPS-006
+kernel-validators	fs/ext4/balloc.c:ext4_validate_block_bitmap	EXT4-INV-GROUPS-007,EXT4-INV-GROUPS-019,EXT4-INV-GROUPS-017,EXT4-INV-GROUPS-001,EXT4-INV-GROUPS-002,EXT4-INV-GROUPS-003
+kernel-validators	fs/ext4/ialloc.c:ext4_validate_inode_bitmap	EXT4-INV-GROUPS-008
+checksums	group_desc	EXT4-INV-GROUPS-006
+checksums	block_bitmap	EXT4-INV-GROUPS-007
+checksums	inode_bitmap	EXT4-INV-GROUPS-008
+tests	tests/d_fallocate_blkmap	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is fallocate on a block-mapped filesystem (debugfs)
+tests	tests/d_punch	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is hole punching (debugfs)
+tests	tests/d_punch_bigalloc	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is hole punching on bigalloc (debugfs); the check is that the free counts end up right after writes, not a damaged image
+tests	tests/e_brel_bma	set-aside: library unit test of the block relocation table; no image is checked
+tests	tests/f_bad_bbitmap	EXT4-INV-GROUPS-007,EXT4-INV-GROUPS-006
+tests	tests/f_bad_bmap_csum	EXT4-INV-GROUPS-007,EXT4-INV-GROUPS-008,EXT4-INV-GROUPS-006
+tests	tests/f_bad_gdt_csum	EXT4-INV-GROUPS-006
+tests	tests/f_bad_ibitmap	EXT4-INV-GROUPS-008,EXT4-INV-GROUPS-006
+tests	tests/f_bad_inode_csum	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is inode checksum failures
+tests	tests/f_badjour_encrypted	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a journal inode with the encrypt flag
+tests	tests/f_badjourblks	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is illegal blocks in the journal inode
+tests	tests/f_badprimary	EXT4-INV-GROUPS-035
+tests	tests/f_badtable	EXT4-INV-GROUPS-035
+tests	tests/f_bbinode	EXT4-INV-GROUPS-035
+tests	tests/f_bitmaps	EXT4-INV-GROUPS-020,EXT4-INV-GROUPS-021,EXT4-INV-GROUPS-022,EXT4-INV-GROUPS-023,EXT4-INV-GROUPS-018
+tests	tests/f_boundscheck	EXT4-INV-GROUPS-003
+tests	tests/f_desc_size_128	set-aside: valid image with 128-byte group descriptors; no rule is broken
+tests	tests/f_desc_size_bad	set-aside: the broken rule is the descriptor size (s_desc_size not a power of two), which belongs to the SUPER area
+tests	tests/f_ea_bad_csum	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is an extended attribute block checksum
+tests	tests/f_ea_checks	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is extended attribute block checks
+tests	tests/f_emptydir	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is directory block 0 iteration
+tests	tests/f_end-bitmap	EXT4-INV-GROUPS-017,EXT4-INV-GROUPS-018,EXT4-INV-GROUPS-025
+tests	tests/f_extent_bad_node	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is an extent tree node checksum
+tests	tests/f_extent_int_bad_extent	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a bad extent in an internal extent node
+tests	tests/f_extent_int_bad_magic	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a bad magic number in an internal extent node
+tests	tests/f_extent_leaf_bad_extent	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a bad extent in a leaf extent node
+tests	tests/f_extent_leaf_bad_magic	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a bad magic number in a leaf extent node
+tests	tests/f_extent_oobounds	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is an extent past the allowed bounds
+tests	tests/f_extra_journal	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a journal inode without the has_journal feature
+tests	tests/f_full_bg	set-aside: valid image with the inode table in the last block of the first group; no rule is broken
+tests	tests/f_holedir	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is directories with holes and illegal blocks
+tests	tests/f_holedir2	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is directories with holes and zero i_size
+tests	tests/f_holedir4	EXT4-INV-GROUPS-036
+tests	tests/f_illbbitmap	EXT4-INV-GROUPS-001
+tests	tests/f_illibitmap	EXT4-INV-GROUPS-002
+tests	tests/f_illitable	EXT4-INV-GROUPS-003
+tests	tests/f_illitable_flexbg	EXT4-INV-GROUPS-003,EXT4-INV-GROUPS-006
+tests	tests/f_inlinedata_flags	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is inline data flags
+tests	tests/f_jnl_32bit	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is the 32-bit journal format
+tests	tests/f_jnl_64bit	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is the 64-bit journal format
+tests	tests/f_jnl_etb_alloc_fail	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is extent tree block allocation failure while recreating the journal
+tests	tests/f_many_subdirs	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a directory with more than 65000 subdirectories
+tests	tests/f_miss_blk_bmap	EXT4-INV-GROUPS-001
+tests	tests/f_miss_journal	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a missing journal inode
+tests	tests/f_misstable	EXT4-INV-GROUPS-003
+tests	tests/f_mke2fs2b	EXT4-INV-GROUPS-029
+tests	tests/f_no	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is answering 'no' to the repair prompts
+tests	tests/f_okgroup	set-aside: valid image of 8193 blocks; no rule is broken
+tests	tests/f_overfsblks	EXT4-INV-GROUPS-005
+tests	tests/f_readonly_fsck	EXT4-INV-GROUPS-028
+tests	tests/f_resize_inode	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is the resize inode
+tests	tests/f_summary_counts	EXT4-INV-GROUPS-025,EXT4-INV-GROUPS-026,EXT4-INV-GROUPS-027
+tests	tests/f_uninit_bad_free_inodes	EXT4-INV-GROUPS-013,EXT4-INV-GROUPS-026,EXT4-INV-GROUPS-029
+tests	tests/f_uninit_blk_used_not_set	EXT4-INV-GROUPS-013,EXT4-INV-GROUPS-016
+tests	tests/f_uninit_checksum_bad	EXT4-INV-GROUPS-006
+tests	tests/f_uninit_enable	EXT4-INV-GROUPS-006
+tests	tests/f_uninit_inode_past_unused	EXT4-INV-GROUPS-015
+tests	tests/f_uninit_last_uninit	EXT4-INV-GROUPS-011
+tests	tests/f_uninit_set_inode_not_set	EXT4-INV-GROUPS-013,EXT4-INV-GROUPS-016
+tests	tests/f_unused_itable	EXT4-INV-GROUPS-015,EXT4-INV-GROUPS-026
+tests	tests/f_write_ea_no_extra_isize	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is writing an extended attribute when i_extra_isize is zero
+tests	tests/f_write_ea_toobig_extra_isize	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is writing an extended attribute when i_extra_isize is too big
+tests	tests/f_write_ea_toosmall_extra_isize	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is writing an extended attribute when i_extra_isize is too small
+tests	tests/f_yes	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is answering 'yes' to the repair prompts
+tests	tests/f_yesall	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is answering 'yes to all' to the repair prompts
+tests	tests/f_yesthenall	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is answering 'yes' then 'all' to the repair prompts
+tests	tests/f_yesthenno	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is answering 'yes' then 'no' to the repair prompts
+tests	tests/f_zero_group	EXT4-INV-GROUPS-001,EXT4-INV-GROUPS-025
+tests	tests/f_zeroed_ext_header	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is an inode with a zeroed extent header
+tests	tests/i_bitmaps	set-aside: e2image bitmap round trip; no rule is checked
+tests	tests/i_zero_super	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is an image with a zeroed superblock restored from a backup
+tests	tests/j_corrupt_sb_magic	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a corrupt journal superblock magic
+tests	tests/j_ext_long_trans	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a journal transaction that overwrites free space (external journal)
+tests	tests/j_long_trans	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a journal transaction that overwrites free space
+tests	tests/j_long_trans_mcsum_32bit	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a journal transaction that overwrites free space (32bit, metadata_csum)
+tests	tests/j_long_trans_mcsum_64bit	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a journal transaction that overwrites free space (64bit, metadata_csum)
+tests	tests/j_recover_csum2_32bit	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is journal recovery with checksum v2
+tests	tests/j_recover_csum2_64bit	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is journal recovery with checksum v2
+tests	tests/j_recover_csum3_64bit	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is journal recovery with checksum v3
+tests	tests/j_short_revoke_trans	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is journal revoke records
+tests	tests/j_short_trans	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is a journal transaction that overwrites the bitmaps
+tests	tests/j_short_trans_64bit	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is a journal transaction that overwrites the bitmaps
+tests	tests/j_short_trans_mcsum_64bit	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is a journal transaction that overwrites the bitmaps
+tests	tests/j_short_trans_old_csum	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is a journal transaction that overwrites the bitmaps
+tests	tests/j_short_trans_open_recover	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is journal recovery of an open journal
+tests	tests/j_short_trans_recover	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is journal recovery with debugfs
+tests	tests/j_short_trans_recover_mcsum_64bit	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is journal recovery of an uncommitted transaction
+tests	tests/j_short_uncommitted_trans	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is an uncommitted journal transaction
+tests	tests/r_32to64bit	set-aside: resize2fs test: the result is checked with e2fsck on a valid image; no rule is broken on input
+tests	tests/r_32to64bit_move_itable	set-aside: resize2fs test: the result is checked with e2fsck on a valid image; no rule is broken on input
+tests	tests/r_64to32bit	set-aside: resize2fs test: the result is checked with e2fsck on a valid image; no rule is broken on input
+tests	tests/r_bigalloc_big_expand	set-aside: resize2fs test: the result is checked with e2fsck on a valid image; no rule is broken on input
+tests	tests/r_min_itable	set-aside: resize2fs test: the result is checked with e2fsck on a valid image; no rule is broken on input
+tests	tests/r_move_itable	set-aside: resize2fs test: the result is checked with e2fsck on a valid image; no rule is broken on input
+tests	tests/r_move_itable_nostride	set-aside: resize2fs test: the result is checked with e2fsck on a valid image; no rule is broken on input
+tests	tests/r_move_itable_realloc	set-aside: resize2fs test: the result is checked with e2fsck on a valid image; no rule is broken on input
+tests	tests/t_replay_and_set	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is journal replay followed by clearing features

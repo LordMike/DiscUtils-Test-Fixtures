@@ -1,0 +1,2 @@
+e2fsprogs	doc/libext2fs.texinfo	library API manual (ext2fs_open/initialize/file/inode/dir/bitmap/icount function reference); describes call signatures and flags, not on-disk forms. Its ext2fs_initialize defaults (1024-byte blocks, first_data_block by block size, 20 mounts, 180 days) are stale: initialize.c at v1.47.4 sets s_first_data_block from s_log_cluster_size, so the file is not used as a citation
+e2fsprogs	doc/texinfo.tex	TeX macro package for typesetting the texinfo manuals; no ext4 content

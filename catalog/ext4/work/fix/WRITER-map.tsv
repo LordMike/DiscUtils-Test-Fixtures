@@ -1,0 +1,63 @@
+item	action	cases_or_reason
+EXT4_ORPHAN_FS	not-relevant	in-memory mask: set in s_mount_state only while ext4_orphan_cleanup runs and cleared before s_state is written from s_mount_state (super.c 5734-5736, 1340); never on disk
+EXT4_FEATURE_COMPAT_DIR_PREALLOC	not-relevant	compat bit dir_prealloc (0x1): not in mke2fs ok_features or tune2fs ok_features at v1.41.3 and v1.47.4; no kernel code sets it; no on-disk structure is defined for it; only e2fsck reads s_prealloc_dir_blocks
+EXT4_FEATURE_COMPAT_IMAGIC_INODES	not-relevant	compat bit imagic_inodes (0x2): not in mke2fs ok_features or tune2fs ok_features at v1.41.3 and v1.47.4; no kernel code sets it; no on-disk structure is defined for it; the per-inode IMAGIC flag is a separate item
+EXT4_FEATURE_RO_COMPAT_BTREE_DIR	not-relevant	ro_compat bit btree_dir (0x4): never implemented ("not used in kernel or e2fsprogs", super.rst); not in either ok_features list; no writer
+EXT4_FEATURE_INCOMPAT_COMPRESSION	not-relevant	incompat bit compression (0x1): never implemented in mainline; not in either ok_features list; no writer
+EXT4_FEATURE_INCOMPAT_DIRDATA	not-relevant	incompat bit dirdata (0x1000): codepoint reserved only (f710b4b96ba2); no implementation; not in either ok_features list; no writer
+EXT2_FEATURE_COMPAT_DIR_PREALLOC	not-relevant	compat bit dir_prealloc (0x1): not in mke2fs ok_features or tune2fs ok_features at v1.41.3 and v1.47.4; no kernel code sets it; no on-disk structure is defined for it; only e2fsck reads s_prealloc_dir_blocks
+EXT2_FEATURE_COMPAT_IMAGIC_INODES	not-relevant	compat bit imagic_inodes (0x2): not in mke2fs ok_features or tune2fs ok_features at v1.41.3 and v1.47.4; no kernel code sets it; no on-disk structure is defined for it; the per-inode IMAGIC flag is a separate item
+EXT2_FEATURE_COMPAT_LAZY_BG	not-relevant	compat bits lazy_bg (0x40) / exclude_bitmap (0x100): no structure defined in Linux or e2fsprogs; not in mke2fs or tune2fs ok_features at v1.41.3 or v1.47.4; only debugfs sets them
+EXT2_FEATURE_COMPAT_EXCLUDE_BITMAP	not-relevant	compat bits lazy_bg (0x40) / exclude_bitmap (0x100): no structure defined in Linux or e2fsprogs; not in mke2fs or tune2fs ok_features at v1.41.3 or v1.47.4; only debugfs sets them
+EXT4_FEATURE_RO_COMPAT_HAS_SNAPSHOT	not-relevant	ro_compat bit has_snapshot (0x80): reserved for the out-of-tree Next3 snapshot patch; not in either ok_features list; the kernel does not list it in EXT4_FEATURE_RO_COMPAT_SUPP
+EXT2_FEATURE_INCOMPAT_COMPRESSION	not-relevant	incompat bit compression (0x1): never implemented in mainline; not in either ok_features list; no writer
+EXT2_FEATURE_COMPAT_SUPP	not-relevant	compile-time mask of the ext2-era supported compat features (value 0); no on-disk content of its own
+e2p:dir_prealloc	not-relevant	compat bit dir_prealloc (0x1): not in mke2fs ok_features or tune2fs ok_features at v1.41.3 and v1.47.4; no kernel code sets it; no on-disk structure is defined for it; only e2fsck reads s_prealloc_dir_blocks
+e2p:imagic_inodes	not-relevant	compat bit imagic_inodes (0x2): not in mke2fs ok_features or tune2fs ok_features at v1.41.3 and v1.47.4; no kernel code sets it; no on-disk structure is defined for it; the per-inode IMAGIC flag is a separate item
+e2p:lazy_bg	not-relevant	compat bits lazy_bg (0x40) / exclude_bitmap (0x100): no structure defined in Linux or e2fsprogs; not in mke2fs or tune2fs ok_features at v1.41.3 or v1.47.4; only debugfs sets them
+e2p:snapshot_bitmap	not-relevant	compat bits lazy_bg (0x40) / exclude_bitmap (0x100): no structure defined in Linux or e2fsprogs; not in mke2fs or tune2fs ok_features at v1.41.3 or v1.47.4; only debugfs sets them
+e2p:compression	not-relevant	incompat bit compression (0x1): never implemented in mainline; not in either ok_features list; no writer
+e2p:dirdata	not-relevant	incompat bit dirdata (0x1000): codepoint reserved only (f710b4b96ba2); no implementation; not in either ok_features list; no writer
+EXT4_DIRTY_FL	not-relevant	compression-era i_flags bit (0x100): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+EXT4_COMPRBLK_FL	not-relevant	compression-era i_flags bit (0x200): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+EXT4_NOCOMPR_FL	not-relevant	compression-era i_flags bit (0x400): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+EXT4_IMAGIC_FL	not-relevant	i_flags bit IMAGIC (0x2000, AFS magic): not in EXT2_FL_USER_MODIFIABLE or EXT2_FL_USER_VISIBLE; set by no kernel code and by no e2fsprogs tool; ignored by ext4
+EXT4_RESERVED_FL	not-relevant	i_flags bit 0x80000000 reserved for the ext2 library: outside the user-visible and user-modifiable masks; set by no kernel code and by no e2fsprogs tool
+EXT2_DIRTY_FL	not-relevant	compression-era i_flags bit (0x100): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+EXT2_COMPRBLK_FL	not-relevant	compression-era i_flags bit (0x200): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+EXT2_NOCOMPR_FL	not-relevant	compression-era i_flags bit (0x400): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+EXT2_IMAGIC_FL	not-relevant	i_flags bit IMAGIC (0x2000, AFS magic): not in EXT2_FL_USER_MODIFIABLE or EXT2_FL_USER_VISIBLE; set by no kernel code and by no e2fsprogs tool; ignored by ext4
+EXT4_SNAPFILE_FL	not-relevant	i_flags snapshot bit from an out-of-tree snapshot patch set ("not in mainline", inodes.rst); outside the user-visible and user-modifiable masks; set by no kernel code and by no e2fsprogs tool
+EXT4_SNAPFILE_DELETED_FL	not-relevant	i_flags snapshot bit from an out-of-tree snapshot patch set ("not in mainline", inodes.rst); outside the user-visible and user-modifiable masks; set by no kernel code and by no e2fsprogs tool
+EXT4_SNAPFILE_SHRUNK_FL	not-relevant	i_flags snapshot bit from an out-of-tree snapshot patch set ("not in mainline", inodes.rst); outside the user-visible and user-modifiable masks; set by no kernel code and by no e2fsprogs tool
+EXT2_RESERVED_FL	not-relevant	i_flags bit 0x80000000 reserved for the ext2 library: outside the user-visible and user-modifiable masks; set by no kernel code and by no e2fsprogs tool
+FS_DIRTY_FL	not-relevant	compression-era i_flags bit (0x100): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+FS_COMPRBLK_FL	not-relevant	compression-era i_flags bit (0x200): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+FS_NOCOMP_FL	not-relevant	compression-era i_flags bit (0x400): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+FS_IMAGIC_FL	not-relevant	i_flags bit IMAGIC (0x2000, AFS magic): not in EXT2_FL_USER_MODIFIABLE or EXT2_FL_USER_VISIBLE; set by no kernel code and by no e2fsprogs tool; ignored by ext4
+FS_NOCOW_FL	not-relevant	i_flags bit 0x800000 (btrfs NOCOW): ext4 does not define it (not in EXT4_FL_USER_VISIBLE, so FS_IOC_SETFLAGS answers EOPNOTSUPP); not in create_inode COPY_FLAGS_MASK; no writer
+FS_RESERVED_FL	not-relevant	i_flags bit 0x80000000 reserved for the ext2 library: outside the user-visible and user-modifiable masks; set by no kernel code and by no e2fsprogs tool
+EXT4_INODE_DIRTY	not-relevant	compression-era i_flags bit (bit 8): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+EXT4_INODE_NOCOMPR	not-relevant	compression-era i_flags bit (bit 10): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+EXT4_INODE_IMAGIC	not-relevant	i_flags bit IMAGIC (0x2000, AFS magic): not in EXT2_FL_USER_MODIFIABLE or EXT2_FL_USER_VISIBLE; set by no kernel code and by no e2fsprogs tool; ignored by ext4
+EXT4_INODE_RESERVED	not-relevant	i_flags bit 0x80000000 reserved for the ext2 library: outside the user-visible and user-modifiable masks; set by no kernel code and by no e2fsprogs tool
+EXT4_MAX_SUPP_REV	not-relevant	compile-time limit (value 1, the dynamic revision): mke2fs refuses -E revision above 1; no writer stores a larger s_rev_level
+EXT4_MMP_SEQ_MAX	map	EXT4-MMP-002,EXT4-MMP-004
+ext4_super_block.s_minor_rev_level	map	EXT4-SUPER-001
+ext4_super_block.s_algorithm_usage_bitmap	not-relevant	s_algorithm_usage_bitmap: unused field (compression-era or padding) that no kernel or e2fsprogs code writes, so every volume carries zeros there; nothing reads it
+ext4_super_block.s_prealloc_blocks	not-relevant	s_prealloc_blocks: unused field (compression-era or padding) that no kernel or e2fsprogs code writes, so every volume carries zeros there; nothing reads it
+ext4_super_block.s_prealloc_dir_blocks	not-relevant	unused field that no kernel or e2fsprogs code writes (zero on every volume); only e2fsck pass1 check_blocks reads it for its directory size test
+ext4_super_block.s_reserved_pad	not-relevant	s_reserved_pad: unused field (compression-era or padding) that no kernel or e2fsprogs code writes, so every volume carries zeros there; nothing reads it
+ext4_super_block.s_reserved	not-relevant	s_reserved: unused field (compression-era or padding) that no kernel or e2fsprogs code writes, so every volume carries zeros there; nothing reads it
+ext4_group_desc.bg_used_dirs_count_lo	map	EXT4-GROUPS-008
+ext4_group_desc.bg_free_blocks_count_hi	map	EXT4-GROUPS-009
+ext4_group_desc.bg_free_inodes_count_hi	map	EXT4-GROUPS-009
+ext4_group_desc.bg_used_dirs_count_hi	map	EXT4-GROUPS-009
+ext4_inode.i_obso_faddr	map	EXT4-INODE-001
+ext4_inode.osd2.hurd2.h_i_reserved1	map	EXT4-SUPER-010
+ext4_inode.osd2.hurd2.h_i_mode_high	map	EXT4-SUPER-010
+ext4_inode.osd2.hurd2.h_i_uid_high	map	EXT4-OWNER-002,EXT4-SUPER-010
+ext4_inode.osd2.hurd2.h_i_gid_high	map	EXT4-OWNER-002,EXT4-SUPER-010
+ext4_inode.osd2.hurd2.h_i_author	map	EXT4-SUPER-010
+ext4_extent_header.eh_max	map	EXT4-EXTENTS-002,EXT4-EXTENTS-004
+EXT4_INODE_COMPRBLK	not-relevant	compression-era i_flags bit (bit 9): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)

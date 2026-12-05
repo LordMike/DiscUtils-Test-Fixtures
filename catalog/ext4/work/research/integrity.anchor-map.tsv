@@ -1,0 +1,107 @@
+item	list	cases	reason
+EXT4_FEATURE_RO_COMPAT_QUOTA	feature-flags	EXT4-QUOTA-001,EXT4-QUOTA-002,EXT4-QUOTA-003,EXT4-QUOTA-016,EXT4-PROJECT-002	hidden quota inodes; visible quota files (q.vfsv0/1/vfsold) exist without it
+EXT4_FEATURE_RO_COMPAT_PROJECT	feature-flags	EXT4-PROJECT-001,EXT4-PROJECT-002,EXT4-PROJECT-003,EXT4-PROJECT-008,EXT4-PROJECT-009	
+EXT4_FEATURE_RO_COMPAT_GDT_CSUM	feature-flags	EXT4-CSUM-002,EXT4-CSUM-003,EXT4-CSUM-006,EXT4-CSUM-001	c.none is the absence of it
+EXT4_FEATURE_RO_COMPAT_METADATA_CSUM	feature-flags	EXT4-CSUM-004,EXT4-CSUM-005,EXT4-CSUM-006,EXT4-CSUM-007,EXT4-CSUM-008,EXT4-CSUM-009,EXT4-CSUM-010,EXT4-CSUM-011,EXT4-CSUM-012,EXT4-CSUM-013,EXT4-CSUM-014,EXT4-CSUM-015,EXT4-CSUM-016,EXT4-CSUM-017,EXT4-CSUM-020,EXT4-CSUM-022,EXT4-CSUM-023,EXT4-CSUM-024	
+EXT4_FEATURE_INCOMPAT_CSUM_SEED	feature-flags	EXT4-CSUM-018,EXT4-CSUM-019	
+EXT4_FEATURE_RO_COMPAT_VERITY	feature-flags	EXT4-VERITY-001,EXT4-VERITY-002	
+e2p:quota	feature-flags	EXT4-QUOTA-001,EXT4-QUOTA-016	tune2fs -O quota also converts visible files (q.both)
+e2p:project	feature-flags	EXT4-PROJECT-001,EXT4-PROJECT-002,EXT4-PROJECT-009	
+e2p:uninit_bg	feature-flags	EXT4-CSUM-002,EXT4-CSUM-003	
+e2p:uninit_groups	feature-flags	EXT4-CSUM-002	alias of uninit_bg
+e2p:metadata_csum	feature-flags	EXT4-CSUM-004,EXT4-CSUM-005	
+e2p:metadata_csum_seed	feature-flags	EXT4-CSUM-018,EXT4-CSUM-019	
+e2p:verity	feature-flags	EXT4-VERITY-001	
+EXT4_VERITY_FL	inode-flags	EXT4-VERITY-002,EXT4-VERITY-008	
+FS_VERITY_FL	inode-flags	EXT4-VERITY-002,EXT4-VERITY-008	
+EXT4_INODE_VERITY	inode-flags	EXT4-VERITY-002,EXT4-VERITY-008	
+EXT4_PROJINHERIT_FL	inode-flags	EXT4-PROJECT-004	
+FS_PROJINHERIT_FL	inode-flags	EXT4-PROJECT-004	
+EXT4_INODE_PROJINHERIT	inode-flags	EXT4-PROJECT-004	
+EXT4_CRC32C_CHKSUM	enum-values	EXT4-CSUM-004,EXT4-CSUM-021	
+EXT4_FT_DIR_CSUM	enum-values	EXT4-CSUM-012	dir area owns the structure
+EXT4_ERR_EFSBADCRC	enum-values	EXT4-CSUM-022	recorded in s_last_error_errcode after a checksum failure; state area owns the field
+FS_VERITY_HASH_ALG_SHA256	enum-values	EXT4-VERITY-002	
+FS_VERITY_HASH_ALG_SHA512	enum-values	EXT4-VERITY-009	
+V2_DQINFOOFF	enum-values	EXT4-QUOTA-004	
+V2_DQBLKSIZE_BITS	enum-values	EXT4-QUOTA-004,EXT4-QUOTA-005,EXT4-QUOTA-007	
+EXT4_FT_DIR_CSUM	file-types	EXT4-CSUM-012	same item as in enum-values; listed once in file-types
+EXT4_MAXQUOTAS	limits	EXT4-QUOTA-001,EXT4-PROJECT-002	three quota types: user, group, project
+EXT4_USR_QUOTA_INO	special-inodes	EXT4-QUOTA-001,EXT4-QUOTA-002	
+EXT4_GRP_QUOTA_INO	special-inodes	EXT4-QUOTA-001,EXT4-QUOTA-003	
+mount:usrjquota	mount-options	EXT4-QUOTA-013,EXT4-QUOTA-014	selects a visible quota file
+mount:grpjquota	mount-options	EXT4-QUOTA-013	same on-disk form as usrjquota for the group file (aquota.group)
+mount:jqfmt	mount-options	EXT4-QUOTA-013,EXT4-QUOTA-014,EXT4-QUOTA-015	chooses the visible quota file format
+mount:quota	mount-options	not-relevant	mount behaviour (enable quota tracking), no on-disk effect
+mount:noquota	mount-options	not-relevant	mount behaviour, no on-disk effect
+mount:usrquota	mount-options	EXT4-QUOTA-009	enables limit enforcement; only the limits already in the quota file matter on disk
+mount:grpquota	mount-options	EXT4-QUOTA-009	enables limit enforcement; no on-disk effect itself
+mount:prjquota	mount-options	EXT4-PROJECT-003	enables project limit enforcement; no on-disk effect itself
+ext4_super_block.s_usr_quota_inum	struct-fields	EXT4-QUOTA-001,EXT4-QUOTA-002	
+ext4_super_block.s_grp_quota_inum	struct-fields	EXT4-QUOTA-001,EXT4-QUOTA-003	
+ext4_super_block.s_prj_quota_inum	struct-fields	EXT4-PROJECT-002,EXT4-PROJECT-003	
+ext4_super_block.s_checksum_type	struct-fields	EXT4-CSUM-004,EXT4-CSUM-021	
+ext4_super_block.s_checksum_seed	struct-fields	EXT4-CSUM-018,EXT4-CSUM-019	
+ext4_super_block.s_checksum	struct-fields	EXT4-CSUM-004,EXT4-CSUM-023,EXT4-CSUM-022	
+ext4_group_desc.bg_checksum	struct-fields	EXT4-CSUM-002,EXT4-CSUM-003,EXT4-CSUM-005,EXT4-CSUM-001	
+ext4_group_desc.bg_block_bitmap_csum_lo	struct-fields	EXT4-CSUM-007,EXT4-CSUM-008	
+ext4_group_desc.bg_inode_bitmap_csum_lo	struct-fields	EXT4-CSUM-007,EXT4-CSUM-008	
+ext4_group_desc.bg_block_bitmap_csum_hi	struct-fields	EXT4-CSUM-008	present only with desc size >= 64
+ext4_group_desc.bg_inode_bitmap_csum_hi	struct-fields	EXT4-CSUM-008	present only with desc size >= 64
+ext4_inode.osd2.linux2.l_i_checksum_lo	struct-fields	EXT4-CSUM-009,EXT4-CSUM-010	
+ext4_inode.i_checksum_hi	struct-fields	EXT4-CSUM-009,EXT4-CSUM-010	needs i_extra_isize >= 4
+ext4_inode.i_projid	struct-fields	EXT4-PROJECT-001,EXT4-PROJECT-005,EXT4-PROJECT-006,EXT4-PROJECT-007,EXT4-PROJECT-009	
+ext4_inode.i_extra_isize	struct-fields	EXT4-PROJECT-001,EXT4-PROJECT-007,EXT4-CSUM-010	inode area owns the field; thresholds 32 (projid) and 4 (checksum hi)
+ext4_dir_entry_tail.det_checksum	struct-fields	EXT4-CSUM-012,EXT4-CSUM-014	dir area owns the structure
+dx_tail.dt_checksum	struct-fields	EXT4-CSUM-013	dir area owns the structure
+ext4_extent_tail.et_checksum	struct-fields	EXT4-CSUM-011	
+ext4_xattr_header.h_checksum	struct-fields	EXT4-CSUM-015	
+mmp_struct.mmp_checksum	struct-fields	EXT4-CSUM-016	
+ext4_orphan_block_tail.ob_checksum	struct-fields	EXT4-CSUM-017	
+fsverity_descriptor.version	struct-fields	EXT4-VERITY-002	must be 1
+fsverity_descriptor.hash_algorithm	struct-fields	EXT4-VERITY-002,EXT4-VERITY-009	
+fsverity_descriptor.log_blocksize	struct-fields	EXT4-VERITY-002,EXT4-VERITY-010	
+fsverity_descriptor.salt_size	struct-fields	EXT4-VERITY-011,EXT4-VERITY-002	
+fsverity_descriptor.sig_size	struct-fields	EXT4-VERITY-012,EXT4-VERITY-013	
+fsverity_descriptor.__reserved_0x04	struct-fields	EXT4-VERITY-002	user-space name of the sig_size slot; must be 0 when no signature
+fsverity_descriptor.data_size	struct-fields	EXT4-VERITY-002,EXT4-VERITY-008,EXT4-VERITY-018	
+fsverity_descriptor.root_hash	struct-fields	EXT4-VERITY-002,EXT4-VERITY-005,EXT4-VERITY-006,EXT4-VERITY-007,EXT4-VERITY-008,EXT4-VERITY-009	
+fsverity_descriptor.salt	struct-fields	EXT4-VERITY-011	
+fsverity_descriptor.__reserved	struct-fields	EXT4-VERITY-002	must be zero
+fsverity_descriptor.signature	struct-fields	EXT4-VERITY-012	
+v2_disk_dqheader.dqh_magic	struct-fields	EXT4-QUOTA-004	
+v2_disk_dqheader.dqh_version	struct-fields	EXT4-QUOTA-004,EXT4-QUOTA-013,EXT4-QUOTA-014	
+v2_disk_dqinfo.dqi_bgrace	struct-fields	EXT4-QUOTA-011,EXT4-QUOTA-004	
+v2_disk_dqinfo.dqi_igrace	struct-fields	EXT4-QUOTA-011,EXT4-QUOTA-004	
+v2_disk_dqinfo.dqi_flags	struct-fields	EXT4-QUOTA-004	always written as 0 by Linux and e2fsprogs
+v2_disk_dqinfo.dqi_blocks	struct-fields	EXT4-QUOTA-004,EXT4-QUOTA-007,EXT4-QUOTA-008	
+v2_disk_dqinfo.dqi_free_blk	struct-fields	EXT4-QUOTA-008	
+v2_disk_dqinfo.dqi_free_entry	struct-fields	EXT4-QUOTA-007	
+v2r1_disk_dqblk.dqb_id	struct-fields	EXT4-QUOTA-005,EXT4-QUOTA-006	usage fields present in every entry
+v2r1_disk_dqblk.dqb_pad	struct-fields	EXT4-QUOTA-005,EXT4-QUOTA-006	usage fields present in every entry
+v2r1_disk_dqblk.dqb_curinodes	struct-fields	EXT4-QUOTA-005,EXT4-QUOTA-006	usage fields present in every entry
+v2r1_disk_dqblk.dqb_curspace	struct-fields	EXT4-QUOTA-005,EXT4-QUOTA-006	usage fields present in every entry
+v2r1_disk_dqblk.dqb_ihardlimit	struct-fields	EXT4-QUOTA-009,EXT4-QUOTA-010	
+v2r1_disk_dqblk.dqb_isoftlimit	struct-fields	EXT4-QUOTA-009,EXT4-QUOTA-010	
+v2r1_disk_dqblk.dqb_bhardlimit	struct-fields	EXT4-QUOTA-009,EXT4-QUOTA-010	
+v2r1_disk_dqblk.dqb_bsoftlimit	struct-fields	EXT4-QUOTA-009,EXT4-QUOTA-010	
+v2r1_disk_dqblk.dqb_btime	struct-fields	EXT4-QUOTA-012	
+v2r1_disk_dqblk.dqb_itime	struct-fields	EXT4-QUOTA-012	
+qt_disk_dqdbheader.dqdh_next_free	struct-fields	EXT4-QUOTA-007	
+qt_disk_dqdbheader.dqdh_prev_free	struct-fields	EXT4-QUOTA-007	
+qt_disk_dqdbheader.dqdh_entries	struct-fields	EXT4-QUOTA-007	
+qt_disk_dqdbheader.dqdh_pad1	struct-fields	EXT4-QUOTA-005	padding, always zero
+qt_disk_dqdbheader.dqdh_pad2	struct-fields	EXT4-QUOTA-005	padding, always zero
+FS_IOC_ENABLE_VERITY	ioctls	EXT4-VERITY-002	the only way the driver produces verity metadata
+FS_IOC_MEASURE_VERITY	ioctls	not-relevant	returns the file digest computed from the descriptor; no on-disk effect
+FS_IOC_READ_VERITY_METADATA	ioctls	EXT4-VERITY-002,EXT4-VERITY-012	read-only; lets a proof read the Merkle tree, descriptor and signature without raw access
+FS_IOC_FSSETXATTR	ioctls	EXT4-PROJECT-001,EXT4-PROJECT-005,EXT4-PROJECT-004	inode area owns the ioctl row; these cases cover the on-disk projid
+FS_IOC_FSGETXATTR	ioctls	EXT4-PROJECT-001,EXT4-PROJECT-005	read side of the project id
+EXT4_IOC_SETFSUUID	ioctls	EXT4-CSUM-019	only allowed with csum_seed on checksummed filesystems
+EXT4_IOC_SET_TUNE_SB_PARAM	ioctls	EXT4-CSUM-018	can set the csum_seed feature and s_checksum_seed on a mounted fs
+mke2fs:-E quotatype	tool-options	EXT4-QUOTA-001,EXT4-QUOTA-002,EXT4-QUOTA-003,EXT4-PROJECT-003	
+tune2fs:-Q	tool-options	EXT4-QUOTA-016,EXT4-QUOTA-001,EXT4-PROJECT-003	
+tune2fs:-E prj	tool-options	EXT4-PROJECT-002	
+tune2fs:-E ^prj	tool-options	EXT4-PROJECT-009	
+tune2fs:-U	tool-options	EXT4-CSUM-019	
+mke2fs:-I	tool-options	EXT4-PROJECT-001,EXT4-PROJECT-008,EXT4-CSUM-010	inode size selects whether projid and checksum_hi fit

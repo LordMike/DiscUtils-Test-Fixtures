@@ -1,0 +1,8 @@
+kernel-checks	fs/ext4/verity.c:ext4_begin_enable_verity:134	set-aside: enable-time refusal (FS_IOC_ENABLE_VERITY on a block-mapped file returns -EOPNOTSUPP), not a rule about stored structures; the stored-form rule is EXT4-INV-VERITY-001
+kernel-checks	fs/ext4/verity.c:ext4_get_verity_descriptor_location:290	EXT4-INV-VERITY-001
+kernel-checks	fs/ext4/verity.c:ext4_get_verity_descriptor_location:291	EXT4-INV-VERITY-001
+kernel-checks	fs/ext4/verity.c:ext4_get_verity_descriptor_location:300	EXT4-INV-VERITY-002
+kernel-checks	fs/ext4/verity.c:ext4_get_verity_descriptor_location:302	EXT4-INV-VERITY-002
+kernel-checks	fs/ext4/verity.c:ext4_get_verity_descriptor_location:337	EXT4-INV-VERITY-003,EXT4-INV-VERITY-004
+kernel-checks	fs/ext4/verity.c:ext4_get_verity_descriptor_location:338	EXT4-INV-VERITY-003,EXT4-INV-VERITY-004
+tests	tests/f_verity	set-aside: valid verity image that e2fsck passes clean (exit 0); cited as an example context for the VERITY invariants but it exercises no violation

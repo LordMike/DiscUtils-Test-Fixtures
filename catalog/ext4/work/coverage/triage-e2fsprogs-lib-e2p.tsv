@@ -1,0 +1,17 @@
+repo	path	decision	reason
+e2fsprogs	lib/e2p/Android.bp	skip	build glue: Android build module definition
+e2fsprogs	lib/e2p/Makefile.in	skip	build glue: make rules and object lists
+e2fsprogs	lib/e2p/e2p.h	read	header declaring E2P_FEATURE_* type constants and e2p prototypes; names feature classes, so checked against feature handling
+e2fsprogs	lib/e2p/e2p.pc.in	skip	build glue: pkg-config template
+e2fsprogs	lib/e2p/errcode.c	skip	in-memory string table mapping library error codes to names for output only
+e2fsprogs	lib/e2p/fgetversion.c	read	EXT2_IOC_GETVERSION ioctl wrapper; version is the inode generation field, so on-disk value
+e2fsprogs	lib/e2p/fsetversion.c	read	EXT2_IOC_SETVERSION ioctl wrapper; writes the inode generation field, so on-disk value
+e2fsprogs	lib/e2p/getversion.c	read	EXT2_IOC_GETVERSION ioctl wrapper on an fd; inode generation field, so on-disk value
+e2fsprogs	lib/e2p/iod.c	skip	in-memory directory iteration via readdir/opendir; no on-disk structure
+e2fsprogs	lib/e2p/ostype.c	read	maps s_creator_os on-disk values (EXT2_OS_*) to names; value meanings needed
+e2fsprogs	lib/e2p/parse_num.c	skip	userspace CLI parsing of block-count suffixes; no on-disk layout
+e2fsprogs	lib/e2p/pe.c	read	maps s_errors on-disk values (EXT2_ERRORS_*) to names; value meanings needed
+e2fsprogs	lib/e2p/percent.c	skip	arithmetic helper for percentage of a base count; no on-disk structure
+e2fsprogs	lib/e2p/ps.c	read	decodes s_state bits (EXT2_VALID_FS, EXT2_ERROR_FS) on disk; state meaning needed
+e2fsprogs	lib/e2p/setversion.c	read	EXT2_IOC_SETVERSION ioctl wrapper; writes the inode generation field, so on-disk value
+e2fsprogs	lib/e2p/uuid.c	skip	userspace UUID unpacking and string formatting for output; the on-disk layout is defined elsewhere

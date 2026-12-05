@@ -1,0 +1,298 @@
+list	status	item	v3.16 value	v7.3 value	v3.16 source	v7.3 source	disposition
+enum-values.tsv	only-in-v7.3	DX_HASH_LAST/linux		s_def_hash_version / dx_root_info.hash_version|DX_HASH_SIPHASH		fs/ext4/ext4.h:2655	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	DX_HASH_SIPHASH/linux		s_def_hash_version / dx_root_info.hash_version|6		fs/ext4/ext4.h:2654	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_DEF_PROJID/linux		s_def_resuid / s_def_resgid / s_checkinterval / s_max_mnt_count defaults|0		fs/ext4/ext4.h:2454	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_ENC_UTF8_12_1/linux		s_encoding / s_encoding_flags|1		fs/ext4/ext4.h:1509	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_ERR_EBUSY/linux		s_first_error_errcode / s_last_error_errcode|13		fs/ext4/ext4.h:2030	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_ERR_EEXIST/linux		s_first_error_errcode / s_last_error_errcode|10		fs/ext4/ext4.h:2027	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_ERR_EFAULT/linux		s_first_error_errcode / s_last_error_errcode|17		fs/ext4/ext4.h:2034	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_ERR_EFBIG/linux		s_first_error_errcode / s_last_error_errcode|9		fs/ext4/ext4.h:2026	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_ERR_EFSBADCRC/linux		s_first_error_errcode / s_last_error_errcode|4		fs/ext4/ext4.h:2021	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_ERR_EFSCORRUPTED/linux		s_first_error_errcode / s_last_error_errcode|5		fs/ext4/ext4.h:2022	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_ERR_EIO/linux		s_first_error_errcode / s_last_error_errcode|2		fs/ext4/ext4.h:2019	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_ERR_ENOKEY/linux		s_first_error_errcode / s_last_error_errcode|7		fs/ext4/ext4.h:2024	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_ERR_ENOMEM/linux		s_first_error_errcode / s_last_error_errcode|3		fs/ext4/ext4.h:2020	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_ERR_ENOSPC/linux		s_first_error_errcode / s_last_error_errcode|6		fs/ext4/ext4.h:2023	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_ERR_ENOTDIR/linux		s_first_error_errcode / s_last_error_errcode|14		fs/ext4/ext4.h:2031	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_ERR_ENOTEMPTY/linux		s_first_error_errcode / s_last_error_errcode|15		fs/ext4/ext4.h:2032	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_ERR_EOVERFLOW/linux		s_first_error_errcode / s_last_error_errcode|12		fs/ext4/ext4.h:2029	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_ERR_ERANGE/linux		s_first_error_errcode / s_last_error_errcode|11		fs/ext4/ext4.h:2028	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_ERR_EROFS/linux		s_first_error_errcode / s_last_error_errcode|8		fs/ext4/ext4.h:2025	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_ERR_ESHUTDOWN/linux		s_first_error_errcode / s_last_error_errcode|16		fs/ext4/ext4.h:2033	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_ERR_UNKNOWN/linux		s_first_error_errcode / s_last_error_errcode|1		fs/ext4/ext4.h:2018	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_REASON_CROSS_RENAME/linux		fast commit ineligibility reason|1		fs/ext4/fast_commit.h:91	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_REASON_ENCRYPTED_FILENAME/linux		fast commit ineligibility reason|9		fs/ext4/fast_commit.h:99	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_REASON_FALLOC_RANGE/linux		fast commit ineligibility reason|7		fs/ext4/fast_commit.h:97	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_REASON_INODE_JOURNAL_DATA/linux		fast commit ineligibility reason|8		fs/ext4/fast_commit.h:98	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_REASON_JOURNAL_FLAG_CHANGE/linux		fast commit ineligibility reason|2		fs/ext4/fast_commit.h:92	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_REASON_MAX/linux		fast commit ineligibility reason|13		fs/ext4/fast_commit.h:103	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_REASON_MIGRATE/linux		fast commit ineligibility reason|10		fs/ext4/fast_commit.h:100	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_REASON_MOVE_EXT/linux		fast commit ineligibility reason|12		fs/ext4/fast_commit.h:102	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_REASON_NOMEM/linux		fast commit ineligibility reason|3		fs/ext4/fast_commit.h:93	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_REASON_RENAME_DIR/linux		fast commit ineligibility reason|6		fs/ext4/fast_commit.h:96	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_REASON_RESIZE/linux		fast commit ineligibility reason|5		fs/ext4/fast_commit.h:95	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_REASON_SWAP_BOOT/linux		fast commit ineligibility reason|4		fs/ext4/fast_commit.h:94	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_REASON_VERITY/linux		fast commit ineligibility reason|11		fs/ext4/fast_commit.h:101	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_REASON_XATTR/linux		fast commit ineligibility reason|0		fs/ext4/fast_commit.h:90	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_REPLAY/linux		s_state|0x0020		fs/ext4/ext4.h:1244	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_TAG_ADD_RANGE/linux		fast commit tag|0x0001		fs/ext4/fast_commit.h:12	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_TAG_BASE_LEN/linux		fast commit tag|(sizeof(struct ext4_fc_tl))		fs/ext4/fast_commit.h:74	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_TAG_CREAT/linux		fast commit tag|0x0003		fs/ext4/fast_commit.h:14	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_TAG_DEL_RANGE/linux		fast commit tag|0x0002		fs/ext4/fast_commit.h:13	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_TAG_HEAD/linux		fast commit tag|0x0009		fs/ext4/fast_commit.h:20	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_TAG_INODE/linux		fast commit tag|0x0006		fs/ext4/fast_commit.h:17	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_TAG_LINK/linux		fast commit tag|0x0004		fs/ext4/fast_commit.h:15	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_TAG_PAD/linux		fast commit tag|0x0007		fs/ext4/fast_commit.h:18	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_TAG_TAIL/linux		fast commit tag|0x0008		fs/ext4/fast_commit.h:19	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_FC_TAG_UNLINK/linux		fast commit tag|0x0005		fs/ext4/fast_commit.h:16	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_GOING_FLAGS_DEFAULT/linux		EXT4_IOC_SHUTDOWN flags|0x0		include/uapi/linux/ext4.h:98	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_GOING_FLAGS_LOGFLUSH/linux		EXT4_IOC_SHUTDOWN flags|0x1		include/uapi/linux/ext4.h:99	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_GOING_FLAGS_NOLOGFLUSH/linux		EXT4_IOC_SHUTDOWN flags|0x2		include/uapi/linux/ext4.h:100	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_IOC_CHECKPOINT_FLAG_DISCARD/linux		EXT4_IOC_CHECKPOINT flags|0x1		include/uapi/linux/ext4.h:67	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_IOC_CHECKPOINT_FLAG_DRY_RUN/linux		EXT4_IOC_CHECKPOINT flags|0x4		include/uapi/linux/ext4.h:69	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_IOC_CHECKPOINT_FLAG_VALID/linux		EXT4_IOC_CHECKPOINT flags|(EXT4_IOC_CHECKPOINT_FLAG_DISCARD | EXT4_IOC_CHECKPOINT_FLAG_ZEROOUT | EXT4_IOC_CHECKPOINT_FLAG_DRY_RUN)		include/uapi/linux/ext4.h:70	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_IOC_CHECKPOINT_FLAG_ZEROOUT/linux		EXT4_IOC_CHECKPOINT flags|0x2		include/uapi/linux/ext4.h:68	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_MAX_ORPHAN_FILE_BLOCKS/linux		orphan file size|512		fs/ext4/orphan.c:12	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_ORPHAN_BLOCK_MAGIC/linux		magic|0x0b10ca04		fs/ext4/ext4.h:1530	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_XATTR_INDEX_ENCRYPTION/linux		xattr|9		fs/ext4/xattr.h:27	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_XATTR_INDEX_HURD/linux		xattr|10		fs/ext4/xattr.h:28	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_XATTR_NAME_ENCRYPTION_CONTEXT/linux		xattr|"c"		fs/ext4/xattr.h:139	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	EXT4_XATTR_SIZE_MAX/linux		xattr|(1 << 24)		fs/ext4/xattr.h:84	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_CONTEXT_V1/linux		fscrypt context|1		fs/crypto/fscrypt_private.h:66	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_CONTEXT_V2/linux		fscrypt context|2		fs/crypto/fscrypt_private.h:67	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_FILE_NONCE_SIZE/linux		fscrypt context|16		fs/crypto/fscrypt_private.h:22	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_FNAME_MIN_MSG_LEN/linux		encrypted filename|16		fs/crypto/fname.c:28	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_KEY_DESCRIPTOR_SIZE/linux		fscrypt|8		include/uapi/linux/fscrypt.h:41	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_KEY_IDENTIFIER_SIZE/linux		fscrypt|16		include/uapi/linux/fscrypt.h:67	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_MODE_ADIANTUM/linux		fscrypt|9		include/uapi/linux/fscrypt.h:31	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_MODE_AES_128_CBC/linux		fscrypt|5		include/uapi/linux/fscrypt.h:27	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_MODE_AES_128_CTS/linux		fscrypt|6		include/uapi/linux/fscrypt.h:28	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_MODE_AES_256_CTS/linux		fscrypt|4		include/uapi/linux/fscrypt.h:26	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_MODE_AES_256_HCTR2/linux		fscrypt|10		include/uapi/linux/fscrypt.h:32	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_MODE_AES_256_XTS/linux		fscrypt|1		include/uapi/linux/fscrypt.h:25	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_MODE_SM4_CTS/linux		fscrypt|8		include/uapi/linux/fscrypt.h:30	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_MODE_SM4_XTS/linux		fscrypt|7		include/uapi/linux/fscrypt.h:29	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_POLICY_FLAGS_PAD_16/linux		fscrypt|0x02		include/uapi/linux/fscrypt.h:17	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_POLICY_FLAGS_PAD_32/linux		fscrypt|0x03		include/uapi/linux/fscrypt.h:18	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_POLICY_FLAGS_PAD_4/linux		fscrypt|0x00		include/uapi/linux/fscrypt.h:15	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_POLICY_FLAGS_PAD_8/linux		fscrypt|0x01		include/uapi/linux/fscrypt.h:16	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_POLICY_FLAGS_PAD_MASK/linux		fscrypt|0x03		include/uapi/linux/fscrypt.h:19	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_POLICY_FLAG_DIRECT_KEY/linux		fscrypt|0x04		include/uapi/linux/fscrypt.h:20	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_POLICY_FLAG_IV_INO_LBLK_32/linux		fscrypt|0x10		include/uapi/linux/fscrypt.h:22	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_POLICY_FLAG_IV_INO_LBLK_64/linux		fscrypt|0x08		include/uapi/linux/fscrypt.h:21	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_POLICY_V1/linux		fscrypt|0		include/uapi/linux/fscrypt.h:40	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FSCRYPT_POLICY_V2/linux		fscrypt|2		include/uapi/linux/fscrypt.h:66	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FS_VERITY_HASH_ALG_SHA256/linux		fsverity descriptor|1		include/uapi/linux/fsverity.h:16	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	FS_VERITY_HASH_ALG_SHA512/linux		fsverity descriptor|2		include/uapi/linux/fsverity.h:17	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	HKDF_CONTEXT_DIRECT_KEY/linux		fscrypt key derivation / filename|3		fs/crypto/fscrypt_private.h:386	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	HKDF_CONTEXT_DIRHASH_KEY/linux		fscrypt key derivation / filename|5		fs/crypto/fscrypt_private.h:388	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	HKDF_CONTEXT_INODE_HASH_KEY/linux		fscrypt key derivation / filename|7		fs/crypto/fscrypt_private.h:390	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	HKDF_CONTEXT_IV_INO_LBLK_32_KEY/linux		fscrypt key derivation / filename|6		fs/crypto/fscrypt_private.h:389	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	HKDF_CONTEXT_IV_INO_LBLK_64_KEY/linux		fscrypt key derivation / filename|4		fs/crypto/fscrypt_private.h:387	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	HKDF_CONTEXT_KEY_IDENTIFIER_FOR_HW_WRAPPED_KEY/linux		fscrypt key derivation / filename|8		fs/crypto/fscrypt_private.h:391	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	HKDF_CONTEXT_KEY_IDENTIFIER_FOR_RAW_KEY/linux		fscrypt key derivation / filename|1		fs/crypto/fscrypt_private.h:384	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	HKDF_CONTEXT_PER_FILE_ENC_KEY/linux		fscrypt key derivation / filename|2		fs/crypto/fscrypt_private.h:385	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	JBD2_DEFAULT_FAST_COMMIT_BLOCKS/linux		journal size|256		include/linux/jbd2.h:67	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	K1/linux		htree hash algorithm constants|0		fs/ext4/hash.c:47	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	K2/linux		htree hash algorithm constants|013240474631UL		fs/ext4/hash.c:48	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	only-in-v7.3	K3/linux		htree hash algorithm constants|015666365641UL		fs/ext4/hash.c:49	absent at v3.16 (later addition): no past form to write
+enum-values.tsv	value-differs	V2_INITQMAGICS/linux	quota file|{ 0xd9c01f11, 0xd9c01927 }	quota file|{ 0xd9c01f11, 0xd9c01927, 0xd9c03f14, }	fs/quota/quotaio_v2.h:14	fs/quota/quotaio_v2.h:15	quota v2 magic/version entry for project quota absent at v3.16
+enum-values.tsv	value-differs	V2_INITQVERSIONS/linux	quota file|{ 1, 1 }	quota file|{ 1, 1, 1, }	fs/quota/quotaio_v2.h:19	fs/quota/quotaio_v2.h:21	quota v2 magic/version entry for project quota absent at v3.16
+feature-flags.tsv	only-in-v7.3	EXT4_FEATURE_COMPAT_FAST_COMMIT/ext4/linux		compat|0x0400		fs/ext4/ext4.h:2194	absent at v3.16 (later addition): no past form to write
+feature-flags.tsv	only-in-v7.3	EXT4_FEATURE_COMPAT_ORPHAN_FILE/ext4/linux		compat|0x1000		fs/ext4/ext4.h:2196	absent at v3.16 (later addition): no past form to write
+feature-flags.tsv	only-in-v7.3	EXT4_FEATURE_COMPAT_STABLE_INODES/ext4/linux		compat|0x0800		fs/ext4/ext4.h:2195	absent at v3.16 (later addition): no past form to write
+feature-flags.tsv	only-in-v3.16	EXT4_FEATURE_INCOMPAT_BG_USE_META_CSUM/ext4/linux	incompat|0x2000		fs/ext4/ext4.h:1540		defined (0x2000) but absent from EXT4_FEATURE_INCOMPAT_SUPP and unreferenced: never written; later named CSUM_SEED (cases exist)
+feature-flags.tsv	only-in-v7.3	EXT4_FEATURE_INCOMPAT_CASEFOLD/ext4/linux		incompat|0x20000		fs/ext4/ext4.h:2235	absent at v3.16 (later addition): no past form to write
+feature-flags.tsv	only-in-v7.3	EXT4_FEATURE_INCOMPAT_CSUM_SEED/ext4/linux		incompat|0x2000		fs/ext4/ext4.h:2231	absent at v3.16 (later addition): no past form to write
+feature-flags.tsv	only-in-v7.3	EXT4_FEATURE_INCOMPAT_ENCRYPT/ext4/linux		incompat|0x10000		fs/ext4/ext4.h:2234	absent at v3.16 (later addition): no past form to write
+feature-flags.tsv	only-in-v7.3	EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT/ext4/linux		ro_compat|0x10000		fs/ext4/ext4.h:2217	absent at v3.16 (later addition): no past form to write
+feature-flags.tsv	only-in-v7.3	EXT4_FEATURE_RO_COMPAT_PROJECT/ext4/linux		ro_compat|0x2000		fs/ext4/ext4.h:2215	absent at v3.16 (later addition): no past form to write
+feature-flags.tsv	only-in-v7.3	EXT4_FEATURE_RO_COMPAT_READONLY/ext4/linux		ro_compat|0x1000		fs/ext4/ext4.h:2214	absent at v3.16 (later addition): no past form to write
+feature-flags.tsv	only-in-v7.3	EXT4_FEATURE_RO_COMPAT_VERITY/ext4/linux		ro_compat|0x8000		fs/ext4/ext4.h:2216	absent at v3.16 (later addition): no past form to write
+feature-flags.tsv	only-in-v7.3	JBD2_FEATURE_INCOMPAT_CSUM_V3/jbd2/linux		incompat|0x00000010		include/linux/jbd2.h:282	absent at v3.16 (later addition): no past form to write
+feature-flags.tsv	only-in-v7.3	JBD2_FEATURE_INCOMPAT_FAST_COMMIT/jbd2/linux		incompat|0x00000020		include/linux/jbd2.h:283	absent at v3.16 (later addition): no past form to write
+inode-flags.tsv	only-in-v7.3	EXT4_CASEFOLD_FL/linux		0x40000000|literal		fs/ext4/ext4.h:512	absent at v3.16 (later addition): no past form to write
+inode-flags.tsv	only-in-v7.3	EXT4_DAX_FL/linux		0x02000000|literal		fs/ext4/ext4.h:508	absent at v3.16 (later addition): no past form to write
+inode-flags.tsv	only-in-v3.16	EXT4_ECOMPR_FL/linux	0x00000800|literal		fs/ext4/ext4.h:376		never written: no fs/ext4 code sets or tests it at v3.16; note in EXT4-IFLAGS-014
+inode-flags.tsv	only-in-v7.3	EXT4_ENCRYPT_FL/linux		0x00000800|literal		fs/ext4/ext4.h:494	absent at v3.16 (later addition): no past form to write
+inode-flags.tsv	only-in-v3.16	EXT4_EOFBLOCKS_FL/linux	0x00400000|literal		fs/ext4/ext4.h:387		written at v3.16; case EXT4-IFLAGS-016 exists, v3.16 citation appended
+inode-flags.tsv	only-in-v7.3	EXT4_INODE_CASEFOLD/linux		bit 30|bit		fs/ext4/ext4.h:609	absent at v3.16 (later addition): no past form to write
+inode-flags.tsv	only-in-v7.3	EXT4_INODE_DAX/linux		bit 25|bit		fs/ext4/ext4.h:606	absent at v3.16 (later addition): no past form to write
+inode-flags.tsv	only-in-v3.16	EXT4_INODE_ECOMPR/linux	bit 11|bit		fs/ext4/ext4.h:433		never written: no fs/ext4 code sets or tests it at v3.16; note in EXT4-IFLAGS-014
+inode-flags.tsv	only-in-v7.3	EXT4_INODE_ENCRYPT/linux		bit 11|bit		fs/ext4/ext4.h:593	absent at v3.16 (later addition): no past form to write
+inode-flags.tsv	only-in-v3.16	EXT4_INODE_EOFBLOCKS/linux	bit 22|bit		fs/ext4/ext4.h:444		written at v3.16; case EXT4-IFLAGS-016 exists, v3.16 citation appended
+inode-flags.tsv	only-in-v7.3	EXT4_INODE_PROJINHERIT/linux		bit 29|bit		fs/ext4/ext4.h:608	absent at v3.16 (later addition): no past form to write
+inode-flags.tsv	only-in-v7.3	EXT4_INODE_VERITY/linux		bit 20|bit		fs/ext4/ext4.h:603	absent at v3.16 (later addition): no past form to write
+inode-flags.tsv	only-in-v7.3	EXT4_PROJINHERIT_FL/linux		0x20000000|literal		fs/ext4/ext4.h:511	absent at v3.16 (later addition): no past form to write
+inode-flags.tsv	only-in-v7.3	EXT4_VERITY_FL/linux		0x00100000|literal		fs/ext4/ext4.h:504	absent at v3.16 (later addition): no past form to write
+inode-flags.tsv	only-in-v7.3	FS_CASEFOLD_FL/linux		0x40000000|literal		include/uapi/linux/fs.h:407	absent at v3.16 (later addition): no past form to write
+inode-flags.tsv	only-in-v7.3	FS_DAX_FL/linux		0x02000000|literal		include/uapi/linux/fs.h:395	absent at v3.16 (later addition): no past form to write
+inode-flags.tsv	only-in-v3.16	FS_DIRECTIO_FL/linux	0x00100000|literal		include/uapi/linux/fs.h:195		VFS uapi flag; fs/ext4 does not use bit 0x100000 at v3.16 (never written)
+inode-flags.tsv	only-in-v7.3	FS_EA_INODE_FL/linux		0x00200000|literal		include/uapi/linux/fs.h:392	absent at v3.16 (later addition): no past form to write
+inode-flags.tsv	only-in-v3.16	FS_ECOMPR_FL/linux	0x00000800|literal		include/uapi/linux/fs.h:185		never written: no fs/ext4 code sets or tests it at v3.16; note in EXT4-IFLAGS-014
+inode-flags.tsv	only-in-v7.3	FS_ENCRYPT_FL/linux		0x00000800|literal		include/uapi/linux/fs.h:381	absent at v3.16 (later addition): no past form to write
+inode-flags.tsv	only-in-v7.3	FS_EOFBLOCKS_FL/linux		0x00400000|literal		include/uapi/linux/fs.h:393	absent at v3.16 (later addition): no past form to write
+inode-flags.tsv	only-in-v7.3	FS_HUGE_FILE_FL/linux		0x00040000|literal		include/uapi/linux/fs.h:389	absent at v3.16 (later addition): no past form to write
+inode-flags.tsv	only-in-v7.3	FS_INLINE_DATA_FL/linux		0x10000000|literal		include/uapi/linux/fs.h:396	absent at v3.16 (later addition): no past form to write
+inode-flags.tsv	only-in-v7.3	FS_PROJINHERIT_FL/linux		0x20000000|literal		include/uapi/linux/fs.h:397	absent at v3.16 (later addition): no past form to write
+inode-flags.tsv	only-in-v7.3	FS_VERITY_FL/linux		0x00100000|literal		include/uapi/linux/fs.h:391	absent at v3.16 (later addition): no past form to write
+ioctls.tsv	only-in-v7.3	EXT4_IOC_CHECKPOINT/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1905	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	EXT4_IOC_CLEAR_ES_CACHE/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1859	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v3.16	EXT4_IOC_GETFLAGS/linux	ext4_ioctl switch		fs/ext4/ioctl.c:211		ioctl or VFS call, not an on-disk form
+ioctls.tsv	only-in-v7.3	EXT4_IOC_GETFSUUID/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1915	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	EXT4_IOC_GETSTATE/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1867	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	EXT4_IOC_GET_ES_CACHE/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1883	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	EXT4_IOC_GET_TUNE_SB_PARAM/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1919	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v3.16	EXT4_IOC_SETFLAGS/linux	ext4_ioctl switch		fs/ext4/ioctl.c:215		ioctl or VFS call, not an on-disk form
+ioctls.tsv	only-in-v7.3	EXT4_IOC_SETFSUUID/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1917	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	EXT4_IOC_SET_TUNE_SB_PARAM/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1922	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	EXT4_IOC_SHUTDOWN/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1886	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FALLOC_FL_ALLOCATE_RANGE/linux		fallocate mode		fs/ext4/extents.c:4990	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FALLOC_FL_INSERT_RANGE/linux		fallocate mode		fs/ext4/extents.c:4962	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FALLOC_FL_MODE_MASK/linux		fallocate mode		fs/ext4/extents.c:4990	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FALLOC_FL_WRITE_ZEROES/linux		fallocate mode		fs/ext4/extents.c:4839	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FS_IOC_ADD_ENCRYPTION_KEY/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1834	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FS_IOC_ENABLE_VERITY/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1889	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FS_IOC_FSGETXATTR/linux		VFS via ext4_fileattr_get		fs/ext4/ioctl.c:995	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FS_IOC_FSSETXATTR/linux		VFS via ext4_fileattr_set		fs/ext4/ioctl.c:1011	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FS_IOC_GETFLAGS/linux		VFS via ext4_fileattr_get		fs/ext4/ioctl.c:995	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FS_IOC_GETFSLABEL/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1908	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FS_IOC_GETFSMAP/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1547	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FS_IOC_GET_ENCRYPTION_KEY_STATUS/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1849	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FS_IOC_GET_ENCRYPTION_NONCE/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1854	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FS_IOC_GET_ENCRYPTION_POLICY/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1824	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FS_IOC_GET_ENCRYPTION_POLICY_EX/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1829	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FS_IOC_GET_ENCRYPTION_PWSALT/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1821	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FS_IOC_MEASURE_VERITY/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1894	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FS_IOC_READ_VERITY_METADATA/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1899	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FS_IOC_REMOVE_ENCRYPTION_KEY/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1839	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FS_IOC_REMOVE_ENCRYPTION_KEY_ALL_USERS/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1844	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FS_IOC_SETFLAGS/linux		VFS via ext4_fileattr_set		fs/ext4/ioctl.c:1011	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FS_IOC_SETFSLABEL/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1911	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+ioctls.tsv	only-in-v7.3	FS_IOC_SET_ENCRYPTION_POLICY/linux		ext4_ioctl switch		fs/ext4/ioctl.c:1816	ioctl absent at v3.16 (later addition), not an on-disk form of v3.16
+limits.tsv	only-in-v7.3	EXT4_BASE_DIR_LEN/linux		(sizeof(struct ext4_dir_entry_2) - EXT4_NAME_LEN)		fs/ext4/ext4.h:2502	absent at v3.16 (later addition): no past form to write
+limits.tsv	only-in-v7.3	EXT4_EXTRA_TIMESTAMP_MAX/linux		(((s64)1 << 34) - 1 + S32_MIN)		fs/ext4/ext4.h:2172	absent at v3.16 (later addition): no past form to write
+limits.tsv	only-in-v3.16	EXT4_GET_BLOCKS_KEEP_SIZE/linux	0x0080		fs/ext4/ext4.h:565		allocation flag, not on disk
+limits.tsv	only-in-v7.3	EXT4_HTREE_LEVEL/linux		3		fs/ext4/ext4.h:2753	absent at v3.16 (later addition): no past form to write
+limits.tsv	only-in-v7.3	EXT4_HTREE_LEVEL_COMPAT/linux		2		fs/ext4/ext4.h:2752	absent at v3.16 (later addition): no past form to write
+limits.tsv	only-in-v7.3	EXT4_LABEL_MAX/linux		16		fs/ext4/ext4.h:1364	absent at v3.16 (later addition): no past form to write
+limits.tsv	only-in-v7.3	EXT4_MAXQUOTAS/linux		3		fs/ext4/ext4.h:1507	absent at v3.16 (later addition): no past form to write
+limits.tsv	only-in-v7.3	EXT4_MAX_CLUSTER_LOG_SIZE/linux		28		fs/ext4/ext4.h:337	absent at v3.16 (later addition): no past form to write
+limits.tsv	only-in-v7.3	EXT4_MAX_EXTENT_DEPTH/linux		5		fs/ext4/ext4_extents.h:87	absent at v3.16 (later addition): no past form to write
+limits.tsv	only-in-v7.3	EXT4_MAX_LOGICAL_BLOCK/linux		0xFFFFFFFE		fs/ext4/ext4.h:789	absent at v3.16 (later addition): no past form to write
+limits.tsv	only-in-v7.3	EXT4_NON_EXTRA_TIMESTAMP_MAX/linux		S32_MAX		fs/ext4/ext4.h:2173	absent at v3.16 (later addition): no past form to write
+limits.tsv	only-in-v7.3	EXT4_TIMESTAMP_MIN/linux		S32_MIN		fs/ext4/ext4.h:2174	absent at v3.16 (later addition): no past form to write
+limits.tsv	only-in-v7.3	EXT4_XATTR_SIZE_MAX/linux		(1 << 24)		fs/ext4/xattr.h:84	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	value-differs	dx_node.entries/linux	dx_node|entries|struct dx_entry[0]|8|0	dx_node|entries|struct dx_entry[]|8|0	fs/ext4/namei.c:217	fs/ext4/namei.c:268	declaration syntax or C type only, same layout
+struct-fields.tsv	value-differs	dx_root.entries/linux	dx_root|entries|struct dx_entry[0]|32|0	dx_root|entries|struct dx_entry[]|32|0	fs/ext4/namei.c:211	fs/ext4/namei.c:262	declaration syntax or C type only, same layout
+struct-fields.tsv	only-in-v7.3	ext4_dir_entry_hash.hash/linux		ext4_dir_entry_hash|hash|__le32|0|4		fs/ext4/ext4.h:2518	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_dir_entry_hash.minor_hash/linux		ext4_dir_entry_hash|minor_hash|__le32|4|4		fs/ext4/ext4.h:2519	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_fc_add_range.fc_ex/linux		ext4_fc_add_range|fc_ex|__u8[12]|4|12		fs/ext4/fast_commit.h:41	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_fc_add_range.fc_ino/linux		ext4_fc_add_range|fc_ino|__le32|0|4		fs/ext4/fast_commit.h:40	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_fc_del_range.fc_ino/linux		ext4_fc_del_range|fc_ino|__le32|0|4		fs/ext4/fast_commit.h:46	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_fc_del_range.fc_lblk/linux		ext4_fc_del_range|fc_lblk|__le32|4|4		fs/ext4/fast_commit.h:47	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_fc_del_range.fc_len/linux		ext4_fc_del_range|fc_len|__le32|8|4		fs/ext4/fast_commit.h:48	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_fc_dentry_info.fc_dname/linux		ext4_fc_dentry_info|fc_dname|__u8[]|8|0		fs/ext4/fast_commit.h:58	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_fc_dentry_info.fc_ino/linux		ext4_fc_dentry_info|fc_ino|__le32|4|4		fs/ext4/fast_commit.h:57	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_fc_dentry_info.fc_parent_ino/linux		ext4_fc_dentry_info|fc_parent_ino|__le32|0|4		fs/ext4/fast_commit.h:56	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_fc_head.fc_features/linux		ext4_fc_head|fc_features|__le32|0|4		fs/ext4/fast_commit.h:34	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_fc_head.fc_tid/linux		ext4_fc_head|fc_tid|__le32|4|4		fs/ext4/fast_commit.h:35	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_fc_inode.fc_ino/linux		ext4_fc_inode|fc_ino|__le32|0|4		fs/ext4/fast_commit.h:63	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_fc_inode.fc_raw_inode/linux		ext4_fc_inode|fc_raw_inode|__u8[]|4|0		fs/ext4/fast_commit.h:64	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_fc_tail.fc_crc/linux		ext4_fc_tail|fc_crc|__le32|4|4		fs/ext4/fast_commit.h:70	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_fc_tail.fc_tid/linux		ext4_fc_tail|fc_tid|__le32|0|4		fs/ext4/fast_commit.h:69	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_fc_tl.fc_len/linux		ext4_fc_tl|fc_len|__le16|2|2		fs/ext4/fast_commit.h:29	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_fc_tl.fc_tag/linux		ext4_fc_tl|fc_tag|__le16|0|2		fs/ext4/fast_commit.h:28	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_inode.i_projid/linux		ext4_inode|i_projid|__le32|156|4		fs/ext4/ext4.h:852	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_orphan_block_tail.ob_checksum/linux		ext4_orphan_block_tail|ob_checksum|__le32|4|4		fs/ext4/ext4.h:1535	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_orphan_block_tail.ob_magic/linux		ext4_orphan_block_tail|ob_magic|__le32|0|4		fs/ext4/ext4.h:1534	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_super_block.s_checksum_seed/linux		ext4_super_block|s_checksum_seed|__le32|624|4		fs/ext4/ext4.h:1484	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_super_block.s_def_resgid_hi/linux		ext4_super_block|s_def_resgid_hi|__le16|646|2		fs/ext4/ext4.h:1497	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_super_block.s_def_resuid_hi/linux		ext4_super_block|s_def_resuid_hi|__le16|644|2		fs/ext4/ext4.h:1496	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_super_block.s_encoding/linux		ext4_super_block|s_encoding|__le16|636|2		fs/ext4/ext4.h:1493	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_super_block.s_encoding_flags/linux		ext4_super_block|s_encoding_flags|__le16|638|2		fs/ext4/ext4.h:1494	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_super_block.s_encrypt_algos/linux		ext4_super_block|s_encrypt_algos|__u8[4]|596|4		fs/ext4/ext4.h:1480	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_super_block.s_encrypt_pw_salt/linux		ext4_super_block|s_encrypt_pw_salt|__u8[16]|600|16		fs/ext4/ext4.h:1481	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_super_block.s_encryption_level/linux		ext4_super_block|s_encryption_level|__u8|374|1		fs/ext4/ext4.h:1453	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_super_block.s_first_error_errcode/linux		ext4_super_block|s_first_error_errcode|__u8|634|1		fs/ext4/ext4.h:1491	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_super_block.s_first_error_time_hi/linux		ext4_super_block|s_first_error_time_hi|__u8|632|1		fs/ext4/ext4.h:1489	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_super_block.s_last_error_errcode/linux		ext4_super_block|s_last_error_errcode|__u8|635|1		fs/ext4/ext4.h:1492	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_super_block.s_last_error_time_hi/linux		ext4_super_block|s_last_error_time_hi|__u8|633|1		fs/ext4/ext4.h:1490	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_super_block.s_lastcheck_hi/linux		ext4_super_block|s_lastcheck_hi|__u8|631|1		fs/ext4/ext4.h:1488	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_super_block.s_lpf_ino/linux		ext4_super_block|s_lpf_ino|__le32|616|4		fs/ext4/ext4.h:1482	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_super_block.s_mkfs_time_hi/linux		ext4_super_block|s_mkfs_time_hi|__u8|630|1		fs/ext4/ext4.h:1487	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_super_block.s_mtime_hi/linux		ext4_super_block|s_mtime_hi|__u8|629|1		fs/ext4/ext4.h:1486	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_super_block.s_orphan_file_inum/linux		ext4_super_block|s_orphan_file_inum|__le32|640|4		fs/ext4/ext4.h:1495	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	ext4_super_block.s_prj_quota_inum/linux		ext4_super_block|s_prj_quota_inum|__le32|620|4		fs/ext4/ext4.h:1483	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	value-differs	ext4_super_block.s_reserved/linux	ext4_super_block|s_reserved|__le32[106]|596|424	ext4_super_block|s_reserved|__le32[93]|648|372	fs/ext4/ext4.h:1164	fs/ext4/ext4.h:1498	reserved padding at v3.16 (later fields carved out of it), never written
+struct-fields.tsv	value-differs	ext4_super_block.s_reserved_pad/linux	ext4_super_block|s_reserved_pad|__le16|374|2	ext4_super_block|s_reserved_pad|__u8|375|1	fs/ext4/ext4.h:1138	fs/ext4/ext4.h:1454	reserved padding at v3.16 (later fields carved out of it), never written
+struct-fields.tsv	only-in-v7.3	ext4_super_block.s_wtime_hi/linux		ext4_super_block|s_wtime_hi|__u8|628|1		fs/ext4/ext4.h:1485	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	value-differs	ext4_xattr_entry.e_name/linux	ext4_xattr_entry|e_name|char[0]|16|0	ext4_xattr_entry|e_name|char[]|16|0	fs/ext4/xattr.h:48	fs/ext4/xattr.h:50	declaration syntax or C type only, same layout
+struct-fields.tsv	only-in-v3.16	ext4_xattr_entry.e_value_block/linux	ext4_xattr_entry|e_value_block|__le32|4|4		fs/ext4/xattr.h:45		field reserved at v3.16 (xattr.c:228 requires 0); renamed e_value_inum later; zero is also the value-in-block form; noted in EXT4-EAINODE-003 citation
+struct-fields.tsv	only-in-v7.3	ext4_xattr_entry.e_value_inum/linux		ext4_xattr_entry|e_value_inum|__le32|4|4		fs/ext4/xattr.h:47	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fscrypt_context_v1.contents_encryption_mode/linux		fscrypt_context_v1|contents_encryption_mode|u8|1|1		fs/crypto/fscrypt_private.h:71	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fscrypt_context_v1.filenames_encryption_mode/linux		fscrypt_context_v1|filenames_encryption_mode|u8|2|1		fs/crypto/fscrypt_private.h:72	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fscrypt_context_v1.flags/linux		fscrypt_context_v1|flags|u8|3|1		fs/crypto/fscrypt_private.h:73	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fscrypt_context_v1.master_key_descriptor/linux		fscrypt_context_v1|master_key_descriptor|u8[8]|4|8		fs/crypto/fscrypt_private.h:74	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fscrypt_context_v1.nonce/linux		fscrypt_context_v1|nonce|u8[16]|12|16		fs/crypto/fscrypt_private.h:75	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fscrypt_context_v1.version/linux		fscrypt_context_v1|version|u8|0|1		fs/crypto/fscrypt_private.h:70	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fscrypt_context_v2.__reserved/linux		fscrypt_context_v2|__reserved|u8[3]|5|3		fs/crypto/fscrypt_private.h:84	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fscrypt_context_v2.contents_encryption_mode/linux		fscrypt_context_v2|contents_encryption_mode|u8|1|1		fs/crypto/fscrypt_private.h:80	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fscrypt_context_v2.filenames_encryption_mode/linux		fscrypt_context_v2|filenames_encryption_mode|u8|2|1		fs/crypto/fscrypt_private.h:81	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fscrypt_context_v2.flags/linux		fscrypt_context_v2|flags|u8|3|1		fs/crypto/fscrypt_private.h:82	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fscrypt_context_v2.log2_data_unit_size/linux		fscrypt_context_v2|log2_data_unit_size|u8|4|1		fs/crypto/fscrypt_private.h:83	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fscrypt_context_v2.master_key_identifier/linux		fscrypt_context_v2|master_key_identifier|u8[16]|8|16		fs/crypto/fscrypt_private.h:85	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fscrypt_context_v2.nonce/linux		fscrypt_context_v2|nonce|u8[16]|24|16		fs/crypto/fscrypt_private.h:86	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fscrypt_context_v2.version/linux		fscrypt_context_v2|version|u8|0|1		fs/crypto/fscrypt_private.h:79	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fscrypt_symlink_data.encrypted_path/linux		fscrypt_symlink_data|encrypted_path|char[]|2|0		fs/crypto/fscrypt_private.h:228	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fscrypt_symlink_data.len/linux		fscrypt_symlink_data|len|__le16|0|2		fs/crypto/fscrypt_private.h:227	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fsverity_descriptor.__reserved/linux		fsverity_descriptor|__reserved|__u8[144]|112|144		include/uapi/linux/fsverity.h:60	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fsverity_descriptor.data_size/linux		fsverity_descriptor|data_size|__le64|8|8		include/uapi/linux/fsverity.h:57	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fsverity_descriptor.hash_algorithm/linux		fsverity_descriptor|hash_algorithm|__u8|1|1		include/uapi/linux/fsverity.h:49	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fsverity_descriptor.log_blocksize/linux		fsverity_descriptor|log_blocksize|__u8|2|1		include/uapi/linux/fsverity.h:50	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fsverity_descriptor.root_hash/linux		fsverity_descriptor|root_hash|__u8[64]|16|64		include/uapi/linux/fsverity.h:58	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fsverity_descriptor.salt/linux		fsverity_descriptor|salt|__u8[32]|80|32		include/uapi/linux/fsverity.h:59	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fsverity_descriptor.salt_size/linux		fsverity_descriptor|salt_size|__u8|3|1		include/uapi/linux/fsverity.h:51	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fsverity_descriptor.sig_size/linux		fsverity_descriptor|sig_size|__le32|4|4		include/uapi/linux/fsverity.h:53	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fsverity_descriptor.signature/linux		fsverity_descriptor|signature|__u8[]|256|0		include/uapi/linux/fsverity.h:62	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	fsverity_descriptor.version/linux		fsverity_descriptor|version|__u8|0|1		include/uapi/linux/fsverity.h:48	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	journal_block_tag3_s.t_blocknr/linux		journal_block_tag3_s|t_blocknr|__be32|0|4		include/linux/jbd2.h:184	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	journal_block_tag3_s.t_blocknr_high/linux		journal_block_tag3_s|t_blocknr_high|__be32|8|4		include/linux/jbd2.h:186	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	journal_block_tag3_s.t_checksum/linux		journal_block_tag3_s|t_checksum|__be32|12|4		include/linux/jbd2.h:187	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	journal_block_tag3_s.t_flags/linux		journal_block_tag3_s|t_flags|__be32|4|4		include/linux/jbd2.h:185	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	journal_superblock_s.s_head/linux		journal_superblock_s|s_head|__be32|88|4		include/linux/jbd2.h:265	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	only-in-v7.3	journal_superblock_s.s_num_fc_blks/linux		journal_superblock_s|s_num_fc_blks|__be32|84|4		include/linux/jbd2.h:264	absent at v3.16 (later addition): no past form to write
+struct-fields.tsv	value-differs	journal_superblock_s.s_padding/linux	journal_superblock_s|s_padding|__u32[42]|84|168	journal_superblock_s|s_padding|__u32[40]|92|160	include/linux/jbd2.h:263	include/linux/jbd2.h:268	padding at v3.16 (s_num_fc_blks, s_head carved out later), never written
+struct-fields.tsv	value-differs	v1_disk_dqblk.dqb_btime/linux	v1_disk_dqblk|dqb_btime|time_t|24|8	v1_disk_dqblk|dqb_btime|unsigned long|24|8	fs/quota/quotaio_v1.h:27	fs/quota/quotaio_v1.h:30	declaration syntax or C type only, same layout
+struct-fields.tsv	value-differs	v1_disk_dqblk.dqb_itime/linux	v1_disk_dqblk|dqb_itime|time_t|32|8	v1_disk_dqblk|dqb_itime|unsigned long|32|8	fs/quota/quotaio_v1.h:28	fs/quota/quotaio_v1.h:31	declaration syntax or C type only, same layout
+mount-options.tsv	only-in-v3.16	mount:noacl	Opt_noacl		fs/ext4/super.c:1194		mount option, not an on-disk form
+mount-options.tsv	only-in-v3.16	mount:nouser_xattr	Opt_nouser_xattr		fs/ext4/super.c:1192		mount option, not an on-disk form
+mount-options.tsv	only-in-v7.3	mount:dax					mount option absent at v3.16; not an on-disk form
+mount-options.tsv	only-in-v7.3	mount:debug_want_extra_isize					mount option absent at v3.16; not an on-disk form
+mount-options.tsv	only-in-v7.3	mount:fc_debug_force					mount option absent at v3.16; not an on-disk form
+mount-options.tsv	only-in-v7.3	mount:fc_debug_max_replay					mount option absent at v3.16; not an on-disk form
+mount-options.tsv	only-in-v7.3	mount:inlinecrypt					mount option absent at v3.16; not an on-disk form
+mount-options.tsv	only-in-v7.3	mount:mb_optimize_scan					mount option absent at v3.16; not an on-disk form
+mount-options.tsv	only-in-v7.3	mount:no_mbcache					mount option absent at v3.16; not an on-disk form
+mount-options.tsv	only-in-v7.3	mount:no_prefetch_block_bitmaps					mount option absent at v3.16; not an on-disk form
+mount-options.tsv	only-in-v7.3	mount:nodioread_nolock					mount option absent at v3.16; not an on-disk form
+mount-options.tsv	only-in-v7.3	mount:nojournal_checksum					mount option absent at v3.16; not an on-disk form
+mount-options.tsv	only-in-v7.3	mount:nombcache					mount option absent at v3.16; not an on-disk form
+mount-options.tsv	only-in-v7.3	mount:nowarn_on_error					mount option absent at v3.16; not an on-disk form
+mount-options.tsv	only-in-v7.3	mount:prefetch_block_bitmaps					mount option absent at v3.16; not an on-disk form
+mount-options.tsv	only-in-v7.3	mount:prjquota					mount option absent at v3.16; project quota feature absent
+mount-options.tsv	only-in-v7.3	mount:test_dummy_encryption					mount option absent at v3.16; not an on-disk form
+mount-options.tsv	only-in-v7.3	mount:warn_on_error					mount option absent at v3.16; not an on-disk form
+mount-options.tsv	value-differs	mount:i_version	Opt_i_version	Opt_removed	fs/ext4/super.c:1226		v3.16 maintains the counter only with the option: past form NEW-V316-001
+mount-options.tsv	value-differs	mount:data	Opt_data_journal|Opt_data_ordered|Opt_data_writeback				token naming only (option parser rewritten); mount option, not an on-disk form
+mount-options.tsv	value-differs	mount:jqfmt	Opt_jqfmt_vfsold|Opt_jqfmt_vfsv0|Opt_jqfmt_vfsv1				token naming only (option parser rewritten); mount option, not an on-disk form
+mount-options.tsv	value-differs	mount:grpjquota	Opt_grpjquota|Opt_offgrpjquota				token naming only (option parser rewritten); mount option, not an on-disk form
+mount-options.tsv	value-differs	mount:data_err	Opt_data_err_abort|Opt_data_err_ignore				token naming only (option parser rewritten); mount option, not an on-disk form
+mount-options.tsv	value-differs	mount:errors	Opt_err_cont|Opt_err_panic|Opt_err_ro				token naming only (option parser rewritten); mount option, not an on-disk form
+mount-options.tsv	value-differs	mount:usrjquota	Opt_offusrjquota|Opt_usrjquota				token naming only (option parser rewritten); mount option, not an on-disk form
+xattr-namespaces.tsv	only-in-v7.3	EXT4_XATTR_INDEX_ENCRYPTION				fs/ext4/xattr.h:27	index 9 absent at v3.16 (xattr.h:18-25 defines indexes 1-8): no past form
+xattr-namespaces.tsv	only-in-v7.3	EXT4_XATTR_INDEX_HURD				fs/ext4/xattr.h:28	index 10 absent at v3.16: no past form
+xattr-namespaces.tsv	only-in-v7.3	handler:EXT4_XATTR_INDEX_HURD				fs/ext4/xattr.c:98	no handler entry at v3.16 (xattr.c:93-103 map has user, acl access/default, trusted, security)
+xattr-namespaces.tsv	only-in-v7.3	EXT4_XATTR_NAME_ENCRYPTION_CONTEXT				fs/ext4/xattr.h:139	encryption context xattr absent at v3.16: no past form
+xattr-namespaces.tsv	value-differs	handler:EXT4_XATTR_INDEX_POSIX_ACL_ACCESS	posix_acl_access_xattr_handler / posix_acl_default_xattr_handler (VFS handlers)	nop_posix_acl_access / nop_posix_acl_default	fs/ext4/xattr.c:96-97		handler symbol only, same index and name; not an on-disk form
+xattr-namespaces.tsv	value-differs	handler:EXT4_XATTR_INDEX_POSIX_ACL_DEFAULT	posix_acl_access_xattr_handler / posix_acl_default_xattr_handler (VFS handlers)	nop_posix_acl_access / nop_posix_acl_default	fs/ext4/xattr.c:96-97		handler symbol only, same index and name; not an on-disk form

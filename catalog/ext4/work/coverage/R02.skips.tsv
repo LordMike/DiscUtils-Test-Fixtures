@@ -1,0 +1,12 @@
+e2fsprogs	doc/RelNotes/v1.09.txt	mke2fs and version-parsing library bug fixes and a man page clarification; no on-disk form or default
+e2fsprogs	doc/RelNotes/v1.11.txt	e2fsck conflict detection, badblocks blocksize, man pages and library API additions; no on-disk form or default
+e2fsprogs	doc/RelNotes/v1.13.txt	e2fsck repair behaviour (lost+found creation, immutable sockets and FIFOs), fsck fstab parsing and progress output; no on-disk form or default
+e2fsprogs	doc/RelNotes/v1.14.txt	fsck fstab parsing, chattr and lsattr behaviour, mke2fs -N option and portability; no on-disk form or default
+e2fsprogs	doc/RelNotes/v1.17.txt	fsck fixes and e2fsck pass 2 checks on zero-length and 8-byte directory entries; the checks belong to corpus-invariants (failure cases), nothing here is a form the driver writes
+e2fsprogs	doc/RelNotes/v1.22.txt	e2fsck handling of orphan special files, tune2fs journal adding, big-endian and Hurd build fixes; no on-disk form or default
+e2fsprogs	doc/RelNotes/v1.25.txt	bug-fix release (mke2fs zeroing, build, mtab and e2fsck superblock fallback with explicit -b); no on-disk form or default
+e2fsprogs	doc/RelNotes/v1.31.txt	EVMS plugin, e2fsck exit code and backup writing, lsattr display of the indexed flag; no on-disk form or default
+e2fsprogs	doc/RelNotes/v1.34.txt	mke2fs sizing defaults and warnings, resize2fs bad block handling, badblocks and blkid changes; no on-disk form or default
+e2fsprogs	doc/RelNotes/v1.43.7.txt	error handling, fuzz-hardening and spelling fixes; no on-disk form or default
+e2fsprogs	doc/RelNotes/v1.43.8.txt	byte swapping of newly added superblock fields on big-endian systems, tool fixes and compiler warnings; no on-disk form or default
+e2fsprogs	doc/RelNotes/v1.44.2.txt	e2fsck, e2image and filefrag fixes, xattr sanity checks against crafted images; no on-disk form or default

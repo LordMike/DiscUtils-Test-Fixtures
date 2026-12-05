@@ -1,0 +1,326 @@
+field	uses	value
+excludes	2	64bit
+excludes	1	^sparse_super
+excludes	4	bigalloc
+excludes	2	casefold directory
+excludes	1	dir_index
+excludes	1	extents feature
+excludes	2	flex_bg
+excludes	6	inode_size>=256
+excludes	1	journal 32bit
+excludes	1	journal 64bit
+excludes	1	journal checksum v1/v2/v3
+excludes	1	journal csum v1/v2
+excludes	1	journal csum v1/v3
+excludes	1	journal csum v2/v3
+excludes	4	meta_bg
+excludes	1	metadata_csum
+excludes	1	mkfs -J (journal)
+excludes	1	mkfs -O (any feature)
+excludes	4	mkfs -O 64bit
+excludes	1	mkfs -O ^64bit
+excludes	1	mkfs -O ^extent
+excludes	1	mkfs -O bigalloc
+excludes	2	mkfs -O casefold
+excludes	1	mkfs -O dir_nlink
+excludes	1	mkfs -O ea_inode
+excludes	5	mkfs -O extent
+excludes	1	mkfs -O extra_isize
+excludes	1	mkfs -O flex_bg
+excludes	5	mkfs -O has_journal
+excludes	2	mkfs -O huge_file
+excludes	2	mkfs -O inline_data
+excludes	3	mkfs -O metadata_csum
+excludes	1	mkfs -O project
+excludes	1	mkfs -O verity
+excludes	1	mount -o discard
+excludes	9	resize_inode
+excludes	5	sparse_super
+excludes	2	sparse_super2
+requires	1	-E orphan_file_size >= 2 blocks
+requires	1	-E orphan_file_size=1024
+requires	1	-O dir_index
+requires	1	-O large_file (the mke2fs default)
+requires	1	-O metadata_csum
+requires	1	64bit (descriptor >= 64 bytes) and a group counter above 65535
+requires	1	^64bit
+requires	1	^meta_bg
+requires	1	^quota (3 and 4 are used with quota; owned by the integrity area)
+requires	1	^resize_inode
+requires	1	^resize_inode or exhausted reserved GDT
+requires	1	a block-mapped file on it (case 023 route is refused, so debugfs)
+requires	1	a file with one depth-0 extent within the first 12 logical blocks
+requires	1	a regular file with link count 1, no inline data, not encrypted
+requires	1	at least 17 groups
+requires	3	at least 2 groups
+requires	3	at least 3 groups
+requires	1	at least 50 groups (e.g. -b 1024 -g 1024 on a 64 MiB image)
+requires	1	backups, meta_bg or flex_bg
+requires	1	bigalloc
+requires	1	blocks - first_data_block == n * blocks_per_group
+requires	1	blocks above 2^32
+requires	22	blocksize=1024
+requires	1	blocksize=1024 (1023-byte target) or blocksize=4096 (4095 = PATH_MAX-1)
+requires	1	blocksize=1024 and 4096 (two images)
+requires	1	blocksize=1024 for a 1 MiB journal
+requires	3	blocksize=1024 or 4096
+requires	2	blocksize=1024 recommended
+requires	1	blocksize=1024 recommended for speed
+requires	4	blocksize=4096
+requires	1	blocksize=4096 (page size)
+requires	2	blocksize>=1024
+requires	1	data=journal or a debugfs-written block
+requires	4	debugfs -w
+requires	2	debugfs -w or a hex edit of the directory block
+requires	1	debugfs -w or very many files
+requires	2	device size > 16 TiB (sparse file)
+requires	5	dir_index
+requires	2	EXT4-JOURNAL-028 or EXT4-JOURNAL-029
+requires	1	EXT4-JOURNAL-032 or EXT4-JOURNAL-034
+requires	1	extent-mapped file
+requires	4	extents
+requires	1	extents (for -b)
+requires	1	extents feature enabled (mkfs -O extent)
+requires	1	filesystem size > 2 TiB
+requires	1	filesystem with more than 2^32 blocks (mkfs -O 64bit,extent)
+requires	1	flex_bg
+requires	1	flex_bg recommended
+requires	1	free descriptor slots in the last GDT block
+requires	1	fs >= ~140 MiB
+requires	1	fs created without quota feature, with /aquota.user present
+requires	2	fs size > 2^32 blocks
+requires	1	group count % descriptors-per-block != 0 and the last metagroup has fewer than 3 groups or does not reach its nominal last group
+requires	1	group count > blocksize/desc_size, e.g. 64 groups at 1 KiB blocks with 32-byte descriptors
+requires	1	group count not a multiple of 16 (e.g. 20 groups)
+requires	1	groups > 65535 (blocksize=1024, device > 610 GiB sparse)
+requires	1	groups with no backup SB
+requires	1	grown past the GDT block capacity
+requires	1	i_extra_isize>=32
+requires	1	i_extra_isize>=4
+requires	1	image already used
+requires	1	image size <= one group (e.g. 4 MiB at 4 KiB blocks, 8 MiB at 1 KiB)
+requires	1	image size not a multiple of a group (and not of a cluster)
+requires	1	image size not a multiple of blocks_per_group (+first_data_block)
+requires	1	inline_data set by debugfs
+requires	1	inode 8 allocated
+requires	1	inode_size=1024
+requires	8	inode_size=128
+requires	1	inode_size=128 or full ibody
+requires	5	inode_size=256
+requires	68	inode_size>=256
+requires	1	inode_size>=256 for the extra-isize variant
+requires	2	inodes >= 66000
+requires	1	inodes>=1025
+requires	1	inodes_per_group < 8*blocksize (the normal case)
+requires	2	journal
+requires	1	journal checksum (v1/v3)
+requires	1	journal checksum off
+requires	1	journal checksum off (or v1)
+requires	1	journal checksum off or v1
+requires	1	journal optional
+requires	1	journal size 1024..1036 blocks
+requires	1	journal size > 32768 blocks
+requires	1	journal size >= 1037 blocks (e.g. default 4096 blocks)
+requires	1	journal size >= 65805 blocks (>= 65 MiB at 1k blocks)
+requires	1	journal size >= ~40000 blocks
+requires	1	kernel built with CONFIG_EXT4_DEBUG
+requires	1	kernel CONFIG_FS_ENCRYPTION and CONFIG_UNICODE
+requires	1	kernel with CONFIG_FS_VERITY
+requires	1	kernel without builtin signature verification so an arbitrary blob is accepted
+requires	1	Linux >= 5.10 to mount
+requires	3	metadata_csum
+requires	2	mke2fs -E encoding_flags=strict
+requires	1	mke2fs -E root_selinux=... (optional)
+requires	2	mkfs -b 1024
+requires	1	mkfs -b 1024 -l <file with 20 entries>
+requires	1	mkfs -b 1024 -l <file with 300 entries>
+requires	1	mkfs -b 1024 -O 64bit -E desc_size=1024
+requires	1	mkfs -b 1024 -O bigalloc,extents
+requires	1	mkfs -b 1024 -O bigalloc,extents,meta_bg,^resize_inode
+requires	1	mkfs -b 1024 -O meta_bg,^resize_inode
+requires	1	mkfs -b 1024 -O resize_inode (cap 256) on any size
+requires	1	mkfs -b 1024/2048/4096 (default group size)
+requires	1	mkfs -b 2048
+requires	2	mkfs -b 4096
+requires	1	mkfs -b 4096 (quota block 1 KiB is smaller than the fs block)
+requires	1	mkfs -b 4096 -i 4096 (32768 inodes per 128 MiB group)
+requires	2	mkfs -b 65536
+requires	1	mkfs -b 65536 (also 8192, 16384, 32768)
+requires	1	mkfs -b 8192 (or 16384, 32768)
+requires	1	mkfs -C 16384 (cluster size > blocksize)
+requires	1	mkfs -E lazy_itable_init=1
+requires	1	mkfs -E lazy_itable_init=1 (default on modern kernels) vs lazy_itable_init=0
+requires	1	mkfs -E offset=<bytes, multiple of block size>
+requires	1	mkfs -E quotatype=grpquota
+requires	1	mkfs -E quotatype=prjquota
+requires	1	mkfs -E quotatype=usrquota
+requires	2	mkfs -E revision=0
+requires	1	mkfs -g 1000 (multiple of 8, 256 <= n <= 8*blocksize)
+requires	1	mkfs -g 1000 -b 1024, or -b 65536
+requires	1	mkfs -I 1024
+requires	7	mkfs -I 128
+requires	1	mkfs -I 256
+requires	1	mkfs -I 512
+requires	1	mkfs -l <badblocks file listing <= 12 blocks inside the data area>
+requires	1	mkfs -l <file naming the block of group 1's backup descriptor>
+requires	1	mkfs -N 100 (tiny) and -i 4096 -b 4096 (maximum 32768 per group)
+requires	1	mkfs -N huge or -i small
+requires	6	mkfs -O 64bit
+requires	1	mkfs -O 64bit -E desc_size=128
+requires	1	mkfs -O 64bit with image > 2^32 blocks
+requires	1	mkfs -O 64bit,^metadata_csum
+requires	1	mkfs -O 64bit,extents
+requires	2	mkfs -O ^64bit
+requires	1	mkfs -O ^64bit,^metadata_csum
+requires	5	mkfs -O ^dir_index
+requires	1	mkfs -O ^dir_index then tune2fs -O dir_index
+requires	1	mkfs -O ^dir_nlink
+requires	1	mkfs -O ^ea_inode
+requires	2	mkfs -O ^extent
+requires	1	mkfs -O ^extents
+requires	1	mkfs -O ^extra_isize
+requires	1	mkfs -O ^filetype
+requires	1	mkfs -O ^filetype then tune2fs -O filetype
+requires	1	mkfs -O ^flex_bg
+requires	1	mkfs -O ^flex_bg -E stride=13
+requires	3	mkfs -O ^has_journal
+requires	1	mkfs -O ^huge_file
+requires	2	mkfs -O ^large_file
+requires	2	mkfs -O ^metadata_csum
+requires	1	mkfs -O ^metadata_csum,^uninit_bg
+requires	6	mkfs -O ^orphan_file
+requires	1	mkfs -O ^resize_inode
+requires	1	mkfs -O ^resize_inode,flex_bg (no meta_bg)
+requires	1	mkfs -O ^sparse_super
+requires	2	mkfs -O bigalloc
+requires	1	mkfs -O bigalloc (second variant)
+requires	3	mkfs -O bigalloc,extents
+requires	1	mkfs -O bigalloc,extents -b 4096
+requires	1	mkfs -O bigalloc,extents -b 4096 -C 1048576
+requires	1	mkfs -O bigalloc,extents -b 4096 -C 536870912 (cluster 512 MiB)
+requires	1	mkfs -O bigalloc,extents -b 4096 -C 8192
+requires	1	mkfs -O bigalloc,extents -l <file>
+requires	16	mkfs -O casefold
+requires	19	mkfs -O dir_index
+requires	1	mkfs -O dir_index,^large_dir
+requires	1	mkfs -O dir_index,^metadata_csum
+requires	2	mkfs -O dir_index,large_dir
+requires	2	mkfs -O dir_index,metadata_csum
+requires	2	mkfs -O dir_nlink,dir_index
+requires	12	mkfs -O ea_inode
+requires	1	mkfs -O ea_inode,quota
+requires	33	mkfs -O encrypt
+requires	7	mkfs -O ext_attr
+requires	28	mkfs -O extent
+requires	3	mkfs -O extents
+requires	4	mkfs -O extra_isize
+requires	1	mkfs -O fast_commit
+requires	3	mkfs -O filetype
+requires	2	mkfs -O flex_bg
+requires	1	mkfs -O flex_bg -E packed_meta_blocks=1
+requires	1	mkfs -O flex_bg -G 1
+requires	1	mkfs -O flex_bg -G 16
+requires	1	mkfs -O flex_bg -G 4 (and -G 256 on a fs with fewer than 256 groups)
+requires	1	mkfs -O flex_bg,metadata_csum
+requires	49	mkfs -O has_journal
+requires	3	mkfs -O has_journal,^extent
+requires	1	mkfs -O has_journal,^fast_commit
+requires	1	mkfs -O has_journal,^fast_commit then tune2fs -O fast_commit
+requires	2	mkfs -O has_journal,extent
+requires	1	mkfs -O has_journal,extent,^flex_bg
+requires	2	mkfs -O has_journal,fast_commit
+requires	2	mkfs -O huge_file
+requires	2	mkfs -o hurd
+requires	30	mkfs -O inline_data
+requires	1	mkfs -O inline_data,^extent
+requires	1	mkfs -O inline_data,verity,extent
+requires	1	mkfs -O journal_dev
+requires	1	mkfs -O journal_dev,metadata_csum
+requires	1	mkfs -O meta_bg
+requires	2	mkfs -O meta_bg,^resize_inode
+requires	1	mkfs -O meta_bg,^resize_inode (with env MKE2FS_FIRST_META_BG=1)
+requires	1	mkfs -O meta_bg,^sparse_super,^resize_inode
+requires	1	mkfs -O meta_bg,flex_bg,^resize_inode
+requires	11	mkfs -O metadata_csum
+requires	1	mkfs -O metadata_csum or tune2fs -O metadata_csum on a full block
+requires	1	mkfs -O metadata_csum then debugfs feature uninit_bg
+requires	2	mkfs -O metadata_csum,64bit
+requires	2	mkfs -O metadata_csum,^64bit
+requires	1	mkfs -O metadata_csum,flex_bg
+requires	2	mkfs -O metadata_csum,metadata_csum_seed
+requires	1	mkfs -O metadata_csum,sparse_super
+requires	12	mkfs -O mmp
+requires	10	mkfs -O orphan_file
+requires	1	mkfs -O orphan_file,^extent
+requires	1	mkfs -O orphan_file,^metadata_csum
+requires	1	mkfs -O orphan_file,metadata_csum
+requires	3	mkfs -O project
+requires	1	mkfs -O project first, then tune2fs -O ^project
+requires	13	mkfs -O quota
+requires	1	mkfs -O quota,^extent
+requires	3	mkfs -O quota,project
+requires	1	mkfs -O resize_inode
+requires	1	mkfs -O resize_inode -E resize=<blocks>
+requires	1	mkfs -O resize_inode,flex_bg,sparse_super; mounted; grown past the current GDT block capacity
+requires	1	mkfs -O resize_inode,sparse_super
+requires	3	mkfs -O sparse_super
+requires	1	mkfs -O sparse_super2
+requires	1	mkfs -O sparse_super2 -E num_backup_sb=0
+requires	1	mkfs -O sparse_super2 -E num_backup_sb=1
+requires	3	mkfs -O stable_inodes
+requires	1	mkfs -O uninit_bg
+requires	1	mkfs -O uninit_bg (or metadata_csum)
+requires	1	mkfs -O uninit_bg or metadata_csum
+requires	1	mkfs -O uninit_bg,64bit,^metadata_csum
+requires	1	mkfs -O uninit_bg,^metadata_csum
+requires	15	mkfs -O verity
+requires	1	mkfs -O verity,^extent
+requires	1	mkfs -O verity,encrypt
+requires	1	mkfs -t ext2
+requires	1	mkfs -t ext3
+requires	1	mkfs -t ext3, populate, then tune2fs -O extent, then add more files
+requires	1	mkfs -T ext4 -g 256 -O 64bit on a large enough image that GDT+reserved > 192 blocks per group
+requires	1	mkfs without has_journal then tune2fs -j while mounted
+requires	23	mkfs without the extents feature (-t ext2, -t ext3 or -O ^extent)
+requires	1	more groups than descriptors per block (e.g. -b 1024 -g 1024 on 64 MiB: 32 descriptors/block, 64 groups)
+requires	7	mount -o acl
+requires	1	mount -o data=journal
+requires	1	mount -o journal_checksum
+requires	1	mount -o jqfmt=vfsold
+requires	1	mount -o user_xattr
+requires	1	mount -o usrjquota=aquota.user,jqfmt=vfsv0
+requires	1	mount -o usrjquota=aquota.user,jqfmt=vfsv1
+requires	4	mount -o usrquota
+requires	1	multi-group image
+requires	1	no bigalloc
+requires	1	no extents flag on inode 7
+requires	1	no huge_file
+requires	1	no metadata_csum
+requires	1	non-flex_bg
+requires	1	old kernel (<6.2) on a signed-char arch
+requires	1	old mke2fs, or debugfs 'feature meta_bg' on a resize_inode filesystem
+requires	1	or an ext4 fs grown online beyond its GDT
+requires	3	partial last group
+requires	1	pre-filled device
+requires	1	project enabled after inodes were created with i_extra_isize < 32
+requires	3	quota feature absent
+requires	1	quota-tools installed
+requires	1	resize_inode with reserved GDT blocks
+requires	1	root
+requires	1	root privileges and dm-flakey (or EXT4_IOC_SHUTDOWN) in the build lab
+requires	1	s_creator_os != Linux
+requires	1	second filesystem image with matching journal UUID
+requires	1	separate journal device image made with mke2fs -O journal_dev
+requires	1	setfattr
+requires	1	setfattr/setfacl
+requires	1	sparse host image
+requires	1	sparse write at the end of the tree
+requires	2	sparse_super
+requires	2	superblock patched by hand
+requires	1	tune2fs -E hash_alg
+requires	1	tune2fs -E hash_alg=legacy
+requires	1	tune2fs -E hash_alg=tea
+requires	1	tune2fs -O ^dir_index
+requires	1	tune2fs -O quota
+requires	2	uninit_bg
+requires	2	uninit_bg or metadata_csum

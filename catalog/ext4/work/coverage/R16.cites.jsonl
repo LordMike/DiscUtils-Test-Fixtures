@@ -1,0 +1,18 @@
+{"id": "EXT4-JOURNAL-037", "source_add": {"kind": "kernel", "ref": "fs/jbd2/checkpoint.c: jbd2_cleanup_journal_tail (moves the log tail to the first transaction not yet checkpointed)"}}
+{"id": "EXT4-JOURNAL-038", "source_add": {"kind": "kernel", "ref": "fs/jbd2/checkpoint.c: jbd2_cleanup_journal_tail (log tail moves forward only past fully checkpointed transactions)"}}
+{"id": "EXT4-JOURNAL-030", "source_add": {"kind": "kernel", "ref": "fs/jbd2/transaction.c: do_get_write_access (jbd2_journal_cancel_revoke when a freed block is journalled again)"}}
+{"id": "EXT4-JOURNAL-030", "source_add": {"kind": "kernel", "ref": "fs/jbd2/transaction.c: jbd2_journal_forget (set_buffer_freed on a block of the committing transaction)"}}
+{"id": "EXT4-JOURNAL-046", "source_add": {"kind": "kernel", "ref": "fs/jbd2/transaction.c: jbd2_journal_inode_ranged_write (ordered data is written out before commit and is not journalled)"}}
+{"id": "EXT4-ACL-001", "source_add": {"kind": "kernel", "ref": "fs/posix_acl.c: posix_acl_valid (entry order USER_OBJ, USER, GROUP_OBJ, GROUP, MASK, OTHER; MASK required with named entries)"}}
+{"id": "EXT4-ACL-001", "source_add": {"kind": "kernel", "ref": "fs/posix_acl.c: __posix_acl_chmod_masq (MASK permissions follow the group bits of the mode)"}}
+{"id": "EXT4-ACL-002", "source_add": {"kind": "kernel", "ref": "fs/posix_acl.c: set_posix_acl (default ACL accepted only on a directory)"}}
+{"id": "EXT4-ACL-002", "source_add": {"kind": "kernel", "ref": "fs/posix_acl.c: posix_acl_create_masq (inherited access ACL is the default ACL masked by the create mode)"}}
+{"id": "EXT4-ACL-003", "source_add": {"kind": "kernel", "ref": "fs/posix_acl.c: posix_acl_equiv_mode (ACL without named entries or MASK is equivalent to the mode)"}}
+{"id": "EXT4-ACL-003", "source_add": {"kind": "kernel", "ref": "fs/posix_acl.c: posix_acl_update_mode (equivalent access ACL is folded into the mode)"}}
+{"id": "EXT4-ACL-007", "source_add": {"kind": "kernel", "ref": "fs/posix_acl.c: posix_acl_from_xattr (e_id is a 32-bit little-endian id)"}}
+{"id": "EXT4-XATTR-017", "source_add": {"kind": "kernel", "ref": "fs/xattr.c: __vfs_setxattr (size 0 stores an empty attribute, it does not remove)"}}
+{"id": "EXT4-XATTR-014", "source_add": {"kind": "kernel", "ref": "fs/xattr.c: xattr_resolve_name (name prefix with no handler returns EOPNOTSUPP)"}}
+{"id": "EXT4-XATTR-025", "source_add": {"kind": "kernel", "ref": "fs/xattr.c: xattr_permission (user. names allowed on regular files, directories and sockets; trusted. needs CAP_SYS_ADMIN)"}}
+{"id": "EXT4-XATTR-012", "source_add": {"kind": "kernel", "ref": "fs/xattr.c: xattr_permission (user., trusted., security. namespaces)"}}
+{"id": "EXT4-EAINODE-007", "source_add": {"kind": "kernel", "ref": "fs/xattr.c: setxattr_copy (value above XATTR_SIZE_MAX returns E2BIG)"}}
+{"id": "EXT4-EAINODE-008", "source_add": {"kind": "kernel", "ref": "fs/xattr.c: setxattr_copy (syscall layer limit XATTR_SIZE_MAX applies to kernel writes)"}}

@@ -1,0 +1,6 @@
+kernel-checks	fs/ext4/extents.c:ext4_ext_replay_update_ex:6151	EXT4-INV-FASTCOMMIT-008
+kernel-checks	fs/ext4/fast_commit.c:ext4_fc_replay_inode:1996	EXT4-INV-FASTCOMMIT-007
+kernel-checks	fs/ext4/fast_commit.c:ext4_fc_replay_scan:2481	set-aside: off is the block index that fc_do_one_pass (jbd2/recovery.c) counts up from 0, so no image content can make it differ from fc_replay_expected_off; not a format rule
+kernel-checks	fs/ext4/fast_commit.c:ext4_fc_replay_scan:2534	EXT4-INV-FASTCOMMIT-003,EXT4-INV-FASTCOMMIT-004
+checksums	fc_tail	EXT4-INV-FASTCOMMIT-003
+tests	tests/j_recover_fast_commit	set-aside: positive test, replays a valid fast-commit area (expect lists files a/new and a/data); exercises no violated rule

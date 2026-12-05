@@ -1,0 +1,5 @@
+repo	path	decision	reason
+linux	fs/quota/Kconfig	read	Config help text names the quota formats and their kernel versions (QFMT_V1 'kernels earlier than 2.4.22', QFMT_V2 vfsv0/vfsv1) and says ext3/ext4 support journaled quotas; version and format claims must be read, not skipped
+linux	fs/quota/Makefile	skip	Build glue: obj-$(CONFIG_...) object selection only
+linux	fs/quota/kqid.c	skip	In-memory kernel quota id helpers (qid_eq, qid_lt, from_kqid, make_kqid) that map uid/gid/projid between user namespaces; no on-disk structure or format content
+linux	fs/quota/netlink.c	skip	Generic netlink notification of quota warnings to userspace (VFS_DQUOT family, quota_send_warning); wire messages to userspace, not an on-disk format

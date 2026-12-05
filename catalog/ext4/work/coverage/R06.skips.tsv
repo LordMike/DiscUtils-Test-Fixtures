@@ -1,0 +1,5 @@
+e2fsprogs	lib/e2p/e2p.h	prototypes and in-memory E2P_FEATURE_*/PFOPT_* constants of the userspace e2p library; the on-disk constants it includes come from ext2_fs.h, which other cases cite
+e2fsprogs	lib/e2p/fgetflags.c	userspace wrapper: opens the path and passes i_flags through EXT2_IOC_GETFLAGS (BSD stat-flags fallback is in-memory); the flag values are defined elsewhere and cited by the IFLAGS cases
+e2fsprogs	lib/e2p/fsetflags.c	userspace wrapper: EXT2_IOC_SETFLAGS ioctl or BSD chflags mapping; changes no on-disk definition
+e2fsprogs	lib/e2p/getflags.c	userspace wrapper: fd-based EXT2_IOC_GETFLAGS / BSD st_flags mapping; no on-disk definition
+e2fsprogs	lib/e2p/setflags.c	userspace wrapper: fd-based EXT2_IOC_SETFLAGS / BSD fchflags mapping; no on-disk definition

@@ -1,0 +1,3 @@
+repo	path	decision	reason
+linux	include/linux/posix_acl_xattr.h	read	defines xattr value size and count arithmetic and the ACL xattr name/type mapping; ACL xattr values are stored on disk, so their encoding matters
+linux	include/linux/unicode.h	read	UTF-8 normalization and casefold API plus the UNICODE_AGE version encoding used to select a casefold table version; casefolded name lookup depends on it

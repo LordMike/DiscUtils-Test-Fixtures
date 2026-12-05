@@ -1,0 +1,1234 @@
+{
+ "aliases": {
+  "EXT4-INV-INODE-036": {
+   "into": [
+    "EXT4-INV-HTREE-023"
+   ],
+   "reason": "same rule (CASEFOLD_FL needs the casefold feature), same site __ext4_iget, same PR_1_CASEFOLD_FEATURE"
+  },
+  "EXT4-INV-EXTENTS-029": {
+   "into": [
+    "EXT4-INV-GROUPS-033"
+   ],
+   "reason": "same rule (block numbers in the bad blocks inode lie inside the filesystem), same PR_1_BB_ILLEGAL_BLOCK_NUM"
+  },
+  "EXT4-INV-INODE-037": {
+   "into": [
+    "EXT4-INV-XATTR-018"
+   ],
+   "reason": "same rule (EA inode value holder carries EA_INODE_FL), same site check_igot_inode, same PR_1_ATTR_*_EA_INODE_FL"
+  },
+  "EXT4-INV-INODE-038": {
+   "into": [
+    "EXT4-INV-XATTR-024"
+   ],
+   "reason": "same rule (an inode reached through a directory entry has no EA_INODE_FL), same site check_igot_inode",
+   "union": [
+    "applies_to_cases",
+    "class_evidence",
+    "examples",
+    "source"
+   ]
+  },
+  "EXT4-INV-INODE-039": {
+   "into": [
+    "EXT4-INV-XATTR-019"
+   ],
+   "reason": "same rule (EA inode has no xattrs of its own), same site check_igot_inode"
+  },
+  "EXT4-INV-INODE-040": {
+   "into": [
+    "EXT4-INV-INLINE-005"
+   ],
+   "reason": "same rule (INLINE_DATA_FL and EXTENTS_FL not both set), same site __ext4_iget, commit 1d3ad183943b"
+  },
+  "EXT4-INV-INODE-001": {
+   "into": [
+    "EXT4-INV-DIR-005"
+   ],
+   "reason": "same rule (inode number in a directory entry is valid), same PR_2_BAD_INO, same ext4_valid_inum / is_special_ino"
+  },
+  "EXT4-INV-INODE-007": {
+   "into": [
+    "EXT4-INV-DIR-033"
+   ],
+   "reason": "root inode is an allocated directory with blocks and a size; DIR-033 is the superset (adds the pass 3 codes)"
+  },
+  "EXT4-INV-SUPER-047": {
+   "into": [
+    "EXT4-INV-DIR-033"
+   ],
+   "reason": "same kernel check (corrupt root inode in ext4_fill_super) as DIR-033 and INODE-007"
+  },
+  "EXT4-INV-INODE-021": {
+   "into": [
+    "EXT4-INV-INLINE-006"
+   ],
+   "reason": "same rule and code (no INLINE_DATA_FL on a device, FIFO or socket inode, PR_1_SPECIAL_EXTENTS_IDATA); INLINE-006 covers both flags"
+  },
+  "EXT4-INV-INODE-034": {
+   "into": [
+    "EXT4-INV-DIR-035"
+   ],
+   "reason": "same rule (fast symlink i_size and target length), same site and PR_2_INVALID_SYMLINK; DIR-035 also covers slow symlinks"
+  },
+  "EXT4-INV-CRYPT-018": {
+   "into": [
+    "EXT4-INV-DIR-036"
+   ],
+   "reason": "same rule (block 0 of a slow symlink is mapped); the encrypted variant is another kernel call site of the same rule (ext4_encrypted_get_link)"
+  },
+  "EXT4-INV-INODE-047": {
+   "into": [
+    "EXT4-INV-DIR-037"
+   ],
+   "reason": "same rule (a slow symlink maps only logical block 0); DIR-037 states the mapping forms"
+  },
+  "EXT4-INV-XATTR-027": {
+   "into": [
+    "EXT4-INV-INODE-033"
+   ],
+   "reason": "same rule (i_file_acl lies inside the filesystem), same PR_2_FILE_ACL_BAD and __ext4_iget check"
+  },
+  "EXT4-INV-QUOTA-003": {
+   "into": [
+    "EXT4-INV-INODE-006"
+   ],
+   "reason": "same site and commit (5cd740287ae5, special inode unallocated, EXT4_IGET_SPECIAL); quota inodes are one of the inodes INODE-006 lists"
+  },
+  "EXT4-INV-HTREE-020": {
+   "into": [
+    "EXT4-INV-DIR-029",
+    "EXT4-INV-DIR-028"
+   ],
+   "reason": "leaf directory block checksum tail and value (PR_2_LEAF_NODE_ONLY_CSUM_INVALID, __ext4_read_dirblock) are DIR-028 and DIR-029 for every leaf, indexed or not"
+  },
+  "EXT4-INV-GROUPS-032": {
+   "into": [
+    "EXT4-INV-EXTENTS-013",
+    "EXT4-INV-EXTENTS-011",
+    "EXT4-INV-EXTENTS-027"
+   ],
+   "reason": "same checks (ext4_sb_block_valid system zone, ext4_valid_extent, ext4_check_blockref) and commit 6fd058f77910"
+  },
+  "EXT4-INV-EXTENTS-026": {
+   "into": [
+    "EXT4-INV-DIR-024"
+   ],
+   "reason": "same rule (no hole between mapped blocks of a directory); DIR-024 is the general form, PR_1_COLLAPSE_DBLOCK is the extent-tree repair"
+  },
+  "EXT4-INV-INLINE-004": {
+   "into": [
+    "EXT4-INV-XATTR-004"
+   ],
+   "reason": "same rule (entries of the in-inode xattr area stay inside the area) at another kernel site"
+  }
+ },
+ "kept_separate": [
+  {
+   "ids": [
+    "HTREE-022",
+    "HTREE-023"
+   ],
+   "reason": "different rules: CASEFOLD_FL only on directories (lenient) versus only with the casefold feature (strict)"
+  },
+  {
+   "ids": [
+    "INODE-041",
+    "HTREE-002"
+   ],
+   "reason": "same structure (INDEX_FL without dir_index) with a different class: the kernel refuses it only on metadata_csum filesystems (v5.6-rc2); flagged for the check step"
+  },
+  {
+   "ids": [
+    "INODE-019",
+    "INLINE-006"
+   ],
+   "reason": "both name EXTENTS_FL on a device, FIFO or socket inode: e2fsck pass 1 clears the flag (PR_1_SPECIAL_EXTENTS_IDATA, lenient, INLINE-006) while INODE-019 records the older pass 2 deallocation (strict); flagged for the check step"
+  },
+  {
+   "ids": [
+    "DIR-038",
+    "EXTENTS-023"
+   ],
+   "reason": "DIR-038 narrowed to INDEX_FL on a symlink; the fast-symlink EXTENTS_FL part is EXTENTS-023 (pass 1 clears the flag before the symlink test runs, lenient)"
+  },
+  {
+   "ids": [
+    "GROUPS-015",
+    "DIR-020"
+   ],
+   "reason": "GROUPS-015 narrowed to INODE_UNINIT groups; DIR-020 is the bg_itable_unused tail (different code PR_2_INOREF_IN_UNUSED and break)"
+  },
+  {
+   "ids": [
+    "ORPHAN-018",
+    "EXTENTS-011",
+    "EXTENTS-027"
+   ],
+   "reason": "orphan release in e2fsck (release_inode_block) abandons orphan processing: a different enforcement point and class from the general block-range rules"
+  },
+  {
+   "ids": [
+    "ORPHAN-019",
+    "GROUPS-020"
+   ],
+   "reason": "orphan release aborts (strict) where the pass 5 bitmap repair sets the bit (lenient)"
+  },
+  {
+   "ids": [
+    "ORPHAN-003",
+    "GROUPS-022"
+   ],
+   "reason": "kernel ext4_orphan_get refuses the orphan chain (strict); GROUPS-022 is the pass 5 bitmap repair (lenient)"
+  },
+  {
+   "ids": [
+    "HTREE-003",
+    "HTREE-011",
+    "DIR-023",
+    "DIR-026"
+   ],
+   "reason": "same kernel function (__ext4_read_dirblock) but different structures and checker codes (PR_1_HTREE_BADROOT, PR_2_HTREE_BADBLK versus PR_2_DIRECTORY_HOLE); each has its own break"
+  },
+  {
+   "ids": [
+    "INODE-002",
+    "GROUPS-003"
+   ],
+   "reason": "INODE-002 is the read-time bound on the inode table start (v6.2-rc1); GROUPS-003 is the whole table inside its group at mount time"
+  },
+  {
+   "ids": [
+    "INODE-014",
+    "GROUPS-035"
+   ],
+   "reason": "INODE-014 is the inode table block holding inode 1 (PR_1_BADBLOCKS_IN_BADBLOCKS); GROUPS-035 lists the other metadata blocks"
+  },
+  {
+   "ids": [
+    "INODE-006",
+    "JOURNAL-021"
+   ],
+   "reason": "JOURNAL-021 adds the regular-file test and the journal's own site ext4_get_journal_inode"
+  },
+  {
+   "ids": [
+    "JOURNAL-043",
+    "FASTCOMMIT-001"
+   ],
+   "reason": "no FASTCOMMIT invariant states the fast commit area size rule; JOURNAL-043 stays and names the FASTCOMMIT-001/-002 cases"
+  }
+ ],
+ "retired_redirect": {
+  "EXT4-CASEFOLD-009": [
+   "EXT4-CASEFOLD-002",
+   "EXT4-CASEFOLD-008"
+  ],
+  "EXT4-CASEFOLD-010": [
+   "EXT4-CASEFOLD-004"
+  ],
+  "EXT4-CASEFOLD-013": [
+   "EXT4-CASEFOLD-001",
+   "EXT4-CASEFOLD-004"
+  ],
+  "EXT4-CASEFOLD-014": [
+   "EXT4-CASEFOLD-001"
+  ],
+  "EXT4-CRYPT-003": [
+   "EXT4-CRYPT-001"
+  ],
+  "EXT4-CRYPT-028": [
+   "EXT4-CRYPT-004",
+   "EXT4-CRYPT-005"
+  ],
+  "EXT4-CRYPT-029": [
+   "EXT4-CRYPT-004",
+   "EXT4-CRYPT-005"
+  ],
+  "EXT4-CRYPT-030": [
+   "EXT4-CRYPT-004",
+   "EXT4-CRYPT-026"
+  ],
+  "EXT4-CRYPT-031": [
+   "EXT4-JOURNAL-001"
+  ],
+  "EXT4-DIR-012": [
+   "EXT4-DIR-011"
+  ],
+  "EXT4-DIR-013": [
+   "EXT4-DIR-010"
+  ],
+  "EXT4-DIR-020": [
+   "EXT4-DIR-001",
+   "EXT4-DIR-003"
+  ],
+  "EXT4-HTREE-025": [
+   "EXT4-HTREE-002"
+  ],
+  "EXT4-HTREE-029": [
+   "EXT4-HTREE-002",
+   "EXT4-HTREE-030"
+  ],
+  "EXT4-INLINE-034": [
+   "EXT4-INLINE-002",
+   "EXT4-INLINE-009"
+  ],
+  "EXT4-JOURNAL-048": [
+   "EXT4-JOURNAL-008"
+  ],
+  "EXT4-JOURNAL-051": [
+   "EXT4-JOURNAL-001"
+  ],
+  "EXT4-MMP-009": [
+   "EXT4-MMP-001"
+  ],
+  "EXT4-MMP-010": [
+   "EXT4-MMP-001"
+  ],
+  "EXT4-MMP-012": [
+   "EXT4-MMP-011"
+  ],
+  "EXT4-ORPHAN-007": [
+   "EXT4-ORPHAN-001",
+   "EXT4-ORPHAN-002"
+  ],
+  "EXT4-ORPHAN-020": [
+   "EXT4-ORPHAN-009",
+   "EXT4-ORPHAN-012"
+  ],
+  "EXT4-QUOTA-018": [
+   "EXT4-QUOTA-001"
+  ],
+  "EXT4-SPECIALINO-026": [
+   "EXT4-SPECIALINO-002",
+   "EXT4-SPECIALINO-003"
+  ],
+  "EXT4-STATE-024": [
+   "EXT4-DIR-001"
+  ],
+  "EXT4-SUPER-006": [
+   "EXT4-SUPER-005"
+  ],
+  "EXT4-SUPER-026": [
+   "EXT4-SUPER-024"
+  ],
+  "EXT4-SUPER-058": [
+   "EXT4-GROUPS-021"
+  ],
+  "EXT4-SYMLINK-011": [
+   "EXT4-SYMLINK-001"
+  ],
+  "EXT4-VERITY-016": [
+   "EXT4-VERITY-002"
+  ],
+  "EXT4-VERITY-018": [
+   "EXT4-VERITY-002",
+   "EXT4-VERITY-013",
+   "EXT4-VERITY-020"
+  ],
+  "EXT4-XATTR-027": [
+   "EXT4-XATTR-002"
+  ],
+  "EXT4-XATTR-028": [
+   "EXT4-XATTR-002"
+  ]
+ },
+ "edits": {
+  "EXT4-INV-DIR-038": {
+   "set": {
+    "rule": "A symlink inode does not have EXT2_INDEX_FL",
+    "class_evidence": [
+     {
+      "kind": "e2fsprogs",
+      "ref": "e2fsck/pass1.c: e2fsck_pass1_check_symlink (EXT2_INDEX_FL on any symlink returns 0); pass 2 raises PR_2_INVALID_SYMLINK and the fix deallocates the inode. The kernel does not check the flag on a symlink, so the class follows the checker, whose fix discards the inode",
+      "at": "v1.47.4"
+     }
+    ],
+    "break": {
+     "tool": "debugfs",
+     "how": "set_inode_field <fast symlink> flags 0x1000 to set EXT2_INDEX_FL"
+    },
+    "applies_to_cases": [
+     "EXT4-SYMLINK-001"
+    ],
+    "source": [
+     {
+      "kind": "e2fsprogs",
+      "ref": "e2fsck/pass1.c: e2fsck_pass1_check_symlink",
+      "at": "v1.47.4"
+     },
+     {
+      "kind": "e2fsprogs",
+      "ref": "git log -S'e2fsck_pass1_check_symlink' e2fsck/pass1.c: first commit 67052a8a (2001-08-04, E2FSPROGS-1_23)",
+      "at": "v1.47.4"
+     }
+    ]
+   },
+   "note": "narrowed: the fast-symlink EXTENTS_FL half of the rule is EXT4-INV-EXTENTS-023 (e2fsck_pass1 clears the flag with PR_1_FAST_SYMLINK_EXTENT_FL before the symlink test runs, e2fsck/pass1.c lines 1974-1981 and 2010-2013)"
+  },
+  "EXT4-INV-EXTENTS-023": {
+   "applies_add": [
+    "EXT4-SYMLINK-001",
+    "EXT4-SYMLINK-002"
+   ],
+   "source_add": [
+    {
+     "kind": "kernel",
+     "ref": "fs/ext4/namei.c: ext4_symlink (ext4_clear_inode_flag(EXT4_INODE_EXTENTS) when the target is stored in i_data: the kernel never writes a fast symlink with the flag)",
+     "at": "v7.3"
+    },
+    {
+     "kind": "e2fsprogs",
+     "ref": "e2fsck/pass1.c: e2fsck_pass1_check_symlink (a fast symlink with EXT4_EXTENTS_FL returns 0)",
+     "at": "v1.47.4"
+    }
+   ],
+   "examples_add": [
+    {
+     "kind": "e2fsprogs-test",
+     "ref": "tests/f_fast_symlink_extents"
+    }
+   ]
+  },
+  "EXT4-INV-GROUPS-015": {
+   "set": {
+    "rule": "No inode that a directory entry references lies in a group marked `EXT4_BG_INODE_UNINIT`"
+   },
+   "note": "narrowed: the bg_itable_unused tail is EXT4-INV-DIR-020"
+  },
+  "EXT4-INV-ORPHAN-009": {
+   "set": {
+    "since": "v6.19-rc1 (commit 7c11c56eb32e 'ext4: align max orphan file size with e2fsprogs limit', first contained in v6.19-rc1; v6.18-rc1 (commit 0a6ce20c1564) refused orphan files above 8 MiB)",
+    "source": [
+     {
+      "kind": "kernel",
+      "ref": "fs/ext4/orphan.c: ext4_init_orphan_info, EXT4_MAX_ORPHAN_FILE_BLOCKS",
+      "at": "v7.3"
+     },
+     {
+      "kind": "kernel",
+      "ref": "git commit 7c11c56eb32e 'ext4: align max orphan file size with e2fsprogs limit' (limit 512 blocks; git describe --contains: v6.19-rc1~161^2~25)",
+      "at": "v6.19-rc1"
+     },
+     {
+      "kind": "kernel",
+      "ref": "git commit 0a6ce20c1564 'ext4: verify orphan file size is not too big' (past form: i_size > 8 << 20 refused; git describe --contains: v6.18-rc1~117^2~8)",
+      "at": "v6.18-rc1"
+     }
+    ]
+   },
+   "note": "since corrected: the 512-block cap is v6.19-rc1; v6.18-rc1 had the 8 MiB limit"
+  },
+  "EXT4-INV-JOURNAL-022": {
+   "source_add": [
+    {
+     "kind": "e2fsprogs",
+     "ref": "doc/RelNotes/v1.46.6.txt: E2fsck will now check to make sure the journal inode does not have the encrypt flag set",
+     "at": "v1.47.4"
+    }
+   ]
+  },
+  "EXT4-INV-JOURNAL-021": {
+   "source_add": [
+    {
+     "kind": "e2fsprogs",
+     "ref": "debugfs/journal.c: ext2fs_get_journal (regular file with i_links_count != 0)",
+     "at": "v1.47.4"
+    }
+   ]
+  },
+  "EXT4-INV-JOURNAL-026": {
+   "examples_add": [
+    {
+     "kind": "e2fsprogs-test",
+     "ref": "tests/f_extra_journal"
+    }
+   ],
+   "applies_add": [
+    "EXT4-STATE-002"
+   ]
+  },
+  "EXT4-INV-JOURNAL-027": {
+   "applies_add": [
+    "EXT4-STATE-002"
+   ]
+  },
+  "EXT4-INV-JOURNAL-043": {
+   "applies_add": [
+    "EXT4-FASTCOMMIT-001",
+    "EXT4-FASTCOMMIT-002"
+   ]
+  },
+  "EXT4-INV-VERITY-002": {
+   "source_add": [
+    {
+     "kind": "doc",
+     "ref": "Documentation/filesystems/ext4/verity.rst: Verity files (blocks past the end of the verity metadata cannot be allocated, because the last allocated block locates the trailer)",
+     "at": "v7.3"
+    }
+   ]
+  },
+  "EXT4-INV-VERITY-001": {
+   "applies_add": [
+    "EXT4-VERITY-015"
+   ]
+  },
+  "EXT4-INV-XATTR-013": {
+   "source_add": [
+    {
+     "kind": "doc",
+     "ref": "Documentation/filesystems/ext4/attributes.rst: Extended Attributes (the documentation allows entries to share a value; e2fsck pass 1 does not)",
+     "at": "v7.3"
+    }
+   ]
+  },
+  "EXT4-INV-DIR-034": {
+   "applies_add": [
+    "EXT4-SPECIALINO-011",
+    "EXT4-SPECIALINO-015",
+    "EXT4-SPECIALINO-019"
+   ]
+  },
+  "EXT4-INV-DIR-039": {
+   "applies_add": [
+    "EXT4-INLINE-030",
+    "EXT4-INLINE-031",
+    "EXT4-INLINE-035"
+   ]
+  },
+  "EXT4-INV-GROUPS-033": {
+   "applies_add": [
+    "EXT4-SPECIALINO-002",
+    "EXT4-SPECIALINO-003",
+    "EXT4-SPECIALINO-004"
+   ]
+  },
+  "EXT4-INV-GROUPS-034": {
+   "applies_add": [
+    "EXT4-SPECIALINO-003",
+    "EXT4-SPECIALINO-004"
+   ]
+  },
+  "EXT4-INV-GROUPS-035": {
+   "applies_add": [
+    "EXT4-SPECIALINO-002",
+    "EXT4-SPECIALINO-005"
+   ]
+  }
+ },
+ "leads": [
+  {
+   "lead": 0,
+   "covered_by": [
+    "EXT4-INV-SUPER-048"
+   ],
+   "new": [
+    "EXT4-INV-SUPER-048"
+   ]
+  },
+  {
+   "lead": 1,
+   "covered_by": [
+    "EXT4-INV-CRYPT-002",
+    "EXT4-INV-CRYPT-003"
+   ],
+   "new": []
+  },
+  {
+   "lead": 2,
+   "covered_by": [
+    "EXT4-INV-CRYPT-001"
+   ],
+   "new": []
+  },
+  {
+   "lead": 3,
+   "covered_by": [
+    "EXT4-INV-CRYPT-015",
+    "EXT4-INV-CRYPT-016"
+   ],
+   "new": []
+  },
+  {
+   "lead": 4,
+   "covered_by": [
+    "EXT4-INV-JOURNAL-022"
+   ],
+   "new": []
+  },
+  {
+   "lead": 5,
+   "covered_by": [
+    "EXT4-INV-DIR-024"
+   ],
+   "new": []
+  },
+  {
+   "lead": 6,
+   "covered_by": [
+    "EXT4-INV-DIR-023",
+    "EXT4-INV-HTREE-003",
+    "EXT4-INV-HTREE-011"
+   ],
+   "new": []
+  },
+  {
+   "lead": 7,
+   "covered_by": [
+    "EXT4-INV-DIR-021"
+   ],
+   "new": []
+  },
+  {
+   "lead": 8,
+   "covered_by": [
+    "EXT4-INV-EXTENTS-023",
+    "EXT4-INV-DIR-038"
+   ],
+   "new": []
+  },
+  {
+   "lead": 9,
+   "covered_by": [
+    "EXT4-INV-FASTCOMMIT-003"
+   ],
+   "new": []
+  },
+  {
+   "lead": 10,
+   "covered_by": [
+    "EXT4-INV-FASTCOMMIT-001"
+   ],
+   "new": []
+  },
+  {
+   "lead": 11,
+   "covered_by": [
+    "EXT4-INV-FASTCOMMIT-006"
+   ],
+   "new": []
+  },
+  {
+   "lead": 12,
+   "covered_by": [
+    "EXT4-INV-GROUPS-009"
+   ],
+   "new": []
+  },
+  {
+   "lead": 13,
+   "covered_by": [
+    "EXT4-INV-SUPER-028",
+    "EXT4-INV-SUPER-010"
+   ],
+   "new": []
+  },
+  {
+   "lead": 14,
+   "covered_by": [
+    "EXT4-INV-SUPER-002"
+   ],
+   "new": []
+  },
+  {
+   "lead": 15,
+   "covered_by": [
+    "EXT4-INV-HTREE-024"
+   ],
+   "new": []
+  },
+  {
+   "lead": 16,
+   "covered_by": [
+    "EXT4-INV-DIR-030"
+   ],
+   "new": []
+  },
+  {
+   "lead": 17,
+   "covered_by": [
+    "EXT4-INV-HTREE-023"
+   ],
+   "new": []
+  },
+  {
+   "lead": 18,
+   "covered_by": [
+    "EXT4-INV-HTREE-026"
+   ],
+   "new": [
+    "EXT4-INV-HTREE-026"
+   ]
+  },
+  {
+   "lead": 19,
+   "covered_by": [
+    "EXT4-INV-HTREE-007"
+   ],
+   "new": []
+  },
+  {
+   "lead": 20,
+   "covered_by": [
+    "EXT4-INV-HTREE-025"
+   ],
+   "new": [
+    "EXT4-INV-HTREE-025"
+   ]
+  },
+  {
+   "lead": 21,
+   "covered_by": [
+    "EXT4-INV-SUPER-035"
+   ],
+   "new": []
+  },
+  {
+   "lead": 22,
+   "covered_by": [
+    "EXT4-INV-INLINE-005"
+   ],
+   "new": []
+  },
+  {
+   "lead": 23,
+   "covered_by": [
+    "EXT4-INV-INLINE-005"
+   ],
+   "new": []
+  },
+  {
+   "lead": 24,
+   "covered_by": [
+    "EXT4-INV-INLINE-003"
+   ],
+   "new": []
+  },
+  {
+   "lead": 25,
+   "covered_by": [
+    "EXT4-INV-XATTR-004"
+   ],
+   "new": []
+  },
+  {
+   "lead": 26,
+   "covered_by": [
+    "EXT4-INV-INLINE-013"
+   ],
+   "new": [
+    "EXT4-INV-INLINE-013"
+   ]
+  },
+  {
+   "lead": 27,
+   "covered_by": [
+    "EXT4-INV-GROUPS-033"
+   ],
+   "new": []
+  },
+  {
+   "lead": 28,
+   "covered_by": [
+    "EXT4-INV-JOURNAL-021",
+    "EXT4-INV-JOURNAL-022"
+   ],
+   "new": []
+  },
+  {
+   "lead": 29,
+   "covered_by": [
+    "EXT4-INV-JOURNAL-026"
+   ],
+   "new": []
+  },
+  {
+   "lead": 30,
+   "covered_by": [
+    "EXT4-INV-ORPHAN-001",
+    "EXT4-INV-ORPHAN-002",
+    "EXT4-INV-ORPHAN-003",
+    "EXT4-INV-ORPHAN-005"
+   ],
+   "new": []
+  },
+  {
+   "lead": 31,
+   "covered_by": [
+    "EXT4-INV-ORPHAN-011",
+    "EXT4-INV-ORPHAN-012"
+   ],
+   "new": []
+  },
+  {
+   "lead": 32,
+   "covered_by": [
+    "EXT4-INV-ORPHAN-008",
+    "EXT4-INV-ORPHAN-010"
+   ],
+   "new": []
+  },
+  {
+   "lead": 33,
+   "covered_by": [
+    "EXT4-INV-QUOTA-016"
+   ],
+   "new": []
+  },
+  {
+   "lead": 34,
+   "covered_by": [
+    "EXT4-INV-DIR-018"
+   ],
+   "new": []
+  },
+  {
+   "lead": 35,
+   "covered_by": [
+    "EXT4-INV-SUPER-039"
+   ],
+   "new": []
+  },
+  {
+   "lead": 36,
+   "covered_by": [
+    "EXT4-INV-SUPER-040"
+   ],
+   "new": []
+  },
+  {
+   "lead": 37,
+   "covered_by": [
+    "EXT4-INV-SUPER-041"
+   ],
+   "new": []
+  },
+  {
+   "lead": 38,
+   "covered_by": [
+    "EXT4-INV-SUPER-021"
+   ],
+   "new": []
+  },
+  {
+   "lead": 39,
+   "covered_by": [
+    "EXT4-INV-SUPER-035"
+   ],
+   "new": []
+  },
+  {
+   "lead": 40,
+   "covered_by": [
+    "EXT4-INV-SUPER-049"
+   ],
+   "new": [
+    "EXT4-INV-SUPER-049"
+   ]
+  },
+  {
+   "lead": 41,
+   "covered_by": [
+    "EXT4-INV-SUPER-038"
+   ],
+   "new": []
+  },
+  {
+   "lead": 42,
+   "covered_by": [
+    "EXT4-INV-VERITY-001"
+   ],
+   "new": []
+  },
+  {
+   "lead": 43,
+   "covered_by": [
+    "EXT4-INV-VERITY-002"
+   ],
+   "new": []
+  },
+  {
+   "lead": 44,
+   "covered_by": [
+    "EXT4-INV-VERITY-003",
+    "EXT4-INV-VERITY-004"
+   ],
+   "new": []
+  },
+  {
+   "lead": 45,
+   "covered_by": [
+    "EXT4-INV-VERITY-006"
+   ],
+   "new": []
+  },
+  {
+   "lead": 46,
+   "covered_by": [
+    "EXT4-INV-VERITY-005",
+    "EXT4-INV-VERITY-007",
+    "EXT4-INV-VERITY-008",
+    "EXT4-INV-VERITY-009",
+    "EXT4-INV-VERITY-010",
+    "EXT4-INV-VERITY-011"
+   ],
+   "new": []
+  },
+  {
+   "lead": 47,
+   "covered_by": [
+    "EXT4-INV-VERITY-012",
+    "EXT4-INV-VERITY-013"
+   ],
+   "new": []
+  },
+  {
+   "lead": 48,
+   "covered_by": [
+    "EXT4-INV-VERITY-014"
+   ],
+   "new": []
+  },
+  {
+   "lead": 49,
+   "covered_by": [
+    "EXT4-INV-VERITY-002"
+   ],
+   "new": []
+  },
+  {
+   "lead": 50,
+   "covered_by": [
+    "EXT4-INV-VERITY-001"
+   ],
+   "new": []
+  },
+  {
+   "lead": 51,
+   "covered_by": [
+    "EXT4-INV-XATTR-001"
+   ],
+   "new": []
+  },
+  {
+   "lead": 52,
+   "covered_by": [
+    "EXT4-INV-XATTR-013"
+   ],
+   "new": []
+  },
+  {
+   "lead": 53,
+   "covered_by": [
+    "EXT4-INV-XATTR-006"
+   ],
+   "new": []
+  }
+ ],
+ "notes_rules": [
+  {
+   "rule": "journal inode with the encrypt flag (CRYPT-031, tests/f_badjour_encrypted)",
+   "status": "present",
+   "ids": [
+    "EXT4-INV-JOURNAL-022"
+   ]
+  },
+  {
+   "rule": "s_encryption_level mount refusal (CRYPT-003)",
+   "status": "written",
+   "ids": [
+    "EXT4-INV-SUPER-048"
+   ]
+  },
+  {
+   "rule": "journal superblock: v1 journal with feature fields",
+   "status": "present",
+   "ids": [
+    "EXT4-INV-JOURNAL-013"
+   ]
+  },
+  {
+   "rule": "journal superblock: s_nr_users above 1 on an internal journal",
+   "status": "present",
+   "ids": [
+    "EXT4-INV-JOURNAL-014"
+   ]
+  },
+  {
+   "rule": "journal superblock: s_maxlen larger than the journal file",
+   "status": "present",
+   "ids": [
+    "EXT4-INV-JOURNAL-004"
+   ]
+  },
+  {
+   "rule": "journal superblock: checksum v1 together with v2 or v3",
+   "status": "present",
+   "ids": [
+    "EXT4-INV-JOURNAL-010"
+   ]
+  },
+  {
+   "rule": "journal superblock: s_first",
+   "status": "present",
+   "ids": [
+    "EXT4-INV-JOURNAL-005"
+   ]
+  },
+  {
+   "rule": "journal superblock: s_checksum_type",
+   "status": "present",
+   "ids": [
+    "EXT4-INV-JOURNAL-011"
+   ]
+  },
+  {
+   "rule": "external journal length cap of 2^32-1 blocks (e2fsprogs only)",
+   "status": "not written: no invariant states it and no case was written for it; the JOURNAL fix worker owns the kernel-side check",
+   "ids": []
+  },
+  {
+   "rule": "dx_lookup sanity checks (hash version, indirect_levels, count and limit) in lib/ext2fs/link.c",
+   "status": "present",
+   "ids": [
+    "EXT4-INV-HTREE-005",
+    "EXT4-INV-HTREE-008",
+    "EXT4-INV-HTREE-010"
+   ]
+  },
+  {
+   "rule": "dirent_swab rec_len sanity checks",
+   "status": "present",
+   "ids": [
+    "EXT4-INV-DIR-001",
+    "EXT4-INV-DIR-002",
+    "EXT4-INV-DIR-003"
+   ]
+  },
+  {
+   "rule": "dx_entry block mask (NEW-R08-001/002)",
+   "status": "written",
+   "ids": [
+    "EXT4-INV-HTREE-025"
+   ]
+  },
+  {
+   "rule": "bad blocks inode listing a block outside the filesystem (NEW-R08-003)",
+   "status": "present",
+   "ids": [
+    "EXT4-INV-GROUPS-033"
+   ]
+  },
+  {
+   "rule": "e2fsck duplicate-name rename logic",
+   "status": "present",
+   "ids": [
+    "EXT4-INV-DIR-030"
+   ]
+  },
+  {
+   "rule": "e2fsck_validate_quota_inodes",
+   "status": "present",
+   "ids": [
+    "EXT4-INV-QUOTA-001",
+    "EXT4-INV-QUOTA-002",
+    "EXT4-INV-INODE-006",
+    "EXT4-INV-QUOTA-004",
+    "EXT4-INV-QUOTA-005"
+   ]
+  },
+  {
+   "rule": "e2fsck pass 3 loop detection",
+   "status": "present",
+   "ids": [
+    "EXT4-INV-DIR-031",
+    "EXT4-INV-DIR-032"
+   ]
+  },
+  {
+   "rule": "e2fsck pass 5 count mismatches",
+   "status": "present",
+   "ids": [
+    "EXT4-INV-GROUPS-025",
+    "EXT4-INV-GROUPS-026",
+    "EXT4-INV-GROUPS-027",
+    "EXT4-INV-GROUPS-028",
+    "EXT4-INV-GROUPS-029"
+   ]
+  },
+  {
+   "rule": "e2fsck duplicate block resolution",
+   "status": "present",
+   "ids": [
+    "EXT4-INV-EXTENTS-030"
+   ]
+  },
+  {
+   "rule": "verity Merkle tree hash integrity",
+   "status": "present",
+   "ids": [
+    "EXT4-INV-VERITY-015",
+    "EXT4-INV-VERITY-016"
+   ]
+  },
+  {
+   "rule": "INV-ORPHAN 512-block cap cited as Linux 6.18",
+   "status": "corrected to v6.19-rc1 (v6.18-rc1 had 8 MiB)",
+   "ids": [
+    "EXT4-INV-ORPHAN-009"
+   ]
+  },
+  {
+   "rule": "PR_1_TREAT_AS_DIRECTORY (assigned to SUPER by name)",
+   "status": "set aside in map.tsv: heuristic repair of a damaged i_mode (check_is_really_dir); the rule is INV-INODE-022",
+   "ids": [
+    "EXT4-INV-INODE-022"
+   ]
+  }
+ ],
+ "class_not_settled": [
+  {
+   "ids": [
+    "CRYPT-001",
+    "CRYPT-003",
+    "CRYPT-004",
+    "CRYPT-005",
+    "CRYPT-006",
+    "CRYPT-007",
+    "CRYPT-008",
+    "CRYPT-009",
+    "CRYPT-010",
+    "CRYPT-011",
+    "CRYPT-012",
+    "CRYPT-013"
+   ],
+   "why": "CRYPT-003: kernel refuses key setup but allows lookup and unlink, e2fsck accepts; CRYPT-004..013: kernel refuses key setup, allows lookup, e2fsck does not check; CRYPT-001: kernel refuses, e2fsck clears the flag without data loss"
+  },
+  {
+   "ids": [
+    "EXTENTS-022",
+    "EXTENTS-025",
+    "EXTENTS-028"
+   ],
+   "why": "022: kernel reads i_block as a block map when EXTENTS_FL is missing; 025: kernel side for unwritten extents in a directory not read; 028: only the kernel truncate path checks a self-referencing indirect block"
+  },
+  {
+   "ids": [
+    "FASTCOMMIT-005"
+   ],
+   "why": "kernel stops quietly on a HEAD tid mismatch, e2fsck returns -EINVAL; a stale area is a legal state (EXT4-FASTCOMMIT-021)"
+  },
+  {
+   "ids": [
+    "GROUPS-013",
+    "GROUPS-014",
+    "GROUPS-020",
+    "GROUPS-022",
+    "GROUPS-024",
+    "GROUPS-025",
+    "GROUPS-033",
+    "GROUPS-034",
+    "GROUPS-035",
+    "GROUPS-036",
+    "GROUPS-037"
+   ],
+   "why": "the kernel reports only on allocate, free or lazy-init paths (013, 014, 020, 022, 024, 025); 033..037 have no kernel check, e2fsck only"
+  },
+  {
+   "ids": [
+    "HTREE-004",
+    "HTREE-018",
+    "HTREE-024"
+   ],
+   "why": "004 and 018 depend on metadata_csum; 024: kernel tolerates an invalid name in a strict casefold directory, e2fsck rewrites the name bytes"
+  },
+  {
+   "ids": [
+    "INLINE-009",
+    "INLINE-011"
+   ],
+   "why": "009: e2fsck check for the inline '..' number not read; 011: the kernel error is on the create path only"
+  },
+  {
+   "ids": [
+    "JOURNAL-017",
+    "JOURNAL-024",
+    "JOURNAL-030"
+   ],
+   "why": "017: kernel refuses an external journal superblock checksum failure, e2fsck repairs; 024: kernel evidence from source only; 030: kernel never reads inode 8, e2fsck zeroes it"
+  },
+  {
+   "ids": [
+    "ORPHAN-008",
+    "ORPHAN-013",
+    "ORPHAN-015",
+    "ORPHAN-018",
+    "ORPHAN-019"
+   ],
+   "why": "008: kernel tolerates, e2fsck discards entries; 013 and 015: kernel side not read; 018 and 019: only e2fsck read"
+  },
+  {
+   "ids": [
+    "QUOTA-004",
+    "QUOTA-005"
+   ],
+   "why": "004: directory-typed quota inode not traced through the kernel; 005: kernel never reads an unnamed reserved inode, e2fsck zeroes it"
+  },
+  {
+   "ids": [
+    "SUPER-010",
+    "SUPER-013",
+    "SUPER-025",
+    "SUPER-026",
+    "SUPER-027",
+    "SUPER-028",
+    "SUPER-040",
+    "SUPER-041"
+   ],
+   "why": "010: kernel refuses one direction, e2fsck aborts; 013: only e2fsck checks; 025, 027, 028: kernel refuses read-write mounts only; 026: kernel tolerates unsupported compat bits, e2fsck refuses; 040, 041: kernel refuses read-write mounts, e2fsck repairs"
+  },
+  {
+   "ids": [
+    "VERITY-018"
+   ],
+   "why": "built-in signature check depends on CONFIG_FS_VERITY_BUILTIN_SIGNATURES and the keyring"
+  },
+  {
+   "ids": [
+    "XATTR-006",
+    "XATTR-013"
+   ],
+   "why": "from the XATTR conflict notes: the kernel has no test (e_name_index 0; value regions that share bytes), e2fsck rejects them with a fix that clears the xattrs; documentation allows shared values"
+  },
+  {
+   "ids": [
+    "INODE-019",
+    "INLINE-006",
+    "INODE-041",
+    "HTREE-002"
+   ],
+   "why": "raised at the merge: EXTENTS_FL on a special inode is cleared by pass 1 (lenient) but INODE-019 records the pass 2 deallocation (strict); INDEX_FL without dir_index is refused by the kernel only on metadata_csum filesystems"
+  },
+  {
+   "ids": [
+    "INLINE-013"
+   ],
+   "why": "new at the merge: kernel read clamps, only the write path asserts; classed lenient on the read path"
+  }
+ ],
+ "map_override": {
+  "problem-codes\tPR_1_TREAT_AS_DIRECTORY": "set-aside: heuristic repair of a damaged i_mode (check_is_really_dir guesses a directory from the block contents); the format rule is EXT4-INV-INODE-022"
+ },
+ "empty_applies_ok": {
+  "EXT4-INV-ORPHAN-014": "the structure is the absence of the orphan_file feature: the inode named by s_orphan_file_inum is a reserved inode with no feature case"
+ },
+ "settle_folded": {
+  "EXT4-INV-HTREE-002": {
+   "into": [
+    "EXT4-INV-INODE-041"
+   ],
+   "reason": "same `__ext4_iget` refusal (EXT2_INDEX_FL without dir_index, metadata_csum), same PR_1_HTREE_SET; applies_to_cases, class_evidence, checker, examples and source are unioned and map rows rewritten"
+  }
+ }
+}

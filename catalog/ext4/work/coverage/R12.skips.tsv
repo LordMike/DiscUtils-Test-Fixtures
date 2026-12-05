@@ -1,0 +1,5 @@
+e2fsprogs	misc/filefrag.c	user-space fragmentation reporter over FIEMAP/FIBMAP ioctls; it reads no on-disk structure and defines none (FIEMAP flags are kernel ABI, not volume contents)
+e2fsprogs	misc/fsmap.h	FS_IOC_GETFSMAP ioctl structure definitions for a kernel interface; nothing is stored on the volume
+e2fsprogs	misc/util.h	prototypes and extern declarations shared by mke2fs and tune2fs; no format content
+e2fsprogs	misc/lsattr.c	reads inode flags, project id and generation through ioctls and prints them; the flag meanings come from ext2_fs.h which other cases already cite
+e2fsprogs	misc/fuse2fs.1.in	manual page for the fuse2fs mount client (command-line options, default cache size); describes no volume contents

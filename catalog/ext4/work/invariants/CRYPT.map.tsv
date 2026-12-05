@@ -1,0 +1,18 @@
+list	item	invariant_ids
+problem-codes	PR_1_ALLOCATE_ENCRYPTED_INODE_LIST	set-aside: memory allocation failure in e2fsck, not a format rule
+problem-codes	PR_1_MISSING_ENCRYPTION_XATTR	EXT4-INV-CRYPT-001
+problem-codes	PR_1_CORRUPT_ENCRYPTION_XATTR	EXT4-INV-CRYPT-002
+problem-codes	PR_2_BAD_ENCRYPTED_NAME	EXT4-INV-CRYPT-014
+problem-codes	PR_2_UNENCRYPTED_FILE	EXT4-INV-CRYPT-015
+problem-codes	PR_2_INCONSISTENT_ENCRYPTION_POLICY	EXT4-INV-CRYPT-016
+problem-codes	PR_3_LPF_ENCRYPTED	EXT4-INV-CRYPT-017
+kernel-checks	fs/crypto/fname.c:fscrypt_fname_disk_to_usr:284	EXT4-INV-CRYPT-014,EXT4-INV-CRYPT-019
+kernel-checks	fs/crypto/hooks.c:fscrypt_get_symlink:388	EXT4-INV-CRYPT-019
+kernel-checks	fs/crypto/hooks.c:fscrypt_get_symlink:394	EXT4-INV-CRYPT-019
+kernel-checks	fs/crypto/hooks.c:fscrypt_get_symlink:397	EXT4-INV-CRYPT-019
+kernel-checks	fs/crypto/hooks.c:fscrypt_get_symlink:407	EXT4-INV-CRYPT-021
+kernel-checks	fs/ext4/crypto.c:ext4_set_context:215	set-aside: reports a failed inode write while setting a context, not a format rule
+kernel-checks	fs/ext4/symlink.c:ext4_encrypted_get_link:46	EXT4-INV-CRYPT-018
+kernel-checks	fs/ext4/symlink.c:ext4_encrypted_get_link:47	EXT4-INV-CRYPT-018
+tests	tests/f_bad_encryption	EXT4-INV-CRYPT-001,EXT4-INV-CRYPT-002,EXT4-INV-CRYPT-015,EXT4-INV-CRYPT-016
+tests	tests/f_short_encrypted_dirent	EXT4-INV-CRYPT-014

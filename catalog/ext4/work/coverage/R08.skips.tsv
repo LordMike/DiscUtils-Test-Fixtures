@@ -1,0 +1,15 @@
+e2fsprogs	lib/ext2fs/gen_bitmap64.c	in-memory generic bitmap library (64-bit bitmap abstraction, cluster shifts); no on-disk structure
+e2fsprogs	lib/ext2fs/gen_crc32ctable.c	build-time generator of the crc32c lookup tables; the checksum use is covered by the CSUM cases
+e2fsprogs	lib/ext2fs/get_num_dirs.c	tool-side sum of bg_used_dirs_count with a sanity clamp; no on-disk form beyond the group descriptor field
+e2fsprogs	lib/ext2fs/get_pathname.c	tool-side inode to path walk through '..' entries; no on-disk form beyond directory entries
+e2fsprogs	lib/ext2fs/icount.c	in-memory inode link counter used by e2fsck (16-bit cap 65500, optional tdb); not an on-disk structure
+e2fsprogs	lib/ext2fs/imager.c	e2image normal-image container (superblock, descriptors, inode tables, bitmaps written as a stream); a tool file format, not an ext4 volume
+e2fsprogs	lib/ext2fs/inline.c	out-of-line copies of the memalign helper; no format content
+e2fsprogs	lib/ext2fs/io_manager.c	I/O channel dispatch (set_options, 64-bit block calls, discard, zeroout); no format content
+e2fsprogs	lib/ext2fs/jfs_compat.h	kernel-compat shim mapping jbd2 names onto libext2fs; the journal format is covered by the JOURNAL cases
+e2fsprogs	lib/ext2fs/llseek.c	lseek wrapper for large offsets; no format content
+e2fsprogs	lib/ext2fs/lookup.c	linear directory lookup by exact length and byte comparison; no on-disk form beyond directory entries
+e2fsprogs	lib/ext2fs/native.c	host byte order flag; no format content
+e2fsprogs	lib/ext2fs/read_bb_file.c	parses a text badblocks list from a FILE; tool input format, not on disk
+e2fsprogs	lib/ext2fs/sha256.c	SHA-256 implementation copied from libtomcrypt; no on-disk structure
+e2fsprogs	lib/ext2fs/sha512.c	SHA-512 used for in-memory block deduplication during mke2fs -d (EXT2_FLAG_SHARE_DUP); no on-disk structure

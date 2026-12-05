@@ -1,0 +1,77 @@
+item	list	cases	reason
+EXT4_FEATURE_COMPAT_EXT_ATTR	feature-flags	EXT4-XATTR-001,EXT4-XATTR-002	
+EXT2_FEATURE_COMPAT_EXT_ATTR	feature-flags	EXT4-XATTR-001,EXT4-XATTR-002	
+e2p:ext_attr	feature-flags	EXT4-XATTR-001,EXT4-XATTR-002	
+EXT4_FEATURE_INCOMPAT_EA_INODE	feature-flags	EXT4-EAINODE-001,EXT4-EAINODE-002,EXT4-EAINODE-003	
+e2p:ea_inode	feature-flags	EXT4-EAINODE-001,EXT4-EAINODE-002,EXT4-EAINODE-003	
+EXT4_EA_INODE_FL	inode-flags	EXT4-EAINODE-003	
+FS_EA_INODE_FL	inode-flags	EXT4-EAINODE-003	
+EXT4_INODE_EA_INODE	inode-flags	EXT4-EAINODE-003	
+EXT4_DEFM_XATTR_USER	enum-values	not-relevant	s_default_mount_opts default only; no on-disk xattr form
+EXT4_DEFM_ACL	enum-values	not-relevant	s_default_mount_opts default only; no on-disk ACL form
+EXT4_XATTR_MAGIC	enum-values	EXT4-XATTR-001,EXT4-XATTR-002	
+EXT4_XATTR_REFCOUNT_MAX	enum-values	EXT4-XATTR-007	
+EXT4_XATTR_INDEX_USER	enum-values	EXT4-XATTR-012	
+EXT4_XATTR_INDEX_USER	xattr-namespaces	EXT4-XATTR-012	
+EXT4_XATTR_INDEX_POSIX_ACL_ACCESS	enum-values	EXT4-ACL-001	
+EXT4_XATTR_INDEX_POSIX_ACL_ACCESS	xattr-namespaces	EXT4-ACL-001	
+EXT4_XATTR_INDEX_POSIX_ACL_DEFAULT	enum-values	EXT4-ACL-002	
+EXT4_XATTR_INDEX_POSIX_ACL_DEFAULT	xattr-namespaces	EXT4-ACL-002	
+EXT4_XATTR_INDEX_TRUSTED	enum-values	EXT4-XATTR-012	
+EXT4_XATTR_INDEX_TRUSTED	xattr-namespaces	EXT4-XATTR-012	
+EXT4_XATTR_INDEX_LUSTRE	enum-values	EXT4-XATTR-014	
+EXT4_XATTR_INDEX_LUSTRE	xattr-namespaces	EXT4-XATTR-014	
+EXT4_XATTR_INDEX_SECURITY	enum-values	EXT4-XATTR-012	
+EXT4_XATTR_INDEX_SECURITY	xattr-namespaces	EXT4-XATTR-012	
+EXT4_XATTR_INDEX_SYSTEM	enum-values	EXT4-XATTR-013	
+EXT4_XATTR_INDEX_SYSTEM	xattr-namespaces	EXT4-XATTR-013	
+EXT4_XATTR_INDEX_RICHACL	enum-values	EXT4-XATTR-014	
+EXT4_XATTR_INDEX_RICHACL	xattr-namespaces	EXT4-XATTR-014	
+EXT4_XATTR_INDEX_ENCRYPTION	enum-values	EXT4-XATTR-016	
+EXT4_XATTR_INDEX_ENCRYPTION	xattr-namespaces	EXT4-XATTR-016	
+EXT4_XATTR_INDEX_HURD	enum-values	EXT4-XATTR-015	
+EXT4_XATTR_INDEX_HURD	xattr-namespaces	EXT4-XATTR-015	
+handler:EXT4_XATTR_INDEX_USER	xattr-namespaces	EXT4-XATTR-012	
+handler:EXT4_XATTR_INDEX_POSIX_ACL_ACCESS	xattr-namespaces	EXT4-ACL-001	
+handler:EXT4_XATTR_INDEX_POSIX_ACL_DEFAULT	xattr-namespaces	EXT4-ACL-002	
+handler:EXT4_XATTR_INDEX_TRUSTED	xattr-namespaces	EXT4-XATTR-012	
+handler:EXT4_XATTR_INDEX_SECURITY	xattr-namespaces	EXT4-XATTR-012	
+handler:EXT4_XATTR_INDEX_HURD	xattr-namespaces	EXT4-XATTR-015	
+EXT4_XATTR_NAME_ENCRYPTION_CONTEXT	xattr-namespaces	EXT4-XATTR-016	
+EXT4_XATTR_NAME_ENCRYPTION_CONTEXT	enum-values	EXT4-XATTR-016	
+EXT4_XATTR_PAD_BITS	enum-values	EXT4-XATTR-020	
+EXT4_XATTR_PAD	enum-values	EXT4-XATTR-020	
+EXT4_XATTR_ROUND	enum-values	EXT4-XATTR-020	
+EXT4_XATTR_SIZE_MAX	enum-values	EXT4-EAINODE-007,EXT4-EAINODE-008	
+EXT4_XATTR_PAD_BITS	limits	EXT4-XATTR-020	
+EXT4_XATTR_REFCOUNT_MAX	limits	EXT4-XATTR-007	
+EXT4_XATTR_SIZE_MAX	limits	EXT4-EAINODE-007,EXT4-EAINODE-008	
+ext4_xattr_header.h_magic	struct-fields	EXT4-XATTR-002	
+ext4_xattr_header.h_refcount	struct-fields	EXT4-XATTR-006,EXT4-XATTR-007	
+ext4_xattr_header.h_blocks	struct-fields	EXT4-XATTR-002,EXT4-XATTR-024	
+ext4_xattr_header.h_hash	struct-fields	EXT4-XATTR-008,EXT4-XATTR-009	
+ext4_xattr_header.h_checksum	struct-fields	EXT4-XATTR-026	
+ext4_xattr_header.h_reserved	struct-fields	EXT4-XATTR-002	
+ext4_xattr_ibody_header.h_magic	struct-fields	EXT4-XATTR-001	
+ext4_xattr_entry.e_name_len	struct-fields	EXT4-XATTR-020	
+ext4_xattr_entry.e_name_index	struct-fields	EXT4-XATTR-011,EXT4-XATTR-012,EXT4-XATTR-014	
+ext4_xattr_entry.e_value_offs	struct-fields	EXT4-XATTR-001,EXT4-XATTR-027	
+ext4_xattr_entry.e_value_inum	struct-fields	EXT4-EAINODE-001,EXT4-EAINODE-002	
+ext4_xattr_entry.e_value_size	struct-fields	EXT4-XATTR-017,EXT4-XATTR-020	
+ext4_xattr_entry.e_hash	struct-fields	EXT4-XATTR-008,EXT4-XATTR-010,EXT4-EAINODE-006	
+ext4_xattr_entry.e_name	struct-fields	EXT4-XATTR-011,EXT4-XATTR-012	
+ext4_acl_entry.e_tag	struct-fields	EXT4-ACL-001	
+ext4_acl_entry.e_perm	struct-fields	EXT4-ACL-001	
+ext4_acl_entry.e_id	struct-fields	EXT4-ACL-001,EXT4-ACL-007	
+ext4_acl_entry_short.e_tag	struct-fields	EXT4-ACL-001,EXT4-ACL-004	
+ext4_acl_entry_short.e_perm	struct-fields	EXT4-ACL-001,EXT4-ACL-004	
+ext4_acl_header.a_version	struct-fields	EXT4-ACL-001	
+ext4_inode.i_file_acl_lo	struct-fields	EXT4-XATTR-002,EXT4-XATTR-023	
+ext4_inode.osd2.linux2.l_i_file_acl_high	struct-fields	EXT4-XATTR-023	
+ext4_inode.osd2.masix2.m_i_file_acl_high	struct-fields	not-relevant	Masix-OS osd2 layout variant; Linux never writes it, osd2 layout owned by the inode area
+mount:user_xattr	mount-options	not-relevant	mount behaviour, no on-disk effect (gates user./gnu. access only)
+mount:acl	mount-options	not-relevant	mount behaviour, no on-disk effect
+defm:user_xattr	mount-options	not-relevant	s_default_mount_opts flag; superblock area owns the field
+defm:acl	mount-options	not-relevant	s_default_mount_opts flag; superblock area owns the field
+mke2fs:-E no_copy_xattrs	tool-options	EXT4-XATTR-025	
+mke2fs:-E root_selinux	tool-options	EXT4-XATTR-025	

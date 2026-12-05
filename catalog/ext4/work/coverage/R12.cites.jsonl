@@ -1,0 +1,96 @@
+{"id": "EXT4-LINKS-006", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: dir_nlink (65,000 hard links, 64,998 subdirectories)"}}
+{"id": "EXT4-LINKS-007", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: dir_nlink (link count 1 means the number of links is not known)"}}
+{"id": "EXT4-CASEFOLD-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs.conf.5.in: encoding (utf8-12.1 or utf8)"}}
+{"id": "EXT4-CASEFOLD-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: casefold (name-preserving on disk)"}}
+{"id": "EXT4-CASEFOLD-002", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs.conf.5.in: encoding_flags (strict, not enabled by default)"}}
+{"id": "EXT4-ORPHAN-008", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: orphan_file (kernel 5.15, e2fsprogs 1.47.0) and KERNEL SUPPORT table"}}
+{"id": "EXT4-CRYPT-012", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: stable_inodes (compat feature; kernel 5.5 in KERNEL SUPPORT table)"}}
+{"id": "EXT4-CRYPT-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: encrypt (inode metadata not encrypted; kernel 4.1 in KERNEL SUPPORT table)"}}
+{"id": "EXT4-VERITY-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: verity (kernel 5.4 in KERNEL SUPPORT table)"}}
+{"id": "EXT4-FASTCOMMIT-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: KERNEL SUPPORT table (fast_commit, kernel 5.10)"}}
+{"id": "EXT4-EAINODE-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: ea_inode (kernel 4.13 in KERNEL SUPPORT table)"}}
+{"id": "EXT4-HTREE-005", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: large_dir (raises maximum height of the hashed b-tree; kernel 4.13)"}}
+{"id": "EXT4-PROJECT-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: project (kernel 4.5 in KERNEL SUPPORT table)"}}
+{"id": "EXT4-PROJECT-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/lsattr.1.in: -p (list the file's project number)"}}
+{"id": "EXT4-CSUM-018", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: metadata_csum_seed (kernel 4.4 in KERNEL SUPPORT table)"}}
+{"id": "EXT4-CSUM-004", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: metadata_csum (kernel 3.18 in KERNEL SUPPORT table)"}}
+{"id": "EXT4-CSUM-006", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: metadata_csum (incompatible with uninit_bg; metadata_csum used preferentially)"}}
+{"id": "EXT4-GROUPS-005", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: sparse_super2 (at most two backups; kernel 3.16)"}}
+{"id": "EXT4-GROUPS-005", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs.conf.5.in: num_backup_sb"}}
+{"id": "EXT4-GROUPS-006", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs.conf.5.in: num_backup_sb (0, 1 or 2 backup superblocks)"}}
+{"id": "EXT4-GROUPS-007", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs.conf.5.in: num_backup_sb (0, 1 or 2 backup superblocks)"}}
+{"id": "EXT4-GROUPS-017", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs.conf.5.in: flex_bg_size (power of 2, only with flex_bg)"}}
+{"id": "EXT4-GROUPS-019", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs.conf.5.in: packed_meta_blocks"}}
+{"id": "EXT4-INLINE-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: inline_data (kernel 3.8 in KERNEL SUPPORT table)"}}
+{"id": "EXT4-QUOTA-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: quota (kernel 3.6 in KERNEL SUPPORT table)"}}
+{"id": "EXT4-BIGALLOC-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: bigalloc (default cluster of 16 blocks; requires extent; kernel 3.2)"}}
+{"id": "EXT4-BIGALLOC-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs.conf.5.in: cluster_size"}}
+{"id": "EXT4-MMP-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: mmp (kernel 3.0 in KERNEL SUPPORT table)"}}
+{"id": "EXT4-RESIZE-002", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: resize_inode (default reservation for 1024 times the initial size)"}}
+{"id": "EXT4-RESIZE-003", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: resize_inode (resize extended option changes the reservation)"}}
+{"id": "EXT4-RESIZE-007", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs.conf.5.in: auto_64-bit_support (resize_inode disabled automatically)"}}
+{"id": "EXT4-RESIZE-011", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: meta_bg (kernel sets it automatically when the resize inode has no reserved space left)"}}
+{"id": "EXT4-BITMAPS-008", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs.conf.5.in: lazy_itable_init"}}
+{"id": "EXT4-BITMAPS-009", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: uninit_bg (kernel keeps a high watermark of unused inodes)"}}
+{"id": "EXT4-JOURNAL-010", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: journal_dev (block size must equal the filesystem block size)"}}
+{"id": "EXT4-JOURNAL-032", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: journal_checksum mount option (compatible change)"}}
+{"id": "EXT4-JOURNAL-036", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: journal_async_commit (older kernels cannot mount; implies journal_checksum)"}}
+{"id": "EXT4-OWNER-006", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: nouid32 (16-bit UIDs and GIDs)"}}
+{"id": "EXT4-SUPER-027", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs.conf.5.in: default_mntopts"}}
+{"id": "EXT4-SUPER-027", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs-hurd.conf: [defaults] default_mntopts = acl,user_xattr"}}
+{"id": "EXT4-SUPER-016", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs.conf.5.in: errors (continue, remount-ro, panic)"}}
+{"id": "EXT4-SUPER-041", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs.conf.5.in: enable_periodic_fsck (checks every 180 days or after a random number of mounts)"}}
+{"id": "EXT4-SUPER-010", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs-hurd.conf: [fs_types] hurd (blocksize 4096, inode_size 128)"}}
+{"id": "EXT4-SUPER-010", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs.conf.5.in: creator_os"}}
+{"id": "EXT4-INODE-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs-hurd.conf: [defaults] inode_size = 128"}}
+{"id": "EXT4-TIME-003", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs.conf.5.in: warn_y2038_dates (128-byte inodes do not support dates after 2038-01-19)"}}
+{"id": "EXT4-HTREE-006", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs.conf.5.in: hash_alg (legacy, half_md4, tea)"}}
+{"id": "EXT4-HTREE-007", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs.conf.5.in: hash_alg (legacy, half_md4, tea)"}}
+{"id": "EXT4-HTREE-008", "source_add": {"kind": "e2fsprogs", "ref": "misc/mke2fs.conf.5.in: hash_alg (legacy, half_md4, tea)"}}
+{"id": "EXT4-IFLAGS-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: FILE ATTRIBUTES (chattr flag S)"}}
+{"id": "EXT4-IFLAGS-002", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: FILE ATTRIBUTES (chattr flag i)"}}
+{"id": "EXT4-IFLAGS-003", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: FILE ATTRIBUTES (chattr flag a)"}}
+{"id": "EXT4-IFLAGS-004", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: FILE ATTRIBUTES (chattr flag d)"}}
+{"id": "EXT4-IFLAGS-005", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: FILE ATTRIBUTES (chattr flag A)"}}
+{"id": "EXT4-IFLAGS-007", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: FILE ATTRIBUTES (chattr flag u)"}}
+{"id": "EXT4-IFLAGS-010", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: FILE ATTRIBUTES (chattr flag D)"}}
+{"id": "EXT4-IFLAGS-012", "source_add": {"kind": "e2fsprogs", "ref": "misc/ext4.5.in: FILE ATTRIBUTES (chattr flag j)"}}
+{"id": "EXT4-INODE-027", "source_add": {"kind": "e2fsprogs", "ref": "misc/lsattr.1.in: -v (list the file's version/generation number)"}}
+{"id": "EXT4-SPECIAL-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: op_mknod (dev & ~0xFFFF == 0: i_block[0] = dev)"}}
+{"id": "EXT4-SPECIAL-003", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: op_mknod (dev & ~0xFFFF != 0: i_block[1] = dev)"}}
+{"id": "EXT4-SPECIAL-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: stat_inode (st_rdev = i_block[0] if non-zero, else i_block[1])"}}
+{"id": "EXT4-TIME-015", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: ext4_decode_extra_time (comment on the broken decode of extra_bits == 3)"}}
+{"id": "EXT4-TIME-008", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: ext4_encode_extra_time / ext4_decode_extra_time (EXT4_EPOCH_BITS = 2, epoch bits added to tv_sec)"}}
+{"id": "EXT4-TIME-012", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: EXT4_CLAMP_TIMESTAMP (EXT4_EXTRA_TIMESTAMP_MAX)"}}
+{"id": "EXT4-TIME-003", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: EXT4_CLAMP_TIMESTAMP (EXT4_NON_EXTRA_TIMESTAMP_MAX when the extra field does not fit)"}}
+{"id": "EXT4-TIME-017", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: EXT4_FITS_IN_INODE (each *_extra field written only if it fits i_extra_isize)"}}
+{"id": "EXT4-TIME-019", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: EXT4_EINODE_SET_XTIME (i_crtime written only if it fits i_extra_isize)"}}
+{"id": "EXT4-INODE-028", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: increment_version (l_i_version)"}}
+{"id": "EXT4-INODE-029", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: increment_version (i_version_hi used when it fits i_extra_isize)"}}
+{"id": "EXT4-INODE-027", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: op_create / op_mkdir / op_mknod / op_symlink (i_generation from next_generation, random start)"}}
+{"id": "EXT4-EXTENTS-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: op_create (ext2fs_extent_open2 on a new inode when the extents feature is set)"}}
+{"id": "EXT4-DIR-002", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: dirent_fmode (file type read only when the filetype feature is set)"}}
+{"id": "EXT4-DIR-003", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: dirent_fmode (file type read only when the filetype feature is set)"}}
+{"id": "EXT4-SPECIAL-009", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: ext2_file_type (mode to EXT2_FT_* mapping used for new entries)"}}
+{"id": "EXT4-DIR-006", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: op_mkdir (directory block rewritten after i_generation is set so its checksum matches)"}}
+{"id": "EXT4-SYMLINK-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: op_readlink (ext2fs_is_fast_symlink: target read from i_block)"}}
+{"id": "EXT4-STATE-004", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: main (EXT2_VALID_FS cleared in the superblock when mounted read-write)"}}
+{"id": "EXT4-STATE-002", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: op_destroy (EXT2_VALID_FS set again at unmount)"}}
+{"id": "EXT4-STATE-005", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: __translate_error (s_last_error_time/ino/line/block/func and s_error_count recorded, EXT2_ERROR_FS set)"}}
+{"id": "EXT4-STATE-006", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: __translate_error (first-error fields written only while s_first_error_time is 0)"}}
+{"id": "EXT4-SUPER-041", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: main (warning when s_mnt_count >= s_max_mnt_count)"}}
+{"id": "EXT4-FEATURES-010", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: main (shared_blocks forces a read-only mount)"}}
+{"id": "EXT4-PROJECT-007", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: ioctl_fssetxattr / ioctl_fsgetxattr (i_projid accessed only if ext2fs_inode_includes(inode_size, i_projid))"}}
+{"id": "EXT4-OWNER-002", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: fuse2fs_set_uid / fuse2fs_set_gid (high halves in osd2)"}}
+{"id": "EXT4-OWNER-011", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: fuse2fs_new_child_gid / op_mkdir (gid from a setgid parent; new directory gets S_ISGID)"}}
+{"id": "EXT4-LINKS-008", "source_add": {"kind": "e2fsprogs", "ref": "misc/fuse2fs.c: __op_rmdir (parent i_links_count decremented only if greater than 1)"}}
+{"id": "EXT4-EXTENTS-011", "source_add": {"kind": "e2fsprogs", "ref": "misc/mk_hugefiles.c: mk_hugefile (extent length capped at EXT_INIT_MAX_LEN)"}}
+{"id": "EXT4-INODE-017", "source_add": {"kind": "e2fsprogs", "ref": "misc/mk_hugefiles.c: mk_hugefiles (large_file set when the file exceeds 0x80000000 / blocksize blocks)"}}
+{"id": "EXT4-INODE-026", "source_add": {"kind": "e2fsprogs", "ref": "misc/mk_hugefiles.c: mk_hugefile (ext2fs_iblk_add_blocks(count / EXT2FS_CLUSTER_RATIO))"}}
+{"id": "EXT4-GROUPS-019", "source_add": {"kind": "e2fsprogs", "ref": "misc/mk_hugefiles.c: calc_overhead / mk_hugefile (hugefile data contiguous when metadata is packed)"}}
+{"id": "EXT4-SPECIALINO-016", "source_add": {"kind": "e2fsprogs", "ref": "misc/mklost+found.c: main (grows the directory until st_size > (EXT2_NDIR_BLOCKS - 1) * st_blksize)"}}
+{"id": "EXT4-SPECIALINO-015", "source_add": {"kind": "e2fsprogs", "ref": "misc/mklost+found.8.in: DESCRIPTION (blocks pre-allocated so e2fsck need not allocate)"}}
+{"id": "EXT4-SPECIALINO-016", "source_add": {"kind": "e2fsprogs", "ref": "misc/mklost+found.8.in: DESCRIPTION (blocks pre-allocated so e2fsck need not allocate)"}}
+{"id": "EXT4-SUPER-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/findsuper.c: main (magic checked in a 512-byte read at each sector offset; superblock at byte 1024 of the first block)"}}
+{"id": "EXT4-SUPER-073", "source_add": {"kind": "e2fsprogs", "ref": "misc/findsuper.c: main (s_block_group_nr printed; backup superblock offset 0 in the group's first block when blocksize > 1024)"}}
+{"id": "EXT4-GROUPS-003", "source_add": {"kind": "e2fsprogs", "ref": "misc/findsuper.c: main (sb_offset: 1024 for group 0 or 1 KiB blocks, else 0)"}}

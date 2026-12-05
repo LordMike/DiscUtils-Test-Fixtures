@@ -1,0 +1,23 @@
+list	item	invariant_ids
+problem-codes	PR_0_HIDE_QUOTA	EXT4-INV-QUOTA-001
+problem-codes	PR_0_QUOTA_INIT_CTX	EXT4-INV-QUOTA-006, EXT4-INV-QUOTA-009, EXT4-INV-QUOTA-010, EXT4-INV-QUOTA-011
+problem-codes	PR_0_INVALID_QUOTA_INO	EXT4-INV-QUOTA-002
+problem-codes	PR_1_QUOTA_BAD_MODE	EXT4-INV-QUOTA-004
+problem-codes	PR_1_QUOTA_INODE_NOT_CLEAR	EXT4-INV-QUOTA-005
+problem-codes	PR_1_QUOTA_INODE_NOT_HIDDEN	set-aside: code is in problem.c and problem.h but no e2fsck source file passes it to fix_problem at v1.47.4, so no check enforces it
+problem-codes	PR_6_UPDATE_QUOTAS	EXT4-INV-QUOTA-016, EXT4-INV-QUOTA-006, EXT4-INV-QUOTA-009, EXT4-INV-QUOTA-010, EXT4-INV-QUOTA-011, EXT4-INV-QUOTA-012
+problem-codes	PR_6_WRITE_QUOTAS	set-aside: reports an error returned while writing the quota file, not a format rule
+kernel-checks	fs/ext4/super.c:ext4_write_dquot:7057	EXT4-INV-QUOTA-012, EXT4-INV-QUOTA-013, EXT4-INV-QUOTA-014, EXT4-INV-QUOTA-015
+kernel-checks	fs/ext4/super.c:ext4_acquire_dquot:7077	EXT4-INV-QUOTA-012, EXT4-INV-QUOTA-013, EXT4-INV-QUOTA-014, EXT4-INV-QUOTA-015
+kernel-checks	fs/ext4/super.c:ext4_release_dquot:7113	EXT4-INV-QUOTA-012, EXT4-INV-QUOTA-013, EXT4-INV-QUOTA-014, EXT4-INV-QUOTA-015
+kernel-checks	fs/ext4/super.c:ext4_quota_enable:7265	EXT4-INV-QUOTA-001, EXT4-INV-QUOTA-002
+kernel-checks	fs/ext4/super.c:ext4_quota_enable:7267	EXT4-INV-QUOTA-001, EXT4-INV-QUOTA-002
+kernel-checks	fs/ext4/super.c:ext4_quota_enable:7272	EXT4-INV-QUOTA-003, EXT4-INV-QUOTA-004
+kernel-checks	fs/ext4/super.c:ext4_enable_quotas:7310	set-aside: warning that reports the error code returned by ext4_quota_enable and the quota loader; the rules behind it are EXT4-INV-QUOTA-001, EXT4-INV-QUOTA-002, EXT4-INV-QUOTA-003, EXT4-INV-QUOTA-004, EXT4-INV-QUOTA-006, EXT4-INV-QUOTA-007, EXT4-INV-QUOTA-008, EXT4-INV-QUOTA-009, EXT4-INV-QUOTA-010, EXT4-INV-QUOTA-011
+tests	tests/f_quota	EXT4-INV-QUOTA-016
+tests	tests/f_quota_extent_opt	EXT4-INV-QUOTA-016
+tests	tests/f_quota_invalid_inum	EXT4-INV-QUOTA-002
+tests	tests/m_quota	set-aside: builds or converts a quota-enabled filesystem and expects a clean check; no damaged structure
+tests	tests/t_quota_1on	set-aside: builds or converts a quota-enabled filesystem and expects a clean check; no damaged structure
+tests	tests/t_quota_2off	set-aside: builds or converts a quota-enabled filesystem and expects a clean check; no damaged structure
+tests	tests/t_quota_add	set-aside: builds or converts a quota-enabled filesystem and expects a clean check; no damaged structure

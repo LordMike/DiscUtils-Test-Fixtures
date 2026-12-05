@@ -1,0 +1,10 @@
+{"id": "EXT4-CRYPT-009", "source_add": {"kind": "kernel", "ref": "fs/crypto/keysetup_v1.c: setup_v1_file_key_direct"}}
+{"id": "EXT4-CRYPT-009", "source_add": {"kind": "kernel", "ref": "fs/crypto/crypto.c: fscrypt_generate_iv"}}
+{"id": "EXT4-CRYPT-010", "source_add": {"kind": "kernel", "ref": "fs/crypto/crypto.c: fscrypt_generate_iv"}}
+{"id": "EXT4-CRYPT-011", "source_add": {"kind": "kernel", "ref": "fs/crypto/crypto.c: fscrypt_generate_iv"}}
+{"id": "EXT4-CRYPT-011", "source_add": {"kind": "kernel", "ref": "fs/crypto/block.c: fscrypt_limit_io_blocks"}}
+{"id": "EXT4-CRYPT-017", "source_add": {"kind": "kernel", "ref": "fs/crypto/crypto.c: fscrypt_crypt_data_unit"}}
+{"id": "EXT4-CRYPT-006", "source_add": {"kind": "kernel", "ref": "fs/crypto/crypto.c: fscrypt_encrypt_pagecache_blocks"}}
+{"id": "EXT4-CRYPT-005", "source_add": {"kind": "kernel", "ref": "fs/crypto/keysetup_v1.c: find_and_lock_process_key"}}
+{"id": "EXT4-CRYPT-019", "source_add": {"kind": "kernel", "ref": "fs/crypto/block.c: fscrypt_zeroout_range"}}
+{"id": "EXT4-CRYPT-004", "source_add": {"kind": "kernel", "ref": "fs/crypto/hkdf.c: fscrypt_hkdf_expand"}}

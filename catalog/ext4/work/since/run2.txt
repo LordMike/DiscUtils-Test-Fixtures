@@ -1,0 +1,14 @@
+resolved 677 unresolved 16 in 229s
+verify EXT4-INODE-026 EXT4_C2B OK
+verify EXT4-EXTENTS-003 ext4_ext_space_root OK
+verify EXT4-MMP-012 read_mmp_block OK
+verify EXT4-XATTR-014 EXT3_XATTR_INDEX_LUSTRE OK
+verify EXT4-BLOCKMAP-023 ext4_ind_migrate OK
+verify EXT4-CRYPT-001 EXT4_FEATURE_INCOMPAT_ENCRYPT OK
+verify EXT4-SUPER-016 EXT3_ERRORS_RO OK
+verify EXT4-CRYPT-023 struct fscrypt_symlink_data OK
+verify EXT4-JOURNAL-037 struct journal_superblock_s OK
+verify EXT4-SUPER-069 EXT3_JNL_BACKUP_BLOCKS OK
+verify EXT4-CASEFOLD-002 EXT4_ENC_STRICT_MODE_FL OK
+verify EXT4-STATE-001 EXT3_VALID_FS OK
+verify differences: 0 of 12

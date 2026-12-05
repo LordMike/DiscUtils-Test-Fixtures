@@ -1,0 +1,43 @@
+{"id": "EXT4-CRYPT-001", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/crypto_mode.c: mode_list (EXT4_ENCRYPTION_MODE_* names)", "at": "v1.47.4"}}
+{"id": "EXT4-HTREE-006", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/hashstr.c: hash_list (legacy, half_md4, tea)", "at": "v1.47.4"}}
+{"id": "EXT4-HTREE-007", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/hashstr.c: hash_list (legacy, half_md4, tea)", "at": "v1.47.4"}}
+{"id": "EXT4-HTREE-008", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/hashstr.c: hash_list (legacy, half_md4, tea)", "at": "v1.47.4"}}
+{"id": "EXT4-SUPER-010", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/ostype.c: os_tab (s_creator_os values 0..4)", "at": "v1.47.4"}}
+{"id": "EXT4-SUPER-011", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/ostype.c: os_tab (s_creator_os values 0..4)", "at": "v1.47.4"}}
+{"id": "EXT4-SUPER-015", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pe.c: print_fs_errors (s_errors values 1..3, other)", "at": "v1.47.4"}}
+{"id": "EXT4-SUPER-016", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pe.c: print_fs_errors (s_errors values 1..3, other)", "at": "v1.47.4"}}
+{"id": "EXT4-SUPER-017", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pe.c: print_fs_errors (s_errors values 1..3, other)", "at": "v1.47.4"}}
+{"id": "EXT4-SUPER-018", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pe.c: print_fs_errors (s_errors values 1..3, other)", "at": "v1.47.4"}}
+{"id": "EXT4-STATE-001", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/ps.c: print_fs_state (VALID_FS, ERROR_FS)", "at": "v1.47.4"}}
+{"id": "EXT4-STATE-004", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/ps.c: print_fs_state (VALID_FS, ERROR_FS)", "at": "v1.47.4"}}
+{"id": "EXT4-STATE-005", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/ps.c: print_fs_state (VALID_FS, ERROR_FS)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-001", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pf.c: flags_array (i_flags bit names)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-002", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pf.c: flags_array (i_flags bit names)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-003", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pf.c: flags_array (i_flags bit names)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-004", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pf.c: flags_array (i_flags bit names)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-005", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pf.c: flags_array (i_flags bit names)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-006", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pf.c: flags_array (i_flags bit names)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-007", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pf.c: flags_array (i_flags bit names)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-008", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pf.c: flags_array (i_flags bit names)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-009", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pf.c: flags_array (i_flags bit names)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-010", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pf.c: flags_array (i_flags bit names)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-011", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pf.c: flags_array (i_flags bit names)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-012", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pf.c: flags_array (i_flags bit names)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-013", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pf.c: flags_array (i_flags bit names)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-014", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pf.c: flags_array (i_flags bit names)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-017", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pf.c: flags_array (i_flags bit names)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-019", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/pf.c: flags_array (i_flags bit names)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-010", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/ljs.c: e2p_list_journal_super (s_first, s_nr_users, s_users, s_errno)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-012", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/ljs.c: e2p_list_journal_super (s_first, s_nr_users, s_users, s_errno)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-043", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/ljs.c: e2p_list_journal_super (s_first, s_nr_users, s_users, s_errno)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-032", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/ljs.c: e2p_list_journal_super (COMPAT_CHECKSUM crc32)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-033", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/ljs.c: journal_checksum_type_str (JBD2_CRC32C_CHKSUM is the only named s_checksum_type)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-034", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/ljs.c: journal_checksum_type_str (JBD2_CRC32C_CHKSUM is the only named s_checksum_type)", "at": "v1.47.4"}}
+{"id": "EXT4-FASTCOMMIT-002", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/ljs.c: get_num_fc_blks (s_num_fc_blks 0 means JBD2_DEFAULT_FAST_COMMIT_BLOCKS)", "at": "v1.47.4"}}
+{"id": "EXT4-INODE-027", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/fgetversion.c: EXT2_IOC_GETVERSION / EXT2_IOC_SETVERSION (inode generation)", "at": "v1.47.4"}}
+{"id": "EXT4-INODE-027", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/fsetversion.c: EXT2_IOC_GETVERSION / EXT2_IOC_SETVERSION (inode generation)", "at": "v1.47.4"}}
+{"id": "EXT4-INODE-027", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/getversion.c: EXT2_IOC_GETVERSION / EXT2_IOC_SETVERSION (inode generation)", "at": "v1.47.4"}}
+{"id": "EXT4-INODE-027", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/setversion.c: EXT2_IOC_GETVERSION / EXT2_IOC_SETVERSION (inode generation)", "at": "v1.47.4"}}
+{"id": "EXT4-PROJECT-005", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/fgetproject.c: fgetproject (FS_IOC_FSGETXATTR fsx_projid)", "at": "v1.47.4"}}
+{"id": "EXT4-PROJECT-005", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/fsetproject.c: fsetproject (FS_IOC_FSSETXATTR fsx_projid)", "at": "v1.47.4"}}
+{"id": "EXT4-PROJECT-005", "source_add": {"kind": "e2fsprogs", "ref": "lib/e2p/project.h: struct fsxattr (fsx_projid)", "at": "v1.47.4"}}

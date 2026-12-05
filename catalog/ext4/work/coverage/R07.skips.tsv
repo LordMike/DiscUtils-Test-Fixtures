@@ -1,0 +1,13 @@
+e2fsprogs	lib/ext2fs/Android.bp	Android build file; lists source files only
+e2fsprogs	lib/ext2fs/Makefile.in	build rules; no format content
+e2fsprogs	lib/ext2fs/bmove.c	library routine that relocates blocks to make room for metadata (resize and mke2fs helper); reads and rewrites block pointers through the generic iterator and defines no on-disk form
+e2fsprogs	lib/ext2fs/dblist_dir.c	in-memory directory block list iteration; dispatches to the dirent and inline-data iterators and defines no on-disk form
+e2fsprogs	lib/ext2fs/digest_encode.c	string encoder for a 64-character name alphabet with a unit test; reads and writes no on-disk structure
+e2fsprogs	lib/ext2fs/dupfs.c	copies the in-memory filesystem handle; no on-disk content
+e2fsprogs	lib/ext2fs/e2image.h	header of the e2image output file (ext2_image_hdr), a metadata dump file and not an ext4 volume
+e2fsprogs	lib/ext2fs/ext2_io.h	I/O manager interface structures and flags; in-memory only
+e2fsprogs	lib/ext2fs/ext2_types.h.in	integer type definitions for the build; no on-disk content
+e2fsprogs	lib/ext2fs/ext2fsP.h	private in-memory structures of libext2fs (badblocks list, dblist, inode cache, NLS ops, progress); EXT2FS_MAX_NESTED_LINKS bounds a library path walk and is not stored on disk
+e2fsprogs	lib/ext2fs/fiemap.h	Linux FIEMAP and extent-state ioctl definitions for a mounted filesystem; not stored on disk
+e2fsprogs	lib/ext2fs/finddev.c	searches /dev for the block device with a given device number; no on-disk content
+e2fsprogs	lib/ext2fs/bitops.h	declarations and endian conversion macros for the bitmap routines; the bit numbering is taken from bitops.c (NEW-R07-001), the rest has no on-disk content beyond little-endian field storage already covered by every structure case

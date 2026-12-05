@@ -1,0 +1,77 @@
+item	list	cases	reason
+EXT4_FEATURE_INCOMPAT_FILETYPE	feature-flags	EXT4-DIR-001,EXT4-DIR-002,EXT4-DIR-003	
+EXT2_FEATURE_INCOMPAT_FILETYPE	feature-flags	EXT4-DIR-001,EXT4-DIR-002,EXT4-DIR-003	
+e2p:filetype	feature-flags	EXT4-DIR-001,EXT4-DIR-002,EXT4-DIR-003	
+EXT4_FEATURE_COMPAT_DIR_INDEX	feature-flags	EXT4-HTREE-001,EXT4-HTREE-002,EXT4-HTREE-016,EXT4-HTREE-018	
+EXT2_FEATURE_COMPAT_DIR_INDEX	feature-flags	EXT4-HTREE-001,EXT4-HTREE-002,EXT4-HTREE-016,EXT4-HTREE-018	
+e2p:dir_index	feature-flags	EXT4-HTREE-001,EXT4-HTREE-002,EXT4-HTREE-016,EXT4-HTREE-018	
+EXT4_FEATURE_INCOMPAT_DIRDATA	feature-flags	not-relevant	Lustre-only; not in EXT4_FEATURE_INCOMPAT_SUPP so v7.3 refuses to mount it, and mke2fs/tune2fs cannot set it
+e2p:dirdata	feature-flags	not-relevant	name known to e2p only; not settable by mke2fs/tune2fs, kernel refuses the flag, no Linux tool writes dirdata dirents
+EXT4_FEATURE_INCOMPAT_LARGEDIR	feature-flags	EXT4-HTREE-005,EXT4-HTREE-023,EXT4-HTREE-024	
+e2p:large_dir	feature-flags	EXT4-HTREE-005,EXT4-HTREE-023,EXT4-HTREE-024	
+EXT4_INDEX_FL	inode-flags	EXT4-HTREE-002,EXT4-HTREE-017,EXT4-HTREE-018	
+EXT2_INDEX_FL	inode-flags	EXT4-HTREE-002,EXT4-HTREE-017,EXT4-HTREE-018	
+FS_INDEX_FL	inode-flags	EXT4-HTREE-002,EXT4-HTREE-017,EXT4-HTREE-018	
+EXT4_INODE_INDEX	inode-flags	EXT4-HTREE-002,EXT4-HTREE-017,EXT4-HTREE-018	
+DX_HASH_LEGACY	enum-values	EXT4-HTREE-007	
+DX_HASH_HALF_MD4	enum-values	EXT4-HTREE-006,EXT4-HTREE-009	
+DX_HASH_TEA	enum-values	EXT4-HTREE-008,EXT4-HTREE-009	
+DX_HASH_LEGACY_UNSIGNED	enum-values	EXT4-HTREE-011	never stored on disk: dx_probe accepts only 0,1,2,6 in dx_root_info.hash_version; the unsigned variants exist in memory (stored version + 3 when s_flags has UNSIGNED_HASH). Case HTREE-011 covers the s_flags effect
+DX_HASH_HALF_MD4_UNSIGNED	enum-values	EXT4-HTREE-011	never stored on disk: dx_probe accepts only 0,1,2,6 in dx_root_info.hash_version; the unsigned variants exist in memory (stored version + 3 when s_flags has UNSIGNED_HASH). Case HTREE-011 covers the s_flags effect
+DX_HASH_TEA_UNSIGNED	enum-values	EXT4-HTREE-011	never stored on disk: dx_probe accepts only 0,1,2,6 in dx_root_info.hash_version; the unsigned variants exist in memory (stored version + 3 when s_flags has UNSIGNED_HASH). Case HTREE-011 covers the s_flags effect
+DX_HASH_SIPHASH	enum-values	EXT4-HTREE-015	
+DX_HASH_LAST	enum-values	not-relevant	in-memory range sentinel (equals DX_HASH_SIPHASH); only used to validate s_def_hash_version
+EXT2_FLAGS_SIGNED_HASH	enum-values	EXT4-HTREE-010,EXT4-HTREE-012	
+EXT2_FLAGS_UNSIGNED_HASH	enum-values	EXT4-HTREE-011,EXT4-HTREE-012	
+EXT4_FT_DIR_CSUM	enum-values	EXT4-DIR-006,EXT4-DIR-019	
+EXT4_FT_DIR_CSUM	file-types	EXT4-DIR-006,EXT4-DIR-019	
+EXT4_FT_UNKNOWN	file-types	EXT4-DIR-003	
+EXT4_FT_MAX	file-types	not-relevant	in-memory table bound for ext4_type_by_mode; not a stored value (file-type values 1..7 are owned by the special area)
+EXT4_MAX_REC_LEN	limits	EXT4-DIR-015	
+EXT4_BASE_DIR_LEN	limits	EXT4-DIR-004	in-memory minimum entry size constant; on-disk effect is the 8-byte header plus padding, see DIR-004
+EXT4_HTREE_LEVEL	limits	EXT4-HTREE-005	
+EXT4_HTREE_LEVEL_COMPAT	limits	EXT4-HTREE-003,EXT4-HTREE-024	
+ext4_dir_entry.inode	struct-fields	EXT4-DIR-002	
+ext4_dir_entry.rec_len	struct-fields	EXT4-DIR-002	
+ext4_dir_entry.name_len	struct-fields	EXT4-DIR-002	
+ext4_dir_entry.name	struct-fields	EXT4-DIR-002	
+ext4_dir_entry_2.inode	struct-fields	EXT4-DIR-001,EXT4-DIR-004	
+ext4_dir_entry_2.rec_len	struct-fields	EXT4-DIR-001,EXT4-DIR-004	
+ext4_dir_entry_2.name_len	struct-fields	EXT4-DIR-001,EXT4-DIR-004	
+ext4_dir_entry_2.file_type	struct-fields	EXT4-DIR-001,EXT4-DIR-004	
+ext4_dir_entry_2.name	struct-fields	EXT4-DIR-001,EXT4-DIR-004	
+ext4_dir_entry_hash.hash	struct-fields	not-relevant	owned by the crypt area (hash after the name in encrypted+casefolded directories); dx_root hash_version 6 is HTREE-015, see that case's interacts_with
+ext4_dir_entry_hash.minor_hash	struct-fields	not-relevant	owned by the crypt area (hash after the name in encrypted+casefolded directories); dx_root hash_version 6 is HTREE-015, see that case's interacts_with
+ext4_dir_entry_tail.det_reserved_zero1	struct-fields	EXT4-DIR-006	
+ext4_dir_entry_tail.det_rec_len	struct-fields	EXT4-DIR-006	
+ext4_dir_entry_tail.det_reserved_zero2	struct-fields	EXT4-DIR-006	
+ext4_dir_entry_tail.det_reserved_ft	struct-fields	EXT4-DIR-006	
+ext4_dir_entry_tail.det_checksum	struct-fields	EXT4-DIR-006	
+fake_dirent.inode	struct-fields	EXT4-HTREE-002,EXT4-HTREE-004	
+fake_dirent.rec_len	struct-fields	EXT4-HTREE-002,EXT4-HTREE-004	
+fake_dirent.name_len	struct-fields	EXT4-HTREE-002,EXT4-HTREE-004	
+fake_dirent.file_type	struct-fields	EXT4-HTREE-002,EXT4-HTREE-004	
+dx_countlimit.limit	struct-fields	EXT4-HTREE-002,EXT4-HTREE-003,EXT4-HTREE-022	
+dx_countlimit.count	struct-fields	EXT4-HTREE-002,EXT4-HTREE-003,EXT4-HTREE-022	
+dx_entry.hash	struct-fields	EXT4-HTREE-002,EXT4-HTREE-003,EXT4-HTREE-021	
+dx_entry.block	struct-fields	EXT4-HTREE-002,EXT4-HTREE-003,EXT4-HTREE-021	
+dx_root.dot	struct-fields	EXT4-HTREE-002	
+dx_root.dot_name	struct-fields	EXT4-HTREE-002	
+dx_root.dotdot	struct-fields	EXT4-HTREE-002	
+dx_root.dotdot_name	struct-fields	EXT4-HTREE-002	
+dx_root.reserved_zero	struct-fields	EXT4-HTREE-002	
+dx_root.hash_version	struct-fields	EXT4-HTREE-006,EXT4-HTREE-007,EXT4-HTREE-008,EXT4-HTREE-009,EXT4-HTREE-015	
+dx_root.info_length	struct-fields	EXT4-HTREE-002	
+dx_root.indirect_levels	struct-fields	EXT4-HTREE-002,EXT4-HTREE-003,EXT4-HTREE-005	
+dx_root.unused_flags	struct-fields	EXT4-HTREE-002	
+dx_root.entries	struct-fields	EXT4-HTREE-002	
+dx_node.fake	struct-fields	EXT4-HTREE-003,EXT4-HTREE-004	
+dx_node.entries	struct-fields	EXT4-HTREE-003,EXT4-HTREE-004	
+dx_tail.dt_reserved	struct-fields	EXT4-HTREE-019,EXT4-HTREE-020	
+dx_tail.dt_checksum	struct-fields	EXT4-HTREE-019,EXT4-HTREE-020	
+ext4_super_block.s_hash_seed	struct-fields	EXT4-HTREE-013	
+ext4_super_block.s_def_hash_version	struct-fields	EXT4-HTREE-006,EXT4-HTREE-007,EXT4-HTREE-008,EXT4-HTREE-009	
+ext4_super_block.s_flags	struct-fields	EXT4-HTREE-010,EXT4-HTREE-011,EXT4-HTREE-012	hash-flag bits only; other s_flags bits belong to the super area
+mke2fs:-E hash_seed	tool-options	EXT4-HTREE-013	
+tune2fs:-E hash_alg	tool-options	EXT4-HTREE-007,EXT4-HTREE-008,EXT4-HTREE-009	
+tune2fs:-E hash-alg	tool-options	EXT4-HTREE-007,EXT4-HTREE-008,EXT4-HTREE-009	

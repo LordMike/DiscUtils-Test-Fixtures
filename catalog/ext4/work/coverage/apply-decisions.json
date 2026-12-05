@@ -1,0 +1,75 @@
+{
+  "merge": [
+    {
+      "drop": "NEW-R04-010",
+      "into": "NEW-R07-003",
+      "reason": "Same on-disk form: an xattr block whose h_magic is 0xEA010000 (EXT2_EXT_ATTR_MAGIC_v1), rejected by the kernel and by default e2fsck. Both records cite lib/ext2fs/ext2_ext_attr.h and e2fsck/pass1.c: check_ext_attr. NEW-R07-003 is kept because it carries the trigger, the proof and the kernel citation; NEW-R04-010 adds the e2fsck ea_ver citations and the version-1 entry layout.",
+      "notes_add": "In a version 1 block the entries store the complete attribute name with e_name_index 0 (e2fsck/pass1.c: check_ext_attr, ext_attr_ver == 1). The commit that introduced the version 2 magic renamed the earlier magic to EXT2_EXT_ATTR_MAGIC_v1; it is first contained in e2fsprogs 1.28."
+    },
+    {
+      "drop": "NEW-R04-011",
+      "into": "NEW-R05-002",
+      "reason": "Same form: a directory rebuilt by e2fsck whose leaf blocks keep slack from indexed_dir_slack_percentage (default 20), since e2fsprogs 1.41.4 (commit 7dca4c88). Both cite copy_dir_entries and e2fsck.conf.5.in. NEW-R05-002 is kept because it carries the trigger, the proof and the interior-node layout; NEW-R04-011 adds the e2fsck.c default (255 until read from the profile) and the commit citation. NEW-R04-011's link to the past form NEW-R04-012 moves to NEW-R05-002.",
+      "notes_add": "The context field htree_slack_percentage holds 255 until it is read from the e2fsck.conf profile (e2fsck/e2fsck.c: e2fsck_allocate_context). With a configured value of 0 the slack is the minimum entry length. The repacking path used for directories without an index sets the slack to the minimum entry length (fd->compress); see the compact linear directory case."
+    }
+  ],
+  "keep_distinct": [
+    {
+      "ids": ["NEW-R04-012", "NEW-R05-002"],
+      "reason": "NEW-R04-012 is the past form (leaf blocks filled with no slack, written by e2fsprogs 1.28 to 1.41.3) that the slack form replaced; the two are linked by supersedes/superseded_by and both stay."
+    },
+    {
+      "ids": ["NEW-R05-001", "NEW-R05-002", "NEW-R04-011", "NEW-R04-012"],
+      "reason": "NEW-R05-001 is a different on-disk form (INDEX_FL clear, no dx_root, entries in inode-number order) chosen by the compress path of e2fsck_rehash_dir; the other records describe indexed directories. They share copy_dir_entries and nothing else."
+    },
+    {
+      "ids": ["NEW-R01-001", "NEW-R01-002"],
+      "reason": "10-byte versus 14-byte descriptor tags (32-bit versus 64-bit journal): different field widths on disk."
+    },
+    {
+      "ids": ["NEW-R08-001", "NEW-R08-002"],
+      "reason": "NEW-R08-001 is the reserved high bits of a dx_entry block; NEW-R08-002 is a block number at or above 2^24 (the 24-bit mask before commit e08ac99fa2a2). Different values, different reader behaviour."
+    },
+    {
+      "ids": ["NEW-R14-001", "NEW-R14-002", "NEW-R14-003", "NEW-R14-004", "NEW-R14-005"],
+      "reason": "One IV layout per policy flag (none, DIRECT_KEY, IV_INO_LBLK_64, IV_INO_LBLK_32) and the sub-block data unit form; each has its own field layout in fscrypt_generate_iv."
+    },
+    {
+      "ids": ["NEW-R14-007", "NEW-R14-008"],
+      "reason": "HKDF context 2 (per-file key) versus context 1 (master key identifier): different derivation outputs."
+    },
+    {
+      "ids": ["NEW-R15-001", "NEW-R15-002", "NEW-R15-003", "NEW-R15-004", "NEW-R15-005", "NEW-R15-006", "NEW-R15-007", "NEW-R15-008", "NEW-R15-009"],
+      "reason": "Each record is a different resulting extent layout (head, tail, middle, three zero-fill forms, the past fixed threshold, zero-out conversion and the split-failure fallback); they share ext4_ext_convert_to_initialized and its test table because they are branches of one function."
+    },
+    {
+      "ids": ["NEW-R15-010", "NEW-R15-011"],
+      "reason": "half_md4 versus TEA: different hash functions and different block boundaries (32 versus 16 bytes)."
+    },
+    {
+      "ids": ["NEW-R18-001", "NEW-R18-002", "NEW-R18-003", "NEW-R18-004", "NEW-R18-005", "NEW-R18-006", "NEW-R18-007", "NEW-R18-008"],
+      "reason": "Distinct name classes in the casefold normaliser (Hangul LV, Hangul LVT, combining class order, ignorable code points, compatibility decomposition, code point newer than the table, truncated sequence, leading continuation byte); they share utf8nlookup/utf8byte as the common code path."
+    }
+  ],
+  "links": [
+    {
+      "id": "EXT4-XATTR-025",
+      "superseded_by": "NEW-R16-003",
+      "reason": "wave2-notes.md (R16): since v7.1 (commit dc0876b9846d) sockets may carry user.* xattrs; before it fs/xattr.c: xattr_permission refused user.* on every type except regular files and directories. XATTR-025 describes the earlier rule and NEW-R16-003 the current one; the reverse link goes on NEW-R16-003."
+    }
+  ],
+  "citation_replace": [
+    {
+      "id": "EXT4-XATTR-025",
+      "old_ref": "fs/ext4/xattr_user.c: ext4_xattr_user_get (only regular files and directories)",
+      "new_ref": "fs/xattr.c: xattr_permission (user. names allowed on regular files, directories and sockets; trusted. needs CAP_SYS_ADMIN)",
+      "reason": "wave2-notes.md (R16): the file-type restriction is in fs/xattr.c: xattr_permission, not in ext4_xattr_user_get."
+    }
+  ],
+  "notes_append": [
+    {
+      "id": "EXT4-INODE-007",
+      "text": "EXT4-TIME-021 was restored as a separate case: it is the form with non-zero bytes in the unused area."
+    }
+  ]
+}

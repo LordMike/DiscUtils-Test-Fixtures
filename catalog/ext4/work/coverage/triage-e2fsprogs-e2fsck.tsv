@@ -1,0 +1,13 @@
+repo	path	decision	reason
+e2fsprogs	e2fsck/CHANGES	read	Historical release notes for e2fsck; may name format or checking changes, so read in full
+e2fsprogs	e2fsck/e2fsck.c	read	Main e2fsck driver: opens the filesystem, sets up the check context, handles superblock state and journal decisions
+e2fsprogs	e2fsck/ea_refcount.c	skip	In-memory refcount table (ext2fs_get_mem lists and resize only); the on-disk EA refcount is compared in pass1/pass4 files that are read
+e2fsprogs	e2fsck/flushb.c	skip	Standalone block-device buffer flush utility (BLKFLSBUF ioctl); touches no on-disk structure
+e2fsprogs	e2fsck/iscan.c	skip	Standalone benchmark program that times an inode-table scan; defines no format behaviour and is not part of the e2fsck checker
+e2fsprogs	e2fsck/logfile.c	skip	Userspace setup of e2fsck log and progress files; no on-disk structure
+e2fsprogs	e2fsck/mtrace.awk	skip	awk script that analyses malloc trace output; debugging tooling, no format content
+e2fsprogs	e2fsck/mtrace.c	skip	GNU malloc debugging hooks (mtrace); in-memory allocation tracing only
+e2fsprogs	e2fsck/mtrace.h	skip	Declarations for the GNU malloc debugging hooks; in-memory allocation tracing only
+e2fsprogs	e2fsck/problemP.h	skip	Private types for the fix_problem() message table; no on-disk structure (problem codes are in problem.h, which is read)
+e2fsprogs	e2fsck/region.c	skip	In-memory region allocator (ext2fs region API for memory bookkeeping); no on-disk structure
+e2fsprogs	e2fsck/sigcatcher.c	skip	Signal handler that prints a backtrace on SIGSEGV and similar; diagnostic output only

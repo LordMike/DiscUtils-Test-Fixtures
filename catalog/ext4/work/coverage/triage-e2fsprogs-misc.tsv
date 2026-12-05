@@ -1,0 +1,45 @@
+repo	path	decision	reason
+e2fsprogs	misc/Android.bp	skip	Android build glue (module definitions and source lists); no format content
+e2fsprogs	misc/Makefile.in	skip	build glue (Makefile template)
+e2fsprogs	misc/badblocks.8.in	skip	man page for command options; no on-disk format content
+e2fsprogs	misc/badblocks.c	skip	scans a raw device with test patterns and emits a bad-block list; uses only the in-memory bad-block list and raw device I/O, no ext4 on-disk structure
+e2fsprogs	misc/base_device.c	skip	generic device open and size helper; no ext2/ext4 identifiers
+e2fsprogs	misc/base_device.tst	skip	test expectation output for base_device
+e2fsprogs	misc/blkid.8.in	skip	man page for blkid command options
+e2fsprogs	misc/blkid.c	skip	only checks mount status through ext2fs_check_mount_point (in-memory result); no on-disk structure
+e2fsprogs	misc/chattr.1.in	read	man page documents the on-disk inode attribute flags set by chattr
+e2fsprogs	misc/create_inode.h	read	declares the populate_fs and do_*_internal writers that create on-disk inodes, directory entries and links
+e2fsprogs	misc/create_inode_libarchive.h	read	declares __populate_fs_from_tar, a writer that creates on-disk inodes from a tar archive
+e2fsprogs	misc/dumpe2fs.8.in	skip	man page for command options and output; no on-disk format content
+e2fsprogs	misc/e2freefrag.8.in	skip	man page for command options and output
+e2fsprogs	misc/e2freefrag.h	skip	in-memory histogram structs only
+e2fsprogs	misc/e2fuzz.sh	skip	fuzzing harness script (test harness)
+e2fsprogs	misc/e2image.8.in	read	man page describes the metadata image formats e2image writes, which carry ext4 metadata
+e2fsprogs	misc/e2label.8.in	skip	man page for command options
+e2fsprogs	misc/e2mmpstatus.8.in	read	man page describes the MMP (multiple mount protection) on-disk block and its status
+e2fsprogs	misc/e2undo.8.in	read	man page describes the e2undo undo file, which stores ext4 block contents; not sure it is only tool output
+e2fsprogs	misc/e4crypt.8.in	read	man page describes fscrypt policy setup, which is stored on disk for encrypted directories
+e2fsprogs	misc/e4defrag.8.in	skip	man page for command options; defrag behaviour, no format content
+e2fsprogs	misc/filefrag.8.in	skip	man page for command options and output
+e2fsprogs	misc/findfs.8.in	skip	man page for command options
+e2fsprogs	misc/fsck.8.in	skip	man page for the fsck wrapper options
+e2fsprogs	misc/fsck.c	skip	wrapper that runs fsck.<type> programs; no on-disk structures read or written
+e2fsprogs	misc/fsck.h	skip	in-memory mount-table structs for the fsck wrapper
+e2fsprogs	misc/fuse2fs.1.in	read	man page for fuse2fs; not sure whether it documents feature or default behaviour, so read
+e2fsprogs	misc/ismounted.c	skip	mount-state check; in-memory flags only, no on-disk structure
+e2fsprogs	misc/logsave.8.in	skip	man page for command options
+e2fsprogs	misc/logsave.c	skip	copies fsck output to a log file; no on-disk structures
+e2fsprogs	misc/lsattr.1.in	read	man page documents the inode attribute flags that lsattr reports from disk
+e2fsprogs	misc/mke2fs-hurd.conf	read	mke2fs configuration file that sets mkfs defaults
+e2fsprogs	misc/mke2fs.conf.5.in	read	man page for mke2fs.conf, which sets mkfs defaults (features, block size, inode size)
+e2fsprogs	misc/mke2fs.h	skip	single prototype (mk_hugefiles); its implementation mk_hugefiles.c is read
+e2fsprogs	misc/mklost+found.8.in	read	man page describes creation of the lost+found directory on disk
+e2fsprogs	misc/mklost+found.c	read	creates the lost+found directory on the filesystem (on-disk directory blocks)
+e2fsprogs	misc/partinfo.c	skip	prints the partition table via ioctl; no ext2/ext4 structure
+e2fsprogs	misc/profile-to-c.awk	skip	build helper (profile to C conversion)
+e2fsprogs	misc/tune2fs.h	skip	entry-point prototype only
+e2fsprogs	misc/uuidd.8.in	skip	man page for uuidd options
+e2fsprogs	misc/uuidd.c	skip	UUID generation daemon; no filesystem structures
+e2fsprogs	misc/uuidd.rc	skip	init script for uuidd
+e2fsprogs	misc/uuidgen.1.in	skip	man page for uuidgen options
+e2fsprogs	misc/uuidgen.c	skip	UUID generation tool; no filesystem structures

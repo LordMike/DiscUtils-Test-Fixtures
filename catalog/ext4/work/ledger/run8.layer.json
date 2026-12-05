@@ -1,0 +1,36 @@
+{
+ "gap_points": {
+  "EXT4-V-NEW-1": [
+   "linux",
+   "v4.20-rc1",
+   "ledger",
+   "EXT4-CRYPT-041"
+  ],
+  "EXT4-V-NEW-2": [
+   "linux",
+   "v5.7-rc1",
+   "ledger",
+   "EXT4-IFLAGS-016"
+  ],
+  "EXT4-V-NEW-3": [
+   "e2fsprogs",
+   "v1.41.7",
+   "ledger",
+   "EXT4-SUPER-072"
+  ]
+ },
+ "gap_drop": [
+  "EXT4-V-NEW-5"
+ ],
+ "gap_merge_into": {
+  "EXT4-V-NEW-4": [
+   "e2fsprogs",
+   "v1.47.3",
+   "ledger",
+   "EXT4-SUPER-067"
+  ]
+ },
+ "gap_replace": [
+  "EXT4-V-048"
+ ]
+}

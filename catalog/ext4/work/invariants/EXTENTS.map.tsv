@@ -1,0 +1,212 @@
+list	item	invariant_ids
+problem-codes	PR_0_64BIT_WITHOUT_EXTENTS	EXT4-INV-EXTENTS-024
+problem-codes	PR_1_ILLEGAL_BLOCK_NUM	EXT4-INV-EXTENTS-027
+problem-codes	PR_1_BLOCK_OVERLAPS_METADATA	set-aside: defined in problem.c and problem.h, emitted by no e2fsck v1.47.4 source file
+problem-codes	PR_1_INODE_BLOCK_LATCH	EXT4-INV-EXTENTS-027
+problem-codes	PR_1_INODE_BBLOCK_LATCH	EXT4-INV-EXTENTS-029
+problem-codes	PR_1_DUP_BLOCKS_PREENSTOP	set-aside: preen-mode stop message printed before pass 1B, not a format rule
+problem-codes	PR_1_READ_EXTENT	set-aside: ext2fs_extent_open2 failure after the header check passed (memory or I/O error)
+problem-codes	PR_1_EXTENT_ITERATE_FAILURE	EXT4-INV-EXTENTS-008,EXT4-INV-EXTENTS-020
+problem-codes	PR_1_EXTENT_BAD_START_BLK	EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-012
+problem-codes	PR_1_EXTENT_ENDS_BEYOND	EXT4-INV-EXTENTS-011
+problem-codes	PR_1_EXTENTS_SET	EXT4-INV-EXTENTS-001,EXT4-INV-EXTENTS-021
+problem-codes	PR_1_EXTENT_FEATURE	EXT4-INV-EXTENTS-021
+problem-codes	PR_1_UNSET_EXTENT_FL	EXT4-INV-EXTENTS-022
+problem-codes	PR_1_FAST_SYMLINK_EXTENT_FL	EXT4-INV-EXTENTS-023
+problem-codes	PR_1_OUT_OF_ORDER_EXTENTS	EXT4-INV-EXTENTS-014,EXT4-INV-EXTENTS-015
+problem-codes	PR_1_EXTENT_HEADER_INVALID	EXT4-INV-EXTENTS-001,EXT4-INV-EXTENTS-005,EXT4-INV-EXTENTS-006,EXT4-INV-EXTENTS-007
+problem-codes	PR_1_CONVERT_SUBCLUSTER	set-aside: fatal error converting the in-memory bitmap (allocation failure), not a format rule
+problem-codes	PR_1_EXTENT_LENGTH_ZERO	EXT4-INV-EXTENTS-009
+problem-codes	PR_1_EXTENT_ONLY_CSUM_INVALID	EXT4-INV-EXTENTS-019
+problem-codes	PR_1_EXTENT_INDEX_START_INVALID	EXT4-INV-EXTENTS-016
+problem-codes	PR_1_EXTENT_END_OUT_OF_BOUNDS	EXT4-INV-EXTENTS-017
+problem-codes	PR_1_COLLAPSE_DBLOCK	EXT4-INV-EXTENTS-026
+problem-codes	PR_1_UNINIT_DBLOCK	EXT4-INV-EXTENTS-025
+problem-codes	PR_1_EXTENT_ALLOC_REGION_ABORT	set-aside: fatal allocation failure for the extent region tracker
+problem-codes	PR_1_EXTENT_COLLISION	EXT4-INV-EXTENTS-014,EXT4-INV-EXTENTS-018
+problem-codes	PR_1_EXTENT_BAD_MAX_DEPTH	EXT4-INV-EXTENTS-004
+problem-codes	PR_1_MISSING_EXTENT_HEADER	EXT4-INV-EXTENTS-001,EXT4-INV-EXTENTS-005,EXT4-INV-EXTENTS-006,EXT4-INV-EXTENTS-007
+problem-codes	PR_1_CLEAR_UNINIT_EXTENT	set-aside: compiled only with CONFIG_DEVELOPER_FEATURES and run only with the clear_uninit debug option; not a rule violation
+problem-codes	PR_1B_PASS_HEADER	set-aside: pass header
+problem-codes	PR_1B_DUP_BLOCK_HEADER	EXT4-INV-EXTENTS-030
+problem-codes	PR_1B_DUP_BLOCK	set-aside: formatting fragment of the PR_1B_DUP_BLOCK_HEADER block listing
+problem-codes	PR_1B_DUP_BLOCK_END	set-aside: formatting fragment (line end) of the PR_1B_DUP_BLOCK_HEADER block listing
+problem-codes	PR_1B_ISCAN_ERROR	set-aside: inode scan I/O error
+problem-codes	PR_1B_BLOCK_ITERATE	set-aside: block iteration error during the rescan (I/O or library error), not a format rule
+problem-codes	PR_1B_DUP_RANGE	set-aside: formatting fragment (block range) of the PR_1B_DUP_BLOCK_HEADER block listing
+problem-codes	PR_1C_PASS_HEADER	set-aside: pass header
+problem-codes	PR_1D_PASS_HEADER	set-aside: pass header
+problem-codes	PR_1D_DUP_FILE	EXT4-INV-EXTENTS-030
+problem-codes	PR_1D_DUP_FILE_LIST	EXT4-INV-EXTENTS-030
+problem-codes	PR_1D_SHARE_METADATA	EXT4-INV-EXTENTS-013
+problem-codes	PR_1D_NUM_DUP_INODES	set-aside: summary count line
+problem-codes	PR_1D_DUP_BLOCKS_DEALT	set-aside: status line (blocks already reassigned or cloned)
+problem-codes	PR_1D_CLONE_QUESTION	set-aside: prompt (the fix of EXT4-INV-EXTENTS-030 and -013)
+problem-codes	PR_1D_DELETE_QUESTION	set-aside: prompt (the fallback fix of EXT4-INV-EXTENTS-030 and -013)
+problem-codes	PR_1D_CLONE_ERROR	set-aside: failure of the clone fix (no free block), not a format rule
+problem-codes	PR_1E_PASS_HEADER	set-aside: pass header
+problem-codes	PR_1E_OPTIMIZE_EXT_ERR	set-aside: failure of the optimize action (I/O or library error)
+problem-codes	PR_1E_OPTIMIZE_EXT_HEADER	set-aside: progress line of the optimize pass
+problem-codes	PR_1E_OPTIMIZE_EXT	set-aside: progress line of the optimize pass
+problem-codes	PR_1E_OPTIMIZE_EXT_END	set-aside: progress line of the optimize pass
+problem-codes	PR_1E_MAX_EXTENT_TREE_DEPTH	set-aside: internal limit of the checker statistics array, not a format rule
+problem-codes	PR_1E_CAN_COLLAPSE_EXTENT_TREE	set-aside: optimization suggestion (PR_NOT_A_FIX); a taller than needed tree is valid
+problem-codes	PR_1E_CAN_NARROW_EXTENT_TREE	set-aside: optimization suggestion (PR_NOT_A_FIX); a wider than needed tree is valid
+kernel-checks	fs/ext4/block_validity.c:ext4_check_blockref:363	EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/block_validity.c:ext4_check_blockref:365	EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/extents.c:__ext4_ext_check:460	EXT4-INV-EXTENTS-001,EXT4-INV-EXTENTS-002,EXT4-INV-EXTENTS-005,EXT4-INV-EXTENTS-007,EXT4-INV-EXTENTS-008,EXT4-INV-EXTENTS-009,EXT4-INV-EXTENTS-010,EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-012,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-014,EXT4-INV-EXTENTS-015,EXT4-INV-EXTENTS-016
+kernel-checks	fs/ext4/extents.c:__ext4_ext_check:499	EXT4-INV-EXTENTS-019
+kernel-checks	fs/ext4/extents.c:__ext4_ext_check:505	EXT4-INV-EXTENTS-001,EXT4-INV-EXTENTS-002,EXT4-INV-EXTENTS-005,EXT4-INV-EXTENTS-007,EXT4-INV-EXTENTS-008,EXT4-INV-EXTENTS-009,EXT4-INV-EXTENTS-010,EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-012,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-014,EXT4-INV-EXTENTS-015,EXT4-INV-EXTENTS-016
+kernel-checks	fs/ext4/extents.c:ext4_find_extent:903	EXT4-INV-EXTENTS-003
+kernel-checks	fs/ext4/extents.c:ext4_find_extent:905	EXT4-INV-EXTENTS-003
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_index:987	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_index:990	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_index:995	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_index:999	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_index:1015	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_index:1016	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_index:1033	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_index:1034	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1079	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1080	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1123	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1124	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1149	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1152	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1194	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1195	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1234	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1237	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_left:1476	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_left:1477	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_left:1493	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_left:1496	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_left:1501	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_left:1506	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_left:1513	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_left:1516	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_right:1544	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_right:1545	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_right:1561	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_right:1564	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_right:1569	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_right:1572	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_right:1579	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_right:1582	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_correct_indexes:1716	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_correct_indexes:1718	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_correct_indexes:1740	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_correct_indexes:1744	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_correct_indexes:1759	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_correct_indexes:1763	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_try_to_merge_right:1856	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_extent:2009	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_extent:2010	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_extent:2017	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_extent:2018	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_rm_idx:2323	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_rm_idx:2324	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_remove_blocks:2500	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_rm_leaf:2645	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_rm_leaf:2646	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_rm_leaf:2694	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_rm_leaf:2699	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_remove_space:2895	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_remove_space:2898	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_remove_space:2978	EXT4-INV-EXTENTS-001,EXT4-INV-EXTENTS-002,EXT4-INV-EXTENTS-005,EXT4-INV-EXTENTS-007,EXT4-INV-EXTENTS-008,EXT4-INV-EXTENTS-009,EXT4-INV-EXTENTS-010,EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-012,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-014,EXT4-INV-EXTENTS-015,EXT4-INV-EXTENTS-016
+kernel-checks	fs/ext4/extents.c:ext4_ext_remove_space:3033	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_split_extent_at:3279	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_split_extent_at:3287	EXT4-INV-EXTENTS-008
+kernel-checks	fs/ext4/extents.c:ext4_split_extent_at:3290	EXT4-INV-EXTENTS-008
+kernel-checks	fs/ext4/extents.c:ext4_split_extent:3460	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_split_extent:3463	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_handle_unwritten_extents:4068	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_handle_unwritten_extents:4070	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_map_blocks:4308	EXT4-INV-EXTENTS-008
+kernel-checks	fs/ext4/extents.c:ext4_ext_map_blocks:4312	EXT4-INV-EXTENTS-008
+kernel-checks	fs/ext4/extents.c:ext4_convert_unwritten_extents_atomic:5109	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_convert_unwritten_extents:5170	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_shift_path_extents:5410	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_shift_extents:5579	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_shift_extents:5581	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_clu_mapped:6090	EXT4-INV-EXTENTS-008
+kernel-checks	fs/ext4/extents.c:ext4_clu_mapped:6094	EXT4-INV-EXTENTS-008
+kernel-checks	fs/ext4/extents_status.c:ext4_es_cache_extent:1079	set-aside: in-memory extent status cache, not an on-disk rule
+kernel-checks	fs/ext4/extents_status.c:es_reclaim_extents:1961	set-aside: in-memory extent status cache, not an on-disk rule
+kernel-checks	fs/ext4/indirect.c:ext4_block_to_path:105	set-aside: warning for a logical block beyond the block map range, a request and not a stored value
+kernel-checks	fs/ext4/indirect.c:ext4_get_branch:163	EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/indirect.c:ext4_ind_map_blocks:603	set-aside: write-path allocation refusal for a block-mapped inode on bigalloc; the bigalloc-requires-extents rule is a superblock rule (fs/ext4/super.c: ext4_feature_set_ok)
+kernel-checks	fs/ext4/indirect.c:ext4_ind_map_blocks:605	set-aside: write-path allocation refusal for a block-mapped inode on bigalloc; the bigalloc-requires-extents rule is a superblock rule (fs/ext4/super.c: ext4_feature_set_ok)
+kernel-checks	fs/ext4/indirect.c:ext4_clear_blocks:874	EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/indirect.c:ext4_free_data:980	EXT4-INV-EXTENTS-028
+kernel-checks	fs/ext4/indirect.c:ext4_free_branches:1020	EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/indirect.c:ext4_free_branches:1035	set-aside: reports an I/O error, not a format rule
+kernel-checks	fs/ext4/inode.c:__check_block_validity:402	EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/inode.c:__check_block_validity:406	EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/inode.c:ext4_map_query_blocks_next_in_leaf:530	set-aside: extent status cache length assertion, in-memory only
+kernel-checks	fs/ext4/inode.c:ext4_map_query_blocks:578	set-aside: extent status cache length assertion, in-memory only
+kernel-checks	fs/ext4/inode.c:ext4_map_create_blocks:646	set-aside: extent status cache length assertion, in-memory only
+kernel-checks	fs/ext4/inode.c:ext4_map_blocks:725	set-aside: rejects a request at or beyond EXT_MAX_BLOCKS, a caller argument and not a stored value
+kernel-checks	fs/ext4/inode.c:mpage_map_and_submit_extent:2539	set-aside: writeback error, not a format rule
+kernel-checks	fs/ext4/inode.c:mpage_prepare_extent_to_map:2708	set-aside: writeback error, not a format rule
+kernel-checks	fs/ext4/inode.c:ext4_map_blocks_atomic_write_slow:3554	set-aside: write-path allocation check for atomic writes
+kernel-checks	fs/ext4/inode.c:ext4_map_blocks_atomic_write_slow:3555	set-aside: write-path allocation check for atomic writes
+kernel-checks	fs/ext4/inode.c:ext4_map_blocks_atomic_write_slow:3566	set-aside: write-path allocation check for atomic writes
+kernel-checks	fs/ext4/inode.c:ext4_map_blocks_atomic_write_slow:3570	set-aside: write-path allocation check for atomic writes
+kernel-checks	fs/ext4/inode.c:ext4_map_blocks_atomic_write_slow:3594	set-aside: write-path allocation check for atomic writes
+kernel-checks	fs/ext4/move_extent.c:mext_move_extent:404	set-aside: reports an I/O error while copying data, not a format rule
+kernel-validators	fs/ext4/block_validity.c:ext4_check_blockref	EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+kernel-validators	fs/ext4/extents.c:__ext4_ext_check	EXT4-INV-EXTENTS-001,EXT4-INV-EXTENTS-002,EXT4-INV-EXTENTS-005,EXT4-INV-EXTENTS-007,EXT4-INV-EXTENTS-008,EXT4-INV-EXTENTS-009,EXT4-INV-EXTENTS-010,EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-012,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-014,EXT4-INV-EXTENTS-015,EXT4-INV-EXTENTS-016,EXT4-INV-EXTENTS-019
+kernel-validators	fs/ext4/inode.c:__check_block_validity	EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+checksums	extent_block	EXT4-INV-EXTENTS-019
+tests	tests/d_fallocate	set-aside: debugfs fallocate behaviour, no violated rule
+tests	tests/d_fallocate_bigalloc	set-aside: debugfs fallocate behaviour, no violated rule
+tests	tests/f_badbblocks	EXT4-INV-EXTENTS-029
+tests	tests/f_badcluster	EXT4-INV-EXTENTS-030
+tests	tests/f_bbfile	EXT4-INV-EXTENTS-030
+tests	tests/f_big_sparse	set-aside: clean check of a large sparse file, no violated rule
+tests	tests/f_cloneblock_alloc_error	EXT4-INV-EXTENTS-030
+tests	tests/f_collapse_extent_tree	set-aside: extent tree optimization (pass 1E), a valid tree being rewritten
+tests	tests/f_compress_extent_tree_level	set-aside: extent tree optimization (pass 1E), a valid tree being rewritten
+tests	tests/f_convert_bmap	set-aside: block map to extent conversion (bmap2extent), not a rule
+tests	tests/f_convert_bmap_and_extent	set-aside: block map to extent conversion (bmap2extent), not a rule
+tests	tests/f_convert_bmap_sparse	set-aside: block map to extent conversion (bmap2extent), not a rule
+tests	tests/f_del_dup_quota	EXT4-INV-EXTENTS-030
+tests	tests/f_dup	EXT4-INV-EXTENTS-030
+tests	tests/f_dup2	EXT4-INV-EXTENTS-030
+tests	tests/f_dup3	EXT4-INV-EXTENTS-030
+tests	tests/f_dup4	EXT4-INV-EXTENTS-030
+tests	tests/f_dup_ba	EXT4-INV-EXTENTS-030
+tests	tests/f_dup_resize	EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-030
+tests	tests/f_dupfsblks	EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-030
+tests	tests/f_dupsuper	EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-030
+tests	tests/f_eofblocks	set-aside: i_size against allocated blocks, an inode size rule outside this area
+tests	tests/f_ext_zero_len	EXT4-INV-EXTENTS-009
+tests	tests/f_extent_int_bad_csum	EXT4-INV-EXTENTS-019
+tests	tests/f_extent_interior_start_lblk	EXT4-INV-EXTENTS-016
+tests	tests/f_extent_leaf_bad_csum	EXT4-INV-EXTENTS-019
+tests	tests/f_extent_too_deep	EXT4-INV-EXTENTS-003,EXT4-INV-EXTENTS-004
+tests	tests/f_extents	EXT4-INV-EXTENTS-001,EXT4-INV-EXTENTS-018,EXT4-INV-EXTENTS-021,EXT4-INV-EXTENTS-022
+tests	tests/f_extents2	EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-014
+tests	tests/f_fast_symlink_extents	EXT4-INV-EXTENTS-023
+tests	tests/f_holedir3	EXT4-INV-EXTENTS-026
+tests	tests/f_ind_inode_collision	EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027,EXT4-INV-EXTENTS-030
+tests	tests/f_itable_collision	EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-030
+tests	tests/f_opt_extent	set-aside: extent tree optimization (pass 1E), a valid tree being rewritten
+tests	tests/f_opt_extent_ext3	set-aside: conversion of a block-mapped file to extents, not a rule
+tests	tests/f_shared_blocks_ok	EXT4-INV-EXTENTS-030
+tests	tests/f_uninit_cat	set-aside: debugfs reading unwritten extents as zeros, feature behaviour and not a violated rule
+tests	tests/f_uninit_disable	set-aside: group descriptor uninit flags, a group descriptor rule
+tests	tests/f_uninit_ext_past_eof	EXT4-INV-EXTENTS-017
+tests	tests/f_uninit_ext_past_eof2	EXT4-INV-EXTENTS-017
+tests	tests/f_uninit_restart_fsck	set-aside: inode table uninit area handling, a group descriptor rule
+tests	tests/f_unshare_blocks_no_space	EXT4-INV-EXTENTS-030
+tests	tests/f_unshare_blocks_ok	EXT4-INV-EXTENTS-030
+tests	tests/j_short_revoke_trans_mcsum_64bit	set-aside: journal revoke replay, a journal rule
+tests	tests/j_short_uncommitted_trans_mcsum_64bit	set-aside: journal replay, a journal rule
+tests	tests/m_uninit	set-aside: mke2fs layout output, no violated rule
+tests	tests/r_move_inode_int_extent	set-aside: resize2fs moving an extent tree block, no violated rule
+tests	tests/t_disable_mcsum_noinitbg	set-aside: tune2fs feature toggling, no violated rule
+tests	tests/t_disable_mcsum_yesinitbg	set-aside: tune2fs feature toggling, no violated rule
+tests	tests/t_enable_mcsum_initbg	set-aside: tune2fs feature toggling, no violated rule
+tests	tests/t_uninit_bg_rm	set-aside: tune2fs feature toggling, no violated rule

@@ -1,0 +1,5 @@
+struct	file	line	fields	le_be_fields	packed	size
+Indirect	fs/ext4/indirect.c	31	3	2		24
+dx_root_info	fs/ext4/namei.c	253	5	1		8
+ext4_inode_info	fs/ext4/ext4.h	1048	45	1		880
+fsverity_formatted_digest	include/uapi/linux/fsverity.h	79	4	2		12

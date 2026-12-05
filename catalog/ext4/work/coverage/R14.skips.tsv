@@ -1,0 +1,5 @@
+linux	Documentation/filesystems/ext4/about.rst	book introduction: terminology (block size = 2^(10+s_log_block_size)) and licence; the block-size formula is already covered by the super.rst-based cases and no form or threshold is added
+linux	Documentation/filesystems/ext4/allocators.rst	allocation policy prose (multi-block allocator, delayed allocation, Orlov spreading); describes writer placement heuristics, not an on-disk form a reader must handle
+linux	Documentation/filesystems/ext4/atomic_writes.rst	atomic block write support (pwritev2 RWF_ATOMIC, statx fields, iomap allocation and journal credits); runtime write-path behaviour with no on-disk form beyond bigalloc and extents already catalogued
+linux	Documentation/filesystems/ext4/inode_table.rst	nine-line pointer saying inode tables are allocated at mkfs time; already covered by the group descriptor cases and inodes.rst
+linux	Documentation/filesystems/ext4/overview.rst	high-level design page: block group size 8*block_size blocks and little-endian ext4 versus big-endian jbd2 fields; already covered by the group and journal cases, plus a toctree

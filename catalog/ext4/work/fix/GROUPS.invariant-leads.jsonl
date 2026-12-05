@@ -1,0 +1,3 @@
+{"rule":"With group descriptor checksums enabled, group 0 must not carry BLOCK_UNINIT: the kernel returns an error when reading its block bitmap","source":{"kind":"kernel","ref":"fs/ext4/balloc.c: ext4_read_block_bitmap_nowait","at":"v7.3"}}
+{"rule":"A bigalloc filesystem must have s_first_data_block 0, and 0 with a 1 KiB block and cluster ratio 1 is refused","source":{"kind":"kernel","ref":"fs/ext4/super.c: ext4_feature_set_ok, ext4_check_geometry","at":"v7.3"}}
+{"rule":"s_log_cluster_size above 18 is refused by the kernel (e2fsprogs accepts up to 19)","source":{"kind":"kernel","ref":"fs/ext4/super.c: ext4_load_super","at":"v7.3"}}

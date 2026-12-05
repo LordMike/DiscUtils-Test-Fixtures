@@ -1,0 +1,66 @@
+{"id": "EXT4-BITMAPS-007", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/alloc.c: check_inode_uninit (clears INODE_UNINIT; also clears BLOCK_UNINIT)"}}
+{"id": "EXT4-BITMAPS-007", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/alloc_stats.c: ext2fs_inode_alloc_stats2 (clears INODE_UNINIT on allocation)"}}
+{"id": "EXT4-BITMAPS-006", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/alloc.c: ext2fs_clear_block_uninit"}}
+{"id": "EXT4-BITMAPS-006", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/alloc_stats.c: ext2fs_block_alloc_stats2 (clears BLOCK_UNINIT)"}}
+{"id": "EXT4-BITMAPS-009", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/alloc_stats.c: ext2fs_inode_alloc_stats2 (bg_itable_unused update)"}}
+{"id": "EXT4-BITMAPS-009", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/blknum.c: ext2fs_bg_itable_unused (hi half only with 64bit)"}}
+{"id": "EXT4-BITMAPS-003", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/bitmaps.c: ext2fs_allocate_block_bitmap (real_end)"}}
+{"id": "EXT4-BIGALLOC-006", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/bitmaps.c: ext2fs_allocate_block_bitmap (EXT2FS_B2C start and end)"}}
+{"id": "EXT4-BIGALLOC-010", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/alloc_stats.c: ext2fs_block_alloc_stats2 (group count by cluster, superblock count by EXT2FS_CLUSTER_RATIO)"}}
+{"id": "EXT4-BIGALLOC-005", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/alloc_sb.c: ext2fs_reserve_super_and_bgd (block 0 marked for 1 KiB blocks with cluster ratio above 1)"}}
+{"id": "EXT4-GROUPS-002", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/alloc_sb.c: ext2fs_reserve_super_and_bgd (desc_blocks + s_reserved_gdt_blocks)"}}
+{"id": "EXT4-GROUPS-002", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/check_desc.c: ext2fs_check_desc (bitmaps and inode table inside the group without flex_bg)"}}
+{"id": "EXT4-GROUPS-015", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/check_desc.c: ext2fs_check_desc (flex_bg: locations checked against the whole filesystem)"}}
+{"id": "EXT4-GROUPS-021", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/alloc_sb.c: ext2fs_reserve_super_and_bgd (s_first_meta_bg with meta_bg)"}}
+{"id": "EXT4-GROUPS-036", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/blknum.c: ext2fs_bg_free_blocks_count, ext2fs_bg_free_inodes_count, ext2fs_bg_used_dirs_count (hi halves only with 64bit)"}}
+{"id": "EXT4-GROUPS-026", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/blknum.c: ext2fs_group_blocks_count, ext2fs_group_last_block2"}}
+{"id": "EXT4-GROUPS-027", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/blknum.c: ext2fs_group_blocks_count (zero remainder gives a full last group)"}}
+{"id": "EXT4-CSUM-007", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/blknum.c: ext2fs_block_bitmap_checksum, ext2fs_inode_bitmap_checksum (hi half only when descriptor size reaches EXT4_BG_BLOCK_BITMAP_CSUM_HI_LOCATION)"}}
+{"id": "EXT4-CSUM-008", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/blknum.c: ext2fs_block_bitmap_checksum, ext2fs_inode_bitmap_checksum"}}
+{"id": "EXT4-CSUM-002", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/crc16.h: ext2fs_crc16 (poly 0x8005, width 16)"}}
+{"id": "EXT4-CSUM-002", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/crc16.c: ext2fs_crc16 (crc16_table)"}}
+{"id": "EXT4-CSUM-004", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/crc32c_defs.h: CRC32C_POLY_LE (Castagnoli polynomial 0x82F63B78)"}}
+{"id": "EXT4-CSUM-004", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/crc32c.c: ext2fs_crc32c_le"}}
+{"id": "EXT4-CSUM-018", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/crc32c.c: ext2fs_crc32c_le"}}
+{"id": "EXT4-INODE-023", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/blknum.c: ext2fs_inode_i_blocks (l_i_blocks_hi only with huge_file)"}}
+{"id": "EXT4-INODE-024", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/blknum.c: ext2fs_get_stat_i_blocks (EXT4_HUGE_FILE_FL multiplies by blocksize / 512)"}}
+{"id": "EXT4-INODE-025", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/blknum.c: ext2fs_inode_data_blocks2 (i_file_acl block subtracted from i_blocks)"}}
+{"id": "EXT4-INODE-021", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/blknum.c: ext2fs_inode_size_set (sets large_file for a regular file of 2 GiB or more)"}}
+{"id": "EXT4-HTREE-023", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/blknum.c: ext2fs_inode_size_set (sets largedir for a directory of 2 GiB or more)"}}
+{"id": "EXT4-XATTR-023", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/blknum.c: ext2fs_file_acl_block (l_i_file_acl_high only with 64bit)"}}
+{"id": "EXT4-SUPER-005", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/alloc.c: ext2fs_new_inode (allocation starts at EXT2_FIRST_INODE)"}}
+{"id": "EXT4-BLOCKMAP-012", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/bmap.c: block_ind_bmap (zero pointer maps to physical block 0)"}}
+{"id": "EXT4-BLOCKMAP-013", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/bmap.c: ext2fs_bmap2 (missing indirect block on a read gives physical block 0, not an error)"}}
+{"id": "EXT4-BLOCKMAP-014", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/bmap.c: block_dind_bmap, block_tind_bmap"}}
+{"id": "EXT4-BLOCKMAP-020", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/bmap.c: ext2fs_file_block_offset_too_big (12 + A + A^2 + A^3 limit; offsets from 2^32 - 1 refused)"}}
+{"id": "EXT4-EXTENTS-018", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/bmap.c: ext2fs_file_block_offset_too_big (offsets from 2^32 - 1 refused)"}}
+{"id": "EXT4-EXTENTS-018", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/ext3_extents.h: EXT_MAX_EXTENT_LBLK"}}
+{"id": "EXT4-EXTENTS-013", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/bmap.c: extent_bmap (BMAP_RET_UNINIT)"}}
+{"id": "EXT4-EXTENTS-013", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/fileio.c: load_buffer (unwritten extent reads as zeros)"}}
+{"id": "EXT4-EXTENTS-020", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/bmap.c: implied_cluster_alloc"}}
+{"id": "EXT4-EXTENTS-020", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/fallocate.c: ext_falloc_helper (extent length limits rounded down to a cluster multiple)"}}
+{"id": "EXT4-EXTENTS-011", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/ext3_extents.h: EXT_INIT_MAX_LEN"}}
+{"id": "EXT4-EXTENTS-012", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/ext3_extents.h: EXT_UNINIT_MAX_LEN"}}
+{"id": "EXT4-EXTENTS-015", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/ext3_extents.h: EXT_MAX_EXTENT_PBLK, struct ext3_extent (ee_start_hi)"}}
+{"id": "EXT4-EXTENTS-017", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/ext3_extents.h: struct ext3_extent_idx (ei_leaf_hi)"}}
+{"id": "EXT4-EXTENTS-005", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/ext3_extents.h: struct ext3_extent_tail (et_checksum)"}}
+{"id": "EXT4-EXTENTS-001", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/ext3_extents.h: struct ext3_extent_header, EXT3_EXT_MAGIC"}}
+{"id": "EXT4-EXTENTS-009", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/ext3_extents.h: struct ext3_extent_header (eh_max)"}}
+{"id": "EXT4-INLINE-010", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/fileio.c: ext2fs_file_read_inline_data (inline storage can exceed i_size; reader uses i_size)"}}
+{"id": "EXT4-INLINE-023", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/expanddir.c: ext2fs_expand_dir (inline directory expanded to a block directory)"}}
+{"id": "EXT4-DIR-018", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/expanddir.c: ext2fs_expand_dir (i_size grows by one block)"}}
+{"id": "EXT4-DIR-006", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/dirblock.c: ext2fs_read_dir_block4, ext2fs_write_dir_block4 (dir block checksum verified on read, set on write)"}}
+{"id": "EXT4-XATTR-007", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/ext2_ext_attr.h: EXT2_EXT_ATTR_REFCOUNT_MAX"}}
+{"id": "EXT4-XATTR-020", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/ext2_ext_attr.h: EXT2_EXT_ATTR_PAD, EXT2_EXT_ATTR_LEN, EXT2_EXT_ATTR_SIZE"}}
+{"id": "EXT4-XATTR-002", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/ext2_ext_attr.h: struct ext2_ext_attr_header, struct ext2_ext_attr_entry"}}
+{"id": "EXT4-EAINODE-001", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/ext2_ext_attr.h: struct ext2_ext_attr_entry (e_value_inum)"}}
+{"id": "EXT4-ACL-001", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/ext4_acl.h: ext4_acl_header, ext4_acl_entry, ext4_acl_entry_short (EXT4_ACL_VERSION, tag values)"}}
+{"id": "EXT4-FASTCOMMIT-006", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/fast_commit.h: struct ext4_fc_head, EXT4_FC_TAG_HEAD, EXT4_FC_SUPPORTED_FEATURES"}}
+{"id": "EXT4-FASTCOMMIT-007", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/fast_commit.h: struct ext4_fc_tail, EXT4_FC_TAG_TAIL"}}
+{"id": "EXT4-FASTCOMMIT-009", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/fast_commit.h: EXT4_FC_TAG_PAD"}}
+{"id": "EXT4-FASTCOMMIT-010", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/fast_commit.h: struct ext4_fc_dentry_info, EXT4_FC_TAG_CREAT"}}
+{"id": "EXT4-FASTCOMMIT-012", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/fast_commit.h: struct ext4_fc_dentry_info, EXT4_FC_TAG_LINK"}}
+{"id": "EXT4-FASTCOMMIT-013", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/fast_commit.h: struct ext4_fc_dentry_info, EXT4_FC_TAG_UNLINK"}}
+{"id": "EXT4-FASTCOMMIT-015", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/fast_commit.h: struct ext4_fc_add_range, EXT4_FC_TAG_ADD_RANGE"}}
+{"id": "EXT4-FASTCOMMIT-017", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/fast_commit.h: struct ext4_fc_del_range, EXT4_FC_TAG_DEL_RANGE"}}
+{"id": "EXT4-FASTCOMMIT-018", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/fast_commit.h: struct ext4_fc_inode, EXT4_FC_TAG_INODE"}}

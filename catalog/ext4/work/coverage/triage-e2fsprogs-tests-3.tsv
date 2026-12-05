@@ -1,0 +1,126 @@
+repo	path	decision	reason
+e2fsprogs	tests/Makefile.in	skip	build glue: test-suite Makefile template
+e2fsprogs	tests/README	skip	documentation on running the test suite; no format content
+e2fsprogs	tests/filter.sed	skip	sed filter normalizing test output; harness only
+e2fsprogs	tests/m_dasd_bs	read	mke2fs with 2048-byte device sector size (MKE2FS_DEVICE_SECTSIZE); layout depends on sector size
+e2fsprogs	tests/m_desc_size_128	read	mke2fs -E desc_size=128 with 64bit,extents: 128-byte group descriptors
+e2fsprogs	tests/m_devdir	read	mke2fs -d populating from /dev with metadata_csum,64bit,lazy_itable_init
+e2fsprogs	tests/m_error_behavior	read	mke2fs errors= behaviour from config (defaults and per-fs-type sections); superblock error field
+e2fsprogs	tests/m_extent_journal	read	extent-mapped journal (-O extents -j)
+e2fsprogs	tests/m_hugefile	read	hugefiles creation with extent,huge_file,flex_bg,uninit_bg (mke2fs hugefile config)
+e2fsprogs	tests/m_hugefile_slack	read	hugefiles on 1024-byte blocks, 64bit, without resize_inode/meta_bg/flex_bg
+e2fsprogs	tests/m_image_mmp	read	mke2fs -O mmp; MMP block written on disk
+e2fsprogs	tests/m_large_file	read	mke2fs -T largefile usage type (inode ratio) on 2048-byte sector device
+e2fsprogs	tests/m_meta_bg	read	meta_bg with sparse_super and ^resize_inode, 1024-byte groups
+e2fsprogs	tests/m_minrootdir	read	filesystem built from a directory then shrunk with resize2fs -M
+e2fsprogs	tests/m_mkfs_overhead	read	hurd fs with -g 256 -N 3745: group descriptor overhead at small geometry
+e2fsprogs	tests/m_no_opt	read	all optional features disabled (^sparse_super,^filetype,^resize_inode,^dir_index,^ext_attr)
+e2fsprogs	tests/m_offset	read	mke2fs -E offset=524288: filesystem placed at a byte offset in the image
+e2fsprogs	tests/m_quota	read	quota,project features set at mkfs (test runs only when QUOTA=y)
+e2fsprogs	tests/m_raid_opt	read	mke2fs -E stride=13 with sparse_super, 1024-byte groups
+e2fsprogs	tests/m_resize_inode_meta_bg	read	resize_inode together with meta_bg on 4096-byte sector device, 64bit
+e2fsprogs	tests/m_root_owner	read	mke2fs -E root_owner: root inode owner set at mkfs
+e2fsprogs	tests/m_root_perms	read	mke2fs -E root_perms: root directory mode set at mkfs
+e2fsprogs	tests/m_root_selinux	read	mke2fs -E root_selinux: security context xattr on root directory
+e2fsprogs	tests/m_rootdir	read	filesystem built from a directory (empty, large, sparse-like files): data layout from mke2fs -d
+e2fsprogs	tests/m_rootdir_acl	read	filesystem from a directory with inline_data and ACLs
+e2fsprogs	tests/m_rootgnutar	read	filesystem from a GNU tar archive (mke2fs -d via tar)
+e2fsprogs	tests/m_rootpaxtar	read	filesystem from a pax tar archive with xattrs
+e2fsprogs	tests/m_roottar	read	filesystem from a tar archive
+e2fsprogs	tests/m_std	skip	default mke2fs geometry with no feature overrides; common state, expect is dumpe2fs output of default fs
+e2fsprogs	tests/m_uninit	read	uninit_bg feature (group descriptor uninit flags)
+e2fsprogs	tests/mke2fs.conf.in	read	mke2fs profile defaults (features, inode sizes, block sizes) used by every test; sets on-disk defaults
+e2fsprogs	tests/r_1024_small_bg	read	ext2 1024-byte blocks with 1024-block groups, no resize_inode; resize2fs grow test
+e2fsprogs	tests/r_32to64bit	read	resize2fs -b conversion from 32bit to 64bit on an ext4 feature set
+e2fsprogs	tests/r_32to64bit_expand_full	read	32bit to 64bit conversion combined with full expansion
+e2fsprogs	tests/r_32to64bit_meta	read	32bit to 64bit conversion with meta_bg
+e2fsprogs	tests/r_32to64bit_move_itable	read	32bit to 64bit conversion that moves inode tables
+e2fsprogs	tests/r_64bit_big_expand	read	resize2fs growth to 2T on 64bit ext4
+e2fsprogs	tests/r_64to32bit	read	resize2fs -b conversion from 64bit to 32bit
+e2fsprogs	tests/r_64to32bit_meta	read	64bit to 32bit conversion with meta_bg
+e2fsprogs	tests/r_bigalloc_big_expand	read	bigalloc ext4 grown to 2T
+e2fsprogs	tests/r_corrupt_fs	read	resize2fs run against a deliberately corrupted filesystem
+e2fsprogs	tests/r_expand_full	read	resize2fs full expansion on ext4h feature set
+e2fsprogs	tests/r_ext4_big_expand	read	ext4 growth to 2T
+e2fsprogs	tests/r_ext4_small_bg	read	ext4 1024-byte blocks with 512-block groups, no resize_inode; grow test
+e2fsprogs	tests/r_fixup_lastbg	read	resize2fs expanding within the last block group (last-bg fixup)
+e2fsprogs	tests/r_fixup_lastbg_big	read	resize2fs expanding beyond the last block group
+e2fsprogs	tests/r_inline_xattr	read	crafted image.gz with inline xattr; resize2fs on it
+e2fsprogs	tests/r_min_itable	read	crafted image.gz; resize2fs -M on it
+e2fsprogs	tests/r_move_inode_int_extent	read	crafted image.gz with interior extent node; resize2fs with fixes_only fsck
+e2fsprogs	tests/r_move_itable	read	resize2fs moving inode tables on a 512K image
+e2fsprogs	tests/r_move_itable_nostride	read	resize2fs moving inode tables without stride
+e2fsprogs	tests/r_move_itable_realloc	read	resize2fs moving inode tables with reallocation
+e2fsprogs	tests/r_orphan_file	read	orphan_file feature with metadata_csum, ^64bit, ^resize_inode
+e2fsprogs	tests/r_resize_inode	read	resize_inode reserved GDT blocks on 1024-byte groups, then resize2fs
+e2fsprogs	tests/run_e2fsck	skip	test harness: runs e2fsck and filters its output
+e2fsprogs	tests/run_mke2fs	skip	test harness: runs mke2fs and dumpe2fs and filters their output
+e2fsprogs	tests/scripts	read	shared test scripts: mkdup and gen-test-data build duplicate-block and data layouts; resize_test drives resize feature sets
+e2fsprogs	tests/t_change_uuid	read	tune2fs/mke2fs UUID change on fs without metadata_csum
+e2fsprogs	tests/t_change_uuid_mcsum	read	UUID change on metadata_csum fs (checksum seed path)
+e2fsprogs	tests/t_change_uuid_mcsum_mounted	read	UUID change on metadata_csum fs, mounted variant
+e2fsprogs	tests/t_change_uuid_mcsum_seed_mounted	read	UUID change with metadata_csum_seed, mounted variant
+e2fsprogs	tests/t_change_uuid_mounted	read	UUID change on pre-metadata_csum fs, mounted variant
+e2fsprogs	tests/t_dangerous	read	hugefiles fs with ^flex_bg, resize_inode, 64bit; dangerous tune2fs operations
+e2fsprogs	tests/t_disable_changed_csum_seed	read	csum seed disabled after UUID change (tune2fs)
+e2fsprogs	tests/t_disable_changed_csum_seed_mounted	read	csum seed and UUID disabled via tune2fs, mounted variant
+e2fsprogs	tests/t_disable_csum_seed	read	tune2fs disables metadata_csum_seed
+e2fsprogs	tests/t_disable_mcsum	read	tune2fs disables metadata_csum on hugefiles fs with 64bit, flex_bg
+e2fsprogs	tests/t_disable_mcsum_noinitbg	read	disable metadata_csum without group checksum init
+e2fsprogs	tests/t_disable_mcsum_yesinitbg	read	disable metadata_csum with group checksum init
+e2fsprogs	tests/t_disable_meta_csum_and_seed	read	tune2fs disables metadata_csum and csum seed together
+e2fsprogs	tests/t_enable_csum_seed	read	tune2fs enables metadata_csum_seed
+e2fsprogs	tests/t_enable_mcsum	read	tune2fs enables metadata_csum on hugefiles fs
+e2fsprogs	tests/t_enable_mcsum_ext3	read	metadata_csum enabled on ext3-style fs (^extent,^64bit, 128-byte inodes)
+e2fsprogs	tests/t_enable_mcsum_initbg	read	metadata_csum enable with ^uninit_bg
+e2fsprogs	tests/t_ext_jnl_fail	read	external journal device (journal_dev,metadata_csum); tune2fs on journal device
+e2fsprogs	tests/t_ext_jnl_rm	read	external journal device reference removed via debugfs journal-device edit
+e2fsprogs	tests/t_format_csum_seed	read	mke2fs with metadata_csum_seed
+e2fsprogs	tests/t_iexpand_full	read	inode size expansion (-I) to full
+e2fsprogs	tests/t_iexpand_mcsum	read	inode size expansion with metadata_csum
+e2fsprogs	tests/t_mmp_1on	read	tune2fs enables mmp on a fs
+e2fsprogs	tests/t_mmp_2off	read	tune2fs disables mmp
+e2fsprogs	tests/t_mmp_fail	read	tune2fs enabling project on a mmp fs (conflict path)
+e2fsprogs	tests/t_project_1on	read	tune2fs enables project quota on 256-byte-inode fs (test runs only when QUOTA=y)
+e2fsprogs	tests/t_project_2off	read	tune2fs disables project quota on mkfs quota,project fs
+e2fsprogs	tests/t_project_3on	read	tune2fs enables project quota on a fs with quota features
+e2fsprogs	tests/t_project_4off	read	tune2fs disables project quota on mkfs quota,project fs
+e2fsprogs	tests/t_quota_1on	read	tune2fs enables user quota
+e2fsprogs	tests/t_quota_2off	read	tune2fs disables quota on a quota fs
+e2fsprogs	tests/t_quota_add	read	tune2fs adds prjquota to a quota fs (quotatype=prjquota)
+e2fsprogs	tests/t_replay_and_set	read	journal replay then tune2fs on has_journal,metadata_csum fs
+e2fsprogs	tests/t_uninit_bg_rm	read	tune2fs removes uninit_bg on a 1G ext4 image
+e2fsprogs	tests/t_write_subdirectory	read	debugfs mkdir and write into nested subdirectories, fsck -nf (not sure it is common state)
+e2fsprogs	tests/test_config	skip	test harness config: environment variables and paths
+e2fsprogs	tests/test_one.in	skip	test harness: single-test runner template
+e2fsprogs	tests/test_post	skip	test harness: post-run cleanup of test output
+e2fsprogs	tests/test_script.in	skip	test harness: per-test script template
+e2fsprogs	tests/u_bounce_io	skip	unix_io bounce-buffer I/O path; on-disk output same as m_std
+e2fsprogs	tests/u_compound_bad_rollback	skip	e2undo rollback of compound changes; undo-file format is tool-private, not ext4 on-disk
+e2fsprogs	tests/u_compound_rollback	skip	e2undo rollback of compound changes; undo-file format is tool-private, not ext4 on-disk
+e2fsprogs	tests/u_corrupt_blk_csum	skip	e2undo undo-file block checksum corruption; tool-private undo format, not ext4 on-disk
+e2fsprogs	tests/u_corrupt_blk_csum_force	skip	e2undo forced replay of corrupt undo block data; tool-private undo format
+e2fsprogs	tests/u_corrupt_hdr_csum	skip	e2undo undo-file header checksum corruption; tool-private undo format
+e2fsprogs	tests/u_corrupt_key_csum	skip	e2undo undo-file key checksum corruption; tool-private undo format
+e2fsprogs	tests/u_debugfs_opt	skip	e2undo with debugfs -z; undo logging of a tool, not ext4 on-disk state
+e2fsprogs	tests/u_direct_io	skip	unix_io direct I/O path (root and losetup environment); no format content
+e2fsprogs	tests/u_dryrun	skip	e2undo dry-run; undo logging of a tool, not ext4 on-disk state
+e2fsprogs	tests/u_e2fsck_opt	skip	e2undo with e2fsck -z; undo logging of a tool, not ext4 on-disk state
+e2fsprogs	tests/u_errorout	skip	e2undo of a failed command; undo logging of a tool
+e2fsprogs	tests/u_force	skip	e2undo force option; undo logging of a tool
+e2fsprogs	tests/u_force_dryrun	skip	e2undo forced dry-run replay; undo logging of a tool
+e2fsprogs	tests/u_incomplete	skip	e2undo with incomplete undo file; tool-private undo format
+e2fsprogs	tests/u_mke2fs	skip	e2undo with mke2fs; undo logging of a tool
+e2fsprogs	tests/u_mke2fs_opt	skip	e2undo with mke2fs -z; undo logging of a tool
+e2fsprogs	tests/u_mke2fs_opt_oddsize	skip	e2undo with mke2fs -z on non-32k-aligned device size; undo logging of a tool
+e2fsprogs	tests/u_not_undo	skip	e2undo of a non-undo file; tool-private undo format
+e2fsprogs	tests/u_offset	skip	e2undo offset header field; tool-private undo format
+e2fsprogs	tests/u_onefile_bad	skip	e2undo refusing to append a bad undo file; tool-private undo format
+e2fsprogs	tests/u_resize2fs_opt	skip	e2undo with resize2fs -z; undo logging of a tool
+e2fsprogs	tests/u_revert_64bitmcsum_onefile	read	converts fs to 64bit,metadata_csum then reverts both changes from one undo file (feature conversion on disk)
+e2fsprogs	tests/u_revert_all_onefile	read	converts fs to 64bit,metadata_csum then reverts all changes from one undo file (feature conversion on disk)
+e2fsprogs	tests/u_revert_upgrade_to_64bitmcsum	read	converts fs to 64bit,metadata_csum then reverts both (feature conversion on disk)
+e2fsprogs	tests/u_tune2fs	skip	e2undo with tune2fs; undo logging of a tool
+e2fsprogs	tests/u_tune2fs_opt	skip	e2undo with tune2fs -z; undo logging of a tool
+e2fsprogs	tests/u_undo_undo	skip	undo of an e2undo run; tool-private undo format
+e2fsprogs	tests/u_wrong_fs	skip	e2undo applied to the wrong filesystem; checks undo header identity, tool-private format

@@ -1,0 +1,142 @@
+item	list	cases	reason
+EXT4_FEATURE_COMPAT_RESIZE_INODE	feature-flags	EXT4-RESIZE-001,EXT4-RESIZE-002,EXT4-RESIZE-003,EXT4-RESIZE-004,EXT4-RESIZE-008	
+EXT2_FEATURE_COMPAT_RESIZE_INODE	feature-flags	EXT4-RESIZE-001,EXT4-RESIZE-006,EXT4-RESIZE-007,EXT4-RESIZE-008	
+e2p:resize_inode	feature-flags	EXT4-RESIZE-001,EXT4-RESIZE-008	
+EXT4_FEATURE_COMPAT_SPARSE_SUPER2	feature-flags	EXT4-GROUPS-005,EXT4-GROUPS-006,EXT4-GROUPS-007	
+e2p:sparse_super2	feature-flags	EXT4-GROUPS-005,EXT4-GROUPS-006,EXT4-GROUPS-007	
+EXT4_FEATURE_RO_COMPAT_SPARSE_SUPER	feature-flags	EXT4-GROUPS-003,EXT4-GROUPS-004	
+EXT2_FEATURE_RO_COMPAT_SPARSE_SUPER	feature-flags	EXT4-GROUPS-003,EXT4-GROUPS-004	
+e2p:sparse_super	feature-flags	EXT4-GROUPS-003,EXT4-GROUPS-004	
+EXT4_FEATURE_RO_COMPAT_GDT_CSUM	feature-flags	EXT4-BITMAPS-006,EXT4-BITMAPS-007,EXT4-BITMAPS-012,EXT4-GROUPS-035	
+e2p:uninit_bg	feature-flags	EXT4-BITMAPS-006,EXT4-BITMAPS-007,EXT4-BITMAPS-012,EXT4-GROUPS-035	
+e2p:uninit_groups	feature-flags	EXT4-BITMAPS-006	
+EXT4_FEATURE_RO_COMPAT_BIGALLOC	feature-flags	EXT4-BIGALLOC-001,EXT4-BIGALLOC-002,EXT4-BIGALLOC-003,EXT4-BIGALLOC-005,EXT4-BIGALLOC-006	
+e2p:bigalloc	feature-flags	EXT4-BIGALLOC-001	
+EXT4_FEATURE_INCOMPAT_META_BG	feature-flags	EXT4-GROUPS-020,EXT4-GROUPS-021,EXT4-GROUPS-022,EXT4-GROUPS-023,EXT4-GROUPS-024,EXT4-GROUPS-025	
+EXT2_FEATURE_INCOMPAT_META_BG	feature-flags	EXT4-GROUPS-020,EXT4-RESIZE-005,EXT4-RESIZE-006,EXT4-RESIZE-011	
+e2p:meta_bg	feature-flags	EXT4-GROUPS-020	
+EXT4_FEATURE_INCOMPAT_64BIT	feature-flags	EXT4-GROUPS-009,EXT4-GROUPS-010,EXT4-GROUPS-013,EXT4-GROUPS-014	
+e2p:64bit	feature-flags	EXT4-GROUPS-009	
+EXT4_FEATURE_INCOMPAT_FLEX_BG	feature-flags	EXT4-GROUPS-015,EXT4-GROUPS-016,EXT4-GROUPS-017,EXT4-GROUPS-018,EXT4-GROUPS-019	
+e2p:flex_bg	feature-flags	EXT4-GROUPS-015	
+EXT2_FEATURE_COMPAT_LAZY_BG	feature-flags	not-relevant	defined but never written by Linux or e2fsprogs (obsolete lazy block group flag)
+e2p:lazy_bg	feature-flags	not-relevant	defined but never written by Linux or e2fsprogs
+EXT2_FEATURE_COMPAT_EXCLUDE_BITMAP	feature-flags	not-relevant	snapshot exclude bitmap feature, non-upstream; no kernel symbol and mke2fs never sets it
+e2p:snapshot_bitmap	feature-flags	not-relevant	non-upstream snapshot feature name; bg_exclude_bitmap is never written
+EXT4_FEATURE_RO_COMPAT_REPLICA	feature-flags	not-relevant	non-upstream feature; replica inode 10 is reserved but never written
+e2p:replica	feature-flags	not-relevant	non-upstream feature name; never written
+EXT4_BG_INODE_UNINIT	enum-values	EXT4-BITMAPS-007,EXT4-BITMAPS-009,EXT4-RESIZE-010	
+EXT4_BG_BLOCK_UNINIT	enum-values	EXT4-BITMAPS-006,EXT4-BITMAPS-010,EXT4-BITMAPS-011,EXT4-RESIZE-010	
+EXT4_BG_INODE_ZEROED	enum-values	EXT4-BITMAPS-008,EXT4-RESIZE-010	
+EXT4_RESIZE_INO	limits	EXT4-RESIZE-001	
+EXT4_MIN_BLOCK_SIZE	limits	EXT4-BLOCKSIZE-001	
+EXT4_MAX_BLOCK_SIZE	limits	EXT4-BLOCKSIZE-004,EXT4-BLOCKSIZE-005	
+EXT4_MIN_BLOCK_LOG_SIZE	limits	EXT4-BLOCKSIZE-001	
+EXT4_MAX_BLOCK_LOG_SIZE	limits	EXT4-BLOCKSIZE-004	
+EXT4_MAX_CLUSTER_LOG_SIZE	limits	EXT4-BIGALLOC-004	
+EXT4_MIN_DESC_SIZE	limits	EXT4-GROUPS-008	
+EXT4_MIN_DESC_SIZE_64BIT	limits	EXT4-GROUPS-009	
+EXT4_MAX_DESC_SIZE	limits	EXT4-GROUPS-010,EXT4-GROUPS-011	
+EXT4_FEATURE_COMPAT_RESIZE_INODE	limits	EXT4-RESIZE-001	
+EXT4_MOUNT2_STD_GROUP_SIZE	limits	not-relevant	in-memory mount flag derived from s_blocks_per_group == clustersize*8; nothing on disk
+EXT4_FLEX_SIZE_DIR_ALLOC_SCHEME	limits	not-relevant	allocator policy threshold (flex size >= 4 reserves the first group for directories); no on-disk form
+EXT4_MAX_BLOCK_FILE_PHYS	limits	see-area:blockmap	owned by the blockmap area
+EXT4_GOOD_OLD_INODE_SIZE	limits	see-area:inode	owned by the inode area
+ext4_super_block.s_inodes_count	struct-fields	EXT4-GROUPS-030	
+ext4_super_block.s_blocks_count_lo	struct-fields	EXT4-GROUPS-001,EXT4-GROUPS-026,EXT4-GROUPS-027	
+ext4_super_block.s_blocks_count_hi	struct-fields	EXT4-GROUPS-013,EXT4-GROUPS-014	
+ext4_super_block.s_r_blocks_count_lo	struct-fields	EXT4-GROUPS-033	
+ext4_super_block.s_r_blocks_count_hi	struct-fields	EXT4-GROUPS-013,EXT4-GROUPS-033	
+ext4_super_block.s_free_blocks_count_lo	struct-fields	EXT4-GROUPS-033,EXT4-GROUPS-034,EXT4-BIGALLOC-010	
+ext4_super_block.s_free_blocks_count_hi	struct-fields	EXT4-GROUPS-013,EXT4-GROUPS-033	
+ext4_super_block.s_free_inodes_count	struct-fields	EXT4-GROUPS-034,EXT4-SPECIALINO-010	
+ext4_super_block.s_first_data_block	struct-fields	EXT4-BLOCKSIZE-001,EXT4-BLOCKSIZE-002,EXT4-BIGALLOC-005	
+ext4_super_block.s_log_block_size	struct-fields	EXT4-BLOCKSIZE-001,EXT4-BLOCKSIZE-002,EXT4-BLOCKSIZE-003,EXT4-BLOCKSIZE-004,EXT4-BLOCKSIZE-005	
+ext4_super_block.s_log_cluster_size	struct-fields	EXT4-BIGALLOC-001,EXT4-BIGALLOC-002,EXT4-BIGALLOC-003,EXT4-BIGALLOC-004	
+ext4_super_block.s_blocks_per_group	struct-fields	EXT4-GROUPS-029,EXT4-BITMAPS-001,EXT4-BITMAPS-002,EXT4-BLOCKSIZE-004	
+ext4_super_block.s_clusters_per_group	struct-fields	EXT4-BIGALLOC-001,EXT4-BIGALLOC-006	
+ext4_super_block.s_inodes_per_group	struct-fields	EXT4-GROUPS-030,EXT4-BITMAPS-004,EXT4-BITMAPS-005	
+ext4_super_block.s_first_ino	struct-fields	EXT4-SPECIALINO-011,EXT4-SPECIALINO-012,EXT4-SPECIALINO-013	
+ext4_super_block.s_block_group_nr	struct-fields	EXT4-GROUPS-034	
+ext4_super_block.s_reserved_gdt_blocks	struct-fields	EXT4-RESIZE-001,EXT4-RESIZE-002,EXT4-RESIZE-003,EXT4-RESIZE-004,EXT4-RESIZE-009	
+ext4_super_block.s_desc_size	struct-fields	EXT4-GROUPS-009,EXT4-GROUPS-010,EXT4-GROUPS-011,EXT4-GROUPS-012	
+ext4_super_block.s_first_meta_bg	struct-fields	EXT4-GROUPS-020,EXT4-GROUPS-021,EXT4-RESIZE-011	
+ext4_super_block.s_raid_stride	struct-fields	EXT4-GROUPS-031,EXT4-GROUPS-032	
+ext4_super_block.s_raid_stripe_width	struct-fields	EXT4-GROUPS-032	
+ext4_super_block.s_log_groups_per_flex	struct-fields	EXT4-GROUPS-015,EXT4-GROUPS-016,EXT4-GROUPS-017	
+ext4_super_block.s_overhead_clusters	struct-fields	EXT4-BIGALLOC-008,EXT4-BIGALLOC-009	
+ext4_super_block.s_backup_bgs	struct-fields	EXT4-GROUPS-005,EXT4-GROUPS-006,EXT4-GROUPS-007	
+ext4_super_block.s_lpf_ino	struct-fields	EXT4-SPECIALINO-014	
+ext4_group_desc.bg_block_bitmap_lo	struct-fields	EXT4-GROUPS-002,EXT4-GROUPS-015,EXT4-GROUPS-019	
+ext4_group_desc.bg_block_bitmap_hi	struct-fields	EXT4-GROUPS-014	
+ext4_group_desc.bg_inode_bitmap_lo	struct-fields	EXT4-GROUPS-002,EXT4-GROUPS-015,EXT4-GROUPS-019	
+ext4_group_desc.bg_inode_bitmap_hi	struct-fields	EXT4-GROUPS-014	
+ext4_group_desc.bg_inode_table_lo	struct-fields	EXT4-GROUPS-002,EXT4-GROUPS-015,EXT4-GROUPS-019,EXT4-GROUPS-031	
+ext4_group_desc.bg_inode_table_hi	struct-fields	EXT4-GROUPS-014	
+ext4_group_desc.bg_free_blocks_count_lo	struct-fields	EXT4-GROUPS-036,EXT4-BIGALLOC-010	
+ext4_group_desc.bg_free_blocks_count_hi	struct-fields	EXT4-GROUPS-036	
+ext4_group_desc.bg_free_inodes_count_lo	struct-fields	EXT4-GROUPS-036,EXT4-BITMAPS-007	
+ext4_group_desc.bg_free_inodes_count_hi	struct-fields	EXT4-GROUPS-036	
+ext4_group_desc.bg_used_dirs_count_lo	struct-fields	EXT4-GROUPS-036	
+ext4_group_desc.bg_used_dirs_count_hi	struct-fields	EXT4-GROUPS-036	
+ext4_group_desc.bg_flags	struct-fields	EXT4-BITMAPS-006,EXT4-BITMAPS-007,EXT4-BITMAPS-008,EXT4-BITMAPS-010,EXT4-BITMAPS-011,EXT4-BITMAPS-012	
+ext4_group_desc.bg_exclude_bitmap_lo	struct-fields	not-relevant	snapshot exclusion bitmap location; never written by Linux or e2fsprogs (field stays zero)
+ext4_group_desc.bg_exclude_bitmap_hi	struct-fields	not-relevant	snapshot exclusion bitmap location; never written by Linux or e2fsprogs (field stays zero)
+ext4_group_desc.bg_block_bitmap_csum_lo	struct-fields	EXT4-BITMAPS-013	
+ext4_group_desc.bg_block_bitmap_csum_hi	struct-fields	EXT4-BITMAPS-013	
+ext4_group_desc.bg_inode_bitmap_csum_lo	struct-fields	EXT4-BITMAPS-013	
+ext4_group_desc.bg_inode_bitmap_csum_hi	struct-fields	EXT4-BITMAPS-013	
+ext4_group_desc.bg_itable_unused_lo	struct-fields	EXT4-BITMAPS-007,EXT4-BITMAPS-009,EXT4-SPECIALINO-010	
+ext4_group_desc.bg_itable_unused_hi	struct-fields	EXT4-BITMAPS-009,EXT4-GROUPS-036	
+ext4_group_desc.bg_checksum	struct-fields	EXT4-GROUPS-035	
+ext4_group_desc.bg_reserved	struct-fields	not-relevant	padding up to 64 bytes; always zero
+EXT4_BAD_INO	special-inodes	EXT4-SPECIALINO-001,EXT4-SPECIALINO-002,EXT4-SPECIALINO-003,EXT4-SPECIALINO-004,EXT4-SPECIALINO-005,EXT4-SPECIALINO-006	
+EXT2_BAD_INO	special-inodes	EXT4-SPECIALINO-001,EXT4-SPECIALINO-002	
+EXT4_ROOT_INO	special-inodes	see-area:dir	owned by the dir area
+EXT2_ROOT_INO	special-inodes	see-area:dir	owned by the dir area
+EXT4_USR_QUOTA_INO	special-inodes	see-area:integrity	owned by the integrity area
+EXT4_GRP_QUOTA_INO	special-inodes	see-area:integrity	owned by the integrity area
+EXT4_BOOT_LOADER_INO	special-inodes	EXT4-SPECIALINO-007,EXT4-SPECIALINO-008	
+EXT2_BOOT_LOADER_INO	special-inodes	EXT4-SPECIALINO-007	
+EXT4_UNDEL_DIR_INO	special-inodes	EXT4-SPECIALINO-009	
+EXT2_UNDEL_DIR_INO	special-inodes	EXT4-SPECIALINO-009	
+EXT4_RESIZE_INO	special-inodes	EXT4-RESIZE-001,EXT4-RESIZE-008	
+EXT2_RESIZE_INO	special-inodes	EXT4-RESIZE-001	
+EXT4_JOURNAL_INO	special-inodes	see-area:journal	owned by the journal area
+EXT2_JOURNAL_INO	special-inodes	see-area:journal	owned by the journal area
+EXT2_EXCLUDE_INO	special-inodes	EXT4-SPECIALINO-009	reserved, never populated
+EXT4_REPLICA_INO	special-inodes	EXT4-SPECIALINO-009	reserved, never populated
+EXT4_GOOD_OLD_FIRST_INO	special-inodes	EXT4-SPECIALINO-011,EXT4-SPECIALINO-012,EXT4-SPECIALINO-013	
+EXT2_GOOD_OLD_FIRST_INO	special-inodes	EXT4-SPECIALINO-011,EXT4-SPECIALINO-013	
+EXT4_IOC_GROUP_EXTEND	ioctls	EXT4-RESIZE-012	
+EXT4_IOC_GROUP_ADD	ioctls	EXT4-RESIZE-013	
+EXT4_IOC_SWAP_BOOT	ioctls	EXT4-SPECIALINO-008	
+EXT4_IOC_RESIZE_FS	ioctls	EXT4-RESIZE-009,EXT4-RESIZE-010,EXT4-RESIZE-011,EXT4-RESIZE-012,EXT4-RESIZE-014	
+mke2fs:-b	tool-options	EXT4-BLOCKSIZE-001,EXT4-BLOCKSIZE-002,EXT4-BLOCKSIZE-003,EXT4-BLOCKSIZE-004,EXT4-BLOCKSIZE-005	
+mke2fs:-T	tool-options	EXT4-BLOCKSIZE-001	usage types small/floppy select 1 KiB blocks
+mke2fs:-C	tool-options	EXT4-BIGALLOC-001,EXT4-BIGALLOC-002,EXT4-BIGALLOC-003,EXT4-BIGALLOC-004	
+mke2fs:-g	tool-options	EXT4-GROUPS-029	
+mke2fs:-G	tool-options	EXT4-GROUPS-015,EXT4-GROUPS-016,EXT4-GROUPS-017,EXT4-GROUPS-018	
+mke2fs:-N	tool-options	EXT4-GROUPS-030	
+mke2fs:-i	tool-options	EXT4-GROUPS-030,EXT4-BITMAPS-005	
+mke2fs:-m	tool-options	EXT4-GROUPS-033	
+mke2fs:-l	tool-options	EXT4-SPECIALINO-002,EXT4-SPECIALINO-003,EXT4-SPECIALINO-004,EXT4-SPECIALINO-005,EXT4-SPECIALINO-006	
+mke2fs:-c	tool-options	EXT4-SPECIALINO-002	runs badblocks; resulting form is the same as -l
+mke2fs:-r	tool-options	EXT4-SPECIALINO-013	option removed; only revision 1 accepted, revision 0 via -E revision=0
+mke2fs:-E resize	tool-options	EXT4-RESIZE-003	
+mke2fs:-E stride	tool-options	EXT4-GROUPS-031,EXT4-GROUPS-032	
+mke2fs:-E stripe-width	tool-options	EXT4-GROUPS-032	
+mke2fs:-E stripe_width	tool-options	EXT4-GROUPS-032	
+mke2fs:-E packed_meta_blocks	tool-options	EXT4-GROUPS-019	
+mke2fs:-E num_backup_sb	tool-options	EXT4-GROUPS-006,EXT4-GROUPS-007	
+mke2fs:-E desc-size	tool-options	EXT4-GROUPS-010,EXT4-GROUPS-011	
+mke2fs:-E desc_size	tool-options	EXT4-GROUPS-010,EXT4-GROUPS-011	
+mke2fs:-E offset	tool-options	EXT4-BLOCKSIZE-006	
+mke2fs:-E revision	tool-options	EXT4-SPECIALINO-013	
+mke2fs:-E lazy_itable_init	tool-options	EXT4-BITMAPS-008	
+mke2fs:-E assume_storage_prezeroed	tool-options	EXT4-BITMAPS-008	marks inode tables as zeroed without writing zeros
+tune2fs:-r	tool-options	EXT4-GROUPS-033	
+tune2fs:-m	tool-options	EXT4-GROUPS-033	
+tune2fs:-E stride	tool-options	EXT4-GROUPS-032	
+tune2fs:-E stripe-width	tool-options	EXT4-GROUPS-032	
+tune2fs:-E stripe_width	tool-options	EXT4-GROUPS-032	

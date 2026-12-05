@@ -1,0 +1,2 @@
+repo	path	decision	reason
+linux	include/uapi/linux/xattr.h	read	defines xattr namespace prefixes (user., trusted., security., system.) and the ACL attribute names, which a reader of extended attributes must recognise

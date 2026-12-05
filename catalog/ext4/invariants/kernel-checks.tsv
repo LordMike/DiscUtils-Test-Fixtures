@@ -1,0 +1,569 @@
+item	file	function	line	kind	message	identifier	detail	msg_flag
+fs/crypto/fname.c:fscrypt_fname_disk_to_usr:284	fs/crypto/fname.c	fscrypt_fname_disk_to_usr	284	euclean		EUCLEAN	return	
+fs/crypto/hooks.c:fscrypt_get_symlink:388	fs/crypto/hooks.c	fscrypt_get_symlink	388	euclean		EUCLEAN	arg	
+fs/crypto/hooks.c:fscrypt_get_symlink:394	fs/crypto/hooks.c	fscrypt_get_symlink	394	euclean		EUCLEAN	arg	
+fs/crypto/hooks.c:fscrypt_get_symlink:397	fs/crypto/hooks.c	fscrypt_get_symlink	397	euclean		EUCLEAN	arg	
+fs/crypto/hooks.c:fscrypt_get_symlink:407	fs/crypto/hooks.c	fscrypt_get_symlink	407	euclean		EUCLEAN	assign	
+fs/ext4/balloc.c:ext4_init_block_bitmap:194	fs/ext4/balloc.c	ext4_init_block_bitmap	194	bitmap-corrupted		ext4_mark_group_bitmap_corrupted		
+fs/ext4/balloc.c:ext4_init_block_bitmap:197	fs/ext4/balloc.c	ext4_init_block_bitmap	197	efsbadcrc		EFSBADCRC	return	
+fs/ext4/balloc.c:ext4_init_block_bitmap:203	fs/ext4/balloc.c	ext4_init_block_bitmap	203	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/balloc.c:ext4_get_group_desc:280	fs/ext4/balloc.c	ext4_get_group_desc	280	error-call	block_group >= groups_count - block_group = %u, groups_count = %u	ext4_error		
+fs/ext4/balloc.c:ext4_get_group_desc:296	fs/ext4/balloc.c	ext4_get_group_desc	296	error-call	Group descriptor not loaded - block_group = %u, group_desc = %u, desc = %u	ext4_error		
+fs/ext4/balloc.c:ext4_validate_block_bitmap:419	fs/ext4/balloc.c	ext4_validate_block_bitmap	419	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/balloc.c:ext4_validate_block_bitmap:427	fs/ext4/balloc.c	ext4_validate_block_bitmap	427	error-call	bg %u: bad block bitmap checksum	ext4_error		
+fs/ext4/balloc.c:ext4_validate_block_bitmap:428	fs/ext4/balloc.c	ext4_validate_block_bitmap	428	bitmap-corrupted		ext4_mark_group_bitmap_corrupted		
+fs/ext4/balloc.c:ext4_validate_block_bitmap:430	fs/ext4/balloc.c	ext4_validate_block_bitmap	430	efsbadcrc		EFSBADCRC	return	
+fs/ext4/balloc.c:ext4_validate_block_bitmap:435	fs/ext4/balloc.c	ext4_validate_block_bitmap	435	error-call	bg %u: block %llu: invalid block bitmap	ext4_error		
+fs/ext4/balloc.c:ext4_validate_block_bitmap:437	fs/ext4/balloc.c	ext4_validate_block_bitmap	437	bitmap-corrupted		ext4_mark_group_bitmap_corrupted		
+fs/ext4/balloc.c:ext4_validate_block_bitmap:439	fs/ext4/balloc.c	ext4_validate_block_bitmap	439	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/balloc.c:ext4_validate_block_bitmap:444	fs/ext4/balloc.c	ext4_validate_block_bitmap	444	error-call	bg %u: block %llu: padding at end of block bitmap is not set	ext4_error		
+fs/ext4/balloc.c:ext4_validate_block_bitmap:446	fs/ext4/balloc.c	ext4_validate_block_bitmap	446	bitmap-corrupted		ext4_mark_group_bitmap_corrupted		
+fs/ext4/balloc.c:ext4_validate_block_bitmap:448	fs/ext4/balloc.c	ext4_validate_block_bitmap	448	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:482	fs/ext4/balloc.c	ext4_read_block_bitmap_nowait	482	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:486	fs/ext4/balloc.c	ext4_read_block_bitmap_nowait	486	error-call	Invalid block bitmap block %llu in block_group %u	ext4_error		
+fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:488	fs/ext4/balloc.c	ext4_read_block_bitmap_nowait	488	bitmap-corrupted		ext4_mark_group_bitmap_corrupted		
+fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:490	fs/ext4/balloc.c	ext4_read_block_bitmap_nowait	490	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:494	fs/ext4/balloc.c	ext4_read_block_bitmap_nowait	494	warning	Cannot get buffer for block bitmap - block_group = %u, block_bitmap = %llu	ext4_warning		n
+fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:520	fs/ext4/balloc.c	ext4_read_block_bitmap_nowait	520	error-call	Block bitmap for bg 0 marked uninitialized	ext4_error		
+fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:522	fs/ext4/balloc.c	ext4_read_block_bitmap_nowait	522	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:529	fs/ext4/balloc.c	ext4_read_block_bitmap_nowait	529	error-call	Failed to init block bitmap for group %u: %d	ext4_error		
+fs/ext4/balloc.c:ext4_wait_block_bitmap:583	fs/ext4/balloc.c	ext4_wait_block_bitmap	583	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/balloc.c:ext4_wait_block_bitmap:586	fs/ext4/balloc.c	ext4_wait_block_bitmap	586	error-call	Cannot read block bitmap - block_group = %u, block_bitmap = %llu	ext4_error_err		
+fs/ext4/balloc.c:ext4_wait_block_bitmap:589	fs/ext4/balloc.c	ext4_wait_block_bitmap	589	bitmap-corrupted		ext4_mark_group_bitmap_corrupted		
+fs/ext4/block_validity.c:add_system_zone:85	fs/ext4/block_validity.c	add_system_zone	85	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/block_validity.c:ext4_protect_reserved_inode:178	fs/ext4/block_validity.c	ext4_protect_reserved_inode	178	efscorrupted		EFSCORRUPTED	compare	
+fs/ext4/block_validity.c:ext4_protect_reserved_inode:179	fs/ext4/block_validity.c	ext4_protect_reserved_inode	179	error-inode	blocks %llu-%llu from inode overlap system zone	EXT4_ERROR_INODE_ERR		
+fs/ext4/block_validity.c:ext4_check_blockref:363	fs/ext4/block_validity.c	ext4_check_blockref	363	error-inode	invalid block	ext4_error_inode		
+fs/ext4/block_validity.c:ext4_check_blockref:365	fs/ext4/block_validity.c	ext4_check_blockref	365	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/crypto.c:ext4_set_context:215	fs/ext4/crypto.c	ext4_set_context	215	error-inode	Failed to mark inode dirty	EXT4_ERROR_INODE		
+fs/ext4/dir.c:__ext4_check_dir_entry:115	fs/ext4/dir.c	__ext4_check_dir_entry	115	error-file	bad entry in directory: %s - offset=%u, inode=%u, rec_len=%d, size=%d fake=%d	ext4_error_file		
+fs/ext4/dir.c:__ext4_check_dir_entry:121	fs/ext4/dir.c	__ext4_check_dir_entry	121	error-inode	bad entry in directory: %s - offset=%u, inode=%u, rec_len=%d, size=%d fake=%d	ext4_error_inode		
+fs/ext4/dir.c:ext4_readdir:224	fs/ext4/dir.c	ext4_readdir	224	error-file	directory fails checksum at offset %llu	EXT4_ERROR_FILE		
+fs/ext4/dir.c:ext4_readdir:267	fs/ext4/dir.c	ext4_readdir	267	error-file	bad entry in directory: %s - offset=%u, size=%lu	EXT4_ERROR_FILE		
+fs/ext4/dir.c:ext4_check_all_de:676	fs/ext4/dir.c	ext4_check_all_de	676	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/dir.c:ext4_check_all_de:682	fs/ext4/dir.c	ext4_check_all_de	682	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/ext4_jbd2.c:ext4_journal_check_start:94	fs/ext4/ext4_jbd2.c	ext4_journal_check_start	94	abort	Detected aborted journal	ext4_abort		
+fs/ext4/ext4_jbd2.c:ext4_check_bdev_write_error:234	fs/ext4/ext4_jbd2.c	ext4_check_bdev_write_error	234	error-call	Error while async write back metadata	ext4_error_err		
+fs/ext4/ext4_jbd2.c:__ext4_forget:329	fs/ext4/ext4_jbd2.c	__ext4_forget	329	error-call	error %d when attempting revoke	__ext4_error		
+fs/ext4/ext4_jbd2.c:__ext4_handle_dirty_metadata:403	fs/ext4/ext4_jbd2.c	__ext4_handle_dirty_metadata	403	error-inode	journal_dirty_metadata failed: handle type %u started at line %u, credits %u/%u, errcode %d	ext4_error_inode		
+fs/ext4/ext4_jbd2.c:__ext4_handle_dirty_metadata:425	fs/ext4/ext4_jbd2.c	__ext4_handle_dirty_metadata	425	error-inode	IO error syncing itable block	ext4_error_inode_err		
+fs/ext4/extents.c:__ext4_ext_check:460	fs/ext4/extents.c	__ext4_ext_check	460	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/extents.c:__ext4_ext_check:499	fs/ext4/extents.c	__ext4_ext_check	499	efsbadcrc		EFSBADCRC	assign	
+fs/ext4/extents.c:__ext4_ext_check:505	fs/ext4/extents.c	__ext4_ext_check	505	error-inode	pblk %llu bad header/extent: %s - magic %x, entries %u, max %u(%u), depth %u(%u)	ext4_error_inode_err		
+fs/ext4/extents.c:ext4_find_extent:903	fs/ext4/extents.c	ext4_find_extent	903	error-inode	inode has invalid extent depth: %d	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_find_extent:905	fs/ext4/extents.c	ext4_find_extent	905	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/extents.c:ext4_ext_insert_index:987	fs/ext4/extents.c	ext4_ext_insert_index	987	error-inode	logical %d == ei_block %d!	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_insert_index:990	fs/ext4/extents.c	ext4_ext_insert_index	990	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/extents.c:ext4_ext_insert_index:995	fs/ext4/extents.c	ext4_ext_insert_index	995	error-inode	eh_entries %d >= eh_max %d!	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_insert_index:999	fs/ext4/extents.c	ext4_ext_insert_index	999	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/extents.c:ext4_ext_insert_index:1015	fs/ext4/extents.c	ext4_ext_insert_index	1015	error-inode	ix > EXT_MAX_INDEX!	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_insert_index:1016	fs/ext4/extents.c	ext4_ext_insert_index	1016	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/extents.c:ext4_ext_insert_index:1033	fs/ext4/extents.c	ext4_ext_insert_index	1033	error-inode	ix > EXT_LAST_INDEX!	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_insert_index:1034	fs/ext4/extents.c	ext4_ext_insert_index	1034	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/extents.c:ext4_ext_split:1079	fs/ext4/extents.c	ext4_ext_split	1079	error-inode	p_ext > EXT_MAX_EXTENT!	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_split:1080	fs/ext4/extents.c	ext4_ext_split	1080	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/extents.c:ext4_ext_split:1123	fs/ext4/extents.c	ext4_ext_split	1123	error-inode	newblock == 0!	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_split:1124	fs/ext4/extents.c	ext4_ext_split	1124	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/extents.c:ext4_ext_split:1149	fs/ext4/extents.c	ext4_ext_split	1149	error-inode	eh_entries %d != eh_max %d!	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_split:1152	fs/ext4/extents.c	ext4_ext_split	1152	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/extents.c:ext4_ext_split:1194	fs/ext4/extents.c	ext4_ext_split	1194	error-inode	k %d < 0!	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_split:1195	fs/ext4/extents.c	ext4_ext_split	1195	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/extents.c:ext4_ext_split:1234	fs/ext4/extents.c	ext4_ext_split	1234	error-inode	EXT_MAX_INDEX != EXT_LAST_INDEX ee_block %d!	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_split:1237	fs/ext4/extents.c	ext4_ext_split	1237	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/extents.c:ext4_ext_search_left:1476	fs/ext4/extents.c	ext4_ext_search_left	1476	error-inode	path == NULL *logical %d!	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_search_left:1477	fs/ext4/extents.c	ext4_ext_search_left	1477	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/extents.c:ext4_ext_search_left:1493	fs/ext4/extents.c	ext4_ext_search_left	1493	error-inode	EXT_FIRST_EXTENT != ex *logical %d ee_block %d!	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_search_left:1496	fs/ext4/extents.c	ext4_ext_search_left	1496	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/extents.c:ext4_ext_search_left:1501	fs/ext4/extents.c	ext4_ext_search_left	1501	error-inode	ix (%d) != EXT_FIRST_INDEX (%d) (depth %d)!	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_search_left:1506	fs/ext4/extents.c	ext4_ext_search_left	1506	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/extents.c:ext4_ext_search_left:1513	fs/ext4/extents.c	ext4_ext_search_left	1513	error-inode	logical %d < ee_block %d + ee_len %d!	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_search_left:1516	fs/ext4/extents.c	ext4_ext_search_left	1516	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/extents.c:ext4_ext_search_right:1544	fs/ext4/extents.c	ext4_ext_search_right	1544	error-inode	path == NULL *logical %d!	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_search_right:1545	fs/ext4/extents.c	ext4_ext_search_right	1545	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/extents.c:ext4_ext_search_right:1561	fs/ext4/extents.c	ext4_ext_search_right	1561	error-inode	first_extent(path[%d].p_hdr) != ex	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_search_right:1564	fs/ext4/extents.c	ext4_ext_search_right	1564	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/extents.c:ext4_ext_search_right:1569	fs/ext4/extents.c	ext4_ext_search_right	1569	error-inode	ix != EXT_FIRST_INDEX *logical %d!	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_search_right:1572	fs/ext4/extents.c	ext4_ext_search_right	1572	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/extents.c:ext4_ext_search_right:1579	fs/ext4/extents.c	ext4_ext_search_right	1579	error-inode	logical %d < ee_block %d + ee_len %d!	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_search_right:1582	fs/ext4/extents.c	ext4_ext_search_right	1582	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/extents.c:ext4_ext_correct_indexes:1716	fs/ext4/extents.c	ext4_ext_correct_indexes	1716	error-inode	ex %p == NULL or eh %p == NULL	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_correct_indexes:1718	fs/ext4/extents.c	ext4_ext_correct_indexes	1718	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/extents.c:ext4_ext_correct_indexes:1740	fs/ext4/extents.c	ext4_ext_correct_indexes	1740	error-inode	path[%d].p_idx %p > EXT_LAST_INDEX %p	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_correct_indexes:1744	fs/ext4/extents.c	ext4_ext_correct_indexes	1744	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/extents.c:ext4_ext_correct_indexes:1759	fs/ext4/extents.c	ext4_ext_correct_indexes	1759	error-inode	path[%d].p_idx %p > EXT_LAST_INDEX %p	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_correct_indexes:1763	fs/ext4/extents.c	ext4_ext_correct_indexes	1763	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/extents.c:ext4_ext_try_to_merge_right:1856	fs/ext4/extents.c	ext4_ext_try_to_merge_right	1856	error-inode	eh->eh_entries = 0!	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_insert_extent:2009	fs/ext4/extents.c	ext4_ext_insert_extent	2009	error-inode	ext4_ext_get_actual_len(newext) == 0	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_insert_extent:2010	fs/ext4/extents.c	ext4_ext_insert_extent	2010	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/extents.c:ext4_ext_insert_extent:2017	fs/ext4/extents.c	ext4_ext_insert_extent	2017	error-inode	path[%d].p_hdr == NULL	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_insert_extent:2018	fs/ext4/extents.c	ext4_ext_insert_extent	2018	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/extents.c:ext4_ext_rm_idx:2323	fs/ext4/extents.c	ext4_ext_rm_idx	2323	error-inode	path[%d].p_hdr->eh_entries == 0	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_rm_idx:2324	fs/ext4/extents.c	ext4_ext_rm_idx	2324	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/extents.c:ext4_remove_blocks:2500	fs/ext4/extents.c	ext4_remove_blocks	2500	error-call	strange request: removal(2) %u-%u from %u:%u	ext4_error		
+fs/ext4/extents.c:ext4_ext_rm_leaf:2645	fs/ext4/extents.c	ext4_ext_rm_leaf	2645	error-inode	path[%d].p_hdr == NULL	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_rm_leaf:2646	fs/ext4/extents.c	ext4_ext_rm_leaf	2646	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/extents.c:ext4_ext_rm_leaf:2694	fs/ext4/extents.c	ext4_ext_rm_leaf	2694	error-inode	can not handle truncate %u:%u on extent %u:%u	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_rm_leaf:2699	fs/ext4/extents.c	ext4_ext_rm_leaf	2699	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/extents.c:ext4_ext_remove_space:2895	fs/ext4/extents.c	ext4_ext_remove_space	2895	error-inode	path[%d].p_hdr == NULL	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_remove_space:2898	fs/ext4/extents.c	ext4_ext_remove_space	2898	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/extents.c:ext4_ext_remove_space:2978	fs/ext4/extents.c	ext4_ext_remove_space	2978	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/extents.c:ext4_ext_remove_space:3033	fs/ext4/extents.c	ext4_ext_remove_space	3033	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/extents.c:ext4_split_extent_at:3279	fs/ext4/extents.c	ext4_split_extent_at	3279	error-inode	Failed split extent on %u, err %pe	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_split_extent_at:3287	fs/ext4/extents.c	ext4_split_extent_at	3287	error-inode	bad extent address lblock: %lu, depth: %d pblock %llu	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_split_extent_at:3290	fs/ext4/extents.c	ext4_split_extent_at	3290	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/extents.c:ext4_split_extent:3460	fs/ext4/extents.c	ext4_split_extent	3460	error-inode	unexpected hole at %lu	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_split_extent:3463	fs/ext4/extents.c	ext4_split_extent	3463	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/extents.c:ext4_ext_handle_unwritten_extents:4068	fs/ext4/extents.c	ext4_ext_handle_unwritten_extents	4068	error-inode	unexpected allocated == 0, m_len = %u	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_handle_unwritten_extents:4070	fs/ext4/extents.c	ext4_ext_handle_unwritten_extents	4070	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/extents.c:ext4_ext_map_blocks:4308	fs/ext4/extents.c	ext4_ext_map_blocks	4308	error-inode	bad extent address lblock: %lu, depth: %d pblock %lld	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_map_blocks:4312	fs/ext4/extents.c	ext4_ext_map_blocks	4312	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/extents.c:ext4_convert_unwritten_extents_atomic:5109	fs/ext4/extents.c	ext4_convert_unwritten_extents_atomic	5109	warning	inode #%llu: block %u: len %u: returned %d or %d	ext4_warning		n
+fs/ext4/extents.c:ext4_convert_unwritten_extents:5170	fs/ext4/extents.c	ext4_convert_unwritten_extents	5170	warning	inode #%llu: block %u: len %u: ext4_map_blocks returned %d	ext4_warning		n
+fs/ext4/extents.c:ext4_ext_shift_path_extents:5410	fs/ext4/extents.c	ext4_ext_shift_path_extents	5410	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/extents.c:ext4_ext_shift_extents:5579	fs/ext4/extents.c	ext4_ext_shift_extents	5579	error-inode	unexpected hole at %lu	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_ext_shift_extents:5581	fs/ext4/extents.c	ext4_ext_shift_extents	5581	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/extents.c:ext4_clu_mapped:6090	fs/ext4/extents.c	ext4_clu_mapped	6090	error-inode	bad extent address - lblock: %lu, depth: %d, pblock: %lld	EXT4_ERROR_INODE		
+fs/ext4/extents.c:ext4_clu_mapped:6094	fs/ext4/extents.c	ext4_clu_mapped	6094	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/extents.c:ext4_ext_replay_update_ex:6151	fs/ext4/extents.c	ext4_ext_replay_update_ex	6151	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/extents_status.c:ext4_es_cache_extent:1079	fs/ext4/extents_status.c	ext4_es_cache_extent	1079	warning	ES cache extent failed: add [%d,%d,%llu,0x%x] conflict with existing [%d,%d,%llu,0x%x]\n	ext4_warning_inode		n
+fs/ext4/extents_status.c:es_reclaim_extents:1961	fs/ext4/extents_status.c	es_reclaim_extents	1961	warning	forced shrink of precached extents	ext4_warning		n
+fs/ext4/fast_commit.c:ext4_fc_replay_inode:1996	fs/ext4/fast_commit.c	ext4_fc_replay_inode	1996	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/fast_commit.c:ext4_fc_replay_scan:2481	fs/ext4/fast_commit.c	ext4_fc_replay_scan	2481	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/fast_commit.c:ext4_fc_replay_scan:2534	fs/ext4/fast_commit.c	ext4_fc_replay_scan	2534	efsbadcrc		EFSBADCRC	other	
+fs/ext4/fsmap.c:ext4_getfsmap_find_fixed_metadata:483	fs/ext4/fsmap.c	ext4_getfsmap_find_fixed_metadata	483	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/hash.c:__ext4fs_dirhash:290	fs/ext4/hash.c	__ext4fs_dirhash	290	warning	Siphash requires key	ext4_warning_inode		n
+fs/ext4/hash.c:__ext4fs_dirhash:301	fs/ext4/hash.c	__ext4fs_dirhash	301	warning	invalid/unsupported hash tree version %u	ext4_warning		y
+fs/ext4/ialloc.c:ext4_validate_inode_bitmap:97	fs/ext4/ialloc.c	ext4_validate_inode_bitmap	97	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/ialloc.c:ext4_validate_inode_bitmap:106	fs/ext4/ialloc.c	ext4_validate_inode_bitmap	106	error-call	Corrupt inode bitmap - block_group = %u, inode_bitmap = %llu	ext4_error		
+fs/ext4/ialloc.c:ext4_validate_inode_bitmap:108	fs/ext4/ialloc.c	ext4_validate_inode_bitmap	108	bitmap-corrupted		ext4_mark_group_bitmap_corrupted		
+fs/ext4/ialloc.c:ext4_validate_inode_bitmap:110	fs/ext4/ialloc.c	ext4_validate_inode_bitmap	110	efsbadcrc		EFSBADCRC	return	
+fs/ext4/ialloc.c:ext4_read_inode_bitmap:135	fs/ext4/ialloc.c	ext4_read_inode_bitmap	135	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/ialloc.c:ext4_read_inode_bitmap:140	fs/ext4/ialloc.c	ext4_read_inode_bitmap	140	error-call	Invalid inode bitmap blk %llu in block_group %u	ext4_error		
+fs/ext4/ialloc.c:ext4_read_inode_bitmap:142	fs/ext4/ialloc.c	ext4_read_inode_bitmap	142	bitmap-corrupted		ext4_mark_group_bitmap_corrupted		
+fs/ext4/ialloc.c:ext4_read_inode_bitmap:144	fs/ext4/ialloc.c	ext4_read_inode_bitmap	144	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/ialloc.c:ext4_read_inode_bitmap:148	fs/ext4/ialloc.c	ext4_read_inode_bitmap	148	warning	Cannot read inode bitmap - block_group = %u, inode_bitmap = %llu	ext4_warning		n
+fs/ext4/ialloc.c:ext4_read_inode_bitmap:168	fs/ext4/ialloc.c	ext4_read_inode_bitmap	168	error-call	Inode bitmap for bg 0 marked uninitialized	ext4_error		
+fs/ext4/ialloc.c:ext4_read_inode_bitmap:170	fs/ext4/ialloc.c	ext4_read_inode_bitmap	170	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/ialloc.c:ext4_read_inode_bitmap:203	fs/ext4/ialloc.c	ext4_read_inode_bitmap	203	error-call	Cannot read inode bitmap - block_group = %u, inode_bitmap = %llu	ext4_error_err		
+fs/ext4/ialloc.c:ext4_read_inode_bitmap:206	fs/ext4/ialloc.c	ext4_read_inode_bitmap	206	bitmap-corrupted		ext4_mark_group_bitmap_corrupted		
+fs/ext4/ialloc.c:ext4_free_inode:284	fs/ext4/ialloc.c	ext4_free_inode	284	error-call	reserved or nonexistent inode %lu	ext4_error		
+fs/ext4/ialloc.c:ext4_free_inode:299	fs/ext4/ialloc.c	ext4_free_inode	299	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/ialloc.c:ext4_free_inode:356	fs/ext4/ialloc.c	ext4_free_inode	356	error-call	bit already cleared for inode %lu	ext4_error		
+fs/ext4/ialloc.c:ext4_free_inode:357	fs/ext4/ialloc.c	ext4_free_inode	357	bitmap-corrupted		ext4_mark_group_bitmap_corrupted		
+fs/ext4/ialloc.c:ext4_mark_inode_used:771	fs/ext4/ialloc.c	ext4_mark_inode_used	771	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/ialloc.c:__ext4_new_inode:1082	fs/ext4/ialloc.c	__ext4_new_inode	1082	error-call	reserved inode found cleared - inode=%lu	ext4_error		
+fs/ext4/ialloc.c:__ext4_new_inode:1084	fs/ext4/ialloc.c	__ext4_new_inode	1084	bitmap-corrupted		ext4_mark_group_bitmap_corrupted		
+fs/ext4/ialloc.c:__ext4_new_inode:1198	fs/ext4/ialloc.c	__ext4_new_inode	1198	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/ialloc.c:__ext4_new_inode:1288	fs/ext4/ialloc.c	__ext4_new_inode	1288	error-call	failed to insert inode %llu: doubly allocated?	ext4_error		
+fs/ext4/ialloc.c:__ext4_new_inode:1290	fs/ext4/ialloc.c	__ext4_new_inode	1290	bitmap-corrupted		ext4_mark_group_bitmap_corrupted		
+fs/ext4/ialloc.c:ext4_orphan_get:1385	fs/ext4/ialloc.c	ext4_orphan_get	1385	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/ialloc.c:ext4_orphan_get:1406	fs/ext4/ialloc.c	ext4_orphan_get	1406	error-call	couldn't read orphan inode %lu (err %d)	ext4_error_err		
+fs/ext4/ialloc.c:ext4_orphan_get:1429	fs/ext4/ialloc.c	ext4_orphan_get	1429	error-call	bad orphan inode %lu	ext4_error		
+fs/ext4/ialloc.c:ext4_init_inode_table:1565	fs/ext4/ialloc.c	ext4_init_inode_table	1565	error-call	Something is wrong with group %u: used itable blocks: %d; itable unused count: %u	ext4_error		
+fs/ext4/ialloc.c:ext4_init_inode_table:1581	fs/ext4/ialloc.c	ext4_init_inode_table	1581	error-call	Something is wrong with group %u: itable unused count: %u; itables initialized count: %ld	ext4_error		
+fs/ext4/indirect.c:ext4_block_to_path:105	fs/ext4/indirect.c	ext4_block_to_path	105	warning	block %lu > max in inode %llu	ext4_warning		n
+fs/ext4/indirect.c:ext4_get_branch:163	fs/ext4/indirect.c	ext4_get_branch	163	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/indirect.c:ext4_ind_map_blocks:603	fs/ext4/indirect.c	ext4_ind_map_blocks	603	error-inode	Can't allocate blocks for non-extent mapped inodes with bigalloc	EXT4_ERROR_INODE		
+fs/ext4/indirect.c:ext4_ind_map_blocks:605	fs/ext4/indirect.c	ext4_ind_map_blocks	605	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/indirect.c:ext4_clear_blocks:874	fs/ext4/indirect.c	ext4_clear_blocks	874	error-inode	attempt to clear invalid blocks %llu len %lu	EXT4_ERROR_INODE		
+fs/ext4/indirect.c:ext4_free_data:980	fs/ext4/indirect.c	ext4_free_data	980	error-inode	circular indirect block detected at block %llu	EXT4_ERROR_INODE		
+fs/ext4/indirect.c:ext4_free_branches:1020	fs/ext4/indirect.c	ext4_free_branches	1020	error-inode	invalid indirect mapped block %lu (level %d)	EXT4_ERROR_INODE		
+fs/ext4/indirect.c:ext4_free_branches:1035	fs/ext4/indirect.c	ext4_free_branches	1035	error-inode	Read failure	ext4_error_inode_block		
+fs/ext4/inline.c:get_max_inline_xattr_value_size:72	fs/ext4/inline.c	get_max_inline_xattr_value_size	72	error-inode	corrupt xattr in inline inode	EXT4_ERROR_INODE		
+fs/ext4/inline.c:ext4_get_max_inline_size:120	fs/ext4/inline.c	ext4_get_max_inline_size	120	error-inode	can't get inode location %llu	ext4_error_inode_err		
+fs/ext4/inline.c:ext4_find_inline_data_nolock:167	fs/ext4/inline.c	ext4_find_inline_data_nolock	167	error-inode	inline data xattr refers to an external xattr inode	EXT4_ERROR_INODE		
+fs/ext4/inline.c:ext4_find_inline_data_nolock:169	fs/ext4/inline.c	ext4_find_inline_data_nolock	169	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/inline.c:ext4_create_inline_data:306	fs/ext4/inline.c	ext4_create_inline_data	306	error-inode	unexpected inline data xattr	EXT4_ERROR_INODE		
+fs/ext4/inline.c:ext4_create_inline_data:307	fs/ext4/inline.c	ext4_create_inline_data	307	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/inline.c:ext4_update_inline_data:361	fs/ext4/inline.c	ext4_update_inline_data	361	error-inode	missing inline data xattr	EXT4_ERROR_INODE		
+fs/ext4/inline.c:ext4_update_inline_data:362	fs/ext4/inline.c	ext4_update_inline_data	362	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/inline.c:ext4_read_inline_folio:514	fs/ext4/inline.c	ext4_read_inline_folio	514	warning	inode %llu doesn't have inline data.	ext4_warning		n
+fs/ext4/inline.c:ext4_read_inline_folio:526	fs/ext4/inline.c	ext4_read_inline_folio	526	error-inode	inline size %zu exceeds PAGE_SIZE	ext4_error_inode		
+fs/ext4/inline.c:ext4_read_inline_folio:528	fs/ext4/inline.c	ext4_read_inline_folio	528	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/inline.c:empty_inline_dir:1768	fs/ext4/inline.c	empty_inline_dir	1768	error-inode	error %d getting inode %llu block	EXT4_ERROR_INODE_ERR		
+fs/ext4/inline.c:empty_inline_dir:1783	fs/ext4/inline.c	empty_inline_dir	1783	warning	bad inline directory (dir #%llu) - no `..'	ext4_warning		y
+fs/ext4/inline.c:empty_inline_dir:1797	fs/ext4/inline.c	empty_inline_dir	1797	warning	bad inline directory (dir #%llu) - inode %u, rec_len %u, name_len %dinline size %d	ext4_warning		y
+fs/ext4/inline.c:ext4_inline_data_truncate:1917	fs/ext4/inline.c	ext4_inline_data_truncate	1917	error-inode	missing inline data xattr	EXT4_ERROR_INODE		
+fs/ext4/inline.c:ext4_inline_data_truncate:1919	fs/ext4/inline.c	ext4_inline_data_truncate	1919	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/inode.c:ext4_evict_inode:196	fs/ext4/inode.c	ext4_evict_inode	196	warning	data will be lost	ext4_warning_inode		n
+fs/ext4/inode.c:ext4_evict_inode:271	fs/ext4/inode.c	ext4_evict_inode	271	warning	couldn't mark inode dirty (err %d)	ext4_warning		n
+fs/ext4/inode.c:ext4_evict_inode:278	fs/ext4/inode.c	ext4_evict_inode	278	error-call	couldn't truncate inode %llu (err %d)	ext4_error_err		
+fs/ext4/inode.c:ext4_evict_inode:288	fs/ext4/inode.c	ext4_evict_inode	288	warning	xattr delete (err %d)	ext4_warning		n
+fs/ext4/inode.c:ext4_da_update_reserve_space:356	fs/ext4/inode.c	ext4_da_update_reserve_space	356	warning	%s: ino %llu, used %d with only %d reserved data blocks	ext4_warning		n
+fs/ext4/inode.c:__check_block_validity:402	fs/ext4/inode.c	__check_block_validity	402	error-inode	lblock %lu mapped to illegal pblock %llu (length %d)	ext4_error_inode		
+fs/ext4/inode.c:__check_block_validity:406	fs/ext4/inode.c	__check_block_validity	406	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/inode.c:ext4_map_query_blocks_next_in_leaf:530	fs/ext4/inode.c	ext4_map_query_blocks_next_in_leaf	530	warning	ES len assertion failed for inode %llu: retval %d != map->m_len %d	ext4_warning		n
+fs/ext4/inode.c:ext4_map_query_blocks:578	fs/ext4/inode.c	ext4_map_query_blocks	578	warning	ES len assertion failed for inode %llu: retval %d != map->m_len %d	ext4_warning		n
+fs/ext4/inode.c:ext4_map_create_blocks:646	fs/ext4/inode.c	ext4_map_create_blocks	646	warning	ES len assertion failed for inode %llu: retval %d != map->m_len %d	ext4_warning		n
+fs/ext4/inode.c:ext4_map_blocks:725	fs/ext4/inode.c	ext4_map_blocks	725	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/inode.c:ext4_da_release_space:1662	fs/ext4/inode.c	ext4_da_release_space	1662	warning	ext4_da_release_space: ino %llu, to_free %d with only %d reserved data blocks	ext4_warning		n
+fs/ext4/inode.c:mpage_map_and_submit_extent:2539	fs/ext4/inode.c	mpage_map_and_submit_extent	2539	error-call	Failed to mark inode %llu dirty	ext4_error_err		
+fs/ext4/inode.c:mpage_prepare_extent_to_map:2708	fs/ext4/inode.c	mpage_prepare_extent_to_map	2708	warning	page %lu does not have buffers attached	ext4_warning_inode		n
+fs/ext4/inode.c:ext4_map_blocks_atomic_write_slow:3554	fs/ext4/inode.c	ext4_map_blocks_atomic_write_slow	3554	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/inode.c:ext4_map_blocks_atomic_write_slow:3555	fs/ext4/inode.c	ext4_map_blocks_atomic_write_slow	3555	warning	ext4_map_blocks() couldn't allocate blocks m_flags: 0x%x, ret:%d	ext4_warning_inode		n
+fs/ext4/inode.c:ext4_map_blocks_atomic_write_slow:3566	fs/ext4/inode.c	ext4_map_blocks_atomic_write_slow	3566	warning	Non-contiguous allocation detected: expected %llu, got %llu, or ext4_map_blocks() returned out of space ret: %d	ext4_warning_inode		n
+fs/ext4/inode.c:ext4_map_blocks_atomic_write_slow:3570	fs/ext4/inode.c	ext4_map_blocks_atomic_write_slow	3570	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/inode.c:ext4_map_blocks_atomic_write_slow:3594	fs/ext4/inode.c	ext4_map_blocks_atomic_write_slow	3594	warning	allocation failed for atomic write request m_lblk:%u, m_len:%u, ret:%d\n	ext4_warning_inode		n
+fs/ext4/inode.c:ext4_inode_blocks_set:4763	fs/ext4/inode.c	ext4_inode_blocks_set	4763	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/inode.c:ext4_fill_raw_inode:4868	fs/ext4/inode.c	ext4_fill_raw_inode	4868	efscorrupted		EFSCORRUPTED	other	
+fs/ext4/inode.c:__ext4_get_inode_loc:4897	fs/ext4/inode.c	__ext4_get_inode_loc	4897	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/inode.c:__ext4_get_inode_loc:4915	fs/ext4/inode.c	__ext4_get_inode_loc	4915	error-call	Invalid inode table block %llu in block_group %u	ext4_error		
+fs/ext4/inode.c:__ext4_get_inode_loc:4917	fs/ext4/inode.c	__ext4_get_inode_loc	4917	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/inode.c:__ext4_get_inode_loc_noinmem:5038	fs/ext4/inode.c	__ext4_get_inode_loc_noinmem	5038	error-inode	unable to read itable block	ext4_error_inode_block		
+fs/ext4/inode.c:ext4_get_inode_loc:5053	fs/ext4/inode.c	ext4_get_inode_loc	5053	error-inode	unable to read itable block	ext4_error_inode_block		
+fs/ext4/inode.c:ext4_get_inode_loc_noio:5076	fs/ext4/inode.c	ext4_get_inode_loc_noio	5076	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/inode.c:ext4_get_inode_loc_noio:5091	fs/ext4/inode.c	ext4_get_inode_loc_noio	5091	error-call	Invalid inode table block %llu in block_group %u	ext4_error		
+fs/ext4/inode.c:ext4_get_inode_loc_noio:5094	fs/ext4/inode.c	ext4_get_inode_loc_noio	5094	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/inode.c:check_igot_inode:5280	fs/ext4/inode.c	check_igot_inode	5280	error-inode	%s	ext4_error_inode		
+fs/ext4/inode.c:check_igot_inode:5281	fs/ext4/inode.c	check_igot_inode	5281	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/inode.c:__ext4_iget:5339	fs/ext4/inode.c	__ext4_iget	5339	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/inode.c:__ext4_iget:5342	fs/ext4/inode.c	__ext4_iget	5342	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/inode.c:__ext4_iget:5391	fs/ext4/inode.c	__ext4_iget	5391	error-inode	iget: bad extra_isize %u (inode size %u)	ext4_error_inode		
+fs/ext4/inode.c:__ext4_iget:5396	fs/ext4/inode.c	__ext4_iget	5396	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/inode.c:__ext4_iget:5416	fs/ext4/inode.c	__ext4_iget	5416	error-inode	iget: checksum invalid	ext4_error_inode_err		
+fs/ext4/inode.c:__ext4_iget:5417	fs/ext4/inode.c	__ext4_iget	5417	efsbadcrc		EFSBADCRC	arg	
+fs/ext4/inode.c:__ext4_iget:5418	fs/ext4/inode.c	__ext4_iget	5418	efsbadcrc		EFSBADCRC	assign	
+fs/ext4/inode.c:__ext4_iget:5455	fs/ext4/inode.c	__ext4_iget	5455	error-inode	iget: special inode unallocated	ext4_error_inode		
+fs/ext4/inode.c:__ext4_iget:5457	fs/ext4/inode.c	__ext4_iget	5457	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/inode.c:__ext4_iget:5474	fs/ext4/inode.c	__ext4_iget	5474	error-inode	inode has both inline data and extents flags	ext4_error_inode		
+fs/ext4/inode.c:__ext4_iget:5476	fs/ext4/inode.c	__ext4_iget	5476	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/inode.c:__ext4_iget:5487	fs/ext4/inode.c	__ext4_iget	5487	error-inode	iget: bad i_size value: %lld	ext4_error_inode		
+fs/ext4/inode.c:__ext4_iget:5489	fs/ext4/inode.c	__ext4_iget	5489	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/inode.c:__ext4_iget:5500	fs/ext4/inode.c	__ext4_iget	5500	error-inode	iget: Dir with htree data on filesystem without dir_index feature.	ext4_error_inode		
+fs/ext4/inode.c:__ext4_iget:5502	fs/ext4/inode.c	__ext4_iget	5502	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/inode.c:__ext4_iget:5578	fs/ext4/inode.c	__ext4_iget	5578	error-inode	iget: bad extended attribute block %llu	ext4_error_inode		
+fs/ext4/inode.c:__ext4_iget:5581	fs/ext4/inode.c	__ext4_iget	5581	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/inode.c:__ext4_iget:5608	fs/ext4/inode.c	__ext4_iget	5608	error-inode	iget: immutable or append flags not allowed on symlinks	ext4_error_inode		
+fs/ext4/inode.c:__ext4_iget:5611	fs/ext4/inode.c	__ext4_iget	5611	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/inode.c:__ext4_iget:5628	fs/ext4/inode.c	__ext4_iget	5628	error-inode	invalid orphan symlink nlink %d	ext4_error_inode		
+fs/ext4/inode.c:__ext4_iget:5631	fs/ext4/inode.c	__ext4_iget	5631	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/inode.c:__ext4_iget:5639	fs/ext4/inode.c	__ext4_iget	5639	error-inode	invalid fast symlink length %llu	ext4_error_inode		
+fs/ext4/inode.c:__ext4_iget:5642	fs/ext4/inode.c	__ext4_iget	5642	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/inode.c:__ext4_iget:5663	fs/ext4/inode.c	__ext4_iget	5663	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/inode.c:__ext4_iget:5664	fs/ext4/inode.c	__ext4_iget	5664	error-inode	iget: bogus i_mode (%o)	ext4_error_inode		
+fs/ext4/inode.c:__ext4_iget:5669	fs/ext4/inode.c	__ext4_iget	5669	error-inode	casefold flag without casefold feature	ext4_error_inode		
+fs/ext4/inode.c:__ext4_iget:5671	fs/ext4/inode.c	__ext4_iget	5671	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/inode.c:ext4_do_update_inode:5801	fs/ext4/inode.c	ext4_do_update_inode	5801	error-inode	corrupted inode contents	EXT4_ERROR_INODE		
+fs/ext4/inode.c:ext4_sync_inode_metadata:5915	fs/ext4/inode.c	ext4_sync_inode_metadata	5915	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/inode.c:ext4_sync_inode_metadata:5928	fs/ext4/inode.c	ext4_sync_inode_metadata	5928	error-inode	IO error syncing inode	ext4_error_inode_block		
+fs/ext4/inode.c:__ext4_expand_extra_isize:6540	fs/ext4/inode.c	__ext4_expand_extra_isize	6540	error-inode	bad extra_isize %u (inode size %u)	EXT4_ERROR_INODE		
+fs/ext4/inode.c:__ext4_expand_extra_isize:6543	fs/ext4/inode.c	__ext4_expand_extra_isize	6543	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/inode.c:__ext4_mark_inode_dirty:6710	fs/ext4/inode.c	__ext4_mark_inode_dirty	6710	error-inode	mark_inode_dirty error	ext4_error_inode_err		
+fs/ext4/ioctl.c:ext4_update_superblocks_fn:247	fs/ext4/ioctl.c	ext4_update_superblocks_fn	247	efsbadcrc		EFSBADCRC	compare	
+fs/ext4/ioctl.c:swap_inode_boot_loader:479	fs/ext4/ioctl.c	swap_inode_boot_loader	479	warning	couldn't mark inode #%llu dirty (err %d)	ext4_warning		n
+fs/ext4/ioctl.c:swap_inode_boot_loader:495	fs/ext4/ioctl.c	swap_inode_boot_loader	495	warning	couldn't mark inode #%llu dirty (err %d)	ext4_warning		n
+fs/ext4/ioctl.c:ext4_force_shutdown:843	fs/ext4/ioctl.c	ext4_force_shutdown	843	jbd2-abort		jbd2_journal_abort	- ESHUTDOWN	
+fs/ext4/ioctl.c:ext4_force_shutdown:848	fs/ext4/ioctl.c	ext4_force_shutdown	848	jbd2-abort		jbd2_journal_abort	- ESHUTDOWN	
+fs/ext4/ioctl.c:__ext4_ioctl:1563	fs/ext4/ioctl.c	__ext4_ioctl	1563	warning	Setting inode version is not supported with metadata_csum enabled.	ext4_warning		y
+fs/ext4/mballoc.c:ext4_mb_generate_buddy:1314	fs/ext4/mballoc.c	ext4_mb_generate_buddy	1314	grp-locked-error	block bitmap and bg descriptor inconsistent: %u vs %u free clusters	ext4_grp_locked_error		
+fs/ext4/mballoc.c:ext4_mb_generate_buddy:1323	fs/ext4/mballoc.c	ext4_mb_generate_buddy	1323	bitmap-corrupted		ext4_mark_group_bitmap_corrupted		
+fs/ext4/mballoc.c:ext4_mb_init_cache:1480	fs/ext4/mballoc.c	ext4_mb_init_cache	1480	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/mballoc.c:ext4_mb_init_group:1617	fs/ext4/mballoc.c	ext4_mb_init_group	1617	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/mballoc.c:ext4_mb_load_buddy_gfp:1691	fs/ext4/mballoc.c	ext4_mb_load_buddy_gfp	1691	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/mballoc.c:mb_free_blocks:2044	fs/ext4/mballoc.c	mb_free_blocks	2044	bitmap-corrupted		ext4_mark_group_bitmap_corrupted		
+fs/ext4/mballoc.c:mb_free_blocks:2046	fs/ext4/mballoc.c	mb_free_blocks	2046	grp-locked-error	freeing already freed block (bit %u); block bitmap corrupt.	ext4_grp_locked_error		
+fs/ext4/mballoc.c:mb_find_extent:2135	fs/ext4/mballoc.c	mb_find_extent	2135	grp-locked-error	corruption or bug in mb_find_extent block=%d, order=%d needed=%d ex=%u/%d/%d@%u	ext4_grp_locked_error		
+fs/ext4/mballoc.c:ext4_mb_find_by_goal:2441	fs/ext4/mballoc.c	ext4_mb_find_by_goal	2441	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/mballoc.c:ext4_mb_simple_scan_group:2525	fs/ext4/mballoc.c	ext4_mb_simple_scan_group	2525	bitmap-corrupted		ext4_mark_group_bitmap_corrupted		
+fs/ext4/mballoc.c:ext4_mb_simple_scan_group:2528	fs/ext4/mballoc.c	ext4_mb_simple_scan_group	2528	grp-locked-error	%d free clusters of order %d. But found 0	ext4_grp_locked_error		
+fs/ext4/mballoc.c:ext4_mb_complex_scan_group:2581	fs/ext4/mballoc.c	ext4_mb_complex_scan_group	2581	bitmap-corrupted		ext4_mark_group_bitmap_corrupted		
+fs/ext4/mballoc.c:ext4_mb_complex_scan_group:2583	fs/ext4/mballoc.c	ext4_mb_complex_scan_group	2583	grp-locked-error	%d free clusters as per group info. But bitmap says 0	ext4_grp_locked_error		
+fs/ext4/mballoc.c:ext4_mb_complex_scan_group:2612	fs/ext4/mballoc.c	ext4_mb_complex_scan_group	2612	bitmap-corrupted		ext4_mark_group_bitmap_corrupted		
+fs/ext4/mballoc.c:ext4_mb_complex_scan_group:2614	fs/ext4/mballoc.c	ext4_mb_complex_scan_group	2614	grp-locked-error	%d free clusters as per group info. But got %d blocks	ext4_grp_locked_error		
+fs/ext4/mballoc.c:ext4_mb_good_group_nolock:2788	fs/ext4/mballoc.c	ext4_mb_good_group_nolock	2788	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/mballoc.c:ext4_mb_mark_diskspace_used:4222	fs/ext4/mballoc.c	ext4_mb_mark_diskspace_used	4222	error-call	Allocating blocks %llu-%llu which overlap fs metadata	ext4_error		
+fs/ext4/mballoc.c:ext4_mb_mark_diskspace_used:4234	fs/ext4/mballoc.c	ext4_mb_mark_diskspace_used	4234	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/mballoc.c:ext4_mb_mark_bb:4284	fs/ext4/mballoc.c	ext4_mb_mark_bb	4284	error-call	Marking blocks in system zone - Block = %llu, len = %u	ext4_error		
+fs/ext4/mballoc.c:ext4_mb_mark_pa_deleted:5126	fs/ext4/mballoc.c	ext4_mb_mark_pa_deleted	5126	warning	deleted pa, type:%d, pblk:%llu, lblk:%u, len:%d\n	ext4_warning		n
+fs/ext4/mballoc.c:ext4_mb_release_inode_pa:5459	fs/ext4/mballoc.c	ext4_mb_release_inode_pa	5459	grp-locked-error	free %u, pa_free %u	ext4_grp_locked_error		
+fs/ext4/mballoc.c:ext4_mb_release_group_pa:5481	fs/ext4/mballoc.c	ext4_mb_release_group_pa	5481	warning	bad group: expected %u, group %u, pa_start %llu	ext4_warning		y
+fs/ext4/mballoc.c:ext4_mb_discard_group_preallocations:5521	fs/ext4/mballoc.c	ext4_mb_discard_group_preallocations	5521	error-call	Error %d reading block bitmap for %u	ext4_error_err		
+fs/ext4/mballoc.c:ext4_mb_discard_group_preallocations:5529	fs/ext4/mballoc.c	ext4_mb_discard_group_preallocations	5529	warning	Error %d loading buddy information for %u	ext4_warning		n
+fs/ext4/mballoc.c:ext4_discard_preallocations:5689	fs/ext4/mballoc.c	ext4_discard_preallocations	5689	error-call	Error %d loading buddy information for %u	ext4_error_err		
+fs/ext4/mballoc.c:ext4_discard_preallocations:5697	fs/ext4/mballoc.c	ext4_discard_preallocations	5697	error-call	Error %d reading block bitmap for %u	ext4_error_err		
+fs/ext4/mballoc.c:ext4_mb_discard_lg_preallocations:5995	fs/ext4/mballoc.c	ext4_mb_discard_lg_preallocations	5995	error-call	Error %d loading buddy information for %u	ext4_error_err		
+fs/ext4/mballoc.c:ext4_mb_free_metadata:6472	fs/ext4/mballoc.c	ext4_mb_free_metadata	6472	grp-locked-error	Block already on to-be-freed list	ext4_grp_locked_error		
+fs/ext4/mballoc.c:ext4_mb_clear_bb:6551	fs/ext4/mballoc.c	ext4_mb_clear_bb	6551	error-call	Freeing blocks in system zone - Block = %llu, count = %lu	ext4_error		
+fs/ext4/mballoc.c:ext4_mb_clear_bb:6588	fs/ext4/mballoc.c	ext4_mb_clear_bb	6588	error-call	Freeing blocks in system zone - Block = %llu, count = %lu	ext4_error		
+fs/ext4/mballoc.c:ext4_free_blocks:6718	fs/ext4/mballoc.c	ext4_free_blocks	6718	error-call	Freeing blocks not in datazone - block = %llu, count = %lu	ext4_error		
+fs/ext4/mballoc.c:ext4_group_add_blocks:6819	fs/ext4/mballoc.c	ext4_group_add_blocks	6819	warning	too many blocks added to group %u	ext4_warning		y
+fs/ext4/mballoc.c:ext4_group_add_blocks:6830	fs/ext4/mballoc.c	ext4_group_add_blocks	6830	error-call	Adding blocks in system zones - Block = %llu, count = %lu	ext4_error		
+fs/ext4/mballoc.c:ext4_group_add_blocks:6844	fs/ext4/mballoc.c	ext4_group_add_blocks	6844	error-call	bit already cleared in group %u	ext4_error		
+fs/ext4/mballoc.c:ext4_trim_all_free:7004	fs/ext4/mballoc.c	ext4_trim_all_free	7004	warning	Error %d loading buddy information for %u	ext4_warning		n
+fs/ext4/mmp.c:read_mmp_block:98	fs/ext4/mmp.c	read_mmp_block	98	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/mmp.c:read_mmp_block:102	fs/ext4/mmp.c	read_mmp_block	102	efsbadcrc		EFSBADCRC	assign	
+fs/ext4/mmp.c:read_mmp_block:109	fs/ext4/mmp.c	read_mmp_block	109	warning	Error %d while reading MMP block %llu	ext4_warning		n
+fs/ext4/mmp.c:__dump_mmp_msg:120	fs/ext4/mmp.c	__dump_mmp_msg	120	warning	%s	__ext4_warning		n
+fs/ext4/mmp.c:__dump_mmp_msg:121	fs/ext4/mmp.c	__dump_mmp_msg	121	warning	MMP failure info: last update time: %llu, last update node: %.*s, last update device: %.*s	__ext4_warning		n
+fs/ext4/mmp.c:kmmpd:162	fs/ext4/mmp.c	kmmpd	162	warning	kmmpd being stopped since MMP feature has been disabled.	ext4_warning		n
+fs/ext4/mmp.c:kmmpd:180	fs/ext4/mmp.c	kmmpd	180	error-call	Error writing to MMP block	ext4_error_err		
+fs/ext4/mmp.c:kmmpd:203	fs/ext4/mmp.c	kmmpd	203	error-call	error reading MMP data: %d	ext4_error_err		
+fs/ext4/mmp.c:kmmpd:217	fs/ext4/mmp.c	kmmpd	217	error-call	abort	ext4_error_err		
+fs/ext4/mmp.c:ext4_multi_mount_protect:287	fs/ext4/mmp.c	ext4_multi_mount_protect	287	warning	Invalid MMP block in superblock	ext4_warning		y
+fs/ext4/mmp.c:ext4_multi_mount_protect:323	fs/ext4/mmp.c	ext4_multi_mount_protect	323	warning	MMP interval %u higher than expected, please wait.\n	ext4_warning		n
+fs/ext4/mmp.c:ext4_multi_mount_protect:327	fs/ext4/mmp.c	ext4_multi_mount_protect	327	warning	MMP startup interrupted, failing mount\n	ext4_warning		n
+fs/ext4/mmp.c:ext4_multi_mount_protect:362	fs/ext4/mmp.c	ext4_multi_mount_protect	362	warning	MMP startup interrupted, failing mount	ext4_warning		n
+fs/ext4/mmp.c:ext4_multi_mount_protect:392	fs/ext4/mmp.c	ext4_multi_mount_protect	392	warning	Unable to create kmmpd thread for %s.	ext4_warning		n
+fs/ext4/move_extent.c:mext_move_extent:404	fs/ext4/move_extent.c	mext_move_extent	404	error-inode	Unable to copy data block, data will be lost!	ext4_error_inode_block		
+fs/ext4/namei.c:ext4_append:79	fs/ext4/namei.c	ext4_append	79	error-inode	Logical block already allocated	EXT4_ERROR_INODE		
+fs/ext4/namei.c:ext4_append:80	fs/ext4/namei.c	ext4_append	80	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/namei.c:__ext4_read_dirblock:135	fs/ext4/namei.c	__ext4_read_dirblock	135	error-inode	Attempting to read directory block (%u) that is past i_size (%llu)	ext4_error_inode		
+fs/ext4/namei.c:__ext4_read_dirblock:138	fs/ext4/namei.c	__ext4_read_dirblock	138	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/namei.c:__ext4_read_dirblock:156	fs/ext4/namei.c	__ext4_read_dirblock	156	error-inode	Directory hole found for htree %s block %u	ext4_error_inode		
+fs/ext4/namei.c:__ext4_read_dirblock:159	fs/ext4/namei.c	__ext4_read_dirblock	159	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/namei.c:__ext4_read_dirblock:174	fs/ext4/namei.c	__ext4_read_dirblock	174	error-inode	directory leaf block found instead of index block	ext4_error_inode		
+fs/ext4/namei.c:__ext4_read_dirblock:177	fs/ext4/namei.c	__ext4_read_dirblock	177	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/namei.c:__ext4_read_dirblock:193	fs/ext4/namei.c	__ext4_read_dirblock	193	error-inode	Directory index failed checksum	ext4_error_inode_err		
+fs/ext4/namei.c:__ext4_read_dirblock:194	fs/ext4/namei.c	__ext4_read_dirblock	194	efsbadcrc		EFSBADCRC	arg	
+fs/ext4/namei.c:__ext4_read_dirblock:197	fs/ext4/namei.c	__ext4_read_dirblock	197	efsbadcrc		EFSBADCRC	arg	
+fs/ext4/namei.c:__ext4_read_dirblock:205	fs/ext4/namei.c	__ext4_read_dirblock	205	error-inode	Directory block failed checksum	ext4_error_inode_err		
+fs/ext4/namei.c:__ext4_read_dirblock:206	fs/ext4/namei.c	__ext4_read_dirblock	206	efsbadcrc		EFSBADCRC	arg	
+fs/ext4/namei.c:__ext4_read_dirblock:209	fs/ext4/namei.c	__ext4_read_dirblock	209	efsbadcrc		EFSBADCRC	arg	
+fs/ext4/namei.c:__warn_no_space_for_csum:362	fs/ext4/namei.c	__warn_no_space_for_csum	362	warning	No space for directory leaf checksum. Please run e2fsck -D.	__ext4_warning_inode		y
+fs/ext4/namei.c:ext4_dx_csum_verify:470	fs/ext4/namei.c	ext4_dx_csum_verify	470	error-inode	dir seems corrupt?  Run e2fsck -D.	EXT4_ERROR_INODE		
+fs/ext4/namei.c:ext4_dx_csum_set:499	fs/ext4/namei.c	ext4_dx_csum_set	499	error-inode	dir seems corrupt?  Run e2fsck -D.	EXT4_ERROR_INODE		
+fs/ext4/namei.c:dx_probe:800	fs/ext4/namei.c	dx_probe	800	warning	Unrecognised inode hash code %u	ext4_warning_inode		n
+fs/ext4/namei.c:dx_probe:806	fs/ext4/namei.c	dx_probe	806	warning	Hash in dirent, but hash is not SIPHASH	ext4_warning_inode		n
+fs/ext4/namei.c:dx_probe:812	fs/ext4/namei.c	dx_probe	812	warning	Hash code is SIPHASH, but hash not in dirent	ext4_warning_inode		n
+fs/ext4/namei.c:dx_probe:836	fs/ext4/namei.c	dx_probe	836	warning	Unimplemented hash flags: %#06x	ext4_warning_inode		n
+fs/ext4/namei.c:dx_probe:843	fs/ext4/namei.c	dx_probe	843	warning	Directory (ino: %llu) htree depth %#06x exceedsupported value	ext4_warning		y
+fs/ext4/namei.c:dx_probe:848	fs/ext4/namei.c	dx_probe	848	warning	Enable large directory feature to access it	ext4_warning		n
+fs/ext4/namei.c:dx_probe:859	fs/ext4/namei.c	dx_probe	859	warning	dx entry: limit %u != root limit %u	ext4_warning_inode		n
+fs/ext4/namei.c:dx_probe:871	fs/ext4/namei.c	dx_probe	871	warning	dx entry: count %u beyond limit %u	ext4_warning_inode		y
+fs/ext4/namei.c:dx_probe:900	fs/ext4/namei.c	dx_probe	900	warning	dx entry: tree cycle block %u points back to block %u	ext4_warning_inode		n
+fs/ext4/namei.c:dx_probe:920	fs/ext4/namei.c	dx_probe	920	warning	dx entry: limit %u != node limit %u	ext4_warning_inode		n
+fs/ext4/namei.c:dx_probe:933	fs/ext4/namei.c	dx_probe	933	warning	Corrupt directory, running e2fsck is recommended	ext4_warning_inode		y
+fs/ext4/namei.c:dx_make_map:1297	fs/ext4/namei.c	dx_make_map	1297	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/namei.c:ext4_search_dir:1477	fs/ext4/namei.c	ext4_search_dir	1477	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/namei.c:ext4_search_dir:1485	fs/ext4/namei.c	ext4_search_dir	1485	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/namei.c:__ext4_find_entry:1615	fs/ext4/namei.c	__ext4_find_entry	1615	error-inode	reading directory lblock %lu	EXT4_ERROR_INODE_ERR		
+fs/ext4/namei.c:__ext4_find_entry:1626	fs/ext4/namei.c	__ext4_find_entry	1626	error-inode	checksumming directory block %lu	EXT4_ERROR_INODE_ERR		
+fs/ext4/namei.c:__ext4_find_entry:1626#2	fs/ext4/namei.c	__ext4_find_entry	1626	efsbadcrc		EFSBADCRC	arg	
+fs/ext4/namei.c:__ext4_find_entry:1630	fs/ext4/namei.c	__ext4_find_entry	1630	efsbadcrc		EFSBADCRC	arg	
+fs/ext4/namei.c:ext4_dx_find_entry:1746	fs/ext4/namei.c	ext4_dx_find_entry	1746	warning	error %d reading directory index block	ext4_warning_inode		n
+fs/ext4/namei.c:ext4_lookup:1779	fs/ext4/namei.c	ext4_lookup	1779	error-inode	bad inode number: %u	EXT4_ERROR_INODE		
+fs/ext4/namei.c:ext4_lookup:1780	fs/ext4/namei.c	ext4_lookup	1780	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/namei.c:ext4_lookup:1783	fs/ext4/namei.c	ext4_lookup	1783	error-inode	'%pd' linked to parent dir	EXT4_ERROR_INODE		
+fs/ext4/namei.c:ext4_lookup:1785	fs/ext4/namei.c	ext4_lookup	1785	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/namei.c:ext4_lookup:1789	fs/ext4/namei.c	ext4_lookup	1789	error-inode	deleted inode referenced: %u	EXT4_ERROR_INODE		
+fs/ext4/namei.c:ext4_lookup:1792	fs/ext4/namei.c	ext4_lookup	1792	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/namei.c:ext4_lookup:1797	fs/ext4/namei.c	ext4_lookup	1797	warning	Inconsistent encryption contexts: %llu/%llu	ext4_warning		y
+fs/ext4/namei.c:ext4_get_parent:1833	fs/ext4/namei.c	ext4_get_parent	1833	error-inode	bad parent inode number: %u	EXT4_ERROR_INODE		
+fs/ext4/namei.c:ext4_get_parent:1835	fs/ext4/namei.c	ext4_get_parent	1835	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/namei.c:do_split:1979	fs/ext4/namei.c	do_split	1979	error-inode	bad indexed directory? hash=%08x:%08x count=%d move=%u	ext4_error_inode_block		
+fs/ext4/namei.c:do_split:1982	fs/ext4/namei.c	do_split	1982	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/namei.c:ext4_find_dest_de:2053	fs/ext4/namei.c	ext4_find_dest_de	2053	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/namei.c:ext4_check_dx_root:2202	fs/ext4/namei.c	ext4_check_dx_root	2202	error-inode	Corrupt dir, %s, running e2fsck is recommended	EXT4_ERROR_INODE		
+fs/ext4/namei.c:make_indexed_dir:2245	fs/ext4/namei.c	make_indexed_dir	2245	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/namei.c:make_indexed_dir:2272	fs/ext4/namei.c	make_indexed_dir	2272	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/namei.c:__ext4_add_entry:2401	fs/ext4/namei.c	__ext4_add_entry	2401	error-inode	Directory has corrupted htree index.	EXT4_ERROR_INODE		
+fs/ext4/namei.c:__ext4_add_entry:2403	fs/ext4/namei.c	__ext4_add_entry	2403	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/namei.c:ext4_dx_add_entry:2535	fs/ext4/namei.c	ext4_dx_add_entry	2535	warning	Directory (ino: %llu) index full, reach max htree level :%d	ext4_warning		n
+fs/ext4/namei.c:ext4_dx_add_entry:2539	fs/ext4/namei.c	ext4_dx_add_entry	2539	warning	Large directory feature is not enabled on this filesystem	ext4_warning		n
+fs/ext4/namei.c:ext4_generic_delete_entry:2676	fs/ext4/namei.c	ext4_generic_delete_entry	2676	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/namei.c:ext4_empty_dir:3084	fs/ext4/namei.c	ext4_empty_dir	3084	error-inode	invalid size	EXT4_ERROR_INODE		
+fs/ext4/namei.c:ext4_empty_dir:3096	fs/ext4/namei.c	ext4_empty_dir	3096	warning	directory missing '.'	ext4_warning_inode		n
+fs/ext4/namei.c:ext4_empty_dir:3106	fs/ext4/namei.c	ext4_empty_dir	3106	warning	directory missing '..'	ext4_warning_inode		n
+fs/ext4/namei.c:ext4_rmdir:3168	fs/ext4/namei.c	ext4_rmdir	3168	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/namei.c:ext4_rmdir:3191	fs/ext4/namei.c	ext4_rmdir	3191	warning	empty directory '%.*s' has too many links (%u)	ext4_warning_inode		y
+fs/ext4/namei.c:__ext4_unlink:3284	fs/ext4/namei.c	__ext4_unlink	3284	warning	Deleting file '%.*s' with no links	ext4_warning_inode		n
+fs/ext4/namei.c:ext4_get_first_dir_block:3550	fs/ext4/namei.c	ext4_get_first_dir_block	3550	error-inode	directory missing '.'	EXT4_ERROR_INODE		
+fs/ext4/namei.c:ext4_get_first_dir_block:3552	fs/ext4/namei.c	ext4_get_first_dir_block	3552	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/namei.c:ext4_get_first_dir_block:3562	fs/ext4/namei.c	ext4_get_first_dir_block	3562	error-inode	directory missing '..'	EXT4_ERROR_INODE		
+fs/ext4/namei.c:ext4_get_first_dir_block:3564	fs/ext4/namei.c	ext4_get_first_dir_block	3564	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/namei.c:ext4_rename_dir_prepare:3608	fs/ext4/namei.c	ext4_rename_dir_prepare	3608	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/namei.c:ext4_rename_delete:3739	fs/ext4/namei.c	ext4_rename_delete	3739	warning	Deleting old file: nlink %d, error=%d	ext4_warning_inode		n
+fs/ext4/namei.c:ext4_rename:3821	fs/ext4/namei.c	ext4_rename	3821	error-inode	target of rename is already freed	EXT4_ERROR_INODE		
+fs/ext4/namei.c:ext4_rename:3823	fs/ext4/namei.c	ext4_rename	3823	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/orphan.c:ext4_init_orphan_info:596	fs/ext4/orphan.c	ext4_init_orphan_info	596	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/orphan.c:ext4_init_orphan_info:619	fs/ext4/orphan.c	ext4_init_orphan_info	619	error-call	orphan file block %d: bad magic	ext4_error		
+fs/ext4/orphan.c:ext4_init_orphan_info:625	fs/ext4/orphan.c	ext4_init_orphan_info	625	error-call	orphan file block %d: bad checksum	ext4_error		
+fs/ext4/page-io.c:ext4_end_io_end:189	fs/ext4/page-io.c	ext4_end_io_end	189	jbd2-abort		jbd2_journal_abort	ret	
+fs/ext4/page-io.c:ext4_end_bio:360	fs/ext4/page-io.c	ext4_end_bio	360	warning	I/O error %d writing to inode %llu starting block %llu)	ext4_warning		n
+fs/ext4/resize.c:ext4_resize_begin:60	fs/ext4/resize.c	ext4_resize_begin	60	error-call	resize_inode disabled but reserved GDT blocks non-zero	ext4_error		
+fs/ext4/resize.c:ext4_resize_begin:61	fs/ext4/resize.c	ext4_resize_begin	61	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/resize.c:ext4_resize_begin:71	fs/ext4/resize.c	ext4_resize_begin	71	warning	won't resize using backup superblock at %llu	ext4_warning		n
+fs/ext4/resize.c:ext4_resize_begin:81	fs/ext4/resize.c	ext4_resize_begin	81	warning	There are errors in the filesystem, so online resizing is not allowed	ext4_warning		n
+fs/ext4/resize.c:verify_group_input:136	fs/ext4/resize.c	verify_group_input	136	warning	Cannot add at group %u (only %u groups)	ext4_warning		n
+fs/ext4/resize.c:verify_group_input:156	fs/ext4/resize.c	verify_group_input	156	warning	Last group not full	ext4_warning		n
+fs/ext4/resize.c:verify_group_input:158	fs/ext4/resize.c	verify_group_input	158	warning	Reserved blocks too high (%u)	ext4_warning		n
+fs/ext4/resize.c:verify_group_input:161	fs/ext4/resize.c	verify_group_input	161	warning	Bad blocks count %u	ext4_warning		y
+fs/ext4/resize.c:verify_group_input:166	fs/ext4/resize.c	verify_group_input	166	warning	Cannot read last block (%llu)	ext4_warning		n
+fs/ext4/resize.c:verify_group_input:169	fs/ext4/resize.c	verify_group_input	169	warning	Block bitmap not in group (block %llu)	ext4_warning		n
+fs/ext4/resize.c:verify_group_input:172	fs/ext4/resize.c	verify_group_input	172	warning	Inode bitmap not in group (block %llu)	ext4_warning		n
+fs/ext4/resize.c:verify_group_input:176	fs/ext4/resize.c	verify_group_input	176	warning	Inode table not in group (blocks %llu-%llu)	ext4_warning		n
+fs/ext4/resize.c:verify_group_input:179	fs/ext4/resize.c	verify_group_input	179	warning	Block bitmap same as inode bitmap (%llu)	ext4_warning		n
+fs/ext4/resize.c:verify_group_input:182	fs/ext4/resize.c	verify_group_input	182	warning	Block bitmap (%llu) in inode table (%llu-%llu)	ext4_warning		n
+fs/ext4/resize.c:verify_group_input:187	fs/ext4/resize.c	verify_group_input	187	warning	Inode bitmap (%llu) in inode table (%llu-%llu)	ext4_warning		n
+fs/ext4/resize.c:verify_group_input:192	fs/ext4/resize.c	verify_group_input	192	warning	Block bitmap (%llu) in GDT table (%llu-%llu)	ext4_warning		n
+fs/ext4/resize.c:verify_group_input:196	fs/ext4/resize.c	verify_group_input	196	warning	Inode bitmap (%llu) in GDT table (%llu-%llu)	ext4_warning		n
+fs/ext4/resize.c:verify_group_input:201	fs/ext4/resize.c	verify_group_input	201	warning	Inode table (%llu-%llu) overlaps GDT table (%llu-%llu)	ext4_warning		n
+fs/ext4/resize.c:verify_reserved_gdb:791	fs/ext4/resize.c	verify_reserved_gdb	791	warning	reserved GDT %llu missing grp %d (%llu)	ext4_warning		n
+fs/ext4/resize.c:add_new_gdb:859	fs/ext4/resize.c	add_new_gdb	859	warning	new group %u GDT block %llu not reserved	ext4_warning		n
+fs/ext4/resize.c:add_new_gdb:892	fs/ext4/resize.c	add_new_gdb	892	warning	not enough memory for %lu groups	ext4_warning		n
+fs/ext4/resize.c:add_new_gdb_meta_bg:979	fs/ext4/resize.c	add_new_gdb_meta_bg	979	warning	not enough memory for %lu groups	ext4_warning		n
+fs/ext4/resize.c:reserve_backup_gdb:1053	fs/ext4/resize.c	reserve_backup_gdb	1053	warning	reserved block %llu not at offset %ld	ext4_warning		n
+fs/ext4/resize.c:update_backups:1234	fs/ext4/resize.c	update_backups	1234	warning	can't update backup for group %u (err %d), forcing fsck on next reboot	ext4_warning		n
+fs/ext4/resize.c:ext4_group_add:1715	fs/ext4/resize.c	ext4_group_add	1715	warning	Can't resize non-sparse filesystem further	ext4_warning		n
+fs/ext4/resize.c:ext4_group_add:1721	fs/ext4/resize.c	ext4_group_add	1721	warning	blocks_count overflow	ext4_warning		y
+fs/ext4/resize.c:ext4_group_add:1727	fs/ext4/resize.c	ext4_group_add	1727	warning	inodes_count overflow	ext4_warning		y
+fs/ext4/resize.c:ext4_group_add:1734	fs/ext4/resize.c	ext4_group_add	1734	warning	No reserved GDT blocks, can't resize	ext4_warning		n
+fs/ext4/resize.c:ext4_group_add:1740	fs/ext4/resize.c	ext4_group_add	1740	warning	Error opening resize inode	ext4_warning		n
+fs/ext4/resize.c:ext4_group_extend_no_check:1783	fs/ext4/resize.c	ext4_group_extend_no_check	1783	warning	error %d on journal start	ext4_warning		n
+fs/ext4/resize.c:ext4_group_extend_no_check:1791	fs/ext4/resize.c	ext4_group_extend_no_check	1791	warning	error %d on journal write access	ext4_warning		n
+fs/ext4/resize.c:ext4_group_extend:1861	fs/ext4/resize.c	ext4_group_extend	1861	warning	can't shrink FS - resize aborted	ext4_warning		n
+fs/ext4/resize.c:ext4_group_extend:1869	fs/ext4/resize.c	ext4_group_extend	1869	warning	need to use ext2online to resize further	ext4_warning		n
+fs/ext4/resize.c:ext4_group_extend:1876	fs/ext4/resize.c	ext4_group_extend	1876	warning	blocks_count overflow	ext4_warning		y
+fs/ext4/resize.c:ext4_group_extend:1884	fs/ext4/resize.c	ext4_group_extend	1884	warning	will only finish group (%llu blocks, %u new)	ext4_warning		n
+fs/ext4/resize.c:ext4_group_extend:1890	fs/ext4/resize.c	ext4_group_extend	1890	warning	can't read last block, resize aborted	ext4_warning		n
+fs/ext4/resize.c:ext4_convert_meta_bg:1922	fs/ext4/resize.c	ext4_convert_meta_bg	1922	error-call	Unexpected non-zero s_reserved_gdt_blocks	ext4_error		
+fs/ext4/resize.c:ext4_convert_meta_bg:1986	fs/ext4/resize.c	ext4_convert_meta_bg	1986	error-call	corrupted/inconsistent resize inode	ext4_error		
+fs/ext4/resize.c:ext4_resize_fs:2018	fs/ext4/resize.c	ext4_resize_fs	2018	warning	can't read last block, resize aborted	ext4_warning		n
+fs/ext4/resize.c:ext4_resize_fs:2041	fs/ext4/resize.c	ext4_resize_fs	2041	warning	can't shrink FS - resize aborted	ext4_warning		n
+fs/ext4/resize.c:ext4_resize_fs:2051	fs/ext4/resize.c	ext4_resize_fs	2051	warning	resize would cause inodes_count overflow	ext4_warning		y
+fs/ext4/resize.c:ext4_resize_fs:2063	fs/ext4/resize.c	ext4_resize_fs	2063	error-call	resize_inode and meta_bg enabled simultaneously	ext4_error		
+fs/ext4/resize.c:ext4_resize_fs:2083	fs/ext4/resize.c	ext4_resize_fs	2083	warning	Error opening resize inode	ext4_warning		n
+fs/ext4/resize.c:ext4_resize_fs:2187	fs/ext4/resize.c	ext4_resize_fs	2187	warning	error (%d) occurred during file system resize	ext4_warning		n
+fs/ext4/super.c:-:621	fs/ext4/super.c		621	efsbadcrc		EFSBADCRC	arg	
+fs/ext4/super.c:-:622	fs/ext4/super.c		622	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/super.c:save_error_info:655	fs/ext4/super.c	save_error_info	655	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/super.c:ext4_handle_error:708	fs/ext4/super.c	ext4_handle_error	708	jbd2-abort		jbd2_journal_abort	- error	
+fs/ext4/super.c:__ext4_error:834	fs/ext4/super.c	__ext4_error	834	efscorrupted		EFSCORRUPTED	other	
+fs/ext4/super.c:__ext4_error_inode:868	fs/ext4/super.c	__ext4_error_inode	868	efscorrupted		EFSCORRUPTED	other	
+fs/ext4/super.c:__ext4_error_file:909	fs/ext4/super.c	__ext4_error_file	909	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/super.c:__ext4_error_file:911	fs/ext4/super.c	__ext4_error_file	911	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/super.c:ext4_decode_error:921	fs/ext4/super.c	ext4_decode_error	921	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/super.c:ext4_decode_error:924	fs/ext4/super.c	ext4_decode_error	924	efsbadcrc		EFSBADCRC	arg	
+fs/ext4/super.c:__ext4_std_error:978	fs/ext4/super.c	__ext4_std_error	978	efscorrupted		EFSCORRUPTED	other	
+fs/ext4/super.c:__ext4_grp_locked_error:1083	fs/ext4/super.c	__ext4_grp_locked_error	1083	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/super.c:__ext4_grp_locked_error:1090	fs/ext4/super.c	__ext4_grp_locked_error	1090	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/super.c:ext4_update_dynamic_rev:1145	fs/ext4/super.c	ext4_update_dynamic_rev	1145	warning	updating to rev %d because of new feature flag, running e2fsck is recommended	ext4_warning		n
+fs/ext4/super.c:ext4_put_super:1325	fs/ext4/super.c	ext4_put_super	1325	abort	Couldn't clean up the journal	ext4_abort		
+fs/ext4/super.c:count_overhead:4240	fs/ext4/super.c	count_overhead	4240	error-call	Invalid number of block group descriptor blocks: %d	ext4_error		
+fs/ext4/super.c:ext4_init_metadata_csum:4709	fs/ext4/super.c	ext4_init_metadata_csum	4709	warning	metadata_csum and uninit_bg are redundant flags; please run fsck.	ext4_warning		y
+fs/ext4/super.c:ext4_init_metadata_csum:4725	fs/ext4/super.c	ext4_init_metadata_csum	4725	efsbadcrc		EFSBADCRC	return	
+fs/ext4/super.c:ext4_group_desc_init:4975	fs/ext4/super.c	ext4_group_desc_init	4975	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/super.c:__ext4_fill_super:5640	fs/ext4/super.c	__ext4_fill_super	5640	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/super.c:ext4_get_journal_inode:5946	fs/ext4/super.c	ext4_get_journal_inode	5946	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/super.c:ext4_get_journal_inode:5951	fs/ext4/super.c	ext4_get_journal_inode	5951	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/super.c:ext4_journal_bmap:5979	fs/ext4/super.c	ext4_journal_bmap	5979	jbd2-abort		jbd2_journal_abort	ret ? ret : - EFSCORRUPTED	
+fs/ext4/super.c:ext4_journal_bmap:5979#2	fs/ext4/super.c	ext4_journal_bmap	5979	efscorrupted		EFSCORRUPTED	other	
+fs/ext4/super.c:ext4_get_journal_blkdev:6057	fs/ext4/super.c	ext4_get_journal_blkdev	6057	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/super.c:ext4_get_journal_blkdev:6065	fs/ext4/super.c	ext4_get_journal_blkdev	6065	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/super.c:ext4_get_journal_blkdev:6071	fs/ext4/super.c	ext4_get_journal_blkdev	6071	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/super.c:ext4_load_journal:6138	fs/ext4/super.c	ext4_load_journal	6138	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/super.c:ext4_mark_recovery_complete:6393	fs/ext4/super.c	ext4_mark_recovery_complete	6393	error-call	Journal got removed while the fs was mounted!	ext4_error		
+fs/ext4/super.c:ext4_mark_recovery_complete:6395	fs/ext4/super.c	ext4_mark_recovery_complete	6395	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/super.c:ext4_mark_recovery_complete:6407	fs/ext4/super.c	ext4_mark_recovery_complete	6407	error-call	Orphan file not empty on read-only fs.	ext4_error		
+fs/ext4/super.c:ext4_mark_recovery_complete:6408	fs/ext4/super.c	ext4_mark_recovery_complete	6408	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/super.c:ext4_clear_journal_err:6433	fs/ext4/super.c	ext4_clear_journal_err	6433	error-call	Journal got removed while the fs was mounted!	ext4_error		
+fs/ext4/super.c:ext4_clear_journal_err:6434	fs/ext4/super.c	ext4_clear_journal_err	6434	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/super.c:ext4_clear_journal_err:6449	fs/ext4/super.c	ext4_clear_journal_err	6449	warning	Filesystem error recorded from previous mount: %s	ext4_warning		n
+fs/ext4/super.c:ext4_clear_journal_err:6457	fs/ext4/super.c	ext4_clear_journal_err	6457	warning	Marked fs in need of filesystem check.	ext4_warning		n
+fs/ext4/super.c:__ext4_remount:6777	fs/ext4/super.c	__ext4_remount	6777	efsbadcrc		EFSBADCRC	assign	
+fs/ext4/super.c:__ext4_remount:6882	fs/ext4/super.c	__ext4_remount	6882	abort	Abort forced by user	ext4_abort		
+fs/ext4/super.c:ext4_write_dquot:7057	fs/ext4/super.c	ext4_write_dquot	7057	error-call	Failed to commit dquot type %d	ext4_error_err		
+fs/ext4/super.c:ext4_acquire_dquot:7077	fs/ext4/super.c	ext4_acquire_dquot	7077	error-call	Failed to acquire dquot type %d	ext4_error_err		
+fs/ext4/super.c:ext4_release_dquot:7113	fs/ext4/super.c	ext4_release_dquot	7113	error-call	Failed to release dquot type %d	ext4_error_err		
+fs/ext4/super.c:ext4_quota_enable:7265	fs/ext4/super.c	ext4_quota_enable	7265	error-call	Bad quota inum: %lu, type: %d	ext4_error		
+fs/ext4/super.c:ext4_quota_enable:7267	fs/ext4/super.c	ext4_quota_enable	7267	euclean		EUCLEAN	return	
+fs/ext4/super.c:ext4_quota_enable:7272	fs/ext4/super.c	ext4_quota_enable	7272	error-call	Bad quota inode: %lu, type: %d	ext4_error		
+fs/ext4/super.c:ext4_enable_quotas:7310	fs/ext4/super.c	ext4_enable_quotas	7310	warning	Failed to enable quota tracking (type=%d, err=%d, ino=%lu). Please run e2fsck to fix.	ext4_warning		n
+fs/ext4/symlink.c:ext4_encrypted_get_link:46	fs/ext4/symlink.c	ext4_encrypted_get_link	46	error-inode	bad symlink.	EXT4_ERROR_INODE		
+fs/ext4/symlink.c:ext4_encrypted_get_link:47	fs/ext4/symlink.c	ext4_encrypted_get_link	47	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/symlink.c:ext4_get_link:106	fs/ext4/symlink.c	ext4_get_link	106	error-inode	bad symlink.	EXT4_ERROR_INODE		
+fs/ext4/symlink.c:ext4_get_link:107	fs/ext4/symlink.c	ext4_get_link	107	efscorrupted		EFSCORRUPTED	arg	
+fs/ext4/sysfs.c:trigger_test_error:130	fs/ext4/sysfs.c	trigger_test_error	130	error-call	%.*s	ext4_error		
+fs/ext4/verity.c:ext4_begin_enable_verity:134	fs/ext4/verity.c	ext4_begin_enable_verity	134	warning	verity is only allowed on extent-based files	ext4_warning_inode		n
+fs/ext4/verity.c:ext4_get_verity_descriptor_location:290	fs/ext4/verity.c	ext4_get_verity_descriptor_location	290	error-inode	verity file doesn't use extents	EXT4_ERROR_INODE		
+fs/ext4/verity.c:ext4_get_verity_descriptor_location:291	fs/ext4/verity.c	ext4_get_verity_descriptor_location	291	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/verity.c:ext4_get_verity_descriptor_location:300	fs/ext4/verity.c	ext4_get_verity_descriptor_location	300	error-inode	verity file has no extents	EXT4_ERROR_INODE		
+fs/ext4/verity.c:ext4_get_verity_descriptor_location:302	fs/ext4/verity.c	ext4_get_verity_descriptor_location	302	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/verity.c:ext4_get_verity_descriptor_location:337	fs/ext4/verity.c	ext4_get_verity_descriptor_location	337	error-inode	verity file corrupted; can't find descriptor	EXT4_ERROR_INODE		
+fs/ext4/verity.c:ext4_get_verity_descriptor_location:338	fs/ext4/verity.c	ext4_get_verity_descriptor_location	338	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/xattr.c:check_xattrs:192	fs/ext4/xattr.c	check_xattrs	192	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/xattr.c:check_xattrs:204	fs/ext4/xattr.c	check_xattrs	204	efsbadcrc		EFSBADCRC	assign	
+fs/ext4/xattr.c:check_xattrs:289	fs/ext4/xattr.c	check_xattrs	289	error-inode	corrupted xattr block %llu: %s	__ext4_error_inode		
+fs/ext4/xattr.c:check_xattrs:294	fs/ext4/xattr.c	check_xattrs	294	error-inode	corrupted in-inode xattr: %s	__ext4_error_inode		
+fs/ext4/xattr.c:xattr_find_entry:333	fs/ext4/xattr.c	xattr_find_entry	333	error-inode	corrupted xattr entries	EXT4_ERROR_INODE		
+fs/ext4/xattr.c:xattr_find_entry:334	fs/ext4/xattr.c	xattr_find_entry	334	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/xattr.c:ext4_xattr_inode_read:402	fs/ext4/xattr.c	ext4_xattr_inode_read	402	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/xattr.c:ext4_xattr_inode_iget:432	fs/ext4/xattr.c	ext4_xattr_inode_iget	432	error-call	Parent and EA inode have the same ino %lu	ext4_error		
+fs/ext4/xattr.c:ext4_xattr_inode_iget:434	fs/ext4/xattr.c	ext4_xattr_inode_iget	434	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/xattr.c:ext4_xattr_inode_iget:440	fs/ext4/xattr.c	ext4_xattr_inode_iget	440	error-call	error while reading EA inode %lu err=%d	ext4_error		
+fs/ext4/xattr.c:ext4_xattr_inode_iget:470	fs/ext4/xattr.c	ext4_xattr_inode_iget	470	error-call	EA inode %lu has unexpected i_nlink=%u ref_count=%llu	ext4_error		
+fs/ext4/xattr.c:ext4_xattr_inode_iget:475	fs/ext4/xattr.c	ext4_xattr_inode_iget	475	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/xattr.c:ext4_xattr_inode_verify_hashes:507	fs/ext4/xattr.c	ext4_xattr_inode_verify_hashes	507	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/xattr.c:ext4_xattr_inode_verify_hashes:528	fs/ext4/xattr.c	ext4_xattr_inode_verify_hashes	528	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/xattr.c:ext4_xattr_inode_get:555	fs/ext4/xattr.c	ext4_xattr_inode_get	555	warning	ea_inode file size=%llu entry size=%zu	ext4_warning_inode		n
+fs/ext4/xattr.c:ext4_xattr_inode_get:558	fs/ext4/xattr.c	ext4_xattr_inode_get	558	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/xattr.c:ext4_xattr_inode_get:570	fs/ext4/xattr.c	ext4_xattr_inode_get	570	warning	EA inode hash validation failed	ext4_warning_inode		n
+fs/ext4/xattr.c:ext4_xattr_inode_update_ref:1048	fs/ext4/xattr.c	ext4_xattr_inode_update_ref	1048	error-inode	EA inode %llu ref wraparound: ref_count=%lld ref_change=%d	ext4_error_inode		
+fs/ext4/xattr.c:ext4_xattr_inode_update_ref:1052	fs/ext4/xattr.c	ext4_xattr_inode_update_ref	1052	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/xattr.c:ext4_xattr_inode_update_ref:1079	fs/ext4/xattr.c	ext4_xattr_inode_update_ref	1079	warning	ext4_mark_iloc_dirty() failed ret=%d	ext4_warning_inode		n
+fs/ext4/xattr.c:ext4_xattr_inode_inc_ref_all:1117	fs/ext4/xattr.c	ext4_xattr_inode_inc_ref_all	1117	warning	inc ref error %d	ext4_warning_inode		n
+fs/ext4/xattr.c:ext4_xattr_inode_inc_ref_all:1138	fs/ext4/xattr.c	ext4_xattr_inode_inc_ref_all	1138	warning	cleanup ea_ino %u iget error %d	ext4_warning		n
+fs/ext4/xattr.c:ext4_xattr_inode_inc_ref_all:1145	fs/ext4/xattr.c	ext4_xattr_inode_inc_ref_all	1145	warning	cleanup dec ref error %d	ext4_warning_inode		n
+fs/ext4/xattr.c:ext4_xattr_restart_fn:1162	fs/ext4/xattr.c	ext4_xattr_restart_fn	1162	warning	Handle metadata (error %d)	ext4_warning		n
+fs/ext4/xattr.c:ext4_xattr_inode_dec_ref_all:1190	fs/ext4/xattr.c	ext4_xattr_inode_dec_ref_all	1190	error-inode	parent inode loc (error %d)	EXT4_ERROR_INODE		
+fs/ext4/xattr.c:ext4_xattr_inode_dec_ref_all:1215	fs/ext4/xattr.c	ext4_xattr_inode_dec_ref_all	1215	warning	Ensure credits err=%d	ext4_warning_inode		n
+fs/ext4/xattr.c:ext4_xattr_inode_dec_ref_all:1224	fs/ext4/xattr.c	ext4_xattr_inode_dec_ref_all	1224	warning	Re-get write access err=%d	ext4_warning_inode		n
+fs/ext4/xattr.c:ext4_xattr_inode_dec_ref_all:1234	fs/ext4/xattr.c	ext4_xattr_inode_dec_ref_all	1234	warning	ea_inode dec ref err=%d	ext4_warning_inode		n
+fs/ext4/xattr.c:ext4_xattr_inode_dec_ref_all:1266	fs/ext4/xattr.c	ext4_xattr_inode_dec_ref_all	1266	warning	handle dirty metadata err=%d	ext4_warning_inode		n
+fs/ext4/xattr.c:ext4_xattr_inode_write:1434	fs/ext4/xattr.c	ext4_xattr_inode_write	1434	error-inode	ext4_getblk() return bh = NULL	EXT4_ERROR_INODE		
+fs/ext4/xattr.c:ext4_xattr_inode_write:1436	fs/ext4/xattr.c	ext4_xattr_inode_write	1436	efscorrupted		EFSCORRUPTED	return	
+fs/ext4/xattr.c:ext4_xattr_inode_create:1484	fs/ext4/xattr.c	ext4_xattr_inode_create	1484	warning	refuse to create EA inode when umounting	ext4_warning		n
+fs/ext4/xattr.c:ext4_xattr_inode_create:1510	fs/ext4/xattr.c	ext4_xattr_inode_create	1510	warning	cleanup dec ref error %d	ext4_warning_inode		n
+fs/ext4/xattr.c:ext4_xattr_inode_lookup_create:1613	fs/ext4/xattr.c	ext4_xattr_inode_lookup_create	1613	warning	cleanup dec ref error %d	ext4_warning_inode		n
+fs/ext4/xattr.c:ext4_xattr_set_entry:1676	fs/ext4/xattr.c	ext4_xattr_set_entry	1676	error-inode	corrupted xattr entries	EXT4_ERROR_INODE		
+fs/ext4/xattr.c:ext4_xattr_set_entry:1677	fs/ext4/xattr.c	ext4_xattr_set_entry	1677	efscorrupted		EFSCORRUPTED	assign	
+fs/ext4/xattr.c:ext4_xattr_set_entry:1779	fs/ext4/xattr.c	ext4_xattr_set_entry	1779	warning	unable to update i_inline_off	ext4_warning_inode		n
+fs/ext4/xattr.c:ext4_xattr_block_set:1971	fs/ext4/xattr.c	ext4_xattr_block_set	1971	efscorrupted		EFSCORRUPTED	compare	
+fs/ext4/xattr.c:ext4_xattr_block_set:2038	fs/ext4/xattr.c	ext4_xattr_block_set	2038	efscorrupted		EFSCORRUPTED	compare	
+fs/ext4/xattr.c:ext4_xattr_block_set:2156	fs/ext4/xattr.c	ext4_xattr_block_set	2156	warning	dec ref error=%d	ext4_warning_inode		n
+fs/ext4/xattr.c:ext4_xattr_block_set:2203	fs/ext4/xattr.c	ext4_xattr_block_set	2203	warning	dec ref error=%d	ext4_warning_inode		n
+fs/ext4/xattr.c:ext4_xattr_block_set:2223	fs/ext4/xattr.c	ext4_xattr_block_set	2223	error-inode	bad block %llu	EXT4_ERROR_INODE		
+fs/ext4/xattr.c:ext4_xattr_ibody_set:2285	fs/ext4/xattr.c	ext4_xattr_ibody_set	2285	warning	dec ref error=%d	ext4_warning_inode		n
+fs/ext4/xattr.c:ext4_expand_extra_isize_ea:2862	fs/ext4/xattr.c	ext4_expand_extra_isize_ea	2862	warning	Unable to expand inode %llu. Delete some EAs or run e2fsck.	ext4_warning		n
+fs/ext4/xattr.c:ext4_xattr_delete_inode:2891	fs/ext4/xattr.c	ext4_xattr_delete_inode	2891	error-inode	ensure credits (error %d)	EXT4_ERROR_INODE		
+fs/ext4/xattr.c:ext4_xattr_delete_inode:2900	fs/ext4/xattr.c	ext4_xattr_delete_inode	2900	error-inode	inode loc (error %d)	EXT4_ERROR_INODE		
+fs/ext4/xattr.c:ext4_xattr_delete_inode:2907	fs/ext4/xattr.c	ext4_xattr_delete_inode	2907	error-inode	write access (error %d)	EXT4_ERROR_INODE		
+fs/ext4/xattr.c:ext4_xattr_delete_inode:2926	fs/ext4/xattr.c	ext4_xattr_delete_inode	2926	error-inode	block %llu read error	EXT4_ERROR_INODE_ERR		
+fs/ext4/xattr.c:ext4_xattr_delete_inode:2964	fs/ext4/xattr.c	ext4_xattr_delete_inode	2964	error-inode	mark inode dirty (error %d)	EXT4_ERROR_INODE		
+fs/ext4/xattr.c:ext4_xattr_block_cache_find:3131	fs/ext4/xattr.c	ext4_xattr_block_cache_find	3131	error-inode	block %lu read error	EXT4_ERROR_INODE		
+fs/jbd2/checkpoint.c:__jbd2_log_wait_for_space:116	fs/jbd2/checkpoint.c	__jbd2_log_wait_for_space	116	jbd2-abort		jbd2_journal_abort	- ENOSPC	
+fs/jbd2/checkpoint.c:jbd2_log_do_checkpoint:276	fs/jbd2/checkpoint.c	jbd2_log_do_checkpoint	276	jbd2-abort		jbd2_journal_abort	- EFSCORRUPTED	
+fs/jbd2/checkpoint.c:jbd2_log_do_checkpoint:276#2	fs/jbd2/checkpoint.c	jbd2_log_do_checkpoint	276	efscorrupted		EFSCORRUPTED	arg	
+fs/jbd2/checkpoint.c:jbd2_log_do_checkpoint:277	fs/jbd2/checkpoint.c	jbd2_log_do_checkpoint	277	efscorrupted		EFSCORRUPTED	return	
+fs/jbd2/checkpoint.c:jbd2_cleanup_journal_tail:337	fs/jbd2/checkpoint.c	jbd2_cleanup_journal_tail	337	jbd2-abort		jbd2_journal_abort	- EFSCORRUPTED	
+fs/jbd2/checkpoint.c:jbd2_cleanup_journal_tail:337#2	fs/jbd2/checkpoint.c	jbd2_cleanup_journal_tail	337	efscorrupted		EFSCORRUPTED	arg	
+fs/jbd2/checkpoint.c:jbd2_cleanup_journal_tail:338	fs/jbd2/checkpoint.c	jbd2_cleanup_journal_tail	338	efscorrupted		EFSCORRUPTED	return	
+fs/jbd2/commit.c:jbd2_journal_commit_transaction:574	fs/jbd2/commit.c	jbd2_journal_commit_transaction	574	jbd2-abort		jbd2_journal_abort	err	
+fs/jbd2/commit.c:jbd2_journal_commit_transaction:640	fs/jbd2/commit.c	jbd2_journal_commit_transaction	640	jbd2-abort		jbd2_journal_abort	- EIO	
+fs/jbd2/commit.c:jbd2_journal_commit_transaction:668	fs/jbd2/commit.c	jbd2_journal_commit_transaction	668	jbd2-abort		jbd2_journal_abort	err	
+fs/jbd2/commit.c:jbd2_journal_commit_transaction:811	fs/jbd2/commit.c	jbd2_journal_commit_transaction	811	jbd2-abort		jbd2_journal_abort	err	
+fs/jbd2/commit.c:jbd2_journal_commit_transaction:892	fs/jbd2/commit.c	jbd2_journal_commit_transaction	892	jbd2-abort		jbd2_journal_abort	err	
+fs/jbd2/commit.c:jbd2_journal_commit_transaction:904	fs/jbd2/commit.c	jbd2_journal_commit_transaction	904	jbd2-abort		jbd2_journal_abort	err	
+fs/jbd2/commit.c:jbd2_journal_commit_transaction:915	fs/jbd2/commit.c	jbd2_journal_commit_transaction	915	jbd2-abort		jbd2_journal_abort	err	
+fs/jbd2/journal.c:jbd2_journal_bmap:939	fs/jbd2/journal.c	jbd2_journal_bmap	939	jbd2-abort		jbd2_journal_abort	ret ? ret : - EFSCORRUPTED	
+fs/jbd2/journal.c:jbd2_journal_bmap:939#2	fs/jbd2/journal.c	jbd2_journal_bmap	939	efscorrupted		EFSCORRUPTED	other	
+fs/jbd2/journal.c:journal_check_superblock:1388	fs/jbd2/journal.c	journal_check_superblock	1388	efsbadcrc		EFSBADCRC	assign	
+fs/jbd2/journal.c:jbd2_write_superblock:1833	fs/jbd2/journal.c	jbd2_write_superblock	1833	jbd2-abort		jbd2_journal_abort	ret	
+fs/jbd2/journal.c:jbd2_journal_update_sb_log_tail:1860	fs/jbd2/journal.c	jbd2_journal_update_sb_log_tail	1860	jbd2-abort		jbd2_journal_abort	ret	
+fs/jbd2/journal.c:jbd2_journal_load:2077	fs/jbd2/journal.c	jbd2_journal_load	2077	efscorrupted		EFSCORRUPTED	return	
+fs/jbd2/journal.c:jbd2_journal_destroy:2152	fs/jbd2/journal.c	jbd2_journal_destroy	2152	jbd2-abort		jbd2_journal_abort	ret	
+fs/jbd2/journal.c:jbd2_journal_initialize_fast_commit:2256	fs/jbd2/journal.c	jbd2_journal_initialize_fast_commit	2256	efscorrupted		EFSCORRUPTED	return	
+fs/jbd2/recovery.c:jread:136	fs/jbd2/recovery.c	jread	136	efscorrupted		EFSCORRUPTED	return	
+fs/jbd2/recovery.c:jbd2_do_replay:544	fs/jbd2/recovery.c	jbd2_do_replay	544	efsbadcrc		EFSBADCRC	assign	
+fs/jbd2/recovery.c:do_one_pass:715	fs/jbd2/recovery.c	do_one_pass	715	efsbadcrc		EFSBADCRC	assign	
+fs/jbd2/recovery.c:do_one_pass:807	fs/jbd2/recovery.c	do_one_pass	807	efsbadcrc		EFSBADCRC	assign	
+fs/jbd2/transaction.c:do_get_write_access:1044	fs/jbd2/transaction.c	do_get_write_access	1044	jbd2-abort		jbd2_journal_abort	error	
+fs/jbd2/transaction.c:do_get_write_access:1082	fs/jbd2/transaction.c	do_get_write_access	1082	jbd2-abort		jbd2_journal_abort	error	
+fs/jbd2/transaction.c:do_get_write_access:1097	fs/jbd2/transaction.c	do_get_write_access	1097	jbd2-abort		jbd2_journal_abort	error	
+fs/jbd2/transaction.c:jbd2_journal_get_write_access:1252	fs/jbd2/transaction.c	jbd2_journal_get_write_access	1252	jbd2-abort		jbd2_journal_abort	rc	
+fs/jbd2/transaction.c:jbd2_journal_get_create_access:1322	fs/jbd2/transaction.c	jbd2_journal_get_create_access	1322	jbd2-abort		jbd2_journal_abort	err	
+fs/jbd2/transaction.c:jbd2_journal_get_create_access:1329	fs/jbd2/transaction.c	jbd2_journal_get_create_access	1329	jbd2-abort		jbd2_journal_abort	err	
+fs/jbd2/transaction.c:jbd2_journal_dirty_metadata:1527	fs/jbd2/transaction.c	jbd2_journal_dirty_metadata	1527	euclean		EUCLEAN	return	
+fs/jbd2/transaction.c:jbd2_journal_forget:1861	fs/jbd2/transaction.c	jbd2_journal_forget	1861	jbd2-abort		jbd2_journal_abort	err	
+fs/jbd2/transaction.c:jbd2_journal_file_inode:2770	fs/jbd2/transaction.c	jbd2_journal_file_inode	2770	jbd2-abort		jbd2_journal_abort	err	
+fs/jbd2/transaction.c:jbd2_journal_begin_ordered_truncate:2832	fs/jbd2/transaction.c	jbd2_journal_begin_ordered_truncate	2832	jbd2-abort		jbd2_journal_abort	ret	

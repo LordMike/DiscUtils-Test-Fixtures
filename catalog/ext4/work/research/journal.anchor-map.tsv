@@ -1,0 +1,158 @@
+item	list	cases	reason
+EXT4_FEATURE_COMPAT_HAS_JOURNAL	feature-flags	EXT4-JOURNAL-001,EXT4-JOURNAL-009,EXT4-JOURNAL-008,EXT4-JOURNAL-048	
+EXT3_FEATURE_COMPAT_HAS_JOURNAL	feature-flags	EXT4-JOURNAL-001,EXT4-JOURNAL-009,EXT4-JOURNAL-008,EXT4-JOURNAL-048	
+e2p:has_journal	feature-flags	EXT4-JOURNAL-001,EXT4-JOURNAL-009,EXT4-JOURNAL-008,EXT4-JOURNAL-048	
+EXT4_FEATURE_COMPAT_FAST_COMMIT	feature-flags	EXT4-FASTCOMMIT-001,EXT4-FASTCOMMIT-002,EXT4-FASTCOMMIT-004,EXT4-FASTCOMMIT-025	
+e2p:fast_commit	feature-flags	EXT4-FASTCOMMIT-001,EXT4-FASTCOMMIT-002,EXT4-FASTCOMMIT-004,EXT4-FASTCOMMIT-025	
+EXT4_FEATURE_INCOMPAT_RECOVER	feature-flags	EXT4-JOURNAL-019,EXT4-JOURNAL-020,EXT4-JOURNAL-021,EXT4-JOURNAL-022	
+EXT3_FEATURE_INCOMPAT_RECOVER	feature-flags	EXT4-JOURNAL-019,EXT4-JOURNAL-020,EXT4-JOURNAL-021,EXT4-JOURNAL-022	
+e2p:needs_recovery	feature-flags	EXT4-JOURNAL-019,EXT4-JOURNAL-020,EXT4-JOURNAL-021,EXT4-JOURNAL-022	
+EXT4_FEATURE_INCOMPAT_JOURNAL_DEV	feature-flags	EXT4-JOURNAL-010,EXT4-JOURNAL-009,EXT4-JOURNAL-011	
+EXT3_FEATURE_INCOMPAT_JOURNAL_DEV	feature-flags	EXT4-JOURNAL-010,EXT4-JOURNAL-009,EXT4-JOURNAL-011	
+e2p:journal_dev	feature-flags	EXT4-JOURNAL-010,EXT4-JOURNAL-009,EXT4-JOURNAL-011	
+JBD2_FEATURE_COMPAT_CHECKSUM	feature-flags	EXT4-JOURNAL-032	
+e2p:journal_checksum	feature-flags	EXT4-JOURNAL-032	
+JBD2_FEATURE_INCOMPAT_REVOKE	feature-flags	EXT4-JOURNAL-015,EXT4-JOURNAL-028,EXT4-JOURNAL-029	
+e2p:journal_incompat_revoke	feature-flags	EXT4-JOURNAL-015,EXT4-JOURNAL-028,EXT4-JOURNAL-029	
+JBD2_FEATURE_INCOMPAT_64BIT	feature-flags	EXT4-JOURNAL-017,EXT4-JOURNAL-016	
+e2p:journal_64bit	feature-flags	EXT4-JOURNAL-017,EXT4-JOURNAL-016	
+JBD2_FEATURE_INCOMPAT_ASYNC_COMMIT	feature-flags	EXT4-JOURNAL-036	
+e2p:journal_async_commit	feature-flags	EXT4-JOURNAL-036	
+JBD2_FEATURE_INCOMPAT_CSUM_V2	feature-flags	EXT4-JOURNAL-033	
+e2p:journal_checksum_v2	feature-flags	EXT4-JOURNAL-033	
+JBD2_FEATURE_INCOMPAT_CSUM_V3	feature-flags	EXT4-JOURNAL-034,EXT4-JOURNAL-035	
+e2p:journal_checksum_v3	feature-flags	EXT4-JOURNAL-034,EXT4-JOURNAL-035	
+JBD2_FEATURE_INCOMPAT_FAST_COMMIT	feature-flags	EXT4-FASTCOMMIT-003,EXT4-FASTCOMMIT-005,EXT4-FASTCOMMIT-004,EXT4-FASTCOMMIT-025	
+JBD2_MAGIC_NUMBER	enum-values	EXT4-JOURNAL-023,EXT4-JOURNAL-025,EXT4-JOURNAL-041	
+JBD2_DESCRIPTOR_BLOCK	enum-values	EXT4-JOURNAL-023	
+JBD2_COMMIT_BLOCK	enum-values	EXT4-JOURNAL-023	
+JBD2_REVOKE_BLOCK	enum-values	EXT4-JOURNAL-028,EXT4-JOURNAL-029	
+JBD2_CRC32_CHKSUM	enum-values	EXT4-JOURNAL-032	
+JBD2_CRC32_CHKSUM_SIZE	enum-values	EXT4-JOURNAL-032	
+JBD2_CRC32C_CHKSUM	enum-values	EXT4-JOURNAL-033,EXT4-JOURNAL-034	
+JBD2_MD5_CHKSUM	enum-values	not-relevant	defined in the format but never written or verified by jbd2 (v1 commit checksum is CRC32 only, v2/v3 CRC32C only)
+JBD2_SHA1_CHKSUM	enum-values	not-relevant	defined in the format but never written or verified by jbd2 (v1 commit checksum is CRC32 only, v2/v3 CRC32C only)
+JBD2_FLAG_ESCAPE	enum-values	EXT4-JOURNAL-025	
+JBD2_FLAG_SAME_UUID	enum-values	EXT4-JOURNAL-024	
+JBD2_FLAG_DELETED	enum-values	not-relevant	marked '(Not used?)' in journal.rst; no writer in fs/jbd2, e2fsprogs or debugfs, recovery ignores it
+JBD2_FLAG_LAST_TAG	enum-values	EXT4-JOURNAL-026	
+EXT4_FC_TAG_HEAD	enum-values	EXT4-FASTCOMMIT-006	
+EXT4_FC_TAG_TAIL	enum-values	EXT4-FASTCOMMIT-007	
+EXT4_FC_TAG_PAD	enum-values	EXT4-FASTCOMMIT-009	
+EXT4_FC_TAG_CREAT	enum-values	EXT4-FASTCOMMIT-010,EXT4-FASTCOMMIT-011,EXT4-FASTCOMMIT-019	
+EXT4_FC_TAG_LINK	enum-values	EXT4-FASTCOMMIT-012,EXT4-FASTCOMMIT-014	
+EXT4_FC_TAG_UNLINK	enum-values	EXT4-FASTCOMMIT-013,EXT4-FASTCOMMIT-014	
+EXT4_FC_TAG_ADD_RANGE	enum-values	EXT4-FASTCOMMIT-015,EXT4-FASTCOMMIT-016	
+EXT4_FC_TAG_DEL_RANGE	enum-values	EXT4-FASTCOMMIT-017	
+EXT4_FC_TAG_INODE	enum-values	EXT4-FASTCOMMIT-018	
+EXT4_FC_TAG_BASE_LEN	enum-values	EXT4-FASTCOMMIT-009,EXT4-FASTCOMMIT-007,EXT4-FASTCOMMIT-006	
+EXT4_FC_REPLAY	enum-values	EXT4-FASTCOMMIT-022	
+EXT4_DEFM_JMODE	enum-values	EXT4-JOURNAL-045	
+EXT4_DEFM_JMODE_DATA	enum-values	EXT4-JOURNAL-045	
+EXT4_DEFM_JMODE_ORDERED	enum-values	EXT4-JOURNAL-045	
+EXT4_DEFM_JMODE_WBACK	enum-values	EXT4-JOURNAL-045	
+EXT4_DEFM_NOBARRIER	enum-values	not-relevant	default mount option bit for write-cache flush behaviour; stored in s_default_mount_opts (EXT4-SUPER) but no journal on-disk form
+ext4_super_block.s_journal_uuid	struct-fields	EXT4-JOURNAL-009	
+ext4_super_block.s_journal_dev	struct-fields	EXT4-JOURNAL-009	
+ext4_super_block.s_journal_inum	struct-fields	EXT4-JOURNAL-001,EXT4-JOURNAL-009,EXT4-JOURNAL-008	
+ext4_super_block.s_jnl_backup_type	struct-fields	EXT4-JOURNAL-007,EXT4-JOURNAL-008	
+ext4_super_block.s_jnl_blocks	struct-fields	EXT4-JOURNAL-007,EXT4-JOURNAL-008	
+ext4_super_block.s_last_orphan	struct-fields	not-relevant	head of the orphan inode list; owned by EXT4-ORPHAN
+journal_header_s.h_magic	struct-fields	EXT4-JOURNAL-023,EXT4-JOURNAL-025	
+journal_header_s.h_blocktype	struct-fields	EXT4-JOURNAL-023,EXT4-JOURNAL-014,EXT4-JOURNAL-013	
+journal_header_s.h_sequence	struct-fields	EXT4-JOURNAL-023,EXT4-JOURNAL-038,EXT4-JOURNAL-041,EXT4-JOURNAL-042	
+journal_block_tag3_s.t_blocknr	struct-fields	EXT4-JOURNAL-034,EXT4-JOURNAL-035	
+journal_block_tag3_s.t_flags	struct-fields	EXT4-JOURNAL-034,EXT4-JOURNAL-035	
+journal_block_tag3_s.t_checksum	struct-fields	EXT4-JOURNAL-034,EXT4-JOURNAL-035	
+journal_block_tag3_s.t_blocknr_high	struct-fields	EXT4-JOURNAL-034,EXT4-JOURNAL-035	
+journal_block_tag_s.t_blocknr	struct-fields	EXT4-JOURNAL-016,EXT4-JOURNAL-017	
+journal_block_tag_s.t_checksum	struct-fields	EXT4-JOURNAL-016,EXT4-JOURNAL-033	
+journal_block_tag_s.t_flags	struct-fields	EXT4-JOURNAL-024,EXT4-JOURNAL-025,EXT4-JOURNAL-026	
+journal_block_tag_s.t_blocknr_high	struct-fields	EXT4-JOURNAL-017	
+jbd2_journal_block_tail.t_checksum	struct-fields	EXT4-JOURNAL-033,EXT4-JOURNAL-034	
+jbd2_journal_revoke_header_s.r_header	struct-fields	EXT4-JOURNAL-028,EXT4-JOURNAL-029,EXT4-JOURNAL-031	
+jbd2_journal_revoke_header_s.r_count	struct-fields	EXT4-JOURNAL-028,EXT4-JOURNAL-029,EXT4-JOURNAL-031	
+commit_header.h_magic	struct-fields	EXT4-JOURNAL-023	
+commit_header.h_blocktype	struct-fields	EXT4-JOURNAL-023	
+commit_header.h_sequence	struct-fields	EXT4-JOURNAL-023	
+commit_header.h_chksum_type	struct-fields	EXT4-JOURNAL-032,EXT4-JOURNAL-034	
+commit_header.h_chksum_size	struct-fields	EXT4-JOURNAL-032,EXT4-JOURNAL-034	
+commit_header.h_padding	struct-fields	not-relevant	padding bytes, always zero
+commit_header.h_chksum	struct-fields	EXT4-JOURNAL-032,EXT4-JOURNAL-033,EXT4-JOURNAL-034	
+commit_header.h_commit_sec	struct-fields	EXT4-JOURNAL-023,EXT4-JOURNAL-041,EXT4-JOURNAL-040	
+commit_header.h_commit_nsec	struct-fields	EXT4-JOURNAL-023,EXT4-JOURNAL-041,EXT4-JOURNAL-040	
+journal_superblock_s.s_header	struct-fields	EXT4-JOURNAL-013,EXT4-JOURNAL-014	
+journal_superblock_s.s_blocksize	struct-fields	EXT4-JOURNAL-013	
+journal_superblock_s.s_maxlen	struct-fields	EXT4-JOURNAL-018,EXT4-FASTCOMMIT-003	
+journal_superblock_s.s_first	struct-fields	EXT4-JOURNAL-013,EXT4-JOURNAL-010,EXT4-JOURNAL-037	
+journal_superblock_s.s_sequence	struct-fields	EXT4-JOURNAL-019,EXT4-JOURNAL-038,EXT4-JOURNAL-042	
+journal_superblock_s.s_start	struct-fields	EXT4-JOURNAL-019,EXT4-JOURNAL-020,EXT4-JOURNAL-021,EXT4-JOURNAL-022	
+journal_superblock_s.s_errno	struct-fields	EXT4-JOURNAL-043	
+journal_superblock_s.s_feature_compat	struct-fields	EXT4-JOURNAL-032	
+journal_superblock_s.s_feature_incompat	struct-fields	EXT4-JOURNAL-015,EXT4-JOURNAL-017,EXT4-JOURNAL-033,EXT4-JOURNAL-034,EXT4-JOURNAL-036,EXT4-FASTCOMMIT-003	
+journal_superblock_s.s_feature_ro_compat	struct-fields	not-relevant	no read-only-compatible journal features are defined (JBD2_KNOWN_ROCOMPAT_FEATURES is 0)
+journal_superblock_s.s_uuid	struct-fields	EXT4-JOURNAL-010,EXT4-JOURNAL-034,EXT4-JOURNAL-009	
+journal_superblock_s.s_nr_users	struct-fields	EXT4-JOURNAL-012,EXT4-JOURNAL-010	
+journal_superblock_s.s_users	struct-fields	EXT4-JOURNAL-012,EXT4-JOURNAL-010	
+journal_superblock_s.s_dynsuper	struct-fields	not-relevant	marked '(Not used?)' in journal.rst; no reader or writer in jbd2
+journal_superblock_s.s_max_transaction	struct-fields	not-relevant	marked '(Not used?)' in journal.rst; no reader or writer in jbd2
+journal_superblock_s.s_max_trans_data	struct-fields	not-relevant	marked '(Not used?)' in journal.rst; no reader or writer in jbd2
+journal_superblock_s.s_checksum_type	struct-fields	EXT4-JOURNAL-033,EXT4-JOURNAL-034	
+journal_superblock_s.s_padding2	struct-fields	not-relevant	padding, zero
+journal_superblock_s.s_padding	struct-fields	not-relevant	padding, zero
+journal_superblock_s.s_num_fc_blks	struct-fields	EXT4-FASTCOMMIT-001,EXT4-FASTCOMMIT-002,EXT4-FASTCOMMIT-003	
+journal_superblock_s.s_head	struct-fields	EXT4-JOURNAL-019	
+journal_superblock_s.s_checksum	struct-fields	EXT4-JOURNAL-033,EXT4-JOURNAL-034	
+ext4_fc_tl.fc_tag	struct-fields	EXT4-FASTCOMMIT-006,EXT4-FASTCOMMIT-009,EXT4-FASTCOMMIT-007	
+ext4_fc_tl.fc_len	struct-fields	EXT4-FASTCOMMIT-006,EXT4-FASTCOMMIT-009,EXT4-FASTCOMMIT-007	
+ext4_fc_head.fc_features	struct-fields	EXT4-FASTCOMMIT-006,EXT4-FASTCOMMIT-021	
+ext4_fc_head.fc_tid	struct-fields	EXT4-FASTCOMMIT-006,EXT4-FASTCOMMIT-021	
+ext4_fc_add_range.fc_ino	struct-fields	EXT4-FASTCOMMIT-015,EXT4-FASTCOMMIT-016	
+ext4_fc_add_range.fc_ex	struct-fields	EXT4-FASTCOMMIT-015,EXT4-FASTCOMMIT-016	
+ext4_fc_del_range.fc_ino	struct-fields	EXT4-FASTCOMMIT-017	
+ext4_fc_del_range.fc_lblk	struct-fields	EXT4-FASTCOMMIT-017	
+ext4_fc_del_range.fc_len	struct-fields	EXT4-FASTCOMMIT-017	
+ext4_fc_dentry_info.fc_parent_ino	struct-fields	EXT4-FASTCOMMIT-010,EXT4-FASTCOMMIT-012,EXT4-FASTCOMMIT-013,EXT4-FASTCOMMIT-019	
+ext4_fc_dentry_info.fc_ino	struct-fields	EXT4-FASTCOMMIT-010,EXT4-FASTCOMMIT-012,EXT4-FASTCOMMIT-013,EXT4-FASTCOMMIT-019	
+ext4_fc_dentry_info.fc_dname	struct-fields	EXT4-FASTCOMMIT-010,EXT4-FASTCOMMIT-012,EXT4-FASTCOMMIT-013,EXT4-FASTCOMMIT-019	
+ext4_fc_inode.fc_ino	struct-fields	EXT4-FASTCOMMIT-018	
+ext4_fc_inode.fc_raw_inode	struct-fields	EXT4-FASTCOMMIT-018	
+ext4_fc_tail.fc_tid	struct-fields	EXT4-FASTCOMMIT-007,EXT4-FASTCOMMIT-020	
+ext4_fc_tail.fc_crc	struct-fields	EXT4-FASTCOMMIT-007,EXT4-FASTCOMMIT-020	
+EXT4_JOURNAL_INO	special-inodes	EXT4-JOURNAL-001,EXT4-JOURNAL-008	
+EXT2_JOURNAL_INO	special-inodes	EXT4-JOURNAL-001,EXT4-JOURNAL-008	
+mount:norecovery	mount-options	EXT4-JOURNAL-020	mount option to see the raw (unreplayed) state: skips replay, no on-disk effect
+mount:noload	mount-options	EXT4-JOURNAL-020	mount option to see the raw (unreplayed) state: skips replay, no on-disk effect
+mount:commit	mount-options	not-relevant	journal timing/IO priority tuning, no on-disk effect
+mount:min_batch_time	mount-options	not-relevant	journal timing/IO priority tuning, no on-disk effect
+mount:max_batch_time	mount-options	not-relevant	journal timing/IO priority tuning, no on-disk effect
+mount:journal_ioprio	mount-options	not-relevant	journal timing/IO priority tuning, no on-disk effect
+mount:journal_dev	mount-options	EXT4-JOURNAL-009	mount-time override of the external journal device
+mount:journal_path	mount-options	EXT4-JOURNAL-009	mount-time override of the external journal device
+mount:journal_checksum	mount-options	EXT4-JOURNAL-032,EXT4-JOURNAL-034	
+mount:nojournal_checksum	mount-options	EXT4-JOURNAL-023	clears journal checksum features at next mount, giving the no-checksum journal form
+mount:journal_async_commit	mount-options	EXT4-JOURNAL-036	
+mount:abort	mount-options	EXT4-JOURNAL-043	simulates a journal abort; the on-disk trace is s_errno
+mount:data	mount-options	EXT4-JOURNAL-044,EXT4-JOURNAL-046,EXT4-JOURNAL-045	
+mount:data_err	mount-options	not-relevant	I/O error / write-cache flush behaviour, no on-disk effect
+mount:barrier	mount-options	not-relevant	I/O error / write-cache flush behaviour, no on-disk effect
+mount:nobarrier	mount-options	not-relevant	I/O error / write-cache flush behaviour, no on-disk effect
+mount:journal	mount-options	not-relevant	removed option (Opt_removed), ignored by the kernel
+mount:fc_debug_force	mount-options	EXT4-FASTCOMMIT-025	needs CONFIG_EXT4_DEBUG
+mount:fc_debug_max_replay	mount-options	not-relevant	debug limit on replayed fast commit tags, no on-disk effect
+defm:journal_data	mount-options	EXT4-JOURNAL-045	
+defm:journal_data_ordered	mount-options	EXT4-JOURNAL-045	
+defm:journal_data_writeback	mount-options	EXT4-JOURNAL-045	
+defm:nobarrier	mount-options	not-relevant	default mount flag for write barriers, no journal on-disk form
+mke2fs:-j	tool-options	EXT4-JOURNAL-001,EXT4-JOURNAL-002	
+mke2fs:-J	tool-options	EXT4-JOURNAL-009,EXT4-JOURNAL-010,EXT4-JOURNAL-018,EXT4-JOURNAL-014,EXT4-FASTCOMMIT-001,EXT4-JOURNAL-005	
+mke2fs:-E lazy_journal_init	tool-options	EXT4-JOURNAL-050	
+tune2fs:-j	tool-options	EXT4-JOURNAL-008,EXT4-JOURNAL-001	
+tune2fs:-J	tool-options	EXT4-JOURNAL-012,EXT4-JOURNAL-009,EXT4-FASTCOMMIT-002	
+EXT4_IOC_SHUTDOWN	ioctls	EXT4-JOURNAL-020,EXT4-JOURNAL-019	NOLOGFLUSH (2) leaves a dirty journal, LOGFLUSH (1) a committed-but-unchecked one, DEFAULT (0) freezes first
+EXT4_IOC_CHECKPOINT	ioctls	EXT4-JOURNAL-049	
+EXT4_JOURNAL_DATA_FL	inode-flags	EXT4-JOURNAL-047	
+EXT3_JOURNAL_DATA_FL	inode-flags	EXT4-JOURNAL-047	
+FS_JOURNAL_DATA_FL	inode-flags	EXT4-JOURNAL-047	
+EXT4_INODE_JOURNAL_DATA	inode-flags	EXT4-JOURNAL-047	
+mke2fs:-E assume_storage_prezeroed	tool-options	EXT4-JOURNAL-050	opposite option: skips zeroing the journal because storage is known zero; relates to the stale-journal-area form

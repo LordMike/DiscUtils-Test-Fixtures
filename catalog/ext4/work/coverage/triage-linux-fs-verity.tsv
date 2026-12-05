@@ -1,0 +1,5 @@
+repo	path	decision	reason
+linux	fs/verity/Kconfig	read	FS_VERITY config options; help text says the Merkle tree is cached at a 64K aligned pagecache offset and names the supporting filesystems (ext4, f2fs, btrfs), so it makes format-relevant claims
+linux	fs/verity/Makefile	skip	build glue: object list for the fs/verity Makefile
+linux	fs/verity/init.c	skip	module initialization, sysctl registration (require_signatures policy knob) and rate-limited printk logging; no on-disk structure or reader-facing format
+linux	fs/verity/pagecache.c	read	defines how Merkle tree pages are read from and indexed in the inode page cache, and fills zero-data-block hashes into tree pages; describes where the tree sits in the file

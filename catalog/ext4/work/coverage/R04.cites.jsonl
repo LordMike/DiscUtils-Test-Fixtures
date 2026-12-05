@@ -1,0 +1,29 @@
+{"id": "EXT4-EXTENTS-011", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/extents.c: rewrite_extent_replay (splits an initialized extent longer than EXT_INIT_MAX_LEN)"}}
+{"id": "EXT4-EXTENTS-012", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/extents.c: rewrite_extent_replay (splits an unwritten extent longer than EXT_UNINIT_MAX_LEN)"}}
+{"id": "EXT4-EXTENTS-016", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/extents.c: load_extents (merges neighbouring extents only when their EXT2_EXTENT_FLAGS_UNINIT bits are equal)"}}
+{"id": "EXT4-EXTENTS-021", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/extents.c: e2fsck_should_rebuild_extents (levels that could be narrowed or collapsed are rebuilt in pass 1E)"}}
+{"id": "EXT4-EXTENTS-008", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/extents.c: e2fsck_check_rebuild_extents (ext2fs_max_extent_depth bound, MAX_EXTENT_DEPTH_COUNT)"}}
+{"id": "EXT4-EXTENTS-022", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/extents.c: rebuild_extent_tree and find_blocks (block-mapped file converted to extents by merging contiguous blocks)"}}
+{"id": "EXT4-LINKS-007", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/pass4.c: e2fsck_pass4 (directory with link_counted above EXT2_LINK_MAX stored as 1; sets dir_nlink when absent)"}}
+{"id": "EXT4-LINKS-008", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/pass4.c: e2fsck_pass4 (indexed directory with stored link count 1 and more subdirectories than before is fixed under PR_4_DIR_OVERFLOW_REF_COUNT instead of the ordinary bad-count problem)"}}
+{"id": "EXT4-EAINODE-009", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/pass4.c: check_ea_inode (old Lustre-style xattr inodes have no stored refcount; i_ctime equals i_atime)"}}
+{"id": "EXT4-EAINODE-003", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/pass4.c: check_ea_inode (ext2fs_get_ea_inode_ref / ext2fs_set_ea_inode_ref, EXT4_EA_INODE_FL)"}}
+{"id": "EXT4-BITMAPS-002", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/pass5.c: check_block_end (padding bits of the last group and the tail of every block bitmap block)"}}
+{"id": "EXT4-BITMAPS-003", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/pass5.c: check_block_end (bits past the end of the filesystem in the last group must be set)"}}
+{"id": "EXT4-BITMAPS-004", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/pass5.c: check_inode_end (padding bits past inodes_per_group in every inode bitmap block)"}}
+{"id": "EXT4-BITMAPS-006", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/pass5.c: check_block_bitmaps (PR_5_BLOCK_UNINIT: a used block in a BLOCK_UNINIT group clears the flag)"}}
+{"id": "EXT4-BITMAPS-007", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/pass5.c: check_inode_bitmaps (groups with INODE_UNINIT are skipped when group descriptor checksums are enabled)"}}
+{"id": "EXT4-BITMAPS-008", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/pass5.c: check_inode_bitmaps (sets EXT2_BG_INODE_ZEROED after a discard that zeroes data)"}}
+{"id": "EXT4-CSUM-007", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/pass5.c: check_inode_bitmap_checksum and check_block_bitmap_checksum (checksum over inodes_per_group/8 and clusters_per_group/8 bytes)"}}
+{"id": "EXT4-CSUM-024", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/pass5.c: check_inode_bitmap_checksum, check_block_bitmap_checksum (groups with INODE_UNINIT / BLOCK_UNINIT are not verified)"}}
+{"id": "EXT4-FEATURES-010", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/pass1b.c: e2fsck_pass1_dupblocks (-E unshare_blocks clears shared_blocks when no duplicate block remains)"}}
+{"id": "EXT4-FEATURES-010", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/e2fsck.8.in: unshare_blocks"}}
+{"id": "EXT4-INLINE-026", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/pass3.c: e2fsck_get_lost_and_found (PR_3_LPF_INLINE_DATA: lost+found must not be inline)"}}
+{"id": "EXT4-DIR-017", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/pass3.c: check_root (ext2fs_new_dir_block(fs, EXT2_ROOT_INO, EXT2_ROOT_INO): '.' and '..' both name inode 2)"}}
+{"id": "EXT4-DIR-010", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/pass3.c: check_root and e2fsck_get_lost_and_found (new directory is one block holding '.' and '..')"}}
+{"id": "EXT4-DIR-009", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/emptydir.c: add_empty_dirblock, process_empty_dirblock (blocks holding no entries are detected; inode 11 is skipped)"}}
+{"id": "EXT4-SPECIALINO-002", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/badblocks.c: check_bb_inode_blocks (block numbers outside the filesystem in inode 1 are cleared)"}}
+{"id": "EXT4-SPECIALINO-004", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/badblocks.c: read_bad_blocks_file (ext2fs_update_bb_inode rewrites the bad blocks inode map)"}}
+{"id": "EXT4-JOURNAL-034", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/jfs_user.h: jbd2_descriptor_block_csum_set (crc32c over the whole block with t_checksum zero, seeded with j_csum_seed)"}}
+{"id": "EXT4-SUPER-007", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/e2fsck.h: E2FSCK_CURRENT_REV (1, the last revision level e2fsck supports)"}}
+{"id": "EXT4-CASEFOLD-006", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/dx_dirinfo.c: e2fsck_add_dx_dir (casefolded_hash taken from EXT4_CASEFOLD_FL)"}}

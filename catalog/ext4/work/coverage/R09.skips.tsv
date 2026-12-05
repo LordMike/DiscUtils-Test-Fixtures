@@ -1,0 +1,7 @@
+e2fsprogs	lib/ext2fs/tdb.c	vendored Samba TDB key-value database library; not an ext4 structure
+e2fsprogs	lib/ext2fs/test_io.c	test I/O manager that logs and forwards block reads and writes; no format content
+e2fsprogs	lib/ext2fs/tst_badblocks.c	unit test of the in-memory badblocks list and its text-file import/export; the list file is tool input, not a volume structure
+e2fsprogs	lib/ext2fs/tst_bitmaps.c	unit test of in-memory bitmap operations driven by a command script; no on-disk form
+e2fsprogs	lib/ext2fs/tst_iscan.c	unit test of the in-memory inode scan over a test I/O manager skipping listed bad blocks; no new on-disk form
+e2fsprogs	lib/ext2fs/undo_io.c	e2undo undo-file format (E2UNDO02 header, key blocks) is a separate file written by e2fsprogs tools, not a structure of an ext4 volume
+e2fsprogs	lib/ext2fs/unix_io.c	POSIX block I/O channel: caching, alignment, discard and zeroout calls; no on-disk format

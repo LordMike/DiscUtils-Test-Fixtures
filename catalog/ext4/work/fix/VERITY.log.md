@@ -1,0 +1,9 @@
+# VERITY wave 2 log
+Sources read (pinned): fs/ext4/verity.c, fs/verity/{open,enable,signature,hash_algs}.c, fsverity_private.h, Kconfig, include/{linux,uapi/linux}/fsverity.h, Documentation/filesystems/{fsverity.rst,ext4/verity.rst}, ext4 ioctl.c/super.c/orphan.c, e2fsprogs misc/{mke2fs,tune2fs}.c, create_inode.c, e2fsck/pass1.c, lib/e2p/ls.c, RelNotes 1.44.4..1.47.4.
+1. Lint: 001, 016, 017, 018 hedges fixed (cited). Remaining lint lines for VERITY are `requires`/`excludes` and missing `since`, owned by the other worker.
+2. Notes items: 008 settled (no i_size==0 refusal; zero root hash); 010 range check commit 5306892a50bf (v6.3-rc1); 012/018 function is validate_fsverity_descriptor; 001 since set (v5.4-rc1 c93d8f885809 + e2fsprogs 1.44.4); Kconfig 64K claim: on-disk start is round_up(i_size,65536), covered by 002/003/004.
+3. Ledger: 2 unverified rows verified (Linux v5.4-rc1), 6.3 row gets commit citation. No older on-disk form found: git log of fs/ext4/verity.c shows no layout change, descriptor version is 1 only; so no past-form case.
+4. Splits/variants: 007 split (NEW-VERITY-001 three levels); NEW-VERITY-002 max descriptor size; variants on 002 (fs block size) and 010 (log_blocksize 10, 11).
+5. Duplicates: EXT4-INLINE-029 does not exist in cases.jsonl; 015 stays the verity-side case.
+6. Retired as failure cases: 016, 018 (nine rules in invariant-leads).
+For the other worker / merge: 002 `excludes` names retired VERITY-016; 002 `since` says e2fsprogs 1.44.4 while the kernel on-disk form is v5.4-rc1; 015 since "e2fsprogs 1.43.0 (tools)" and 003-014 since are null; fsverity.rst says e2fsprogs v1.45.2 supports verity while RelNotes show 1.44.4 (accept/mke2fs), 1.44.5 (fixes), 1.45.2 (e2fsck beyond-i_size). FASTCOMMIT: ext4_end_enable_verity marks fast commit ineligible (EXT4_FC_REASON_VERITY), already FASTCOMMIT-023.

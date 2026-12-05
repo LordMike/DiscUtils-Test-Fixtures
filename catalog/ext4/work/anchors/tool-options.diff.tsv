@@ -1,0 +1,7 @@
+item	change
+tune2fs:-Q usr	renamed:tune2fs:-E usr
+tune2fs:-Q ^usr	renamed:tune2fs:-E ^usr
+tune2fs:-Q grp	renamed:tune2fs:-E grp
+tune2fs:-Q ^grp	renamed:tune2fs:-E ^grp
+tune2fs:-Q prj	renamed:tune2fs:-E prj
+tune2fs:-Q ^prj	renamed:tune2fs:-E ^prj

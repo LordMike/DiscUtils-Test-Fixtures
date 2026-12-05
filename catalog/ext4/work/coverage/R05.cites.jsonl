@@ -1,0 +1,60 @@
+{"id": "EXT4-JOURNAL-021", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: jbd2_journal_recover (s_start == 0: no recovery)"}}
+{"id": "EXT4-JOURNAL-023", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: do_one_pass (JBD2_DESCRIPTOR_BLOCK, JBD2_COMMIT_BLOCK, next_commit_ID++)"}}
+{"id": "EXT4-JOURNAL-038", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: do_one_pass (JBD2_DESCRIPTOR_BLOCK, JBD2_COMMIT_BLOCK, next_commit_ID++)"}}
+{"id": "EXT4-JOURNAL-024", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: count_tags, do_one_pass (JBD2_FLAG_SAME_UUID, JBD2_FLAG_LAST_TAG)"}}
+{"id": "EXT4-JOURNAL-026", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: count_tags, do_one_pass (JBD2_FLAG_SAME_UUID, JBD2_FLAG_LAST_TAG)"}}
+{"id": "EXT4-JOURNAL-025", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: do_one_pass (JBD2_FLAG_ESCAPE restores JBD2_MAGIC_NUMBER)"}}
+{"id": "EXT4-JOURNAL-016", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: read_tag_block (t_blocknr_high only with 64bit), scan_revoke_records (record_len 4 or 8)"}}
+{"id": "EXT4-JOURNAL-017", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: read_tag_block (t_blocknr_high only with 64bit), scan_revoke_records (record_len 4 or 8)"}}
+{"id": "EXT4-JOURNAL-028", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: scan_revoke_records (r_count, record_len)"}}
+{"id": "EXT4-JOURNAL-029", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: scan_revoke_records (r_count, record_len)"}}
+{"id": "EXT4-JOURNAL-031", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: scan_revoke_records (r_count, record_len)"}}
+{"id": "EXT4-JOURNAL-030", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: do_one_pass (PASS_SCAN, PASS_REVOKE, PASS_REPLAY)"}}
+{"id": "EXT4-JOURNAL-030", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/revoke.c: jbd2_journal_set_revoke, jbd2_journal_test_revoke (tid_gt)"}}
+{"id": "EXT4-JOURNAL-028", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/revoke.c: jbd2_journal_set_revoke, jbd2_journal_test_revoke (tid_gt)"}}
+{"id": "EXT4-JOURNAL-029", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/revoke.c: jbd2_journal_set_revoke, jbd2_journal_test_revoke (tid_gt)"}}
+{"id": "EXT4-JOURNAL-028", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/revoke.c: write_one_revoke_record, flush_descriptor (r_count = offset, record size 4 or 8, csum tail space)"}}
+{"id": "EXT4-JOURNAL-029", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/revoke.c: write_one_revoke_record, flush_descriptor (r_count = offset, record size 4 or 8, csum tail space)"}}
+{"id": "EXT4-JOURNAL-031", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/revoke.c: write_one_revoke_record, flush_descriptor (r_count = offset, record size 4 or 8, csum tail space)"}}
+{"id": "EXT4-JOURNAL-015", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/revoke.c: jbd2_journal_revoke (sets JBD2_FEATURE_INCOMPAT_REVOKE)"}}
+{"id": "EXT4-JOURNAL-032", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: calc_chksums, do_one_pass (COMPAT_CHECKSUM crc32_be over descriptor and data blocks, h_chksum_type JBD2_CRC32_CHKSUM)"}}
+{"id": "EXT4-JOURNAL-033", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: jbd2_descriptor_block_csum_verify, jbd2_commit_block_csum_verify, jbd2_block_tag_csum_verify (be16 tag checksum for v2, be32 for v3)"}}
+{"id": "EXT4-JOURNAL-034", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: jbd2_descriptor_block_csum_verify, jbd2_commit_block_csum_verify, jbd2_block_tag_csum_verify (be16 tag checksum for v2, be32 for v3)"}}
+{"id": "EXT4-JOURNAL-035", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: jbd2_descriptor_block_csum_verify, jbd2_commit_block_csum_verify, jbd2_block_tag_csum_verify (be16 tag checksum for v2, be32 for v3)"}}
+{"id": "EXT4-JOURNAL-036", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: do_one_pass (chksum_error, async commit branch)"}}
+{"id": "EXT4-JOURNAL-040", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: do_one_pass (chksum_error, async commit branch)"}}
+{"id": "EXT4-JOURNAL-037", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: wrap macro (wrap point j_last, j_fc_last when fast_commit is set)"}}
+{"id": "EXT4-JOURNAL-039", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: do_one_pass (non-matching block ends the scan, transaction without commit block not replayed)"}}
+{"id": "EXT4-JOURNAL-041", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: do_one_pass (need_check_commit_time, last_trans_commit_time, ignore_crc_mismatch)"}}
+{"id": "EXT4-JOURNAL-042", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: do_one_pass (tid_geq on next_commit_ID)"}}
+{"id": "EXT4-JOURNAL-050", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: jbd2_journal_recover (s_start == 0 returns before any log block is read)"}}
+{"id": "EXT4-FASTCOMMIT-005", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: fc_do_one_pass (j_fc_replay_callback, JBD2_FC_REPLAY_STOP)"}}
+{"id": "EXT4-FASTCOMMIT-020", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: fc_do_one_pass (j_fc_replay_callback, JBD2_FC_REPLAY_STOP)"}}
+{"id": "EXT4-FASTCOMMIT-021", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/recovery.c: fc_do_one_pass (j_fc_replay_callback, JBD2_FC_REPLAY_STOP)"}}
+{"id": "EXT4-QUOTA-001", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/quota.c: move_quota_inode (mode 0100600, links 1, EXT2_IMMUTABLE_FL, EXT4_EXTENTS_FL with extents)"}}
+{"id": "EXT4-QUOTA-016", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/quota.c: e2fsck_hide_quota (legacy visible quota file replaced by hidden inode)"}}
+{"id": "EXT4-PROJECT-002", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/quota.c: e2fsck_validate_quota_inodes (project quota inode only bounded by s_inodes_count and reserved inodes)"}}
+{"id": "EXT4-HTREE-002", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: calculate_tree (indirect_levels 0, 1 or 2 by leaf count against root limit and ext2fs_htree_intnode_maxrecs)"}}
+{"id": "EXT4-HTREE-003", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: calculate_tree (indirect_levels 0, 1 or 2 by leaf count against root limit and ext2fs_htree_intnode_maxrecs)"}}
+{"id": "EXT4-HTREE-005", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: calculate_tree (indirect_levels 0, 1 or 2 by leaf count against root limit and ext2fs_htree_intnode_maxrecs)"}}
+{"id": "EXT4-HTREE-002", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: set_root_node, set_int_node (limit = (blocksize - (32 or 8 + csum_size)) / 8)"}}
+{"id": "EXT4-HTREE-022", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: set_root_node, set_int_node (limit = (blocksize - (32 or 8 + csum_size)) / 8)"}}
+{"id": "EXT4-HTREE-003", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: set_int_node (fake dirent inode 0 spanning the block, then count/limit)"}}
+{"id": "EXT4-HTREE-004", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: set_int_node (fake dirent inode 0 spanning the block, then count/limit)"}}
+{"id": "EXT4-HTREE-019", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: set_root_node, set_int_node (csum_size = sizeof(struct ext2_dx_tail) reduces limit)"}}
+{"id": "EXT4-HTREE-020", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: set_root_node, set_int_node (csum_size = sizeof(struct ext2_dx_tail) reduces limit)"}}
+{"id": "EXT4-HTREE-021", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: copy_dir_entries (hashes[] low bit set when first hash equals prev_hash)"}}
+{"id": "EXT4-HTREE-006", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: fill_dir_block, set_root_node (hash_alg + 3 for unsigned hash in memory, dx_root stores s_def_hash_version)"}}
+{"id": "EXT4-HTREE-007", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: fill_dir_block, set_root_node (hash_alg + 3 for unsigned hash in memory, dx_root stores s_def_hash_version)"}}
+{"id": "EXT4-HTREE-008", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: fill_dir_block, set_root_node (hash_alg + 3 for unsigned hash in memory, dx_root stores s_def_hash_version)"}}
+{"id": "EXT4-SUPER-020", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: fill_dir_block, set_root_node (hash_alg + 3 for unsigned hash in memory, dx_root stores s_def_hash_version)"}}
+{"id": "EXT4-CASEFOLD-015", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: fill_dir_block, copy_dir_entries (ext2fs_dir_rec_len with hash, EXT2_DIRENT_HASHES)"}}
+{"id": "EXT4-CASEFOLD-017", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: fill_dir_block, copy_dir_entries (ext2fs_dir_rec_len with hash, EXT2_DIRENT_HASHES)"}}
+{"id": "EXT4-CASEFOLD-016", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: set_root_node (EXT2_HASH_SIPHASH when ext4_hash_in_dirent)"}}
+{"id": "EXT4-DIR-009", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: write_dir_block (lost+found keeps extra blocks, rewritten with ext2fs_new_dir_block)"}}
+{"id": "EXT4-SPECIALINO-015", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: write_dir_block (lost+found keeps extra blocks, rewritten with ext2fs_new_dir_block)"}}
+{"id": "EXT4-DIR-006", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/rehash.c: copy_dir_entries (ext2fs_initialize_dirent_tail at the end of every leaf)"}}
+{"id": "EXT4-GROUPS-003", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/util.c: get_backup_sb (candidate backup superblocks at group 0 and ext2fs_list_backups groups, block+1 on 1 KiB blocks)"}}
+{"id": "EXT4-SPECIAL-009", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/util.c: ext2_file_type (S_IF* mode to EXT2_FT_* code)"}}
+{"id": "EXT4-DIR-001", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/util.c: ext2_file_type (S_IF* mode to EXT2_FT_* code)"}}
+{"id": "EXT4-MMP-002", "source_add": {"kind": "e2fsprogs", "ref": "e2fsck/util.c: dump_mmp_msg (mmp_magic, mmp_check_interval, mmp_seq, mmp_time, mmp_nodename, mmp_bdevname)"}}

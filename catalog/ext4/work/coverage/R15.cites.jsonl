@@ -1,0 +1,30 @@
+{"id": "EXT4-GROUPS-002", "source_add": {"kind": "kernel", "ref": "fs/ext4/block_validity.c: ext4_setup_system_zone (per group: ext4_num_base_meta_blocks, block bitmap, inode bitmap, inode table)"}}
+{"id": "EXT4-GROUPS-002", "source_add": {"kind": "kernel", "ref": "fs/ext4/fsmap.c: ext4_getfsmap_find_sb, ext4_getfsmap_find_fixed_metadata (superblock, GDT, reserved GDT, bitmaps and inode table as fixed metadata)"}}
+{"id": "EXT4-JOURNAL-001", "source_add": {"kind": "kernel", "ref": "fs/ext4/block_validity.c: ext4_setup_system_zone, ext4_protect_reserved_inode (journal inode blocks added to the system zone)"}}
+{"id": "EXT4-GROUPS-021", "source_add": {"kind": "kernel", "ref": "fs/ext4/fsmap.c: ext4_getfsmap_find_sb (reserved GDT blocks only when meta_bg is off or metagroup < s_first_meta_bg)"}}
+{"id": "EXT4-RESIZE-008", "source_add": {"kind": "kernel", "ref": "fs/ext4/fsmap.c: ext4_getfsmap_find_sb (comment: s_reserved_gdt_blocks can be 0; no reserved GDT extent then)"}}
+{"id": "EXT4-XATTR-012", "source_add": {"kind": "kernel", "ref": "fs/ext4/xattr_trusted.c: ext4_xattr_trusted_handler (prefix trusted., index EXT4_XATTR_INDEX_TRUSTED)"}}
+{"id": "EXT4-SUPER-045", "source_add": {"kind": "kernel", "ref": "fs/ext4/sysfs.c: print_tstamp (first and last error time read as (hi << 32) + lo)"}}
+{"id": "EXT4-TIME-005", "source_add": {"kind": "kernel", "ref": "fs/ext4/inode-test.c: test_data / inode_test_xtimestamp_decoding (extra 6: epoch bits 2, 1 ns at 0x27fffffff)"}}
+{"id": "EXT4-TIME-007", "source_add": {"kind": "kernel", "ref": "fs/ext4/inode-test.c: test_data / inode_test_xtimestamp_decoding (extra 0xFFFFFFFF: tv_nsec = 2^30-1, tv_sec 0x300000000)"}}
+{"id": "EXT4-TIME-008", "source_add": {"kind": "kernel", "ref": "fs/ext4/inode-test.c: test_data / inode_test_xtimestamp_decoding (lower bound 0x80000000 with extra bits 1)"}}
+{"id": "EXT4-TIME-009", "source_add": {"kind": "kernel", "ref": "fs/ext4/inode-test.c: test_data / inode_test_xtimestamp_decoding (lower bound 0x100000000 with extra bits 1)"}}
+{"id": "EXT4-TIME-010", "source_add": {"kind": "kernel", "ref": "fs/ext4/inode-test.c: test_data / inode_test_xtimestamp_decoding (epoch bits 2: 0x180000000 .. 0x27fffffff)"}}
+{"id": "EXT4-TIME-011", "source_add": {"kind": "kernel", "ref": "fs/ext4/inode-test.c: test_data / inode_test_xtimestamp_decoding (epoch bits 3: upper bound 0x37fffffff)"}}
+{"id": "EXT4-TIME-013", "source_add": {"kind": "kernel", "ref": "fs/ext4/inode-test.c: test_data / inode_test_xtimestamp_decoding (-0x80000000 and -1 with no extra bits)"}}
+{"id": "EXT4-HTREE-006", "source_add": {"kind": "kernel", "ref": "fs/ext4/hash-test.c: ext4_dirhash_test_cases (half_md4_abc, empty_half_md4, half_md4_seeded: fixed hash and minor hash)"}}
+{"id": "EXT4-HTREE-007", "source_add": {"kind": "kernel", "ref": "fs/ext4/hash-test.c: ext4_dirhash_test_cases (legacy_abc, legacy_unsigned_abc: minor hash 0)"}}
+{"id": "EXT4-HTREE-008", "source_add": {"kind": "kernel", "ref": "fs/ext4/hash-test.c: ext4_dirhash_test_cases (tea_abc, tea_unsigned_abc)"}}
+{"id": "EXT4-SUPER-019", "source_add": {"kind": "kernel", "ref": "fs/ext4/hash-test.c: ext4_dirhash_test_cases (half_md4_non_ascii_signed/unsigned, tea_non_ascii_signed/unsigned), test_ext4fs_dirhash_signed_unsigned_differ_on_nonascii"}}
+{"id": "EXT4-SUPER-020", "source_add": {"kind": "kernel", "ref": "fs/ext4/hash-test.c: ext4_dirhash_test_cases (half_md4_non_ascii_signed/unsigned, tea_non_ascii_signed/unsigned), test_ext4fs_dirhash_signed_unsigned_differ_on_nonascii"}}
+{"id": "EXT4-SUPER-024", "source_add": {"kind": "kernel", "ref": "fs/ext4/hash-test.c: test_ext4fs_dirhash_seed_changes_result, ext4_dirhash_test_cases (half_md4_seeded)"}}
+{"id": "EXT4-SUPER-025", "source_add": {"kind": "kernel", "ref": "fs/ext4/hash-test.c: ext4_dirhash_test_cases (use_seed false: built-in default seed)"}}
+{"id": "EXT4-CASEFOLD-006", "source_add": {"kind": "kernel", "ref": "fs/ext4/hash-test.c: test_ext4fs_dirhash_casefolded_names_hash_consistently (Alpha and aLPHa hash equally)"}}
+{"id": "EXT4-CASEFOLD-008", "source_add": {"kind": "kernel", "ref": "fs/ext4/hash-test.c: test_ext4fs_dirhash_casefold_fallback (invalid UTF-8 hashes as the raw bytes)"}}
+{"id": "EXT4-CASEFOLD-016", "source_add": {"kind": "kernel", "ref": "fs/ext4/hash-test.c: test_ext4fs_dirhash_siphash_without_key_returns_einval (DX_HASH_SIPHASH without a key is refused)"}}
+{"id": "EXT4-EXTENTS-013", "source_add": {"kind": "kernel", "ref": "fs/ext4/extents-test.c: test_split_convert_params (unwritten and written splits)"}}
+{"id": "EXT4-EXTENTS-016", "source_add": {"kind": "kernel", "ref": "fs/ext4/extents-test.c: test_split_convert_params (split writ extent to 3 extents and convert 2nd half to unwrit)"}}
+{"id": "EXT4-CRYPT-019", "source_add": {"kind": "kernel", "ref": "fs/ext4/extents-test.c: test_split_convert_params (zeroout tests)"}}
+{"id": "EXT4-EXTENTS-011", "source_add": {"kind": "kernel", "ref": "fs/ext4/extents.c: ext4_can_extents_be_merged (combined length above EXT_INIT_MAX_LEN not merged)"}}
+{"id": "EXT4-EXTENTS-012", "source_add": {"kind": "kernel", "ref": "fs/ext4/extents.c: ext4_can_extents_be_merged (unwritten combined length above EXT_UNWRITTEN_MAX_LEN not merged)"}}
+{"id": "EXT4-BITMAPS-002", "source_add": {"kind": "kernel", "ref": "fs/ext4/mballoc-test.c: mbt_grp_ctx_init (bits past EXT4_CLUSTERS_PER_GROUP set in the bitmap block)"}}

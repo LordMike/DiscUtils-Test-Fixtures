@@ -1,0 +1,18 @@
+item	value	comment	source
+EXT4_XATTR_INDEX_USER	1		fs/ext4/xattr.h:19
+EXT4_XATTR_INDEX_POSIX_ACL_ACCESS	2		fs/ext4/xattr.h:20
+EXT4_XATTR_INDEX_POSIX_ACL_DEFAULT	3		fs/ext4/xattr.h:21
+EXT4_XATTR_INDEX_TRUSTED	4		fs/ext4/xattr.h:22
+EXT4_XATTR_INDEX_LUSTRE	5		fs/ext4/xattr.h:23
+EXT4_XATTR_INDEX_SECURITY	6		fs/ext4/xattr.h:24
+EXT4_XATTR_INDEX_SYSTEM	7		fs/ext4/xattr.h:25
+EXT4_XATTR_INDEX_RICHACL	8		fs/ext4/xattr.h:26
+EXT4_XATTR_INDEX_ENCRYPTION	9		fs/ext4/xattr.h:27
+EXT4_XATTR_INDEX_HURD	10	Reserved for Hurd	fs/ext4/xattr.h:28
+handler:EXT4_XATTR_INDEX_USER	ext4_xattr_user_handler	handler map entry	fs/ext4/xattr.c:89
+handler:EXT4_XATTR_INDEX_POSIX_ACL_ACCESS	nop_posix_acl_access	handler map entry	fs/ext4/xattr.c:91
+handler:EXT4_XATTR_INDEX_POSIX_ACL_DEFAULT	nop_posix_acl_default	handler map entry	fs/ext4/xattr.c:92
+handler:EXT4_XATTR_INDEX_TRUSTED	ext4_xattr_trusted_handler	handler map entry	fs/ext4/xattr.c:94
+handler:EXT4_XATTR_INDEX_SECURITY	ext4_xattr_security_handler	handler map entry	fs/ext4/xattr.c:96
+handler:EXT4_XATTR_INDEX_HURD	ext4_xattr_hurd_handler	handler map entry	fs/ext4/xattr.c:98
+EXT4_XATTR_NAME_ENCRYPTION_CONTEXT	"c"		fs/ext4/xattr.h:139

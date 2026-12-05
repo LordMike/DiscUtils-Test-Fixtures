@@ -1,0 +1,36 @@
+problem-codes	PR_0_ORPHAN_CLEAR_INODE	set-aside: informational message ('Clearing' or 'Truncating' orphaned inode) printed for each valid orphan, not a violation
+problem-codes	PR_0_ORPHAN_ILLEGAL_BLOCK_NUM	EXT4-INV-ORPHAN-018
+problem-codes	PR_0_ORPHAN_ALREADY_CLEARED_BLOCK	EXT4-INV-ORPHAN-019
+problem-codes	PR_0_ORPHAN_ILLEGAL_HEAD_INODE	EXT4-INV-ORPHAN-001
+problem-codes	PR_0_ORPHAN_ILLEGAL_INODE	EXT4-INV-ORPHAN-002,EXT4-INV-ORPHAN-006
+problem-codes	PR_0_ORPHAN_FILE_HOLE	EXT4-INV-ORPHAN-010
+problem-codes	PR_0_ORPHAN_FILE_BAD_MAGIC	EXT4-INV-ORPHAN-011
+problem-codes	PR_0_ORPHAN_FILE_BAD_CHECKSUM	EXT4-INV-ORPHAN-012
+problem-codes	PR_0_ORPHAN_FILE_WRONG_SIZE	EXT4-INV-ORPHAN-008
+problem-codes	PR_1_ORPHAN_LIST_REFUGEES	set-aside: latch question header printed once before PR_1_LOW_DTIME items; the dtime rule belongs to the INODE area
+problem-codes	PR_1_ORPHAN_FILE_BAD_MODE	EXT4-INV-ORPHAN-013
+problem-codes	PR_1_ORPHAN_FILE_NOT_CLEAR	EXT4-INV-ORPHAN-014
+problem-codes	PR_6_ORPHAN_FILE_WITHOUT_JOURNAL	EXT4-INV-ORPHAN-015
+problem-codes	PR_6_ORPHAN_FILE_TRUNC_FAILED	set-aside: reports that a repair step (truncating the orphan file) failed; not a format rule
+problem-codes	PR_6_ORPHAN_FILE_CORRUPTED	EXT4-INV-ORPHAN-008,EXT4-INV-ORPHAN-010 (the fix: truncate and recreate the file after check_init_orphan_file returns 1)
+problem-codes	PR_6_ORPHAN_FILE_BITMAP_INVALID	set-aside: the checker declines to repair the orphan file because the bitmaps are invalid; a limit of the repair, not a rule
+problem-codes	PR_6_ORPHAN_FILE_CREATE_FAILED	set-aside: reports that recreating the orphan file failed; not a format rule
+problem-codes	PR_6_ORPHAN_BLOCK_DIRTY	EXT4-INV-ORPHAN-011,EXT4-INV-ORPHAN-012
+problem-codes	PR_6_ORPHAN_PRESENT_CLEAN_FILE	EXT4-INV-ORPHAN-017
+problem-codes	PR_6_ORPHAN_PRESENT_NO_FILE	EXT4-INV-ORPHAN-016
+problem-codes	PR_6_ORPHAN_FILE_WRONG_SIZE	EXT4-INV-ORPHAN-008
+problem-codes	PR_6_ORPHAN_FILE_HOLE	EXT4-INV-ORPHAN-010
+kernel-checks	fs/ext4/ialloc.c:ext4_orphan_get:1385	set-aside: initialiser err = -EFSCORRUPTED of the value returned by the bad_orphan exit; the checks are the goto sites (1429)
+kernel-checks	fs/ext4/ialloc.c:ext4_orphan_get:1406	EXT4-INV-ORPHAN-004
+kernel-checks	fs/ext4/ialloc.c:ext4_orphan_get:1429	EXT4-INV-ORPHAN-001,EXT4-INV-ORPHAN-002,EXT4-INV-ORPHAN-003,EXT4-INV-ORPHAN-005,EXT4-INV-ORPHAN-006
+kernel-checks	fs/ext4/orphan.c:ext4_init_orphan_info:596	EXT4-INV-ORPHAN-009
+kernel-checks	fs/ext4/orphan.c:ext4_init_orphan_info:619	EXT4-INV-ORPHAN-011
+kernel-checks	fs/ext4/orphan.c:ext4_init_orphan_info:625	EXT4-INV-ORPHAN-012
+checksums	orphan_file_block	EXT4-INV-ORPHAN-012
+tests	tests/f_bigalloc_orphan_list	set-aside: test exercises processing of a valid orphan list or orphan file (or a resize); it breaks none of the rules
+tests	tests/f_clear_orphan_file	set-aside: test exercises processing of a valid orphan list or orphan file (or a resize); it breaks none of the rules
+tests	tests/f_orphan	set-aside: test exercises processing of a valid orphan list or orphan file (or a resize); it breaks none of the rules
+tests	tests/f_orphan_extents_inode	set-aside: test exercises processing of a valid orphan list or orphan file (or a resize); it breaks none of the rules
+tests	tests/f_orphan_indirect_inode	set-aside: test exercises processing of a valid orphan list or orphan file (or a resize); it breaks none of the rules
+tests	tests/f_orphquot	set-aside: test exercises processing of a valid orphan list or orphan file (or a resize); it breaks none of the rules
+tests	tests/r_orphan_file	set-aside: test exercises processing of a valid orphan list or orphan file (or a resize); it breaks none of the rules

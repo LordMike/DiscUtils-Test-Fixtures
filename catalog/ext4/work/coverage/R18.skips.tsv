@@ -1,0 +1,1 @@
+linux	fs/verity/pagecache.c	Page-cache helpers for reading Merkle tree pages and fsverity_fill_zerohash; the zero-hash synthesis is called only from fs/iomap/buffered-io.c for IOMAP_F_FSVERITY holes, and no byte of the on-disk ext4 layout is defined here

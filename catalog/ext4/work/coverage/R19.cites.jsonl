@@ -1,0 +1,21 @@
+{"id": "EXT4-CRYPT-004", "source_add": {"kind": "kernel", "ref": "include/linux/fscrypt.h: FSCRYPT_SET_CONTEXT_MAX_SIZE (40, maximum context length passed to set_context)"}}
+{"id": "EXT4-CRYPT-017", "source_add": {"kind": "kernel", "ref": "include/linux/fscrypt.h: FSCRYPT_CONTENTS_ALIGNMENT (16, contents block lengths must be a multiple)"}}
+{"id": "EXT4-CRYPT-012", "source_add": {"kind": "kernel", "ref": "include/linux/fscrypt.h: fscrypt_operations.has_stable_inodes (inode numbers and UUID never change; needed for IV_INO_LBLK flags)"}}
+{"id": "EXT4-CASEFOLD-016", "source_add": {"kind": "kernel", "ref": "include/linux/fscrypt.h: fscrypt_fname_siphash"}}
+{"id": "EXT4-CRYPT-027", "source_add": {"kind": "kernel", "ref": "include/linux/fscrypt.h: fscrypt_operations.get_context / set_context (context stored by the filesystem, length at most 40)"}}
+{"id": "EXT4-ACL-001", "source_add": {"kind": "kernel", "ref": "include/uapi/linux/posix_acl.h: ACL_USER_OBJ, ACL_USER, ACL_GROUP_OBJ, ACL_GROUP, ACL_MASK, ACL_OTHER (e_tag values), ACL_READ/ACL_WRITE/ACL_EXECUTE (e_perm bits)"}}
+{"id": "EXT4-ACL-001", "source_add": {"kind": "kernel", "ref": "include/uapi/linux/posix_acl_xattr.h: POSIX_ACL_XATTR_VERSION (0x0002 is the userspace xattr version; the ext4 on-disk header version is EXT4_ACL_VERSION 0x0001)"}}
+{"id": "EXT4-ACL-002", "source_add": {"kind": "kernel", "ref": "include/uapi/linux/xattr.h: XATTR_NAME_POSIX_ACL_ACCESS, XATTR_NAME_POSIX_ACL_DEFAULT (system.posix_acl_access, system.posix_acl_default)"}}
+{"id": "EXT4-ACL-007", "source_add": {"kind": "kernel", "ref": "include/uapi/linux/posix_acl_xattr.h: struct posix_acl_xattr_entry (32-bit e_id), ACL_UNDEFINED_ID (-1)"}}
+{"id": "EXT4-XATTR-012", "source_add": {"kind": "kernel", "ref": "include/uapi/linux/xattr.h: XATTR_USER_PREFIX, XATTR_TRUSTED_PREFIX, XATTR_SECURITY_PREFIX, XATTR_SYSTEM_PREFIX"}}
+{"id": "EXT4-XATTR-015", "source_add": {"kind": "kernel", "ref": "include/uapi/linux/xattr.h: XATTR_HURD_PREFIX (gnu.)"}}
+{"id": "EXT4-CASEFOLD-001", "source_add": {"kind": "kernel", "ref": "include/linux/unicode.h: UTF8_LATEST (UNICODE_AGE(12, 1, 0)), UNICODE_AGE"}}
+{"id": "EXT4-CASEFOLD-006", "source_add": {"kind": "kernel", "ref": "include/linux/unicode.h: enum utf8_normalization (UTF8_NFDICF: NFD, remove Default_Ignorable_Code_Point, full casefold)"}}
+{"id": "EXT4-CASEFOLD-007", "source_add": {"kind": "kernel", "ref": "include/linux/unicode.h: enum utf8_normalization (UTF8_NFDICF), utf8_casefold"}}
+{"id": "EXT4-QUOTA-001", "source_add": {"kind": "kernel", "ref": "include/uapi/linux/quota.h: DQF_SYS_FILE (quota stored in a system file)"}}
+{"id": "EXT4-QUOTA-002", "source_add": {"kind": "kernel", "ref": "include/uapi/linux/quota.h: USRQUOTA (0), GRPQUOTA (1), PRJQUOTA (2), MAXQUOTAS (3)"}}
+{"id": "EXT4-QUOTA-013", "source_add": {"kind": "kernel", "ref": "include/uapi/linux/quota.h: QFMT_VFS_V0 (2)"}}
+{"id": "EXT4-QUOTA-014", "source_add": {"kind": "kernel", "ref": "include/uapi/linux/quota.h: QFMT_VFS_V1 (4)"}}
+{"id": "EXT4-QUOTA-015", "source_add": {"kind": "kernel", "ref": "include/uapi/linux/quota.h: QFMT_VFS_OLD (1)"}}
+{"id": "EXT4-QUOTA-010", "source_add": {"kind": "kernel", "ref": "include/uapi/linux/quota.h: QIF_DQBLKSIZE_BITS (10; space limits passed in 1024-byte blocks)"}}
+{"id": "EXT4-FASTCOMMIT-023", "source_add": {"kind": "kernel", "ref": "include/trace/events/ext4.h: TRACE_DEFINE_ENUM(EXT4_FC_REASON_*) list (XATTR, CROSS_RENAME, JOURNAL_FLAG_CHANGE, NOMEM, SWAP_BOOT, RESIZE, RENAME_DIR, FALLOC_RANGE, INODE_JOURNAL_DATA, ENCRYPTED_FILENAME, MIGRATE, VERITY, MOVE_EXT), show_fc_reason"}}

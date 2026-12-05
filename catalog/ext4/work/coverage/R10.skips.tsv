@@ -1,0 +1,1 @@
+e2fsprogs	lib/ext2fs/write_bb_file.c	prints a bad block list as text lines (ext2fs_write_bb_FILE); no on-disk effect

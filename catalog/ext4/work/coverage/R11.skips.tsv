@@ -1,0 +1,11 @@
+e2fsprogs	misc/check_fuzzer.c	test driver that opens an image and walks libext2fs functions for UBSAN; no format content
+e2fsprogs	misc/create_inode.h	declarations for mke2fs -d / debugfs populate helpers; tool API only
+e2fsprogs	misc/create_inode_libarchive.c	mke2fs -d tar import via libarchive; writes through libext2fs, defines no on-disk form
+e2fsprogs	misc/create_inode_libarchive.h	single prototype for the tar import; tool API only
+e2fsprogs	misc/e2freefrag.c	free-extent histogram report over the block bitmap; read-only statistics, no on-disk form
+e2fsprogs	misc/e2fuzz.c	random byte corruptor of metadata blocks; no fixed on-disk form
+e2fsprogs	misc/e2image.8.in	manual for the e2image container (normal, raw, QCOW2 image files); those files are metadata dumps, not an ext4 volume
+e2fsprogs	misc/e2initrd_helper.c	reads /etc/fstab from a filesystem through libext2fs; tool logic only
+e2fsprogs	misc/e2undo.8.in	manual for the e2undo log file (E2UNDO02), a tool-side file outside the volume
+e2fsprogs	misc/e2undo.c	defines the E2UNDO02 undo-log file format, a tool-side file outside the volume; it only compares the volume superblock with a saved copy
+e2fsprogs	misc/e4defrag.c	online defragmenter using FIEMAP and EXT4_IOC_MOVE_EXT; no on-disk form defined

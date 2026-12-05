@@ -1,0 +1,1 @@
+linux	fs/quota/compat.h	compat_* structs for the 32-bit quotactl syscall ABI (struct layout in user memory); nothing stored on disk

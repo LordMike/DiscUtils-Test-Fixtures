@@ -1,0 +1,120 @@
+problem-codes	PR_0_JOURNAL_BAD_INODE	EXT4-INV-JOURNAL-001,EXT4-INV-JOURNAL-020,EXT4-INV-JOURNAL-021,EXT4-INV-JOURNAL-022,EXT4-INV-JOURNAL-023,EXT4-INV-JOURNAL-024,EXT4-INV-JOURNAL-006
+problem-codes	PR_0_JOURNAL_UNSUPP_MULTIFS	EXT4-INV-JOURNAL-015
+problem-codes	PR_0_CANT_FIND_JOURNAL	set-aside: e2fsck cannot locate the external journal device on the host; not a format rule
+problem-codes	PR_0_EXT_JOURNAL_BAD_SUPER	EXT4-INV-JOURNAL-016
+problem-codes	PR_0_JOURNAL_BAD_UUID	EXT4-INV-JOURNAL-018
+problem-codes	PR_0_JOURNAL_UNSUPP_SUPER	set-aside: defined in problem.c, no call site in e2fsck/*.c
+problem-codes	PR_0_JOURNAL_BAD_SUPER	EXT4-INV-JOURNAL-002,EXT4-INV-JOURNAL-003,EXT4-INV-JOURNAL-004,EXT4-INV-JOURNAL-009,EXT4-INV-JOURNAL-010,EXT4-INV-JOURNAL-011,EXT4-INV-JOURNAL-012,EXT4-INV-JOURNAL-043
+problem-codes	PR_0_JOURNAL_HAS_JOURNAL	EXT4-INV-JOURNAL-026
+problem-codes	PR_0_JOURNAL_RECOVER_SET	EXT4-INV-JOURNAL-027
+problem-codes	PR_0_JOURNAL_RECOVERY_CLEAR	EXT4-INV-JOURNAL-028
+problem-codes	PR_0_JOURNAL_RESET_JOURNAL	set-aside: prompt of PR_0_JOURNAL_RECOVERY_CLEAR (reset answer); rule is EXT4-INV-JOURNAL-028
+problem-codes	PR_0_JOURNAL_UNSUPP_ROCOMPAT	EXT4-INV-JOURNAL-007
+problem-codes	PR_0_JOURNAL_UNSUPP_INCOMPAT	EXT4-INV-JOURNAL-007
+problem-codes	PR_0_JOURNAL_UNSUPP_VERSION	EXT4-INV-JOURNAL-003
+problem-codes	PR_0_MOVE_JOURNAL	set-aside: migration of a visible-file journal to inode 8, not a violated rule (case EXT4-JOURNAL-008)
+problem-codes	PR_0_ERR_MOVE_JOURNAL	set-aside: I/O error while e2fsck moves the journal inode
+problem-codes	PR_0_CLEAR_V2_JOURNAL	EXT4-INV-JOURNAL-013,EXT4-INV-JOURNAL-014
+problem-codes	PR_0_JOURNAL_RUN	set-aside: prompt of PR_0_JOURNAL_RECOVERY_CLEAR (run answer); rule is EXT4-INV-JOURNAL-028
+problem-codes	PR_0_JOURNAL_RUN_DEFAULT	set-aside: prompt of PR_0_JOURNAL_RECOVERY_CLEAR (run by default with a backup superblock); rule is EXT4-INV-JOURNAL-028
+problem-codes	PR_0_BACKUP_JNL	EXT4-INV-JOURNAL-025
+problem-codes	PR_0_EXTERNAL_JOURNAL_HINT	EXT4-INV-JOURNAL-029
+problem-codes	PR_0_JNL_TXN_CORRUPT	EXT4-INV-JOURNAL-038,EXT4-INV-JOURNAL-041
+problem-codes	PR_0_EXT_JOURNAL_SUPER_CSUM_INVALID	EXT4-INV-JOURNAL-017
+problem-codes	PR_1_JOURNAL_INODE_NOT_CLEAR	EXT4-INV-JOURNAL-030
+problem-codes	PR_1_JOURNAL_BAD_MODE	EXT4-INV-JOURNAL-021
+problem-codes	PR_6_RECREATE_JOURNAL	set-aside: prompt for recreating the journal after it was cleared; no rule of its own
+kernel-checks	fs/ext4/ext4_jbd2.c:ext4_journal_check_start:94	set-aside: runtime state of the running journal, not an on-disk format rule
+kernel-checks	fs/ext4/ext4_jbd2.c:ext4_check_bdev_write_error:234	set-aside: kernel site reports an I/O or write error, not a format rule
+kernel-checks	fs/ext4/ext4_jbd2.c:__ext4_forget:329	set-aside: kernel site reports an I/O or write error, not a format rule
+kernel-checks	fs/ext4/ext4_jbd2.c:__ext4_handle_dirty_metadata:403	set-aside: runtime state of the running journal, not an on-disk format rule
+kernel-checks	fs/ext4/ext4_jbd2.c:__ext4_handle_dirty_metadata:425	set-aside: kernel site reports an I/O or write error, not a format rule
+kernel-checks	fs/ext4/super.c:ext4_get_journal_inode:5946	EXT4-INV-JOURNAL-021
+kernel-checks	fs/ext4/super.c:ext4_get_journal_inode:5951	EXT4-INV-JOURNAL-021,EXT4-INV-JOURNAL-022
+kernel-checks	fs/ext4/super.c:ext4_journal_bmap:5979	EXT4-INV-JOURNAL-023,EXT4-INV-JOURNAL-024
+kernel-checks	fs/ext4/super.c:ext4_journal_bmap:5979#2	EXT4-INV-JOURNAL-023,EXT4-INV-JOURNAL-024
+kernel-checks	fs/ext4/super.c:ext4_get_journal_blkdev:6057	EXT4-INV-JOURNAL-016
+kernel-checks	fs/ext4/super.c:ext4_get_journal_blkdev:6065	EXT4-INV-JOURNAL-017
+kernel-checks	fs/ext4/super.c:ext4_get_journal_blkdev:6071	EXT4-INV-JOURNAL-018
+kernel-checks	fs/ext4/super.c:ext4_load_journal:6138	set-aside: WARN_ON_ONCE guard against a caller bug (has_journal tested before the call)
+kernel-checks	fs/ext4/super.c:ext4_mark_recovery_complete:6393	set-aside: runtime state of the running journal, not an on-disk format rule (journal feature cleared while mounted)
+kernel-checks	fs/ext4/super.c:ext4_mark_recovery_complete:6395	set-aside: runtime state of the running journal, not an on-disk format rule (journal feature cleared while mounted)
+kernel-checks	fs/ext4/super.c:ext4_mark_recovery_complete:6407	set-aside: orphan file state, belongs to the ORPHAN area
+kernel-checks	fs/ext4/super.c:ext4_mark_recovery_complete:6408	set-aside: orphan file state, belongs to the ORPHAN area
+kernel-checks	fs/ext4/super.c:ext4_clear_journal_err:6433	set-aside: runtime state of the running journal, not an on-disk format rule (journal feature cleared while mounted)
+kernel-checks	fs/ext4/super.c:ext4_clear_journal_err:6434	set-aside: runtime state of the running journal, not an on-disk format rule (journal feature cleared while mounted)
+kernel-checks	fs/ext4/super.c:ext4_clear_journal_err:6449	set-aside: warning that reports an error recorded in the journal by a previous mount (case EXT4-JOURNAL-043), not a rule
+kernel-checks	fs/ext4/super.c:ext4_clear_journal_err:6457	set-aside: warning that marks the filesystem for checking after a recorded journal error (case EXT4-JOURNAL-043), not a rule
+kernel-checks	fs/jbd2/checkpoint.c:__jbd2_log_wait_for_space:116	set-aside: runtime state of the running journal, not an on-disk format rule (checkpoint state in memory)
+kernel-checks	fs/jbd2/checkpoint.c:jbd2_log_do_checkpoint:276	set-aside: runtime state of the running journal, not an on-disk format rule (checkpoint state in memory)
+kernel-checks	fs/jbd2/checkpoint.c:jbd2_log_do_checkpoint:276#2	set-aside: runtime state of the running journal, not an on-disk format rule (checkpoint state in memory)
+kernel-checks	fs/jbd2/checkpoint.c:jbd2_log_do_checkpoint:277	set-aside: runtime state of the running journal, not an on-disk format rule (checkpoint state in memory)
+kernel-checks	fs/jbd2/checkpoint.c:jbd2_cleanup_journal_tail:337	set-aside: runtime state of the running journal, not an on-disk format rule (checkpoint state in memory)
+kernel-checks	fs/jbd2/checkpoint.c:jbd2_cleanup_journal_tail:337#2	set-aside: runtime state of the running journal, not an on-disk format rule (checkpoint state in memory)
+kernel-checks	fs/jbd2/checkpoint.c:jbd2_cleanup_journal_tail:338	set-aside: runtime state of the running journal, not an on-disk format rule (checkpoint state in memory)
+kernel-checks	fs/jbd2/commit.c:jbd2_journal_commit_transaction:574	set-aside: kernel site reports an I/O or write error, not a format rule (abort while committing)
+kernel-checks	fs/jbd2/commit.c:jbd2_journal_commit_transaction:640	set-aside: kernel site reports an I/O or write error, not a format rule (abort while committing)
+kernel-checks	fs/jbd2/commit.c:jbd2_journal_commit_transaction:668	set-aside: kernel site reports an I/O or write error, not a format rule (abort while committing)
+kernel-checks	fs/jbd2/commit.c:jbd2_journal_commit_transaction:811	set-aside: kernel site reports an I/O or write error, not a format rule (abort while committing)
+kernel-checks	fs/jbd2/commit.c:jbd2_journal_commit_transaction:892	set-aside: kernel site reports an I/O or write error, not a format rule (abort while committing)
+kernel-checks	fs/jbd2/commit.c:jbd2_journal_commit_transaction:904	set-aside: kernel site reports an I/O or write error, not a format rule (abort while committing)
+kernel-checks	fs/jbd2/commit.c:jbd2_journal_commit_transaction:915	set-aside: kernel site reports an I/O or write error, not a format rule (abort while committing)
+kernel-checks	fs/jbd2/journal.c:jbd2_journal_bmap:939	EXT4-INV-JOURNAL-023
+kernel-checks	fs/jbd2/journal.c:jbd2_journal_bmap:939#2	EXT4-INV-JOURNAL-023
+kernel-checks	fs/jbd2/journal.c:journal_check_superblock:1388	EXT4-INV-JOURNAL-012
+kernel-checks	fs/jbd2/journal.c:jbd2_write_superblock:1833	set-aside: kernel site reports an I/O or write error, not a format rule
+kernel-checks	fs/jbd2/journal.c:jbd2_journal_update_sb_log_tail:1860	set-aside: kernel site reports an I/O or write error, not a format rule
+kernel-checks	fs/jbd2/journal.c:jbd2_journal_load:2077	EXT4-INV-JOURNAL-038,EXT4-INV-JOURNAL-041
+kernel-checks	fs/jbd2/journal.c:jbd2_journal_destroy:2152	set-aside: kernel site reports an I/O or write error, not a format rule
+kernel-checks	fs/jbd2/journal.c:jbd2_journal_initialize_fast_commit:2256	EXT4-INV-JOURNAL-043
+kernel-checks	fs/jbd2/recovery.c:jread:136	EXT4-INV-JOURNAL-031
+kernel-checks	fs/jbd2/recovery.c:jbd2_do_replay:544	EXT4-INV-JOURNAL-037
+kernel-checks	fs/jbd2/recovery.c:do_one_pass:715	EXT4-INV-JOURNAL-034
+kernel-checks	fs/jbd2/recovery.c:do_one_pass:807	EXT4-INV-JOURNAL-034,EXT4-INV-JOURNAL-035,EXT4-INV-JOURNAL-036,EXT4-INV-JOURNAL-038
+kernel-checks	fs/jbd2/transaction.c:do_get_write_access:1044	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-checks	fs/jbd2/transaction.c:do_get_write_access:1082	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-checks	fs/jbd2/transaction.c:do_get_write_access:1097	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-checks	fs/jbd2/transaction.c:jbd2_journal_get_write_access:1252	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-checks	fs/jbd2/transaction.c:jbd2_journal_get_create_access:1322	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-checks	fs/jbd2/transaction.c:jbd2_journal_get_create_access:1329	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-checks	fs/jbd2/transaction.c:jbd2_journal_dirty_metadata:1527	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-checks	fs/jbd2/transaction.c:jbd2_journal_forget:1861	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-checks	fs/jbd2/transaction.c:jbd2_journal_file_inode:2770	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-checks	fs/jbd2/transaction.c:jbd2_journal_begin_ordered_truncate:2832	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-validators	fs/ext4/ext4_jbd2.c:ext4_journal_check_start	set-aside: runtime state of the running journal, not an on-disk format rule
+kernel-validators	fs/ext4/ext4_jbd2.c:ext4_check_bdev_write_error	set-aside: kernel site reports an I/O or write error, not a format rule
+kernel-validators	fs/jbd2/checkpoint.c:jbd2_log_do_checkpoint	set-aside: runtime state of the running journal, not an on-disk format rule (checkpoint state in memory)
+kernel-validators	fs/jbd2/journal.c:journal_check_superblock	EXT4-INV-JOURNAL-001,EXT4-INV-JOURNAL-002,EXT4-INV-JOURNAL-003,EXT4-INV-JOURNAL-004,EXT4-INV-JOURNAL-005,EXT4-INV-JOURNAL-006,EXT4-INV-JOURNAL-007,EXT4-INV-JOURNAL-009,EXT4-INV-JOURNAL-010,EXT4-INV-JOURNAL-011,EXT4-INV-JOURNAL-012,EXT4-INV-JOURNAL-043
+checksums	jbd2_superblock	EXT4-INV-JOURNAL-011,EXT4-INV-JOURNAL-012
+checksums	jbd2_commit	EXT4-INV-JOURNAL-038,EXT4-INV-JOURNAL-039,EXT4-INV-JOURNAL-040,EXT4-INV-JOURNAL-041
+checksums	jbd2_block_tail	EXT4-INV-JOURNAL-034,EXT4-INV-JOURNAL-035
+checksums	jbd2_block_tag	EXT4-INV-JOURNAL-037
+tests	tests/d_corrupt_journal_nr_users	EXT4-INV-JOURNAL-014,EXT4-INV-JOURNAL-015
+tests	tests/f_bad_local_jnl	EXT4-INV-JOURNAL-013,EXT4-INV-JOURNAL-025
+tests	tests/f_badorphan	set-aside: orphan list test; journal only involved through the PR_0_BACKUP_JNL backup (EXT4-INV-JOURNAL-025)
+tests	tests/f_ext_journal	set-aside: external journal recovery test with no corruption expected
+tests	tests/f_h_reindex	EXT4-INV-JOURNAL-025
+tests	tests/f_jnl_errno	set-aside: journal s_errno recording (case EXT4-JOURNAL-043), no rule
+tests	tests/f_journal	EXT4-INV-JOURNAL-025,EXT4-INV-JOURNAL-030
+tests	tests/f_special_ea	EXT4-INV-JOURNAL-025
+tests	tests/j_corrupt_commit_csum	EXT4-INV-JOURNAL-038
+tests	tests/j_corrupt_commit_tid	EXT4-INV-JOURNAL-032
+tests	tests/j_corrupt_descr_csum	EXT4-INV-JOURNAL-034
+tests	tests/j_corrupt_descr_tid	EXT4-INV-JOURNAL-032
+tests	tests/j_corrupt_ext_jnl_sb_block	EXT4-INV-JOURNAL-018
+tests	tests/j_corrupt_ext_jnl_sb_csum	EXT4-INV-JOURNAL-017
+tests	tests/j_corrupt_journal_block	EXT4-INV-JOURNAL-037
+tests	tests/j_corrupt_revoke_csum	EXT4-INV-JOURNAL-035
+tests	tests/j_corrupt_revoke_rcount	EXT4-INV-JOURNAL-042
+tests	tests/j_corrupt_sb_csum	EXT4-INV-JOURNAL-012
+tests	tests/j_ext_long_revoke_trans	set-aside: long revoke transaction replay with no corruption (case EXT4-JOURNAL-031)
+tests	tests/j_long_revoke_trans	set-aside: long revoke transaction replay with no corruption (case EXT4-JOURNAL-031)
+tests	tests/j_long_revoke_trans_mcsum_32bit	set-aside: long revoke transaction replay with no corruption (case EXT4-JOURNAL-031)
+tests	tests/j_long_revoke_trans_mcsum_64bit	set-aside: long revoke transaction replay with no corruption (case EXT4-JOURNAL-031)
+tests	tests/m_bigjournal	set-aside: mke2fs output test for a large journal, no corruption
+tests	tests/m_extent_journal	set-aside: mke2fs output test for an extent-mapped journal, no corruption
+tests	tests/m_mcsum_extjournal	set-aside: mke2fs output test for an external journal with metadata_csum, no corruption
+tests	tests/t_dangerous	set-aside: tune2fs prompt test; journal only involved through PR_0_BACKUP_JNL
+tests	tests/t_ext_jnl_fail	set-aside: tune2fs behaviour with a failing external journal, no rule
+tests	tests/t_ext_jnl_rm	set-aside: tune2fs journal removal, no rule
+tests	tests/t_iexpand_mcsum	EXT4-INV-JOURNAL-025

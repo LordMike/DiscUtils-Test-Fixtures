@@ -1,0 +1,17 @@
+{"id": "EXT4-QUOTA-001", "source_add": {"kind": "kernel", "ref": "fs/quota/dquot.c: dquot_load_quota_sb (DQUOT_QUOTA_SYS_FILE sets DQF_SYS_FILE; no S_NOQUOTA marking of a visible file)"}}
+{"id": "EXT4-QUOTA-004", "source_add": {"kind": "kernel", "ref": "fs/quota/dquot.c: dquot_load_quota_sb (qf_ops->check_quota_file then read_file_info)"}}
+{"id": "EXT4-QUOTA-010", "source_add": {"kind": "kernel", "ref": "fs/quota/dquot.c: do_set_dqblk (limits above dqi_max_spc_limit / dqi_max_ino_limit return -ERANGE)"}}
+{"id": "EXT4-QUOTA-010", "source_add": {"kind": "kernel", "ref": "fs/quota/Kconfig: QFMT_V2 (vfsv1 supports 64-bit inode and block quota limits)"}}
+{"id": "EXT4-QUOTA-011", "source_add": {"kind": "kernel", "ref": "fs/quota/dquot.c: do_set_dqblk (grace deadline = now + dqi_bgrace / dqi_igrace)"}}
+{"id": "EXT4-QUOTA-012", "source_add": {"kind": "kernel", "ref": "fs/quota/dquot.c: do_set_dqblk, dquot_add_space (dqb_btime stored as ktime_get_real_seconds() + grace; reset to 0 when usage returns to or below the soft limit)"}}
+{"id": "EXT4-QUOTA-013", "source_add": {"kind": "kernel", "ref": "fs/quota/dquot.c: vfs_load_quota_inode (visible quota file gets S_NOQUOTA)"}}
+{"id": "EXT4-QUOTA-014", "source_add": {"kind": "kernel", "ref": "fs/quota/Kconfig: QFMT_V2 (vfsv0 and vfsv1; vfsv1 supports 64-bit limits)"}}
+{"id": "EXT4-QUOTA-015", "source_add": {"kind": "kernel", "ref": "fs/quota/Kconfig: QFMT_V1 (old quota format used by kernels earlier than 2.4.22)"}}
+{"id": "EXT4-QUOTA-015", "source_add": {"kind": "kernel", "ref": "fs/quota/dquot.c: ignore_hardlimit (DQF_ROOT_SQUASH applies to QFMT_VFS_OLD)"}}
+{"id": "EXT4-QUOTA-009", "source_add": {"kind": "kernel", "ref": "fs/quota/quota.c: copy_to_if_dqblk, copy_from_if_dqblk (block limits exposed in QIF_DQBLKSIZE units; in-memory limits and usage are bytes)"}}
+{"id": "EXT4-QUOTA-009", "source_add": {"kind": "kernel", "ref": "fs/quota/dquot.c: do_set_dqblk (DQ_FAKE_B set when all four limits are zero)"}}
+{"id": "EXT4-QUOTA-011", "source_add": {"kind": "kernel", "ref": "fs/quota/quota.c: quota_setxquota (timer and warning limits set through id 0 go to set_info, the file-wide grace times)"}}
+{"id": "EXT4-QUOTA-013", "source_add": {"kind": "kernel", "ref": "fs/quota/dquot.c: vfs_setup_quota_inode (quota file must be a regular file, not encrypted; sets S_NOQUOTA unless DQUOT_QUOTA_SYS_FILE)"}}
+{"id": "EXT4-QUOTA-015", "source_add": {"kind": "kernel", "ref": "fs/quota/dquot.c: dquot_set_dqinfo (DQF_ROOT_SQUASH accepted only for QFMT_VFS_OLD)"}}
+{"id": "EXT4-QUOTA-015", "source_add": {"kind": "kernel", "ref": "fs/quota/quota.c: quota_getinfo (QCI_ROOT_SQUASH reported as DQF_ROOT_SQUASH)"}}
+{"id": "EXT4-QUOTA-001", "source_add": {"kind": "kernel", "ref": "fs/quota/dquot.c: dquot_quota_enable, dquot_quota_disable (hidden-inode quota: accounting fixed at mount, only enforcement toggled)"}}

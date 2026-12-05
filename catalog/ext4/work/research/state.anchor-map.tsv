@@ -1,0 +1,79 @@
+item	list	cases	reason
+EXT4_FEATURE_COMPAT_ORPHAN_FILE	feature-flags	EXT4-ORPHAN-008,EXT4-ORPHAN-009,EXT4-ORPHAN-010,EXT4-ORPHAN-011,EXT4-ORPHAN-012,EXT4-ORPHAN-013,EXT4-ORPHAN-014,EXT4-ORPHAN-015,EXT4-ORPHAN-016,EXT4-ORPHAN-017,EXT4-ORPHAN-018,EXT4-ORPHAN-019,EXT4-ORPHAN-020	
+EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT	feature-flags	EXT4-ORPHAN-014,EXT4-ORPHAN-017,EXT4-ORPHAN-018,EXT4-STATE-010,EXT4-STATE-011	
+EXT4_FEATURE_RO_COMPAT_READONLY	feature-flags	EXT4-STATE-016	
+EXT3_FEATURE_INCOMPAT_RECOVER	feature-flags	EXT4-STATE-003,EXT4-STATE-009,EXT4-STATE-010,EXT4-STATE-015	journal area owns the journal; state combinations recorded here
+e2p:orphan_file	feature-flags	EXT4-ORPHAN-008,EXT4-ORPHAN-010	
+e2p:orphan_present	feature-flags	EXT4-ORPHAN-014,EXT4-ORPHAN-017	
+e2p:read-only	feature-flags	EXT4-STATE-016	
+EXT4_VALID_FS	enum-values	EXT4-STATE-001,EXT4-STATE-002,EXT4-STATE-003,EXT4-STATE-004	
+EXT4_ERROR_FS	enum-values	EXT4-STATE-005,EXT4-STATE-008,EXT4-STATE-009,EXT4-STATE-012	
+EXT4_ORPHAN_FS	enum-values	EXT4-STATE-013	in-memory during cleanup; only crafted images carry it
+EXT4_FC_REPLAY	enum-values	EXT4-STATE-013	in-memory during fast-commit replay; stripped on load
+EXT4_ERRORS_CONTINUE	enum-values	EXT4-STATE-005	policy field; error cases record its effect
+EXT4_ERRORS_RO	enum-values	EXT4-STATE-009	
+EXT4_ERRORS_PANIC	enum-values	not-relevant	machine panics; no distinct on-disk form beyond the error residue of EXT4-STATE-005/009
+EXT4_ERRORS_DEFAULT	enum-values	not-relevant	alias of EXT4_ERRORS_CONTINUE
+EXT2_FLAGS_TEST_FILESYS	enum-values	EXT4-STATE-019	
+EXT4_ORPHAN_BLOCK_MAGIC	enum-values	EXT4-ORPHAN-008,EXT4-ORPHAN-009,EXT4-ORPHAN-020	
+EXT4_ERR_UNKNOWN	enum-values	EXT4-STATE-007	
+EXT4_ERR_EIO	enum-values	EXT4-STATE-007	
+EXT4_ERR_ENOMEM	enum-values	EXT4-STATE-007	
+EXT4_ERR_EFSBADCRC	enum-values	EXT4-STATE-007	
+EXT4_ERR_EFSCORRUPTED	enum-values	EXT4-STATE-007	
+EXT4_ERR_ENOSPC	enum-values	EXT4-STATE-007	
+EXT4_ERR_ENOKEY	enum-values	EXT4-STATE-007	
+EXT4_ERR_EROFS	enum-values	EXT4-STATE-007	
+EXT4_ERR_EFBIG	enum-values	EXT4-STATE-007	
+EXT4_ERR_EEXIST	enum-values	EXT4-STATE-007	
+EXT4_ERR_ERANGE	enum-values	EXT4-STATE-007	
+EXT4_ERR_EOVERFLOW	enum-values	EXT4-STATE-007	
+EXT4_ERR_EBUSY	enum-values	EXT4-STATE-007	
+EXT4_ERR_ENOTDIR	enum-values	EXT4-STATE-007	
+EXT4_ERR_ENOTEMPTY	enum-values	EXT4-STATE-007	
+EXT4_ERR_ESHUTDOWN	enum-values	EXT4-STATE-007,EXT4-STATE-015	
+EXT4_ERR_EFAULT	enum-values	EXT4-STATE-007	
+EXT4_DFL_MAX_MNT_COUNT	limits	EXT4-STATE-018	
+EXT4_S_ERR_LEN	limits	EXT4-STATE-005	length of the sb error area that e2fsck zeroes
+ext4_super_block.s_last_orphan	struct-fields	EXT4-ORPHAN-001,EXT4-ORPHAN-002,EXT4-ORPHAN-003,EXT4-ORPHAN-004,EXT4-ORPHAN-005,EXT4-ORPHAN-006,EXT4-ORPHAN-007,EXT4-ORPHAN-018,EXT4-STATE-010,EXT4-STATE-011,EXT4-STATE-012	
+ext4_super_block.s_orphan_file_inum	struct-fields	EXT4-ORPHAN-008,EXT4-ORPHAN-009,EXT4-ORPHAN-010	
+ext4_super_block.s_state	struct-fields	EXT4-STATE-001,EXT4-STATE-002,EXT4-STATE-003,EXT4-STATE-004,EXT4-STATE-013	
+ext4_super_block.s_error_count	struct-fields	EXT4-STATE-005,EXT4-STATE-006	
+ext4_super_block.s_first_error_time	struct-fields	EXT4-STATE-005,EXT4-STATE-006	
+ext4_super_block.s_first_error_ino	struct-fields	EXT4-STATE-005,EXT4-STATE-006	
+ext4_super_block.s_first_error_block	struct-fields	EXT4-STATE-005,EXT4-STATE-006	
+ext4_super_block.s_first_error_func	struct-fields	EXT4-STATE-005,EXT4-STATE-006	
+ext4_super_block.s_first_error_line	struct-fields	EXT4-STATE-005,EXT4-STATE-006	
+ext4_super_block.s_last_error_time	struct-fields	EXT4-STATE-005,EXT4-STATE-006	
+ext4_super_block.s_last_error_ino	struct-fields	EXT4-STATE-005,EXT4-STATE-006	
+ext4_super_block.s_last_error_line	struct-fields	EXT4-STATE-005,EXT4-STATE-006	
+ext4_super_block.s_last_error_block	struct-fields	EXT4-STATE-005,EXT4-STATE-006	
+ext4_super_block.s_last_error_func	struct-fields	EXT4-STATE-005,EXT4-STATE-006	
+ext4_super_block.s_first_error_time_hi	struct-fields	EXT4-STATE-005	nonzero only for times after 2106; no separate case
+ext4_super_block.s_last_error_time_hi	struct-fields	EXT4-STATE-005	nonzero only for times after 2106; no separate case
+ext4_super_block.s_first_error_errcode	struct-fields	EXT4-STATE-007	
+ext4_super_block.s_last_error_errcode	struct-fields	EXT4-STATE-007	
+ext4_super_block.s_kbytes_written	struct-fields	EXT4-STATE-020	
+ext4_super_block.s_mnt_count	struct-fields	EXT4-STATE-018	
+ext4_super_block.s_max_mnt_count	struct-fields	EXT4-STATE-018	
+ext4_super_block.s_checkinterval	struct-fields	EXT4-STATE-018	
+ext4_orphan_block_tail.ob_magic	struct-fields	EXT4-ORPHAN-008,EXT4-ORPHAN-009,EXT4-ORPHAN-020	
+ext4_orphan_block_tail.ob_checksum	struct-fields	EXT4-ORPHAN-012,EXT4-ORPHAN-013,EXT4-ORPHAN-020	
+ext4_inode.i_dtime	struct-fields	EXT4-ORPHAN-001,EXT4-ORPHAN-002,EXT4-ORPHAN-003,EXT4-ORPHAN-016,EXT4-STATE-022	
+EXT4_IOC_SHUTDOWN	ioctls	EXT4-STATE-014,EXT4-STATE-015	
+EXT4_IOC_GETSTATE	ioctls	not-relevant	reports in-memory per-inode state flags (precached, new, newentry, da_alloc_close); nothing is stored on disk
+mount:errors	mount-options	EXT4-STATE-005,EXT4-STATE-009	
+mount:abort	mount-options	EXT4-STATE-009	
+mount:norecovery	mount-options	not-relevant	mount behaviour, no on-disk effect; it only lets a reader see a dirty fs without replay (EXT4-STATE-003)
+mount:noload	mount-options	not-relevant	alias of norecovery; mount behaviour, no on-disk effect
+mke2fs:-E orphan_file_size	tool-options	EXT4-ORPHAN-010,EXT4-ORPHAN-011,EXT4-ORPHAN-018	
+tune2fs:-E orphan_file_size	tool-options	EXT4-ORPHAN-010	
+mke2fs:-E test_fs	tool-options	EXT4-STATE-019	
+tune2fs:-E test_fs	tool-options	EXT4-STATE-019	
+tune2fs:-E ^test_fs	tool-options	EXT4-STATE-019	clears the flag
+tune2fs:-E force_fsck	tool-options	EXT4-STATE-008,EXT4-STATE-012	
+tune2fs:-c	tool-options	EXT4-STATE-018	
+tune2fs:-C	tool-options	EXT4-STATE-018	
+tune2fs:-i	tool-options	EXT4-STATE-018	
+tune2fs:-e	tool-options	EXT4-STATE-009	error policy (s_errors)
+mke2fs:-e	tool-options	EXT4-STATE-009	error policy (s_errors)

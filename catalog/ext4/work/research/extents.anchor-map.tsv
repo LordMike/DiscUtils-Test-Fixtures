@@ -1,0 +1,53 @@
+item	list	cases	reason
+EXT4_FEATURE_INCOMPAT_EXTENTS	feature-flags	EXT4-EXTENTS-001,EXT4-EXTENTS-002	incompat flag; every extent case requires it
+EXT3_FEATURE_INCOMPAT_EXTENTS	feature-flags	EXT4-EXTENTS-001,EXT4-EXTENTS-002	e2fsprogs name of the same bit
+e2p:extent	feature-flags	EXT4-EXTENTS-001,EXT4-EXTENTS-002	mke2fs name
+e2p:extents	feature-flags	EXT4-EXTENTS-001,EXT4-EXTENTS-002	alias of e2p:extent
+EXT4_FEATURE_RO_COMPAT_BIGALLOC	feature-flags	EXT4-EXTENTS-020	extent forms on bigalloc; flag itself owned by EXT4-BIGALLOC
+e2p:bigalloc	feature-flags	EXT4-EXTENTS-020	extent forms on bigalloc; flag owned by EXT4-BIGALLOC
+EXT4_FEATURE_INCOMPAT_64BIT	feature-flags	EXT4-EXTENTS-015,EXT4-EXTENTS-017	physical blocks above 2^32 in extents; flag owned by super area
+e2p:64bit	feature-flags	EXT4-EXTENTS-015,EXT4-EXTENTS-017	same
+EXT4_FEATURE_RO_COMPAT_METADATA_CSUM	feature-flags	EXT4-EXTENTS-005	extent block tail checksum; flag owned by EXT4-CSUM
+e2p:metadata_csum	feature-flags	EXT4-EXTENTS-005	same
+EXT4_EXTENTS_FL	inode-flags	EXT4-EXTENTS-001,EXT4-EXTENTS-002,EXT4-EXTENTS-019	
+FS_EXTENT_FL	inode-flags	EXT4-EXTENTS-001	uapi name of the same bit
+EXT4_INODE_EXTENTS	inode-flags	EXT4-EXTENTS-001	bit number of the same flag
+ext4_extent_header.eh_magic	struct-fields	EXT4-EXTENTS-001	0xF30A in every node
+ext4_extent_header.eh_entries	struct-fields	EXT4-EXTENTS-001,EXT4-EXTENTS-003,EXT4-SPARSE-004	empty (0), partly full, full
+ext4_extent_header.eh_max	struct-fields	EXT4-EXTENTS-009,EXT4-EXTENTS-010	default 4 in inode; smaller values in older trees
+ext4_extent_header.eh_depth	struct-fields	EXT4-EXTENTS-002,EXT4-EXTENTS-004,EXT4-EXTENTS-007,EXT4-EXTENTS-008	
+ext4_extent_header.eh_generation	struct-fields	not-relevant	only used by Lustre; ext4_ext_tree_init and splits write 0 and the kernel never reads it. A crafted non-zero value is tolerated but no writer produces it
+ext4_extent.ee_block	struct-fields	EXT4-EXTENTS-018,EXT4-SPARSE-001,EXT4-SPARSE-002	
+ext4_extent.ee_len	struct-fields	EXT4-EXTENTS-011,EXT4-EXTENTS-012,EXT4-EXTENTS-013	initialised vs unwritten encoding
+ext4_extent.ee_start_hi	struct-fields	EXT4-EXTENTS-015	
+ext4_extent.ee_start_lo	struct-fields	EXT4-EXTENTS-002	
+ext4_extent_idx.ei_block	struct-fields	EXT4-EXTENTS-006,EXT4-SPARSE-005	
+ext4_extent_idx.ei_leaf_lo	struct-fields	EXT4-EXTENTS-004	
+ext4_extent_idx.ei_leaf_hi	struct-fields	EXT4-EXTENTS-017	
+ext4_extent_idx.ei_unused	struct-fields	not-relevant	unused padding; always written as zero, never read
+ext4_extent_tail.et_checksum	struct-fields	EXT4-EXTENTS-005,EXT4-EXTENTS-010	
+EXT4_EXT_MAGIC	enum-values	EXT4-EXTENTS-001	
+EXT_INIT_MAX_LEN	enum-values	EXT4-EXTENTS-011	
+EXT_UNWRITTEN_MAX_LEN	enum-values	EXT4-EXTENTS-012	
+EXT_INIT_MAX_LEN	limits	EXT4-EXTENTS-011	
+EXT_UNWRITTEN_MAX_LEN	limits	EXT4-EXTENTS-012	
+EXT4_MAX_EXTENT_DEPTH	limits	EXT4-EXTENTS-008	
+EXT_MAX_BLOCKS	limits	EXT4-EXTENTS-018	
+EXT4_MAX_LOGICAL_BLOCK	limits	EXT4-EXTENTS-018	
+EXT4_MAX_BLOCK_FILE_PHYS	limits	EXT4-EXTENTS-015	32-bit physical limit of block-mapped files that extents exceed; block-map side owned by EXT4-BLOCKMAP
+FALLOC_FL_KEEP_SIZE	ioctls	EXT4-EXTENTS-014,EXT4-SPARSE-003	
+FALLOC_FL_ALLOCATE_RANGE	ioctls	EXT4-EXTENTS-012,EXT4-EXTENTS-013,EXT4-EXTENTS-014	mode 0 creates unwritten extents
+FALLOC_FL_PUNCH_HOLE	ioctls	EXT4-SPARSE-002,EXT4-SPARSE-003,EXT4-SPARSE-004	hole forms; no distinct on-disk form beyond SPARSE
+FALLOC_FL_ZERO_RANGE	ioctls	EXT4-EXTENTS-013,EXT4-EXTENTS-016	unwritten conversion
+FALLOC_FL_COLLAPSE_RANGE	ioctls	EXT4-EXTENTS-003,EXT4-SPARSE-002	shifts extents down and shrinks i_size; result is ordinary extents (possibly merged), no distinct form
+FALLOC_FL_INSERT_RANGE	ioctls	EXT4-SPARSE-002	splits an extent and shifts later ones up leaving a hole; ordinary extents, no distinct form
+FALLOC_FL_WRITE_ZEROES	ioctls	EXT4-EXTENTS-016	produces plain written extents (zeroed on the device); needs a block device with unmap write-zeroes support, otherwise EOPNOTSUPP
+FALLOC_FL_MODE_MASK	ioctls	not-relevant	mask used by the code, not a mode with its own on-disk effect
+EXT4_IOC_MIGRATE	ioctls	EXT4-EXTENTS-022	
+EXT4_IOC_MOVE_EXT	ioctls	EXT4-EXTENTS-003	swaps extents between two files (e4defrag); result is ordinary extents (count/depth change), no distinct form
+EXT4_IOC_PRECACHE_EXTENTS	ioctls	not-relevant	loads the extent status cache in memory; no on-disk effect
+EXT4_IOC_GET_ES_CACHE	ioctls	not-relevant	reports the in-memory extent status tree (fiemap-like); no on-disk effect
+EXT4_IOC_CLEAR_ES_CACHE	ioctls	not-relevant	drops the in-memory extent status cache; no on-disk effect
+EXT4_IOC_ALLOC_DA_BLKS	ioctls	not-relevant	forces delayed-allocation writeback; only affects timing of when extents are written
+FITRIM	ioctls	not-relevant	discards free blocks on the device; changes no metadata
+FS_IOC_GETFSMAP	ioctls	not-relevant	read-only report of physical block ownership; no on-disk effect

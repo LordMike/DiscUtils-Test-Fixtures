@@ -1,0 +1,110 @@
+item	action	cases_or_reason
+struct-fields::dx_root.reserved_zero	rename	dx_root.info.reserved_zero
+struct-fields::dx_root.hash_version	rename	dx_root.info.hash_version
+struct-fields::dx_root.info_length	rename	dx_root.info.info_length
+struct-fields::dx_root.indirect_levels	rename	dx_root.info.indirect_levels
+struct-fields::dx_root.unused_flags	rename	dx_root.info.unused_flags
+tool-options::tune2fs:-E usr	rename	tune2fs:-Q usr
+tool-options::tune2fs:-E ^usr	rename	tune2fs:-Q ^usr
+tool-options::tune2fs:-E grp	rename	tune2fs:-Q grp
+tool-options::tune2fs:-E ^grp	rename	tune2fs:-Q ^grp
+tool-options::tune2fs:-E prj	rename	tune2fs:-Q prj
+tool-options::tune2fs:-E ^prj	rename	tune2fs:-Q ^prj
+struct-fields::fsverity_descriptor.__reserved_0x04	drop	removed from fsverity.h at v7.3; its slot is fsverity_descriptor.sig_size, which gets its case EXT4-VERITY-002
+struct-fields::fsverity_descriptor.sig_size	add-cases	EXT4-VERITY-002
+enum-values::EXT4_BG_INODE_BITMAP_CSUM_HI_END	set	EXT4-CSUM-007,EXT4-CSUM-008
+enum-values::EXT4_BG_BLOCK_BITMAP_CSUM_HI_END	set	EXT4-CSUM-007,EXT4-CSUM-008
+enum-values::HKDF_CONTEXT_KEY_IDENTIFIER_FOR_HW_WRAPPED_KEY	not-relevant	KDF context used only when the key added is hardware-wrapped (fs/crypto/keyring.c); the identifier it yields lands in the same fscrypt_context_v2.master_key_identifier field (EXT4-CRYPT-004) and needs the hardware to recompute; no separate on-disk form
+enum-values::EXT4_IOC_CHECKPOINT_FLAG_VALID	not-relevant	mask of the three checkpoint flags, used by ioctl.c to reject unknown bits; no on-disk form
+enum-values::V2_INITQMAGICS	set	EXT4-QUOTA-004,EXT4-QUOTA-013,EXT4-QUOTA-014
+enum-values::V2_INITQVERSIONS	set	EXT4-QUOTA-004,EXT4-QUOTA-013,EXT4-QUOTA-014
+inode-flags::EXT4_INODE_COMPRBLK	set	EXT4-IFLAGS-014
+struct-fields::v1_disk_dqblk.dqb_bhardlimit	set	EXT4-QUOTA-015
+struct-fields::v1_disk_dqblk.dqb_bsoftlimit	set	EXT4-QUOTA-015
+struct-fields::v1_disk_dqblk.dqb_btime	set	EXT4-QUOTA-015
+struct-fields::v1_disk_dqblk.dqb_curblocks	set	EXT4-QUOTA-015
+struct-fields::v1_disk_dqblk.dqb_curinodes	set	EXT4-QUOTA-015
+struct-fields::v1_disk_dqblk.dqb_ihardlimit	set	EXT4-QUOTA-015
+struct-fields::v1_disk_dqblk.dqb_isoftlimit	set	EXT4-QUOTA-015
+struct-fields::v1_disk_dqblk.dqb_itime	set	EXT4-QUOTA-015
+(pattern)::EXT4_DIRENT_HASHES	pattern	EXT4-CASEFOLD-015,EXT4-CASEFOLD-016,EXT4-CASEFOLD-017: function-like macro, not an object-like anchor item, so no anchor-map row can exist; the old extractor entry EXT4_DIRENT_\w+ matched nothing
+struct-fields::dx_entry.block	add-cases	EXT4-HTREE-029,EXT4-HTREE-030
+inode-flags::EXT4_INDEX_FL	add-cases	EXT4-HTREE-027
+inode-flags::EXT2_INDEX_FL	add-cases	EXT4-HTREE-027
+inode-flags::FS_INDEX_FL	add-cases	EXT4-HTREE-027
+inode-flags::EXT4_INODE_INDEX	add-cases	EXT4-HTREE-027
+enum-values::DX_HASH_HALF_MD4	add-cases	EXT4-HTREE-031
+enum-values::DX_HASH_TEA	add-cases	EXT4-HTREE-032
+struct-fields::ext4_dir_entry_hash.hash	add-cases	EXT4-CASEFOLD-019
+struct-fields::ext4_dir_entry_hash.minor_hash	add-cases	EXT4-CASEFOLD-019
+struct-fields::ext4_dir_entry_tail.det_reserved_zero1	add-cases	EXT4-CASEFOLD-019
+struct-fields::ext4_dir_entry_tail.det_rec_len	add-cases	EXT4-CASEFOLD-019
+struct-fields::ext4_dir_entry_tail.det_reserved_zero2	add-cases	EXT4-CASEFOLD-019
+struct-fields::ext4_dir_entry_tail.det_reserved_ft	add-cases	EXT4-CASEFOLD-019
+struct-fields::ext4_dir_entry_tail.det_checksum	add-cases	EXT4-CASEFOLD-019
+feature-flags::EXT4_FEATURE_INCOMPAT_CASEFOLD	add-cases	EXT4-CASEFOLD-018
+feature-flags::e2p:casefold	add-cases	EXT4-CASEFOLD-018
+feature-flags::e2p:fname_encoding	add-cases	EXT4-CASEFOLD-018
+struct-fields::ext4_super_block.s_encoding	add-cases	EXT4-CASEFOLD-018
+struct-fields::ext4_super_block.s_encoding_flags	add-cases	EXT4-CASEFOLD-018
+struct-fields::ext4_dir_entry_2.name_len	add-cases	EXT4-CASEFOLD-026
+struct-fields::fscrypt_context_v1.flags	add-cases	EXT4-CRYPT-032
+struct-fields::fscrypt_context_v2.flags	add-cases	EXT4-CRYPT-032
+enum-values::FSCRYPT_POLICY_FLAG_DIRECT_KEY	add-cases	EXT4-CRYPT-033
+struct-fields::fscrypt_context_v2.nonce	add-cases	EXT4-CRYPT-033,EXT4-CRYPT-038
+enum-values::FSCRYPT_POLICY_FLAG_IV_INO_LBLK_64	add-cases	EXT4-CRYPT-034
+enum-values::FSCRYPT_POLICY_FLAG_IV_INO_LBLK_32	add-cases	EXT4-CRYPT-035
+enum-values::HKDF_CONTEXT_INODE_HASH_KEY	add-cases	EXT4-CRYPT-035
+struct-fields::fscrypt_context_v2.log2_data_unit_size	add-cases	EXT4-CRYPT-036
+struct-fields::fscrypt_context_v1.nonce	add-cases	EXT4-CRYPT-037
+struct-fields::fscrypt_context_v1.master_key_descriptor	add-cases	EXT4-CRYPT-037
+enum-values::HKDF_CONTEXT_PER_FILE_ENC_KEY	add-cases	EXT4-CRYPT-038
+enum-values::HKDF_CONTEXT_KEY_IDENTIFIER_FOR_RAW_KEY	add-cases	EXT4-CRYPT-039
+enum-values::FSCRYPT_KEY_IDENTIFIER_SIZE	add-cases	EXT4-CRYPT-039
+struct-fields::fscrypt_context_v2.master_key_identifier	add-cases	EXT4-CRYPT-039
+enum-values::EXT_INIT_MAX_LEN	add-cases	EXT4-EXTENTS-023
+limits::EXT_INIT_MAX_LEN	add-cases	EXT4-EXTENTS-023
+struct-fields::ext4_extent.ee_len	add-cases	EXT4-EXTENTS-023,EXT4-EXTENTS-024,EXT4-EXTENTS-025,EXT4-EXTENTS-026,EXT4-EXTENTS-027,EXT4-EXTENTS-028,EXT4-EXTENTS-029,EXT4-EXTENTS-031,EXT4-EXTENTS-032
+feature-flags::EXT4_FEATURE_RO_COMPAT_SHARED_BLOCKS	add-cases	EXT4-FEATURES-014
+feature-flags::e2p:shared_blocks	add-cases	EXT4-FEATURES-014
+feature-flags::JBD2_FEATURE_INCOMPAT_CSUM_V2	add-cases	EXT4-JOURNAL-052,EXT4-JOURNAL-053
+struct-fields::journal_block_tag_s.t_checksum	add-cases	EXT4-JOURNAL-052,EXT4-JOURNAL-053
+feature-flags::JBD2_FEATURE_INCOMPAT_64BIT	add-cases	EXT4-JOURNAL-053
+struct-fields::journal_block_tag_s.t_blocknr_high	add-cases	EXT4-JOURNAL-053
+struct-fields::ext4_super_block.s_usr_quota_inum	add-cases	EXT4-QUOTA-019
+struct-fields::ext4_super_block.s_grp_quota_inum	add-cases	EXT4-QUOTA-019
+special-inodes::EXT4_USR_QUOTA_INO	add-cases	EXT4-QUOTA-019
+special-inodes::EXT4_GRP_QUOTA_INO	add-cases	EXT4-QUOTA-019
+special-inodes::EXT4_RESIZE_INO	add-cases	EXT4-RESIZE-019
+special-inodes::EXT2_RESIZE_INO	add-cases	EXT4-RESIZE-019
+limits::EXT4_RESIZE_INO	add-cases	EXT4-RESIZE-019
+struct-fields::ext4_inode.i_mode	add-cases	EXT4-RESIZE-019,EXT4-SPECIALINO-018,EXT4-SPECIALINO-019,EXT4-SPECIALINO-020,EXT4-SPECIALINO-023
+ioctls::EXT4_IOC_GROUP_ADD	add-cases	EXT4-RESIZE-020
+special-inodes::EXT4_BOOT_LOADER_INO	add-cases	EXT4-SPECIALINO-018
+special-inodes::EXT2_BOOT_LOADER_INO	add-cases	EXT4-SPECIALINO-018
+struct-fields::ext4_inode.i_block	add-cases	EXT4-SPECIALINO-019,EXT4-SPECIALINO-023,EXT4-SYMLINK-015
+special-inodes::EXT4_ROOT_INO	add-cases	EXT4-SPECIALINO-023,EXT4-SPECIALINO-025
+special-inodes::EXT2_ROOT_INO	add-cases	EXT4-SPECIALINO-023,EXT4-SPECIALINO-025
+struct-fields::ext4_dir_entry_2.file_type	add-cases	EXT4-DIR-021,EXT4-DIR-022,EXT4-SPECIALINO-021,EXT4-SPECIALINO-022
+struct-fields::ext4_dir_entry_2.inode	add-cases	EXT4-DIR-021
+struct-fields::ext4_inode.i_dtime	add-cases	EXT4-SPECIALINO-025
+special-inodes::EXT4_BAD_INO	add-cases	EXT4-SPECIALINO-026
+special-inodes::EXT2_BAD_INO	add-cases	EXT4-SPECIALINO-026
+struct-fields::ext4_super_block.s_blocks_count_lo	add-cases	EXT4-SUPER-078
+feature-flags::EXT4_FEATURE_INCOMPAT_64BIT	add-cases	EXT4-SUPER-078
+feature-flags::e2p:64bit	add-cases	EXT4-SUPER-078
+struct-fields::ext4_inode.i_file_acl_lo	add-cases	EXT4-SYMLINK-015
+struct-fields::ext4_inode.i_extra_isize	add-cases	EXT4-TIME-021
+enum-values::EXT4_XATTR_MAGIC	add-cases	EXT4-XATTR-028
+struct-fields::ext4_xattr_header.h_magic	add-cases	EXT4-XATTR-028
+struct-fields::ext4_xattr_entry.e_name_len	add-cases	EXT4-XATTR-029
+enum-values::EXT4_XATTR_INDEX_USER	add-cases	EXT4-XATTR-030
+xattr-namespaces::EXT4_XATTR_INDEX_USER	add-cases	EXT4-XATTR-030
+xattr-namespaces::handler:EXT4_XATTR_INDEX_USER	add-cases	EXT4-XATTR-030
+file-types::S_IFSOCK	add-cases	EXT4-XATTR-030
+enum-values::EXT4_XATTR_INDEX_POSIX_ACL_DEFAULT	add-cases	EXT4-ACL-008
+xattr-namespaces::EXT4_XATTR_INDEX_POSIX_ACL_DEFAULT	add-cases	EXT4-ACL-008
+xattr-namespaces::handler:EXT4_XATTR_INDEX_POSIX_ACL_DEFAULT	add-cases	EXT4-ACL-008
+struct-fields::ext4_group_desc.bg_block_bitmap_lo	add-cases	EXT4-BITMAPS-012,EXT4-BITMAPS-013,EXT4-BITMAPS-014
+struct-fields::ext4_group_desc.bg_inode_bitmap_lo	add-cases	EXT4-BITMAPS-012,EXT4-BITMAPS-013,EXT4-BITMAPS-014
+struct-fields::ext4_super_block.s_first_data_block	add-cases	EXT4-BITMAPS-014

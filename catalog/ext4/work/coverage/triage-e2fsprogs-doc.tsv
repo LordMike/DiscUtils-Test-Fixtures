@@ -1,0 +1,3 @@
+repo	path	decision	reason
+e2fsprogs	doc/Makefile.in	skip	build glue: automake/configure variables and texi2dvi/make targets for the doc directory; no format content
+e2fsprogs	doc/libblkid.txt	skip	libblkid usage doc: blkid_get_cache/blkid_get_devname API and the in-memory device cache; describes the probing API, not ext4 on-disk structures or format changes

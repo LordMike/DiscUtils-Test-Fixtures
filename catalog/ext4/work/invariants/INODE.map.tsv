@@ -1,0 +1,130 @@
+problem-codes	PR_1_PASS_HEADER	set-aside: pass header, not a rule
+problem-codes	PR_1_ROOT_NO_DIR	EXT4-INV-INODE-007
+problem-codes	PR_1_ROOT_DTIME	EXT4-INV-INODE-009
+problem-codes	PR_1_RESERVED_BAD_MODE	EXT4-INV-INODE-012
+problem-codes	PR_1_ZERO_DTIME	EXT4-INV-INODE-010
+problem-codes	PR_1_SET_DTIME	EXT4-INV-INODE-009
+problem-codes	PR_1_ZERO_LENGTH_DIR	EXT4-INV-INODE-008
+problem-codes	PR_1_BAD_I_SIZE	EXT4-INV-INODE-024,EXT4-INV-INODE-025,EXT4-INV-INODE-026
+problem-codes	PR_1_BAD_I_BLOCKS	EXT4-INV-INODE-027
+problem-codes	PR_1_TOO_MANY_BAD_BLOCKS	set-aside: threshold prompt after every 12 illegal block pointers; the rule (pointer outside the filesystem) belongs to the BLOCKMAP and EXTENTS areas
+problem-codes	PR_1_PROGERR_CLAIMED_BLOCK	set-aside: e2fsck programming-error message, not a format rule
+problem-codes	PR_1_ALLOCATE_ICOUNT	set-aside: e2fsck memory allocation failure
+problem-codes	PR_1_ALLOCATE_DBCOUNT	set-aside: e2fsck memory allocation failure
+problem-codes	PR_1_ISCAN_ERROR	set-aside: inode scan I/O or library error
+problem-codes	PR_1_BLOCK_ITERATE	set-aside: block iteration library error
+problem-codes	PR_1_ICOUNT_STORE	set-aside: e2fsck internal table error
+problem-codes	PR_1_ADD_DBLOCK	set-aside: e2fsck internal table error
+problem-codes	PR_1_READ_INODE	set-aside: I/O error reading an inode, not a format rule
+problem-codes	PR_1_SUPPRESS_MESSAGES	set-aside: latch question that suppresses further messages
+problem-codes	PR_1_SET_IMAGIC	EXT4-INV-INODE-015
+problem-codes	PR_1_SET_IMMUTABLE	EXT4-INV-INODE-017,EXT4-INV-INODE-018
+problem-codes	PR_1_SET_NONZSIZE	EXT4-INV-INODE-016
+problem-codes	PR_1_LOW_DTIME	EXT4-INV-INODE-011
+problem-codes	PR_1_INODE_TOOBIG	set-aside: latch question text for PR_LATCH_TOOBIG; the rules are the PR_1_TOOBIG_* codes
+problem-codes	PR_1_TOOBIG_DIR	EXT4-INV-INODE-045
+problem-codes	PR_1_TOOBIG_REG	EXT4-INV-INODE-046
+problem-codes	PR_1_TOOBIG_SYMLINK	EXT4-INV-INODE-047
+problem-codes	PR_1_EXTRA_ISIZE	EXT4-INV-INODE-003,EXT4-INV-INODE-004
+problem-codes	PR_1_INVALID_BAD_INODE	EXT4-INV-INODE-013
+problem-codes	PR_1_INODE_IS_GARBAGE	EXT4-INV-INODE-005
+problem-codes	PR_1_INODE_ONLY_CSUM_INVALID	EXT4-INV-INODE-005
+problem-codes	PR_1_BADBLOCKS_IN_BADBLOCKS	EXT4-INV-INODE-014
+problem-codes	PR_2_FADDR_ZERO	EXT4-INV-INODE-030
+problem-codes	PR_2_DIR_SIZE_HIGH_ZERO	EXT4-INV-INODE-029
+problem-codes	PR_2_FRAG_ZERO	EXT4-INV-INODE-031
+problem-codes	PR_2_FSIZE_ZERO	EXT4-INV-INODE-031
+problem-codes	PR_2_BAD_MODE	EXT4-INV-INODE-022
+problem-codes	PR_2_BAD_CHAR_DEV	EXT4-INV-INODE-019,EXT4-INV-INODE-020
+problem-codes	PR_2_BAD_BLOCK_DEV	EXT4-INV-INODE-019,EXT4-INV-INODE-020
+problem-codes	PR_2_BAD_FIFO	EXT4-INV-INODE-019,EXT4-INV-INODE-020
+problem-codes	PR_2_BAD_SOCKET	EXT4-INV-INODE-019,EXT4-INV-INODE-020
+problem-codes	PR_2_FEATURE_LARGE_FILES	EXT4-INV-INODE-032
+problem-codes	PR_2_BLOCKS_HI_ZERO	EXT4-INV-INODE-028
+problem-codes	PR_4_PASS_HEADER	set-aside: pass header, not a rule
+problem-codes	PR_4_ZERO_LEN_INODE	EXT4-INV-INODE-042
+problem-codes	PR_4_UNATTACHED_INODE	EXT4-INV-INODE-042
+problem-codes	PR_4_BAD_REF_COUNT	EXT4-INV-INODE-043
+problem-codes	PR_4_INCONSISTENT_COUNT	set-aside: e2fsck programming-bug warning (live filesystem or internal count mismatch), no fix
+problem-codes	PR_4_DIR_NLINK_FEATURE	EXT4-INV-INODE-044
+problem-codes	PR_4_DIR_OVERFLOW_REF_COUNT	set-aside: e2fsck code comment says the overflow link count 1 is fixed but not considered an error; the form is case EXT4-LINKS-007
+kernel-checks	fs/ext4/inode.c:ext4_evict_inode:196	set-aside: warning, data loss on eviction, not corruption
+kernel-checks	fs/ext4/inode.c:ext4_evict_inode:271	set-aside: warning, runtime journal failure
+kernel-checks	fs/ext4/inode.c:ext4_evict_inode:278	set-aside: runtime truncate failure, not a format rule
+kernel-checks	fs/ext4/inode.c:ext4_evict_inode:288	set-aside: warning, runtime xattr delete failure
+kernel-checks	fs/ext4/inode.c:ext4_da_update_reserve_space:356	set-aside: warning, delayed allocation accounting
+kernel-checks	fs/ext4/inode.c:ext4_da_release_space:1662	set-aside: warning, delayed allocation accounting
+kernel-checks	fs/ext4/inode.c:ext4_inode_blocks_set:4763	set-aside: write-path guard (i_blocks above 32 bits without huge_file); the read-side rule is EXT4-INV-INODE-028
+kernel-checks	fs/ext4/inode.c:ext4_fill_raw_inode:4868	set-aside: write-path guard (nonzero project id without the project feature); no read-path check exists
+kernel-checks	fs/ext4/inode.c:__ext4_get_inode_loc:4897	EXT4-INV-INODE-001
+kernel-checks	fs/ext4/inode.c:__ext4_get_inode_loc:4915	EXT4-INV-INODE-002
+kernel-checks	fs/ext4/inode.c:__ext4_get_inode_loc:4917	EXT4-INV-INODE-002
+kernel-checks	fs/ext4/inode.c:__ext4_get_inode_loc_noinmem:5038	set-aside: I/O error reading the inode table block, not a format rule
+kernel-checks	fs/ext4/inode.c:ext4_get_inode_loc:5053	set-aside: I/O error reading the inode table block, not a format rule
+kernel-checks	fs/ext4/inode.c:ext4_get_inode_loc_noio:5076	EXT4-INV-INODE-001
+kernel-checks	fs/ext4/inode.c:ext4_get_inode_loc_noio:5091	EXT4-INV-INODE-002
+kernel-checks	fs/ext4/inode.c:ext4_get_inode_loc_noio:5094	EXT4-INV-INODE-002
+kernel-checks	fs/ext4/inode.c:check_igot_inode:5280	EXT4-INV-INODE-037,EXT4-INV-INODE-038,EXT4-INV-INODE-039
+kernel-checks	fs/ext4/inode.c:check_igot_inode:5281	EXT4-INV-INODE-037,EXT4-INV-INODE-038,EXT4-INV-INODE-039
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5339	EXT4-INV-INODE-001
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5342	EXT4-INV-INODE-001
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5391	EXT4-INV-INODE-003,EXT4-INV-INODE-004
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5396	EXT4-INV-INODE-003,EXT4-INV-INODE-004
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5416	EXT4-INV-INODE-005
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5417	EXT4-INV-INODE-005
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5418	EXT4-INV-INODE-005
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5455	EXT4-INV-INODE-006
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5457	EXT4-INV-INODE-006
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5474	EXT4-INV-INODE-040
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5476	EXT4-INV-INODE-040
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5487	EXT4-INV-INODE-023,EXT4-INV-INODE-024
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5489	EXT4-INV-INODE-023,EXT4-INV-INODE-024
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5500	EXT4-INV-INODE-041
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5502	EXT4-INV-INODE-041
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5578	EXT4-INV-INODE-033
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5581	EXT4-INV-INODE-033
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5608	EXT4-INV-INODE-017
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5611	EXT4-INV-INODE-017
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5628	EXT4-INV-INODE-035
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5631	EXT4-INV-INODE-035
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5639	EXT4-INV-INODE-034
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5642	EXT4-INV-INODE-034
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5663	EXT4-INV-INODE-022
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5664	EXT4-INV-INODE-022
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5669	EXT4-INV-INODE-036
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5671	EXT4-INV-INODE-036
+kernel-checks	fs/ext4/inode.c:ext4_do_update_inode:5801	set-aside: write-path consequence of the guards at ext4_inode_blocks_set and ext4_fill_raw_inode, not a read rule
+kernel-checks	fs/ext4/inode.c:ext4_sync_inode_metadata:5915	set-aside: WARN_ON guard for journaled mode, not a format rule
+kernel-checks	fs/ext4/inode.c:ext4_sync_inode_metadata:5928	set-aside: I/O error syncing the inode, not a format rule
+kernel-checks	fs/ext4/inode.c:__ext4_expand_extra_isize:6540	EXT4-INV-INODE-003,EXT4-INV-INODE-004
+kernel-checks	fs/ext4/inode.c:__ext4_expand_extra_isize:6543	EXT4-INV-INODE-003,EXT4-INV-INODE-004
+kernel-checks	fs/ext4/inode.c:__ext4_mark_inode_dirty:6710	set-aside: generic error from marking an inode dirty, not a format rule
+kernel-checks	fs/ext4/ioctl.c:swap_inode_boot_loader:479	set-aside: warning, runtime failure marking the inode dirty
+kernel-checks	fs/ext4/ioctl.c:swap_inode_boot_loader:495	set-aside: warning, runtime failure marking the inode dirty
+kernel-checks	fs/ext4/page-io.c:ext4_end_io_end:189	set-aside: data writeback I/O error, not a format rule
+kernel-checks	fs/ext4/page-io.c:ext4_end_bio:360	set-aside: data writeback I/O error, not a format rule
+kernel-validators	fs/ext4/inode.c:check_igot_inode	EXT4-INV-INODE-037,EXT4-INV-INODE-038,EXT4-INV-INODE-039
+checksums	inode	EXT4-INV-INODE-005
+tests	tests/d_loaddump	set-aside: debugfs load/dump functional test, no damaged image
+tests	tests/d_special_files	set-aside: debugfs mknod functional test on a clean image, expects a clean fsck
+tests	tests/e_icount_normal	set-aside: unit test of an e2fsck data structure
+tests	tests/e_icount_opt	set-aside: unit test of an e2fsck data structure
+tests	tests/e_irel_ima	set-aside: unit test of an e2fsck data structure (skipped script)
+tests	tests/f_badinode	EXT4-INV-INODE-028,EXT4-INV-INODE-034
+tests	tests/f_badsymlinks	EXT4-INV-INODE-017,EXT4-INV-INODE-034,EXT4-INV-INODE-047
+tests	tests/f_bb_in_bb	EXT4-INV-INODE-014
+tests	tests/f_deleted_inode_bad_csum	EXT4-INV-INODE-005
+tests	tests/f_filetype	EXT4-INV-INODE-018,EXT4-INV-INODE-019,EXT4-INV-INODE-020
+tests	tests/f_hugedir_blocks	EXT4-INV-INODE-045
+tests	tests/f_inlinedir_detector	EXT4-INV-INODE-016,EXT4-INV-INODE-021
+tests	tests/f_invalid_bad_inode	EXT4-INV-INODE-013
+tests	tests/f_lotsbad	EXT4-INV-INODE-045
+tests	tests/f_no_cache_corrupt_inode	EXT4-INV-INODE-005
+tests	tests/f_orphan_dotdot_ft	EXT4-INV-INODE-016
+tests	tests/f_pre_1970_date_encoding	EXT4-INV-INODE-048
+tests	tests/f_recnect_bad	EXT4-INV-INODE-030,EXT4-INV-INODE-042
+tests	tests/f_reconnect	EXT4-INV-INODE-042,EXT4-INV-INODE-043
+tests	tests/f_toobig_extent_dir	EXT4-INV-INODE-045
+tests	tests/m_desc_size_128	set-aside: mke2fs functional test of the group descriptor size on a clean image
+tests	tests/m_root_owner	set-aside: mke2fs functional test of -E root_owner on a clean image
+tests	tests/t_iexpand_full	set-aside: resize2fs inode-expansion functional test on a clean image

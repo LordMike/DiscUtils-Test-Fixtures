@@ -1,0 +1,80 @@
+item	list	cases	reason
+EXT4_FEATURE_COMPAT_STABLE_INODES	feature-flags	EXT4-CRYPT-012,EXT4-CRYPT-010,EXT4-CRYPT-011	
+EXT4_FEATURE_INCOMPAT_ENCRYPT	feature-flags	EXT4-CRYPT-001	
+EXT4_FEATURE_INCOMPAT_CASEFOLD	feature-flags	EXT4-CASEFOLD-001	
+e2p:stable_inodes	feature-flags	EXT4-CRYPT-012	
+e2p:encrypt	feature-flags	EXT4-CRYPT-001	
+e2p:casefold	feature-flags	EXT4-CASEFOLD-001	
+e2p:fname_encoding	feature-flags	EXT4-CASEFOLD-001	old name of casefold feature (e2fsprogs 1.45.0); same bit, 1.45.0 wrote a pre-final encoding (see version notes)
+EXT4_ENCRYPT_FL	inode-flags	EXT4-CRYPT-004,EXT4-CRYPT-029	
+EXT4_CASEFOLD_FL	inode-flags	EXT4-CASEFOLD-004,EXT4-CASEFOLD-005,EXT4-CASEFOLD-013	
+EXT4_ENC_STRICT_MODE_FL	inode-flags	EXT4-CASEFOLD-002	listed in inode-flags by the extractor but is an s_encoding_flags bit
+FS_ENCRYPT_FL	inode-flags	EXT4-CRYPT-004	uapi name of the same bit 0x800
+FS_CASEFOLD_FL	inode-flags	EXT4-CASEFOLD-004	uapi name of the same bit 0x40000000
+EXT4_INODE_ENCRYPT	inode-flags	EXT4-CRYPT-004	bit number of EXT4_ENCRYPT_FL
+EXT4_INODE_CASEFOLD	inode-flags	EXT4-CASEFOLD-004	bit number of EXT4_CASEFOLD_FL
+EXT4_ENC_UTF8_12_1	enum-values	EXT4-CASEFOLD-001,EXT4-CASEFOLD-014	
+EXT4_XATTR_INDEX_ENCRYPTION	enum-values	EXT4-CRYPT-004,EXT4-CRYPT-027	
+EXT4_XATTR_NAME_ENCRYPTION_CONTEXT	enum-values	EXT4-CRYPT-004,EXT4-CRYPT-027	
+EXT4_XATTR_INDEX_ENCRYPTION	xattr-namespaces	EXT4-CRYPT-004,EXT4-CRYPT-027	
+EXT4_XATTR_NAME_ENCRYPTION_CONTEXT	xattr-namespaces	EXT4-CRYPT-004,EXT4-CRYPT-027	
+DX_HASH_SIPHASH	enum-values	EXT4-CASEFOLD-016	only written for encrypted+casefolded directories
+FSCRYPT_POLICY_FLAGS_PAD_4	enum-values	EXT4-CRYPT-007	
+FSCRYPT_POLICY_FLAGS_PAD_8	enum-values	EXT4-CRYPT-007	
+FSCRYPT_POLICY_FLAGS_PAD_16	enum-values	EXT4-CRYPT-007	
+FSCRYPT_POLICY_FLAGS_PAD_32	enum-values	EXT4-CRYPT-007,EXT4-CRYPT-004	
+FSCRYPT_POLICY_FLAGS_PAD_MASK	enum-values	EXT4-CRYPT-007	
+FSCRYPT_POLICY_FLAG_DIRECT_KEY	enum-values	EXT4-CRYPT-009	
+FSCRYPT_POLICY_FLAG_IV_INO_LBLK_64	enum-values	EXT4-CRYPT-010	
+FSCRYPT_POLICY_FLAG_IV_INO_LBLK_32	enum-values	EXT4-CRYPT-011	
+FSCRYPT_MODE_AES_256_XTS	enum-values	EXT4-CRYPT-004,EXT4-CRYPT-015	
+FSCRYPT_MODE_AES_256_CTS	enum-values	EXT4-CRYPT-004	
+FSCRYPT_MODE_AES_128_CBC	enum-values	EXT4-CRYPT-013	
+FSCRYPT_MODE_AES_128_CTS	enum-values	EXT4-CRYPT-013	
+FSCRYPT_MODE_SM4_XTS	enum-values	EXT4-CRYPT-016	
+FSCRYPT_MODE_SM4_CTS	enum-values	EXT4-CRYPT-016	
+FSCRYPT_MODE_ADIANTUM	enum-values	EXT4-CRYPT-014,EXT4-CRYPT-009	
+FSCRYPT_MODE_AES_256_HCTR2	enum-values	EXT4-CRYPT-015	
+FSCRYPT_POLICY_V1	enum-values	EXT4-CRYPT-005	policy ioctl version number; on disk the context version (FSCRYPT_CONTEXT_V1) is what is stored
+FSCRYPT_KEY_DESCRIPTOR_SIZE	enum-values	EXT4-CRYPT-005	
+FSCRYPT_POLICY_V2	enum-values	EXT4-CRYPT-004	policy ioctl version number; on disk see FSCRYPT_CONTEXT_V2
+FSCRYPT_KEY_IDENTIFIER_SIZE	enum-values	EXT4-CRYPT-004	
+FSCRYPT_FILE_NONCE_SIZE	enum-values	EXT4-CRYPT-004,EXT4-CRYPT-005	
+FSCRYPT_CONTEXT_V1	enum-values	EXT4-CRYPT-005	
+FSCRYPT_CONTEXT_V2	enum-values	EXT4-CRYPT-004	
+ext4_super_block.s_encryption_level	struct-fields	EXT4-CRYPT-003	
+ext4_super_block.s_encrypt_algos	struct-fields	EXT4-CRYPT-001	
+ext4_super_block.s_encrypt_pw_salt	struct-fields	EXT4-CRYPT-002	
+ext4_super_block.s_encoding	struct-fields	EXT4-CASEFOLD-001,EXT4-CASEFOLD-014	
+ext4_super_block.s_encoding_flags	struct-fields	EXT4-CASEFOLD-002,EXT4-CASEFOLD-003	
+ext4_dir_entry_hash.hash	struct-fields	EXT4-CASEFOLD-015,EXT4-CASEFOLD-016,EXT4-CASEFOLD-017	
+ext4_dir_entry_hash.minor_hash	struct-fields	EXT4-CASEFOLD-015,EXT4-CASEFOLD-016,EXT4-CASEFOLD-017	
+fscrypt_context_v1.version	struct-fields	EXT4-CRYPT-005	
+fscrypt_context_v1.contents_encryption_mode	struct-fields	EXT4-CRYPT-005,EXT4-CRYPT-013	
+fscrypt_context_v1.filenames_encryption_mode	struct-fields	EXT4-CRYPT-005,EXT4-CRYPT-013	
+fscrypt_context_v1.flags	struct-fields	EXT4-CRYPT-005,EXT4-CRYPT-007	
+fscrypt_context_v1.master_key_descriptor	struct-fields	EXT4-CRYPT-005	
+fscrypt_context_v1.nonce	struct-fields	EXT4-CRYPT-005	
+fscrypt_context_v2.version	struct-fields	EXT4-CRYPT-004	
+fscrypt_context_v2.contents_encryption_mode	struct-fields	EXT4-CRYPT-004,EXT4-CRYPT-015,EXT4-CRYPT-016	
+fscrypt_context_v2.filenames_encryption_mode	struct-fields	EXT4-CRYPT-004,EXT4-CRYPT-015,EXT4-CRYPT-016	
+fscrypt_context_v2.flags	struct-fields	EXT4-CRYPT-004,EXT4-CRYPT-007,EXT4-CRYPT-009,EXT4-CRYPT-010,EXT4-CRYPT-011	
+fscrypt_context_v2.log2_data_unit_size	struct-fields	EXT4-CRYPT-006	
+fscrypt_context_v2.__reserved	struct-fields	EXT4-CRYPT-006	
+fscrypt_context_v2.master_key_identifier	struct-fields	EXT4-CRYPT-004	
+fscrypt_context_v2.nonce	struct-fields	EXT4-CRYPT-004	
+FS_IOC_SET_ENCRYPTION_POLICY	ioctls	EXT4-CRYPT-004,EXT4-CRYPT-005	writes ENCRYPT_FL and the context xattr on an empty directory
+FS_IOC_GET_ENCRYPTION_PWSALT	ioctls	EXT4-CRYPT-002	writes s_encrypt_pw_salt on first call
+FS_IOC_GET_ENCRYPTION_POLICY	ioctls	not-relevant	read-only query of the context
+FS_IOC_GET_ENCRYPTION_POLICY_EX	ioctls	not-relevant	read-only query of the context
+FS_IOC_ADD_ENCRYPTION_KEY	ioctls	not-relevant	loads a key into the in-memory keyring; no on-disk change
+FS_IOC_REMOVE_ENCRYPTION_KEY	ioctls	not-relevant	in-memory keyring only
+FS_IOC_REMOVE_ENCRYPTION_KEY_ALL_USERS	ioctls	not-relevant	in-memory keyring only
+FS_IOC_GET_ENCRYPTION_KEY_STATUS	ioctls	not-relevant	in-memory keyring query
+FS_IOC_GET_ENCRYPTION_NONCE	ioctls	not-relevant	read-only query of the nonce stored in the context (see EXT4-CRYPT-004)
+mount:test_dummy_encryption	mount-options	EXT4-CRYPT-004	mount-time option; effect on disk is encrypted inodes carrying a v2 context (alternate trigger of 004)
+mount:inlinecrypt	mount-options	not-relevant	mount behaviour (use inline crypto hardware), no on-disk effect
+mke2fs:-E encoding	tool-options	EXT4-CASEFOLD-001	
+mke2fs:-E encoding_flags	tool-options	EXT4-CASEFOLD-002	
+tune2fs:-E encoding	tool-options	EXT4-CASEFOLD-001	
+tune2fs:-E encoding_flags	tool-options	EXT4-CASEFOLD-002	

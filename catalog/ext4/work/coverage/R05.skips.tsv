@@ -1,0 +1,3 @@
+e2fsprogs	e2fsck/problem.h	Problem code numbers, latch masks and one-line descriptions only; each condition they name is checked in e2fsck/problem.c and pass*.c, which cases and catalog/ext4/invariants/problem-codes.tsv already cite. Two codes are used as supporting citations (PR_0_HIDE_QUOTA, PR_1_QUOTA_INODE_NOT_HIDDEN in NEW-R05-003).
+e2fsprogs	e2fsck/readahead.c	Prefetch of directory blocks into the io channel cache (io_channel_cache_readahead over dblist runs); changes no on-disk byte and no reader-visible state.
+e2fsprogs	e2fsck/scantest.c	Stand-alone timing program for ext2fs inode scan (prints i_blocks and resource use); not part of e2fsck, writes nothing.

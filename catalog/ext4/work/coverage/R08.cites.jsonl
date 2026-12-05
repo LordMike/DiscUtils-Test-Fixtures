@@ -1,0 +1,19 @@
+{"id": "EXT4-INODE-022", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/i_block.c: ext2fs_iblk_add_blocks, ext2fs_iblk_sub_blocks, ext2fs_iblk_set (i_blocks scaled by blocksize/512 when HUGE_FILE_FL is not in effect)"}}
+{"id": "EXT4-INODE-023", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/i_block.c: ext2fs_iblk_set (l_i_blocks_hi holds bits 32-47 when huge_file is set; EOVERFLOW without it)"}}
+{"id": "EXT4-INODE-024", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/i_block.c: ext2fs_iblk_add_blocks (no 512-byte scaling when huge_file and EXT4_HUGE_FILE_FL)"}}
+{"id": "EXT4-INODE-026", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/i_block.c: ext2fs_iblk_add_blocks (num_blocks *= EXT2FS_CLUSTER_RATIO)"}}
+{"id": "EXT4-INODE-011", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/swapfs.c: ext2fs_swap_inode_full (i_extra_isize larger than inode size minus 128, or not a multiple of 4, stops the extra-field swap)"}}
+{"id": "EXT4-SUPER-069", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/swapfs.c: ext2fs_swap_super (s_jnl_blocks holding a valid extent header is treated as extent data; only i_size words are swapped)"}}
+{"id": "EXT4-HTREE-021", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/link.c: dx_split_leaf (continued = map[i].hash == map[i-1].hash; parent hash + continued)"}}
+{"id": "EXT4-HTREE-003", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/link.c: dx_grow_tree (interior node split and tree depth growth up to ext2_dir_htree_level)"}}
+{"id": "EXT4-HTREE-019", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/link.c: dx_grow_tree (limit = (blocksize - (8 + csum_size)) / sizeof(struct ext2_dx_entry) with metadata_csum)"}}
+{"id": "EXT4-DIR-007", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/link.c: link_proc (entry absorbs a following inode-0 entry; used entry split into min_rec_len plus free remainder)"}}
+{"id": "EXT4-DIR-010", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/newdir.c: ext2fs_new_dir_block ('.' rec_len EXT2_DIR_REC_LEN(1), '..' takes the rest of the block minus the checksum tail)"}}
+{"id": "EXT4-DIR-006", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/newdir.c: ext2fs_new_dir_block (EXT2_DIRENT_TAIL initialised when metadata_csum is set)"}}
+{"id": "EXT4-INLINE-019", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/newdir.c: ext2fs_new_dir_inline_data (i_block[0] = parent inode; one empty dirent at byte 4 with rec_len EXT4_MIN_INLINE_DATA_SIZE - EXT4_INLINE_DATA_DOTDOT_SIZE)"}}
+{"id": "EXT4-INLINE-030", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/namei.c: follow_link (inline-data symlink target read with ext2fs_inline_data_get)"}}
+{"id": "EXT4-SYMLINK-001", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/namei.c: follow_link (ext2fs_is_fast_symlink: target read from i_block)"}}
+{"id": "EXT4-SPECIALINO-002", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/read_bb.c: ext2fs_read_bb_inode (block iteration over EXT2_BAD_INO collects direct and mapped blocks)"}}
+{"id": "EXT4-SPECIALINO-003", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/read_bb.c: mark_bad_block (blockcnt < 0 indirect map blocks are not reported as bad)"}}
+{"id": "EXT4-BLOCKMAP-002", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/ind_block.c: ext2fs_read_ind_block (indirect block is an array of 32-bit little-endian block numbers)"}}
+{"id": "EXT4-BLOCKMAP-002", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/punch.c: ind_punch (indirect block freed when all its entries are zero)"}}

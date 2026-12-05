@@ -1,0 +1,143 @@
+repo	path	reason
+e2fsprogs	tests/	read by corpus-invariants
+e2fsprogs	debugfs/Android.bp	build glue (Android.bp module definition)
+e2fsprogs	debugfs/Makefile.in	build glue (automake template: object lists, link flags)
+e2fsprogs	debugfs/ro_debug_cmds.ct	command table for the read-only debugfs build: every request it lists also appears in debug_cmds.ct, it contains no write request, and it defines no structure or format content
+e2fsprogs	doc/Makefile.in	build glue: automake/configure variables and texi2dvi/make targets for the doc directory; no format content
+e2fsprogs	doc/libblkid.txt	libblkid usage doc: blkid_get_cache/blkid_get_devname API and the in-memory device cache; describes the probing API, not ext4 on-disk structures or format changes
+e2fsprogs	doc/RelNotes/v1.02.txt	user-facing mke2fs warning and -F flag, fsck scheduling, lsattr named-pipe hang and build fixes; no on-disk structure or default change
+e2fsprogs	doc/RelNotes/v1.32.txt	unix I/O cache write-back optimisation and translations; in-memory caching only, no format content
+e2fsprogs	e2fsck/ea_refcount.c	In-memory refcount table (ext2fs_get_mem lists and resize only); the on-disk EA refcount is compared in pass1/pass4 files that are read
+e2fsprogs	e2fsck/flushb.c	Standalone block-device buffer flush utility (BLKFLSBUF ioctl); touches no on-disk structure
+e2fsprogs	e2fsck/iscan.c	Standalone benchmark program that times an inode-table scan; defines no format behaviour and is not part of the e2fsck checker
+e2fsprogs	e2fsck/logfile.c	Userspace setup of e2fsck log and progress files; no on-disk structure
+e2fsprogs	e2fsck/mtrace.awk	awk script that analyses malloc trace output; debugging tooling, no format content
+e2fsprogs	e2fsck/mtrace.c	GNU malloc debugging hooks (mtrace); in-memory allocation tracing only
+e2fsprogs	e2fsck/mtrace.h	Declarations for the GNU malloc debugging hooks; in-memory allocation tracing only
+e2fsprogs	e2fsck/problemP.h	Private types for the fix_problem() message table; no on-disk structure (problem codes are in problem.h, which is read)
+e2fsprogs	e2fsck/region.c	In-memory region allocator (ext2fs region API for memory bookkeeping); no on-disk structure
+e2fsprogs	e2fsck/sigcatcher.c	Signal handler that prints a backtrace on SIGSEGV and similar; diagnostic output only
+e2fsprogs	lib/e2p/Android.bp	build glue: Android build module definition
+e2fsprogs	lib/e2p/Makefile.in	build glue: make rules and object lists
+e2fsprogs	lib/e2p/e2p.pc.in	build glue: pkg-config template
+e2fsprogs	lib/e2p/errcode.c	in-memory string table mapping library error codes to names for output only
+e2fsprogs	lib/e2p/iod.c	in-memory directory iteration via readdir/opendir; no on-disk structure
+e2fsprogs	lib/e2p/parse_num.c	userspace CLI parsing of block-count suffixes; no on-disk layout
+e2fsprogs	lib/e2p/percent.c	arithmetic helper for percentage of a base count; no on-disk structure
+e2fsprogs	lib/e2p/uuid.c	userspace UUID unpacking and string formatting for output; the on-disk layout is defined elsewhere
+e2fsprogs	lib/ext2fs/atexit.c	in-memory-only: process exit handler that flushes/closes open handles, no on-disk logic
+e2fsprogs	lib/ext2fs/badblocks.c	in-memory-only: badblocks list data structure in memory; on-disk bad-block inode is read in read_bb.c
+e2fsprogs	lib/ext2fs/bb_compat.c	in-memory-only: compatibility wrapper around the in-memory badblocks list
+e2fsprogs	lib/ext2fs/blkmap64_ba.c	in-memory-only: block map backed by a bit array, never serialized
+e2fsprogs	lib/ext2fs/blkmap64_rb.c	in-memory-only: block map backed by a red-black tree, never serialized
+e2fsprogs	lib/ext2fs/bmap64.h	in-memory-only: declarations for the in-memory block map API
+e2fsprogs	lib/ext2fs/brel.h	in-memory-only: block relocation table declarations used by resize/e2fsck
+e2fsprogs	lib/ext2fs/brel_ma.c	in-memory-only: block relocation table, never serialized
+e2fsprogs	lib/ext2fs/compiler.h	build glue: compiler attribute macros
+e2fsprogs	lib/ext2fs/dblist.c	in-memory-only: directory block list kept in memory; directory block contents are handled in dblist_dir.c and dirblock.c
+e2fsprogs	lib/ext2fs/dosio.c	platform I/O manager for DOS, no on-disk format logic
+e2fsprogs	lib/ext2fs/dosio.h	platform I/O manager declarations for DOS
+e2fsprogs	lib/ext2fs/ext2_err.et.in	error-message table: text only, no format content
+e2fsprogs	lib/ext2fs/ext2fs.pc.in	build glue: pkg-config template
+e2fsprogs	lib/ext2fs/flushb.c	platform/ioctl wrapper that flushes device buffers, no format logic
+e2fsprogs	lib/ext2fs/freefs.c	in-memory-only: frees the in-memory filesystem handle on close
+e2fsprogs	lib/ext2fs/gen_bitmap.c	in-memory-only: generic bitmap container; on-disk bitmap reads and writes are in read_bitmaps.c and write_bitmaps.c
+e2fsprogs	lib/ext2fs/getenv.c	in-memory-only: environment variable lookup helper
+e2fsprogs	lib/ext2fs/getsectsize.c	platform device query for sector size, no format logic
+e2fsprogs	lib/ext2fs/getsize.c	platform device size query used for sizing, not on-disk format
+e2fsprogs	lib/ext2fs/hashmap.c	in-memory-only: generic hash map container
+e2fsprogs	lib/ext2fs/hashmap.h	in-memory-only: hash map declarations
+e2fsprogs	lib/ext2fs/inode_io.c	I/O manager that backs the filesystem with an in-memory inode, no on-disk format logic
+e2fsprogs	lib/ext2fs/irel.h	in-memory-only: inode relocation table declarations used by resize/e2fsck
+e2fsprogs	lib/ext2fs/irel_ma.c	in-memory-only: inode relocation table, never serialized
+e2fsprogs	lib/ext2fs/ismounted.c	platform check for whether a device is mounted, no format logic
+e2fsprogs	lib/ext2fs/kernel-list.h	in-memory-only: linked list macros copied from the kernel
+e2fsprogs	lib/ext2fs/nt_io.c	platform I/O manager for Windows NT, no on-disk format logic
+e2fsprogs	lib/ext2fs/progress.c	progress output for user display only
+e2fsprogs	lib/ext2fs/qcow2.c	I/O manager for qcow2 container images, not the ext4 on-disk format
+e2fsprogs	lib/ext2fs/qcow2.h	declarations for the qcow2 container I/O manager
+e2fsprogs	lib/ext2fs/rbtree.c	in-memory-only: red-black tree implementation
+e2fsprogs	lib/ext2fs/rbtree.h	in-memory-only: red-black tree declarations
+e2fsprogs	lib/ext2fs/sparse_io.c	I/O manager that writes sparse output, no on-disk format logic
+e2fsprogs	lib/ext2fs/tdb.h	declarations for the tdb key-value store, unrelated to the filesystem format
+e2fsprogs	lib/ext2fs/tdbtool.c	user tool for inspecting tdb files, output formatting only
+e2fsprogs	lib/ext2fs/tst_bitmaps_cmd.ct	test harness command table
+e2fsprogs	lib/ext2fs/tst_bitmaps_cmds	test harness command script for the bitmap test
+e2fsprogs	lib/ext2fs/tst_bitmaps_exp	test expectation output
+e2fsprogs	lib/ext2fs/tst_bitops.c	test program for bit helpers
+e2fsprogs	lib/ext2fs/tst_byteswap.c	test program for byte swapping
+e2fsprogs	lib/ext2fs/tst_cmds.ct	test harness command table
+e2fsprogs	lib/ext2fs/tst_fs_struct.c	test program printing structure sizes, not a format definition
+e2fsprogs	lib/ext2fs/tst_getsectsize.c	test program for sector size query
+e2fsprogs	lib/ext2fs/tst_getsize.c	test program for device size query
+e2fsprogs	lib/ext2fs/tst_libext2fs.c	test program for library setup
+e2fsprogs	lib/ext2fs/tst_types.c	test program printing type sizes
+e2fsprogs	lib/ext2fs/version.c	version string only
+e2fsprogs	lib/ext2fs/windows_io.c	platform I/O manager for Windows, no on-disk format logic
+e2fsprogs	lib/ext2fs/tdb/build-tdb	build glue: shell script that concatenates Samba TDB sources into a standalone tree and runs quilt; no on-disk ext4 content
+e2fsprogs	lib/ext2fs/tdb/patches/copyright	quilt patch to the license/header comment text of the vendored TDB tdb.c; no format content
+e2fsprogs	lib/ext2fs/tdb/patches/ext2tdb-rename	quilt patch adding #define renames for the TDB key-value API (tdb_* to ext2fs_tdb_*); names only, no ext4 structures
+e2fsprogs	lib/ext2fs/tdb/patches/replace-includes	quilt patch swapping Samba replace.h includes for libc headers and standalone compile shims; build glue, no ext4 format content
+e2fsprogs	lib/ext2fs/tdb/patches/series	quilt series file: ordered list of patch names only, no content
+e2fsprogs	lib/ext2fs/tdb/patches/static-functions	quilt patch adding static to one internal TDB freelist helper; linkage change in a key-value database, no ext4 on-disk format
+e2fsprogs	lib/ext2fs/tdb/patches/static-prototypes	quilt patch removing internal TDB prototype declarations; the vendored key-value store is unrelated to ext4 on-disk structures
+e2fsprogs	lib/ext2fs/tdb/patches/tdbtool-includes	quilt patch changing the include list of the tdbtool diagnostic program; userspace tool glue, no ext4 format content
+e2fsprogs	misc/Android.bp	Android build glue (module definitions and source lists); no format content
+e2fsprogs	misc/Makefile.in	build glue (Makefile template)
+e2fsprogs	misc/badblocks.8.in	man page for command options; no on-disk format content
+e2fsprogs	misc/badblocks.c	scans a raw device with test patterns and emits a bad-block list; uses only the in-memory bad-block list and raw device I/O, no ext4 on-disk structure
+e2fsprogs	misc/base_device.c	generic device open and size helper; no ext2/ext4 identifiers
+e2fsprogs	misc/base_device.tst	test expectation output for base_device
+e2fsprogs	misc/blkid.8.in	man page for blkid command options
+e2fsprogs	misc/blkid.c	only checks mount status through ext2fs_check_mount_point (in-memory result); no on-disk structure
+e2fsprogs	misc/dumpe2fs.8.in	man page for command options and output; no on-disk format content
+e2fsprogs	misc/e2freefrag.8.in	man page for command options and output
+e2fsprogs	misc/e2freefrag.h	in-memory histogram structs only
+e2fsprogs	misc/e2fuzz.sh	fuzzing harness script (test harness)
+e2fsprogs	misc/e2label.8.in	man page for command options
+e2fsprogs	misc/e4defrag.8.in	man page for command options; defrag behaviour, no format content
+e2fsprogs	misc/filefrag.8.in	man page for command options and output
+e2fsprogs	misc/findfs.8.in	man page for command options
+e2fsprogs	misc/fsck.8.in	man page for the fsck wrapper options
+e2fsprogs	misc/fsck.c	wrapper that runs fsck.<type> programs; no on-disk structures read or written
+e2fsprogs	misc/fsck.h	in-memory mount-table structs for the fsck wrapper
+e2fsprogs	misc/ismounted.c	mount-state check; in-memory flags only, no on-disk structure
+e2fsprogs	misc/logsave.8.in	man page for command options
+e2fsprogs	misc/logsave.c	copies fsck output to a log file; no on-disk structures
+e2fsprogs	misc/mke2fs.h	single prototype (mk_hugefiles); its implementation mk_hugefiles.c is read
+e2fsprogs	misc/partinfo.c	prints the partition table via ioctl; no ext2/ext4 structure
+e2fsprogs	misc/profile-to-c.awk	build helper (profile to C conversion)
+e2fsprogs	misc/tune2fs.h	entry-point prototype only
+e2fsprogs	misc/uuidd.8.in	man page for uuidd options
+e2fsprogs	misc/uuidd.c	UUID generation daemon; no filesystem structures
+e2fsprogs	misc/uuidd.rc	init script for uuidd
+e2fsprogs	misc/uuidgen.1.in	man page for uuidgen options
+e2fsprogs	misc/uuidgen.c	UUID generation tool; no filesystem structures
+e2fsprogs	resize/Android.bp	build glue (Android build file)
+e2fsprogs	resize/Makefile.in	build glue (automake template; lists objects and programs only)
+e2fsprogs	resize/extent.c	in-memory-only: ext2fs_create_extent_table and friends allocate a translation table with ext2fs_get_mem; no disk I/O and no on-disk structure
+e2fsprogs	resize/resize2fs.h	in-memory resizer state (struct ext2_resize_struct, progress and debug flags); declares no on-disk structure
+e2fsprogs	resize/resource_track.c	in-memory-only statistics (timing, rusage, sbrk) for resize2fs -d 16
+e2fsprogs	resize/sim_progress.c	UI only: progress meter output
+e2fsprogs	resize/test_extent.c	test harness for the in-memory extent table in extent.c
+e2fsprogs	resize/test_extent.in	test input and expectation for test_extent (in-memory extent table commands)
+linux	Documentation/filesystems/ext4/dynamic.rst	toctree index page only; no format content
+linux	Documentation/filesystems/ext4/globals.rst	toctree index page only; no format content
+linux	Documentation/filesystems/ext4/index.rst	toctree index page only; no format content
+linux	fs/crypto/Kconfig	build configuration: declares FS_ENCRYPTION, FS_ENCRYPTION_ALGS and FS_ENCRYPTION_INLINE_CRYPT and their select lists; no on-disk structure or format content
+linux	fs/crypto/Makefile	build glue: obj-/fscrypto-y object lists only; no format content
+linux	fs/ext4/.kunitconfig	build glue: KUnit test kernel config fragment (CONFIG_EXT4_KUNIT_TESTS) with no on-disk format content
+linux	fs/ext4/Makefile	build glue: kbuild object list and CONFIG_ switches for fs/ext4 with no format content
+linux	fs/ext4/mballoc.h	in-memory-only: multiblock allocator tunables and in-memory state structs (ext4_free_data, ext4_prealloc_space, ext4_locality_group, ext4_allocation_context, ext4_buddy); on-disk effects are in mballoc.c, which is read
+linux	fs/jbd2/Kconfig	Kconfig help text and JBD2/JBD2_DEBUG build options; the debug knob only controls printk output, no on-disk format content
+linux	fs/jbd2/Makefile	build glue: obj-$(CONFIG_JBD2) and jbd2-objs object list only; no format content
+linux	fs/quota/Makefile	Build glue: obj-$(CONFIG_...) object selection only
+linux	fs/quota/kqid.c	In-memory kernel quota id helpers (qid_eq, qid_lt, from_kqid, make_kqid) that map uid/gid/projid between user namespaces; no on-disk structure or format content
+linux	fs/quota/netlink.c	Generic netlink notification of quota warnings to userspace (VFS_DQUOT family, quota_send_warning); wire messages to userspace, not an on-disk format
+linux	fs/unicode/.gitignore	VCS ignore list naming the generated mkutf8data and utf8data.c outputs; no format content
+linux	fs/unicode/Kconfig	build configuration: declares UNICODE and UNICODE_NORMALIZATION_KUNIT_TEST and their help text; no on-disk structure or format content
+linux	fs/unicode/Makefile	build glue: object lists, REGENERATE_UTF8DATA rule and copy rule only; no format content
+linux	fs/unicode/tests/.kunitconfig	KUnit harness config enabling test options; test harness, no format content
+linux	fs/unicode/tests/utf8_kunit.c	KUnit test code for normalization and casefold vectors; test code that exercises the library and defines no on-disk structure
+linux	fs/verity/Makefile	build glue: object list for the fs/verity Makefile
+linux	fs/verity/init.c	module initialization, sysctl registration (require_signatures policy knob) and rate-limited printk logging; no on-disk structure or reader-facing format

@@ -1,0 +1,2 @@
+linux	include/linux/posix_acl_xattr.h	In-kernel helpers for converting between the userspace posix_acl xattr and struct posix_acl (size/count arithmetic, name lookup); the ext4 on-disk ACL form is defined in fs/ext4/acl.h, not here
+linux	include/linux/quota.h	In-memory VFS quota structures (struct dquot, mem_dqblk, qc_dqblk, quotactl ops, DQUOT_* state flags); the on-disk quota formats are in fs/quota/quotaio_v*.h and quota_tree.h

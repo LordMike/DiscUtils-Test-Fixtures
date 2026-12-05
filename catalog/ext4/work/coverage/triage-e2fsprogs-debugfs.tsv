@@ -1,0 +1,8 @@
+repo	path	decision	reason
+e2fsprogs	debugfs/Android.bp	skip	build glue (Android.bp module definition)
+e2fsprogs	debugfs/Makefile.in	skip	build glue (automake template: object lists, link flags)
+e2fsprogs	debugfs/debug_cmds.ct	read	command table for the full debugfs: maps requests to write-capable do_ functions (init_filesys, dirty_filesys, feature, set_super_value, write, clri, setb) that change on-disk state
+e2fsprogs	debugfs/debugfs.h	read	prototype header declaring the command entry points that edit on-disk state (do_set_super, do_set_inode, do_clri, do_setb, do_write, do_expand_dir) and extent/journal helpers
+e2fsprogs	debugfs/extent_cmds.ct	read	command table for extent-tree editing (delete_node, insert_node, split_node, set_bmap) that rewrites extent blocks on disk
+e2fsprogs	debugfs/journal.h	read	declares journal open/close/run/check and the jbd2 commit, revoke and descriptor checksum setters, which write on-disk journal format
+e2fsprogs	debugfs/ro_debug_cmds.ct	skip	command table for the read-only debugfs build: every request it lists also appears in debug_cmds.ct, it contains no write request, and it defines no structure or format content

@@ -1,0 +1,416 @@
+item	code	pass	description	prompt	flags	latch	second_code	pass_id	table_line	in_table
+PR_0_BB_NOT_GROUP	0x000001	Pre-Pass 1	@b @B for @g %g is not in @g.  (@b %b)\n	PROMPT_RELOCATE		PR_LATCH_RELOC		0	118	yes
+PR_0_IB_NOT_GROUP	0x000002	Pre-Pass 1	@i @B for @g %g is not in @g.  (@b %b)\n	PROMPT_RELOCATE		PR_LATCH_RELOC		0	122	yes
+PR_0_ITABLE_NOT_GROUP	0x000003	Pre-Pass 1	@i table for @g %g is not in @g.  (@b %b)\nWARNING: SEVERE DATA LOSS POSSIBLE.\n	PROMPT_RELOCATE		PR_LATCH_RELOC		0	126	yes
+PR_0_SB_CORRUPT	0x000004	Pre-Pass 1	\nThe @S could not be read or does not describe a valid ext2/ext3/ext4\n@f.  If the @v is valid and it really contains an ext2/ext3/ext4\n@f (and not swap or ufs or something else), then the @S\nis corrupt, and you might try running e2fsck with an alternate @S:\n    e2fsck -b 8193 <@v>\n or\n    e2fsck -b 32768 <@v>\n\n	PROMPT_NONE				0	132	yes
+PR_0_FS_SIZE_WRONG	0x000005	Pre-Pass 1	The @f size (according to the @S) is %b @bs\nThe physical size of the @v is %c @bs\nEither the @S or the partition table is likely to be corrupt!\n	PROMPT_ABORT				0	143	yes
+PR_0_NO_FRAGMENTS	0x000006	Pre-Pass 1	@S @b_size = %b, fragsize = %c.\nThis version of e2fsck does not support fragment sizes different\nfrom the @b size.\n	PROMPT_NONE	PR_FATAL			0	150	yes
+PR_0_BLOCKS_PER_GROUP	0x000007	Pre-Pass 1	@S @bs_per_group = %b, should have been %c\n	PROMPT_NONE	PR_AFTER_CODE		PR_0_SB_CORRUPT	0	157	yes
+PR_0_FIRST_DATA_BLOCK	0x000008	Pre-Pass 1	@S first_data_@b = %b, should have been %c\n	PROMPT_NONE	PR_AFTER_CODE		PR_0_SB_CORRUPT	0	162	yes
+PR_0_ADD_UUID	0x000009	Pre-Pass 1	@f did not have a UUID; generating one.\n\n	PROMPT_NONE				0	167	yes
+PR_0_RELOCATE_HINT	0x00000a	Pre-Pass 1	Note: if several inode or block bitmap blocks or part\nof the inode table require relocation, you may wish to try\nrunning e2fsck with the '-b %S' option first.  The problem\nmay lie only with the primary block group descriptors, and\nthe backup block group descriptors may be OK.\n\n	PROMPT_NONE	PR_PREEN_OK|PR_NOCOLLATE			0	172	yes
+PR_0_MISC_CORRUPT_SUPER	0x00000b	Pre-Pass 1	Corruption found in @S.  (%s = %N).\n	PROMPT_NONE	PR_AFTER_CODE		PR_0_SB_CORRUPT	0	182	yes
+PR_0_GETSIZE_ERROR	0x00000c	Pre-Pass 1	Error determining size of the physical @v: %m\n	PROMPT_NONE	PR_FATAL			0	187	yes
+PR_0_INODE_COUNT_WRONG	0x00000d	Pre-Pass 1	@i count in @S is %i, @s %j.\n	PROMPT_FIX				0	193	yes
+PR_0_HURD_CLEAR_FILETYPE	0x00000e	Pre-Pass 1	The Hurd does not support the filetype feature.\n	PROMPT_CLEAR				0	197	yes
+PR_0_JOURNAL_BAD_INODE	0x00000f	Pre-Pass 1	@S has an @n @j (@i %i).\n	PROMPT_CLEAR	PR_PREEN_OK			0	202	yes
+PR_0_JOURNAL_UNSUPP_MULTIFS	0x000010	Pre-Pass 1	External @j has multiple @f users (unsupported).\n	PROMPT_NONE	PR_FATAL			0	208	yes
+PR_0_CANT_FIND_JOURNAL	0x000011	Pre-Pass 1	Can't find external @j\n	PROMPT_NONE	PR_FATAL			0	213	yes
+PR_0_EXT_JOURNAL_BAD_SUPER	0x000012	Pre-Pass 1	External @j has bad @S\n	PROMPT_NONE	PR_FATAL			0	218	yes
+PR_0_JOURNAL_BAD_UUID	0x000013	Pre-Pass 1	External @j does not support this @f\n	PROMPT_NONE	PR_FATAL			0	223	yes
+PR_0_JOURNAL_UNSUPP_SUPER	0x000014	Pre-Pass 1	@f @j @S is unknown type %N (unsupported).\nIt is likely that your copy of e2fsck is old and/or doesn't support this @j format.\nIt is also possible the @j @S is corrupt.\n	PROMPT_ABORT	PR_NO_OK|PR_AFTER_CODE		PR_0_JOURNAL_BAD_SUPER	0	228	yes
+PR_0_JOURNAL_BAD_SUPER	0x000015	Pre-Pass 1	@j @S is corrupt.\n	PROMPT_FIX	PR_PREEN_OK			0	237	yes
+PR_0_JOURNAL_HAS_JOURNAL	0x000016	Pre-Pass 1	@S has_@j flag is clear, but a @j is present.\n	PROMPT_CLEAR	PR_PREEN_OK			0	242	yes
+PR_0_JOURNAL_RECOVER_SET	0x000017	Pre-Pass 1	@S needs_recovery flag is set, but no @j is present.\n	PROMPT_CLEAR	PR_PREEN_OK			0	247	yes
+PR_0_JOURNAL_RECOVERY_CLEAR	0x000018	Pre-Pass 1	@S needs_recovery flag is clear, but @j has data.\n	PROMPT_NONE				0	252	yes
+PR_0_JOURNAL_RESET_JOURNAL	0x000019	Pre-Pass 1	Clear @j	PROMPT_NULL	PR_PREEN_NOMSG			0	257	yes
+PR_0_FS_REV_LEVEL	0x00001a	Pre-Pass 1	@f has feature flag(s) set, but is a revision 0 @f.  	PROMPT_FIX	PR_PREEN_OK|PR_NO_OK			0	262	yes
+PR_0_ORPHAN_CLEAR_INODE	0x000020	Pre-Pass 1	%s @o @i %i (uid=%Iu, gid=%Ig, mode=%Im, size=%Is)\n	PROMPT_NONE				0	267	yes
+PR_0_ORPHAN_ILLEGAL_BLOCK_NUM	0x000021	Pre-Pass 1	@I %B (%b) found in @o @i %i.\n	PROMPT_NONE				0	272	yes
+PR_0_ORPHAN_ALREADY_CLEARED_BLOCK	0x000022	Pre-Pass 1	Already cleared %B (%b) found in @o @i %i.\n	PROMPT_NONE				0	277	yes
+PR_0_ORPHAN_ILLEGAL_HEAD_INODE	0x000023	Pre-Pass 1	@I @o @i %i in @S.\n	PROMPT_NONE				0	282	yes
+PR_0_ORPHAN_ILLEGAL_INODE	0x000024	Pre-Pass 1	@I @i %i in @o @i list.\n	PROMPT_NONE				0	288	yes
+PR_0_JOURNAL_UNSUPP_ROCOMPAT	0x000025	Pre-Pass 1	@j @S has an unknown read-only feature flag set.\n	PROMPT_ABORT				0	294	yes
+PR_0_JOURNAL_UNSUPP_INCOMPAT	0x000026	Pre-Pass 1	@j @S has an unknown incompatible feature flag set.\n	PROMPT_ABORT				0	299	yes
+PR_0_JOURNAL_UNSUPP_VERSION	0x000027	Pre-Pass 1	@j version not supported by this e2fsck.\n	PROMPT_ABORT				0	304	yes
+PR_0_MOVE_JOURNAL	0x000028	Pre-Pass 1	Moving @j from /%s to hidden @i.\n\n	PROMPT_NONE				0	309	yes
+PR_0_ERR_MOVE_JOURNAL	0x000029	Pre-Pass 1	Error moving @j: %m\n\n	PROMPT_NONE				0	315	yes
+PR_0_CLEAR_V2_JOURNAL	0x00002a	Pre-Pass 1	Found @n V2 @j @S fields (from V1 @j).\nClearing fields beyond the V1 @j @S...\n\n	PROMPT_NONE				0	321	yes
+PR_0_JOURNAL_RUN	0x00002b	Pre-Pass 1	Run @j anyway	PROMPT_NULL				0	327	yes
+PR_0_JOURNAL_RUN_DEFAULT	0x00002c	Pre-Pass 1	Recovery flag not set in backup @S, so running @j anyway.\n	PROMPT_NONE				0	332	yes
+PR_0_BACKUP_JNL	0x00002d	Pre-Pass 1	Backing up @j @i @b information.\n\n	PROMPT_NONE				0	337	yes
+PR_0_NONZERO_RESERVED_GDT_BLOCKS	0x00002e	Pre-Pass 1	@f does not have resize_@i enabled, but s_reserved_gdt_@bs\nis %N; @s zero.  	PROMPT_FIX				0	343	yes
+PR_0_CLEAR_RESIZE_INODE	0x00002f	Pre-Pass 1	Resize_@i not enabled, but the resize @i is non-zero.  	PROMPT_CLEAR				0	349	yes
+PR_0_RESIZE_INODE_INVALID	0x000030	Pre-Pass 1	Resize @i not valid.  	PROMPT_RECREATE				0	354	yes
+PR_0_FUTURE_SB_LAST_MOUNT	0x000031	Pre-Pass 1	@S last mount time (%t,\n\tnow = %T) is in the future.\n	PROMPT_FIX	PR_PREEN_OK|PR_NO_OK			0	359	yes
+PR_0_FUTURE_SB_LAST_WRITE	0x000032	Pre-Pass 1	@S last write time (%t,\n\tnow = %T) is in the future.\n	PROMPT_FIX	PR_PREEN_OK|PR_NO_OK			0	364	yes
+PR_0_EXTERNAL_JOURNAL_HINT	0x000033	Pre-Pass 1	@S hint for external superblock @s %X.  	PROMPT_FIX	PR_PREEN_OK			0	369	yes
+PR_0_DIRHASH_HINT	0x000034	Pre-Pass 1	Adding dirhash hint to @f.\n\n	PROMPT_NONE				0	375	yes
+PR_0_GDT_CSUM	0x000035	Pre-Pass 1	@g descriptor %g checksum is %04x, should be %04y.  	PROMPT_FIX	PR_PREEN_OK	PR_LATCH_BG_CHECKSUM		0	380	yes
+PR_0_GDT_UNINIT	0x000036	Pre-Pass 1	@g descriptor %g marked uninitialized without feature set.\n	PROMPT_FIX	PR_PREEN_OK			0	385	yes
+PR_0_GDT_ITABLE_UNUSED	0x000038	Pre-Pass 1	@g descriptor %g has invalid unused inodes count %b.  	PROMPT_FIX	PR_PREEN_OK			0	391	yes
+PR_0_BB_UNINIT_LAST	0x000039	Pre-Pass 1	Last @g @b @B uninitialized.  	PROMPT_FIX	PR_PREEN_OK			0	396	yes
+PR_0_JNL_TXN_CORRUPT	0x00003a	Pre-Pass 1	Journal transaction %i was corrupt, replay was aborted.\n	PROMPT_NONE				0	401	yes
+PR_0_CLEAR_TESTFS_FLAG	0x00003b	Pre-Pass 1	The test_fs flag is set (and ext4 is available).  	PROMPT_CLEAR	PR_PREEN_OK			0	407	yes
+PR_0_FUTURE_SB_LAST_MOUNT_FUDGED	0x00003c	Pre-Pass 1	@S last mount time is in the future.\n\t(by less than a day, probably due to the hardware clock being incorrectly set)\n	PROMPT_NONE	PR_PREEN_OK|PR_NO_OK			0	412	yes
+PR_0_FUTURE_SB_LAST_WRITE_FUDGED	0x00003d	Pre-Pass 1	@S last write time is in the future.\n\t(by less than a day, probably due to the hardware clock being incorrectly set)\n	PROMPT_NONE	PR_PREEN_OK|PR_NO_OK			0	418	yes
+PR_0_GDT_CSUM_LATCH	0x00003e	Pre-Pass 1	One or more @b @g descriptor checksums are invalid.  	PROMPT_FIX	PR_PREEN_OK			0	424	yes
+PR_0_FREE_INODE_COUNT	0x00003f	Pre-Pass 1	Setting free @is count to %j (was %i)\n	PROMPT_NONE	PR_PREEN_NOMSG			0	429	yes
+PR_0_FREE_BLOCK_COUNT	0x000040	Pre-Pass 1	Setting free @bs count to %c (was %b)\n	PROMPT_NONE	PR_PREEN_NOMSG			0	434	yes
+PR_0_HIDE_QUOTA	0x000041	Pre-Pass 1	Hiding %U @q @i %i (%Q).\n	PROMPT_NONE	PR_PREEN_OK			0	439	yes
+PR_0_MMP_INVALID_BLK	0x000042	Pre-Pass 1	@S has invalid MMP block.  	PROMPT_CLEAR	PR_PREEN_OK			0	444	yes
+PR_0_MMP_INVALID_MAGIC	0x000043	Pre-Pass 1	@S has invalid MMP magic.  	PROMPT_FIX	PR_PREEN_OK|PR_NO_OK			0	449	yes
+PR_0_OPEN_FAILED	0x000044	Pre-Pass 1	ext2fs_open2: %m\n	PROMPT_NONE				0	454	yes
+PR_0_CHECK_DESC_FAILED	0x000045	Pre-Pass 1	ext2fs_check_desc: %m\n	PROMPT_NONE				0	460	yes
+PR_0_META_AND_GDT_CSUM_SET	0x000046	Pre-Pass 1	@S metadata_csum supersedes uninit_bg; both feature bits cannot be set simultaneously.	PROMPT_FIX	PR_PREEN_OK|PR_NO_OK			0	467	yes
+PR_0_MMP_CSUM_INVALID	0x000047	Pre-Pass 1	@S MMP @b checksum does not match.  	PROMPT_FIX	PR_PREEN_OK|PR_NO_OK			0	473	yes
+PR_0_64BIT_WITHOUT_EXTENTS	0x000048	Pre-Pass 1	@S 64bit @f needs extents to access the whole disk.  	PROMPT_FIX	PR_PREEN_OK|PR_NO_OK			0	478	yes
+PR_0_FIRST_META_BG_TOO_BIG	0x000049	Pre-Pass 1	First_meta_bg is too big.  (%N, max value %g).  	PROMPT_CLEAR				0	483	yes
+PR_0_EXT_JOURNAL_SUPER_CSUM_INVALID	0x00004a	Pre-Pass 1	External @j @S checksum does not match @S.  	PROMPT_FIX	PR_PREEN_OK			0	488	yes
+PR_0_CSUM_SEED_WITHOUT_META_CSUM	0x00004b	Pre-Pass 1	@S metadata_csum_seed is not necessary without metadata_csum.	PROMPT_FIX	PR_PREEN_OK|PR_NO_OK			0	493	yes
+PR_0_QUOTA_INIT_CTX	0x00004c	Pre-Pass 1	Error initializing quota context in support library: %m\n	PROMPT_NULL	PR_FATAL			0	498	yes
+PR_0_BAD_MIN_EXTRA_ISIZE	0x00004d	Pre-Pass 1	Bad required extra isize in @S (%N).  	PROMPT_FIX				0	504	yes
+PR_0_BAD_WANT_EXTRA_ISIZE	0x00004e	Pre-Pass 1	Bad desired extra isize in @S (%N).  	PROMPT_FIX				0	509	yes
+PR_0_INVALID_QUOTA_INO	0x00004f	Pre-Pass 1	Invalid %U @q @i %i.  	PROMPT_FIX				0	514	yes
+PR_0_INODE_COUNT_BIG	0x000050	Pre-Pass 1	@S would have too many inodes (%N).\n	PROMPT_NONE	PR_AFTER_CODE		PR_0_SB_CORRUPT	0	519	yes
+PR_0_DISABLE_RESIZE_INODE	0x000051	Pre-Pass 1	Resize_@i and meta_bg features are enabled. Those features are\nnot compatible. Resize @i should be disabled.  	PROMPT_FIX				0	524	yes
+PR_0_ORPHAN_FILE_HOLE	0x000052	Pre-Pass 1	Orphan file (@i %i) contains hole at @b %b. Terminating orphan file recovery.\n	PROMPT_NONE				0	530	yes
+PR_0_ORPHAN_FILE_BAD_MAGIC	0x000053	Pre-Pass 1	Orphan file (@i %i) @b %b contains wrong magic. Terminating orphan file recovery.\n	PROMPT_NONE				0	535	yes
+PR_0_ORPHAN_FILE_BAD_CHECKSUM	0x000054	Pre-Pass 1	Orphan file (@i %i) @b %b contains wrong checksum. Terminating orphan file recovery.\n	PROMPT_NONE				0	540	yes
+PR_0_ORPHAN_FILE_WRONG_SIZE	0x000055	Pre-Pass 1	Orphan file (@i %i) size is not multiple of block size. Terminating orphan file recovery.\n	PROMPT_NONE				0	545	yes
+PR_1_PASS_HEADER	0x010000	Pass 1	Pass 1: Checking @is, @bs, and sizes\n	PROMPT_NONE	PR_HEADER			1	552	yes
+PR_1_ROOT_NO_DIR	0x010001	Pass 1	@r is not a @d.  	PROMPT_CLEAR				1	557	yes
+PR_1_ROOT_DTIME	0x010002	Pass 1	@r has dtime set (probably due to old mke2fs).  	PROMPT_FIX	PR_PREEN_OK			1	561	yes
+PR_1_RESERVED_BAD_MODE	0x010003	Pass 1	Reserved @i %i (%Q) has @n mode.  	PROMPT_CLEAR	PR_PREEN_OK			1	566	yes
+PR_1_ZERO_DTIME	0x010004	Pass 1	@D @i %i has zero dtime.  	PROMPT_FIX	PR_PREEN_OK			1	571	yes
+PR_1_SET_DTIME	0x010005	Pass 1	@i %i is in use, but has dtime set.  	PROMPT_FIX	PR_PREEN_OK			1	577	yes
+PR_1_ZERO_LENGTH_DIR	0x010006	Pass 1	@i %i is a @z @d.  	PROMPT_CLEAR	PR_PREEN_OK			1	583	yes
+PR_1_BB_CONFLICT	0x010007	Pass 1	@g %g's @b @B at %b @C.\n	PROMPT_RELOCATE				1	589	yes
+PR_1_IB_CONFLICT	0x010008	Pass 1	@g %g's @i @B at %b @C.\n	PROMPT_RELOCATE				1	594	yes
+PR_1_ITABLE_CONFLICT	0x010009	Pass 1	@g %g's @i table at %b @C.\n	PROMPT_RELOCATE				1	599	yes
+PR_1_BB_BAD_BLOCK	0x01000a	Pass 1	@g %g's @b @B (%b) is bad.  	PROMPT_RELOCATE				1	604	yes
+PR_1_IB_BAD_BLOCK	0x01000b	Pass 1	@g %g's @i @B (%b) is bad.  	PROMPT_RELOCATE				1	609	yes
+PR_1_BAD_I_SIZE	0x01000c	Pass 1	@i %i, i_size is %Is, @s %N.  	PROMPT_FIX	PR_PREEN_OK			1	614	yes
+PR_1_BAD_I_BLOCKS	0x01000d	Pass 1	@i %i, i_@bs is %Ib, @s %N.  	PROMPT_FIX	PR_PREEN_OK			1	619	yes
+PR_1_ILLEGAL_BLOCK_NUM	0x01000e	Pass 1	@I %B (%b) in @i %i.  	PROMPT_CLEAR		PR_LATCH_BLOCK		1	624	yes
+PR_1_BLOCK_OVERLAPS_METADATA	0x01000f	Pass 1	%B (%b) overlaps @f metadata in @i %i.  	PROMPT_CLEAR		PR_LATCH_BLOCK		1	629	yes
+PR_1_INODE_BLOCK_LATCH	0x010010	Pass 1	@i %i has illegal @b(s).  	PROMPT_CLEAR				1	634	yes
+PR_1_TOO_MANY_BAD_BLOCKS	0x010011	Pass 1	Too many illegal @bs in @i %i.\n	PROMPT_CLEAR_INODE	PR_NO_OK			1	640	yes
+PR_1_BB_ILLEGAL_BLOCK_NUM	0x010012	Pass 1	@I %B (%b) in bad @b @i.  	PROMPT_CLEAR		PR_LATCH_BBLOCK		1	646	yes
+PR_1_INODE_BBLOCK_LATCH	0x010013	Pass 1	Bad @b @i has illegal @b(s).  	PROMPT_CLEAR				1	651	yes
+PR_1_DUP_BLOCKS_PREENSTOP	0x010014	Pass 1	Duplicate or bad @b in use!\n	PROMPT_NONE				1	656	yes
+PR_1_BBINODE_BAD_METABLOCK	0x010015	Pass 1	Bad @b %b used as bad @b @i indirect @b.  	PROMPT_CLEAR		PR_LATCH_BBLOCK		1	661	yes
+PR_1_BBINODE_BAD_METABLOCK_PROMPT	0x010016	Pass 1	\nThe bad @b @i has probably been corrupted.  You probably\nshould stop now and run e2fsck -c to scan for bad blocks\nin the @f.\n	PROMPT_CONTINUE	PR_PREEN_NOMSG			1	666	yes
+PR_1_BAD_PRIMARY_BLOCK	0x010017	Pass 1	\nIf the @b is really bad, the @f can not be fixed.\n	PROMPT_NONE	PR_AFTER_CODE		PR_1_BAD_PRIMARY_BLOCK_PROMPT	1	673	yes
+PR_1_BAD_PRIMARY_BLOCK_PROMPT	0x010018	Pass 1	You can remove this @b from the bad @b list and hope\nthat the @b is really OK.  But there are no guarantees.\n\n	PROMPT_CLEAR	PR_PREEN_NOMSG			1	678	yes
+PR_1_BAD_PRIMARY_SUPERBLOCK	0x010019	Pass 1	The primary @S (%b) is on the bad @b list.\n	PROMPT_NONE	PR_AFTER_CODE		PR_1_BAD_PRIMARY_BLOCK	1	684	yes
+PR_1_BAD_PRIMARY_GROUP_DESCRIPTOR	0x01001a	Pass 1	Block %b in the primary @g descriptors is on the bad @b list\n	PROMPT_NONE	PR_AFTER_CODE		PR_1_BAD_PRIMARY_BLOCK	1	689	yes
+PR_1_BAD_SUPERBLOCK	0x01001b	Pass 1	Warning: Group %g's @S (%b) is bad.\n	PROMPT_NONE	PR_PREEN_OK|PR_PREEN_NOMSG			1	695	yes
+PR_1_BAD_GROUP_DESCRIPTORS	0x01001c	Pass 1	Warning: Group %g's copy of the @g descriptors has a bad @b (%b).\n	PROMPT_NONE	PR_PREEN_OK|PR_PREEN_NOMSG			1	701	yes
+PR_1_PROGERR_CLAIMED_BLOCK	0x01001d	Pass 1	Programming error?  @b #%b claimed for no reason in process_bad_@b.\n	PROMPT_NONE	PR_PREEN_OK			1	707	yes
+PR_1_RELOC_BLOCK_ALLOCATE	0x01001e	Pass 1	@A %N contiguous @b(s) in @b @g %g for %s: %m\n	PROMPT_NONE	PR_PREEN_OK			1	713	yes
+PR_1_RELOC_MEMORY_ALLOCATE	0x01001f	Pass 1	@A @b buffer for relocating %s\n	PROMPT_NONE	PR_PREEN_OK			1	718	yes
+PR_1_RELOC_FROM_TO	0x010020	Pass 1	Relocating @g %g's %s from %b to %c...\n	PROMPT_NONE	PR_PREEN_OK			1	724	yes
+PR_1_RELOC_TO	0x010021	Pass 1	Relocating @g %g's %s to %c...\n	/* xgettext:no-c-format */PROMPT_NONE	PR_PREEN_OK			1	729	yes
+PR_1_RELOC_READ_ERR	0x010022	Pass 1	Warning: could not read @b %b of %s: %m\n	PROMPT_NONE	PR_PREEN_OK			1	735	yes
+PR_1_RELOC_WRITE_ERR	0x010023	Pass 1	Warning: could not write @b %b for %s: %m\n	PROMPT_NONE	PR_PREEN_OK			1	740	yes
+PR_1_ALLOCATE_IBITMAP_ERROR	0x010024	Pass 1	@A @i @B (%N): %m\n	PROMPT_NONE	PR_FATAL			1	745	yes
+PR_1_ALLOCATE_BBITMAP_ERROR	0x010025	Pass 1	@A @b @B (%N): %m\n	PROMPT_NONE	PR_FATAL			1	750	yes
+PR_1_ALLOCATE_ICOUNT	0x010026	Pass 1	@A icount link information: %m\n	PROMPT_NONE	PR_FATAL			1	755	yes
+PR_1_ALLOCATE_DBCOUNT	0x010027	Pass 1	@A @d @b array: %m\n	PROMPT_NONE	PR_FATAL			1	761	yes
+PR_1_ISCAN_ERROR	0x010028	Pass 1	Error while scanning @is (%i): %m\n	PROMPT_NONE	PR_FATAL			1	767	yes
+PR_1_BLOCK_ITERATE	0x010029	Pass 1	Error while iterating over @bs in @i %i: %m\n	PROMPT_NONE	PR_FATAL			1	773	yes
+PR_1_ICOUNT_STORE	0x01002a	Pass 1	Error storing @i count information (@i=%i, count=%N): %m\n	PROMPT_NONE	PR_FATAL			1	779	yes
+PR_1_ADD_DBLOCK	0x01002b	Pass 1	Error storing @d @b information (@i=%i, @b=%b, num=%N): %m\n	PROMPT_NONE	PR_FATAL			1	784	yes
+PR_1_READ_INODE	0x01002c	Pass 1	Error reading @i %i: %m\n	PROMPT_NONE	PR_FATAL			1	790	yes
+PR_1_SUPPRESS_MESSAGES	0x01002d	Pass 1		PROMPT_SUPPRESS	PR_NO_OK			1	796	yes
+PR_1_SET_IMAGIC	0x01002f	Pass 1	@i %i has imagic flag set.  	PROMPT_CLEAR				1	799	yes
+PR_1_SET_IMMUTABLE	0x010030	Pass 1	Special (@v/socket/fifo/symlink) file (@i %i) has immutable\nor append-only flag set.  	PROMPT_CLEAR	PR_PREEN_OK|PR_PREEN_NO|PR_NO_OK			1	805	yes
+PR_1_SET_NONZSIZE	0x010032	Pass 1	Special (@v/socket/fifo) @i %i has non-zero size.  	PROMPT_FIX	PR_PREEN_OK			1	812	yes
+PR_1_FS_REV_LEVEL	0x010033	Pass 1	@f has feature flag(s) set, but is a revision 0 @f.  	PROMPT_FIX	PR_PREEN_OK|PR_NO_OK			1	818	yes
+PR_1_JOURNAL_INODE_NOT_CLEAR	0x010034	Pass 1	@j @i is not in use, but contains data.  	PROMPT_CLEAR	PR_PREEN_OK			1	823	yes
+PR_1_JOURNAL_BAD_MODE	0x010035	Pass 1	@j is not regular file.  	PROMPT_FIX	PR_PREEN_OK			1	828	yes
+PR_1_LOW_DTIME	0x010036	Pass 1	@i %i was part of the @o @i list.  	PROMPT_FIX		PR_LATCH_LOW_DTIME		1	833	yes
+PR_1_ORPHAN_LIST_REFUGEES	0x010037	Pass 1	@is that were part of a corrupted orphan linked list found.  	PROMPT_FIX				1	840	yes
+PR_1_ALLOCATE_REFCOUNT	0x010038	Pass 1	@A refcount structure (%N): %m\n	PROMPT_NONE	PR_FATAL			1	845	yes
+PR_1_READ_EA_BLOCK	0x010039	Pass 1	Error reading @a @b %b for @i %i.  	PROMPT_CLEAR				1	850	yes
+PR_1_BAD_EA_BLOCK	0x01003a	Pass 1	@i %i has a bad @a @b %b.  	PROMPT_CLEAR				1	855	yes
+PR_1_EXTATTR_READ_ABORT	0x01003b	Pass 1	Error reading @a @b %b (%m).  	PROMPT_NONE	PR_FATAL			1	860	yes
+PR_1_EXTATTR_REFCOUNT	0x01003c	Pass 1	@a @b %b has reference count %r, @s %N.  	PROMPT_FIX				1	865	yes
+PR_1_EXTATTR_WRITE_ABORT	0x01003d	Pass 1	Error writing @a @b %b (%m).  	PROMPT_NONE	PR_FATAL			1	870	yes
+PR_1_EA_MULTI_BLOCK	0x01003e	Pass 1	@a @b %b has h_@bs > 1.  	PROMPT_CLEAR				1	875	yes
+PR_1_EA_ALLOC_REGION_ABORT	0x01003f	Pass 1	@A @a region allocation structure.  	PROMPT_NONE	PR_FATAL			1	880	yes
+PR_1_EA_ALLOC_COLLISION	0x010040	Pass 1	@a @b %b is corrupt (allocation collision).  	PROMPT_CLEAR				1	885	yes
+PR_1_EA_BAD_NAME	0x010041	Pass 1	@a @b %b is corrupt (@n name).  	PROMPT_CLEAR				1	890	yes
+PR_1_EA_BAD_VALUE	0x010042	Pass 1	@a @b %b is corrupt (@n value).  	PROMPT_CLEAR				1	895	yes
+PR_1_INODE_TOOBIG	0x010043	Pass 1	@i %i is too big.  	PROMPT_TRUNCATE				1	900	yes
+PR_1_TOOBIG_DIR	0x010044	Pass 1	%B (%b) causes @d to be too big.  	PROMPT_CLEAR		PR_LATCH_TOOBIG		1	905	yes
+PR_1_TOOBIG_REG	0x010045	Pass 1	%B (%b) causes file to be too big.  	PROMPT_CLEAR		PR_LATCH_TOOBIG		1	910	yes
+PR_1_TOOBIG_SYMLINK	0x010046	Pass 1	%B (%b) causes symlink to be too big.  	PROMPT_CLEAR		PR_LATCH_TOOBIG		1	915	yes
+PR_1_HTREE_SET	0x010047	Pass 1	@i %i has INDEX_FL flag set on @f without htree support.\n	PROMPT_CLEAR_HTREE	PR_PREEN_OK			1	920	yes
+PR_1_HTREE_NODIR	0x010048	Pass 1	@i %i has INDEX_FL flag set but is not a @d.\n	PROMPT_CLEAR_HTREE	PR_PREEN_OK			1	926	yes
+PR_1_HTREE_BADROOT	0x010049	Pass 1	@h %i has an @n root node.\n	PROMPT_CLEAR_HTREE	PR_PREEN_OK			1	932	yes
+PR_1_HTREE_HASHV	0x01004a	Pass 1	@h %i has an unsupported hash version (%N)\n	PROMPT_CLEAR_HTREE	PR_PREEN_OK			1	938	yes
+PR_1_HTREE_INCOMPAT	0x01004b	Pass 1	@h %i uses an incompatible htree root node flag.\n	PROMPT_CLEAR_HTREE	PR_PREEN_OK			1	943	yes
+PR_1_HTREE_DEPTH	0x01004c	Pass 1	@h %i has a tree depth (%N) which is too big\n	PROMPT_CLEAR_HTREE	PR_PREEN_OK			1	949	yes
+PR_1_BB_FS_BLOCK	0x01004d	Pass 1	Bad @b @i has an indirect @b (%b) that conflicts with\n@f metadata.  	PROMPT_CLEAR		PR_LATCH_BBLOCK		1	955	yes
+PR_1_RESIZE_INODE_CREATE	0x01004e	Pass 1	Resize @i (re)creation failed: %m.	PROMPT_CONTINUE				1	961	yes
+PR_1_EXTRA_ISIZE	0x01004f	Pass 1	@i %i has a extra size (%IS) which is @n\n	PROMPT_FIX	PR_PREEN_OK			1	967	yes
+PR_1_ATTR_NAME_LEN	0x010050	Pass 1	@a in @i %i has a namelen (%N) which is @n\n	PROMPT_CLEAR	PR_PREEN_OK			1	972	yes
+PR_1_ATTR_VALUE_OFFSET	0x010051	Pass 1	@a in @i %i has a value offset (%N) which is @n\n	PROMPT_CLEAR	PR_PREEN_OK			1	977	yes
+PR_1_ATTR_VALUE_BLOCK	0x010052	Pass 1	@a in @i %i has a value @b (%N) which is @n (must be 0)\n	PROMPT_CLEAR	PR_PREEN_OK			1	982	yes
+PR_1_ATTR_VALUE_SIZE	0x010053	Pass 1	@a in @i %i has a value size (%N) which is @n\n	PROMPT_CLEAR	PR_PREEN_OK			1	987	yes
+PR_1_ATTR_HASH	0x010054	Pass 1	@a in @i %i has a hash (%N) which is @n\n	PROMPT_CLEAR	PR_PREEN_OK			1	992	yes
+PR_1_TREAT_AS_DIRECTORY	0x010055	Pass 1	@i %i is a %It but it looks like it is really a directory.\n	PROMPT_FIX				1	997	yes
+PR_1_READ_EXTENT	0x010056	Pass 1	Error while reading over @x tree in @i %i: %m\n	PROMPT_CLEAR_INODE				1	1002	yes
+PR_1_EXTENT_ITERATE_FAILURE	0x010057	Pass 1	Failed to iterate extents in @i %i\n\t(op %s, blk %b, lblk %c): %m\n	PROMPT_CLEAR_INODE				1	1008	yes
+PR_1_EXTENT_BAD_START_BLK	0x010058	Pass 1	@i %i has an @n extent\n\t(logical @b %c, @n physical @b %b, len %N)\n	PROMPT_CLEAR				1	1014	yes
+PR_1_EXTENT_ENDS_BEYOND	0x010059	Pass 1	@i %i has an @n extent\n\t(logical @b %c, physical @b %b, @n len %N)\n	PROMPT_CLEAR				1	1019	yes
+PR_1_EXTENTS_SET	0x01005a	Pass 1	@i %i has EXTENTS_FL flag set on @f without extents support.\n	PROMPT_CLEAR				1	1024	yes
+PR_1_EXTENT_FEATURE	0x01005b	Pass 1	@i %i is in extent format, but @S is missing EXTENTS feature\n	PROMPT_FIX				1	1030	yes
+PR_1_UNSET_EXTENT_FL	0x01005c	Pass 1	@i %i missing EXTENT_FL, but is in extents format\n	PROMPT_FIX	PR_PREEN_OK			1	1036	yes
+PR_1_FAST_SYMLINK_EXTENT_FL	0x01005d	Pass 1	Fast symlink %i has EXTENT_FL set.  	PROMPT_CLEAR				1	1042	yes
+PR_1_OUT_OF_ORDER_EXTENTS	0x01005e	Pass 1	@i %i has out of order extents\n\t(@n logical @b %c, physical @b %b, len %N)\n	PROMPT_CLEAR				1	1048	yes
+PR_1_EXTENT_HEADER_INVALID	0x01005f	Pass 1	@i %i has an invalid extent node (blk %b, lblk %c)\n	PROMPT_CLEAR				1	1052	yes
+PR_1_CONVERT_SUBCLUSTER	0x010061	Pass 1	Error converting subcluster @b @B: %m\n	PROMPT_NONE	PR_FATAL			1	1057	yes
+PR_1_QUOTA_BAD_MODE	0x010062	Pass 1	@q @i is not a regular file.  	PROMPT_CLEAR	PR_PREEN_OK			1	1063	yes
+PR_1_QUOTA_INODE_NOT_CLEAR	0x010063	Pass 1	@q @i is not in use, but contains data.  	PROMPT_CLEAR	PR_PREEN_OK			1	1068	yes
+PR_1_QUOTA_INODE_NOT_HIDDEN	0x010064	Pass 1	@q @i is visible to the user.  	PROMPT_CLEAR	PR_PREEN_OK			1	1073	yes
+PR_1_INVALID_BAD_INODE	0x010065	Pass 1	The bad @b @i looks @n.  	PROMPT_CLEAR				1	1078	yes
+PR_1_EXTENT_LENGTH_ZERO	0x010066	Pass 1	@i %i has zero length extent\n\t(@n logical @b %c, physical @b %b)\n	PROMPT_CLEAR				1	1083	yes
+PR_1_INODE_IS_GARBAGE	0x010067	Pass 1	@i %i seems to contain garbage.  	PROMPT_CLEAR				1	1088	yes
+PR_1_INODE_ONLY_CSUM_INVALID	0x010068	Pass 1	@i %i passes checks, but checksum does not match @i.  	PROMPT_FIX	PR_PREEN_OK			1	1094	yes
+PR_1_INODE_EA_ALLOC_COLLISION	0x010069	Pass 1	@i %i @a is corrupt (allocation collision).  	PROMPT_CLEAR				1	1100	yes
+PR_1_EXTENT_ONLY_CSUM_INVALID	0x01006a	Pass 1	@i %i extent block passes checks, but checksum does not match extent\n\t(logical @b %c, physical @b %b, len %N)\n	PROMPT_FIX				1	1109	yes
+PR_1_EA_BLOCK_ONLY_CSUM_INVALID	0x01006c	Pass 1	@i %i @a @b %b passes checks, but checksum does not match @b.  	PROMPT_FIX				1	1118	yes
+PR_1_EXTENT_INDEX_START_INVALID	0x01006d	Pass 1	Interior @x node level %N of @i %i:\nLogical start %b does not match logical start %c at next level.  	PROMPT_FIX				1	1123	yes
+PR_1_EXTENT_END_OUT_OF_BOUNDS	0x01006e	Pass 1	@i %i, end of extent exceeds allowed value\n\t(logical @b %c, physical @b %b, len %N)\n	PROMPT_CLEAR				1	1129	yes
+PR_1_INLINE_DATA_FEATURE	0x01006f	Pass 1	@i %i has inline data, but @S is missing INLINE_DATA feature\n	PROMPT_FIX	PR_PREEN_OK			1	1134	yes
+PR_1_INLINE_DATA_SET	0x010070	Pass 1	@i %i has INLINE_DATA_FL flag on @f without inline data support.\n	PROMPT_CLEAR				1	1140	yes
+PR_1_CRITICAL_METADATA_COLLISION	0x010071	Pass 1	@i %i block %b conflicts with critical metadata, skipping block checks.\n	PROMPT_NONE				1	1148	yes
+PR_1_COLLAPSE_DBLOCK	0x010072	Pass 1	@d @i %i @b %b should be at @b %c.  	PROMPT_FIX				1	1154	yes
+PR_1_UNINIT_DBLOCK	0x010073	Pass 1	@d @i %i has @x marked uninitialized at @b %c.  	PROMPT_FIX	PR_PREEN_OK			1	1159	yes
+PR_1_MISALIGNED_CLUSTER	0x010074	Pass 1	@i %i logical @b %b (physical @b %c) violates cluster allocation rules.\nWill fix in pass 1B.\n	PROMPT_NONE				1	1165	yes
+PR_1_INLINE_DATA_NO_ATTR	0x010075	Pass 1	@i %i has INLINE_DATA_FL flag but @a not found.  	PROMPT_TRUNCATE				1	1170	yes
+PR_1_SPECIAL_EXTENTS_IDATA	0x010076	Pass 1	Special (@v/socket/fifo) file (@i %i) has extents\nor inline-data flag set.  	PROMPT_CLEAR	PR_PREEN_OK|PR_PREEN_NO|PR_NO_OK			1	1177	yes
+PR_1_CLEAR_INLINE_DATA_FOR_EXTENT	0x010077	Pass 1	@i %i has @x header but inline data flag is set.\n	PROMPT_FIX				1	1184	yes
+PR_1_CLEAR_EXTENT_FOR_INLINE_DATA	0x010078	Pass 1	@i %i seems to have inline data but @x flag is set.\n	PROMPT_FIX				1	1190	yes
+PR_1_CLEAR_EXTENT_INLINE_DATA_FLAGS	0x010079	Pass 1	@i %i seems to have @b map but inline data and @x flags set.\n	PROMPT_FIX				1	1196	yes
+PR_1_CLEAR_EXTENT_INLINE_DATA_INODE	0x01007a	Pass 1	@i %i has inline data and @x flags set but i_block contains junk.\n	PROMPT_CLEAR_INODE				1	1202	yes
+PR_1_BADBLOCKS_IN_BADBLOCKS	0x01007b	Pass 1	Bad block list says the bad block list @i is bad.  	PROMPT_CLEAR_INODE				1	1208	yes
+PR_1_EXTENT_ALLOC_REGION_ABORT	0x01007c	Pass 1	@A @x region allocation structure.  	PROMPT_NONE	PR_FATAL			1	1213	yes
+PR_1_EXTENT_COLLISION	0x01007d	Pass 1	@i %i has a duplicate @x mapping\n\t(logical @b %c, @n physical @b %b, len %N)\n	PROMPT_CLEAR				1	1218	yes
+PR_1_ALLOCATE_ENCRYPTED_INODE_LIST	0x01007e	Pass 1	@A %N bytes of memory for encrypted @i list\n	PROMPT_NONE	PR_FATAL			1	1223	yes
+PR_1_EXTENT_BAD_MAX_DEPTH	0x01007f	Pass 1	@i %i @x tree could be more shallow (%b; could be <= %c)\n	PROMPT_FIX	PR_NO_OK|PR_PREEN_NO|PR_PREEN_OK			1	1228	yes
+PR_1_NO_BIGALLOC_BLOCKMAP_FILES	0x010080	Pass 1	@i %i on bigalloc @f cannot be @b mapped.  	PROMPT_FIX				1	1233	yes
+PR_1_MISSING_EXTENT_HEADER	0x010081	Pass 1	@i %i has corrupt @x header.  	PROMPT_CLEAR_INODE				1	1239	yes
+PR_1_EA_TIME_OUT_OF_RANGE	0x010082	Pass 1	Timestamp(s) on @i %i beyond 2310-04-04 are likely pre-1970.\n	PROMPT_FIX	PR_PREEN_OK|PR_NO_OK			1	1245	yes
+PR_1_ATTR_VALUE_EA_INODE	0x010083	Pass 1	@i %i has @I @a value @i %N.\n	PROMPT_CLEAR	PR_PREEN_OK			1	1251	yes
+PR_1_ATTR_NO_EA_INODE_FL	0x010085	Pass 1	@i %i has @n @a. EA @i %N missing EA_INODE flag.\n	PROMPT_CLEAR	PR_PREEN_OK			1	1257	yes
+PR_1_ATTR_SET_EA_INODE_FL	0x010086	Pass 1	EA @i %N for parent @i %i missing EA_INODE flag.\n 	PROMPT_FIX	PR_PREEN_OK			1	1262	yes
+PR_1_CLEAR_UNINIT_EXTENT	0x010087	Pass 1	@i %i has @x marked uninitialized at @b %c (len %N).  	PROMPT_CLEAR	PR_PREEN_OK			1	1267	yes
+PR_1_CASEFOLD_NONDIR	0x010088	Pass 1	@i %i has the casefold flag set but is not a directory.  	PROMPT_CLEAR_FLAG				1	1273	yes
+PR_1_CASEFOLD_FEATURE	0x010089	Pass 1	@d %p has the casefold flag, but the\ncasefold feature is not enabled.  	PROMPT_CLEAR_FLAG				1	1278	yes
+PR_1_MISSING_ENCRYPTION_XATTR	0x01008a	Pass 1	@i %i has encrypt flag but no encryption @a.\n	PROMPT_CLEAR_FLAG				1	1283	yes
+PR_1_CORRUPT_ENCRYPTION_XATTR	0x01008b	Pass 1	Encrypted @i %i has corrupt encryption @a.\n	PROMPT_CLEAR_INODE				1	1288	yes
+PR_1_ALLOCATE_CASEFOLDED_DIRLIST	0x01008c	Pass 1						1	0	no
+PR_1_HTREE_NEEDS_SIPHASH	0x01008d	Pass 1	@h %i uses hash version (%N), but should use SipHash (6) \n	PROMPT_CLEAR_HTREE	PR_PREEN_OK			1	1293	yes
+PR_1_HTREE_CANNOT_SIPHASH	0x01008e	Pass 1	@h %i uses SipHash, but should not.  	PROMPT_CLEAR_HTREE	PR_PREEN_OK			1	1298	yes
+PR_1_ORPHAN_FILE_BAD_MODE	0x01008f	Pass 1	Orphan file @i %i is not regular file.  	PROMPT_CLEAR	PR_PREEN_OK			1	1303	yes
+PR_1_ORPHAN_FILE_NOT_CLEAR	0x010090	Pass 1	Orphan file @i %i is not in use, but contains data.  	PROMPT_CLEAR	PR_PREEN_OK			1	1308	yes
+PR_1_EA_INODE_NONREG	0x010091	Pass 1	@i %i has the ea_inode flag set but is not a regular file.  	PROMPT_CLEAR_FLAG				1	1313	yes
+PR_1_EA_INODE_FEATURE	0x010092	Pass 1	@i %i references EA inode but @S is missing EA_INODE feature\n	PROMPT_FIX	PR_PREEN_OK			1	1318	yes
+PR_1B_PASS_HEADER	0x011000	Pass 1b	\nRunning additional passes to resolve @bs claimed by more than one @i...\nPass 1B: Rescanning for @m @bs\n	PROMPT_NONE	PR_HEADER			1B	1325	yes
+PR_1B_DUP_BLOCK_HEADER	0x011001	Pass 1b	@m @b(s) in @i %i:	PROMPT_NONE				1B	1331	yes
+PR_1B_DUP_BLOCK	0x011002	Pass 1b	 %b	PROMPT_NONE	PR_PREEN_NOHDR	PR_LATCH_DBLOCK		1B	1337	yes
+PR_1B_DUP_BLOCK_END	0x011003	Pass 1b	\n	PROMPT_NONE	PR_PREEN_NOHDR			1B	1342	yes
+PR_1B_ISCAN_ERROR	0x011004	Pass 1b	Error while scanning inodes (%i): %m\n	PROMPT_NONE	PR_FATAL			1B	1347	yes
+PR_1B_ALLOCATE_IBITMAP_ERROR	0x011005	Pass 1b	@A @i @B (@i_dup_map): %m\n	PROMPT_NONE	PR_FATAL			1B	1353	yes
+PR_1B_BLOCK_ITERATE	0x011006	Pass 1b	Error while iterating over @bs in @i %i (%s): %m\n	PROMPT_NONE				1B	1359	yes
+PR_1B_ADJ_EA_REFCOUNT	0x011007	Pass 1b	Error adjusting refcount for @a @b %b (@i %i): %m\n	PROMPT_NONE				1B	1365	yes
+PR_1B_DUP_RANGE	0x011008	Pass 1b	 %b--%c	PROMPT_NONE	PR_PREEN_NOHDR	PR_LATCH_DBLOCK		1B	1370	yes
+PR_1C_PASS_HEADER	0x012000	Pass 1b	Pass 1C: Scanning directories for @is with @m @bs\n	PROMPT_NONE	PR_HEADER			1C	1375	yes
+PR_1D_PASS_HEADER	0x013000	Pass 1b	Pass 1D: Reconciling @m @bs\n	PROMPT_NONE	PR_HEADER			1D	1381	yes
+PR_1D_DUP_FILE	0x013001	Pass 1b	File %Q (@i #%i, mod time %IM) \n  has %r @m @b(s), shared with %N file(s):\n	PROMPT_NONE				1D	1386	yes
+PR_1D_DUP_FILE_LIST	0x013002	Pass 1b	\t%Q (@i #%i, mod time %IM)\n	PROMPT_NONE				1D	1392	yes
+PR_1D_SHARE_METADATA	0x013003	Pass 1b	\t<@f metadata>\n	PROMPT_NONE				1D	1397	yes
+PR_1D_NUM_DUP_INODES	0x013004	Pass 1b	(There are %N @is containing @m @bs.)\n\n	PROMPT_NONE				1D	1402	yes
+PR_1D_DUP_BLOCKS_DEALT	0x013005	Pass 1b	@m @bs already reassigned or cloned.\n\n	PROMPT_NONE				1D	1407	yes
+PR_1D_CLONE_QUESTION	0x013006	Pass 1b		PROMPT_CLONE	PR_NO_OK			1D	1412	yes
+PR_1D_DELETE_QUESTION	0x013007	Pass 1b		PROMPT_DELETE				1D	1416	yes
+PR_1D_CLONE_ERROR	0x013008	Pass 1b	Couldn't clone file: %m\n	PROMPT_NONE				1D	1420	yes
+PR_1E_PASS_HEADER	0x014000	Pass 1e	Pass 1E: Optimizing @x trees\n	PROMPT_NONE	PR_HEADER|PR_PREEN_NOMSG			1E	1427	yes
+PR_1E_OPTIMIZE_EXT_ERR	0x014001	Pass 1e	Failed to optimize @x tree %p (%i): %m\n	PROMPT_NONE				1E	1432	yes
+PR_1E_OPTIMIZE_EXT_HEADER	0x014002	Pass 1e	Optimizing @x trees: 	PROMPT_NONE	PR_MSG_ONLY			1E	1438	yes
+PR_1E_OPTIMIZE_EXT	0x014003	Pass 1e	 %i	PROMPT_NONE	PR_PREEN_NOHDR	PR_LATCH_OPTIMIZE_EXT		1E	1443	yes
+PR_1E_OPTIMIZE_EXT_END	0x014004	Pass 1e	\n	PROMPT_NONE	PR_PREEN_NOHDR			1E	1448	yes
+PR_1E_MAX_EXTENT_TREE_DEPTH	0x014005	Pass 1e	Internal error: max extent tree depth too large (%b; expected=%c).\n	PROMPT_NONE	PR_FATAL			1E	1453	yes
+PR_1E_CAN_COLLAPSE_EXTENT_TREE	0x014006	Pass 1e	@i %i @x tree (at level %b) could be shorter.  	PROMPT_OPTIMIZE	PR_NO_OK|PR_PREEN_NO|PR_PREEN_OK|PR_NOT_A_FIX			1E	1458	yes
+PR_1E_CAN_NARROW_EXTENT_TREE	0x014007	Pass 1e	@i %i @x tree (at level %b) could be narrower.  	PROMPT_OPTIMIZE	PR_NO_OK|PR_PREEN_NO|PR_PREEN_OK|PR_NOT_A_FIX			1E	1463	yes
+PR_2_PASS_HEADER	0x020000	Pass 2	Pass 2: Checking @d structure\n	PROMPT_NONE	PR_HEADER			2	1470	yes
+PR_2_BAD_INODE_DOT	0x020001	Pass 2	@n @i number for '.' in @d @i %i.\n	PROMPT_FIX				2	1475	yes
+PR_2_BAD_INO	0x020002	Pass 2	@E has @n @i #: %Di.\n	PROMPT_CLEAR				2	1481	yes
+PR_2_UNUSED_INODE	0x020003	Pass 2	@E has @D/unused @i %Di.  	PROMPT_CLEAR	PR_PREEN_OK			2	1486	yes
+PR_2_LINK_DOT	0x020004	Pass 2	@E @L to '.'  	PROMPT_CLEAR				2	1491	yes
+PR_2_BB_INODE	0x020005	Pass 2	@E points to @i (%Di) located in a bad @b.\n	PROMPT_CLEAR				2	1496	yes
+PR_2_LINK_DIR	0x020006	Pass 2	@E @L to @d %P (%Di).\n	PROMPT_CLEAR				2	1501	yes
+PR_2_LINK_ROOT	0x020007	Pass 2	@E @L to the @r.\n	PROMPT_CLEAR				2	1506	yes
+PR_2_BAD_NAME	0x020008	Pass 2	@E has illegal characters in its name.\n	PROMPT_FIX				2	1511	yes
+PR_2_MISSING_DOT	0x020009	Pass 2	Missing '.' in @d @i %i.\n	PROMPT_FIX				2	1516	yes
+PR_2_MISSING_DOT_DOT	0x02000a	Pass 2	Missing '..' in @d @i %i.\n	PROMPT_FIX				2	1522	yes
+PR_2_1ST_NOT_DOT	0x02000b	Pass 2	First @e '%Dn' (@i=%Di) in @d @i %i (%p) @s '.'\n	PROMPT_FIX				2	1528	yes
+PR_2_2ND_NOT_DOT_DOT	0x02000c	Pass 2	Second @e '%Dn' (@i=%Di) in @d @i %i @s '..'\n	PROMPT_FIX				2	1533	yes
+PR_2_FADDR_ZERO	0x02000d	Pass 2	i_faddr @F %IF, @s zero.\n	PROMPT_CLEAR				2	1538	yes
+PR_2_FILE_ACL_ZERO	0x02000e	Pass 2	i_file_acl @F %If, @s zero.\n	PROMPT_CLEAR				2	1543	yes
+PR_2_DIR_SIZE_HIGH_ZERO	0x02000f	Pass 2	i_size_high @F %Id, @s zero.\n	PROMPT_CLEAR				2	1548	yes
+PR_2_FRAG_ZERO	0x020010	Pass 2	i_frag @F %N, @s zero.\n	PROMPT_CLEAR				2	1553	yes
+PR_2_FSIZE_ZERO	0x020011	Pass 2	i_fsize @F %N, @s zero.\n	PROMPT_CLEAR				2	1558	yes
+PR_2_BAD_MODE	0x020012	Pass 2	@i %i (%Q) has @n mode (%Im).\n	PROMPT_CLEAR				2	1563	yes
+PR_2_DIR_CORRUPTED	0x020013	Pass 2	@d @i %i, %B, offset %N: @d corrupted\n	PROMPT_SALVAGE				2	1568	yes
+PR_2_FILENAME_LONG	0x020014	Pass 2	@d @i %i, %B, offset %N: filename too long\n	PROMPT_TRUNCATE				2	1573	yes
+PR_2_DIRECTORY_HOLE	0x020015	Pass 2	@d @i %i has an unallocated %B.  	PROMPT_ALLOCATE				2	1578	yes
+PR_2_DOT_NULL_TERM	0x020016	Pass 2	'.' @d @e in @d @i %i is not NULL terminated\n	PROMPT_FIX				2	1583	yes
+PR_2_DOT_DOT_NULL_TERM	0x020017	Pass 2	'..' @d @e in @d @i %i is not NULL terminated\n	PROMPT_FIX				2	1589	yes
+PR_2_BAD_CHAR_DEV	0x020018	Pass 2	@i %i (%Q) is an @I character @v.\n	PROMPT_CLEAR				2	1595	yes
+PR_2_BAD_BLOCK_DEV	0x020019	Pass 2	@i %i (%Q) is an @I @b @v.\n	PROMPT_CLEAR				2	1600	yes
+PR_2_DUP_DOT	0x02001a	Pass 2	@E is duplicate '.' @e.\n	PROMPT_FIX				2	1605	yes
+PR_2_DUP_DOT_DOT	0x02001b	Pass 2	@E is duplicate '..' @e.\n	PROMPT_FIX				2	1610	yes
+PR_2_NO_DIRINFO	0x02001c	Pass 2	Internal error: couldn't find dir_info for %i.\n	PROMPT_NONE	PR_FATAL			2	1615	yes
+PR_2_FINAL_RECLEN	0x02001d	Pass 2	@E has rec_len of %Dr, @s %N.\n	PROMPT_FIX				2	1621	yes
+PR_2_ALLOCATE_ICOUNT	0x02001e	Pass 2	@A icount structure: %m\n	PROMPT_NONE	PR_FATAL			2	1626	yes
+PR_2_DBLIST_ITERATE	0x02001f	Pass 2	Error iterating over @d @bs: %m\n	PROMPT_NONE	PR_FATAL			2	1632	yes
+PR_2_READ_DIRBLOCK	0x020020	Pass 2	Error reading @d @b %b (@i %i): %m\n	PROMPT_CONTINUE				2	1638	yes
+PR_2_WRITE_DIRBLOCK	0x020021	Pass 2	Error writing @d @b %b (@i %i): %m\n	PROMPT_CONTINUE				2	1643	yes
+PR_2_ALLOC_DIRBOCK	0x020022	Pass 2	@A new @d @b for @i %i (%s): %m\n	PROMPT_NONE				2	1648	yes
+PR_2_DEALLOC_INODE	0x020023	Pass 2	Error deallocating @i %i: %m\n	PROMPT_NONE	PR_FATAL			2	1654	yes
+PR_2_SPLIT_DOT	0x020024	Pass 2	@d @e for '.' in %p (%i) is big.\n	PROMPT_SPLIT	PR_NO_OK			2	1660	yes
+PR_2_BAD_FIFO	0x020025	Pass 2	@i %i (%Q) is an @I FIFO.\n	PROMPT_CLEAR				2	1666	yes
+PR_2_BAD_SOCKET	0x020026	Pass 2	@i %i (%Q) is an @I socket.\n	PROMPT_CLEAR				2	1671	yes
+PR_2_SET_FILETYPE	0x020027	Pass 2	Setting filetype for @E to %N.\n	PROMPT_NONE	PR_PREEN_OK|PR_NO_OK|PR_NO_NOMSG			2	1676	yes
+PR_2_BAD_FILETYPE	0x020028	Pass 2	@E has an incorrect filetype (was %Dt, @s %N).\n	PROMPT_FIX				2	1681	yes
+PR_2_CLEAR_FILETYPE	0x020029	Pass 2	@E has filetype set.\n	PROMPT_CLEAR	PR_PREEN_OK			2	1686	yes
+PR_2_NULL_NAME	0x020030	Pass 2	@E has a @z name.\n	PROMPT_CLEAR				2	1691	yes
+PR_2_INVALID_SYMLINK	0x020031	Pass 2	Symlink %Q (@i #%i) is @n.\n	PROMPT_CLEAR				2	1696	yes
+PR_2_FILE_ACL_BAD	0x020032	Pass 2	@a @b @F @n (%If).\n	PROMPT_CLEAR				2	1701	yes
+PR_2_FEATURE_LARGE_FILES	0x020033	Pass 2	@f contains large files, but lacks LARGE_FILE flag in @S.\n	PROMPT_FIX	PR_PREEN_OK			2	1706	yes
+PR_2_HTREE_NOTREF	0x020034	Pass 2	@p @h %d: %B not referenced\n	PROMPT_NONE				2	1711	yes
+PR_2_HTREE_DUPREF	0x020035	Pass 2	@p @h %d: %B referenced twice\n	PROMPT_NONE				2	1716	yes
+PR_2_HTREE_MIN_HASH	0x020036	Pass 2	@p @h %d: %B has bad min hash\n	PROMPT_NONE				2	1721	yes
+PR_2_HTREE_MAX_HASH	0x020037	Pass 2	@p @h %d: %B has bad max hash\n	PROMPT_NONE				2	1726	yes
+PR_2_HTREE_CLEAR	0x020038	Pass 2	@n @h %d (%q).  	PROMPT_CLEAR_HTREE				2	1731	yes
+PR_2_FEATURE_LARGE_DIRS	0x020039	Pass 2	@f has large directories, but lacks LARGE_DIR flag in @S.\n	PROMPT_FIX	PR_PREEN_OK			2	1735	yes
+PR_2_HTREE_BADBLK	0x02003a	Pass 2	@p @h %d (%q): bad @b number %b.\n	PROMPT_CLEAR_HTREE				2	1740	yes
+PR_2_ADJ_EA_REFCOUNT	0x02003b	Pass 2	Error adjusting refcount for @a @b %b (@i %i): %m\n	PROMPT_NONE	PR_FATAL			2	1745	yes
+PR_2_HTREE_BAD_ROOT	0x02003c	Pass 2	@p @h %d: root node is @n\n	PROMPT_CLEAR_HTREE	PR_PREEN_OK			2	1750	yes
+PR_2_HTREE_BAD_LIMIT	0x02003d	Pass 2	@p @h %d: %B has @n limit (%N)\n	PROMPT_CLEAR_HTREE	PR_PREEN_OK			2	1756	yes
+PR_2_HTREE_BAD_COUNT	0x02003e	Pass 2	@p @h %d: %B has @n count (%N)\n	PROMPT_CLEAR_HTREE	PR_PREEN_OK			2	1761	yes
+PR_2_HTREE_HASH_ORDER	0x02003f	Pass 2	@p @h %d: %B has an unordered hash table\n	PROMPT_CLEAR_HTREE	PR_PREEN_OK			2	1766	yes
+PR_2_HTREE_BAD_DEPTH	0x020040	Pass 2	@p @h %d: %B has @n depth (%N)\n	PROMPT_NONE				2	1771	yes
+PR_2_DUPLICATE_DIRENT	0x020041	Pass 2	Duplicate @E found.  	PROMPT_CLEAR				2	1776	yes
+PR_2_NON_UNIQUE_FILE	0x020042	Pass 2	@E has a non-unique filename.\nRename to %s	PROMPT_NULL				2	1781	yes
+PR_2_REPORT_DUP_DIRENT	0x020043	Pass 2	Duplicate @e '%Dn' found.\n\tMarking %p (%i) to be rebuilt.\n\n	PROMPT_NONE				2	1786	yes
+PR_2_BLOCKS_HI_ZERO	0x020044	Pass 2	i_blocks_hi @F %N, @s zero.\n	PROMPT_CLEAR				2	1791	yes
+PR_2_UNEXPECTED_HTREE_BLOCK	0x020045	Pass 2	Unexpected @b in @h %d (%q).\n	PROMPT_CLEAR_HTREE				2	1796	yes
+PR_2_INOREF_BG_INO_UNINIT	0x020046	Pass 2	@E references @i %Di in @g %g where _INODE_UNINIT is set.\n	PROMPT_FIX	PR_PREEN_OK			2	1801	yes
+PR_2_INOREF_IN_UNUSED	0x020047	Pass 2	@E references @i %Di found in @g %g's unused inodes area.\n	PROMPT_FIX	PR_PREEN_OK			2	1806	yes
+PR_2_I_FILE_ACL_HI_ZERO	0x020048	Pass 2	i_file_acl_hi @F %N, @s zero.\n	PROMPT_CLEAR	PR_PREEN_OK			2	1811	yes
+PR_2_HTREE_ROOT_CSUM_INVALID	0x020049	Pass 2	@p @h %d: root node fails checksum.\n	PROMPT_CLEAR_HTREE	PR_PREEN_OK			2	1816	yes
+PR_2_HTREE_NODE_CSUM_INVALID	0x02004a	Pass 2	@p @h %d: internal node fails checksum.\n	PROMPT_CLEAR_HTREE	PR_PREEN_OK			2	1822	yes
+PR_2_LEAF_NODE_MISSING_CSUM	0x02004c	Pass 2	@d @i %i, %B, offset %N: @d has no checksum.\n	PROMPT_FIX	PR_PREEN_OK			2	1828	yes
+PR_2_LEAF_NODE_ONLY_CSUM_INVALID	0x02004d	Pass 2	@d @i %i, %B: @d passes checks but fails checksum.\n	PROMPT_FIX	PR_PREEN_OK			2	1833	yes
+PR_2_BAD_INLINE_DIR_SIZE	0x02004e	Pass 2	Inline @d @i %i size (%N) must be a multiple of 4.\n	PROMPT_FIX				2	1838	yes
+PR_2_FIX_INLINE_DIR_FAILED	0x02004f	Pass 2	Fixing size of inline @d @i %i failed.\n	PROMPT_TRUNCATE				2	1843	yes
+PR_2_BAD_ENCRYPTED_NAME	0x020050	Pass 2	Encrypted @E is too short.\n	PROMPT_CLEAR				2	1849	yes
+PR_2_UNENCRYPTED_FILE	0x020051	Pass 2	Encrypted @E references unencrypted @i %Di.\n	PROMPT_CLEAR				2	1854	yes
+PR_2_INCONSISTENT_ENCRYPTION_POLICY	0x020052	Pass 2	Encrypted @E references @i %Di, which has a different encryption policy.\n	PROMPT_CLEAR				2	1859	yes
+PR_2_BAD_ENCODED_NAME	0x020053	Pass 2	@E has illegal UTF-8 characters in its name.\n	PROMPT_FIX				2	1864	yes
+PR_2_NON_UNIQUE_FILE_NO_RENAME	0x020054	Pass 2	Duplicate filename @E found.  	PROMPT_CLEAR				2	1869	yes
+PR_2_EA_INODE_DIR_LINK	0x020055	Pass 2	@E references EA @i %Di.\n	PROMPT_CLEAR				2	1874	yes
+PR_3_PASS_HEADER	0x030000	Pass 3	Pass 3: Checking @d connectivity\n	PROMPT_NONE	PR_HEADER			3	1881	yes
+PR_3_NO_ROOT_INODE	0x030001	Pass 3	@r not allocated.  	PROMPT_ALLOCATE				3	1886	yes
+PR_3_EXPAND_LF_DIR	0x030002	Pass 3	No room in @l @d.  	PROMPT_EXPAND				3	1891	yes
+PR_3_UNCONNECTED_DIR	0x030003	Pass 3	Unconnected @d @i %i (was in %q)\n	PROMPT_CONNECT				3	1896	yes
+PR_3_NO_LF_DIR	0x030004	Pass 3	/@l not found.  	PROMPT_CREATE	PR_PREEN_OK			3	1902	yes
+PR_3_BAD_DOT_DOT	0x030005	Pass 3	'..' in %Q (%i) is %P (%j), @s %q (%d).\n	PROMPT_FIX				3	1907	yes
+PR_3_NO_LPF	0x030006	Pass 3	Bad or non-existent /@l.  Cannot reconnect.\n	PROMPT_NONE				3	1912	yes
+PR_3_CANT_EXPAND_LPF	0x030007	Pass 3	Could not expand /@l: %m\n	PROMPT_NONE				3	1918	yes
+PR_3_CANT_RECONNECT	0x030008	Pass 3	Could not reconnect %i: %m\n	PROMPT_NONE				3	1924	yes
+PR_3_ERR_FIND_LPF	0x030009	Pass 3	Error while trying to find /@l: %m\n	PROMPT_NONE				3	1930	yes
+PR_3_ERR_LPF_NEW_BLOCK	0x03000a	Pass 3	ext2fs_new_@b: %m while trying to create /@l @d\n	PROMPT_NONE				3	1936	yes
+PR_3_ERR_LPF_NEW_INODE	0x03000b	Pass 3	ext2fs_new_@i: %m while trying to create /@l @d\n	PROMPT_NONE				3	1942	yes
+PR_3_ERR_LPF_NEW_DIR_BLOCK	0x03000c	Pass 3	ext2fs_new_dir_@b: %m while creating new @d @b\n	PROMPT_NONE				3	1948	yes
+PR_3_ERR_LPF_WRITE_BLOCK	0x03000d	Pass 3	ext2fs_write_dir_@b: %m while writing the @d @b for /@l\n	PROMPT_NONE				3	1954	yes
+PR_3_ADJUST_INODE	0x03000e	Pass 3	Error while adjusting @i count on @i %i\n	PROMPT_NONE				3	1960	yes
+PR_3_FIX_PARENT_ERR	0x03000f	Pass 3	Couldn't fix parent of @i %i: %m\n\n	PROMPT_NONE				3	1966	yes
+PR_3_FIX_PARENT_NOFIND	0x030010	Pass 3	Couldn't fix parent of @i %i: Couldn't find parent @d @e\n\n	PROMPT_NONE				3	1972	yes
+PR_3_ALLOCATE_IBITMAP_ERROR	0x030011	Pass 3	@A @i @B (%N): %m\n	PROMPT_NONE	PR_FATAL			3	1978	yes
+PR_3_CREATE_ROOT_ERROR	0x030012	Pass 3	Error creating root @d (%s): %m\n	PROMPT_NONE	PR_FATAL			3	1983	yes
+PR_3_CREATE_LPF_ERROR	0x030013	Pass 3	Error creating /@l @d (%s): %m\n	PROMPT_NONE				3	1989	yes
+PR_3_ROOT_NOT_DIR_ABORT	0x030014	Pass 3	@r is not a @d; aborting.\n	PROMPT_NONE	PR_FATAL			3	1995	yes
+PR_3_NO_ROOT_INODE_ABORT	0x030015	Pass 3	Cannot proceed without a @r.\n	PROMPT_NONE	PR_FATAL			3	2000	yes
+PR_3_NO_DIRINFO	0x030016	Pass 3	Internal error: couldn't find dir_info for %i.\n	PROMPT_NONE	PR_FATAL			3	2005	yes
+PR_3_LPF_NOTDIR	0x030017	Pass 3	/@l is not a @d (ino=%i)\n	PROMPT_UNLINK				3	2010	yes
+PR_3_LPF_INLINE_DATA	0x030018	Pass 3	/@l has inline data\n	PROMPT_CLEAR				3	2016	yes
+PR_3_LPF_NO_SPACE	0x030019	Pass 3	Cannot allocate space for /@l.\nPlace lost files in root directory instead	PROMPT_NULL				3	2021	yes
+PR_3_NO_SPACE_TO_RECOVER	0x03001a	Pass 3	Insufficient space to recover lost files!\nMove data off the @f and re-run e2fsck.\n\n	PROMPT_NONE				3	2026	yes
+PR_3_LPF_ENCRYPTED	0x03001b	Pass 3	/@l is encrypted\n	PROMPT_CLEAR				3	2031	yes
+PR_3_LOOPED_DIR	0x03001d	Pass 3	Recursively looped @d @i %i (%p)\n	PROMPT_CONNECT				3	2036	yes
+PR_3A_PASS_HEADER	0x031000	Pass 3a	Pass 3A: Optimizing directories\n	PROMPT_NONE	PR_HEADER|PR_PREEN_NOMSG			3A	2044	yes
+PR_3A_OPTIMIZE_ITER	0x031001	Pass 3a	Failed to create dirs_to_hash iterator: %m\n	PROMPT_NONE				3A	2049	yes
+PR_3A_OPTIMIZE_DIR_ERR	0x031002	Pass 3a	Failed to optimize directory %q (%d): %m\n	PROMPT_NONE				3A	2055	yes
+PR_3A_OPTIMIZE_DIR_HEADER	0x031003	Pass 3a	Optimizing directories: 	PROMPT_NONE	PR_MSG_ONLY			3A	2060	yes
+PR_3A_OPTIMIZE_DIR	0x031004	Pass 3a	 %d	PROMPT_NONE	PR_PREEN_NOHDR	PR_LATCH_OPTIMIZE_DIR		3A	2065	yes
+PR_3A_OPTIMIZE_DIR_END	0x031005	Pass 3a	\n	PROMPT_NONE	PR_PREEN_NOHDR			3A	2070	yes
+PR_4_PASS_HEADER	0x040000	Pass 4	Pass 4: Checking reference counts\n	PROMPT_NONE	PR_HEADER			4	2077	yes
+PR_4_ZERO_LEN_INODE	0x040001	Pass 4	@u @z @i %i.  	PROMPT_CLEAR	PR_PREEN_OK|PR_NO_OK			4	2082	yes
+PR_4_UNATTACHED_INODE	0x040002	Pass 4	@u @i %i\n	PROMPT_CONNECT				4	2088	yes
+PR_4_BAD_REF_COUNT	0x040003	Pass 4	@i %i ref count is %Il, @s %N.  	PROMPT_FIX	PR_PREEN_OK			4	2094	yes
+PR_4_INCONSISTENT_COUNT	0x040004	Pass 4	WARNING: PROGRAMMING BUG IN E2FSCK!\n\tOR SOME BONEHEAD (YOU) IS CHECKING A MOUNTED (LIVE) FILESYSTEM.\n@i_link_info[%i] is %N, @i.i_links_count is %Il.  They @s the same!\n	PROMPT_NONE				4	2098	yes
+PR_4_EA_INODE_REF_COUNT	0x040005	Pass 4	@a @i %i ref count is %N, @s %n. 	PROMPT_FIX	PR_PREEN_OK			4	2105	yes
+PR_4_DIR_NLINK_FEATURE	0x040006	Pass 4	@d exceeds max links, but no DIR_NLINK feature in @S.\n	PROMPT_FIX				4	2110	yes
+PR_4_DIR_OVERFLOW_REF_COUNT	0x040007	Pass 4	@d @i %i ref count set to overflow but could be exact value %N.  	PROMPT_FIX	PR_PREEN_OK			4	2115	yes
+PR_4_EA_INODE_SPURIOUS_FLAG	0x040008	Pass 4	Regular @f @i %i has EA_INODE flag set. 	PROMPT_CLEAR	PR_PREEN_OK			4	2119	yes
+PR_5_PASS_HEADER	0x050000	Pass 5	Pass 5: Checking @g summary information\n	PROMPT_NONE	PR_HEADER			5	2126	yes
+PR_5_INODE_BMAP_PADDING	0x050001	Pass 5	Padding at end of @i @B is not set. 	PROMPT_FIX	PR_PREEN_OK			5	2131	yes
+PR_5_BLOCK_BMAP_PADDING	0x050002	Pass 5	Padding at end of @b @B is not set. 	PROMPT_FIX	PR_PREEN_OK			5	2136	yes
+PR_5_BLOCK_BITMAP_HEADER	0x050003	Pass 5	@b @B differences: 	PROMPT_NONE	PR_PREEN_OK|PR_PREEN_NOMSG			5	2141	yes
+PR_5_BLOCK_UNUSED	0x050004	Pass 5	 -%b	PROMPT_NONE	PR_PREEN_OK|PR_PREEN_NOMSG	PR_LATCH_BBITMAP		5	2146	yes
+PR_5_BLOCK_USED	0x050005	Pass 5	 +%b	PROMPT_NONE	PR_PREEN_OK|PR_PREEN_NOMSG	PR_LATCH_BBITMAP		5	2152	yes
+PR_5_BLOCK_BITMAP_END	0x050006	Pass 5	\n	PROMPT_FIX	PR_PREEN_OK|PR_PREEN_NOMSG			5	2158	yes
+PR_5_INODE_BITMAP_HEADER	0x050007	Pass 5	@i @B differences: 	PROMPT_NONE	PR_PREEN_OK|PR_PREEN_NOMSG			5	2163	yes
+PR_5_INODE_UNUSED	0x050008	Pass 5	 -%i	PROMPT_NONE	PR_PREEN_OK|PR_PREEN_NOMSG	PR_LATCH_IBITMAP		5	2168	yes
+PR_5_INODE_USED	0x050009	Pass 5	 +%i	PROMPT_NONE	PR_PREEN_OK|PR_PREEN_NOMSG	PR_LATCH_IBITMAP		5	2174	yes
+PR_5_INODE_BITMAP_END	0x05000a	Pass 5	\n	PROMPT_FIX	PR_PREEN_OK|PR_PREEN_NOMSG			5	2180	yes
+PR_5_FREE_INODE_COUNT_GROUP	0x05000b	Pass 5	Free @is count wrong for @g #%g (%i, counted=%j).\n	PROMPT_FIX	PR_PREEN_OK|PR_PREEN_NOMSG			5	2185	yes
+PR_5_FREE_DIR_COUNT_GROUP	0x05000c	Pass 5	Directories count wrong for @g #%g (%i, counted=%j).\n	PROMPT_FIX	PR_PREEN_OK|PR_PREEN_NOMSG			5	2190	yes
+PR_5_FREE_INODE_COUNT	0x05000d	Pass 5	Free @is count wrong (%i, counted=%j).\n	PROMPT_FIX	PR_PREEN_OK|PR_NO_OK|PR_PREEN_NOMSG			5	2195	yes
+PR_5_FREE_BLOCK_COUNT_GROUP	0x05000e	Pass 5	Free @bs count wrong for @g #%g (%b, counted=%c).\n	PROMPT_FIX	PR_PREEN_OK|PR_PREEN_NOMSG			5	2200	yes
+PR_5_FREE_BLOCK_COUNT	0x05000f	Pass 5	Free @bs count wrong (%b, counted=%c).\n	PROMPT_FIX	PR_PREEN_OK|PR_NO_OK|PR_PREEN_NOMSG			5	2205	yes
+PR_5_BMAP_ENDPOINTS	0x050010	Pass 5	PROGRAMMING ERROR: @f (#%N) @B endpoints (%b, %c) don't match calculated @B endpoints (%i, %j)\n	PROMPT_NONE	PR_FATAL			5	2210	yes
+PR_5_FUDGE_BITMAP_ERROR	0x050011	Pass 5	Internal error: fudging end of bitmap (%N)\n	PROMPT_NONE	PR_FATAL			5	2216	yes
+PR_5_COPY_IBITMAP_ERROR	0x050012	Pass 5	Error copying in replacement @i @B: %m\n	PROMPT_NONE	PR_FATAL			5	2221	yes
+PR_5_COPY_BBITMAP_ERROR	0x050013	Pass 5	Error copying in replacement @b @B: %m\n	PROMPT_NONE	PR_FATAL			5	2227	yes
+PR_5_BLOCK_RANGE_UNUSED	0x050014	Pass 5	 -(%b--%c)	PROMPT_NONE	PR_PREEN_OK|PR_PREEN_NOMSG	PR_LATCH_BBITMAP		5	2233	yes
+PR_5_BLOCK_RANGE_USED	0x050015	Pass 5	 +(%b--%c)	PROMPT_NONE	PR_PREEN_OK|PR_PREEN_NOMSG	PR_LATCH_BBITMAP		5	2239	yes
+PR_5_INODE_RANGE_UNUSED	0x050016	Pass 5	 -(%i--%j)	PROMPT_NONE	PR_PREEN_OK|PR_PREEN_NOMSG	PR_LATCH_IBITMAP		5	2245	yes
+PR_5_INODE_RANGE_USED	0x050017	Pass 5	 +(%i--%j)	PROMPT_NONE	PR_PREEN_OK|PR_PREEN_NOMSG	PR_LATCH_IBITMAP		5	2251	yes
+PR_5_BLOCK_UNINIT	0x050018	Pass 5	@g %g @b(s) in use but @g is marked BLOCK_UNINIT\n	PROMPT_FIX	PR_PREEN_OK			5	2257	yes
+PR_5_INODE_UNINIT	0x050019	Pass 5	@g %g @i(s) in use but @g is marked INODE_UNINIT\n	PROMPT_FIX	PR_PREEN_OK			5	2263	yes
+PR_5_INODE_BITMAP_CSUM_INVALID	0x05001a	Pass 5	@g %g @i @B does not match checksum.\n	PROMPT_FIX	PR_PREEN_OK	PR_LATCH_IBITMAP		5	2269	yes
+PR_5_BLOCK_BITMAP_CSUM_INVALID	0x05001b	Pass 5	@g %g @b @B does not match checksum.\n	PROMPT_FIX	PR_PREEN_OK	PR_LATCH_BBITMAP		5	2275	yes
+PR_6_RECREATE_JOURNAL	0x060001	Post-Pass 5	Recreate @j	PROMPT_NULL	PR_PREEN_OK|PR_NO_OK			6	2283	yes
+PR_6_UPDATE_QUOTAS	0x060002	Post-Pass 5	Update quota info for quota type %N	PROMPT_NULL	PR_PREEN_OK			6	2288	yes
+PR_6_SET_BG_CHECKSUM	0x060003	Post-Pass 5	Error setting @b @g checksum info: %m\n	PROMPT_NULL	PR_FATAL			6	2293	yes
+PR_6_FLUSH_FILESYSTEM	0x060004	Post-Pass 5	Error writing file system info: %m\n	PROMPT_NULL	PR_FATAL			6	2299	yes
+PR_6_IO_FLUSH	0x060005	Post-Pass 5	Error flushing writes to storage device: %m\n	PROMPT_NULL	PR_FATAL			6	2305	yes
+PR_6_WRITE_QUOTAS	0x060006	Post-Pass 5	Error writing quota info for quota type %N: %m\n	PROMPT_NULL				6	2311	yes
+PR_6_ORPHAN_FILE_WITHOUT_JOURNAL	0x060007	Post-Pass 5	@S has orphan file without @j.\n	PROMPT_CLEAR	PR_PREEN_OK			6	2316	yes
+PR_6_ORPHAN_FILE_TRUNC_FAILED	0x060008	Post-Pass 5	Failed to truncate orphan file.\n	PROMPT_NONE				6	2321	yes
+PR_6_ORPHAN_FILE_CORRUPTED	0x060009	Post-Pass 5	Failed to initialize orphan file.\n	PROMPT_RECREATE	PR_PREEN_OK			6	2326	yes
+PR_6_ORPHAN_FILE_BITMAP_INVALID	0x06000a	Post-Pass 5	Cannot fix corrupted orphan file with invalid bitmaps.\n	PROMPT_NONE				6	2331	yes
+PR_6_ORPHAN_FILE_CREATE_FAILED	0x06000b	Post-Pass 5	Failed to truncate orphan file (@i %i).\n	PROMPT_NONE				6	2336	yes
+PR_6_ORPHAN_BLOCK_DIRTY	0x06000c	Post-Pass 5	Orphan file (@i %i) @b %b is not clean.\n	PROMPT_CLEAR	PR_PREEN_OK			6	2341	yes
+PR_6_ORPHAN_PRESENT_CLEAN_FILE	0x06000d	Post-Pass 5	Feature orphan_present is set but orphan file is clean.\n	PROMPT_CLEAR	PR_PREEN_OK|PR_NO_OK|PR_PREEN_NOMSG			6	2346	yes
+PR_6_ORPHAN_PRESENT_NO_FILE	0x06000e	Post-Pass 5	Feature orphan_present is set but feature orphan_file is not.\n	PROMPT_CLEAR	PR_PREEN_OK			6	2351	yes
+PR_6_ORPHAN_FILE_WRONG_SIZE	0x06000f	Post-Pass 5	Orphan file (@i %i) size is not multiple of block size.\n	PROMPT_NONE				6	2356	yes
+PR_6_ORPHAN_FILE_HOLE	0x060010	Post-Pass 5	Orphan file (@i %i) contains hole at @b %b.\n	PROMPT_NONE				6	2361	yes

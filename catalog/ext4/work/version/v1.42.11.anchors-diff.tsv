@@ -1,0 +1,97 @@
+list	item	status	value_v1.47.4	value_v1.42.11	source_v1.47.4	source_v1.42.11	disposition
+enum-values	EXT2_HASH_SIPHASH	only-in-v1.47.4	s_def_hash_version (e2fsprogs names);6		e2fsprogs:lib/ext2fs/ext2_fs.h:253		introduced after v1.42.11; never written
+enum-values	EXT2_LABEL_LEN	only-in-v1.47.4	format limits;16		e2fsprogs:lib/ext2fs/ext2_fs.h:630		symbol absent at v1.42.11 (label length is the literal 16 in struct ext2_super_block); no form change
+enum-values	EXT4_AES_256_CBC_KEY_SIZE	only-in-v1.47.4	pre-fscrypt ext4 encryption context;32		e2fsprogs:lib/ext2fs/ext2_fs.h:618		symbol absent at v1.42.11 (fscrypt context constants); introduced later, never written by v1.42.11
+enum-values	EXT4_AES_256_CTS_KEY_SIZE	only-in-v1.47.4	pre-fscrypt ext4 encryption context;32		e2fsprogs:lib/ext2fs/ext2_fs.h:619		symbol absent at v1.42.11 (fscrypt context constants); introduced later, never written by v1.42.11
+enum-values	EXT4_AES_256_GCM_KEY_SIZE	only-in-v1.47.4	pre-fscrypt ext4 encryption context;32		e2fsprogs:lib/ext2fs/ext2_fs.h:617		symbol absent at v1.42.11 (fscrypt context constants); introduced later, never written by v1.42.11
+enum-values	EXT4_AES_256_XTS_KEY_SIZE	only-in-v1.47.4	pre-fscrypt ext4 encryption context;64		e2fsprogs:lib/ext2fs/ext2_fs.h:616		symbol absent at v1.42.11 (fscrypt context constants); introduced later, never written by v1.42.11
+enum-values	EXT4_CRYPTO_BLOCK_SIZE	only-in-v1.47.4	pre-fscrypt ext4 encryption context;16		e2fsprogs:lib/ext2fs/ext2_fs.h:623		symbol absent at v1.42.11 (fscrypt context constants); introduced later, never written by v1.42.11
+enum-values	EXT4_ENCRYPTION_MODE_AES_256_CBC	only-in-v1.47.4	pre-fscrypt ext4 encryption context;3		e2fsprogs:lib/ext2fs/ext2_fs.h:613		symbol absent at v1.42.11 (fscrypt context constants); introduced later, never written by v1.42.11
+enum-values	EXT4_ENCRYPTION_MODE_AES_256_CTS	only-in-v1.47.4	pre-fscrypt ext4 encryption context;4		e2fsprogs:lib/ext2fs/ext2_fs.h:614		symbol absent at v1.42.11 (fscrypt context constants); introduced later, never written by v1.42.11
+enum-values	EXT4_ENCRYPTION_MODE_AES_256_GCM	only-in-v1.47.4	pre-fscrypt ext4 encryption context;2		e2fsprogs:lib/ext2fs/ext2_fs.h:612		symbol absent at v1.42.11 (fscrypt context constants); introduced later, never written by v1.42.11
+enum-values	EXT4_ENCRYPTION_MODE_AES_256_XTS	only-in-v1.47.4	pre-fscrypt ext4 encryption context;1		e2fsprogs:lib/ext2fs/ext2_fs.h:611		symbol absent at v1.42.11 (fscrypt context constants); introduced later, never written by v1.42.11
+enum-values	EXT4_ENCRYPTION_MODE_INVALID	only-in-v1.47.4	pre-fscrypt ext4 encryption context;0		e2fsprogs:lib/ext2fs/ext2_fs.h:610		symbol absent at v1.42.11 (fscrypt context constants); introduced later, never written by v1.42.11
+enum-values	EXT4_KEY_DESCRIPTOR_SIZE	only-in-v1.47.4	pre-fscrypt ext4 encryption context;8		e2fsprogs:lib/ext2fs/ext2_fs.h:622		symbol absent at v1.42.11 (fscrypt context constants); introduced later, never written by v1.42.11
+enum-values	EXT4_MAX_KEY_SIZE	only-in-v1.47.4	pre-fscrypt ext4 encryption context;64		e2fsprogs:lib/ext2fs/ext2_fs.h:620		symbol absent at v1.42.11 (fscrypt context constants); introduced later, never written by v1.42.11
+enum-values	EXT4_MAX_PASSPHRASE_SIZE	only-in-v1.47.4	pre-fscrypt ext4 encryption context;1024		e2fsprogs:lib/ext2fs/ext2_fs.h:626		symbol absent at v1.42.11 (fscrypt context constants); introduced later, never written by v1.42.11
+enum-values	EXT4_MAX_SALT_SIZE	only-in-v1.47.4	pre-fscrypt ext4 encryption context;256		e2fsprogs:lib/ext2fs/ext2_fs.h:627		symbol absent at v1.42.11 (fscrypt context constants); introduced later, never written by v1.42.11
+enum-values	EXT4_PBKDF2_ITERATIONS	only-in-v1.47.4	pre-fscrypt ext4 encryption context;0xFFFF		e2fsprogs:lib/ext2fs/ext2_fs.h:628		symbol absent at v1.42.11 (fscrypt context constants); introduced later, never written by v1.42.11
+enum-values	JBD2_FC_BLOCK	only-in-v1.47.4	journal block type (fast commit, e2fsprogs);6		e2fsprogs:lib/ext2fs/kernel-jbd.h:83		fast commit introduced after v1.42.11; never written (journal superblock tail is s_padding[44], kernel-jbd.h:208)
+enum-values	QFMT_VFS_OLD	only-in-v1.47.4	quota format id;1		e2fsprogs:lib/support/quotaio.h:85		extractor path: the header is lib/quota/ at v1.42.11 (quotaio.h:73-75, quotaio_tree.h:12-15), values equal; not a form change
+enum-values	QFMT_VFS_V0	only-in-v1.47.4	quota format id;2		e2fsprogs:lib/support/quotaio.h:86		extractor path: the header is lib/quota/ at v1.42.11 (quotaio.h:73-75, quotaio_tree.h:12-15), values equal; not a form change
+enum-values	QFMT_VFS_V1	only-in-v1.47.4	quota format id;4		e2fsprogs:lib/support/quotaio.h:87		extractor path: the header is lib/quota/ at v1.42.11 (quotaio.h:73-75, quotaio_tree.h:12-15), values equal; not a form change
+enum-values	QT_BLKSIZE	only-in-v1.47.4	quota tree;(1 << QT_BLKSIZE_BITS)		e2fsprogs:lib/support/quotaio_tree.h:15		extractor path: the header is lib/quota/ at v1.42.11 (quotaio.h:73-75, quotaio_tree.h:12-15), values equal; not a form change
+enum-values	QT_BLKSIZE_BITS	only-in-v1.47.4	quota tree;10		e2fsprogs:lib/support/quotaio_tree.h:14		extractor path: the header is lib/quota/ at v1.42.11 (quotaio.h:73-75, quotaio_tree.h:12-15), values equal; not a form change
+enum-values	QT_TREEDEPTH	only-in-v1.47.4	quota tree;4		e2fsprogs:lib/support/quotaio_tree.h:13		extractor path: the header is lib/quota/ at v1.42.11 (quotaio.h:73-75, quotaio_tree.h:12-15), values equal; not a form change
+enum-values	QT_TREEOFF	only-in-v1.47.4	quota tree;1		e2fsprogs:lib/support/quotaio_tree.h:12		extractor path: the header is lib/quota/ at v1.42.11 (quotaio.h:73-75, quotaio_tree.h:12-15), values equal; not a form change
+enum-values	V2_VERSION_R0	only-in-v1.47.4	quota file version;0		e2fsprogs:lib/support/quotaio_v2.h:17		v1.42.11 has only V2_VERSION 1 (lib/quota/quotaio_v2.h:16; quotaio_v2.c:166 accepts only 1); R0 accepted later; belongs to the quota change point (checkpoint v1.41.3)
+enum-values	V2_VERSION_R1	only-in-v1.47.4	quota file version;1		e2fsprogs:lib/support/quotaio_v2.h:16		v1.42.11 has only V2_VERSION 1 (lib/quota/quotaio_v2.h:16; quotaio_v2.c:166 accepts only 1); R0 accepted later; belongs to the quota change point (checkpoint v1.41.3)
+feature-flags	EXT4_FEATURE_COMPAT_FAST_COMMIT	only-in-v1.47.4	ext4;compat;0x0400		e2fsprogs:lib/ext2fs/ext2_fs.h:834		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	EXT4_FEATURE_COMPAT_ORPHAN_FILE	only-in-v1.47.4	ext4;compat;0x1000		e2fsprogs:lib/ext2fs/ext2_fs.h:836		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	EXT4_FEATURE_COMPAT_STABLE_INODES	only-in-v1.47.4	ext4;compat;0x0800		e2fsprogs:lib/ext2fs/ext2_fs.h:835		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	EXT4_FEATURE_INCOMPAT_CASEFOLD	only-in-v1.47.4	ext4;incompat;0x20000		e2fsprogs:lib/ext2fs/ext2_fs.h:876		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	EXT4_FEATURE_INCOMPAT_CSUM_SEED	only-in-v1.47.4	ext4;incompat;0x2000		e2fsprogs:lib/ext2fs/ext2_fs.h:872		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	EXT4_FEATURE_INCOMPAT_ENCRYPT	only-in-v1.47.4	ext4;incompat;0x10000		e2fsprogs:lib/ext2fs/ext2_fs.h:875		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	EXT4_FEATURE_INCOMPAT_INLINEDATA	only-in-v1.42.11		ext4;incompat;0x8000		e2fsprogs:lib/ext2fs/ext2_fs.h:729	rename only (INLINEDATA to INLINE_DATA), value 0x8000 and feature name inline_data unchanged
+feature-flags	EXT4_FEATURE_INCOMPAT_INLINE_DATA	only-in-v1.47.4	ext4;incompat;0x8000		e2fsprogs:lib/ext2fs/ext2_fs.h:874		rename only (INLINEDATA to INLINE_DATA), value 0x8000 and feature name inline_data unchanged
+feature-flags	EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT	only-in-v1.47.4	ext4;ro_compat;0x10000		e2fsprogs:lib/ext2fs/ext2_fs.h:859		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	EXT4_FEATURE_RO_COMPAT_PROJECT	only-in-v1.47.4	ext4;ro_compat;0x2000		e2fsprogs:lib/ext2fs/ext2_fs.h:856		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	EXT4_FEATURE_RO_COMPAT_READONLY	only-in-v1.47.4	ext4;ro_compat;0x1000		e2fsprogs:lib/ext2fs/ext2_fs.h:855		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	EXT4_FEATURE_RO_COMPAT_SHARED_BLOCKS	only-in-v1.47.4	ext4;ro_compat;0x4000		e2fsprogs:lib/ext2fs/ext2_fs.h:857		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	EXT4_FEATURE_RO_COMPAT_VERITY	only-in-v1.47.4	ext4;ro_compat;0x8000		e2fsprogs:lib/ext2fs/ext2_fs.h:858		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	e2p:casefold	only-in-v1.47.4	ext4-name;incompat;EXT4_FEATURE_INCOMPAT_CASEFOLD		e2fsprogs:lib/e2p/feature.c:120		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	e2p:encrypt	only-in-v1.47.4	ext4-name;incompat;EXT4_FEATURE_INCOMPAT_ENCRYPT		e2fsprogs:lib/e2p/feature.c:118		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	e2p:fast_commit	only-in-v1.47.4	ext4-name;compat;EXT4_FEATURE_COMPAT_FAST_COMMIT		e2fsprogs:lib/e2p/feature.c:48		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	e2p:fname_encoding	only-in-v1.47.4	ext4-name;incompat;EXT4_FEATURE_INCOMPAT_CASEFOLD		e2fsprogs:lib/e2p/feature.c:122		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	e2p:inline_data	value-differs	scope=ext4-name;class=incompat;value=EXT4_FEATURE_INCOMPAT_INLINE_DATA	scope=ext4-name;class=incompat;value=EXT4_FEATURE_INCOMPAT_INLINEDATA	e2fsprogs:lib/e2p/feature.c:116	e2fsprogs:lib/e2p/feature.c:98	rename only (INLINEDATA to INLINE_DATA), value 0x8000 and feature name inline_data unchanged
+feature-flags	e2p:journal_64bit	value-differs	scope=ext4-name;class=incompat;value=JBD2_FEATURE_INCOMPAT_64BIT	scope=ext4-name;class=incompat;value=JFS_FEATURE_INCOMPAT_64BIT	e2fsprogs:lib/e2p/feature.c:133	e2fsprogs:lib/e2p/feature.c:109	rename only (JFS_ to JBD2_ macro prefix)
+feature-flags	e2p:journal_async_commit	value-differs	scope=ext4-name;class=incompat;value=JBD2_FEATURE_INCOMPAT_ASYNC_COMMIT	scope=ext4-name;class=incompat;value=JFS_FEATURE_INCOMPAT_ASYNC_COMMIT	e2fsprogs:lib/e2p/feature.c:135	e2fsprogs:lib/e2p/feature.c:111	rename only (JFS_ to JBD2_ macro prefix)
+feature-flags	e2p:journal_checksum	value-differs	scope=ext4-name;class=compat;value=JBD2_FEATURE_COMPAT_CHECKSUM	scope=ext4-name;class=compat;value=JFS_FEATURE_COMPAT_CHECKSUM	e2fsprogs:lib/e2p/feature.c:128	e2fsprogs:lib/e2p/feature.c:104	rename only (JFS_ to JBD2_ macro prefix)
+feature-flags	e2p:journal_checksum_v2	only-in-v1.47.4	ext4-name;incompat;JBD2_FEATURE_INCOMPAT_CSUM_V2		e2fsprogs:lib/e2p/feature.c:137		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	e2p:journal_checksum_v3	only-in-v1.47.4	ext4-name;incompat;JBD2_FEATURE_INCOMPAT_CSUM_V3		e2fsprogs:lib/e2p/feature.c:139		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	e2p:journal_incompat_revoke	value-differs	scope=ext4-name;class=incompat;value=JBD2_FEATURE_INCOMPAT_REVOKE	scope=ext4-name;class=incompat;value=JFS_FEATURE_INCOMPAT_REVOKE	e2fsprogs:lib/e2p/feature.c:131	e2fsprogs:lib/e2p/feature.c:107	rename only (JFS_ to JBD2_ macro prefix)
+feature-flags	e2p:metadata_csum_seed	only-in-v1.47.4	ext4-name;incompat;EXT4_FEATURE_INCOMPAT_CSUM_SEED		e2fsprogs:lib/e2p/feature.c:112		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	e2p:orphan_file	only-in-v1.47.4	ext4-name;compat;EXT4_FEATURE_COMPAT_ORPHAN_FILE		e2fsprogs:lib/e2p/feature.c:52		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	e2p:orphan_present	only-in-v1.47.4	ext4-name;ro_compat;EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT		e2fsprogs:lib/e2p/feature.c:85		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	e2p:project	only-in-v1.47.4	ext4-name;ro_compat;EXT4_FEATURE_RO_COMPAT_PROJECT		e2fsprogs:lib/e2p/feature.c:79		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	e2p:read-only	only-in-v1.47.4	ext4-name;ro_compat;EXT4_FEATURE_RO_COMPAT_READONLY		e2fsprogs:lib/e2p/feature.c:77		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	e2p:shared_blocks	only-in-v1.47.4	ext4-name;ro_compat;EXT4_FEATURE_RO_COMPAT_SHARED_BLOCKS		e2fsprogs:lib/e2p/feature.c:81		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	e2p:stable_inodes	only-in-v1.47.4	ext4-name;compat;EXT4_FEATURE_COMPAT_STABLE_INODES		e2fsprogs:lib/e2p/feature.c:50		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+feature-flags	e2p:verity	only-in-v1.47.4	ext4-name;ro_compat;EXT4_FEATURE_RO_COMPAT_VERITY		e2fsprogs:lib/e2p/feature.c:83		feature introduced after v1.42.11; no libext2fs support and never written by v1.42.11
+inode-flags	EXT2_ECOMPR_FL	only-in-v1.42.11		0x00000800		e2fsprogs:lib/ext2fs/ext2_fs.h:291	bit 0x800 is the compression-error flag at v1.42.11 (ext2_fs.h:291, pf.c:44); became EXT4_ENCRYPT_FL; cited on EXT4-IFLAGS-014
+inode-flags	EXT4_CASEFOLD_FL	only-in-v1.47.4	0x40000000		e2fsprogs:lib/ext2fs/ext2_fs.h:355		flag introduced after v1.42.11; never written
+inode-flags	EXT4_ENCRYPT_FL	only-in-v1.47.4	0x00000800		e2fsprogs:lib/ext2fs/ext2_fs.h:334		flag introduced after v1.42.11; never written
+inode-flags	EXT4_ENC_STRICT_MODE_FL	only-in-v1.47.4	(1 << 0)		e2fsprogs:lib/ext2fs/ext2_fs.h:1203		flag introduced after v1.42.11; never written
+inode-flags	EXT4_INLINE_DATA_FL	only-in-v1.47.4	0x10000000		e2fsprogs:lib/ext2fs/ext2_fs.h:353		flag introduced after v1.42.11; never written
+inode-flags	EXT4_PROJINHERIT_FL	only-in-v1.47.4	0x20000000		e2fsprogs:lib/ext2fs/ext2_fs.h:354		flag introduced after v1.42.11; never written
+inode-flags	EXT4_VERITY_FL	only-in-v1.47.4	0x00100000		e2fsprogs:lib/ext2fs/ext2_fs.h:345		flag introduced after v1.42.11; never written
+inode-flags	FS_DAX_FL	only-in-v1.47.4	0x02000000		e2fsprogs:lib/ext2fs/ext2_fs.h:350		flag introduced after v1.42.11; never written
+tool-options	mke2fs:-E android_sparse	only-in-v1.47.4	mke2fs;		e2fsprogs:misc/mke2fs.c:1163		tool option introduced after v1.42.11; not on-disk
+tool-options	mke2fs:-E assume_storage_prezeroed	only-in-v1.47.4	mke2fs;		e2fsprogs:misc/mke2fs.c:1084		tool option introduced after v1.42.11; not on-disk
+tool-options	mke2fs:-E encoding	only-in-v1.47.4	mke2fs;		e2fsprogs:misc/mke2fs.c:1165		tool option introduced after v1.42.11; not on-disk
+tool-options	mke2fs:-E encoding_flags	only-in-v1.47.4	mke2fs;		e2fsprogs:misc/mke2fs.c:1179		tool option introduced after v1.42.11; not on-disk
+tool-options	mke2fs:-E hash_seed	only-in-v1.47.4	mke2fs;		e2fsprogs:misc/mke2fs.c:908		tool option introduced after v1.42.11; not on-disk
+tool-options	mke2fs:-E no_copy_xattrs	only-in-v1.47.4	mke2fs;		e2fsprogs:misc/mke2fs.c:948		tool option introduced after v1.42.11; not on-disk
+tool-options	mke2fs:-E orphan_file_size	only-in-v1.47.4	mke2fs;		e2fsprogs:misc/mke2fs.c:1185		tool option introduced after v1.42.11; not on-disk
+tool-options	mke2fs:-E revision	only-in-v1.47.4	mke2fs;		e2fsprogs:misc/mke2fs.c:1059		tool option introduced after v1.42.11; not on-disk
+tool-options	mke2fs:-E root_perms	only-in-v1.47.4	mke2fs;		e2fsprogs:misc/mke2fs.c:1118		tool option introduced after v1.42.11; not on-disk
+tool-options	mke2fs:-E root_selinux	only-in-v1.47.4	mke2fs;		e2fsprogs:misc/mke2fs.c:1122		tool option introduced after v1.42.11; not on-disk
+tool-options	mke2fs:-d	only-in-v1.47.4	mke2fs;arg		e2fsprogs:misc/mke2fs.c:1816		tool option introduced after v1.42.11; not on-disk
+tool-options	mke2fs:-e	only-in-v1.47.4	mke2fs;arg		e2fsprogs:misc/mke2fs.c:1816		tool option introduced after v1.42.11; not on-disk
+tool-options	mke2fs:-z	only-in-v1.47.4	mke2fs;arg		e2fsprogs:misc/mke2fs.c:1816		tool option introduced after v1.42.11; not on-disk
+tool-options	tune2fs:-E encoding	only-in-v1.47.4	tune2fs;		e2fsprogs:misc/tune2fs.c:2396		tool option introduced after v1.42.11; not on-disk
+tool-options	tune2fs:-E encoding_flags	only-in-v1.47.4	tune2fs;		e2fsprogs:misc/tune2fs.c:2423		tool option introduced after v1.42.11; not on-disk
+tool-options	tune2fs:-E force_fsck	only-in-v1.47.4	tune2fs;		e2fsprogs:misc/tune2fs.c:2325		tool option introduced after v1.42.11; not on-disk
+tool-options	tune2fs:-E orphan_file_size	only-in-v1.47.4	tune2fs;		e2fsprogs:misc/tune2fs.c:2429		tool option introduced after v1.42.11; not on-disk
+tool-options	tune2fs:-Q	only-in-v1.47.4	tune2fs;arg		e2fsprogs:misc/tune2fs.c:1986		extractor artifact: -Q is appended to optstring by strcat under CONFIG_QUOTA (tune2fs.c:895-899); the option exists at v1.42.11
+tool-options	tune2fs:-Q ^grp	only-in-v1.47.4	tune2fs;		e2fsprogs:misc/tune2fs.c:1906		tool option spelling today (usr, grp, prj); not on-disk
+tool-options	tune2fs:-Q ^grpquota	only-in-v1.42.11		tune2fs;		e2fsprogs:misc/tune2fs.c:818	tool option spelling at v1.42.11 (tune2fs.c:812-818: usrquota, grpquota); not on-disk
+tool-options	tune2fs:-Q ^prj	only-in-v1.47.4	tune2fs;		e2fsprogs:misc/tune2fs.c:1910		tool option spelling today (usr, grp, prj); not on-disk
+tool-options	tune2fs:-Q ^usr	only-in-v1.47.4	tune2fs;		e2fsprogs:misc/tune2fs.c:1902		tool option spelling today (usr, grp, prj); not on-disk
+tool-options	tune2fs:-Q ^usrquota	only-in-v1.42.11		tune2fs;		e2fsprogs:misc/tune2fs.c:814	tool option spelling at v1.42.11 (tune2fs.c:812-818: usrquota, grpquota); not on-disk
+tool-options	tune2fs:-Q grp	only-in-v1.47.4	tune2fs;		e2fsprogs:misc/tune2fs.c:1904		tool option spelling today (usr, grp, prj); not on-disk
+tool-options	tune2fs:-Q grpquota	only-in-v1.42.11		tune2fs;		e2fsprogs:misc/tune2fs.c:816	tool option spelling at v1.42.11 (tune2fs.c:812-818: usrquota, grpquota); not on-disk
+tool-options	tune2fs:-Q prj	only-in-v1.47.4	tune2fs;		e2fsprogs:misc/tune2fs.c:1908		tool option spelling today (usr, grp, prj); not on-disk
+tool-options	tune2fs:-Q usr	only-in-v1.47.4	tune2fs;		e2fsprogs:misc/tune2fs.c:1900		tool option spelling today (usr, grp, prj); not on-disk
+tool-options	tune2fs:-Q usrquota	only-in-v1.42.11		tune2fs;		e2fsprogs:misc/tune2fs.c:812	tool option spelling at v1.42.11 (tune2fs.c:812-818: usrquota, grpquota); not on-disk
+tool-options	tune2fs:-z	only-in-v1.47.4	tune2fs;arg		e2fsprogs:misc/tune2fs.c:1986		tool option introduced after v1.42.11; not on-disk

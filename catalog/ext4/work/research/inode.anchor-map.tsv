@@ -1,0 +1,286 @@
+item	list	cases	reason
+EXT4_SECRM_FL	inode-flags	EXT4-IFLAGS-006	settable, not implemented
+EXT4_UNRM_FL	inode-flags	EXT4-IFLAGS-007	settable, not implemented
+EXT4_COMPR_FL	inode-flags	EXT4-IFLAGS-008	settable, no compression
+EXT4_SYNC_FL	inode-flags	EXT4-IFLAGS-001	
+EXT4_IMMUTABLE_FL	inode-flags	EXT4-IFLAGS-002	
+EXT4_APPEND_FL	inode-flags	EXT4-IFLAGS-003	
+EXT4_NODUMP_FL	inode-flags	EXT4-IFLAGS-004	
+EXT4_NOATIME_FL	inode-flags	EXT4-IFLAGS-005	
+EXT4_DIRTY_FL	inode-flags	EXT4-IFLAGS-014	never written by Linux
+EXT4_COMPRBLK_FL	inode-flags	EXT4-IFLAGS-014	never written by Linux
+EXT4_NOCOMPR_FL	inode-flags	EXT4-IFLAGS-014	never written by Linux
+EXT4_ENCRYPT_FL	inode-flags	see-area:crypt	layout/feature flag owned by the crypt area
+EXT4_INDEX_FL	inode-flags	see-area:dir	layout/feature flag owned by the dir area
+EXT4_IMAGIC_FL	inode-flags	EXT4-IFLAGS-015	never written by ext4
+EXT4_JOURNAL_DATA_FL	inode-flags	EXT4-IFLAGS-012	per-file data journaling
+EXT4_NOTAIL_FL	inode-flags	EXT4-IFLAGS-009	not used by ext4
+EXT4_DIRSYNC_FL	inode-flags	EXT4-IFLAGS-010	
+EXT4_TOPDIR_FL	inode-flags	EXT4-IFLAGS-011	
+EXT4_HUGE_FILE_FL	inode-flags	EXT4-INODE-024	i_blocks unit flag
+EXT4_EXTENTS_FL	inode-flags	see-area:extents	layout/feature flag owned by the extents area
+EXT4_VERITY_FL	inode-flags	see-area:integrity	layout/feature flag owned by the integrity area
+EXT4_EA_INODE_FL	inode-flags	see-area:xattr	layout/feature flag owned by the xattr area
+EXT4_DAX_FL	inode-flags	EXT4-IFLAGS-013	
+EXT4_INLINE_DATA_FL	inode-flags	see-area:inline	layout/feature flag owned by the inline area
+EXT4_PROJINHERIT_FL	inode-flags	EXT4-IFLAGS-017	
+EXT4_CASEFOLD_FL	inode-flags	see-area:crypt	layout/feature flag owned by the crypt area
+EXT4_RESERVED_FL	inode-flags	EXT4-IFLAGS-019	reserved for ext2 lib; never meaningful on disk
+EXT2_SECRM_FL	inode-flags	EXT4-IFLAGS-006	settable, not implemented
+EXT2_UNRM_FL	inode-flags	EXT4-IFLAGS-007	settable, not implemented
+EXT2_COMPR_FL	inode-flags	EXT4-IFLAGS-008	settable, no compression
+EXT2_SYNC_FL	inode-flags	EXT4-IFLAGS-001	
+EXT2_IMMUTABLE_FL	inode-flags	EXT4-IFLAGS-002	
+EXT2_APPEND_FL	inode-flags	EXT4-IFLAGS-003	
+EXT2_NODUMP_FL	inode-flags	EXT4-IFLAGS-004	
+EXT2_NOATIME_FL	inode-flags	EXT4-IFLAGS-005	
+EXT2_DIRTY_FL	inode-flags	EXT4-IFLAGS-014	never written by Linux
+EXT2_COMPRBLK_FL	inode-flags	EXT4-IFLAGS-014	never written by Linux
+EXT2_NOCOMPR_FL	inode-flags	EXT4-IFLAGS-014	never written by Linux
+EXT4_ENCRYPT_FL	inode-flags	see-area:crypt	layout/feature flag owned by the crypt area
+EXT2_BTREE_FL	inode-flags	see-area:dir	layout/feature flag owned by the dir area
+EXT2_INDEX_FL	inode-flags	see-area:dir	layout/feature flag owned by the dir area
+EXT2_IMAGIC_FL	inode-flags	EXT4-IFLAGS-015	never written by ext4
+EXT3_JOURNAL_DATA_FL	inode-flags	EXT4-IFLAGS-012	per-file data journaling
+EXT2_NOTAIL_FL	inode-flags	EXT4-IFLAGS-009	not used by ext4
+EXT2_DIRSYNC_FL	inode-flags	EXT4-IFLAGS-010	
+EXT2_TOPDIR_FL	inode-flags	EXT4-IFLAGS-011	
+EXT4_HUGE_FILE_FL	inode-flags	EXT4-INODE-024	i_blocks unit flag
+EXT4_EXTENTS_FL	inode-flags	see-area:extents	layout/feature flag owned by the extents area
+EXT4_VERITY_FL	inode-flags	see-area:integrity	layout/feature flag owned by the integrity area
+EXT4_EA_INODE_FL	inode-flags	see-area:xattr	layout/feature flag owned by the xattr area
+EXT4_SNAPFILE_FL	inode-flags	EXT4-IFLAGS-019	out-of-tree snapshot patch set
+EXT4_SNAPFILE_DELETED_FL	inode-flags	EXT4-IFLAGS-019	out-of-tree snapshot patch set
+EXT4_SNAPFILE_SHRUNK_FL	inode-flags	EXT4-IFLAGS-019	out-of-tree snapshot patch set
+EXT4_INLINE_DATA_FL	inode-flags	see-area:inline	layout/feature flag owned by the inline area
+EXT4_PROJINHERIT_FL	inode-flags	EXT4-IFLAGS-017	
+EXT4_CASEFOLD_FL	inode-flags	see-area:crypt	layout/feature flag owned by the crypt area
+EXT2_RESERVED_FL	inode-flags	EXT4-IFLAGS-019	reserved for ext2 lib; never meaningful on disk
+EXT4_ENC_STRICT_MODE_FL	inode-flags	see-area:crypt	casefold encoding flag, not an inode flag
+FS_SECRM_FL	inode-flags	EXT4-IFLAGS-006	settable, not implemented
+FS_UNRM_FL	inode-flags	EXT4-IFLAGS-007	settable, not implemented
+FS_COMPR_FL	inode-flags	EXT4-IFLAGS-008	settable, no compression
+FS_SYNC_FL	inode-flags	EXT4-IFLAGS-001	
+FS_IMMUTABLE_FL	inode-flags	EXT4-IFLAGS-002	
+FS_APPEND_FL	inode-flags	EXT4-IFLAGS-003	
+FS_NODUMP_FL	inode-flags	EXT4-IFLAGS-004	
+FS_NOATIME_FL	inode-flags	EXT4-IFLAGS-005	
+FS_DIRTY_FL	inode-flags	EXT4-IFLAGS-014	never written by Linux
+FS_COMPRBLK_FL	inode-flags	EXT4-IFLAGS-014	never written by Linux
+FS_NOCOMP_FL	inode-flags	EXT4-IFLAGS-014	never written by Linux
+FS_ENCRYPT_FL	inode-flags	see-area:crypt	layout/feature flag owned by the crypt area
+FS_BTREE_FL	inode-flags	see-area:dir	layout/feature flag owned by the dir area
+FS_INDEX_FL	inode-flags	see-area:dir	layout/feature flag owned by the dir area
+FS_IMAGIC_FL	inode-flags	EXT4-IFLAGS-015	never written by ext4
+FS_JOURNAL_DATA_FL	inode-flags	EXT4-IFLAGS-012	per-file data journaling
+FS_NOTAIL_FL	inode-flags	EXT4-IFLAGS-009	not used by ext4
+FS_DIRSYNC_FL	inode-flags	EXT4-IFLAGS-010	
+FS_TOPDIR_FL	inode-flags	EXT4-IFLAGS-011	
+FS_HUGE_FILE_FL	inode-flags	EXT4-INODE-024	i_blocks unit flag
+FS_EXTENT_FL	inode-flags	see-area:extents	layout/feature flag owned by the extents area
+FS_VERITY_FL	inode-flags	see-area:integrity	layout/feature flag owned by the integrity area
+FS_EA_INODE_FL	inode-flags	see-area:xattr	layout/feature flag owned by the xattr area
+FS_EOFBLOCKS_FL	inode-flags	EXT4-IFLAGS-016	old kernels only
+FS_NOCOW_FL	inode-flags	EXT4-IFLAGS-019	not supported by ext4; bit undefined on ext4
+FS_DAX_FL	inode-flags	EXT4-IFLAGS-013	
+FS_INLINE_DATA_FL	inode-flags	see-area:inline	layout/feature flag owned by the inline area
+FS_PROJINHERIT_FL	inode-flags	EXT4-IFLAGS-017	
+FS_CASEFOLD_FL	inode-flags	see-area:crypt	layout/feature flag owned by the crypt area
+FS_RESERVED_FL	inode-flags	EXT4-IFLAGS-019	reserved for ext2 lib; never meaningful on disk
+EXT4_INODE_SECRM	inode-flags	EXT4-IFLAGS-006	settable, not implemented
+EXT4_INODE_UNRM	inode-flags	EXT4-IFLAGS-007	settable, not implemented
+EXT4_INODE_COMPR	inode-flags	EXT4-IFLAGS-008	settable, no compression
+EXT4_INODE_SYNC	inode-flags	EXT4-IFLAGS-001	
+EXT4_INODE_IMMUTABLE	inode-flags	EXT4-IFLAGS-002	
+EXT4_INODE_APPEND	inode-flags	EXT4-IFLAGS-003	
+EXT4_INODE_NODUMP	inode-flags	EXT4-IFLAGS-004	
+EXT4_INODE_NOATIME	inode-flags	EXT4-IFLAGS-005	
+EXT4_INODE_DIRTY	inode-flags	EXT4-IFLAGS-014	never written by Linux
+EXT4_INODE_NOCOMPR	inode-flags	EXT4-IFLAGS-014	never written by Linux
+EXT4_INODE_ENCRYPT	inode-flags	see-area:crypt	layout/feature flag owned by the crypt area
+EXT4_INODE_INDEX	inode-flags	see-area:dir	layout/feature flag owned by the dir area
+EXT4_INODE_IMAGIC	inode-flags	EXT4-IFLAGS-015	never written by ext4
+EXT4_INODE_JOURNAL_DATA	inode-flags	EXT4-IFLAGS-012	per-file data journaling
+EXT4_INODE_NOTAIL	inode-flags	EXT4-IFLAGS-009	not used by ext4
+EXT4_INODE_DIRSYNC	inode-flags	EXT4-IFLAGS-010	
+EXT4_INODE_TOPDIR	inode-flags	EXT4-IFLAGS-011	
+EXT4_INODE_HUGE_FILE	inode-flags	EXT4-INODE-024	i_blocks unit flag
+EXT4_INODE_EXTENTS	inode-flags	see-area:extents	layout/feature flag owned by the extents area
+EXT4_INODE_VERITY	inode-flags	see-area:integrity	layout/feature flag owned by the integrity area
+EXT4_INODE_EA_INODE	inode-flags	see-area:xattr	layout/feature flag owned by the xattr area
+EXT4_INODE_DAX	inode-flags	EXT4-IFLAGS-013	
+EXT4_INODE_INLINE_DATA	inode-flags	see-area:inline	layout/feature flag owned by the inline area
+EXT4_INODE_PROJINHERIT	inode-flags	EXT4-IFLAGS-017	
+EXT4_INODE_CASEFOLD	inode-flags	see-area:crypt	layout/feature flag owned by the crypt area
+EXT4_INODE_RESERVED	inode-flags	EXT4-IFLAGS-019	reserved for ext2 lib; never meaningful on disk
+ext4_inode.i_mode	struct-fields	EXT4-OWNER-010	
+ext4_inode.i_uid	struct-fields	EXT4-OWNER-001,EXT4-OWNER-002	
+ext4_inode.i_size_lo	struct-fields	EXT4-INODE-016,EXT4-INODE-017	
+ext4_inode.i_atime	struct-fields	see-area:time	field owned by that area
+ext4_inode.i_ctime	struct-fields	see-area:time	field owned by that area
+ext4_inode.i_mtime	struct-fields	see-area:time	field owned by that area
+ext4_inode.i_dtime	struct-fields	EXT4-INODE-033	
+ext4_inode.i_gid	struct-fields	EXT4-OWNER-001,EXT4-OWNER-002	
+ext4_inode.i_links_count	struct-fields	EXT4-LINKS-001,EXT4-LINKS-007	
+ext4_inode.i_blocks_lo	struct-fields	EXT4-INODE-022,EXT4-INODE-023	
+ext4_inode.i_flags	struct-fields	EXT4-IFLAGS-001	all flag cases
+ext4_inode.osd1.linux1.l_i_version	struct-fields	EXT4-INODE-028	
+ext4_inode.osd1.hurd1.h_i_translator	struct-fields	EXT4-INODE-030	
+ext4_inode.osd1.masix1.m_i_reserved1	struct-fields	not-relevant	Masix OS layout, never produced or read by Linux ext4
+ext4_inode.i_block	struct-fields	see-area:extents	i_block content is owned by extents/blockmap/inline/special/symlink areas
+ext4_inode.i_generation	struct-fields	EXT4-INODE-027	
+ext4_inode.i_file_acl_lo	struct-fields	see-area:xattr	field owned by that area
+ext4_inode.i_size_high	struct-fields	EXT4-INODE-018,EXT4-INODE-020	
+ext4_inode.i_obso_faddr	struct-fields	EXT4-INODE-032	
+ext4_inode.osd2.linux2.l_i_blocks_high	struct-fields	EXT4-INODE-023	
+ext4_inode.osd2.linux2.l_i_file_acl_high	struct-fields	see-area:xattr	field owned by that area
+ext4_inode.osd2.linux2.l_i_uid_high	struct-fields	EXT4-OWNER-002	
+ext4_inode.osd2.linux2.l_i_gid_high	struct-fields	EXT4-OWNER-002	
+ext4_inode.osd2.linux2.l_i_checksum_lo	struct-fields	see-area:integrity	field owned by that area
+ext4_inode.osd2.linux2.l_i_reserved	struct-fields	not-relevant	reserved, written as zero, no defined meaning
+ext4_inode.osd2.hurd2.h_i_reserved1	struct-fields	EXT4-INODE-031	frag/fsize overlay
+ext4_inode.osd2.hurd2.h_i_mode_high	struct-fields	EXT4-INODE-031	
+ext4_inode.osd2.hurd2.h_i_uid_high	struct-fields	EXT4-INODE-031	
+ext4_inode.osd2.hurd2.h_i_gid_high	struct-fields	EXT4-INODE-031	
+ext4_inode.osd2.hurd2.h_i_author	struct-fields	EXT4-INODE-031	
+ext4_inode.osd2.masix2.h_i_reserved1	struct-fields	not-relevant	Masix OS layout, never produced or read by Linux ext4
+ext4_inode.osd2.masix2.m_i_file_acl_high	struct-fields	not-relevant	Masix OS layout, never produced or read by Linux ext4
+ext4_inode.osd2.masix2.m_i_reserved2	struct-fields	not-relevant	Masix OS layout, never produced or read by Linux ext4
+ext4_inode.i_extra_isize	struct-fields	EXT4-INODE-002,EXT4-INODE-003,EXT4-INODE-007,EXT4-INODE-008,EXT4-INODE-009,EXT4-INODE-010,EXT4-INODE-011	
+ext4_inode.i_checksum_hi	struct-fields	see-area:integrity	field owned by that area
+ext4_inode.i_ctime_extra	struct-fields	see-area:time	field owned by that area
+ext4_inode.i_mtime_extra	struct-fields	see-area:time	field owned by that area
+ext4_inode.i_atime_extra	struct-fields	see-area:time	field owned by that area
+ext4_inode.i_crtime	struct-fields	see-area:time	field owned by that area
+ext4_inode.i_crtime_extra	struct-fields	see-area:time	field owned by that area
+ext4_inode.i_version_hi	struct-fields	EXT4-INODE-029	
+ext4_inode.i_projid	struct-fields	EXT4-OWNER-012,EXT4-OWNER-013	
+EXT4_FEATURE_RO_COMPAT_LARGE_FILE	feature-flags	EXT4-INODE-017,EXT4-INODE-021	
+EXT4_FEATURE_RO_COMPAT_HUGE_FILE	feature-flags	EXT4-INODE-023,EXT4-INODE-024,EXT4-INODE-019	
+EXT4_FEATURE_RO_COMPAT_DIR_NLINK	feature-flags	EXT4-LINKS-007,EXT4-LINKS-008,EXT4-LINKS-006	
+EXT4_FEATURE_RO_COMPAT_EXTRA_ISIZE	feature-flags	EXT4-INODE-012,EXT4-INODE-013,EXT4-INODE-014	
+EXT2_FEATURE_RO_COMPAT_LARGE_FILE	feature-flags	EXT4-INODE-017,EXT4-INODE-021	
+EXT4_FEATURE_RO_COMPAT_HUGE_FILE	feature-flags	EXT4-INODE-023,EXT4-INODE-024,EXT4-INODE-019	
+EXT4_FEATURE_RO_COMPAT_DIR_NLINK	feature-flags	EXT4-LINKS-007,EXT4-LINKS-008,EXT4-LINKS-006	
+EXT4_FEATURE_RO_COMPAT_EXTRA_ISIZE	feature-flags	EXT4-INODE-012,EXT4-INODE-013,EXT4-INODE-014	
+e2p:large_file	feature-flags	EXT4-INODE-017,EXT4-INODE-021	
+e2p:huge_file	feature-flags	EXT4-INODE-023,EXT4-INODE-024,EXT4-INODE-019	
+e2p:dir_nlink	feature-flags	EXT4-LINKS-007,EXT4-LINKS-008,EXT4-LINKS-006	
+e2p:extra_isize	feature-flags	EXT4-INODE-012,EXT4-INODE-013,EXT4-INODE-014	
+EXT4_LINK_MAX	limits	EXT4-LINKS-005,EXT4-LINKS-006	
+EXT4_MAX_BLOCK_FILE_PHYS	limits	see-area:blockmap	largest physical block of block-mapped files
+EXT4_GOOD_OLD_INODE_SIZE	limits	EXT4-INODE-001,EXT4-INODE-006	
+mount:bsddf	mount-options	not-relevant	statfs reporting only, no on-disk effect
+mount:minixdf	mount-options	not-relevant	statfs reporting only, no on-disk effect
+mount:grpid	mount-options	EXT4-OWNER-011	gid inheritance for new objects
+mount:bsdgroups	mount-options	EXT4-OWNER-011	gid inheritance for new objects
+mount:nogrpid	mount-options	EXT4-OWNER-011	gid inheritance for new objects
+mount:sysvgroups	mount-options	EXT4-OWNER-011	gid inheritance for new objects
+mount:resgid	mount-options	not-relevant	reserved-block ownership, runtime; superblock s_def_resuid/gid belong to the super area
+mount:resuid	mount-options	not-relevant	reserved-block ownership, runtime; superblock s_def_resuid/gid belong to the super area
+mount:sb	mount-options	not-relevant	selects backup superblock at mount, runtime
+mount:errors	mount-options	not-relevant	error policy, runtime (super area owns s_errors)
+mount:nouid32	mount-options	EXT4-OWNER-006	
+mount:debug	mount-options	not-relevant	debug logging, runtime
+mount:oldalloc	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:orlov	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:user_xattr	mount-options	see-area:xattr	xattr/ACL enablement is runtime; on-disk forms are in the xattr area
+mount:acl	mount-options	see-area:xattr	xattr/ACL enablement is runtime; on-disk forms are in the xattr area
+mount:norecovery	mount-options	not-relevant	runtime journal handling, see-area:journal
+mount:noload	mount-options	not-relevant	runtime journal handling, see-area:journal
+mount:bh	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:nobh	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:commit	mount-options	not-relevant	journal runtime/format behaviour, see-area:journal
+mount:min_batch_time	mount-options	not-relevant	journal runtime/format behaviour, see-area:journal
+mount:max_batch_time	mount-options	not-relevant	journal runtime/format behaviour, see-area:journal
+mount:journal_dev	mount-options	not-relevant	journal runtime/format behaviour, see-area:journal
+mount:journal_path	mount-options	not-relevant	journal runtime/format behaviour, see-area:journal
+mount:journal_checksum	mount-options	not-relevant	journal runtime/format behaviour, see-area:journal
+mount:nojournal_checksum	mount-options	not-relevant	journal runtime/format behaviour, see-area:journal
+mount:journal_async_commit	mount-options	not-relevant	journal runtime/format behaviour, see-area:journal
+mount:abort	mount-options	not-relevant	runtime journal handling, see-area:journal
+mount:data	mount-options	EXT4-IFLAGS-012	data=journal mode is runtime; the per-file on-disk form is the JOURNAL_DATA flag
+mount:data_err	mount-options	not-relevant	runtime error handling
+mount:usrjquota	mount-options	not-relevant	quota enablement, see-area:integrity
+mount:grpjquota	mount-options	not-relevant	quota enablement, see-area:integrity
+mount:jqfmt	mount-options	not-relevant	quota enablement, see-area:integrity
+mount:grpquota	mount-options	not-relevant	quota enablement, see-area:integrity
+mount:quota	mount-options	not-relevant	quota enablement, see-area:integrity
+mount:noquota	mount-options	not-relevant	quota enablement, see-area:integrity
+mount:usrquota	mount-options	not-relevant	quota enablement, see-area:integrity
+mount:prjquota	mount-options	not-relevant	quota enablement, see-area:integrity
+mount:barrier	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:barrier	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:nobarrier	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:i_version	mount-options	EXT4-INODE-028	i_version counter is now always maintained; option ignored
+mount:dax	mount-options	EXT4-IFLAGS-013	dax=inode honours the per-inode DAX flag; always/never are runtime
+mount:dax	mount-options	EXT4-IFLAGS-013	dax=inode honours the per-inode DAX flag; always/never are runtime
+mount:stripe	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:delalloc	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:nodelalloc	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:warn_on_error	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:nowarn_on_error	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:debug_want_extra_isize	mount-options	EXT4-INODE-009	overrides want_extra_isize at mount
+mount:mblk_io_submit	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:nomblk_io_submit	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:block_validity	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:noblock_validity	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:inode_readahead_blks	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:journal_ioprio	mount-options	not-relevant	journal runtime/format behaviour, see-area:journal
+mount:auto_da_alloc	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:auto_da_alloc	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:noauto_da_alloc	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:dioread_nolock	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:nodioread_nolock	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:dioread_lock	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:discard	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:nodiscard	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:init_itable	mount-options	EXT4-INODE-034,EXT4-INODE-035	controls whether the kernel zeroes unused inode tables
+mount:init_itable	mount-options	EXT4-INODE-034,EXT4-INODE-035	controls whether the kernel zeroes unused inode tables
+mount:noinit_itable	mount-options	EXT4-INODE-034,EXT4-INODE-035	controls whether the kernel zeroes unused inode tables
+mount:fc_debug_force	mount-options	see-area:journal	fast-commit debug options
+mount:fc_debug_max_replay	mount-options	see-area:journal	fast-commit debug options
+mount:max_dir_size_kb	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:test_dummy_encryption	mount-options	see-area:crypt	encryption runtime options
+mount:test_dummy_encryption	mount-options	see-area:crypt	encryption runtime options
+mount:inlinecrypt	mount-options	see-area:crypt	encryption runtime options
+mount:nombcache	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:no_mbcache	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:prefetch_block_bitmaps	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:no_prefetch_block_bitmaps	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:mb_optimize_scan	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:check	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:nocheck	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:reservation	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:noreservation	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:journal	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+defm:debug	mount-options	not-relevant	default mount flag, runtime
+defm:bsdgroups	mount-options	EXT4-OWNER-011	default grpid behaviour
+defm:user_xattr	mount-options	see-area:xattr	default mount flag
+defm:acl	mount-options	see-area:xattr	default mount flag
+defm:uid16	mount-options	EXT4-OWNER-006	
+defm:journal_data	mount-options	EXT4-IFLAGS-012	default data mode, runtime
+defm:journal_data_ordered	mount-options	not-relevant	default data mode, runtime
+defm:journal_data_writeback	mount-options	not-relevant	default data mode, runtime
+defm:nobarrier	mount-options	not-relevant	default mount flag, runtime
+defm:block_validity	mount-options	not-relevant	default mount flag, runtime
+defm:discard	mount-options	not-relevant	default mount flag, runtime
+defm:nodelalloc	mount-options	not-relevant	default mount flag, runtime
+mke2fs:-i	tool-options	EXT4-INODE-036,EXT4-INODE-037	bytes-per-inode sets the inode count
+mke2fs:-o	tool-options	EXT4-INODE-030,EXT4-INODE-031	creator OS (hurd)
+mke2fs:-r	tool-options	EXT4-INODE-006	revision 0 filesystems
+mke2fs:-I	tool-options	EXT4-INODE-001,EXT4-INODE-004,EXT4-INODE-005	inode size
+mke2fs:-N	tool-options	EXT4-INODE-036,EXT4-INODE-037	explicit inode count
+mke2fs:-E lazy_itable_init	tool-options	EXT4-INODE-035	
+mke2fs:-E assume_storage_prezeroed	tool-options	EXT4-INODE-035	skips itable zeroing
+mke2fs:-E root_owner	tool-options	EXT4-OWNER-008	
+mke2fs:-E root_perms	tool-options	EXT4-OWNER-009	
+tune2fs:-I	tool-options	EXT4-INODE-015	
+EXT4_IOC_GETVERSION	ioctls	EXT4-INODE-027	i_generation
+EXT4_IOC_GETVERSION_OLD	ioctls	EXT4-INODE-027	i_generation
+EXT4_IOC_SETVERSION	ioctls	EXT4-INODE-027	i_generation
+EXT4_IOC_SETVERSION_OLD	ioctls	EXT4-INODE-027	i_generation
+FS_IOC_SETFLAGS	ioctls	EXT4-IFLAGS-001,EXT4-IFLAGS-002,EXT4-IFLAGS-003,EXT4-IFLAGS-012	writes i_flags & EXT4_FL_USER_MODIFIABLE
+FS_IOC_FSSETXATTR	ioctls	EXT4-IFLAGS-017,EXT4-OWNER-012	xflags and projid
+FS_IOC_GETFLAGS	ioctls	EXT4-IFLAGS-001,EXT4-IFLAGS-002,EXT4-IFLAGS-003,EXT4-IFLAGS-012	reads i_flags & EXT4_FL_USER_VISIBLE
+FS_IOC_FSGETXATTR	ioctls	EXT4-IFLAGS-017,EXT4-OWNER-012	xflags and projid

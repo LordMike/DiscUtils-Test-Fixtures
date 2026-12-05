@@ -1,0 +1,5 @@
+item	action	cases_or_reason
+DX_HASH_LAST	map	EXT4-CASEFOLD-016 || alias of DX_HASH_SIPHASH (ext4.h: #define DX_HASH_LAST DX_HASH_SIPHASH); the on-disk value is siphash 6; the bound on s_def_hash_version is a failure case (retired EXT4-SUPER-026)
+EXT2_HASH_FLAG_INCOMPAT	not-relevant	bit 0 of dx_root_info.unused_flags (0x1, ext2_fs.h) is written by no kernel or e2fsprogs code (rehash.c and the kernel store unused_flags 0); only the refusal exists (namei.c dx_probe, e2fsck pass1.c), recorded as invariant EXT4-INV-HTREE-007 and retired case EXT4-HTREE-025
+EXT4_FT_MAX	not-relevant	compile-time bound 8 (ext4.h), not a stored value; the valid codes 0..7 map through the EXT4_FT_* rows; a code at or above it is the failure case (retired EXT4-DIR-020, kernel get_dtype maps it to DT_UNKNOWN)
+ext4_super_block.s_encryption_level	map	EXT4-CRYPT-001 || always 0 in written filesystems (no tool or kernel path stores another value); stored beside s_encrypt_algos with the encrypt feature; a non-zero value is refused by the kernel (invariant EXT4-INV-SUPER-048; retired EXT4-CRYPT-003)

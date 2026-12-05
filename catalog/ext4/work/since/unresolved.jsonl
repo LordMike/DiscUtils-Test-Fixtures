@@ -1,0 +1,16 @@
+{"id": "EXT4-BLOCKMAP-032", "reason": "no symbol in the source refs (refs name tests, release notes or prose only)", "tried": []}
+{"id": "EXT4-BLOCKSIZE-003", "reason": "no symbol in the source refs (refs name tests, release notes or prose only)", "tried": []}
+{"id": "EXT4-CASEFOLD-013", "reason": "no symbol in the source refs (refs name tests, release notes or prose only)", "tried": []}
+{"id": "EXT4-FASTCOMMIT-014", "reason": "no symbol in the source refs (refs name tests, release notes or prose only)", "tried": []}
+{"id": "EXT4-JOURNAL-046", "reason": "no symbol in the source refs (refs name tests, release notes or prose only)", "tried": []}
+{"id": "EXT4-JOURNAL-048", "reason": "no symbol in the source refs (refs name tests, release notes or prose only)", "tried": []}
+{"id": "EXT4-NAMES-017", "reason": "no symbol in the source refs (refs name tests, release notes or prose only)", "tried": []}
+{"id": "EXT4-OWNER-005", "reason": "no symbol in the source refs (refs name tests, release notes or prose only)", "tried": []}
+{"id": "EXT4-OWNER-010", "reason": "no candidate symbol resolved", "tried": [{"symbol": "i_mode", "repo": "linux", "why": "too common (more than 150 commits add it)"}]}
+{"id": "EXT4-RESIZE-016", "reason": "no symbol in the source refs (refs name tests, release notes or prose only)", "tried": []}
+{"id": "EXT4-RESIZE-017", "reason": "no symbol in the source refs (refs name tests, release notes or prose only)", "tried": []}
+{"id": "EXT4-RESIZE-018", "reason": "no symbol in the source refs (refs name tests, release notes or prose only)", "tried": []}
+{"id": "EXT4-SPECIALINO-006", "reason": "no symbol in the source refs (refs name tests, release notes or prose only)", "tried": []}
+{"id": "EXT4-STATE-024", "reason": "no symbol in the source refs (refs name tests, release notes or prose only)", "tried": []}
+{"id": "EXT4-VERITY-014", "reason": "no symbol in the source refs (refs name tests, release notes or prose only)", "tried": []}
+{"id": "EXT4-XATTR-027", "reason": "no symbol in the source refs (refs name tests, release notes or prose only)", "tried": []}

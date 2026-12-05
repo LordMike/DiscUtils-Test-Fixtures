@@ -1,0 +1,6 @@
+{"id": "EXT4-RESIZE-013", "source_add": {"kind": "e2fsprogs", "ref": "resize/online.c: online_resize_fs (EXT2_IOC_GROUP_ADD / EXT4_IOC_GROUP_ADD fallback loop)"}}
+{"id": "EXT4-RESIZE-018", "source_add": {"kind": "e2fsprogs", "ref": "resize/resize2fs.8.in: OPTIONS -b, -s and DESCRIPTION (64bit conversion, not concurrent with resize)"}}
+{"id": "EXT4-RESIZE-009", "source_add": {"kind": "e2fsprogs", "ref": "resize/online.c: online_resize_fs (resize_inode and reserved GDT blocks check, \"Not enough reserved gdt blocks for resizing\")"}}
+{"id": "EXT4-RESIZE-007", "source_add": {"kind": "e2fsprogs", "ref": "resize/online.c: online_resize_fs (MAX_32_NUM check, \"Kernel does not support resizing a file system this large\")"}}
+{"id": "EXT4-SUPER-061", "source_add": {"kind": "e2fsprogs", "ref": "resize/test-resize: 64bit filesystem grown from 8T to 20T and 21T with resize2fs"}}
+{"id": "EXT4-RESIZE-007", "source_add": {"kind": "e2fsprogs", "ref": "resize/test-resize: 64bit filesystem grown from 8T to 20T and 21T with resize2fs"}}

@@ -1,0 +1,152 @@
+list	kind	item	today_v1.47.4	at_v1.41.3	disposition
+enum-values	absent_at_tag	EXT2_FLAGS_FIX_EXCLUDE	s_flags (e2fsprogs only)|0x0040|Exclude bitmaps corrupted		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	EXT2_FLAGS_FIX_SNAPSHOT	s_flags (e2fsprogs only)|0x0020|Snapshot inodes corrupted		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	EXT2_FLAGS_IS_SNAPSHOT	s_flags (e2fsprogs only)|0x0010|This is a snapshot image		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	EXT2_HASH_SIPHASH	s_def_hash_version (e2fsprogs names)|6|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	EXT2_LABEL_LEN	format limits|16|		tool constant, not a stored value
+enum-values	absent_at_tag	EXT2_MAX_CLUSTER_LOG_SIZE	format limits|29|512MB		tool limit; bigalloc does not exist at the tag
+enum-values	absent_at_tag	EXT4_AES_256_CBC_KEY_SIZE	pre-fscrypt ext4 encryption context|32|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	EXT4_AES_256_CTS_KEY_SIZE	pre-fscrypt ext4 encryption context|32|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	EXT4_AES_256_GCM_KEY_SIZE	pre-fscrypt ext4 encryption context|32|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	EXT4_AES_256_XTS_KEY_SIZE	pre-fscrypt ext4 encryption context|64|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	EXT4_CRYPTO_BLOCK_SIZE	pre-fscrypt ext4 encryption context|16|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	EXT4_ENCRYPTION_MODE_AES_256_CBC	pre-fscrypt ext4 encryption context|3|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	EXT4_ENCRYPTION_MODE_AES_256_CTS	pre-fscrypt ext4 encryption context|4|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	EXT4_ENCRYPTION_MODE_AES_256_GCM	pre-fscrypt ext4 encryption context|2|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	EXT4_ENCRYPTION_MODE_AES_256_XTS	pre-fscrypt ext4 encryption context|1|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	EXT4_ENCRYPTION_MODE_INVALID	pre-fscrypt ext4 encryption context|0|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	EXT4_KEY_DESCRIPTOR_SIZE	pre-fscrypt ext4 encryption context|8|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	EXT4_MAX_KEY_SIZE	pre-fscrypt ext4 encryption context|64|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	EXT4_MAX_PASSPHRASE_SIZE	pre-fscrypt ext4 encryption context|1024|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	EXT4_MAX_SALT_SIZE	pre-fscrypt ext4 encryption context|256|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	EXT4_PBKDF2_ITERATIONS	pre-fscrypt ext4 encryption context|0xFFFF|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	JBD2_FC_BLOCK	journal block type (fast commit, e2fsprogs)|6|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	QFMT_VFS_OLD	quota format id|1|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	QFMT_VFS_V0	quota format id|2|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	QFMT_VFS_V1	quota format id|4|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	QT_BLKSIZE	quota tree|(1 << QT_BLKSIZE_BITS)|Size of block with quota		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	QT_BLKSIZE_BITS	quota tree|10|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	QT_TREEDEPTH	quota tree|4|Depth of quota tree		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	QT_TREEOFF	quota tree|1|Offset of tree in file in blocks		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	V2_VERSION_R0	quota file version|0|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+enum-values	absent_at_tag	V2_VERSION_R1	quota file version|1|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT2_FEATURE_COMPAT_EXCLUDE_BITMAP	ext4|compat|0x0100|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	changed	EXT2_FEATURE_COMPAT_LAZY_BG	ext4|compat|0x0040|#define EXT2_FEATURE_COMPAT_EXCLUDE_INODE 0x0080 not used, legacy	ext4|compat|0x0040|	comment text only (value 0x0040 equal); EXT4-FEATURES-007 covers the bit
+feature-flags	absent_at_tag	EXT4_FEATURE_COMPAT_FAST_COMMIT	ext4|compat|0x0400|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_COMPAT_ORPHAN_FILE	ext4|compat|0x1000|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_COMPAT_SPARSE_SUPER2	ext4|compat|0x0200|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_COMPAT_STABLE_INODES	ext4|compat|0x0800|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_INCOMPAT_CASEFOLD	ext4|incompat|0x20000|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_INCOMPAT_CSUM_SEED	ext4|incompat|0x2000|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_INCOMPAT_DIRDATA	ext4|incompat|0x1000|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_INCOMPAT_EA_INODE	ext4|incompat|0x0400|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_INCOMPAT_ENCRYPT	ext4|incompat|0x10000|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_INCOMPAT_INLINE_DATA	ext4|incompat|0x8000|data in inode		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_INCOMPAT_LARGEDIR	ext4|incompat|0x4000|>2GB or 3-lvl htree		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_RO_COMPAT_BIGALLOC	ext4|ro_compat|0x0200|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_RO_COMPAT_HAS_SNAPSHOT	ext4|ro_compat|0x0080|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_RO_COMPAT_METADATA_CSUM	ext4|ro_compat|0x0400|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT	ext4|ro_compat|0x10000|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_RO_COMPAT_PROJECT	ext4|ro_compat|0x2000|Project quota		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_RO_COMPAT_QUOTA	ext4|ro_compat|0x0100|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_RO_COMPAT_READONLY	ext4|ro_compat|0x1000|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_RO_COMPAT_REPLICA	ext4|ro_compat|0x0800|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_RO_COMPAT_SHARED_BLOCKS	ext4|ro_compat|0x4000|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	EXT4_FEATURE_RO_COMPAT_VERITY	ext4|ro_compat|0x8000|		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:bigalloc	ext4-name|ro_compat|EXT4_FEATURE_RO_COMPAT_BIGALLOC|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:casefold	ext4-name|incompat|EXT4_FEATURE_INCOMPAT_CASEFOLD|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:dirdata	ext4-name|incompat|EXT4_FEATURE_INCOMPAT_DIRDATA|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:ea_inode	ext4-name|incompat|EXT4_FEATURE_INCOMPAT_EA_INODE|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:encrypt	ext4-name|incompat|EXT4_FEATURE_INCOMPAT_ENCRYPT|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:fast_commit	ext4-name|compat|EXT4_FEATURE_COMPAT_FAST_COMMIT|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:fname_encoding	ext4-name|incompat|EXT4_FEATURE_INCOMPAT_CASEFOLD|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:inline_data	ext4-name|incompat|EXT4_FEATURE_INCOMPAT_INLINE_DATA|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:journal_64bit	ext4-name|incompat|JBD2_FEATURE_INCOMPAT_64BIT|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	changed	e2p:journal_async_commit	ext4-name|incompat|JBD2_FEATURE_INCOMPAT_ASYNC_COMMIT|mke2fs/tune2fs feature name	ext4-name|incompat|JFS_FEATURE_INCOMPAT_ASYNC_COMMIT|mke2fs/tune2fs feature name	name constant JFS_ renamed JBD2_; same bit; no on-disk change
+feature-flags	changed	e2p:journal_checksum	ext4-name|compat|JBD2_FEATURE_COMPAT_CHECKSUM|mke2fs/tune2fs feature name	ext4-name|compat|JFS_FEATURE_COMPAT_CHECKSUM|mke2fs/tune2fs feature name	name constant JFS_ renamed JBD2_; same bit; no on-disk change
+feature-flags	absent_at_tag	e2p:journal_checksum_v2	ext4-name|incompat|JBD2_FEATURE_INCOMPAT_CSUM_V2|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:journal_checksum_v3	ext4-name|incompat|JBD2_FEATURE_INCOMPAT_CSUM_V3|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	changed	e2p:journal_incompat_revoke	ext4-name|incompat|JBD2_FEATURE_INCOMPAT_REVOKE|mke2fs/tune2fs feature name	ext4-name|incompat|JFS_FEATURE_INCOMPAT_REVOKE|mke2fs/tune2fs feature name	name constant JFS_ renamed JBD2_; same bit; no on-disk change
+feature-flags	absent_at_tag	e2p:large_dir	ext4-name|incompat|EXT4_FEATURE_INCOMPAT_LARGEDIR|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:metadata_csum	ext4-name|ro_compat|EXT4_FEATURE_RO_COMPAT_METADATA_CSUM|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:metadata_csum_seed	ext4-name|incompat|EXT4_FEATURE_INCOMPAT_CSUM_SEED|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:mmp	ext4-name|incompat|EXT4_FEATURE_INCOMPAT_MMP|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:orphan_file	ext4-name|compat|EXT4_FEATURE_COMPAT_ORPHAN_FILE|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:orphan_present	ext4-name|ro_compat|EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:project	ext4-name|ro_compat|EXT4_FEATURE_RO_COMPAT_PROJECT|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:quota	ext4-name|ro_compat|EXT4_FEATURE_RO_COMPAT_QUOTA|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:read-only	ext4-name|ro_compat|EXT4_FEATURE_RO_COMPAT_READONLY|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:replica	ext4-name|ro_compat|EXT4_FEATURE_RO_COMPAT_REPLICA|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:shared_blocks	ext4-name|ro_compat|EXT4_FEATURE_RO_COMPAT_SHARED_BLOCKS|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:snapshot_bitmap	ext4-name|compat|EXT2_FEATURE_COMPAT_EXCLUDE_BITMAP|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:sparse_super2	ext4-name|compat|EXT4_FEATURE_COMPAT_SPARSE_SUPER2|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:stable_inodes	ext4-name|compat|EXT4_FEATURE_COMPAT_STABLE_INODES|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+feature-flags	absent_at_tag	e2p:verity	ext4-name|ro_compat|EXT4_FEATURE_RO_COMPAT_VERITY|mke2fs/tune2fs feature name		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+inode-flags	only_at_tag	EXT2_ECOMPR_FL		0x00000800|Compression error|literal	bit 0x800 is named Compression error at the tag and EXT4_ENCRYPT_FL today; no release writes it (only lib/e2p/pf.c lists it); already in ledger-candidates as never used; no case
+inode-flags	absent_at_tag	EXT4_CASEFOLD_FL	0x40000000|Casefolded file|literal		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+inode-flags	absent_at_tag	EXT4_EA_INODE_FL	0x00200000|Inode used for large EA|literal		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+inode-flags	absent_at_tag	EXT4_ENCRYPT_FL	0x00000800|encrypted inode|literal		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+inode-flags	absent_at_tag	EXT4_ENC_STRICT_MODE_FL	(1 << 0)|Reject invalid sequences|literal		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+inode-flags	absent_at_tag	EXT4_INLINE_DATA_FL	0x10000000|Inode has inline data|literal		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+inode-flags	absent_at_tag	EXT4_PROJINHERIT_FL	0x20000000|Create with parents projid|literal		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+inode-flags	absent_at_tag	EXT4_SNAPFILE_DELETED_FL	0x04000000|Snapshot is being deleted|literal		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+inode-flags	absent_at_tag	EXT4_SNAPFILE_FL	0x01000000|Inode is a snapshot|literal		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+inode-flags	absent_at_tag	EXT4_SNAPFILE_SHRUNK_FL	0x08000000|Snapshot shrink has completed|literal		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+inode-flags	absent_at_tag	EXT4_VERITY_FL	0x00100000|Verity protected inode|literal		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+inode-flags	absent_at_tag	FS_DAX_FL	0x02000000|Inode is DAX|literal		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+inode-flags	absent_at_tag	FS_NOCOW_FL	0x00800000|Do not cow file|literal		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+mount-options	absent_at_tag	defm:block_validity	s_default_mount_opts|flag|EXT4_DEFM_BLOCK_VALIDITY		EXT4_DEFM bit named in libe2p after the tag; the kernel-defined bit is covered by EXT4-SUPER-030; no older form
+mount-options	absent_at_tag	defm:discard	s_default_mount_opts|flag|EXT4_DEFM_DISCARD		EXT4_DEFM bit named in libe2p after the tag; the kernel-defined bit is covered by EXT4-SUPER-030; no older form
+mount-options	absent_at_tag	defm:nobarrier	s_default_mount_opts|flag|EXT4_DEFM_NOBARRIER		EXT4_DEFM bit named in libe2p after the tag; the kernel-defined bit is covered by EXT4-SUPER-030; no older form
+mount-options	absent_at_tag	defm:nodelalloc	s_default_mount_opts|flag|EXT4_DEFM_NODELALLOC		EXT4_DEFM bit named in libe2p after the tag; the kernel-defined bit is covered by EXT4-SUPER-030; no older form
+special-inodes	only_at_tag	EXT2_ACL_DATA_INO		4|ACL inode	name of reserved inode 4 at the tag (quota inode today); never written; EXT4-SPECIALINO-009 covers reserved inode 4
+special-inodes	only_at_tag	EXT2_ACL_IDX_INO		3|ACL inode	name of reserved inode 3 at the tag (quota inode today); never written; EXT4-SPECIALINO-009 covers reserved inode 3
+special-inodes	absent_at_tag	EXT2_EXCLUDE_INO	9|The "exclude" inode, for snapshots		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+special-inodes	absent_at_tag	EXT4_GRP_QUOTA_INO	4|Group quota inode		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+special-inodes	absent_at_tag	EXT4_REPLICA_INO	10|Used by non-upstream feature		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+special-inodes	absent_at_tag	EXT4_USR_QUOTA_INO	3|User quota inode		introduced after v1.41.3 (plain since, not a change of an existing form); no older form
+tool-options	absent_at_tag	mke2fs:-C	mke2fs|getopt|arg		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-D	mke2fs|getopt|flag		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E android_sparse	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E assume_storage_prezeroed	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E desc-size	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E desc_size	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E discard	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E encoding	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E encoding_flags	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E hash_seed	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E lazy_journal_init	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E mmp_update_interval	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E no_copy_xattrs	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E nodiscard	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E num_backup_sb	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E offset	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E orphan_file_size	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E packed_meta_blocks	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E quotatype	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E revision	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E root_owner	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E root_perms	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-E root_selinux	mke2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-K	mke2fs|getopt|flag		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-U	mke2fs|getopt|arg		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-d	mke2fs|getopt|arg		tool option added after the tag; no older form
+tool-options	absent_at_tag	mke2fs:-e	mke2fs|getopt|arg		tool option added after the tag; no older form
+tool-options	only_at_tag	mke2fs:-f		mke2fs|getopt|arg	option present only at the tag; sets s_log_frag_size but misc/mke2fs.c:1611 overwrites it with s_log_block_size, so the bytes written equal today's; no case
+tool-options	absent_at_tag	mke2fs:-z	mke2fs|getopt|arg		tool option added after the tag; no older form
+tool-options	absent_at_tag	tune2fs:-E clear-mmp	tune2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	tune2fs:-E clear_mmp	tune2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	tune2fs:-E encoding	tune2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	tune2fs:-E encoding_flags	tune2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	tune2fs:-E force_fsck	tune2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	tune2fs:-E mmp_update_interval	tune2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	tune2fs:-E mount_opts	tune2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	tune2fs:-E orphan_file_size	tune2fs|extended|		tool option added after the tag; no older form
+tool-options	absent_at_tag	tune2fs:-Q	tune2fs|getopt|arg		tool option added after the tag; no older form
+tool-options	absent_at_tag	tune2fs:-Q ^grp	tune2fs|quota|		tool option added after the tag; no older form
+tool-options	absent_at_tag	tune2fs:-Q ^prj	tune2fs|quota|		tool option added after the tag; no older form
+tool-options	absent_at_tag	tune2fs:-Q ^usr	tune2fs|quota|		tool option added after the tag; no older form
+tool-options	absent_at_tag	tune2fs:-Q grp	tune2fs|quota|		tool option added after the tag; no older form
+tool-options	absent_at_tag	tune2fs:-Q prj	tune2fs|quota|		tool option added after the tag; no older form
+tool-options	absent_at_tag	tune2fs:-Q usr	tune2fs|quota|		tool option added after the tag; no older form
+tool-options	absent_at_tag	tune2fs:-z	tune2fs|getopt|arg		tool option added after the tag; no older form

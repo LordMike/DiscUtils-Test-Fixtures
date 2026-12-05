@@ -1,0 +1,74 @@
+problem-codes	PR_0_DIRHASH_HINT	EXT4-INV-HTREE-021
+problem-codes	PR_1_HTREE_SET	EXT4-INV-HTREE-002
+problem-codes	PR_1_HTREE_NODIR	EXT4-INV-HTREE-001
+problem-codes	PR_1_HTREE_BADROOT	EXT4-INV-HTREE-003,EXT4-INV-HTREE-004
+problem-codes	PR_1_HTREE_HASHV	EXT4-INV-HTREE-005
+problem-codes	PR_1_HTREE_INCOMPAT	EXT4-INV-HTREE-007
+problem-codes	PR_1_HTREE_DEPTH	EXT4-INV-HTREE-008
+problem-codes	PR_1_CASEFOLD_NONDIR	EXT4-INV-HTREE-022
+problem-codes	PR_1_CASEFOLD_FEATURE	EXT4-INV-HTREE-023
+problem-codes	PR_1_ALLOCATE_CASEFOLDED_DIRLIST	set-aside: memory-allocation failure while building a list; not a format rule
+problem-codes	PR_1_HTREE_NEEDS_SIPHASH	EXT4-INV-HTREE-006
+problem-codes	PR_1_HTREE_CANNOT_SIPHASH	EXT4-INV-HTREE-006
+problem-codes	PR_2_HTREE_NOTREF	EXT4-INV-HTREE-013
+problem-codes	PR_2_HTREE_DUPREF	EXT4-INV-HTREE-013,EXT4-INV-HTREE-017
+problem-codes	PR_2_HTREE_MIN_HASH	EXT4-INV-HTREE-014
+problem-codes	PR_2_HTREE_MAX_HASH	EXT4-INV-HTREE-014
+problem-codes	PR_2_HTREE_CLEAR	set-aside: summary prompt asked after the pass-2 htree problem codes (it carries no condition of its own)
+problem-codes	PR_2_HTREE_BADBLK	EXT4-INV-HTREE-011
+problem-codes	PR_2_HTREE_BAD_ROOT	EXT4-INV-HTREE-004,EXT4-INV-HTREE-008,EXT4-INV-HTREE-018
+problem-codes	PR_2_HTREE_BAD_LIMIT	EXT4-INV-HTREE-009
+problem-codes	PR_2_HTREE_BAD_COUNT	EXT4-INV-HTREE-010
+problem-codes	PR_2_HTREE_HASH_ORDER	EXT4-INV-HTREE-012
+problem-codes	PR_2_HTREE_BAD_DEPTH	EXT4-INV-HTREE-015,EXT4-INV-HTREE-016
+problem-codes	PR_2_UNEXPECTED_HTREE_BLOCK	set-aside: consistency check between pass 1's block count for the directory and pass 2's block list; the on-disk rule behind it is EXT4-INV-HTREE-011
+problem-codes	PR_2_HTREE_ROOT_CSUM_INVALID	EXT4-INV-HTREE-019
+problem-codes	PR_2_HTREE_NODE_CSUM_INVALID	EXT4-INV-HTREE-019
+problem-codes	PR_2_LEAF_NODE_ONLY_CSUM_INVALID	EXT4-INV-HTREE-020
+problem-codes	PR_2_BAD_ENCODED_NAME	EXT4-INV-HTREE-024
+problem-codes	PR_3A_PASS_HEADER	set-aside: pass header message
+problem-codes	PR_3A_OPTIMIZE_ITER	set-aside: internal iterator allocation failure, not a format rule
+problem-codes	PR_3A_OPTIMIZE_DIR_ERR	set-aside: error from the rebuild itself (I/O or memory), not a format rule
+problem-codes	PR_3A_OPTIMIZE_DIR_HEADER	set-aside: progress message
+problem-codes	PR_3A_OPTIMIZE_DIR	set-aside: progress message listing a directory being rebuilt
+problem-codes	PR_3A_OPTIMIZE_DIR_END	set-aside: progress message end of line
+kernel-checks	fs/ext4/hash.c:__ext4fs_dirhash:290	set-aside: encrypted casefolded directory opened without its key; a missing key is not corruption
+kernel-checks	fs/ext4/hash.c:__ext4fs_dirhash:301	EXT4-INV-HTREE-005
+kernel-checks	fs/ext4/namei.c:ext4_dx_csum_verify:470	EXT4-INV-HTREE-018,EXT4-INV-HTREE-019
+kernel-checks	fs/ext4/namei.c:ext4_dx_csum_set:499	EXT4-INV-HTREE-018,EXT4-INV-HTREE-019
+kernel-checks	fs/ext4/namei.c:dx_probe:800	EXT4-INV-HTREE-005
+kernel-checks	fs/ext4/namei.c:dx_probe:806	EXT4-INV-HTREE-006
+kernel-checks	fs/ext4/namei.c:dx_probe:812	EXT4-INV-HTREE-006
+kernel-checks	fs/ext4/namei.c:dx_probe:836	EXT4-INV-HTREE-007
+kernel-checks	fs/ext4/namei.c:dx_probe:843	EXT4-INV-HTREE-008
+kernel-checks	fs/ext4/namei.c:dx_probe:848	EXT4-INV-HTREE-008
+kernel-checks	fs/ext4/namei.c:dx_probe:859	EXT4-INV-HTREE-009
+kernel-checks	fs/ext4/namei.c:dx_probe:871	EXT4-INV-HTREE-010
+kernel-checks	fs/ext4/namei.c:dx_probe:900	EXT4-INV-HTREE-017
+kernel-checks	fs/ext4/namei.c:dx_probe:920	EXT4-INV-HTREE-009
+kernel-checks	fs/ext4/namei.c:dx_probe:933	EXT4-INV-HTREE-005,EXT4-INV-HTREE-006,EXT4-INV-HTREE-007,EXT4-INV-HTREE-008,EXT4-INV-HTREE-009,EXT4-INV-HTREE-010,EXT4-INV-HTREE-017
+kernel-checks	fs/ext4/namei.c:dx_make_map:1297	set-aside: write-path split of a leaf; the check is ext4_check_dir_entry, a rule of the DIR area
+kernel-checks	fs/ext4/namei.c:ext4_dx_find_entry:1746	set-aside: reports an I/O error reading an index block, not a format rule
+kernel-checks	fs/ext4/namei.c:do_split:1979	set-aside: write-path guard (WARN_ON_ONCE) for a split point of 0 while splitting a leaf; no on-disk rule
+kernel-checks	fs/ext4/namei.c:do_split:1982	set-aside: write-path guard (WARN_ON_ONCE) for a split point of 0 while splitting a leaf; no on-disk rule
+kernel-checks	fs/ext4/namei.c:ext4_check_dx_root:2202	EXT4-INV-HTREE-018
+kernel-checks	fs/ext4/namei.c:make_indexed_dir:2245	EXT4-INV-HTREE-018
+kernel-checks	fs/ext4/namei.c:make_indexed_dir:2272	set-aside: write-path conversion of a one-block directory; the check is ext4_check_dir_entry, a rule of the DIR area
+kernel-checks	fs/ext4/namei.c:ext4_dx_add_entry:2535	set-aside: capacity limit on adding an entry (-ENOSPC when the index is at its maximum depth), not corruption; the depth rule is EXT4-INV-HTREE-008
+kernel-checks	fs/ext4/namei.c:ext4_dx_add_entry:2539	set-aside: capacity limit on adding an entry (-ENOSPC when the index is at its maximum depth), not corruption; the depth rule is EXT4-INV-HTREE-008
+kernel-validators	fs/ext4/namei.c:ext4_dx_csum_verify	EXT4-INV-HTREE-019
+kernel-validators	fs/ext4/namei.c:ext4_check_dx_root	EXT4-INV-HTREE-018
+checksums	htree_tail	EXT4-INV-HTREE-019
+tests	tests/f_badjour_indblks	EXT4-INV-HTREE-021
+tests	tests/f_extent_htree	set-aside: valid indexed directory under an extent-conversion test; no rule is broken
+tests	tests/f_h_badnode	EXT4-INV-HTREE-013,EXT4-INV-HTREE-014,EXT4-INV-HTREE-015,EXT4-INV-HTREE-016
+tests	tests/f_h_badroot	EXT4-INV-HTREE-003,EXT4-INV-HTREE-004,EXT4-INV-HTREE-005,EXT4-INV-HTREE-007,EXT4-INV-HTREE-008,EXT4-INV-HTREE-009,EXT4-INV-HTREE-010,EXT4-INV-HTREE-012,EXT4-INV-HTREE-014
+tests	tests/f_h_normal	set-aside: valid signed-hash htree directory; no rule is broken
+tests	tests/f_h_unsigned	set-aside: valid unsigned-hash htree directory; no rule is broken
+tests	tests/f_htree_bad_csum	EXT4-INV-HTREE-019
+tests	tests/f_htree_leaf_csum	EXT4-INV-HTREE-020
+tests	tests/f_large_dir	set-aside: builds a three-level htree and runs the rebuild; no rule is broken
+tests	tests/f_large_dir_csum	set-aside: builds a three-level htree with metadata_csum and runs the rebuild; no rule is broken
+tests	tests/f_preen_htree_csum	EXT4-INV-HTREE-019
+tests	tests/f_rehash_dir	set-aside: directory rebuild test on valid directories; no rule is broken
+tests	tests/f_unsorted_EAs	EXT4-INV-HTREE-021

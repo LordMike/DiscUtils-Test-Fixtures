@@ -1,0 +1,15 @@
+item	change
+dx_root.info.hash_version	renamed:dx_root.hash_version
+dx_root.info.indirect_levels	renamed:dx_root.indirect_levels
+dx_root.info.info_length	renamed:dx_root.info_length
+dx_root.info.reserved_zero	renamed:dx_root.reserved_zero
+dx_root.info.unused_flags	renamed:dx_root.unused_flags
+v1_disk_dqblk.dqb_bhardlimit	added
+v1_disk_dqblk.dqb_bsoftlimit	added
+v1_disk_dqblk.dqb_btime	added
+v1_disk_dqblk.dqb_curblocks	added
+v1_disk_dqblk.dqb_curinodes	added
+v1_disk_dqblk.dqb_ihardlimit	added
+v1_disk_dqblk.dqb_isoftlimit	added
+v1_disk_dqblk.dqb_itime	added
+fsverity_descriptor.__reserved_0x04	removed

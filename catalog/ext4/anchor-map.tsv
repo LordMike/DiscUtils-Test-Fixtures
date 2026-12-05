@@ -1,0 +1,1198 @@
+item	list	cases	reason
+EXT4_VALID_FS	enum-values	EXT4-STATE-001,EXT4-STATE-002,EXT4-STATE-003,EXT4-STATE-004	
+EXT4_ERROR_FS	enum-values	EXT4-STATE-005,EXT4-STATE-008,EXT4-STATE-009,EXT4-STATE-012	
+EXT4_ORPHAN_FS	enum-values	not-relevant	in-memory mask: set in s_mount_state only while ext4_orphan_cleanup runs and cleared before s_state is written from s_mount_state (super.c 5734-5736, 1340); never on disk
+EXT4_FC_REPLAY	enum-values	EXT4-STATE-013,EXT4-STATE-028	in-memory during fast-commit replay; stripped on load
+EXT4_ERRORS_CONTINUE	enum-values	EXT4-STATE-005,EXT4-SUPER-015	policy field; error cases record its effect
+EXT4_ERRORS_RO	enum-values	EXT4-STATE-009,EXT4-STATE-027,EXT4-SUPER-016	
+EXT4_ERRORS_PANIC	enum-values	EXT4-SUPER-017	
+EXT4_ERRORS_DEFAULT	enum-values	EXT4-SUPER-015	alias for continue
+EXT4_OS_LINUX	enum-values	EXT4-SUPER-009	
+EXT4_OS_HURD	enum-values	EXT4-SUPER-010	
+EXT4_OS_MASIX	enum-values	EXT4-SUPER-011	
+EXT4_OS_FREEBSD	enum-values	EXT4-SUPER-011	
+EXT4_OS_LITES	enum-values	EXT4-SUPER-011	
+EXT4_GOOD_OLD_REV	enum-values	EXT4-SUPER-003,EXT4-SUPER-004	
+EXT4_DYNAMIC_REV	enum-values	EXT4-SUPER-002	
+EXT4_DEFM_DEBUG	enum-values	EXT4-SUPER-030	
+EXT4_DEFM_BSDGROUPS	enum-values	EXT4-SUPER-030	
+EXT4_DEFM_XATTR_USER	enum-values	EXT4-SUPER-027	
+EXT4_DEFM_ACL	enum-values	EXT4-SUPER-027	
+EXT4_DEFM_UID16	enum-values	EXT4-SUPER-030	
+EXT4_DEFM_JMODE	enum-values	EXT4-SUPER-029	
+EXT4_DEFM_JMODE_DATA	enum-values	EXT4-SUPER-029	
+EXT4_DEFM_JMODE_ORDERED	enum-values	EXT4-SUPER-029	
+EXT4_DEFM_JMODE_WBACK	enum-values	EXT4-SUPER-029	
+EXT4_DEFM_NOBARRIER	enum-values	EXT4-SUPER-081	
+EXT4_DEFM_BLOCK_VALIDITY	enum-values	EXT4-SUPER-081	
+EXT4_DEFM_DISCARD	enum-values	EXT4-SUPER-081	
+EXT4_DEFM_NODELALLOC	enum-values	EXT4-SUPER-081	
+EXT2_FLAGS_SIGNED_HASH	enum-values	EXT4-SUPER-019,EXT4-SUPER-021,EXT4-SUPER-022	
+EXT2_FLAGS_UNSIGNED_HASH	enum-values	EXT4-SUPER-020,EXT4-SUPER-021,EXT4-SUPER-022	
+EXT2_FLAGS_TEST_FILESYS	enum-values	EXT4-SUPER-023	
+DX_HASH_LEGACY	enum-values	EXT4-HTREE-007	
+DX_HASH_HALF_MD4	enum-values	EXT4-HTREE-006,EXT4-HTREE-009,EXT4-HTREE-031	
+DX_HASH_TEA	enum-values	EXT4-HTREE-008,EXT4-HTREE-009,EXT4-HTREE-032	
+DX_HASH_LEGACY_UNSIGNED	enum-values	EXT4-SUPER-020	never stored on disk: dx_probe accepts only 0,1,2,6 in dx_root_info.hash_version; the unsigned variants exist in memory (stored version + 3 when s_flags has UNSIGNED_HASH). Case HTREE-011 covers the s_flags effect
+DX_HASH_HALF_MD4_UNSIGNED	enum-values	EXT4-SUPER-020	never stored on disk: dx_probe accepts only 0,1,2,6 in dx_root_info.hash_version; the unsigned variants exist in memory (stored version + 3 when s_flags has UNSIGNED_HASH). Case HTREE-011 covers the s_flags effect
+DX_HASH_TEA_UNSIGNED	enum-values	EXT4-SUPER-020	never stored on disk: dx_probe accepts only 0,1,2,6 in dx_root_info.hash_version; the unsigned variants exist in memory (stored version + 3 when s_flags has UNSIGNED_HASH). Case HTREE-011 covers the s_flags effect
+DX_HASH_SIPHASH	enum-values	EXT4-CASEFOLD-016,EXT4-SUPER-026	only written for encrypted+casefolded directories; invalid as s_def_hash_version; per-directory use is the htree area's
+DX_HASH_LAST	enum-values	EXT4-CASEFOLD-016	alias of DX_HASH_SIPHASH (ext4.h: #define DX_HASH_LAST DX_HASH_SIPHASH); the on-disk value is siphash 6; the bound on s_def_hash_version is a failure case (retired EXT4-SUPER-026)
+EXT4_ENC_UTF8_12_1	enum-values	EXT4-CASEFOLD-001,EXT4-CASEFOLD-014	
+EXT4_CRC32C_CHKSUM	enum-values	EXT4-CSUM-004,EXT4-CSUM-021	
+EXT4_BG_INODE_UNINIT	enum-values	EXT4-BITMAPS-007,EXT4-BITMAPS-009,EXT4-RESIZE-010	
+EXT4_BG_BLOCK_UNINIT	enum-values	EXT4-BITMAPS-006,EXT4-BITMAPS-010,EXT4-BITMAPS-011,EXT4-RESIZE-010	
+EXT4_BG_INODE_ZEROED	enum-values	EXT4-BITMAPS-008,EXT4-RESIZE-010	
+EXT4_MMP_MAGIC	enum-values	EXT4-MMP-001,EXT4-MMP-010	
+EXT4_MMP_SEQ_CLEAN	enum-values	EXT4-MMP-001	
+EXT4_MMP_SEQ_FSCK	enum-values	EXT4-MMP-003	
+EXT4_MMP_SEQ_MAX	enum-values	EXT4-MMP-002,EXT4-MMP-004	
+EXT4_MMP_CHECK_MULT	enum-values	EXT4-MMP-006	kernel wait/check interval is a multiple of the update interval; no separate on-disk form
+EXT4_MMP_MIN_CHECK_INTERVAL	enum-values	EXT4-MMP-007	
+EXT4_MMP_MAX_CHECK_INTERVAL	enum-values	EXT4-MMP-008	
+EXT4_ERR_UNKNOWN	enum-values	EXT4-STATE-007	
+EXT4_ERR_EIO	enum-values	EXT4-STATE-007	
+EXT4_ERR_ENOMEM	enum-values	EXT4-STATE-007	
+EXT4_ERR_EFSBADCRC	enum-values	EXT4-CSUM-022,EXT4-STATE-007	recorded in s_last_error_errcode after a checksum failure; state area owns the field
+EXT4_ERR_EFSCORRUPTED	enum-values	EXT4-STATE-007	
+EXT4_ERR_ENOSPC	enum-values	EXT4-STATE-007	
+EXT4_ERR_ENOKEY	enum-values	EXT4-STATE-007	
+EXT4_ERR_EROFS	enum-values	EXT4-STATE-007	
+EXT4_ERR_EFBIG	enum-values	EXT4-STATE-007	
+EXT4_ERR_EEXIST	enum-values	EXT4-STATE-007	
+EXT4_ERR_ERANGE	enum-values	EXT4-STATE-007	
+EXT4_ERR_EOVERFLOW	enum-values	EXT4-STATE-007	
+EXT4_ERR_EBUSY	enum-values	EXT4-STATE-007	
+EXT4_ERR_ENOTDIR	enum-values	EXT4-STATE-007	
+EXT4_ERR_ENOTEMPTY	enum-values	EXT4-STATE-007	
+EXT4_ERR_ESHUTDOWN	enum-values	EXT4-STATE-007,EXT4-STATE-015	
+EXT4_ERR_EFAULT	enum-values	EXT4-STATE-007	
+EXT4_ORPHAN_BLOCK_MAGIC	enum-values	EXT4-ORPHAN-008,EXT4-ORPHAN-009,EXT4-ORPHAN-020	
+EXT4_FT_DIR_CSUM	enum-values	EXT4-DIR-006,EXT4-DIR-019	dir area owns the structure
+EXT4_EXT_MAGIC	enum-values	EXT4-EXTENTS-001	
+EXT_INIT_MAX_LEN	enum-values	EXT4-EXTENTS-011,EXT4-EXTENTS-023	
+EXT_UNWRITTEN_MAX_LEN	enum-values	EXT4-EXTENTS-012	
+EXT4_XATTR_MAGIC	enum-values	EXT4-XATTR-001,EXT4-XATTR-002,EXT4-XATTR-028	
+EXT4_XATTR_REFCOUNT_MAX	enum-values	EXT4-XATTR-007	
+EXT4_XATTR_INDEX_USER	enum-values	EXT4-XATTR-012,EXT4-XATTR-030	
+EXT4_XATTR_INDEX_POSIX_ACL_ACCESS	enum-values	EXT4-ACL-001	
+EXT4_XATTR_INDEX_POSIX_ACL_DEFAULT	enum-values	EXT4-ACL-002,EXT4-ACL-008	
+EXT4_XATTR_INDEX_TRUSTED	enum-values	EXT4-XATTR-012	
+EXT4_XATTR_INDEX_LUSTRE	enum-values	EXT4-XATTR-014	
+EXT4_XATTR_INDEX_SECURITY	enum-values	EXT4-XATTR-012	
+EXT4_XATTR_INDEX_SYSTEM	enum-values	EXT4-INLINE-033	same item as above
+EXT4_XATTR_INDEX_RICHACL	enum-values	EXT4-XATTR-014	
+EXT4_XATTR_INDEX_ENCRYPTION	enum-values	EXT4-CRYPT-004,EXT4-CRYPT-027	
+EXT4_XATTR_INDEX_HURD	enum-values	EXT4-XATTR-015	
+EXT4_XATTR_PAD_BITS	enum-values	EXT4-XATTR-020	
+EXT4_XATTR_PAD	enum-values	EXT4-XATTR-020	
+EXT4_XATTR_ROUND	enum-values	EXT4-XATTR-020	
+EXT4_XATTR_SIZE_MAX	enum-values	EXT4-EAINODE-007,EXT4-EAINODE-008	
+EXT4_XATTR_NAME_ENCRYPTION_CONTEXT	enum-values	EXT4-CRYPT-004,EXT4-CRYPT-027	
+EXT4_FC_TAG_ADD_RANGE	enum-values	EXT4-FASTCOMMIT-015,EXT4-FASTCOMMIT-016	
+EXT4_FC_TAG_DEL_RANGE	enum-values	EXT4-FASTCOMMIT-017	
+EXT4_FC_TAG_CREAT	enum-values	EXT4-FASTCOMMIT-010,EXT4-FASTCOMMIT-011,EXT4-FASTCOMMIT-019	
+EXT4_FC_TAG_LINK	enum-values	EXT4-FASTCOMMIT-012,EXT4-FASTCOMMIT-014	
+EXT4_FC_TAG_UNLINK	enum-values	EXT4-FASTCOMMIT-013,EXT4-FASTCOMMIT-014	
+EXT4_FC_TAG_INODE	enum-values	EXT4-FASTCOMMIT-018,EXT4-FASTCOMMIT-030	
+EXT4_FC_TAG_PAD	enum-values	EXT4-FASTCOMMIT-009	
+EXT4_FC_TAG_TAIL	enum-values	EXT4-FASTCOMMIT-007	
+EXT4_FC_TAG_HEAD	enum-values	EXT4-FASTCOMMIT-006	
+EXT4_FC_TAG_BASE_LEN	enum-values	EXT4-FASTCOMMIT-006,EXT4-FASTCOMMIT-007,EXT4-FASTCOMMIT-009	
+JBD2_MAGIC_NUMBER	enum-values	EXT4-JOURNAL-023,EXT4-JOURNAL-025,EXT4-JOURNAL-041	
+JBD2_DESCRIPTOR_BLOCK	enum-values	EXT4-JOURNAL-023	
+JBD2_COMMIT_BLOCK	enum-values	EXT4-JOURNAL-023	
+JBD2_REVOKE_BLOCK	enum-values	EXT4-JOURNAL-028,EXT4-JOURNAL-029	
+JBD2_CRC32_CHKSUM	enum-values	EXT4-JOURNAL-032	
+JBD2_MD5_CHKSUM	enum-values	not-relevant	defined in the format but never written or verified by jbd2 (v1 commit checksum is CRC32 only, v2/v3 CRC32C only)
+JBD2_SHA1_CHKSUM	enum-values	not-relevant	defined in the format but never written or verified by jbd2 (v1 commit checksum is CRC32 only, v2/v3 CRC32C only)
+JBD2_CRC32C_CHKSUM	enum-values	EXT4-JOURNAL-033,EXT4-JOURNAL-034	
+JBD2_CRC32_CHKSUM_SIZE	enum-values	EXT4-JOURNAL-032	
+JBD2_FLAG_ESCAPE	enum-values	EXT4-JOURNAL-025	
+JBD2_FLAG_SAME_UUID	enum-values	EXT4-JOURNAL-024	
+JBD2_FLAG_DELETED	enum-values	not-relevant	marked '(Not used?)' in journal.rst; no writer in fs/jbd2, e2fsprogs or debugfs, recovery ignores it
+JBD2_FLAG_LAST_TAG	enum-values	EXT4-JOURNAL-026	
+JBD2_SUPERBLOCK_V1	enum-values	EXT4-JOURNAL-014	
+JBD2_SUPERBLOCK_V2	enum-values	EXT4-JOURNAL-013	
+JBD2_MIN_JOURNAL_BLOCKS	enum-values	EXT4-JOURNAL-018	
+JBD2_DEFAULT_FAST_COMMIT_BLOCKS	enum-values	EXT4-FASTCOMMIT-002	
+EXT4_DFL_MAX_MNT_COUNT	enum-values	EXT4-SUPER-042	
+EXT4_DFL_CHECKINTERVAL	enum-values	EXT4-SUPER-043	
+EXT4_DEF_RESUID	enum-values	EXT4-SUPER-064	
+EXT4_DEF_RESGID	enum-values	EXT4-SUPER-064	
+EXT4_DEF_PROJID	enum-values	EXT4-PROJECT-001	default 0: an inode without a project id reads as project 0
+EXT4_NDIR_BLOCKS	enum-values	EXT4-BLOCKMAP-001	
+EXT4_IND_BLOCK	enum-values	EXT4-BLOCKMAP-002	
+EXT4_DIND_BLOCK	enum-values	EXT4-BLOCKMAP-003	
+EXT4_TIND_BLOCK	enum-values	EXT4-BLOCKMAP-004	
+EXT4_DIR_PAD	enum-values	EXT4-DIR-004	
+EXT4_ACL_VERSION	enum-values	EXT4-ACL-001	
+DELTA	enum-values	EXT4-HTREE-008	TEA hash constant
+K1	enum-values	EXT4-HTREE-006	half_md4 round constant
+K2	enum-values	EXT4-HTREE-006	half_md4 round constant
+K3	enum-values	EXT4-HTREE-006	half_md4 round constant
+EXT4_INLINE_DOTDOT_OFFSET	enum-values	EXT4-INLINE-019,EXT4-INLINE-020	
+EXT4_INLINE_DOTDOT_SIZE	enum-values	EXT4-INLINE-019,EXT4-INLINE-020	
+EXT4_MAX_ORPHAN_FILE_BLOCKS	enum-values	EXT4-ORPHAN-011	
+NAME_HASH_SHIFT	enum-values	EXT4-XATTR-008,EXT4-XATTR-010	
+VALUE_HASH_SHIFT	enum-values	EXT4-XATTR-008,EXT4-XATTR-010	
+BLOCK_HASH_SHIFT	enum-values	EXT4-XATTR-008,EXT4-XATTR-010	
+FSCRYPT_FNAME_MIN_MSG_LEN	enum-values	EXT4-CRYPT-007	
+HKDF_CONTEXT_KEY_IDENTIFIER_FOR_RAW_KEY	enum-values	EXT4-CRYPT-004,EXT4-CRYPT-039	v2 policy key identifier derived from the raw key
+HKDF_CONTEXT_PER_FILE_ENC_KEY	enum-values	EXT4-CRYPT-004,EXT4-CRYPT-017,EXT4-CRYPT-038	default per-file key derivation
+HKDF_CONTEXT_DIRECT_KEY	enum-values	EXT4-CRYPT-009	
+HKDF_CONTEXT_IV_INO_LBLK_64_KEY	enum-values	EXT4-CRYPT-010	
+HKDF_CONTEXT_DIRHASH_KEY	enum-values	EXT4-CASEFOLD-015,EXT4-CASEFOLD-016	keyed SipHash of encrypted casefolded names
+HKDF_CONTEXT_IV_INO_LBLK_32_KEY	enum-values	EXT4-CRYPT-011	
+HKDF_CONTEXT_INODE_HASH_KEY	enum-values	EXT4-CRYPT-011,EXT4-CRYPT-035	
+EXT4_GOING_FLAGS_DEFAULT	enum-values	EXT4-STATE-014	
+EXT4_GOING_FLAGS_LOGFLUSH	enum-values	EXT4-STATE-015	
+EXT4_GOING_FLAGS_NOLOGFLUSH	enum-values	EXT4-STATE-015	
+EXT4_IOC_CHECKPOINT_FLAG_DISCARD	enum-values	EXT4-JOURNAL-049	
+EXT4_IOC_CHECKPOINT_FLAG_ZEROOUT	enum-values	EXT4-JOURNAL-049	
+EXT4_IOC_CHECKPOINT_FLAG_DRY_RUN	enum-values	not-relevant	fs/ext4/ioctl.c returns 0 for this flag before any journal flush, so nothing is written
+EXT3_JNL_BACKUP_BLOCKS	enum-values	EXT4-SUPER-069,EXT4-SUPER-070	value of s_jnl_backup_type
+EXT2_HASH_LEGACY	enum-values	EXT4-HTREE-007	
+EXT2_HASH_HALF_MD4	enum-values	EXT4-HTREE-006	
+EXT2_HASH_TEA	enum-values	EXT4-HTREE-008	
+EXT2_HASH_LEGACY_UNSIGNED	enum-values	EXT4-SUPER-020	e2fsprogs name of the in-memory unsigned variant selected by s_flags UNSIGNED_HASH
+EXT2_HASH_HALF_MD4_UNSIGNED	enum-values	EXT4-SUPER-020	e2fsprogs name of the in-memory unsigned variant selected by s_flags UNSIGNED_HASH
+EXT2_HASH_TEA_UNSIGNED	enum-values	EXT4-SUPER-020	e2fsprogs name of the in-memory unsigned variant selected by s_flags UNSIGNED_HASH
+EXT2_HASH_SIPHASH	enum-values	EXT4-CASEFOLD-016	
+EXT2_HASH_FLAG_INCOMPAT	enum-values	not-relevant	bit 0 of dx_root_info.unused_flags (0x1, ext2_fs.h) is written by no kernel or e2fsprogs code (rehash.c and the kernel store unused_flags 0); only the refusal exists (namei.c dx_probe, e2fsck pass1.c), recorded as invariant EXT4-INV-HTREE-007 and retired case EXT4-HTREE-025
+EXT2_FLAGS_IS_SNAPSHOT	enum-values	not-relevant	defined in e2fsprogs ext2_fs.h for the out-of-tree ext4 snapshot patch; neither Linux v7.3 nor e2fsprogs v1.47.4 uses it
+EXT2_FLAGS_FIX_SNAPSHOT	enum-values	not-relevant	defined in e2fsprogs ext2_fs.h for the out-of-tree ext4 snapshot patch; neither Linux v7.3 nor e2fsprogs v1.47.4 uses it
+EXT2_FLAGS_FIX_EXCLUDE	enum-values	not-relevant	defined in e2fsprogs ext2_fs.h for the out-of-tree ext4 snapshot patch; neither Linux v7.3 nor e2fsprogs v1.47.4 uses it
+EXT4_ENCRYPTION_MODE_INVALID	enum-values	not-relevant	pre-fscrypt ext4 mode id used only by e2fsprogs crypto_mode.c names; fscrypt rejects it, so no valid inode carries it
+EXT4_ENCRYPTION_MODE_AES_256_XTS	enum-values	EXT4-CRYPT-004,EXT4-CRYPT-005	mode id 1, the same value as FSCRYPT_MODE_AES_256_XTS
+EXT4_ENCRYPTION_MODE_AES_256_GCM	enum-values	not-relevant	pre-fscrypt mode id 2, never implemented; fscrypt_valid_enc_modes_v1 rejects it
+EXT4_ENCRYPTION_MODE_AES_256_CBC	enum-values	not-relevant	pre-fscrypt mode id 3; fscrypt_valid_enc_modes_v1 rejects it
+EXT4_ENCRYPTION_MODE_AES_256_CTS	enum-values	EXT4-CRYPT-004,EXT4-CRYPT-005	mode id 4, the same value as FSCRYPT_MODE_AES_256_CTS
+EXT4_AES_256_XTS_KEY_SIZE	enum-values	not-relevant	raw key and passphrase sizes used by e4crypt in e2fsprogs; keys and passphrases are never stored in the filesystem
+EXT4_AES_256_GCM_KEY_SIZE	enum-values	not-relevant	raw key and passphrase sizes used by e4crypt in e2fsprogs; keys and passphrases are never stored in the filesystem
+EXT4_AES_256_CBC_KEY_SIZE	enum-values	not-relevant	raw key and passphrase sizes used by e4crypt in e2fsprogs; keys and passphrases are never stored in the filesystem
+EXT4_AES_256_CTS_KEY_SIZE	enum-values	not-relevant	raw key and passphrase sizes used by e4crypt in e2fsprogs; keys and passphrases are never stored in the filesystem
+EXT4_MAX_KEY_SIZE	enum-values	not-relevant	raw key and passphrase sizes used by e4crypt in e2fsprogs; keys and passphrases are never stored in the filesystem
+EXT4_KEY_DESCRIPTOR_SIZE	enum-values	EXT4-CRYPT-005	master_key_descriptor of a v1 context is 8 bytes
+EXT4_CRYPTO_BLOCK_SIZE	enum-values	EXT4-CRYPT-007	e2fsck pass 2 requires an encrypted name of at least 16 bytes
+EXT4_MAX_PASSPHRASE_SIZE	enum-values	not-relevant	raw key and passphrase sizes used by e4crypt in e2fsprogs; keys and passphrases are never stored in the filesystem
+EXT4_MAX_SALT_SIZE	enum-values	not-relevant	raw key and passphrase sizes used by e4crypt in e2fsprogs; keys and passphrases are never stored in the filesystem
+EXT4_PBKDF2_ITERATIONS	enum-values	not-relevant	raw key and passphrase sizes used by e4crypt in e2fsprogs; keys and passphrases are never stored in the filesystem
+EXT2_MIN_BLOCK_LOG_SIZE	enum-values	EXT4-BLOCKSIZE-001	
+EXT2_MAX_BLOCK_LOG_SIZE	enum-values	EXT4-BLOCKSIZE-004	
+EXT2_MAX_CLUSTER_LOG_SIZE	enum-values	EXT4-BIGALLOC-004	
+EXT2_MIN_DESC_SIZE	enum-values	EXT4-GROUPS-008	
+EXT2_MIN_DESC_SIZE_64BIT	enum-values	EXT4-GROUPS-009	
+EXT2_LABEL_LEN	enum-values	EXT4-SUPER-034	
+JBD2_FC_BLOCK	enum-values	not-relevant	defined in e2fsprogs kernel-jbd.h with no user; the kernel has no journal block type 6 (the fast-commit area has no jbd2 block header)
+QFMT_VFS_OLD	enum-values	EXT4-QUOTA-015	
+QFMT_VFS_V0	enum-values	EXT4-QUOTA-013	
+QFMT_VFS_V1	enum-values	EXT4-QUOTA-014	
+V2_VERSION_R1	enum-values	EXT4-QUOTA-004,EXT4-QUOTA-014	
+V2_VERSION_R0	enum-values	EXT4-QUOTA-013	
+QT_TREEOFF	enum-values	EXT4-QUOTA-004	
+QT_TREEDEPTH	enum-values	EXT4-QUOTA-005	
+QT_BLKSIZE_BITS	enum-values	EXT4-QUOTA-004	
+QT_BLKSIZE	enum-values	EXT4-QUOTA-004	
+FSCRYPT_POLICY_FLAGS_PAD_4	enum-values	EXT4-CRYPT-007	
+FSCRYPT_POLICY_FLAGS_PAD_8	enum-values	EXT4-CRYPT-007	
+FSCRYPT_POLICY_FLAGS_PAD_16	enum-values	EXT4-CRYPT-007	
+FSCRYPT_POLICY_FLAGS_PAD_32	enum-values	EXT4-CRYPT-004,EXT4-CRYPT-007	
+FSCRYPT_POLICY_FLAGS_PAD_MASK	enum-values	EXT4-CRYPT-007	
+FSCRYPT_POLICY_FLAG_DIRECT_KEY	enum-values	EXT4-CRYPT-009,EXT4-CRYPT-033	
+FSCRYPT_POLICY_FLAG_IV_INO_LBLK_64	enum-values	EXT4-CRYPT-010,EXT4-CRYPT-034	
+FSCRYPT_POLICY_FLAG_IV_INO_LBLK_32	enum-values	EXT4-CRYPT-011,EXT4-CRYPT-035	
+FSCRYPT_MODE_AES_256_XTS	enum-values	EXT4-CRYPT-004,EXT4-CRYPT-015	
+FSCRYPT_MODE_AES_256_CTS	enum-values	EXT4-CRYPT-004	
+FSCRYPT_MODE_AES_128_CBC	enum-values	EXT4-CRYPT-013	
+FSCRYPT_MODE_AES_128_CTS	enum-values	EXT4-CRYPT-013	
+FSCRYPT_MODE_SM4_XTS	enum-values	EXT4-CRYPT-016	
+FSCRYPT_MODE_SM4_CTS	enum-values	EXT4-CRYPT-016	
+FSCRYPT_MODE_ADIANTUM	enum-values	EXT4-CRYPT-009,EXT4-CRYPT-014	
+FSCRYPT_MODE_AES_256_HCTR2	enum-values	EXT4-CRYPT-015	
+FSCRYPT_POLICY_V1	enum-values	EXT4-CRYPT-005	policy ioctl version number; on disk the context version (FSCRYPT_CONTEXT_V1) is what is stored
+FSCRYPT_KEY_DESCRIPTOR_SIZE	enum-values	EXT4-CRYPT-005	
+FSCRYPT_POLICY_V2	enum-values	EXT4-CRYPT-004	policy ioctl version number; on disk see FSCRYPT_CONTEXT_V2
+FSCRYPT_KEY_IDENTIFIER_SIZE	enum-values	EXT4-CRYPT-004,EXT4-CRYPT-039	
+FSCRYPT_FILE_NONCE_SIZE	enum-values	EXT4-CRYPT-004,EXT4-CRYPT-005	
+FSCRYPT_CONTEXT_V1	enum-values	EXT4-CRYPT-005	
+FSCRYPT_CONTEXT_V2	enum-values	EXT4-CRYPT-004	
+FS_VERITY_HASH_ALG_SHA256	enum-values	EXT4-VERITY-002	
+FS_VERITY_HASH_ALG_SHA512	enum-values	EXT4-VERITY-009	
+V2_DQINFOOFF	enum-values	EXT4-QUOTA-004	
+V2_DQBLKSIZE_BITS	enum-values	EXT4-QUOTA-004,EXT4-QUOTA-005,EXT4-QUOTA-007	
+EXT4_FC_REASON_XATTR	enum-values	not-relevant	in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023
+EXT4_FC_REASON_CROSS_RENAME	enum-values	not-relevant	in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023
+EXT4_FC_REASON_JOURNAL_FLAG_CHANGE	enum-values	not-relevant	in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023
+EXT4_FC_REASON_NOMEM	enum-values	not-relevant	in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023
+EXT4_FC_REASON_SWAP_BOOT	enum-values	not-relevant	in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023
+EXT4_FC_REASON_RESIZE	enum-values	not-relevant	in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023
+EXT4_FC_REASON_RENAME_DIR	enum-values	not-relevant	in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023
+EXT4_FC_REASON_FALLOC_RANGE	enum-values	not-relevant	in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023
+EXT4_FC_REASON_INODE_JOURNAL_DATA	enum-values	not-relevant	in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023
+EXT4_FC_REASON_ENCRYPTED_FILENAME	enum-values	not-relevant	in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023
+EXT4_FC_REASON_MIGRATE	enum-values	not-relevant	in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023
+EXT4_FC_REASON_VERITY	enum-values	not-relevant	in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023
+EXT4_FC_REASON_MOVE_EXT	enum-values	not-relevant	in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023
+EXT4_FC_REASON_MAX	enum-values	not-relevant	in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023
+EXT4_FEATURE_COMPAT_DIR_PREALLOC	feature-flags	not-relevant	compat bit dir_prealloc (0x1): not in mke2fs ok_features or tune2fs ok_features at v1.41.3 and v1.47.4; no kernel code sets it; no on-disk structure is defined for it; only e2fsck reads s_prealloc_dir_blocks
+EXT4_FEATURE_COMPAT_IMAGIC_INODES	feature-flags	not-relevant	compat bit imagic_inodes (0x2): not in mke2fs ok_features or tune2fs ok_features at v1.41.3 and v1.47.4; no kernel code sets it; no on-disk structure is defined for it; the per-inode IMAGIC flag is a separate item
+EXT4_FEATURE_COMPAT_HAS_JOURNAL	feature-flags	EXT4-JOURNAL-001,EXT4-JOURNAL-008,EXT4-JOURNAL-009,EXT4-JOURNAL-048	
+EXT4_FEATURE_COMPAT_EXT_ATTR	feature-flags	EXT4-XATTR-001,EXT4-XATTR-002	
+EXT4_FEATURE_COMPAT_RESIZE_INODE	feature-flags	EXT4-RESIZE-001,EXT4-RESIZE-002,EXT4-RESIZE-003,EXT4-RESIZE-004,EXT4-RESIZE-008	
+EXT4_FEATURE_COMPAT_DIR_INDEX	feature-flags	EXT4-HTREE-001,EXT4-HTREE-002,EXT4-HTREE-016,EXT4-HTREE-018	
+EXT4_FEATURE_COMPAT_SPARSE_SUPER2	feature-flags	EXT4-GROUPS-005,EXT4-GROUPS-006,EXT4-GROUPS-007	
+EXT4_FEATURE_COMPAT_FAST_COMMIT	feature-flags	EXT4-FASTCOMMIT-001,EXT4-FASTCOMMIT-002,EXT4-FASTCOMMIT-004,EXT4-FASTCOMMIT-025	
+EXT4_FEATURE_COMPAT_STABLE_INODES	feature-flags	EXT4-CRYPT-010,EXT4-CRYPT-011,EXT4-CRYPT-012	
+EXT4_FEATURE_COMPAT_ORPHAN_FILE	feature-flags	EXT4-ORPHAN-008,EXT4-ORPHAN-009,EXT4-ORPHAN-010,EXT4-ORPHAN-011,EXT4-ORPHAN-012,EXT4-ORPHAN-013,EXT4-ORPHAN-014,EXT4-ORPHAN-015,EXT4-ORPHAN-016,EXT4-ORPHAN-017,EXT4-ORPHAN-018,EXT4-ORPHAN-019,EXT4-ORPHAN-020	
+EXT4_FEATURE_RO_COMPAT_SPARSE_SUPER	feature-flags	EXT4-GROUPS-003,EXT4-GROUPS-004	
+EXT4_FEATURE_RO_COMPAT_LARGE_FILE	feature-flags	EXT4-BLOCKMAP-019,EXT4-INODE-017,EXT4-INODE-021	block-mapped files over 2 GiB
+EXT4_FEATURE_RO_COMPAT_BTREE_DIR	feature-flags	not-relevant	ro_compat bit btree_dir (0x4): never implemented ("not used in kernel or e2fsprogs", super.rst); not in either ok_features list; no writer
+EXT4_FEATURE_RO_COMPAT_HUGE_FILE	feature-flags	EXT4-BLOCKMAP-021,EXT4-EXTENTS-018,EXT4-INODE-023,EXT4-INODE-024	changes the i_blocks cap and the file size limit
+EXT4_FEATURE_RO_COMPAT_GDT_CSUM	feature-flags	EXT4-BITMAPS-006,EXT4-BITMAPS-007,EXT4-CSUM-001,EXT4-CSUM-002,EXT4-CSUM-003,EXT4-CSUM-005,EXT4-CSUM-006	c.none is the absence of it
+EXT4_FEATURE_RO_COMPAT_DIR_NLINK	feature-flags	EXT4-LINKS-006,EXT4-LINKS-007,EXT4-LINKS-008	
+EXT4_FEATURE_RO_COMPAT_EXTRA_ISIZE	feature-flags	EXT4-INODE-012,EXT4-INODE-013,EXT4-INODE-014	
+EXT4_FEATURE_RO_COMPAT_QUOTA	feature-flags	EXT4-PROJECT-002,EXT4-QUOTA-001,EXT4-QUOTA-002,EXT4-QUOTA-003,EXT4-QUOTA-016	hidden quota inodes; visible quota files (q.vfsv0/1/vfsold) exist without it
+EXT4_FEATURE_RO_COMPAT_BIGALLOC	feature-flags	EXT4-BIGALLOC-001,EXT4-BIGALLOC-002,EXT4-BIGALLOC-003,EXT4-BIGALLOC-005,EXT4-BIGALLOC-006,EXT4-EXTENTS-020	extent forms on bigalloc; flag itself owned by EXT4-BIGALLOC
+EXT4_FEATURE_RO_COMPAT_METADATA_CSUM	feature-flags	EXT4-CSUM-004,EXT4-CSUM-005,EXT4-CSUM-006,EXT4-CSUM-007,EXT4-CSUM-008,EXT4-CSUM-009,EXT4-CSUM-010,EXT4-CSUM-020,EXT4-CSUM-022,EXT4-CSUM-023,EXT4-CSUM-024,EXT4-DIR-006,EXT4-DIR-014,EXT4-EXTENTS-005,EXT4-HTREE-019,EXT4-HTREE-020,EXT4-MMP-011,EXT4-ORPHAN-012,EXT4-XATTR-026	extent block tail checksum; flag owned by EXT4-CSUM
+EXT4_FEATURE_RO_COMPAT_READONLY	feature-flags	EXT4-FEATURES-011	
+EXT4_FEATURE_RO_COMPAT_PROJECT	feature-flags	EXT4-PROJECT-001,EXT4-PROJECT-002,EXT4-PROJECT-003,EXT4-PROJECT-008,EXT4-PROJECT-009	
+EXT4_FEATURE_RO_COMPAT_VERITY	feature-flags	EXT4-VERITY-001,EXT4-VERITY-002	
+EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT	feature-flags	EXT4-ORPHAN-014,EXT4-ORPHAN-017,EXT4-ORPHAN-018,EXT4-STATE-010,EXT4-STATE-011	
+EXT4_FEATURE_INCOMPAT_COMPRESSION	feature-flags	not-relevant	incompat bit compression (0x1): never implemented in mainline; not in either ok_features list; no writer
+EXT4_FEATURE_INCOMPAT_FILETYPE	feature-flags	EXT4-DIR-001,EXT4-DIR-002,EXT4-DIR-003	
+EXT4_FEATURE_INCOMPAT_RECOVER	feature-flags	EXT4-JOURNAL-021,EXT4-JOURNAL-022,EXT4-STATE-001,EXT4-STATE-003	
+EXT4_FEATURE_INCOMPAT_JOURNAL_DEV	feature-flags	EXT4-JOURNAL-009,EXT4-JOURNAL-010,EXT4-JOURNAL-011	
+EXT4_FEATURE_INCOMPAT_META_BG	feature-flags	EXT4-GROUPS-020,EXT4-GROUPS-021,EXT4-GROUPS-022,EXT4-GROUPS-023,EXT4-GROUPS-024,EXT4-GROUPS-025	
+EXT4_FEATURE_INCOMPAT_EXTENTS	feature-flags	EXT4-BLOCKMAP-023,EXT4-BLOCKMAP-024,EXT4-EXTENTS-001,EXT4-EXTENTS-002	absent means block maps; present with per-inode mixing; incompat flag; every extent case requires it
+EXT4_FEATURE_INCOMPAT_64BIT	feature-flags	EXT4-EXTENTS-015,EXT4-EXTENTS-017,EXT4-GROUPS-009,EXT4-GROUPS-010,EXT4-SUPER-059,EXT4-SUPER-060,EXT4-SUPER-061,EXT4-SUPER-062,EXT4-SUPER-078	physical blocks above 2^32 in extents; flag owned by super area; superblock hi/lo split; group descriptor size is the layout area's
+EXT4_FEATURE_INCOMPAT_MMP	feature-flags	EXT4-MMP-001,EXT4-MMP-002,EXT4-MMP-003,EXT4-MMP-004,EXT4-MMP-005,EXT4-MMP-006,EXT4-MMP-009,EXT4-MMP-010,EXT4-MMP-011,EXT4-MMP-012	
+EXT4_FEATURE_INCOMPAT_FLEX_BG	feature-flags	EXT4-GROUPS-015,EXT4-GROUPS-016,EXT4-GROUPS-017,EXT4-GROUPS-018,EXT4-GROUPS-019	
+EXT4_FEATURE_INCOMPAT_EA_INODE	feature-flags	EXT4-EAINODE-001,EXT4-EAINODE-002,EXT4-EAINODE-003	
+EXT4_FEATURE_INCOMPAT_DIRDATA	feature-flags	not-relevant	incompat bit dirdata (0x1000): codepoint reserved only (f710b4b96ba2); no implementation; not in either ok_features list; no writer
+EXT4_FEATURE_INCOMPAT_CSUM_SEED	feature-flags	EXT4-CSUM-018,EXT4-CSUM-019	csum_seed feature; checksum area owns the checksum algorithm
+EXT4_FEATURE_INCOMPAT_LARGEDIR	feature-flags	EXT4-HTREE-005,EXT4-HTREE-023,EXT4-HTREE-024	
+EXT4_FEATURE_INCOMPAT_INLINE_DATA	feature-flags	EXT4-INLINE-001	feature bit
+EXT4_FEATURE_INCOMPAT_ENCRYPT	feature-flags	EXT4-CRYPT-001	
+EXT4_FEATURE_INCOMPAT_CASEFOLD	feature-flags	EXT4-CASEFOLD-001,EXT4-CASEFOLD-018	
+EXT2_FEATURE_COMPAT_DIR_PREALLOC	feature-flags	not-relevant	compat bit dir_prealloc (0x1): not in mke2fs ok_features or tune2fs ok_features at v1.41.3 and v1.47.4; no kernel code sets it; no on-disk structure is defined for it; only e2fsck reads s_prealloc_dir_blocks
+EXT2_FEATURE_COMPAT_IMAGIC_INODES	feature-flags	not-relevant	compat bit imagic_inodes (0x2): not in mke2fs ok_features or tune2fs ok_features at v1.41.3 and v1.47.4; no kernel code sets it; no on-disk structure is defined for it; the per-inode IMAGIC flag is a separate item
+EXT3_FEATURE_COMPAT_HAS_JOURNAL	feature-flags	EXT4-JOURNAL-001,EXT4-JOURNAL-008,EXT4-JOURNAL-009,EXT4-JOURNAL-048	
+EXT2_FEATURE_COMPAT_EXT_ATTR	feature-flags	EXT4-XATTR-001,EXT4-XATTR-002	
+EXT2_FEATURE_COMPAT_RESIZE_INODE	feature-flags	EXT4-RESIZE-001,EXT4-RESIZE-006,EXT4-RESIZE-007,EXT4-RESIZE-008	
+EXT2_FEATURE_COMPAT_DIR_INDEX	feature-flags	EXT4-HTREE-001,EXT4-HTREE-002,EXT4-HTREE-016,EXT4-HTREE-018	
+EXT2_FEATURE_COMPAT_LAZY_BG	feature-flags	not-relevant	compat bits lazy_bg (0x40) / exclude_bitmap (0x100): no structure defined in Linux or e2fsprogs; not in mke2fs or tune2fs ok_features at v1.41.3 or v1.47.4; only debugfs sets them
+EXT2_FEATURE_COMPAT_EXCLUDE_BITMAP	feature-flags	not-relevant	compat bits lazy_bg (0x40) / exclude_bitmap (0x100): no structure defined in Linux or e2fsprogs; not in mke2fs or tune2fs ok_features at v1.41.3 or v1.47.4; only debugfs sets them
+EXT2_FEATURE_RO_COMPAT_SPARSE_SUPER	feature-flags	EXT4-GROUPS-003,EXT4-GROUPS-004	
+EXT2_FEATURE_RO_COMPAT_LARGE_FILE	feature-flags	EXT4-BLOCKMAP-019,EXT4-INODE-017,EXT4-INODE-021	e2fsprogs name
+EXT4_FEATURE_RO_COMPAT_HAS_SNAPSHOT	feature-flags	not-relevant	ro_compat bit has_snapshot (0x80): reserved for the out-of-tree Next3 snapshot patch; not in either ok_features list; the kernel does not list it in EXT4_FEATURE_RO_COMPAT_SUPP
+EXT4_FEATURE_RO_COMPAT_REPLICA	feature-flags	not-relevant	defined, never written by kernel or e2fsprogs
+EXT4_FEATURE_RO_COMPAT_SHARED_BLOCKS	feature-flags	EXT4-FEATURES-010,EXT4-FEATURES-014	
+EXT2_FEATURE_INCOMPAT_COMPRESSION	feature-flags	not-relevant	incompat bit compression (0x1): never implemented in mainline; not in either ok_features list; no writer
+EXT2_FEATURE_INCOMPAT_FILETYPE	feature-flags	EXT4-DIR-001,EXT4-DIR-002,EXT4-DIR-003	
+EXT3_FEATURE_INCOMPAT_RECOVER	feature-flags	EXT4-JOURNAL-021,EXT4-JOURNAL-022,EXT4-STATE-001,EXT4-STATE-003,EXT4-STATE-009,EXT4-STATE-010,EXT4-STATE-015	journal area owns the journal; state combinations recorded here
+EXT3_FEATURE_INCOMPAT_JOURNAL_DEV	feature-flags	EXT4-JOURNAL-009,EXT4-JOURNAL-010,EXT4-JOURNAL-011	
+EXT2_FEATURE_INCOMPAT_META_BG	feature-flags	EXT4-GROUPS-020,EXT4-RESIZE-005,EXT4-RESIZE-006,EXT4-RESIZE-011	
+EXT3_FEATURE_INCOMPAT_EXTENTS	feature-flags	EXT4-BLOCKMAP-023,EXT4-BLOCKMAP-024,EXT4-EXTENTS-001,EXT4-EXTENTS-002	e2fsprogs name of the same flag; e2fsprogs name of the same bit
+EXT2_FEATURE_COMPAT_SUPP	feature-flags	not-relevant	compile-time mask of the ext2-era supported compat features (value 0); no on-disk content of its own
+JBD2_FEATURE_COMPAT_CHECKSUM	feature-flags	EXT4-JOURNAL-032	
+JBD2_FEATURE_INCOMPAT_REVOKE	feature-flags	EXT4-JOURNAL-015,EXT4-JOURNAL-028,EXT4-JOURNAL-029	
+JBD2_FEATURE_INCOMPAT_64BIT	feature-flags	EXT4-JOURNAL-016,EXT4-JOURNAL-017,EXT4-JOURNAL-053,EXT4-JOURNAL-058	
+JBD2_FEATURE_INCOMPAT_ASYNC_COMMIT	feature-flags	EXT4-JOURNAL-036	
+JBD2_FEATURE_INCOMPAT_CSUM_V2	feature-flags	EXT4-JOURNAL-033,EXT4-JOURNAL-052,EXT4-JOURNAL-053	
+JBD2_FEATURE_INCOMPAT_CSUM_V3	feature-flags	EXT4-JOURNAL-034,EXT4-JOURNAL-035	
+JBD2_FEATURE_INCOMPAT_FAST_COMMIT	feature-flags	EXT4-FASTCOMMIT-003,EXT4-FASTCOMMIT-004,EXT4-FASTCOMMIT-005,EXT4-FASTCOMMIT-025	
+e2p:dir_prealloc	feature-flags	not-relevant	compat bit dir_prealloc (0x1): not in mke2fs ok_features or tune2fs ok_features at v1.41.3 and v1.47.4; no kernel code sets it; no on-disk structure is defined for it; only e2fsck reads s_prealloc_dir_blocks
+e2p:has_journal	feature-flags	EXT4-JOURNAL-001,EXT4-JOURNAL-008,EXT4-JOURNAL-009,EXT4-JOURNAL-048	
+e2p:imagic_inodes	feature-flags	not-relevant	compat bit imagic_inodes (0x2): not in mke2fs ok_features or tune2fs ok_features at v1.41.3 and v1.47.4; no kernel code sets it; no on-disk structure is defined for it; the per-inode IMAGIC flag is a separate item
+e2p:ext_attr	feature-flags	EXT4-XATTR-001,EXT4-XATTR-002	
+e2p:dir_index	feature-flags	EXT4-HTREE-001,EXT4-HTREE-002,EXT4-HTREE-016,EXT4-HTREE-018	
+e2p:resize_inode	feature-flags	EXT4-RESIZE-001,EXT4-RESIZE-008	
+e2p:lazy_bg	feature-flags	not-relevant	compat bits lazy_bg (0x40) / exclude_bitmap (0x100): no structure defined in Linux or e2fsprogs; not in mke2fs or tune2fs ok_features at v1.41.3 or v1.47.4; only debugfs sets them
+e2p:snapshot_bitmap	feature-flags	not-relevant	compat bits lazy_bg (0x40) / exclude_bitmap (0x100): no structure defined in Linux or e2fsprogs; not in mke2fs or tune2fs ok_features at v1.41.3 or v1.47.4; only debugfs sets them
+e2p:sparse_super2	feature-flags	EXT4-GROUPS-005,EXT4-GROUPS-006,EXT4-GROUPS-007	
+e2p:fast_commit	feature-flags	EXT4-FASTCOMMIT-001,EXT4-FASTCOMMIT-002,EXT4-FASTCOMMIT-004,EXT4-FASTCOMMIT-025	
+e2p:stable_inodes	feature-flags	EXT4-CRYPT-012	
+e2p:orphan_file	feature-flags	EXT4-ORPHAN-008,EXT4-ORPHAN-010	
+e2p:sparse_super	feature-flags	EXT4-GROUPS-003,EXT4-GROUPS-004	
+e2p:large_file	feature-flags	EXT4-BLOCKMAP-019,EXT4-INODE-017,EXT4-INODE-021	mke2fs name
+e2p:huge_file	feature-flags	EXT4-BLOCKMAP-021,EXT4-EXTENTS-018,EXT4-INODE-023,EXT4-INODE-024	mke2fs name
+e2p:uninit_bg	feature-flags	EXT4-BITMAPS-006,EXT4-BITMAPS-007,EXT4-CSUM-001,EXT4-CSUM-002,EXT4-CSUM-003,EXT4-CSUM-005	
+e2p:uninit_groups	feature-flags	EXT4-BITMAPS-006,EXT4-CSUM-002	alias of uninit_bg
+e2p:dir_nlink	feature-flags	EXT4-LINKS-006,EXT4-LINKS-007,EXT4-LINKS-008	
+e2p:extra_isize	feature-flags	EXT4-INODE-012,EXT4-INODE-013,EXT4-INODE-014	
+e2p:quota	feature-flags	EXT4-QUOTA-001,EXT4-QUOTA-016	tune2fs -O quota also converts visible files (q.both)
+e2p:bigalloc	feature-flags	EXT4-BIGALLOC-001,EXT4-EXTENTS-020	extent forms on bigalloc; flag owned by EXT4-BIGALLOC
+e2p:metadata_csum	feature-flags	EXT4-CSUM-004,EXT4-CSUM-005,EXT4-EXTENTS-005	same
+e2p:replica	feature-flags	not-relevant	defined, never written by kernel or e2fsprogs
+e2p:read-only	feature-flags	EXT4-FEATURES-011	
+e2p:project	feature-flags	EXT4-PROJECT-001,EXT4-PROJECT-002,EXT4-PROJECT-009	
+e2p:shared_blocks	feature-flags	EXT4-FEATURES-010,EXT4-FEATURES-014	
+e2p:verity	feature-flags	EXT4-VERITY-001	
+e2p:orphan_present	feature-flags	EXT4-ORPHAN-014,EXT4-ORPHAN-017	
+e2p:compression	feature-flags	not-relevant	incompat bit compression (0x1): never implemented in mainline; not in either ok_features list; no writer
+e2p:filetype	feature-flags	EXT4-DIR-001,EXT4-DIR-002,EXT4-DIR-003	
+e2p:needs_recovery	feature-flags	EXT4-JOURNAL-021,EXT4-JOURNAL-022,EXT4-STATE-001,EXT4-STATE-003	
+e2p:journal_dev	feature-flags	EXT4-JOURNAL-009,EXT4-JOURNAL-010,EXT4-JOURNAL-011	
+e2p:extent	feature-flags	EXT4-BLOCKMAP-024,EXT4-EXTENTS-001,EXT4-EXTENTS-002	tune2fs -O extent after population gives the mixed filesystem; mke2fs name
+e2p:extents	feature-flags	EXT4-BLOCKMAP-024,EXT4-EXTENTS-001,EXT4-EXTENTS-002	alias of extent; alias of e2p:extent
+e2p:meta_bg	feature-flags	EXT4-GROUPS-020	
+e2p:64bit	feature-flags	EXT4-EXTENTS-015,EXT4-EXTENTS-017,EXT4-GROUPS-009,EXT4-SUPER-059,EXT4-SUPER-060,EXT4-SUPER-061,EXT4-SUPER-062,EXT4-SUPER-078	same; superblock hi/lo split; group descriptor size is the layout area's
+e2p:mmp	feature-flags	EXT4-MMP-001,EXT4-MMP-002,EXT4-MMP-003,EXT4-MMP-004,EXT4-MMP-005,EXT4-MMP-006,EXT4-MMP-009,EXT4-MMP-010,EXT4-MMP-011,EXT4-MMP-012	
+e2p:flex_bg	feature-flags	EXT4-GROUPS-015	
+e2p:ea_inode	feature-flags	EXT4-EAINODE-001,EXT4-EAINODE-002,EXT4-EAINODE-003	
+e2p:dirdata	feature-flags	not-relevant	incompat bit dirdata (0x1000): codepoint reserved only (f710b4b96ba2); no implementation; not in either ok_features list; no writer
+e2p:metadata_csum_seed	feature-flags	EXT4-CSUM-018,EXT4-CSUM-019	csum_seed feature; checksum area owns the checksum algorithm
+e2p:large_dir	feature-flags	EXT4-HTREE-005,EXT4-HTREE-023,EXT4-HTREE-024	
+e2p:inline_data	feature-flags	EXT4-INLINE-001	mke2fs/tune2fs name; tune2fs cannot toggle it
+e2p:encrypt	feature-flags	EXT4-CRYPT-001	
+e2p:casefold	feature-flags	EXT4-CASEFOLD-001,EXT4-CASEFOLD-018	
+e2p:fname_encoding	feature-flags	EXT4-CASEFOLD-001,EXT4-CASEFOLD-018	old name of casefold feature (e2fsprogs 1.45.0); same bit, 1.45.0 wrote a pre-final encoding (see version notes)
+e2p:journal_checksum	feature-flags	EXT4-JOURNAL-032	
+e2p:journal_incompat_revoke	feature-flags	EXT4-JOURNAL-015,EXT4-JOURNAL-028,EXT4-JOURNAL-029	
+e2p:journal_64bit	feature-flags	EXT4-JOURNAL-016,EXT4-JOURNAL-017,EXT4-JOURNAL-058	
+e2p:journal_async_commit	feature-flags	EXT4-JOURNAL-036	
+e2p:journal_checksum_v2	feature-flags	EXT4-JOURNAL-033	
+e2p:journal_checksum_v3	feature-flags	EXT4-JOURNAL-034,EXT4-JOURNAL-035	
+EXT4_FT_UNKNOWN	file-types	EXT4-DIR-002,EXT4-DIR-003	file_type 0 when filetype is off
+EXT4_FT_REG_FILE	file-types	not-relevant	regular files belong to the dir/extents areas; covered there
+EXT4_FT_DIR	file-types	not-relevant	directories belong to the dir area
+EXT4_FT_CHRDEV	file-types	EXT4-SPECIAL-006,EXT4-SPECIAL-009	
+EXT4_FT_BLKDEV	file-types	EXT4-SPECIAL-009	
+EXT4_FT_FIFO	file-types	EXT4-SPECIAL-009	
+EXT4_FT_SOCK	file-types	EXT4-SPECIAL-009	
+EXT4_FT_SYMLINK	file-types	EXT4-SPECIAL-009	
+EXT4_FT_MAX	file-types	not-relevant	compile-time bound 8 (ext4.h), not a stored value; the valid codes 0..7 map through the EXT4_FT_* rows; a code at or above it is the failure case (retired EXT4-DIR-020, kernel get_dtype maps it to DT_UNKNOWN)
+EXT4_FT_DIR_CSUM	file-types	EXT4-DIR-006,EXT4-DIR-019	same item as in enum-values; listed once in file-types
+S_IFMT	file-types	EXT4-OWNER-010	mask that must be applied to i_mode
+S_IFSOCK	file-types	EXT4-SPECIAL-008,EXT4-XATTR-030	
+S_IFLNK	file-types	EXT4-SYMLINK-001,EXT4-SYMLINK-003	
+S_IFREG	file-types	not-relevant	regular files, other areas
+S_IFBLK	file-types	EXT4-SPECIAL-001,EXT4-SPECIAL-003	
+S_IFDIR	file-types	not-relevant	directories, other areas
+S_IFCHR	file-types	EXT4-SPECIAL-001,EXT4-SPECIAL-006	
+S_IFIFO	file-types	EXT4-SPECIAL-007	
+EXT4_SECRM_FL	inode-flags	EXT4-IFLAGS-006	settable, not implemented
+EXT4_UNRM_FL	inode-flags	EXT4-IFLAGS-007	settable, not implemented
+EXT4_COMPR_FL	inode-flags	EXT4-IFLAGS-008	settable, no compression
+EXT4_SYNC_FL	inode-flags	EXT4-IFLAGS-001	
+EXT4_IMMUTABLE_FL	inode-flags	EXT4-IFLAGS-002	
+EXT4_APPEND_FL	inode-flags	EXT4-IFLAGS-003	
+EXT4_NODUMP_FL	inode-flags	EXT4-IFLAGS-004	
+EXT4_NOATIME_FL	inode-flags	EXT4-IFLAGS-005	
+EXT4_DIRTY_FL	inode-flags	not-relevant	compression-era i_flags bit (0x100): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+EXT4_COMPRBLK_FL	inode-flags	not-relevant	compression-era i_flags bit (0x200): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+EXT4_NOCOMPR_FL	inode-flags	not-relevant	compression-era i_flags bit (0x400): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+EXT4_ENCRYPT_FL	inode-flags	EXT4-CRYPT-004,EXT4-CRYPT-029	layout/feature flag owned by the crypt area
+EXT4_INDEX_FL	inode-flags	EXT4-HTREE-002,EXT4-HTREE-017,EXT4-HTREE-018,EXT4-HTREE-027	layout/feature flag owned by the dir area
+EXT4_IMAGIC_FL	inode-flags	not-relevant	i_flags bit IMAGIC (0x2000, AFS magic): not in EXT2_FL_USER_MODIFIABLE or EXT2_FL_USER_VISIBLE; set by no kernel code and by no e2fsprogs tool; ignored by ext4
+EXT4_JOURNAL_DATA_FL	inode-flags	EXT4-IFLAGS-012	combined with a block map; per-file data journaling
+EXT4_NOTAIL_FL	inode-flags	EXT4-IFLAGS-009	not used by ext4
+EXT4_DIRSYNC_FL	inode-flags	EXT4-IFLAGS-010	
+EXT4_TOPDIR_FL	inode-flags	EXT4-IFLAGS-011	
+EXT4_HUGE_FILE_FL	inode-flags	EXT4-INODE-024	i_blocks unit flag
+EXT4_EXTENTS_FL	inode-flags	EXT4-BLOCKMAP-001,EXT4-BLOCKMAP-023,EXT4-BLOCKMAP-024,EXT4-EXTENTS-001,EXT4-EXTENTS-002,EXT4-EXTENTS-019	flag absent selects the block map; layout/feature flag owned by the extents area
+EXT4_VERITY_FL	inode-flags	EXT4-VERITY-002,EXT4-VERITY-008	layout/feature flag owned by the integrity area
+EXT4_EA_INODE_FL	inode-flags	EXT4-EAINODE-003	layout/feature flag owned by the xattr area
+EXT4_DAX_FL	inode-flags	EXT4-IFLAGS-013	
+EXT4_INLINE_DATA_FL	inode-flags	EXT4-INLINE-002,EXT4-INLINE-006,EXT4-INLINE-008,EXT4-INLINE-019,EXT4-INLINE-034	inode flag 0x10000000; layout/feature flag owned by the inline area
+EXT4_PROJINHERIT_FL	inode-flags	EXT4-IFLAGS-017	
+EXT4_CASEFOLD_FL	inode-flags	EXT4-CASEFOLD-004,EXT4-CASEFOLD-005,EXT4-CASEFOLD-013	layout/feature flag owned by the crypt area
+EXT4_RESERVED_FL	inode-flags	not-relevant	i_flags bit 0x80000000 reserved for the ext2 library: outside the user-visible and user-modifiable masks; set by no kernel code and by no e2fsprogs tool
+EXT2_SECRM_FL	inode-flags	EXT4-IFLAGS-006	settable, not implemented
+EXT2_UNRM_FL	inode-flags	EXT4-IFLAGS-007	settable, not implemented
+EXT2_COMPR_FL	inode-flags	EXT4-IFLAGS-008	settable, no compression
+EXT2_SYNC_FL	inode-flags	EXT4-IFLAGS-001	
+EXT2_IMMUTABLE_FL	inode-flags	EXT4-IFLAGS-002	
+EXT2_APPEND_FL	inode-flags	EXT4-IFLAGS-003	
+EXT2_NODUMP_FL	inode-flags	EXT4-IFLAGS-004	
+EXT2_NOATIME_FL	inode-flags	EXT4-IFLAGS-005	
+EXT2_DIRTY_FL	inode-flags	not-relevant	compression-era i_flags bit (0x100): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+EXT2_COMPRBLK_FL	inode-flags	not-relevant	compression-era i_flags bit (0x200): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+EXT2_NOCOMPR_FL	inode-flags	not-relevant	compression-era i_flags bit (0x400): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+EXT2_BTREE_FL	inode-flags	EXT4-HTREE-002,EXT4-HTREE-003	layout/feature flag owned by the dir area; alias of the INDEX flag bit (0x1000)
+EXT2_INDEX_FL	inode-flags	EXT4-HTREE-002,EXT4-HTREE-017,EXT4-HTREE-018,EXT4-HTREE-027	layout/feature flag owned by the dir area
+EXT2_IMAGIC_FL	inode-flags	not-relevant	i_flags bit IMAGIC (0x2000, AFS magic): not in EXT2_FL_USER_MODIFIABLE or EXT2_FL_USER_VISIBLE; set by no kernel code and by no e2fsprogs tool; ignored by ext4
+EXT3_JOURNAL_DATA_FL	inode-flags	EXT4-IFLAGS-012	per-file data journaling
+EXT2_NOTAIL_FL	inode-flags	EXT4-IFLAGS-009	not used by ext4
+EXT2_DIRSYNC_FL	inode-flags	EXT4-IFLAGS-010	
+EXT2_TOPDIR_FL	inode-flags	EXT4-IFLAGS-011	
+EXT4_SNAPFILE_FL	inode-flags	not-relevant	i_flags snapshot bit from an out-of-tree snapshot patch set ("not in mainline", inodes.rst); outside the user-visible and user-modifiable masks; set by no kernel code and by no e2fsprogs tool
+EXT4_SNAPFILE_DELETED_FL	inode-flags	not-relevant	i_flags snapshot bit from an out-of-tree snapshot patch set ("not in mainline", inodes.rst); outside the user-visible and user-modifiable masks; set by no kernel code and by no e2fsprogs tool
+EXT4_SNAPFILE_SHRUNK_FL	inode-flags	not-relevant	i_flags snapshot bit from an out-of-tree snapshot patch set ("not in mainline", inodes.rst); outside the user-visible and user-modifiable masks; set by no kernel code and by no e2fsprogs tool
+EXT2_RESERVED_FL	inode-flags	not-relevant	i_flags bit 0x80000000 reserved for the ext2 library: outside the user-visible and user-modifiable masks; set by no kernel code and by no e2fsprogs tool
+EXT4_ENC_STRICT_MODE_FL	inode-flags	EXT4-CASEFOLD-002	listed in inode-flags by the extractor but is an s_encoding_flags bit; casefold encoding flag, not an inode flag
+FS_SECRM_FL	inode-flags	EXT4-IFLAGS-006	settable, not implemented
+FS_UNRM_FL	inode-flags	EXT4-IFLAGS-007	settable, not implemented
+FS_COMPR_FL	inode-flags	EXT4-IFLAGS-008	settable, no compression
+FS_SYNC_FL	inode-flags	EXT4-IFLAGS-001	
+FS_IMMUTABLE_FL	inode-flags	EXT4-IFLAGS-002	
+FS_APPEND_FL	inode-flags	EXT4-IFLAGS-003	
+FS_NODUMP_FL	inode-flags	EXT4-IFLAGS-004	
+FS_NOATIME_FL	inode-flags	EXT4-IFLAGS-005	
+FS_DIRTY_FL	inode-flags	not-relevant	compression-era i_flags bit (0x100): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+FS_COMPRBLK_FL	inode-flags	not-relevant	compression-era i_flags bit (0x200): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+FS_NOCOMP_FL	inode-flags	not-relevant	compression-era i_flags bit (0x400): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+FS_ENCRYPT_FL	inode-flags	EXT4-CRYPT-004	uapi name of the same bit 0x800; layout/feature flag owned by the crypt area
+FS_BTREE_FL	inode-flags	EXT4-HTREE-002,EXT4-HTREE-003	layout/feature flag owned by the dir area; alias of the INDEX flag bit (0x1000)
+FS_INDEX_FL	inode-flags	EXT4-HTREE-002,EXT4-HTREE-017,EXT4-HTREE-018,EXT4-HTREE-027	layout/feature flag owned by the dir area
+FS_IMAGIC_FL	inode-flags	not-relevant	i_flags bit IMAGIC (0x2000, AFS magic): not in EXT2_FL_USER_MODIFIABLE or EXT2_FL_USER_VISIBLE; set by no kernel code and by no e2fsprogs tool; ignored by ext4
+FS_JOURNAL_DATA_FL	inode-flags	EXT4-IFLAGS-012	per-file data journaling
+FS_NOTAIL_FL	inode-flags	EXT4-IFLAGS-009	not used by ext4
+FS_DIRSYNC_FL	inode-flags	EXT4-IFLAGS-010	
+FS_TOPDIR_FL	inode-flags	EXT4-IFLAGS-011	
+FS_HUGE_FILE_FL	inode-flags	EXT4-INODE-024	i_blocks unit flag
+FS_EXTENT_FL	inode-flags	EXT4-BLOCKMAP-023,EXT4-EXTENTS-001	uapi name used by the ioctl; uapi name of the same bit; layout/feature flag owned by the extents area
+FS_VERITY_FL	inode-flags	EXT4-VERITY-002,EXT4-VERITY-008	layout/feature flag owned by the integrity area
+FS_EA_INODE_FL	inode-flags	EXT4-EAINODE-003	layout/feature flag owned by the xattr area
+FS_EOFBLOCKS_FL	inode-flags	EXT4-IFLAGS-016	old kernels only
+FS_NOCOW_FL	inode-flags	not-relevant	i_flags bit 0x800000 (btrfs NOCOW): ext4 does not define it (not in EXT4_FL_USER_VISIBLE, so FS_IOC_SETFLAGS answers EOPNOTSUPP); not in create_inode COPY_FLAGS_MASK; no writer
+FS_DAX_FL	inode-flags	EXT4-IFLAGS-013	
+FS_INLINE_DATA_FL	inode-flags	EXT4-INLINE-002	uapi alias, 'reserved for ext4', same value 0x10000000; layout/feature flag owned by the inline area
+FS_PROJINHERIT_FL	inode-flags	EXT4-IFLAGS-017	
+FS_CASEFOLD_FL	inode-flags	EXT4-CASEFOLD-004	uapi name of the same bit 0x40000000; layout/feature flag owned by the crypt area
+FS_RESERVED_FL	inode-flags	not-relevant	i_flags bit 0x80000000 reserved for the ext2 library: outside the user-visible and user-modifiable masks; set by no kernel code and by no e2fsprogs tool
+EXT4_INODE_SECRM	inode-flags	EXT4-IFLAGS-006	settable, not implemented
+EXT4_INODE_UNRM	inode-flags	EXT4-IFLAGS-007	settable, not implemented
+EXT4_INODE_COMPR	inode-flags	EXT4-IFLAGS-008	settable, no compression
+EXT4_INODE_SYNC	inode-flags	EXT4-IFLAGS-001	
+EXT4_INODE_IMMUTABLE	inode-flags	EXT4-IFLAGS-002	
+EXT4_INODE_APPEND	inode-flags	EXT4-IFLAGS-003	
+EXT4_INODE_NODUMP	inode-flags	EXT4-IFLAGS-004	
+EXT4_INODE_NOATIME	inode-flags	EXT4-IFLAGS-005	
+EXT4_INODE_DIRTY	inode-flags	not-relevant	compression-era i_flags bit (bit 8): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+EXT4_INODE_NOCOMPR	inode-flags	not-relevant	compression-era i_flags bit (bit 10): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+EXT4_INODE_ENCRYPT	inode-flags	EXT4-CRYPT-004	bit number of EXT4_ENCRYPT_FL; layout/feature flag owned by the crypt area
+EXT4_INODE_INDEX	inode-flags	EXT4-HTREE-002,EXT4-HTREE-017,EXT4-HTREE-018,EXT4-HTREE-027	layout/feature flag owned by the dir area
+EXT4_INODE_IMAGIC	inode-flags	not-relevant	i_flags bit IMAGIC (0x2000, AFS magic): not in EXT2_FL_USER_MODIFIABLE or EXT2_FL_USER_VISIBLE; set by no kernel code and by no e2fsprogs tool; ignored by ext4
+EXT4_INODE_JOURNAL_DATA	inode-flags	EXT4-IFLAGS-012	bit 14; per-file data journaling
+EXT4_INODE_NOTAIL	inode-flags	EXT4-IFLAGS-009	not used by ext4
+EXT4_INODE_DIRSYNC	inode-flags	EXT4-IFLAGS-010	
+EXT4_INODE_TOPDIR	inode-flags	EXT4-IFLAGS-011	
+EXT4_INODE_HUGE_FILE	inode-flags	EXT4-INODE-024	i_blocks unit flag
+EXT4_INODE_EXTENTS	inode-flags	EXT4-BLOCKMAP-001,EXT4-BLOCKMAP-023,EXT4-BLOCKMAP-024,EXT4-EXTENTS-001	bit 19, same flag; bit number of the same flag; layout/feature flag owned by the extents area
+EXT4_INODE_VERITY	inode-flags	EXT4-VERITY-002,EXT4-VERITY-008	layout/feature flag owned by the integrity area
+EXT4_INODE_EA_INODE	inode-flags	EXT4-EAINODE-003	layout/feature flag owned by the xattr area
+EXT4_INODE_DAX	inode-flags	EXT4-IFLAGS-013	
+EXT4_INODE_INLINE_DATA	inode-flags	EXT4-INLINE-002	bit number 28 of the same flag; layout/feature flag owned by the inline area
+EXT4_INODE_PROJINHERIT	inode-flags	EXT4-IFLAGS-017	
+EXT4_INODE_CASEFOLD	inode-flags	EXT4-CASEFOLD-004	bit number of EXT4_CASEFOLD_FL; layout/feature flag owned by the crypt area
+EXT4_INODE_RESERVED	inode-flags	not-relevant	i_flags bit 0x80000000 reserved for the ext2 library: outside the user-visible and user-modifiable masks; set by no kernel code and by no e2fsprogs tool
+FS_IOC_GETFSMAP	ioctls	not-relevant	read-only report of physical block ownership; no on-disk effect
+EXT4_IOC_GETVERSION	ioctls	EXT4-INODE-027	i_generation
+EXT4_IOC_GETVERSION_OLD	ioctls	EXT4-INODE-027	i_generation
+EXT4_IOC_SETVERSION	ioctls	EXT4-INODE-027	i_generation
+EXT4_IOC_SETVERSION_OLD	ioctls	EXT4-INODE-027	i_generation
+EXT4_IOC_GROUP_EXTEND	ioctls	EXT4-RESIZE-012	
+EXT4_IOC_MOVE_EXT	ioctls	EXT4-EXTENTS-003	swaps extents between two files (e4defrag); result is ordinary extents (count/depth change), no distinct form
+EXT4_IOC_GROUP_ADD	ioctls	EXT4-RESIZE-013,EXT4-RESIZE-020	
+EXT4_IOC_MIGRATE	ioctls	EXT4-EXTENTS-022	
+EXT4_IOC_ALLOC_DA_BLKS	ioctls	not-relevant	forces delayed-allocation writeback; only affects timing of when extents are written
+EXT4_IOC_SWAP_BOOT	ioctls	EXT4-SPECIALINO-008	
+EXT4_IOC_RESIZE_FS	ioctls	EXT4-RESIZE-009,EXT4-RESIZE-010,EXT4-RESIZE-011,EXT4-RESIZE-012,EXT4-RESIZE-014	
+FITRIM	ioctls	not-relevant	discards free blocks on the device; changes no metadata
+EXT4_IOC_PRECACHE_EXTENTS	ioctls	not-relevant	loads the extent status cache in memory; no on-disk effect
+FS_IOC_SET_ENCRYPTION_POLICY	ioctls	EXT4-CRYPT-004,EXT4-CRYPT-005	writes ENCRYPT_FL and the context xattr on an empty directory
+FS_IOC_GET_ENCRYPTION_PWSALT	ioctls	EXT4-CRYPT-002	writes s_encrypt_pw_salt on first call
+FS_IOC_GET_ENCRYPTION_POLICY	ioctls	not-relevant	read-only query of the context
+FS_IOC_GET_ENCRYPTION_POLICY_EX	ioctls	not-relevant	read-only query of the context
+FS_IOC_ADD_ENCRYPTION_KEY	ioctls	not-relevant	loads a key into the in-memory keyring; no on-disk change
+FS_IOC_REMOVE_ENCRYPTION_KEY	ioctls	not-relevant	in-memory keyring only
+FS_IOC_REMOVE_ENCRYPTION_KEY_ALL_USERS	ioctls	not-relevant	in-memory keyring only
+FS_IOC_GET_ENCRYPTION_KEY_STATUS	ioctls	not-relevant	in-memory keyring query
+FS_IOC_GET_ENCRYPTION_NONCE	ioctls	not-relevant	read-only query of the nonce stored in the context (see EXT4-CRYPT-004)
+EXT4_IOC_CLEAR_ES_CACHE	ioctls	not-relevant	drops the in-memory extent status cache; no on-disk effect
+EXT4_IOC_GETSTATE	ioctls	not-relevant	reports in-memory per-inode state flags (precached, new, newentry, da_alloc_close); nothing is stored on disk
+EXT4_IOC_GET_ES_CACHE	ioctls	not-relevant	reports the in-memory extent status tree (fiemap-like); no on-disk effect
+EXT4_IOC_SHUTDOWN	ioctls	EXT4-STATE-001,EXT4-STATE-003,EXT4-STATE-014,EXT4-STATE-015	NOLOGFLUSH (2) leaves a dirty journal, LOGFLUSH (1) a committed-but-unchecked one, DEFAULT (0) freezes first
+FS_IOC_ENABLE_VERITY	ioctls	EXT4-VERITY-002	the only way the driver produces verity metadata
+FS_IOC_MEASURE_VERITY	ioctls	not-relevant	returns the file digest computed from the descriptor; no on-disk effect
+FS_IOC_READ_VERITY_METADATA	ioctls	EXT4-VERITY-002,EXT4-VERITY-012	read-only; lets a proof read the Merkle tree, descriptor and signature without raw access
+EXT4_IOC_CHECKPOINT	ioctls	EXT4-JOURNAL-049	
+FS_IOC_GETFSLABEL	ioctls	EXT4-SUPER-033,EXT4-SUPER-034	reads s_volume_name
+FS_IOC_SETFSLABEL	ioctls	EXT4-SUPER-033,EXT4-SUPER-034	writes s_volume_name
+EXT4_IOC_GETFSUUID	ioctls	EXT4-SUPER-036	reads s_uuid
+EXT4_IOC_SETFSUUID	ioctls	EXT4-CSUM-019	only allowed with csum_seed on checksummed filesystems
+EXT4_IOC_GET_TUNE_SB_PARAM	ioctls	not-relevant	read-only ioctl that returns superblock fields already covered by the EXT4-SUPER cases
+EXT4_IOC_SET_TUNE_SB_PARAM	ioctls	EXT4-CSUM-018	can set the csum_seed feature and s_checksum_seed on a mounted fs
+FS_IOC_SETFLAGS	ioctls	EXT4-IFLAGS-001,EXT4-IFLAGS-002,EXT4-IFLAGS-003,EXT4-IFLAGS-012	writes i_flags & EXT4_FL_USER_MODIFIABLE
+FS_IOC_FSSETXATTR	ioctls	EXT4-IFLAGS-017,EXT4-PROJECT-001,EXT4-PROJECT-005	xflags and projid; inode area owns the ioctl row; these cases cover the on-disk projid
+FS_IOC_GETFLAGS	ioctls	EXT4-IFLAGS-001,EXT4-IFLAGS-002,EXT4-IFLAGS-003,EXT4-IFLAGS-012	reads i_flags & EXT4_FL_USER_VISIBLE
+FS_IOC_FSGETXATTR	ioctls	EXT4-IFLAGS-017,EXT4-PROJECT-001,EXT4-PROJECT-005	xflags and projid; read side of the project id
+FALLOC_FL_KEEP_SIZE	ioctls	EXT4-EXTENTS-014,EXT4-SPARSE-003	
+FALLOC_FL_WRITE_ZEROES	ioctls	EXT4-EXTENTS-016	produces plain written extents (zeroed on the device); needs a block device with unmap write-zeroes support, otherwise EOPNOTSUPP
+FALLOC_FL_COLLAPSE_RANGE	ioctls	EXT4-EXTENTS-003,EXT4-SPARSE-002	shifts extents down and shrinks i_size; result is ordinary extents (possibly merged), no distinct form
+FALLOC_FL_INSERT_RANGE	ioctls	EXT4-SPARSE-002	splits an extent and shifts later ones up leaving a hole; ordinary extents, no distinct form
+FALLOC_FL_PUNCH_HOLE	ioctls	EXT4-SPARSE-002,EXT4-SPARSE-003,EXT4-SPARSE-004	hole forms; no distinct on-disk form beyond SPARSE
+FALLOC_FL_ZERO_RANGE	ioctls	EXT4-EXTENTS-013,EXT4-EXTENTS-016	unwritten conversion
+FALLOC_FL_MODE_MASK	ioctls	not-relevant	mask used by the code, not a mode with its own on-disk effect
+FALLOC_FL_ALLOCATE_RANGE	ioctls	EXT4-EXTENTS-012,EXT4-EXTENTS-013,EXT4-EXTENTS-014	mode 0 creates unwritten extents
+EXT4_RESIZE_INO	limits	EXT4-RESIZE-001,EXT4-RESIZE-019	
+EXT4_LINK_MAX	limits	EXT4-LINKS-005,EXT4-LINKS-006,EXT4-LINKS-009,EXT4-LINKS-010	
+EXT4_MIN_BLOCK_SIZE	limits	EXT4-BLOCKSIZE-001	
+EXT4_MAX_BLOCK_SIZE	limits	EXT4-BLOCKSIZE-004,EXT4-BLOCKSIZE-005	
+EXT4_MIN_BLOCK_LOG_SIZE	limits	EXT4-BLOCKSIZE-001	
+EXT4_MAX_BLOCK_LOG_SIZE	limits	EXT4-BLOCKSIZE-004	
+EXT4_MAX_CLUSTER_LOG_SIZE	limits	EXT4-BIGALLOC-004	
+EXT4_MIN_DESC_SIZE	limits	EXT4-GROUPS-008	
+EXT4_MIN_DESC_SIZE_64BIT	limits	EXT4-GROUPS-009	
+EXT4_MAX_DESC_SIZE	limits	EXT4-GROUPS-010,EXT4-GROUPS-011	
+EXT4_N_BLOCKS	limits	EXT4-BLOCKMAP-001,EXT4-BLOCKMAP-002,EXT4-BLOCKMAP-003,EXT4-BLOCKMAP-004,EXT4-INLINE-003,EXT4-SYMLINK-002,EXT4-SYMLINK-003	15 words: 12 direct + IND + DIND + TIND; 15 x 4 = 60; 60-byte threshold between fast and slow symlinks (EXT4_N_BLOCKS * 4)
+EXT4_MAX_BLOCK_FILE_PHYS	limits	EXT4-BLOCKMAP-022,EXT4-EXTENTS-015	0xFFFFFFFF physical limit for non-extent files; 32-bit physical limit of block-mapped files that extents exceed; block-map side owned by EXT4-BLOCKMAP; largest physical block of block-mapped files; owned by the blockmap area
+EXT4_MAX_LOGICAL_BLOCK	limits	EXT4-EXTENTS-018	
+EXT4_EPOCH_BITS	limits	EXT4-TIME-008,EXT4-TIME-009,EXT4-TIME-010,EXT4-TIME-011,EXT4-TIME-015,EXT4-TIME-031	
+EXT4_MOUNT_MINIX_DF	limits	not-relevant	mount flag (minixdf/bsddf) only; s_default_mount_opts has no such bit
+EXT4_MOUNT2_STD_GROUP_SIZE	limits	not-relevant	in-memory mount flag derived from s_blocks_per_group == clustersize*8; nothing on disk
+EXT4_DFL_MAX_MNT_COUNT	limits	EXT4-SUPER-040,EXT4-SUPER-041,EXT4-SUPER-042,EXT4-SUPER-043	
+EXT4_LABEL_MAX	limits	EXT4-SUPER-034	
+EXT4_S_ERR_LEN	limits	EXT4-STATE-005	length of the sb error area that e2fsck zeroes
+EXT4_MAXQUOTAS	limits	EXT4-PROJECT-002,EXT4-QUOTA-001	three quota types: user, group, project
+EXT4_MAX_SUPP_REV	limits	not-relevant	compile-time limit (value 1, the dynamic revision): mke2fs refuses -E revision above 1; no writer stores a larger s_rev_level
+EXT4_GOOD_OLD_INODE_SIZE	limits	EXT4-INLINE-016,EXT4-INLINE-018,EXT4-INODE-001,EXT4-SUPER-003	128-byte inodes cannot hold inline data; owned by the inode area
+EXT4_EXTRA_TIMESTAMP_MAX	limits	EXT4-TIME-011,EXT4-TIME-012	
+EXT4_NON_EXTRA_TIMESTAMP_MAX	limits	EXT4-TIME-001,EXT4-TIME-003	
+EXT4_TIMESTAMP_MIN	limits	EXT4-TIME-002,EXT4-TIME-013	
+EXT4_FEATURE_COMPAT_RESIZE_INODE	limits	EXT4-RESIZE-001	
+EXT4_FEATURE_RO_COMPAT_EXTRA_ISIZE	limits	EXT4-INODE-012,EXT4-INODE-013,EXT4-INODE-014	feature bit 0x0040, same as in feature-flags
+EXT4_DEF_MIN_BATCH_TIME	limits	not-relevant	journal commit batching tunable, runtime only
+EXT4_DEF_MAX_BATCH_TIME	limits	not-relevant	journal commit batching tunable, runtime only
+EXT4_FLEX_SIZE_DIR_ALLOC_SCHEME	limits	not-relevant	allocator policy threshold (flex size >= 4 reserves the first group for directories); no on-disk form
+EXT4_NAME_LEN	limits	EXT4-DIR-004,EXT4-NAMES-001,EXT4-NAMES-002	
+EXT4_BASE_DIR_LEN	limits	EXT4-DIR-004	in-memory minimum entry size constant; on-disk effect is the 8-byte header plus padding, see DIR-004; struct owned by dir area; name-length variation only here
+EXT4_FT_MAX	limits	not-relevant	compile-time bound 8 (ext4.h), not a stored value; the valid codes 0..7 map through the EXT4_FT_* rows; a code at or above it is the failure case (retired EXT4-DIR-020, kernel get_dtype maps it to DT_UNKNOWN)
+EXT4_MAX_REC_LEN	limits	EXT4-DIR-015	
+EXT4_HTREE_LEVEL_COMPAT	limits	EXT4-HTREE-003,EXT4-HTREE-024	
+EXT4_HTREE_LEVEL	limits	EXT4-HTREE-005	
+EXT4_DEF_LI_MAX_START_DELAY	limits	not-relevant	lazy-init thread delay in seconds; run-time only
+EXT4_MMP_SEQ_MAX	limits	EXT4-MMP-002,EXT4-MMP-004	
+EXT4_MMP_MIN_CHECK_INTERVAL	limits	EXT4-MMP-007	
+EXT4_MMP_MAX_CHECK_INTERVAL	limits	EXT4-MMP-008	
+EXT4_MAX_CONTENTION	limits	not-relevant	mballoc lock-contention threshold; run-time only
+EXT_MAX_BLOCKS	limits	EXT4-EXTENTS-018	
+EXT4_MAX_EXTENT_DEPTH	limits	EXT4-EXTENTS-008	
+EXT_INIT_MAX_LEN	limits	EXT4-EXTENTS-011,EXT4-EXTENTS-023	
+EXT_UNWRITTEN_MAX_LEN	limits	EXT4-EXTENTS-012	
+EXT4_XATTR_REFCOUNT_MAX	limits	EXT4-XATTR-007	
+EXT4_XATTR_PAD_BITS	limits	EXT4-XATTR-020	
+EXT4_XATTR_SIZE_MAX	limits	EXT4-EAINODE-007,EXT4-EAINODE-008	
+NAMEI_RA_SIZE	limits	not-relevant	directory read-ahead window in blocks; run-time only
+EXT4_MIN_INLINE_DATA_SIZE	limits	EXT4-INLINE-003,EXT4-INLINE-004,EXT4-INLINE-019,EXT4-INLINE-030,EXT4-INLINE-031	60-byte i_block area; 60 bytes of i_block used by inline symlinks; inline area owns the general case
+EXT4_INLINE_DOTDOT_SIZE	limits	EXT4-INLINE-019,EXT4-INLINE-020,EXT4-INLINE-023	4-byte parent inode number at start of i_block
+mount:bsddf	mount-options	not-relevant	statfs reporting only, no on-disk effect
+mount:minixdf	mount-options	not-relevant	statfs reporting only, no on-disk effect
+mount:grpid	mount-options	EXT4-OWNER-011	gid inheritance for new objects
+mount:bsdgroups	mount-options	EXT4-OWNER-011	gid inheritance for new objects
+mount:nogrpid	mount-options	EXT4-OWNER-011	gid inheritance for new objects
+mount:sysvgroups	mount-options	EXT4-OWNER-011	gid inheritance for new objects
+mount:resgid	mount-options	not-relevant	reserved-block ownership, runtime; superblock s_def_resuid/gid belong to the super area
+mount:resuid	mount-options	not-relevant	reserved-block ownership, runtime; superblock s_def_resuid/gid belong to the super area
+mount:sb	mount-options	not-relevant	selects backup superblock at mount, runtime
+mount:errors	mount-options	EXT4-STATE-005,EXT4-STATE-009	
+mount:nouid32	mount-options	EXT4-OWNER-006	
+mount:debug	mount-options	not-relevant	debug logging, runtime
+mount:oldalloc	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:orlov	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:user_xattr	mount-options	not-relevant	mount behaviour, no on-disk effect (gates user./gnu. access only)
+mount:acl	mount-options	not-relevant	mount behaviour, no on-disk effect
+mount:norecovery	mount-options	EXT4-STATE-003	mount option to see the raw (unreplayed) state: skips replay, no on-disk effect
+mount:noload	mount-options	EXT4-STATE-003	mount option to see the raw (unreplayed) state: skips replay, no on-disk effect
+mount:bh	mount-options	not-relevant	removed option, no on-disk effect; removed option, accepted and ignored (Opt_removed)
+mount:nobh	mount-options	not-relevant	removed option, no on-disk effect; removed option, accepted and ignored (Opt_removed)
+mount:commit	mount-options	not-relevant	journal timing/IO priority tuning, no on-disk effect
+mount:min_batch_time	mount-options	not-relevant	journal timing/IO priority tuning, no on-disk effect; journal commit batching, mount behaviour with no on-disk effect
+mount:max_batch_time	mount-options	not-relevant	journal timing/IO priority tuning, no on-disk effect; journal commit batching, mount behaviour with no on-disk effect
+mount:journal_dev	mount-options	EXT4-JOURNAL-009	mount-time override of the external journal device
+mount:journal_path	mount-options	EXT4-JOURNAL-009	mount-time override of the external journal device
+mount:journal_checksum	mount-options	EXT4-JOURNAL-032,EXT4-JOURNAL-034	
+mount:nojournal_checksum	mount-options	EXT4-JOURNAL-023	clears journal checksum features at next mount, giving the no-checksum journal form
+mount:journal_async_commit	mount-options	EXT4-JOURNAL-036	
+mount:abort	mount-options	EXT4-JOURNAL-043,EXT4-STATE-009,EXT4-STATE-027	simulates a journal abort; the on-disk trace is s_errno
+mount:data	mount-options	EXT4-IFLAGS-012,EXT4-JOURNAL-044,EXT4-JOURNAL-046,EXT4-SUPER-029	data=journal mode is runtime; the per-file on-disk form is the JOURNAL_DATA flag
+mount:data_err	mount-options	not-relevant	runtime error handling; I/O error / write-cache flush behaviour, no on-disk effect
+mount:usrjquota	mount-options	EXT4-QUOTA-013,EXT4-QUOTA-014	selects a visible quota file
+mount:grpjquota	mount-options	EXT4-QUOTA-013	same on-disk form as usrjquota for the group file (aquota.group)
+mount:jqfmt	mount-options	EXT4-QUOTA-013,EXT4-QUOTA-014,EXT4-QUOTA-015	chooses the visible quota file format
+mount:grpquota	mount-options	EXT4-QUOTA-009	enables limit enforcement; no on-disk effect itself
+mount:quota	mount-options	not-relevant	mount behaviour (enable quota tracking), no on-disk effect
+mount:noquota	mount-options	not-relevant	mount behaviour, no on-disk effect
+mount:usrquota	mount-options	EXT4-QUOTA-009	enables limit enforcement; only the limits already in the quota file matter on disk
+mount:prjquota	mount-options	EXT4-PROJECT-003	enables project limit enforcement; no on-disk effect itself
+mount:barrier	mount-options	not-relevant	runtime behaviour, no on-disk inode effect; I/O error / write-cache flush behaviour, no on-disk effect
+mount:nobarrier	mount-options	not-relevant	runtime behaviour, no on-disk inode effect; I/O error / write-cache flush behaviour, no on-disk effect
+mount:i_version	mount-options	EXT4-INODE-028	i_version counter is now always maintained; option ignored
+mount:dax	mount-options	EXT4-IFLAGS-013	dax=inode honours the per-inode DAX flag; always/never are runtime
+mount:stripe	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:delalloc	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:nodelalloc	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:warn_on_error	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:nowarn_on_error	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:debug_want_extra_isize	mount-options	EXT4-INLINE-017,EXT4-INODE-009	changes extra_isize of new inodes, hence inline capacity; overrides want_extra_isize at mount
+mount:mblk_io_submit	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:nomblk_io_submit	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:block_validity	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:noblock_validity	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:inode_readahead_blks	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:journal_ioprio	mount-options	not-relevant	journal timing/IO priority tuning, no on-disk effect
+mount:auto_da_alloc	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:noauto_da_alloc	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:dioread_nolock	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:nodioread_nolock	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:dioread_lock	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:discard	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:nodiscard	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:init_itable	mount-options	EXT4-INODE-034,EXT4-INODE-035	controls whether the kernel zeroes unused inode tables
+mount:noinit_itable	mount-options	EXT4-INODE-034,EXT4-INODE-035	controls whether the kernel zeroes unused inode tables
+mount:fc_debug_force	mount-options	EXT4-FASTCOMMIT-025	fast-commit debug options; needs CONFIG_EXT4_DEBUG
+mount:fc_debug_max_replay	mount-options	not-relevant	debug limit on replayed fast commit tags, no on-disk effect
+mount:max_dir_size_kb	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:test_dummy_encryption	mount-options	EXT4-CRYPT-004	mount-time option; effect on disk is encrypted inodes carrying a v2 context (alternate trigger of 004); encryption runtime options
+mount:inlinecrypt	mount-options	not-relevant	mount behaviour (use inline crypto hardware), no on-disk effect
+mount:nombcache	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:no_mbcache	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:prefetch_block_bitmaps	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:no_prefetch_block_bitmaps	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:mb_optimize_scan	mount-options	not-relevant	runtime behaviour, no on-disk inode effect
+mount:check	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:nocheck	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:reservation	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:noreservation	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed)
+mount:journal	mount-options	not-relevant	removed option, accepted and ignored (Opt_removed); removed option (Opt_removed), ignored by the kernel
+defm:debug	mount-options	EXT4-SUPER-030	
+defm:bsdgroups	mount-options	EXT4-OWNER-011,EXT4-SUPER-030	default grpid behaviour
+defm:user_xattr	mount-options	EXT4-SUPER-027	default mount flag
+defm:acl	mount-options	EXT4-SUPER-027	default mount flag
+defm:uid16	mount-options	EXT4-OWNER-006,EXT4-SUPER-030	
+defm:journal_data	mount-options	EXT4-IFLAGS-012,EXT4-SUPER-029	default data mode, runtime
+defm:journal_data_ordered	mount-options	EXT4-SUPER-029	
+defm:journal_data_writeback	mount-options	EXT4-SUPER-029	
+defm:nobarrier	mount-options	EXT4-SUPER-030	
+defm:block_validity	mount-options	EXT4-SUPER-030	
+defm:discard	mount-options	EXT4-SUPER-030	
+defm:nodelalloc	mount-options	EXT4-SUPER-030	
+EXT4_BAD_INO	special-inodes	EXT4-SPECIALINO-001,EXT4-SPECIALINO-002,EXT4-SPECIALINO-003,EXT4-SPECIALINO-004,EXT4-SPECIALINO-005,EXT4-SPECIALINO-006,EXT4-SPECIALINO-026,EXT4-SPECIALINO-028	inode 1 is a block map
+EXT4_ROOT_INO	special-inodes	EXT4-DIR-017,EXT4-SPECIALINO-023,EXT4-SPECIALINO-025	owned by the dir area
+EXT4_USR_QUOTA_INO	special-inodes	EXT4-QUOTA-001,EXT4-QUOTA-002,EXT4-QUOTA-019	owned by the integrity area
+EXT4_GRP_QUOTA_INO	special-inodes	EXT4-QUOTA-001,EXT4-QUOTA-003,EXT4-QUOTA-019	owned by the integrity area
+EXT4_BOOT_LOADER_INO	special-inodes	EXT4-SPECIALINO-007,EXT4-SPECIALINO-008,EXT4-SPECIALINO-018	
+EXT4_UNDEL_DIR_INO	special-inodes	EXT4-SPECIALINO-009	
+EXT4_RESIZE_INO	special-inodes	EXT4-RESIZE-001,EXT4-RESIZE-008,EXT4-RESIZE-019	inode 7 is always a block map
+EXT4_JOURNAL_INO	special-inodes	EXT4-JOURNAL-001,EXT4-JOURNAL-002,EXT4-JOURNAL-008	inode 8 block-mapped without extents; owned by the journal area
+EXT4_GOOD_OLD_FIRST_INO	special-inodes	EXT4-SPECIALINO-011,EXT4-SUPER-003,EXT4-SUPER-005	
+EXT2_BAD_INO	special-inodes	EXT4-SPECIALINO-001,EXT4-SPECIALINO-002,EXT4-SPECIALINO-026	
+EXT2_ROOT_INO	special-inodes	EXT4-DIR-017,EXT4-SPECIALINO-023,EXT4-SPECIALINO-025	owned by the dir area
+EXT2_BOOT_LOADER_INO	special-inodes	EXT4-SPECIALINO-007,EXT4-SPECIALINO-018	
+EXT2_UNDEL_DIR_INO	special-inodes	EXT4-SPECIALINO-009	
+EXT2_RESIZE_INO	special-inodes	EXT4-RESIZE-001,EXT4-RESIZE-019	
+EXT2_JOURNAL_INO	special-inodes	EXT4-JOURNAL-001,EXT4-JOURNAL-008	owned by the journal area
+EXT2_EXCLUDE_INO	special-inodes	EXT4-SPECIALINO-009	reserved, never populated
+EXT4_REPLICA_INO	special-inodes	EXT4-SPECIALINO-009	reserved, never populated
+EXT2_GOOD_OLD_FIRST_INO	special-inodes	EXT4-SPECIALINO-011,EXT4-SUPER-003	
+ext4_super_block.s_inodes_count	struct-fields	EXT4-GROUPS-030	
+ext4_super_block.s_blocks_count_lo	struct-fields	EXT4-GROUPS-001,EXT4-GROUPS-026,EXT4-GROUPS-027,EXT4-SUPER-059,EXT4-SUPER-060,EXT4-SUPER-061,EXT4-SUPER-078	lo half of the 64bit split
+ext4_super_block.s_r_blocks_count_lo	struct-fields	EXT4-SUPER-062,EXT4-SUPER-063	
+ext4_super_block.s_free_blocks_count_lo	struct-fields	EXT4-BIGALLOC-010,EXT4-SUPER-062,EXT4-SUPER-063,EXT4-SUPER-066,EXT4-SUPER-073,EXT4-SUPER-074	
+ext4_super_block.s_free_inodes_count	struct-fields	EXT4-SPECIALINO-010,EXT4-SUPER-066,EXT4-SUPER-073,EXT4-SUPER-074	
+ext4_super_block.s_first_data_block	struct-fields	EXT4-BIGALLOC-005,EXT4-BITMAPS-014,EXT4-BLOCKSIZE-001,EXT4-BLOCKSIZE-002	
+ext4_super_block.s_log_block_size	struct-fields	EXT4-BLOCKSIZE-001,EXT4-BLOCKSIZE-002,EXT4-BLOCKSIZE-003,EXT4-BLOCKSIZE-004,EXT4-BLOCKSIZE-005	
+ext4_super_block.s_log_cluster_size	struct-fields	EXT4-BIGALLOC-001,EXT4-BIGALLOC-002,EXT4-BIGALLOC-003,EXT4-BIGALLOC-004	
+ext4_super_block.s_blocks_per_group	struct-fields	EXT4-BITMAPS-001,EXT4-BITMAPS-002,EXT4-BLOCKSIZE-004,EXT4-GROUPS-029	
+ext4_super_block.s_clusters_per_group	struct-fields	EXT4-BIGALLOC-001,EXT4-BIGALLOC-006	
+ext4_super_block.s_inodes_per_group	struct-fields	EXT4-BITMAPS-004,EXT4-BITMAPS-005,EXT4-GROUPS-030	
+ext4_super_block.s_mtime	struct-fields	EXT4-SUPER-044,EXT4-SUPER-045,EXT4-SUPER-049,EXT4-TIME-029	
+ext4_super_block.s_wtime	struct-fields	EXT4-SUPER-044,EXT4-SUPER-045,EXT4-SUPER-049,EXT4-SUPER-074,EXT4-TIME-029	
+ext4_super_block.s_mnt_count	struct-fields	EXT4-SUPER-040,EXT4-SUPER-041,EXT4-SUPER-042,EXT4-SUPER-043,EXT4-SUPER-044	
+ext4_super_block.s_max_mnt_count	struct-fields	EXT4-SUPER-040,EXT4-SUPER-041,EXT4-SUPER-042,EXT4-SUPER-043	
+ext4_super_block.s_magic	struct-fields	EXT4-SUPER-001	
+ext4_super_block.s_state	struct-fields	EXT4-STATE-001,EXT4-STATE-002,EXT4-STATE-003,EXT4-STATE-004,EXT4-STATE-005,EXT4-STATE-008,EXT4-STATE-013	
+ext4_super_block.s_errors	struct-fields	EXT4-SUPER-015,EXT4-SUPER-016,EXT4-SUPER-017,EXT4-SUPER-018	
+ext4_super_block.s_minor_rev_level	struct-fields	EXT4-SUPER-001	
+ext4_super_block.s_lastcheck	struct-fields	EXT4-SUPER-043,EXT4-SUPER-045,EXT4-TIME-029	
+ext4_super_block.s_checkinterval	struct-fields	EXT4-SUPER-040,EXT4-SUPER-041,EXT4-SUPER-042,EXT4-SUPER-043	
+ext4_super_block.s_creator_os	struct-fields	EXT4-SUPER-009,EXT4-SUPER-010,EXT4-SUPER-011	
+ext4_super_block.s_rev_level	struct-fields	EXT4-SUPER-002,EXT4-SUPER-003,EXT4-SUPER-004,EXT4-SUPER-007	
+ext4_super_block.s_def_resuid	struct-fields	EXT4-SUPER-064,EXT4-SUPER-065	
+ext4_super_block.s_def_resgid	struct-fields	EXT4-SUPER-064,EXT4-SUPER-065	
+ext4_super_block.s_first_ino	struct-fields	EXT4-SPECIALINO-011,EXT4-SUPER-002,EXT4-SUPER-003,EXT4-SUPER-004,EXT4-SUPER-005,EXT4-SUPER-006	
+ext4_super_block.s_inode_size	struct-fields	EXT4-SUPER-002,EXT4-SUPER-003,EXT4-SUPER-004	
+ext4_super_block.s_block_group_nr	struct-fields	EXT4-SUPER-073,EXT4-SUPER-074,EXT4-SUPER-075	
+ext4_super_block.s_feature_compat	struct-fields	EXT4-CRYPT-012,EXT4-FEATURES-001,EXT4-FEATURES-002,EXT4-FEATURES-003,EXT4-FEATURES-006,EXT4-FEATURES-007	individual compat flags owned by the area of the feature
+ext4_super_block.s_feature_incompat	struct-fields	EXT4-CSUM-018,EXT4-CSUM-019,EXT4-FEATURES-001,EXT4-FEATURES-002,EXT4-FEATURES-005,EXT4-FEATURES-012,EXT4-FEATURES-013	individual incompat flags owned by the area of the feature
+ext4_super_block.s_feature_ro_compat	struct-fields	EXT4-CSUM-006,EXT4-FEATURES-004,EXT4-FEATURES-008,EXT4-FEATURES-009,EXT4-FEATURES-010,EXT4-FEATURES-011	individual ro_compat flags owned by the area of the feature
+ext4_super_block.s_uuid	struct-fields	EXT4-SUPER-035,EXT4-SUPER-036	
+ext4_super_block.s_volume_name	struct-fields	EXT4-SUPER-033,EXT4-SUPER-034	
+ext4_super_block.s_last_mounted	struct-fields	EXT4-SUPER-037,EXT4-SUPER-038,EXT4-SUPER-039	
+ext4_super_block.s_algorithm_usage_bitmap	struct-fields	not-relevant	s_algorithm_usage_bitmap: unused field (compression-era or padding) that no kernel or e2fsprogs code writes, so every volume carries zeros there; nothing reads it
+ext4_super_block.s_prealloc_blocks	struct-fields	not-relevant	s_prealloc_blocks: unused field (compression-era or padding) that no kernel or e2fsprogs code writes, so every volume carries zeros there; nothing reads it
+ext4_super_block.s_prealloc_dir_blocks	struct-fields	not-relevant	unused field that no kernel or e2fsprogs code writes (zero on every volume); only e2fsck pass1 check_blocks reads it for its directory size test
+ext4_super_block.s_reserved_gdt_blocks	struct-fields	EXT4-RESIZE-001,EXT4-RESIZE-002,EXT4-RESIZE-003,EXT4-RESIZE-004,EXT4-RESIZE-009	
+ext4_super_block.s_journal_uuid	struct-fields	EXT4-JOURNAL-009	
+ext4_super_block.s_journal_inum	struct-fields	EXT4-JOURNAL-001,EXT4-JOURNAL-008,EXT4-JOURNAL-009	
+ext4_super_block.s_journal_dev	struct-fields	EXT4-JOURNAL-009	
+ext4_super_block.s_last_orphan	struct-fields	EXT4-ORPHAN-001,EXT4-ORPHAN-002,EXT4-ORPHAN-003,EXT4-ORPHAN-004,EXT4-ORPHAN-005,EXT4-ORPHAN-006,EXT4-ORPHAN-007,EXT4-ORPHAN-018,EXT4-ORPHAN-022,EXT4-STATE-010,EXT4-STATE-011,EXT4-STATE-012	
+ext4_super_block.s_hash_seed	struct-fields	EXT4-SUPER-024,EXT4-SUPER-025	
+ext4_super_block.s_def_hash_version	struct-fields	EXT4-HTREE-006,EXT4-HTREE-007,EXT4-HTREE-008,EXT4-HTREE-009,EXT4-SUPER-024,EXT4-SUPER-026	
+ext4_super_block.s_jnl_backup_type	struct-fields	EXT4-JOURNAL-008,EXT4-SUPER-069,EXT4-SUPER-070,EXT4-SUPER-071,EXT4-SUPER-072	
+ext4_super_block.s_desc_size	struct-fields	EXT4-GROUPS-009,EXT4-GROUPS-010,EXT4-GROUPS-011,EXT4-GROUPS-012,EXT4-SUPER-059,EXT4-SUPER-060	
+ext4_super_block.s_default_mount_opts	struct-fields	EXT4-SUPER-027,EXT4-SUPER-028,EXT4-SUPER-029,EXT4-SUPER-030	
+ext4_super_block.s_first_meta_bg	struct-fields	EXT4-GROUPS-020,EXT4-GROUPS-021,EXT4-RESIZE-011,EXT4-SUPER-058	
+ext4_super_block.s_mkfs_time	struct-fields	EXT4-SUPER-044,EXT4-SUPER-045,EXT4-TIME-029	
+ext4_super_block.s_jnl_blocks	struct-fields	EXT4-JOURNAL-008,EXT4-SUPER-069,EXT4-SUPER-070,EXT4-SUPER-071,EXT4-SUPER-072	
+ext4_super_block.s_blocks_count_hi	struct-fields	EXT4-SUPER-059,EXT4-SUPER-060,EXT4-SUPER-061	
+ext4_super_block.s_r_blocks_count_hi	struct-fields	EXT4-SUPER-059,EXT4-SUPER-062,EXT4-SUPER-063	
+ext4_super_block.s_free_blocks_count_hi	struct-fields	EXT4-SUPER-059,EXT4-SUPER-062,EXT4-SUPER-063	
+ext4_super_block.s_min_extra_isize	struct-fields	EXT4-TIME-020	owned by the inode/super areas; only noted for default i_extra_isize
+ext4_super_block.s_want_extra_isize	struct-fields	EXT4-TIME-020	owned by the inode/super areas; only noted for default i_extra_isize
+ext4_super_block.s_flags	struct-fields	EXT4-SUPER-019,EXT4-SUPER-020,EXT4-SUPER-021,EXT4-SUPER-022,EXT4-SUPER-023	hash-flag bits only; other s_flags bits belong to the super area
+ext4_super_block.s_raid_stride	struct-fields	EXT4-GROUPS-031,EXT4-SUPER-067,EXT4-SUPER-068	
+ext4_super_block.s_mmp_update_interval	struct-fields	EXT4-MMP-006,EXT4-MMP-007,EXT4-MMP-008	
+ext4_super_block.s_mmp_block	struct-fields	EXT4-MMP-001,EXT4-MMP-009	
+ext4_super_block.s_raid_stripe_width	struct-fields	EXT4-SUPER-067,EXT4-SUPER-068	
+ext4_super_block.s_log_groups_per_flex	struct-fields	EXT4-GROUPS-015,EXT4-GROUPS-016,EXT4-GROUPS-017	
+ext4_super_block.s_checksum_type	struct-fields	EXT4-CSUM-004,EXT4-CSUM-021	
+ext4_super_block.s_encryption_level	struct-fields	EXT4-CRYPT-001	always 0 in written filesystems (no tool or kernel path stores another value); stored beside s_encrypt_algos with the encrypt feature; a non-zero value is refused by the kernel (invariant EXT4-INV-SUPER-048; retired EXT4-CRYPT-003)
+ext4_super_block.s_reserved_pad	struct-fields	not-relevant	s_reserved_pad: unused field (compression-era or padding) that no kernel or e2fsprogs code writes, so every volume carries zeros there; nothing reads it
+ext4_super_block.s_kbytes_written	struct-fields	EXT4-SUPER-046,EXT4-SUPER-047,EXT4-SUPER-048	
+ext4_super_block.s_snapshot_inum	struct-fields	not-relevant	defined, never written by kernel or e2fsprogs
+ext4_super_block.s_snapshot_id	struct-fields	not-relevant	defined, never written by kernel or e2fsprogs
+ext4_super_block.s_snapshot_r_blocks_count	struct-fields	not-relevant	defined, never written by kernel or e2fsprogs
+ext4_super_block.s_snapshot_list	struct-fields	not-relevant	defined, never written by kernel or e2fsprogs
+ext4_super_block.s_error_count	struct-fields	EXT4-STATE-005,EXT4-STATE-006,EXT4-SUPER-049	
+ext4_super_block.s_first_error_time	struct-fields	EXT4-STATE-005,EXT4-STATE-006,EXT4-SUPER-044,EXT4-SUPER-045,EXT4-SUPER-049	
+ext4_super_block.s_first_error_ino	struct-fields	EXT4-STATE-005,EXT4-STATE-006	
+ext4_super_block.s_first_error_block	struct-fields	EXT4-STATE-005,EXT4-STATE-006	
+ext4_super_block.s_first_error_func	struct-fields	EXT4-STATE-005,EXT4-STATE-006,EXT4-SUPER-053	
+ext4_super_block.s_first_error_line	struct-fields	EXT4-STATE-005,EXT4-STATE-006	
+ext4_super_block.s_last_error_time	struct-fields	EXT4-STATE-005,EXT4-STATE-006,EXT4-SUPER-044,EXT4-SUPER-045,EXT4-SUPER-049	
+ext4_super_block.s_last_error_ino	struct-fields	EXT4-STATE-005,EXT4-STATE-006	
+ext4_super_block.s_last_error_line	struct-fields	EXT4-STATE-005,EXT4-STATE-006	
+ext4_super_block.s_last_error_block	struct-fields	EXT4-STATE-005,EXT4-STATE-006	
+ext4_super_block.s_last_error_func	struct-fields	EXT4-STATE-005,EXT4-STATE-006,EXT4-SUPER-053	
+ext4_super_block.s_mount_opts	struct-fields	EXT4-SUPER-031,EXT4-SUPER-032	
+ext4_super_block.s_usr_quota_inum	struct-fields	EXT4-QUOTA-001,EXT4-QUOTA-002,EXT4-QUOTA-019	
+ext4_super_block.s_grp_quota_inum	struct-fields	EXT4-QUOTA-001,EXT4-QUOTA-003,EXT4-QUOTA-019	
+ext4_super_block.s_overhead_clusters	struct-fields	EXT4-SUPER-054,EXT4-SUPER-055,EXT4-SUPER-080	
+ext4_super_block.s_backup_bgs	struct-fields	EXT4-GROUPS-005,EXT4-GROUPS-006,EXT4-GROUPS-007	
+ext4_super_block.s_encrypt_algos	struct-fields	EXT4-CRYPT-001	
+ext4_super_block.s_encrypt_pw_salt	struct-fields	EXT4-CRYPT-002	
+ext4_super_block.s_lpf_ino	struct-fields	not-relevant	defined, never written by kernel or e2fsprogs
+ext4_super_block.s_prj_quota_inum	struct-fields	EXT4-PROJECT-002,EXT4-PROJECT-003	
+ext4_super_block.s_checksum_seed	struct-fields	EXT4-CSUM-018,EXT4-CSUM-019	
+ext4_super_block.s_wtime_hi	struct-fields	EXT4-SUPER-045,EXT4-TIME-029	
+ext4_super_block.s_mtime_hi	struct-fields	EXT4-SUPER-045,EXT4-TIME-029	
+ext4_super_block.s_mkfs_time_hi	struct-fields	EXT4-SUPER-045,EXT4-TIME-029	
+ext4_super_block.s_lastcheck_hi	struct-fields	EXT4-SUPER-045,EXT4-TIME-029	
+ext4_super_block.s_first_error_time_hi	struct-fields	EXT4-STATE-005,EXT4-SUPER-045,EXT4-TIME-029	nonzero only for times after 2106; no separate case
+ext4_super_block.s_last_error_time_hi	struct-fields	EXT4-STATE-005,EXT4-SUPER-045,EXT4-TIME-029	nonzero only for times after 2106; no separate case
+ext4_super_block.s_first_error_errcode	struct-fields	EXT4-STATE-007	
+ext4_super_block.s_last_error_errcode	struct-fields	EXT4-STATE-007	
+ext4_super_block.s_encoding	struct-fields	EXT4-CASEFOLD-001,EXT4-CASEFOLD-014,EXT4-CASEFOLD-018,EXT4-CASEFOLD-030	
+ext4_super_block.s_encoding_flags	struct-fields	EXT4-CASEFOLD-002,EXT4-CASEFOLD-003,EXT4-CASEFOLD-018	
+ext4_super_block.s_orphan_file_inum	struct-fields	EXT4-ORPHAN-008,EXT4-ORPHAN-009,EXT4-ORPHAN-010	
+ext4_super_block.s_def_resuid_hi	struct-fields	EXT4-SUPER-065	
+ext4_super_block.s_def_resgid_hi	struct-fields	EXT4-SUPER-065	
+ext4_super_block.s_reserved	struct-fields	not-relevant	s_reserved: unused field (compression-era or padding) that no kernel or e2fsprogs code writes, so every volume carries zeros there; nothing reads it
+ext4_super_block.s_checksum	struct-fields	EXT4-CSUM-004,EXT4-CSUM-022,EXT4-CSUM-023	
+ext4_group_desc.bg_block_bitmap_lo	struct-fields	EXT4-BITMAPS-012,EXT4-BITMAPS-013,EXT4-BITMAPS-014,EXT4-GROUPS-002,EXT4-GROUPS-015,EXT4-GROUPS-019	
+ext4_group_desc.bg_inode_bitmap_lo	struct-fields	EXT4-BITMAPS-012,EXT4-BITMAPS-013,EXT4-BITMAPS-014,EXT4-GROUPS-002,EXT4-GROUPS-015,EXT4-GROUPS-019	
+ext4_group_desc.bg_inode_table_lo	struct-fields	EXT4-GROUPS-002,EXT4-GROUPS-015,EXT4-GROUPS-019,EXT4-GROUPS-031	
+ext4_group_desc.bg_free_blocks_count_lo	struct-fields	EXT4-BIGALLOC-010,EXT4-GROUPS-036	
+ext4_group_desc.bg_free_inodes_count_lo	struct-fields	EXT4-BITMAPS-007,EXT4-GROUPS-036	
+ext4_group_desc.bg_used_dirs_count_lo	struct-fields	EXT4-GROUPS-008	
+ext4_group_desc.bg_flags	struct-fields	EXT4-BITMAPS-006,EXT4-BITMAPS-007,EXT4-BITMAPS-008,EXT4-BITMAPS-010,EXT4-BITMAPS-011,EXT4-CSUM-001	
+ext4_group_desc.bg_exclude_bitmap_lo	struct-fields	not-relevant	snapshot exclusion bitmap location; never written by Linux or e2fsprogs (field stays zero)
+ext4_group_desc.bg_block_bitmap_csum_lo	struct-fields	EXT4-CSUM-007,EXT4-CSUM-008	
+ext4_group_desc.bg_inode_bitmap_csum_lo	struct-fields	EXT4-CSUM-007,EXT4-CSUM-008	
+ext4_group_desc.bg_itable_unused_lo	struct-fields	EXT4-BITMAPS-007,EXT4-BITMAPS-009,EXT4-SPECIALINO-010	
+ext4_group_desc.bg_checksum	struct-fields	EXT4-CSUM-001,EXT4-CSUM-002,EXT4-CSUM-003,EXT4-CSUM-005	
+ext4_group_desc.bg_block_bitmap_hi	struct-fields	EXT4-SUPER-061	
+ext4_group_desc.bg_inode_bitmap_hi	struct-fields	EXT4-SUPER-061	
+ext4_group_desc.bg_inode_table_hi	struct-fields	EXT4-SUPER-061	
+ext4_group_desc.bg_free_blocks_count_hi	struct-fields	EXT4-GROUPS-009	
+ext4_group_desc.bg_free_inodes_count_hi	struct-fields	EXT4-GROUPS-009	
+ext4_group_desc.bg_used_dirs_count_hi	struct-fields	EXT4-GROUPS-009	
+ext4_group_desc.bg_itable_unused_hi	struct-fields	EXT4-BITMAPS-009,EXT4-GROUPS-036	
+ext4_group_desc.bg_exclude_bitmap_hi	struct-fields	not-relevant	snapshot exclusion bitmap location; never written by Linux or e2fsprogs (field stays zero)
+ext4_group_desc.bg_block_bitmap_csum_hi	struct-fields	EXT4-CSUM-007,EXT4-CSUM-008	present only with desc size >= 64
+ext4_group_desc.bg_inode_bitmap_csum_hi	struct-fields	EXT4-CSUM-007,EXT4-CSUM-008	present only with desc size >= 64
+ext4_group_desc.bg_reserved	struct-fields	not-relevant	padding up to 64 bytes; always zero
+ext4_inode.i_mode	struct-fields	EXT4-OWNER-010,EXT4-RESIZE-019,EXT4-SPECIALINO-018,EXT4-SPECIALINO-019,EXT4-SPECIALINO-020,EXT4-SPECIALINO-023	
+ext4_inode.i_uid	struct-fields	EXT4-OWNER-001,EXT4-OWNER-002	
+ext4_inode.i_size_lo	struct-fields	EXT4-INODE-016,EXT4-INODE-017	
+ext4_inode.i_atime	struct-fields	EXT4-EAINODE-003,EXT4-TIME-001,EXT4-TIME-002,EXT4-TIME-004,EXT4-TIME-008	field owned by that area
+ext4_inode.i_ctime	struct-fields	EXT4-EAINODE-003,EXT4-TIME-001,EXT4-TIME-002,EXT4-TIME-004,EXT4-TIME-011,EXT4-TIME-015	field owned by that area
+ext4_inode.i_mtime	struct-fields	EXT4-EAINODE-003,EXT4-TIME-001,EXT4-TIME-002,EXT4-TIME-004,EXT4-TIME-009,EXT4-TIME-010,EXT4-TIME-013	field owned by that area
+ext4_inode.i_dtime	struct-fields	EXT4-INODE-033,EXT4-ORPHAN-001,EXT4-ORPHAN-002,EXT4-ORPHAN-003,EXT4-ORPHAN-016,EXT4-SPECIALINO-025	
+ext4_inode.i_gid	struct-fields	EXT4-OWNER-001,EXT4-OWNER-002	
+ext4_inode.i_links_count	struct-fields	EXT4-LINKS-001,EXT4-LINKS-007	
+ext4_inode.i_blocks_lo	struct-fields	EXT4-BLOCKMAP-018,EXT4-BLOCKMAP-021,EXT4-INODE-022,EXT4-INODE-023	counts indirect blocks; 2^32 sector cap without huge_file
+ext4_inode.i_flags	struct-fields	EXT4-IFLAGS-001	all flag cases
+ext4_inode.osd1.linux1.l_i_version	struct-fields	EXT4-INODE-028,EXT4-INODE-038	
+ext4_inode.osd1.hurd1.h_i_translator	struct-fields	EXT4-SUPER-010	
+ext4_inode.osd1.masix1.m_i_reserved1	struct-fields	not-relevant	Masix OS layout, never produced or read by Linux ext4
+ext4_inode.i_block	struct-fields	EXT4-BLOCKMAP-001,EXT4-BLOCKMAP-002,EXT4-BLOCKMAP-003,EXT4-BLOCKMAP-004,EXT4-BLOCKMAP-023,EXT4-BLOCKMAP-024,EXT4-INLINE-002,EXT4-INLINE-019,EXT4-INLINE-031,EXT4-SPECIAL-001,EXT4-SPECIAL-003,EXT4-SPECIAL-007,EXT4-SPECIALINO-019,EXT4-SPECIALINO-023,EXT4-SYMLINK-001,EXT4-SYMLINK-003,EXT4-SYMLINK-004,EXT4-SYMLINK-015	block-map use of the 15 words (12 direct, IND, DIND, TIND); other uses are in other areas; the 60 bytes hold inline data; blockmap/extents/special areas own the other uses; i_block content is owned by extents/blockmap/inline/special/symlink areas; i_block as device number, fast symlink text, slow-symlink mapping; extent/block-map/inline uses are owned by their areas
+ext4_inode.i_generation	struct-fields	EXT4-INODE-027	
+ext4_inode.i_file_acl_lo	struct-fields	EXT4-SYMLINK-015,EXT4-XATTR-002,EXT4-XATTR-023	field owned by that area
+ext4_inode.i_size_high	struct-fields	EXT4-INODE-018,EXT4-INODE-020	
+ext4_inode.i_obso_faddr	struct-fields	EXT4-INODE-001	
+ext4_inode.osd2.linux2.l_i_blocks_high	struct-fields	EXT4-BLOCKMAP-021,EXT4-INODE-023	high bits unused below the 2^32 sector cap
+ext4_inode.osd2.linux2.l_i_file_acl_high	struct-fields	EXT4-XATTR-023	field owned by that area
+ext4_inode.osd2.linux2.l_i_uid_high	struct-fields	EXT4-OWNER-002	
+ext4_inode.osd2.linux2.l_i_gid_high	struct-fields	EXT4-OWNER-002	
+ext4_inode.osd2.linux2.l_i_checksum_lo	struct-fields	EXT4-CSUM-009,EXT4-CSUM-010	field owned by that area
+ext4_inode.osd2.linux2.l_i_reserved	struct-fields	not-relevant	reserved, written as zero, no defined meaning
+ext4_inode.osd2.hurd2.h_i_reserved1	struct-fields	EXT4-SUPER-010	frag/fsize overlay
+ext4_inode.osd2.hurd2.h_i_mode_high	struct-fields	EXT4-SUPER-010	
+ext4_inode.osd2.hurd2.h_i_uid_high	struct-fields	EXT4-OWNER-002,EXT4-SUPER-010	
+ext4_inode.osd2.hurd2.h_i_gid_high	struct-fields	EXT4-OWNER-002,EXT4-SUPER-010	
+ext4_inode.osd2.hurd2.h_i_author	struct-fields	EXT4-SUPER-010	
+ext4_inode.osd2.masix2.h_i_reserved1	struct-fields	not-relevant	Masix OS layout, never produced or read by Linux ext4
+ext4_inode.osd2.masix2.m_i_file_acl_high	struct-fields	not-relevant	Masix OS layout, never produced or read by Linux ext4; Masix-OS osd2 layout variant; Linux never writes it, osd2 layout owned by the inode area
+ext4_inode.osd2.masix2.m_i_reserved2	struct-fields	not-relevant	Masix OS layout, never produced or read by Linux ext4
+ext4_inode.i_extra_isize	struct-fields	EXT4-CSUM-010,EXT4-INLINE-017,EXT4-INLINE-018,EXT4-INODE-002,EXT4-INODE-003,EXT4-INODE-007,EXT4-INODE-009,EXT4-INODE-010,EXT4-INODE-011,EXT4-INODE-039,EXT4-PROJECT-001,EXT4-PROJECT-007,EXT4-TIME-016,EXT4-TIME-017,EXT4-TIME-018,EXT4-TIME-019,EXT4-TIME-020,EXT4-TIME-021	decides where the ibody xattr area starts and whether it exists; inode area owns the field; thresholds 32 (projid) and 4 (checksum hi)
+ext4_inode.i_checksum_hi	struct-fields	EXT4-CSUM-009,EXT4-CSUM-010	field owned by that area; needs i_extra_isize >= 4
+ext4_inode.i_ctime_extra	struct-fields	EXT4-TIME-005,EXT4-TIME-006,EXT4-TIME-007,EXT4-TIME-014,EXT4-TIME-017	field owned by that area
+ext4_inode.i_mtime_extra	struct-fields	EXT4-TIME-005,EXT4-TIME-006,EXT4-TIME-007,EXT4-TIME-014,EXT4-TIME-017	field owned by that area
+ext4_inode.i_atime_extra	struct-fields	EXT4-TIME-005,EXT4-TIME-006,EXT4-TIME-018	field owned by that area
+ext4_inode.i_crtime	struct-fields	EXT4-TIME-018,EXT4-TIME-019,EXT4-TIME-023,EXT4-TIME-024,EXT4-TIME-025	field owned by that area
+ext4_inode.i_crtime_extra	struct-fields	EXT4-TIME-019,EXT4-TIME-020,EXT4-TIME-024	field owned by that area
+ext4_inode.i_version_hi	struct-fields	EXT4-INODE-029	
+ext4_inode.i_projid	struct-fields	EXT4-INODE-003,EXT4-PROJECT-001,EXT4-PROJECT-005,EXT4-PROJECT-006,EXT4-PROJECT-007,EXT4-PROJECT-008,EXT4-PROJECT-009	
+ext4_dir_entry.inode	struct-fields	EXT4-DIR-002	
+ext4_dir_entry.rec_len	struct-fields	EXT4-DIR-002	
+ext4_dir_entry.name_len	struct-fields	EXT4-DIR-002	
+ext4_dir_entry.name	struct-fields	EXT4-DIR-002	
+ext4_dir_entry_2.inode	struct-fields	EXT4-DIR-001,EXT4-DIR-004,EXT4-DIR-021	
+ext4_dir_entry_2.rec_len	struct-fields	EXT4-DIR-001,EXT4-DIR-004	
+ext4_dir_entry_2.name_len	struct-fields	EXT4-CASEFOLD-026,EXT4-DIR-001,EXT4-DIR-004	
+ext4_dir_entry_2.file_type	struct-fields	EXT4-DIR-001,EXT4-DIR-004,EXT4-DIR-021,EXT4-DIR-022,EXT4-SPECIALINO-021,EXT4-SPECIALINO-022	
+ext4_dir_entry_2.name	struct-fields	EXT4-DIR-001,EXT4-DIR-004	
+ext4_dir_entry_hash.hash	struct-fields	EXT4-CASEFOLD-015,EXT4-CASEFOLD-016,EXT4-CASEFOLD-017,EXT4-CASEFOLD-019	
+ext4_dir_entry_hash.minor_hash	struct-fields	EXT4-CASEFOLD-015,EXT4-CASEFOLD-016,EXT4-CASEFOLD-017,EXT4-CASEFOLD-019	
+ext4_dir_entry_tail.det_reserved_zero1	struct-fields	EXT4-CASEFOLD-019,EXT4-DIR-006	
+ext4_dir_entry_tail.det_rec_len	struct-fields	EXT4-CASEFOLD-019,EXT4-DIR-006	
+ext4_dir_entry_tail.det_reserved_zero2	struct-fields	EXT4-CASEFOLD-019,EXT4-DIR-006	
+ext4_dir_entry_tail.det_reserved_ft	struct-fields	EXT4-CASEFOLD-019,EXT4-DIR-006	
+ext4_dir_entry_tail.det_checksum	struct-fields	EXT4-CASEFOLD-019,EXT4-DIR-006,EXT4-DIR-014	dir area owns the structure
+mmp_struct.mmp_magic	struct-fields	EXT4-MMP-001,EXT4-MMP-010	
+mmp_struct.mmp_seq	struct-fields	EXT4-MMP-001,EXT4-MMP-002,EXT4-MMP-003,EXT4-MMP-004,EXT4-MMP-005	
+mmp_struct.mmp_time	struct-fields	EXT4-MMP-001,EXT4-MMP-002	
+mmp_struct.mmp_nodename	struct-fields	EXT4-MMP-001,EXT4-MMP-002	
+mmp_struct.mmp_bdevname	struct-fields	EXT4-MMP-001,EXT4-MMP-002	
+mmp_struct.mmp_check_interval	struct-fields	EXT4-MMP-002,EXT4-MMP-006,EXT4-MMP-007,EXT4-MMP-008	
+mmp_struct.mmp_pad1	struct-fields	not-relevant	padding, always zero
+mmp_struct.mmp_pad2	struct-fields	not-relevant	padding, always zero
+mmp_struct.mmp_checksum	struct-fields	EXT4-MMP-011,EXT4-MMP-012	
+ext4_orphan_block_tail.ob_magic	struct-fields	EXT4-ORPHAN-008,EXT4-ORPHAN-009,EXT4-ORPHAN-020	
+ext4_orphan_block_tail.ob_checksum	struct-fields	EXT4-ORPHAN-012,EXT4-ORPHAN-013,EXT4-ORPHAN-020	
+ext4_extent_header.eh_magic	struct-fields	EXT4-EXTENTS-001	0xF30A in every node
+ext4_extent_header.eh_entries	struct-fields	EXT4-EXTENTS-001,EXT4-EXTENTS-003,EXT4-SPARSE-004	empty (0), partly full, full
+ext4_extent_header.eh_max	struct-fields	EXT4-EXTENTS-002,EXT4-EXTENTS-004	default 4 in inode; smaller values in older trees
+ext4_extent_header.eh_depth	struct-fields	EXT4-EXTENTS-002,EXT4-EXTENTS-004,EXT4-EXTENTS-007,EXT4-EXTENTS-008	
+ext4_extent_header.eh_generation	struct-fields	not-relevant	only used by Lustre; ext4_ext_tree_init and splits write 0 and the kernel never reads it. A crafted non-zero value is tolerated but no writer produces it
+ext4_extent.ee_block	struct-fields	EXT4-EXTENTS-018,EXT4-SPARSE-001,EXT4-SPARSE-002	
+ext4_extent.ee_len	struct-fields	EXT4-EXTENTS-011,EXT4-EXTENTS-012,EXT4-EXTENTS-013,EXT4-EXTENTS-023,EXT4-EXTENTS-024,EXT4-EXTENTS-025,EXT4-EXTENTS-026,EXT4-EXTENTS-027,EXT4-EXTENTS-028,EXT4-EXTENTS-029,EXT4-EXTENTS-031,EXT4-EXTENTS-032	initialised vs unwritten encoding
+ext4_extent.ee_start_hi	struct-fields	EXT4-EXTENTS-015	
+ext4_extent.ee_start_lo	struct-fields	EXT4-EXTENTS-002	
+ext4_extent_idx.ei_block	struct-fields	EXT4-EXTENTS-006,EXT4-SPARSE-005	
+ext4_extent_idx.ei_leaf_lo	struct-fields	EXT4-EXTENTS-004	
+ext4_extent_idx.ei_leaf_hi	struct-fields	EXT4-EXTENTS-017	
+ext4_extent_idx.ei_unused	struct-fields	not-relevant	unused padding; always written as zero, never read
+ext4_extent_tail.et_checksum	struct-fields	EXT4-EXTENTS-005,EXT4-EXTENTS-010	
+ext4_xattr_header.h_magic	struct-fields	EXT4-XATTR-002,EXT4-XATTR-028	
+ext4_xattr_header.h_refcount	struct-fields	EXT4-XATTR-006,EXT4-XATTR-007	
+ext4_xattr_header.h_blocks	struct-fields	EXT4-XATTR-002,EXT4-XATTR-024,EXT4-XATTR-034	
+ext4_xattr_header.h_hash	struct-fields	EXT4-XATTR-008,EXT4-XATTR-009	
+ext4_xattr_header.h_checksum	struct-fields	EXT4-XATTR-026	
+ext4_xattr_header.h_reserved	struct-fields	EXT4-XATTR-002	
+ext4_xattr_ibody_header.h_magic	struct-fields	EXT4-INLINE-017,EXT4-INLINE-033,EXT4-XATTR-001	xattr area owns it; ibody header is where system.data lives
+ext4_xattr_entry.e_name_len	struct-fields	EXT4-INLINE-033,EXT4-XATTR-020,EXT4-XATTR-029	4 ('data')
+ext4_xattr_entry.e_name_index	struct-fields	EXT4-INLINE-033,EXT4-XATTR-011,EXT4-XATTR-012,EXT4-XATTR-014	7
+ext4_xattr_entry.e_value_offs	struct-fields	EXT4-INLINE-033,EXT4-XATTR-001,EXT4-XATTR-027	value placed at end of inode
+ext4_xattr_entry.e_value_inum	struct-fields	EXT4-EAINODE-001,EXT4-EAINODE-002,EXT4-INLINE-033	must be 0 for system.data
+ext4_xattr_entry.e_value_size	struct-fields	EXT4-INLINE-004,EXT4-INLINE-033,EXT4-XATTR-017,EXT4-XATTR-020	size of the overflow bytes
+ext4_xattr_entry.e_hash	struct-fields	EXT4-EAINODE-006,EXT4-XATTR-008,EXT4-XATTR-010	
+ext4_xattr_entry.e_name	struct-fields	EXT4-INLINE-033,EXT4-XATTR-011,EXT4-XATTR-012	'data'
+fake_dirent.inode	struct-fields	EXT4-HTREE-002,EXT4-HTREE-004	
+fake_dirent.rec_len	struct-fields	EXT4-HTREE-002,EXT4-HTREE-004	
+fake_dirent.name_len	struct-fields	EXT4-HTREE-002,EXT4-HTREE-004	
+fake_dirent.file_type	struct-fields	EXT4-HTREE-002,EXT4-HTREE-004	
+dx_countlimit.limit	struct-fields	EXT4-HTREE-002,EXT4-HTREE-003,EXT4-HTREE-022	
+dx_countlimit.count	struct-fields	EXT4-HTREE-002,EXT4-HTREE-003,EXT4-HTREE-022	
+dx_entry.hash	struct-fields	EXT4-HTREE-002,EXT4-HTREE-003,EXT4-HTREE-021	
+dx_entry.block	struct-fields	EXT4-HTREE-002,EXT4-HTREE-003,EXT4-HTREE-021,EXT4-HTREE-029,EXT4-HTREE-030	
+dx_root.dot	struct-fields	EXT4-HTREE-002	
+dx_root.dot_name	struct-fields	EXT4-HTREE-002	
+dx_root.dotdot	struct-fields	EXT4-HTREE-002	
+dx_root.dotdot_name	struct-fields	EXT4-HTREE-002	
+dx_root.info.reserved_zero	struct-fields	EXT4-HTREE-002	
+dx_root.info.hash_version	struct-fields	EXT4-CASEFOLD-016,EXT4-HTREE-006,EXT4-HTREE-007,EXT4-HTREE-008,EXT4-HTREE-009	
+dx_root.info.info_length	struct-fields	EXT4-HTREE-002	
+dx_root.info.indirect_levels	struct-fields	EXT4-HTREE-002,EXT4-HTREE-003,EXT4-HTREE-005	
+dx_root.info.unused_flags	struct-fields	EXT4-HTREE-002,EXT4-HTREE-025	
+dx_root.entries	struct-fields	EXT4-HTREE-002	
+dx_node.fake	struct-fields	EXT4-HTREE-003,EXT4-HTREE-004	
+dx_node.entries	struct-fields	EXT4-HTREE-003,EXT4-HTREE-004	
+dx_tail.dt_reserved	struct-fields	EXT4-HTREE-019,EXT4-HTREE-020	
+dx_tail.dt_checksum	struct-fields	EXT4-HTREE-019,EXT4-HTREE-020	dir area owns the structure
+ext4_acl_entry.e_tag	struct-fields	EXT4-ACL-001	
+ext4_acl_entry.e_perm	struct-fields	EXT4-ACL-001	
+ext4_acl_entry.e_id	struct-fields	EXT4-ACL-001,EXT4-ACL-007	
+ext4_acl_entry_short.e_tag	struct-fields	EXT4-ACL-001,EXT4-ACL-004	
+ext4_acl_entry_short.e_perm	struct-fields	EXT4-ACL-001,EXT4-ACL-004	
+ext4_acl_header.a_version	struct-fields	EXT4-ACL-001	
+ext4_fc_tl.fc_tag	struct-fields	EXT4-FASTCOMMIT-006,EXT4-FASTCOMMIT-007,EXT4-FASTCOMMIT-009	
+ext4_fc_tl.fc_len	struct-fields	EXT4-FASTCOMMIT-006,EXT4-FASTCOMMIT-007,EXT4-FASTCOMMIT-009	
+ext4_fc_head.fc_features	struct-fields	EXT4-FASTCOMMIT-006,EXT4-FASTCOMMIT-021	
+ext4_fc_head.fc_tid	struct-fields	EXT4-FASTCOMMIT-006,EXT4-FASTCOMMIT-021	
+ext4_fc_add_range.fc_ino	struct-fields	EXT4-FASTCOMMIT-015,EXT4-FASTCOMMIT-016	
+ext4_fc_add_range.fc_ex	struct-fields	EXT4-FASTCOMMIT-015,EXT4-FASTCOMMIT-016	
+ext4_fc_del_range.fc_ino	struct-fields	EXT4-FASTCOMMIT-017	
+ext4_fc_del_range.fc_lblk	struct-fields	EXT4-FASTCOMMIT-017	
+ext4_fc_del_range.fc_len	struct-fields	EXT4-FASTCOMMIT-017	
+ext4_fc_dentry_info.fc_parent_ino	struct-fields	EXT4-FASTCOMMIT-010,EXT4-FASTCOMMIT-012,EXT4-FASTCOMMIT-013,EXT4-FASTCOMMIT-019	
+ext4_fc_dentry_info.fc_ino	struct-fields	EXT4-FASTCOMMIT-010,EXT4-FASTCOMMIT-012,EXT4-FASTCOMMIT-013,EXT4-FASTCOMMIT-019	
+ext4_fc_dentry_info.fc_dname	struct-fields	EXT4-FASTCOMMIT-010,EXT4-FASTCOMMIT-012,EXT4-FASTCOMMIT-013,EXT4-FASTCOMMIT-019	
+ext4_fc_inode.fc_ino	struct-fields	EXT4-FASTCOMMIT-018	
+ext4_fc_inode.fc_raw_inode	struct-fields	EXT4-FASTCOMMIT-018	
+ext4_fc_tail.fc_tid	struct-fields	EXT4-FASTCOMMIT-007,EXT4-FASTCOMMIT-020	
+ext4_fc_tail.fc_crc	struct-fields	EXT4-FASTCOMMIT-007,EXT4-FASTCOMMIT-020	
+journal_header_s.h_magic	struct-fields	EXT4-JOURNAL-023,EXT4-JOURNAL-025	
+journal_header_s.h_blocktype	struct-fields	EXT4-JOURNAL-013,EXT4-JOURNAL-014,EXT4-JOURNAL-023	
+journal_header_s.h_sequence	struct-fields	EXT4-JOURNAL-023,EXT4-JOURNAL-038,EXT4-JOURNAL-041,EXT4-JOURNAL-042	
+journal_block_tag3_s.t_blocknr	struct-fields	EXT4-JOURNAL-034,EXT4-JOURNAL-035	
+journal_block_tag3_s.t_flags	struct-fields	EXT4-JOURNAL-034,EXT4-JOURNAL-035	
+journal_block_tag3_s.t_blocknr_high	struct-fields	EXT4-JOURNAL-034,EXT4-JOURNAL-035	
+journal_block_tag3_s.t_checksum	struct-fields	EXT4-JOURNAL-034,EXT4-JOURNAL-035	
+journal_block_tag_s.t_blocknr	struct-fields	EXT4-JOURNAL-016,EXT4-JOURNAL-017,EXT4-JOURNAL-058	
+journal_block_tag_s.t_checksum	struct-fields	EXT4-JOURNAL-016,EXT4-JOURNAL-033,EXT4-JOURNAL-052,EXT4-JOURNAL-053	
+journal_block_tag_s.t_flags	struct-fields	EXT4-JOURNAL-024,EXT4-JOURNAL-025,EXT4-JOURNAL-026	
+journal_block_tag_s.t_blocknr_high	struct-fields	EXT4-JOURNAL-017,EXT4-JOURNAL-053	
+jbd2_journal_block_tail.t_checksum	struct-fields	EXT4-JOURNAL-033,EXT4-JOURNAL-034	
+jbd2_journal_revoke_header_s.r_header	struct-fields	EXT4-JOURNAL-028,EXT4-JOURNAL-029,EXT4-JOURNAL-031	
+jbd2_journal_revoke_header_s.r_count	struct-fields	EXT4-JOURNAL-028,EXT4-JOURNAL-029,EXT4-JOURNAL-031	
+commit_header.h_magic	struct-fields	EXT4-JOURNAL-023	
+commit_header.h_blocktype	struct-fields	EXT4-JOURNAL-023	
+commit_header.h_sequence	struct-fields	EXT4-JOURNAL-023	
+commit_header.h_chksum_type	struct-fields	EXT4-JOURNAL-032,EXT4-JOURNAL-034	
+commit_header.h_chksum_size	struct-fields	EXT4-JOURNAL-032,EXT4-JOURNAL-034	
+commit_header.h_padding	struct-fields	not-relevant	padding bytes, always zero
+commit_header.h_chksum	struct-fields	EXT4-JOURNAL-032,EXT4-JOURNAL-033,EXT4-JOURNAL-034	
+commit_header.h_commit_sec	struct-fields	EXT4-JOURNAL-023,EXT4-JOURNAL-040,EXT4-JOURNAL-041	
+commit_header.h_commit_nsec	struct-fields	EXT4-JOURNAL-023,EXT4-JOURNAL-040,EXT4-JOURNAL-041	
+journal_superblock_s.s_header	struct-fields	EXT4-JOURNAL-013,EXT4-JOURNAL-014	
+journal_superblock_s.s_blocksize	struct-fields	EXT4-JOURNAL-013	
+journal_superblock_s.s_maxlen	struct-fields	EXT4-FASTCOMMIT-003,EXT4-JOURNAL-018	
+journal_superblock_s.s_first	struct-fields	EXT4-JOURNAL-010,EXT4-JOURNAL-013,EXT4-JOURNAL-037	
+journal_superblock_s.s_sequence	struct-fields	EXT4-JOURNAL-038,EXT4-JOURNAL-042,EXT4-STATE-001	
+journal_superblock_s.s_start	struct-fields	EXT4-JOURNAL-021,EXT4-JOURNAL-022,EXT4-STATE-001,EXT4-STATE-003	
+journal_superblock_s.s_errno	struct-fields	EXT4-JOURNAL-043,EXT4-STATE-027	
+journal_superblock_s.s_feature_compat	struct-fields	EXT4-JOURNAL-032	
+journal_superblock_s.s_feature_incompat	struct-fields	EXT4-FASTCOMMIT-003,EXT4-JOURNAL-015,EXT4-JOURNAL-017,EXT4-JOURNAL-033,EXT4-JOURNAL-034,EXT4-JOURNAL-036,EXT4-JOURNAL-058	
+journal_superblock_s.s_feature_ro_compat	struct-fields	not-relevant	no read-only-compatible journal features are defined (JBD2_KNOWN_ROCOMPAT_FEATURES is 0)
+journal_superblock_s.s_uuid	struct-fields	EXT4-JOURNAL-009,EXT4-JOURNAL-010,EXT4-JOURNAL-034	
+journal_superblock_s.s_nr_users	struct-fields	EXT4-JOURNAL-010,EXT4-JOURNAL-012	
+journal_superblock_s.s_dynsuper	struct-fields	not-relevant	marked '(Not used?)' in journal.rst; no reader or writer in jbd2
+journal_superblock_s.s_max_transaction	struct-fields	not-relevant	marked '(Not used?)' in journal.rst; no reader or writer in jbd2
+journal_superblock_s.s_max_trans_data	struct-fields	not-relevant	marked '(Not used?)' in journal.rst; no reader or writer in jbd2
+journal_superblock_s.s_checksum_type	struct-fields	EXT4-JOURNAL-033,EXT4-JOURNAL-034	
+journal_superblock_s.s_padding2	struct-fields	not-relevant	padding, zero
+journal_superblock_s.s_num_fc_blks	struct-fields	EXT4-FASTCOMMIT-001,EXT4-FASTCOMMIT-002,EXT4-FASTCOMMIT-003	
+journal_superblock_s.s_head	struct-fields	EXT4-STATE-001	
+journal_superblock_s.s_padding	struct-fields	not-relevant	padding, zero
+journal_superblock_s.s_checksum	struct-fields	EXT4-JOURNAL-033,EXT4-JOURNAL-034	
+journal_superblock_s.s_users	struct-fields	EXT4-JOURNAL-010,EXT4-JOURNAL-012	
+fscrypt_context_v1.version	struct-fields	EXT4-CRYPT-005	
+fscrypt_context_v1.contents_encryption_mode	struct-fields	EXT4-CRYPT-005,EXT4-CRYPT-013,EXT4-CRYPT-041	
+fscrypt_context_v1.filenames_encryption_mode	struct-fields	EXT4-CRYPT-005,EXT4-CRYPT-013,EXT4-CRYPT-041	
+fscrypt_context_v1.flags	struct-fields	EXT4-CRYPT-005,EXT4-CRYPT-007,EXT4-CRYPT-032	
+fscrypt_context_v1.master_key_descriptor	struct-fields	EXT4-CRYPT-005,EXT4-CRYPT-037	
+fscrypt_context_v1.nonce	struct-fields	EXT4-CRYPT-005,EXT4-CRYPT-037	
+fscrypt_context_v2.version	struct-fields	EXT4-CRYPT-004	
+fscrypt_context_v2.contents_encryption_mode	struct-fields	EXT4-CRYPT-004,EXT4-CRYPT-015,EXT4-CRYPT-016	
+fscrypt_context_v2.filenames_encryption_mode	struct-fields	EXT4-CRYPT-004,EXT4-CRYPT-015,EXT4-CRYPT-016	
+fscrypt_context_v2.flags	struct-fields	EXT4-CRYPT-004,EXT4-CRYPT-007,EXT4-CRYPT-009,EXT4-CRYPT-010,EXT4-CRYPT-011,EXT4-CRYPT-032	
+fscrypt_context_v2.log2_data_unit_size	struct-fields	EXT4-CRYPT-006,EXT4-CRYPT-036	
+fscrypt_context_v2.__reserved	struct-fields	EXT4-CRYPT-006	
+fscrypt_context_v2.master_key_identifier	struct-fields	EXT4-CRYPT-004,EXT4-CRYPT-039	
+fscrypt_context_v2.nonce	struct-fields	EXT4-CRYPT-004,EXT4-CRYPT-033,EXT4-CRYPT-038	
+fscrypt_symlink_data.len	struct-fields	EXT4-CRYPT-023,EXT4-CRYPT-024,EXT4-CRYPT-025	
+fscrypt_symlink_data.encrypted_path	struct-fields	EXT4-CRYPT-023,EXT4-CRYPT-024,EXT4-CRYPT-025	
+fsverity_descriptor.version	struct-fields	EXT4-VERITY-002	must be 1
+fsverity_descriptor.hash_algorithm	struct-fields	EXT4-VERITY-002,EXT4-VERITY-009	
+fsverity_descriptor.log_blocksize	struct-fields	EXT4-VERITY-002,EXT4-VERITY-010	
+fsverity_descriptor.salt_size	struct-fields	EXT4-VERITY-002,EXT4-VERITY-011	
+fsverity_descriptor.sig_size	struct-fields	EXT4-VERITY-002,EXT4-VERITY-012,EXT4-VERITY-013	
+fsverity_descriptor.data_size	struct-fields	EXT4-VERITY-002,EXT4-VERITY-008,EXT4-VERITY-018	
+fsverity_descriptor.root_hash	struct-fields	EXT4-VERITY-002,EXT4-VERITY-005,EXT4-VERITY-006,EXT4-VERITY-007,EXT4-VERITY-008,EXT4-VERITY-009	
+fsverity_descriptor.salt	struct-fields	EXT4-VERITY-011	
+fsverity_descriptor.__reserved	struct-fields	EXT4-VERITY-002	must be zero
+fsverity_descriptor.signature	struct-fields	EXT4-VERITY-012	
+v2_disk_dqheader.dqh_magic	struct-fields	EXT4-QUOTA-004	
+v2_disk_dqheader.dqh_version	struct-fields	EXT4-QUOTA-004,EXT4-QUOTA-013,EXT4-QUOTA-014	
+v2_disk_dqinfo.dqi_bgrace	struct-fields	EXT4-QUOTA-004,EXT4-QUOTA-011	
+v2_disk_dqinfo.dqi_igrace	struct-fields	EXT4-QUOTA-004,EXT4-QUOTA-011	
+v2_disk_dqinfo.dqi_flags	struct-fields	EXT4-QUOTA-004	always written as 0 by Linux and e2fsprogs
+v2_disk_dqinfo.dqi_blocks	struct-fields	EXT4-QUOTA-004,EXT4-QUOTA-007,EXT4-QUOTA-008	
+v2_disk_dqinfo.dqi_free_blk	struct-fields	EXT4-QUOTA-008	
+v2_disk_dqinfo.dqi_free_entry	struct-fields	EXT4-QUOTA-007	
+v2r0_disk_dqblk.dqb_id	struct-fields	EXT4-QUOTA-010,EXT4-QUOTA-013	quota format vfsv0 entry (32-bit limits)
+v2r0_disk_dqblk.dqb_ihardlimit	struct-fields	EXT4-QUOTA-010,EXT4-QUOTA-013	quota format vfsv0 entry (32-bit limits)
+v2r0_disk_dqblk.dqb_isoftlimit	struct-fields	EXT4-QUOTA-010,EXT4-QUOTA-013	quota format vfsv0 entry (32-bit limits)
+v2r0_disk_dqblk.dqb_curinodes	struct-fields	EXT4-QUOTA-010,EXT4-QUOTA-013	quota format vfsv0 entry (32-bit limits)
+v2r0_disk_dqblk.dqb_bhardlimit	struct-fields	EXT4-QUOTA-010,EXT4-QUOTA-013	quota format vfsv0 entry (32-bit limits)
+v2r0_disk_dqblk.dqb_bsoftlimit	struct-fields	EXT4-QUOTA-010,EXT4-QUOTA-013	quota format vfsv0 entry (32-bit limits)
+v2r0_disk_dqblk.dqb_curspace	struct-fields	EXT4-QUOTA-010,EXT4-QUOTA-013	quota format vfsv0 entry (32-bit limits)
+v2r0_disk_dqblk.dqb_btime	struct-fields	EXT4-QUOTA-012,EXT4-QUOTA-013	quota format vfsv0 entry
+v2r0_disk_dqblk.dqb_itime	struct-fields	EXT4-QUOTA-012,EXT4-QUOTA-013	quota format vfsv0 entry
+v2r1_disk_dqblk.dqb_id	struct-fields	EXT4-QUOTA-005,EXT4-QUOTA-006	usage fields present in every entry
+v2r1_disk_dqblk.dqb_pad	struct-fields	EXT4-QUOTA-005,EXT4-QUOTA-006	usage fields present in every entry
+v2r1_disk_dqblk.dqb_ihardlimit	struct-fields	EXT4-QUOTA-009,EXT4-QUOTA-010	
+v2r1_disk_dqblk.dqb_isoftlimit	struct-fields	EXT4-QUOTA-009,EXT4-QUOTA-010	
+v2r1_disk_dqblk.dqb_curinodes	struct-fields	EXT4-QUOTA-005,EXT4-QUOTA-006	usage fields present in every entry
+v2r1_disk_dqblk.dqb_bhardlimit	struct-fields	EXT4-QUOTA-009,EXT4-QUOTA-010	
+v2r1_disk_dqblk.dqb_bsoftlimit	struct-fields	EXT4-QUOTA-009,EXT4-QUOTA-010	
+v2r1_disk_dqblk.dqb_curspace	struct-fields	EXT4-QUOTA-005,EXT4-QUOTA-006	usage fields present in every entry
+v2r1_disk_dqblk.dqb_btime	struct-fields	EXT4-QUOTA-012	
+v2r1_disk_dqblk.dqb_itime	struct-fields	EXT4-QUOTA-012	
+qt_disk_dqdbheader.dqdh_next_free	struct-fields	EXT4-QUOTA-007	
+qt_disk_dqdbheader.dqdh_prev_free	struct-fields	EXT4-QUOTA-007	
+qt_disk_dqdbheader.dqdh_entries	struct-fields	EXT4-QUOTA-007	
+qt_disk_dqdbheader.dqdh_pad1	struct-fields	EXT4-QUOTA-005	padding, always zero
+qt_disk_dqdbheader.dqdh_pad2	struct-fields	EXT4-QUOTA-005	padding, always zero
+mke2fs:-b	tool-options	EXT4-BLOCKMAP-003,EXT4-BLOCKMAP-004,EXT4-BLOCKMAP-020,EXT4-BLOCKSIZE-001,EXT4-BLOCKSIZE-002,EXT4-BLOCKSIZE-003,EXT4-BLOCKSIZE-004,EXT4-BLOCKSIZE-005	block size sets the thresholds
+mke2fs:-c	tool-options	EXT4-SPECIALINO-002	runs badblocks; resulting form is the same as -l
+mke2fs:-d	tool-options	not-relevant	populates the new filesystem from a directory tree through ordinary create paths; adds no on-disk form
+mke2fs:-e	tool-options	EXT4-STATE-009,EXT4-SUPER-015,EXT4-SUPER-016,EXT4-SUPER-017	error policy (s_errors)
+mke2fs:-g	tool-options	EXT4-GROUPS-029	
+mke2fs:-i	tool-options	EXT4-BITMAPS-005,EXT4-GROUPS-030,EXT4-INODE-036	bytes-per-inode sets the inode count
+mke2fs:-j	tool-options	EXT4-JOURNAL-001,EXT4-JOURNAL-002	ext3 journal; with no extents the journal inode is block-mapped
+mke2fs:-l	tool-options	EXT4-SPECIALINO-002,EXT4-SPECIALINO-003,EXT4-SPECIALINO-004,EXT4-SPECIALINO-005,EXT4-SPECIALINO-006,EXT4-SPECIALINO-028	bad block list written into inode 1
+mke2fs:-m	tool-options	EXT4-SUPER-062,EXT4-SUPER-063	
+mke2fs:-n	tool-options	not-relevant	dry run, writes nothing; no on-disk form of its own
+mke2fs:-o	tool-options	EXT4-INODE-031,EXT4-SUPER-009,EXT4-SUPER-010,EXT4-SUPER-011	creator OS (hurd)
+mke2fs:-q	tool-options	not-relevant	output verbosity; no on-disk form of its own
+mke2fs:-r	tool-options	EXT4-SUPER-003	revision 0 filesystems; option removed; only revision 1 accepted, revision 0 via -E revision=0; -r only accepts 1; revision 0 is made with -E revision=0
+mke2fs:-s	tool-options	not-relevant	the option has been removed: mke2fs exits with an error and asks for -O sparse_super
+mke2fs:-t	tool-options	EXT4-BLOCKMAP-001,EXT4-FEATURES-001,EXT4-FEATURES-002,EXT4-JOURNAL-002	-t ext2 or -t ext3 selects no extents (mke2fs.conf [fs_types]: ext3 = has_journal, ext2 absent, ext4 has extent); filesystem type picks the feature set
+mke2fs:-v	tool-options	not-relevant	output verbosity; no on-disk form of its own
+mke2fs:-C	tool-options	EXT4-BIGALLOC-001,EXT4-BIGALLOC-002,EXT4-BIGALLOC-003,EXT4-BIGALLOC-004	
+mke2fs:-D	tool-options	not-relevant	direct I/O to the device; no on-disk form of its own
+mke2fs:-E	tool-options	not-relevant	switch that introduces the extended options, each of which has its own row; no on-disk form of its own
+mke2fs:-F	tool-options	not-relevant	overrides safety checks; no on-disk form of its own
+mke2fs:-G	tool-options	EXT4-GROUPS-015,EXT4-GROUPS-016,EXT4-GROUPS-017,EXT4-GROUPS-018	
+mke2fs:-I	tool-options	EXT4-CSUM-010,EXT4-INODE-001,EXT4-INODE-004,EXT4-INODE-005,EXT4-PROJECT-001,EXT4-PROJECT-008	inode size; inode size selects whether projid and checksum_hi fit
+mke2fs:-J	tool-options	EXT4-FASTCOMMIT-001,EXT4-JOURNAL-005,EXT4-JOURNAL-009,EXT4-JOURNAL-010,EXT4-JOURNAL-014,EXT4-JOURNAL-018	
+mke2fs:-K	tool-options	not-relevant	deprecated spelling of -E nodiscard; no on-disk form of its own
+mke2fs:-L	tool-options	EXT4-SUPER-033,EXT4-SUPER-034	
+mke2fs:-M	tool-options	EXT4-SUPER-037,EXT4-SUPER-039	
+mke2fs:-N	tool-options	EXT4-BITMAPS-005,EXT4-GROUPS-030,EXT4-INODE-036	explicit inode count
+mke2fs:-O	tool-options	EXT4-BLOCKMAP-024,EXT4-BLOCKMAP-032,EXT4-CRYPT-012,EXT4-CSUM-018,EXT4-FEATURES-001,EXT4-FEATURES-002,EXT4-FEATURES-006,EXT4-FEATURES-007,EXT4-FEATURES-009,EXT4-FEATURES-010,EXT4-FEATURES-011,EXT4-FEATURES-012,EXT4-FEATURES-013,EXT4-MMP-001,EXT4-SUPER-059,EXT4-SUPER-060,EXT4-SUPER-061	-O ^extent builds a block-mapped filesystem; feature selection; each feature's own area owns its cases
+mke2fs:-R	tool-options	not-relevant	deprecated spelling of -E; no on-disk form of its own
+mke2fs:-S	tool-options	not-relevant	recovery mode that rewrites only the superblock and group descriptors over existing structures; no on-disk form of its own
+mke2fs:-T	tool-options	EXT4-BLOCKSIZE-001	usage types small/floppy select 1 KiB blocks
+mke2fs:-U	tool-options	EXT4-SUPER-035,EXT4-SUPER-036	
+mke2fs:-V	tool-options	not-relevant	prints the version; no on-disk form of its own
+mke2fs:-z	tool-options	not-relevant	undo file for the tool run; no on-disk form of its own
+mke2fs:-E desc-size	tool-options	EXT4-GROUPS-010,EXT4-GROUPS-011	
+mke2fs:-E desc_size	tool-options	EXT4-GROUPS-010,EXT4-GROUPS-011	
+mke2fs:-E hash_seed	tool-options	EXT4-SUPER-024,EXT4-SUPER-025	
+mke2fs:-E offset	tool-options	EXT4-BLOCKSIZE-006	
+mke2fs:-E mmp_update_interval	tool-options	EXT4-MMP-006,EXT4-MMP-007,EXT4-MMP-008	
+mke2fs:-E no_copy_xattrs	tool-options	EXT4-XATTR-025	
+mke2fs:-E num_backup_sb	tool-options	EXT4-GROUPS-006,EXT4-GROUPS-007	
+mke2fs:-E packed_meta_blocks	tool-options	EXT4-GROUPS-019	
+mke2fs:-E stride	tool-options	EXT4-GROUPS-031,EXT4-SUPER-067	
+mke2fs:-E stripe-width	tool-options	EXT4-SUPER-067,EXT4-SUPER-068	
+mke2fs:-E stripe_width	tool-options	EXT4-SUPER-067,EXT4-SUPER-068	
+mke2fs:-E resize	tool-options	EXT4-RESIZE-003	
+mke2fs:-E revision	tool-options	EXT4-SUPER-003	
+mke2fs:-E test_fs	tool-options	EXT4-SUPER-023	
+mke2fs:-E lazy_itable_init	tool-options	EXT4-BITMAPS-008,EXT4-INODE-035	
+mke2fs:-E assume_storage_prezeroed	tool-options	EXT4-BITMAPS-008,EXT4-INODE-035,EXT4-JOURNAL-050	skips itable zeroing; opposite option: skips zeroing the journal because storage is known zero; relates to the stale-journal-area form; marks inode tables as zeroed without writing zeros
+mke2fs:-E lazy_journal_init	tool-options	EXT4-JOURNAL-050	
+mke2fs:-E root_owner	tool-options	EXT4-OWNER-008	
+mke2fs:-E root_perms	tool-options	EXT4-OWNER-009	
+mke2fs:-E root_selinux	tool-options	EXT4-XATTR-025	
+mke2fs:-E discard	tool-options	not-relevant	TRIM at mkfs time, affects the device content only
+mke2fs:-E nodiscard	tool-options	not-relevant	skips TRIM at mkfs time, affects the device content only
+mke2fs:-E quotatype	tool-options	EXT4-PROJECT-003,EXT4-QUOTA-001,EXT4-QUOTA-002,EXT4-QUOTA-003	
+mke2fs:-E android_sparse	tool-options	not-relevant	output container (Android sparse image), not a filesystem structure
+mke2fs:-E encoding	tool-options	EXT4-CASEFOLD-001	
+mke2fs:-E encoding_flags	tool-options	EXT4-CASEFOLD-002	
+mke2fs:-E orphan_file_size	tool-options	EXT4-ORPHAN-010,EXT4-ORPHAN-011,EXT4-ORPHAN-018	
+tune2fs:-c	tool-options	EXT4-SUPER-040,EXT4-SUPER-041,EXT4-SUPER-042,EXT4-SUPER-043	
+tune2fs:-e	tool-options	EXT4-STATE-009,EXT4-SUPER-015,EXT4-SUPER-016,EXT4-SUPER-017	error policy (s_errors)
+tune2fs:-f	tool-options	not-relevant	force flag; no on-disk form of its own
+tune2fs:-g	tool-options	EXT4-SUPER-064	
+tune2fs:-i	tool-options	EXT4-SUPER-040,EXT4-SUPER-041,EXT4-SUPER-042,EXT4-SUPER-043	
+tune2fs:-j	tool-options	EXT4-JOURNAL-001,EXT4-JOURNAL-008	
+tune2fs:-l	tool-options	not-relevant	list only; no change to the image
+tune2fs:-m	tool-options	EXT4-SUPER-062,EXT4-SUPER-063	
+tune2fs:-o	tool-options	EXT4-SUPER-027,EXT4-SUPER-028,EXT4-SUPER-029,EXT4-SUPER-030	
+tune2fs:-r	tool-options	EXT4-SUPER-062,EXT4-SUPER-063	reserved block count in blocks
+tune2fs:-s	tool-options	EXT4-GROUPS-003,EXT4-GROUPS-004	deprecated switch for the sparse_super feature
+tune2fs:-u	tool-options	EXT4-SUPER-064	
+tune2fs:-C	tool-options	EXT4-SUPER-040,EXT4-SUPER-041,EXT4-SUPER-042,EXT4-SUPER-043	
+tune2fs:-E	tool-options	not-relevant	switch that introduces the extended options, each of which has its own row; no on-disk form of its own
+tune2fs:-I	tool-options	EXT4-INODE-015	
+tune2fs:-J	tool-options	EXT4-FASTCOMMIT-002,EXT4-JOURNAL-009,EXT4-JOURNAL-012	
+tune2fs:-L	tool-options	EXT4-SUPER-033,EXT4-SUPER-034	
+tune2fs:-M	tool-options	EXT4-SUPER-038,EXT4-SUPER-039	
+tune2fs:-O	tool-options	EXT4-CRYPT-012,EXT4-CSUM-006,EXT4-CSUM-018,EXT4-FEATURES-001,EXT4-FEATURES-002,EXT4-FEATURES-006,EXT4-FEATURES-007,EXT4-FEATURES-009,EXT4-FEATURES-010,EXT4-FEATURES-011,EXT4-FEATURES-012,EXT4-FEATURES-013,EXT4-MMP-001,EXT4-SUPER-059,EXT4-SUPER-060,EXT4-SUPER-061	feature toggling; each feature's own area owns its cases
+tune2fs:-T	tool-options	EXT4-SUPER-043	
+tune2fs:-U	tool-options	EXT4-CSUM-019,EXT4-SUPER-035,EXT4-SUPER-036	
+tune2fs:-z	tool-options	not-relevant	undo file for the tool run; no on-disk form of its own
+tune2fs:-Q	tool-options	EXT4-PROJECT-003,EXT4-QUOTA-001,EXT4-QUOTA-016	
+tune2fs:-Q usr	tool-options	EXT4-QUOTA-001,EXT4-QUOTA-002	-Q usr: enables user quota
+tune2fs:-Q ^usr	tool-options	EXT4-QUOTA-003	-Q ^usr: disables user quota
+tune2fs:-Q grp	tool-options	EXT4-QUOTA-003	-Q grp: enables group quota
+tune2fs:-Q ^grp	tool-options	EXT4-QUOTA-002	-Q ^grp: disables group quota
+tune2fs:-Q prj	tool-options	EXT4-PROJECT-002	
+tune2fs:-Q ^prj	tool-options	EXT4-PROJECT-009	
+tune2fs:-E clear-mmp	tool-options	EXT4-MMP-003	
+tune2fs:-E clear_mmp	tool-options	EXT4-MMP-003	
+tune2fs:-E mmp_update_interval	tool-options	EXT4-MMP-006,EXT4-MMP-007,EXT4-MMP-008	
+tune2fs:-E force_fsck	tool-options	EXT4-STATE-005,EXT4-STATE-008,EXT4-STATE-012	
+tune2fs:-E test_fs	tool-options	EXT4-SUPER-023	
+tune2fs:-E ^test_fs	tool-options	EXT4-SUPER-023	clears the flag
+tune2fs:-E stride	tool-options	EXT4-SUPER-067	
+tune2fs:-E stripe-width	tool-options	EXT4-SUPER-067,EXT4-SUPER-068	
+tune2fs:-E stripe_width	tool-options	EXT4-SUPER-067,EXT4-SUPER-068	
+tune2fs:-E hash_alg	tool-options	EXT4-HTREE-007,EXT4-HTREE-008,EXT4-HTREE-009,EXT4-SUPER-024,EXT4-SUPER-026	
+tune2fs:-E hash-alg	tool-options	EXT4-HTREE-007,EXT4-HTREE-008,EXT4-HTREE-009,EXT4-SUPER-024,EXT4-SUPER-026	
+tune2fs:-E mount_opts	tool-options	EXT4-SUPER-031,EXT4-SUPER-032	
+tune2fs:-E encoding	tool-options	EXT4-CASEFOLD-001	
+tune2fs:-E encoding_flags	tool-options	EXT4-CASEFOLD-002	
+tune2fs:-E orphan_file_size	tool-options	EXT4-ORPHAN-010	
+EXT4_XATTR_INDEX_USER	xattr-namespaces	EXT4-XATTR-012,EXT4-XATTR-030	
+EXT4_XATTR_INDEX_POSIX_ACL_ACCESS	xattr-namespaces	EXT4-ACL-001	
+EXT4_XATTR_INDEX_POSIX_ACL_DEFAULT	xattr-namespaces	EXT4-ACL-002,EXT4-ACL-008	
+EXT4_XATTR_INDEX_TRUSTED	xattr-namespaces	EXT4-XATTR-012	
+EXT4_XATTR_INDEX_LUSTRE	xattr-namespaces	EXT4-XATTR-014	
+EXT4_XATTR_INDEX_SECURITY	xattr-namespaces	EXT4-XATTR-012	
+EXT4_XATTR_INDEX_SYSTEM	xattr-namespaces	EXT4-INLINE-033	index 7 used for system.data (the doc says 'inline_data only?')
+EXT4_XATTR_INDEX_RICHACL	xattr-namespaces	EXT4-XATTR-014	
+EXT4_XATTR_INDEX_ENCRYPTION	xattr-namespaces	EXT4-CRYPT-004,EXT4-CRYPT-027	
+EXT4_XATTR_INDEX_HURD	xattr-namespaces	EXT4-XATTR-015	
+handler:EXT4_XATTR_INDEX_USER	xattr-namespaces	EXT4-XATTR-012,EXT4-XATTR-030	
+handler:EXT4_XATTR_INDEX_POSIX_ACL_ACCESS	xattr-namespaces	EXT4-ACL-001	
+handler:EXT4_XATTR_INDEX_POSIX_ACL_DEFAULT	xattr-namespaces	EXT4-ACL-002,EXT4-ACL-008	
+handler:EXT4_XATTR_INDEX_TRUSTED	xattr-namespaces	EXT4-XATTR-012	
+handler:EXT4_XATTR_INDEX_SECURITY	xattr-namespaces	EXT4-XATTR-012	
+handler:EXT4_XATTR_INDEX_HURD	xattr-namespaces	EXT4-XATTR-015	
+EXT4_XATTR_NAME_ENCRYPTION_CONTEXT	xattr-namespaces	EXT4-CRYPT-004,EXT4-CRYPT-027	
+EXT4_BG_INODE_BITMAP_CSUM_HI_END	enum-values	EXT4-CSUM-007,EXT4-CSUM-008	
+EXT4_BG_BLOCK_BITMAP_CSUM_HI_END	enum-values	EXT4-CSUM-007,EXT4-CSUM-008	
+HKDF_CONTEXT_KEY_IDENTIFIER_FOR_HW_WRAPPED_KEY	enum-values	not-relevant	KDF context used only when the key added is hardware-wrapped (fs/crypto/keyring.c); the identifier it yields lands in the same fscrypt_context_v2.master_key_identifier field (EXT4-CRYPT-004) and needs the hardware to recompute; no separate on-disk form
+EXT4_IOC_CHECKPOINT_FLAG_VALID	enum-values	not-relevant	mask of the three checkpoint flags, used by ioctl.c to reject unknown bits; no on-disk form
+V2_INITQMAGICS	enum-values	EXT4-QUOTA-004,EXT4-QUOTA-013,EXT4-QUOTA-014	
+V2_INITQVERSIONS	enum-values	EXT4-QUOTA-004,EXT4-QUOTA-013,EXT4-QUOTA-014	
+EXT4_INODE_COMPRBLK	inode-flags	not-relevant	compression-era i_flags bit (bit 9): outside EXT2_FL_USER_MODIFIABLE (0x604B80FF) so FS_IOC_SETFLAGS cannot set it; set by no kernel code and by no e2fsprogs tool (create_inode COPY_FLAGS_MASK omits it)
+v1_disk_dqblk.dqb_bhardlimit	struct-fields	EXT4-QUOTA-015	
+v1_disk_dqblk.dqb_bsoftlimit	struct-fields	EXT4-QUOTA-015	
+v1_disk_dqblk.dqb_btime	struct-fields	EXT4-QUOTA-015	
+v1_disk_dqblk.dqb_curblocks	struct-fields	EXT4-QUOTA-015	
+v1_disk_dqblk.dqb_curinodes	struct-fields	EXT4-QUOTA-015	
+v1_disk_dqblk.dqb_ihardlimit	struct-fields	EXT4-QUOTA-015	
+v1_disk_dqblk.dqb_isoftlimit	struct-fields	EXT4-QUOTA-015	
+v1_disk_dqblk.dqb_itime	struct-fields	EXT4-QUOTA-015	

@@ -1,0 +1,33 @@
+{"id": "EXT4-CASEFOLD-001", "source_add": {"kind": "kernel", "ref": "fs/unicode/utf8data.c_shipped: utf8agetab (last entry 0xc0100 = Unicode 12.1.0), utf8nfdicfdata"}}
+{"id": "EXT4-CASEFOLD-001", "source_add": {"kind": "kernel", "ref": "fs/unicode/mkutf8data.c: write_file (utf8agetab, utf8nfdicfdata, utf8nfdidata layout)"}}
+{"id": "EXT4-CASEFOLD-007", "source_add": {"kind": "kernel", "ref": "fs/unicode/utf8-norm.c: utf8nlen, utf8byte (NFD with CCC ordering, decomposition from trie leaves)"}}
+{"id": "EXT4-CASEFOLD-007", "source_add": {"kind": "kernel", "ref": "fs/unicode/mkutf8data.c: nfdicf_init (only status C and F foldings), nfdicf_decompose (full recursive expansion), ignore_init"}}
+{"id": "EXT4-CASEFOLD-007", "source_add": {"kind": "kernel", "ref": "fs/unicode/utf8data.c_shipped: utf8nfdicfdata, utf8data (generated nfdicf trie)"}}
+{"id": "EXT4-CASEFOLD-007", "source_add": {"kind": "kernel", "ref": "fs/unicode/utf8n.h: struct utf8data, struct utf8data_table"}}
+{"id": "EXT4-CASEFOLD-008", "source_add": {"kind": "kernel", "ref": "fs/unicode/utf8-norm.c: utf8nlookup (NULL leaf for sequences the trie lacks), utf8byte (returns -1 for a binary blob)"}}
+{"id": "EXT4-CASEFOLD-008", "source_add": {"kind": "kernel", "ref": "fs/unicode/utf8n.h: utf8byte, utf8nlen (-1 if the input is not valid UTF-8)"}}
+{"id": "EXT4-NAMES-004", "source_add": {"kind": "kernel", "ref": "fs/unicode/utf8-norm.c: UTF-8 valid ranges comment, utf8nlookup (trie leaves only for shortest-form, non-surrogate sequences up to U+10FFFF)"}}
+{"id": "EXT4-NAMES-016", "source_add": {"kind": "kernel", "ref": "fs/unicode/utf8-norm.c: UTF-8 valid ranges comment (surrogates 0xD800 - 0xDFFF not allowed), utf8nlookup"}}
+{"id": "EXT4-NAMES-007", "source_add": {"kind": "kernel", "ref": "fs/unicode/utf8-norm.c: utf8byte (canonical reordering), utf8hangul"}}
+{"id": "EXT4-NAMES-007", "source_add": {"kind": "kernel", "ref": "fs/unicode/mkutf8data.c: nfdi_init, ignore_compatibility_form, hangul_decompose, nfdi_decompose"}}
+{"id": "EXT4-VERITY-001", "source_add": {"kind": "kernel", "ref": "fs/verity/Kconfig: FS_VERITY (ext4 listed among supporting filesystems)"}}
+{"id": "EXT4-VERITY-002", "source_add": {"kind": "kernel", "ref": "fs/verity/enable.c: enable_verity (descriptor version 1, hash_algorithm, log_blocksize, salt, sig_size, data_size = i_size)"}}
+{"id": "EXT4-VERITY-002", "source_add": {"kind": "kernel", "ref": "fs/verity/enable.c: build_merkle_tree, write_merkle_tree_block (tree written in block_size units by level)"}}
+{"id": "EXT4-VERITY-002", "source_add": {"kind": "kernel", "ref": "fs/verity/read_metadata.c: fsverity_read_descriptor (descriptor returned with sig_size zeroed and without the signature)"}}
+{"id": "EXT4-VERITY-002", "source_add": {"kind": "kernel", "ref": "fs/verity/measure.c: fsverity_ioctl_measure (digest_algorithm is the index into fsverity_hash_algs)"}}
+{"id": "EXT4-VERITY-005", "source_add": {"kind": "kernel", "ref": "fs/verity/enable.c: hash_one_block (data block shorter than block_size is zero-padded before hashing), build_merkle_tree"}}
+{"id": "EXT4-VERITY-006", "source_add": {"kind": "kernel", "ref": "fs/verity/enable.c: hash_one_block, build_merkle_tree (unfilled tail of a tree block is zero-padded and the block is written whole)"}}
+{"id": "EXT4-VERITY-007", "source_add": {"kind": "kernel", "ref": "fs/verity/enable.c: build_merkle_tree (level_offset from level_start, buffers per level, root hash from the top level)"}}
+{"id": "EXT4-VERITY-007", "source_add": {"kind": "kernel", "ref": "fs/verity/fsverity_private.h: FS_VERITY_MAX_LEVELS, struct merkle_tree_params (level_start, num_levels)"}}
+{"id": "EXT4-VERITY-007", "source_add": {"kind": "kernel", "ref": "fs/verity/verify.c: verify_data_block (level 0 is the leaf level; hblock_idx = level_start[level] + index)"}}
+{"id": "EXT4-VERITY-008", "source_add": {"kind": "kernel", "ref": "fs/verity/enable.c: build_merkle_tree (data_size == 0: root hash all zeros, no tree blocks)"}}
+{"id": "EXT4-VERITY-009", "source_add": {"kind": "kernel", "ref": "fs/verity/fsverity_private.h: struct fsverity_hash_alg (digest_size, block_size, algo_id differs from FS_VERITY_HASH_ALG_*)"}}
+{"id": "EXT4-VERITY-009", "source_add": {"kind": "kernel", "ref": "fs/verity/measure.c: fsverity_ioctl_measure (digest_algorithm = hash_alg - fsverity_hash_algs)"}}
+{"id": "EXT4-VERITY-010", "source_add": {"kind": "kernel", "ref": "fs/verity/enable.c: fsverity_ioctl_enable (block_size must be a power of 2), enable_verity (log_blocksize = ilog2(block_size))"}}
+{"id": "EXT4-VERITY-010", "source_add": {"kind": "kernel", "ref": "fs/verity/verify.c: verify_data_block (data blocks fully past EOF in the page spanning EOF must be zero when the tree block size is below the page size)"}}
+{"id": "EXT4-VERITY-011", "source_add": {"kind": "kernel", "ref": "fs/verity/enable.c: fsverity_ioctl_enable (salt_size above the descriptor salt field returns EMSGSIZE), enable_verity (salt copied into the descriptor)"}}
+{"id": "EXT4-VERITY-012", "source_add": {"kind": "kernel", "ref": "fs/verity/enable.c: fsverity_ioctl_enable (sig_size above FS_VERITY_MAX_SIGNATURE_SIZE returns EMSGSIZE), enable_verity (signature copied after the descriptor)"}}
+{"id": "EXT4-VERITY-012", "source_add": {"kind": "kernel", "ref": "fs/verity/fsverity_private.h: FS_VERITY_MAX_SIGNATURE_SIZE (FS_VERITY_MAX_DESCRIPTOR_SIZE minus sizeof(struct fsverity_descriptor))"}}
+{"id": "EXT4-VERITY-012", "source_add": {"kind": "kernel", "ref": "fs/verity/signature.c: fsverity_verify_signature (PKCS#7 over struct fsverity_formatted_digest: magic \"FSVerity\", le16 algorithm, le16 digest size, digest)"}}
+{"id": "EXT4-VERITY-012", "source_add": {"kind": "kernel", "ref": "fs/verity/read_metadata.c: fsverity_read_signature (ENODATA when sig_size is 0)"}}
+{"id": "EXT4-VERITY-012", "source_add": {"kind": "kernel", "ref": "fs/verity/Kconfig: FS_VERITY_BUILTIN_SIGNATURES"}}

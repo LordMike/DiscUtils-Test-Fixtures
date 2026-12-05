@@ -1,0 +1,4 @@
+{"id": "EXT4-CASEFOLD-001", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/utf8data.h: utf8vers (0xc0100 = Unicode 12.1.0), utf8agetab"}}
+{"id": "EXT4-CASEFOLD-007", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/utf8data.h: utf8nfdicfdata (NFD + casefold tables used for hashing)"}}
+{"id": "EXT4-CASEFOLD-008", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/utf8n.h: utf8byte, utf8cursor (return -1 for input that is not valid UTF-8)"}}
+{"id": "EXT4-CASEFOLD-007", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/utf8n.h: utf8nfdicf (NFD, ignorable code points removed, full casefold)"}}

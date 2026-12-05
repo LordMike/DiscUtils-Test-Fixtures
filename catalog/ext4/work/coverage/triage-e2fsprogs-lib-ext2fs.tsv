@@ -1,0 +1,69 @@
+repo	path	decision	reason
+e2fsprogs	lib/ext2fs/atexit.c	skip	in-memory-only: process exit handler that flushes/closes open handles, no on-disk logic
+e2fsprogs	lib/ext2fs/badblocks.c	skip	in-memory-only: badblocks list data structure in memory; on-disk bad-block inode is read in read_bb.c
+e2fsprogs	lib/ext2fs/bb_compat.c	skip	in-memory-only: compatibility wrapper around the in-memory badblocks list
+e2fsprogs	lib/ext2fs/bitops.c	read	bit set/test helpers used for on-disk bitmap bit order
+e2fsprogs	lib/ext2fs/bitops.h	read	declares bit set/test helpers used for on-disk bitmap bit order
+e2fsprogs	lib/ext2fs/blkmap64_ba.c	skip	in-memory-only: block map backed by a bit array, never serialized
+e2fsprogs	lib/ext2fs/blkmap64_rb.c	skip	in-memory-only: block map backed by a red-black tree, never serialized
+e2fsprogs	lib/ext2fs/bmap64.h	skip	in-memory-only: declarations for the in-memory block map API
+e2fsprogs	lib/ext2fs/brel.h	skip	in-memory-only: block relocation table declarations used by resize/e2fsck
+e2fsprogs	lib/ext2fs/brel_ma.c	skip	in-memory-only: block relocation table, never serialized
+e2fsprogs	lib/ext2fs/compiler.h	skip	build glue: compiler attribute macros
+e2fsprogs	lib/ext2fs/crc16.c	read	CRC-16 used for group descriptor checksums (uninit_bg, csum.c)
+e2fsprogs	lib/ext2fs/crc16.h	read	declares the CRC-16 used for group descriptor checksums
+e2fsprogs	lib/ext2fs/crc32c.c	read	CRC-32C used for metadata_csum on-disk checksums
+e2fsprogs	lib/ext2fs/crc32c_defs.h	read	CRC-32C definitions used for metadata_csum on-disk checksums
+e2fsprogs	lib/ext2fs/dblist.c	skip	in-memory-only: directory block list kept in memory; directory block contents are handled in dblist_dir.c and dirblock.c
+e2fsprogs	lib/ext2fs/digest_encode.c	read	digest encoding helper reached from fileio.c and e4crypt (on-disk key/identifier material)
+e2fsprogs	lib/ext2fs/dosio.c	skip	platform I/O manager for DOS, no on-disk format logic
+e2fsprogs	lib/ext2fs/dosio.h	skip	platform I/O manager declarations for DOS
+e2fsprogs	lib/ext2fs/dupfs.c	read	duplicates the filesystem handle, including superblock and group descriptor copies
+e2fsprogs	lib/ext2fs/e2image.h	read	e2image metadata image format header
+e2fsprogs	lib/ext2fs/ext2_err.et.in	skip	error-message table: text only, no format content
+e2fsprogs	lib/ext2fs/ext2_types.h.in	read	generated type definitions for on-disk integer types
+e2fsprogs	lib/ext2fs/ext2fs.pc.in	skip	build glue: pkg-config template
+e2fsprogs	lib/ext2fs/ext2fsP.h	read	internal library header defining in-memory filesystem state and flags that drive on-disk access
+e2fsprogs	lib/ext2fs/flushb.c	skip	platform/ioctl wrapper that flushes device buffers, no format logic
+e2fsprogs	lib/ext2fs/freefs.c	skip	in-memory-only: frees the in-memory filesystem handle on close
+e2fsprogs	lib/ext2fs/gen_bitmap.c	skip	in-memory-only: generic bitmap container; on-disk bitmap reads and writes are in read_bitmaps.c and write_bitmaps.c
+e2fsprogs	lib/ext2fs/gen_crc32ctable.c	read	generator for the CRC-32C table used by metadata_csum
+e2fsprogs	lib/ext2fs/getenv.c	skip	in-memory-only: environment variable lookup helper
+e2fsprogs	lib/ext2fs/getsectsize.c	skip	platform device query for sector size, no format logic
+e2fsprogs	lib/ext2fs/getsize.c	skip	platform device size query used for sizing, not on-disk format
+e2fsprogs	lib/ext2fs/hashmap.c	skip	in-memory-only: generic hash map container
+e2fsprogs	lib/ext2fs/hashmap.h	skip	in-memory-only: hash map declarations
+e2fsprogs	lib/ext2fs/inline.c	read	inline data handling for inodes (inline_data feature)
+e2fsprogs	lib/ext2fs/inode_io.c	skip	I/O manager that backs the filesystem with an in-memory inode, no on-disk format logic
+e2fsprogs	lib/ext2fs/irel.h	skip	in-memory-only: inode relocation table declarations used by resize/e2fsck
+e2fsprogs	lib/ext2fs/irel_ma.c	skip	in-memory-only: inode relocation table, never serialized
+e2fsprogs	lib/ext2fs/ismounted.c	skip	platform check for whether a device is mounted, no format logic
+e2fsprogs	lib/ext2fs/kernel-list.h	skip	in-memory-only: linked list macros copied from the kernel
+e2fsprogs	lib/ext2fs/lookup.c	read	directory lookup by name, reads on-disk directory entries via ext2fs_dir_iterate
+e2fsprogs	lib/ext2fs/native.c	read	reports host byte-order flag that controls on-disk byte swapping
+e2fsprogs	lib/ext2fs/nt_io.c	skip	platform I/O manager for Windows NT, no on-disk format logic
+e2fsprogs	lib/ext2fs/progress.c	skip	progress output for user display only
+e2fsprogs	lib/ext2fs/qcow2.c	skip	I/O manager for qcow2 container images, not the ext4 on-disk format
+e2fsprogs	lib/ext2fs/qcow2.h	skip	declarations for the qcow2 container I/O manager
+e2fsprogs	lib/ext2fs/rbtree.c	skip	in-memory-only: red-black tree implementation
+e2fsprogs	lib/ext2fs/rbtree.h	skip	in-memory-only: red-black tree declarations
+e2fsprogs	lib/ext2fs/sha256.c	read	SHA-256 digest implementation used by digest_encode.c and fileio.c
+e2fsprogs	lib/ext2fs/sha512.c	read	SHA-512 digest implementation used by digest_encode.c and fileio.c
+e2fsprogs	lib/ext2fs/sparse_io.c	skip	I/O manager that writes sparse output, no on-disk format logic
+e2fsprogs	lib/ext2fs/tdb.h	skip	declarations for the tdb key-value store, unrelated to the filesystem format
+e2fsprogs	lib/ext2fs/tdbtool.c	skip	user tool for inspecting tdb files, output formatting only
+e2fsprogs	lib/ext2fs/tst_bitmaps_cmd.ct	skip	test harness command table
+e2fsprogs	lib/ext2fs/tst_bitmaps_cmds	skip	test harness command script for the bitmap test
+e2fsprogs	lib/ext2fs/tst_bitmaps_exp	skip	test expectation output
+e2fsprogs	lib/ext2fs/tst_bitops.c	skip	test program for bit helpers
+e2fsprogs	lib/ext2fs/tst_byteswap.c	skip	test program for byte swapping
+e2fsprogs	lib/ext2fs/tst_cmds.ct	skip	test harness command table
+e2fsprogs	lib/ext2fs/tst_fs_struct.c	skip	test program printing structure sizes, not a format definition
+e2fsprogs	lib/ext2fs/tst_getsectsize.c	skip	test program for sector size query
+e2fsprogs	lib/ext2fs/tst_getsize.c	skip	test program for device size query
+e2fsprogs	lib/ext2fs/tst_libext2fs.c	skip	test program for library setup
+e2fsprogs	lib/ext2fs/tst_types.c	skip	test program printing type sizes
+e2fsprogs	lib/ext2fs/utf8data.h	read	Unicode casefold table used for case-insensitive directory name hashing
+e2fsprogs	lib/ext2fs/utf8n.h	read	Unicode normalization used for case-insensitive directory name handling
+e2fsprogs	lib/ext2fs/version.c	skip	version string only
+e2fsprogs	lib/ext2fs/windows_io.c	skip	platform I/O manager for Windows, no on-disk format logic

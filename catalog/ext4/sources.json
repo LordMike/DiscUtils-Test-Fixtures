@@ -1,0 +1,81 @@
+{
+  "filesystem": "ext4",
+  "pinned_on": "2026-12-04",
+  "sources": [
+    {
+      "kind": "kernel",
+      "name": "Linux",
+      "repo": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git",
+      "tag": "v7.3",
+      "commit": "c03c1a14507dfaf8b856c2608f9ac216021fc222",
+      "paths": [
+        "fs/ext4/",
+        "fs/jbd2/",
+        "fs/crypto/",
+        "fs/verity/",
+        "fs/unicode/",
+        "fs/quota/",
+        "fs/xattr.c",
+        "fs/posix_acl.c",
+        "fs/readdir.c",
+        "include/linux/jbd2.h",
+        "include/linux/fs.h",
+        "include/linux/fscrypt.h",
+        "include/linux/fsverity.h",
+        "include/linux/unicode.h",
+        "include/linux/quota.h",
+        "include/linux/posix_acl_xattr.h",
+        "include/uapi/linux/fs.h",
+        "include/uapi/linux/ext4.h",
+        "include/uapi/linux/fscrypt.h",
+        "include/uapi/linux/fsverity.h",
+        "include/uapi/linux/xattr.h",
+        "include/uapi/linux/stat.h",
+        "include/uapi/linux/quota.h",
+        "include/uapi/linux/magic.h",
+        "include/uapi/linux/posix_acl.h",
+        "include/uapi/linux/posix_acl_xattr.h",
+        "include/trace/events/ext4.h",
+        "include/linux/uidgid.h"
+      ]
+    },
+    {
+      "kind": "doc",
+      "name": "Kernel ext4 documentation",
+      "repo": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git",
+      "tag": "v7.3",
+      "commit": "c03c1a14507dfaf8b856c2608f9ac216021fc222",
+      "paths": [
+        "Documentation/filesystems/ext4/",
+        "Documentation/admin-guide/ext4.rst",
+        "Documentation/filesystems/fscrypt.rst",
+        "Documentation/filesystems/fsverity.rst"
+      ]
+    },
+    {
+      "kind": "tools",
+      "name": "e2fsprogs",
+      "repo": "https://git.kernel.org/pub/scm/fs/ext2/e2fsprogs.git",
+      "tag": "v1.47.4",
+      "commit": "7ee1d505ef3b37831215f490411f346fe57e9053",
+      "paths": [
+        "lib/ext2fs/",
+        "lib/e2p/",
+        "misc/",
+        "debugfs/",
+        "e2fsck/",
+        "resize/",
+        "doc/",
+        "tests/",
+        "lib/support/mkquota.c",
+        "lib/support/quotaio.c",
+        "lib/support/quotaio.h",
+        "lib/support/quotaio_tree.c",
+        "lib/support/quotaio_tree.h",
+        "lib/support/quotaio_v2.c",
+        "lib/support/quotaio_v2.h"
+      ]
+    }
+  ],
+  "previous": null
+}

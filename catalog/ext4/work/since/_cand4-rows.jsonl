@@ -1,0 +1,1 @@
+{"id": "EXT4-PROJECT-003", "symbol": "ext4_enable_quotas", "repo": "linux", "commit": "689c958cbe6be4f211b40747951a3ba2c73b6715", "release": "v4.5", "citation": {"kind": "kernel-history", "ref": "689c958cbe6b ext4: add project quota support", "at": "v4.5"}, "method": "by-hand", "symbol_kind": "reviewed", "defined_by": "commit named in the decision", "alternates": [], "why": ""}

@@ -1,0 +1,9 @@
+repo	path	decision	reason
+e2fsprogs	lib/ext2fs/tdb/build-tdb	skip	build glue: shell script that concatenates Samba TDB sources into a standalone tree and runs quilt; no on-disk ext4 content
+e2fsprogs	lib/ext2fs/tdb/patches/copyright	skip	quilt patch to the license/header comment text of the vendored TDB tdb.c; no format content
+e2fsprogs	lib/ext2fs/tdb/patches/ext2tdb-rename	skip	quilt patch adding #define renames for the TDB key-value API (tdb_* to ext2fs_tdb_*); names only, no ext4 structures
+e2fsprogs	lib/ext2fs/tdb/patches/replace-includes	skip	quilt patch swapping Samba replace.h includes for libc headers and standalone compile shims; build glue, no ext4 format content
+e2fsprogs	lib/ext2fs/tdb/patches/series	skip	quilt series file: ordered list of patch names only, no content
+e2fsprogs	lib/ext2fs/tdb/patches/static-functions	skip	quilt patch adding static to one internal TDB freelist helper; linkage change in a key-value database, no ext4 on-disk format
+e2fsprogs	lib/ext2fs/tdb/patches/static-prototypes	skip	quilt patch removing internal TDB prototype declarations; the vendored key-value store is unrelated to ext4 on-disk structures
+e2fsprogs	lib/ext2fs/tdb/patches/tdbtool-includes	skip	quilt patch changing the include list of the tdbtool diagnostic program; userspace tool glue, no ext4 format content

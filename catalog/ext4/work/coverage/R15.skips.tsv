@@ -1,0 +1,7 @@
+linux	fs/ext4/Kconfig	Build-time configuration options (help texts, dependencies, KUnit switch); EXT4_USE_FOR_EXT2 is already a ledger row in ledger-candidates.jsonl; no on-disk structure
+linux	fs/ext4/extents_status.c	In-memory per-inode extent status tree, pending-reservation tree and shrinker (the file's own comment: no corresponding on-disk data); the only format-adjacent constant, EXT_MAX_BLOCKS, is covered by EXT4-EXTENTS-018
+linux	fs/ext4/extents_status.h	Declarations of the in-memory extent status tree (ES_* status bits live in memory only)
+linux	fs/ext4/fsmap.h	FS_IOC_GETFSMAP in-kernel structures and EXT4_FMR_OWN_* owner codes; ioctl interface, nothing stored on disk
+linux	fs/ext4/fsync.c	fsync/fdatasync paths and barrier decisions; runtime behaviour with no new on-disk form
+linux	fs/ext4/move_extent.c	EXT4_IOC_MOVE_EXT online defragmentation: swaps extents between two inodes using ordinary extent forms; its refusal conditions (bigalloc, DAX, data journaling, encrypted, non-extent, quota, swap, suid donor) are ioctl preconditions
+linux	fs/ext4/truncate.h	Inline helpers computing journal credits for truncate; no on-disk form

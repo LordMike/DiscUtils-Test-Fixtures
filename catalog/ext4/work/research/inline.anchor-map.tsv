@@ -1,0 +1,22 @@
+item	list	cases	reason
+EXT4_FEATURE_INCOMPAT_INLINE_DATA	feature-flags	EXT4-INLINE-001	feature bit
+e2p:inline_data	feature-flags	EXT4-INLINE-001	mke2fs/tune2fs name; tune2fs cannot toggle it
+EXT4_INLINE_DATA_FL	inode-flags	EXT4-INLINE-002,EXT4-INLINE-006,EXT4-INLINE-008,EXT4-INLINE-019,EXT4-INLINE-034	inode flag 0x10000000
+FS_INLINE_DATA_FL	inode-flags	EXT4-INLINE-002	uapi alias, 'reserved for ext4', same value 0x10000000
+EXT4_INODE_INLINE_DATA	inode-flags	EXT4-INLINE-002	bit number 28 of the same flag
+EXT4_MIN_INLINE_DATA_SIZE	limits	EXT4-INLINE-003,EXT4-INLINE-004,EXT4-INLINE-019	60-byte i_block area
+EXT4_INLINE_DOTDOT_SIZE	limits	EXT4-INLINE-019,EXT4-INLINE-020,EXT4-INLINE-023	4-byte parent inode number at start of i_block
+EXT4_XATTR_INDEX_SYSTEM	xattr-namespaces	EXT4-INLINE-033	index 7 used for system.data (the doc says 'inline_data only?')
+EXT4_XATTR_INDEX_SYSTEM	enum-values	EXT4-INLINE-033	same item as above
+ext4_xattr_ibody_header.h_magic	struct-fields	EXT4-INLINE-033,EXT4-INLINE-017	xattr area owns it; ibody header is where system.data lives
+ext4_xattr_entry.e_value_inum	struct-fields	EXT4-INLINE-033	must be 0 for system.data
+ext4_xattr_entry.e_value_size	struct-fields	EXT4-INLINE-004,EXT4-INLINE-033	size of the overflow bytes
+ext4_xattr_entry.e_value_offs	struct-fields	EXT4-INLINE-033	value placed at end of inode
+ext4_xattr_entry.e_name_index	struct-fields	EXT4-INLINE-033	7
+ext4_xattr_entry.e_name_len	struct-fields	EXT4-INLINE-033	4 ('data')
+ext4_xattr_entry.e_name	struct-fields	EXT4-INLINE-033	'data'
+ext4_inode.i_block	struct-fields	EXT4-INLINE-002,EXT4-INLINE-019	the 60 bytes hold inline data; blockmap/extents/special areas own the other uses
+ext4_inode.i_extra_isize	struct-fields	EXT4-INLINE-017,EXT4-INLINE-018	decides where the ibody xattr area starts and whether it exists
+EXT4_N_BLOCKS	limits	EXT4-INLINE-003	15 x 4 = 60
+EXT4_GOOD_OLD_INODE_SIZE	limits	EXT4-INLINE-016,EXT4-INLINE-018	128-byte inodes cannot hold inline data
+mount:debug_want_extra_isize	mount-options	EXT4-INLINE-017	changes extra_isize of new inodes, hence inline capacity

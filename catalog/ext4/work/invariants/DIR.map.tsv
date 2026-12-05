@@ -1,0 +1,164 @@
+problem-codes	PR_2_PASS_HEADER	set-aside: pass header, not an inconsistency
+problem-codes	PR_2_BAD_INODE_DOT	EXT4-INV-DIR-007
+problem-codes	PR_2_BAD_INO	EXT4-INV-DIR-005
+problem-codes	PR_2_UNUSED_INODE	EXT4-INV-DIR-018
+problem-codes	PR_2_LINK_DOT	EXT4-INV-DIR-012
+problem-codes	PR_2_BB_INODE	EXT4-INV-DIR-019
+problem-codes	PR_2_LINK_DIR	EXT4-INV-DIR-017
+problem-codes	PR_2_LINK_ROOT	EXT4-INV-DIR-016
+problem-codes	PR_2_BAD_NAME	EXT4-INV-DIR-014,EXT4-INV-DIR-015
+problem-codes	PR_2_MISSING_DOT	EXT4-INV-DIR-007
+problem-codes	PR_2_MISSING_DOT_DOT	EXT4-INV-DIR-009
+problem-codes	PR_2_1ST_NOT_DOT	EXT4-INV-DIR-007
+problem-codes	PR_2_2ND_NOT_DOT_DOT	EXT4-INV-DIR-009
+problem-codes	PR_2_DIR_CORRUPTED	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004
+problem-codes	PR_2_FILENAME_LONG	set-aside: defined in problem.c but no fix_problem call raises it in e2fsck v1.47.4
+problem-codes	PR_2_DIRECTORY_HOLE	EXT4-INV-DIR-023,EXT4-INV-DIR-024
+problem-codes	PR_2_DOT_NULL_TERM	EXT4-INV-DIR-008
+problem-codes	PR_2_DOT_DOT_NULL_TERM	EXT4-INV-DIR-008
+problem-codes	PR_2_DUP_DOT	EXT4-INV-DIR-011
+problem-codes	PR_2_DUP_DOT_DOT	EXT4-INV-DIR-011
+problem-codes	PR_2_NO_DIRINFO	set-aside: internal error of the checker (missing dir_info), not a format rule
+problem-codes	PR_2_FINAL_RECLEN	EXT4-INV-DIR-004
+problem-codes	PR_2_ALLOCATE_ICOUNT	set-aside: checker memory allocation failure
+problem-codes	PR_2_DBLIST_ITERATE	set-aside: checker I/O or iteration error, not a format rule
+problem-codes	PR_2_READ_DIRBLOCK	set-aside: I/O error reading a block, not a format rule
+problem-codes	PR_2_WRITE_DIRBLOCK	set-aside: I/O error writing a block, not a format rule
+problem-codes	PR_2_ALLOC_DIRBOCK	set-aside: checker failed to allocate a replacement block during repair
+problem-codes	PR_2_DEALLOC_INODE	set-aside: checker error while deallocating an inode during repair
+problem-codes	PR_2_SPLIT_DOT	EXT4-INV-DIR-006
+problem-codes	PR_2_SET_FILETYPE	EXT4-INV-DIR-021
+problem-codes	PR_2_BAD_FILETYPE	EXT4-INV-DIR-021
+problem-codes	PR_2_CLEAR_FILETYPE	EXT4-INV-DIR-022
+problem-codes	PR_2_NULL_NAME	EXT4-INV-DIR-013
+problem-codes	PR_2_INVALID_SYMLINK	EXT4-INV-DIR-035,EXT4-INV-DIR-036,EXT4-INV-DIR-037,EXT4-INV-DIR-038,EXT4-INV-DIR-039
+problem-codes	PR_2_FEATURE_LARGE_DIRS	EXT4-INV-HTREE-008
+problem-codes	PR_2_DUPLICATE_DIRENT	EXT4-INV-DIR-030
+problem-codes	PR_2_NON_UNIQUE_FILE	EXT4-INV-DIR-030
+problem-codes	PR_2_REPORT_DUP_DIRENT	EXT4-INV-DIR-030
+problem-codes	PR_2_INOREF_IN_UNUSED	EXT4-INV-DIR-020
+problem-codes	PR_2_LEAF_NODE_MISSING_CSUM	EXT4-INV-DIR-028
+problem-codes	PR_2_NON_UNIQUE_FILE_NO_RENAME	EXT4-INV-DIR-030
+problem-codes	PR_3_PASS_HEADER	set-aside: pass header, not an inconsistency
+problem-codes	PR_3_NO_ROOT_INODE	EXT4-INV-DIR-033
+problem-codes	PR_3_EXPAND_LF_DIR	set-aside: lost+found has no free entry; a repair-space message, not a format rule
+problem-codes	PR_3_UNCONNECTED_DIR	EXT4-INV-DIR-031
+problem-codes	PR_3_NO_LF_DIR	EXT4-INV-DIR-034
+problem-codes	PR_3_BAD_DOT_DOT	EXT4-INV-DIR-010
+problem-codes	PR_3_NO_LPF	set-aside: reconnect impossible without lost+found; consequence message of a repair failure
+problem-codes	PR_3_CANT_EXPAND_LPF	set-aside: repair I/O failure
+problem-codes	PR_3_CANT_RECONNECT	set-aside: repair failure
+problem-codes	PR_3_ERR_FIND_LPF	set-aside: lookup I/O failure
+problem-codes	PR_3_ERR_LPF_NEW_BLOCK	set-aside: repair allocation failure
+problem-codes	PR_3_ERR_LPF_NEW_INODE	set-aside: repair allocation failure
+problem-codes	PR_3_ERR_LPF_NEW_DIR_BLOCK	set-aside: repair failure
+problem-codes	PR_3_ERR_LPF_WRITE_BLOCK	set-aside: repair I/O failure
+problem-codes	PR_3_ADJUST_INODE	set-aside: repair failure while adjusting a link count
+problem-codes	PR_3_FIX_PARENT_ERR	set-aside: repair failure
+problem-codes	PR_3_FIX_PARENT_NOFIND	set-aside: repair failure
+problem-codes	PR_3_CREATE_ROOT_ERROR	set-aside: repair failure
+problem-codes	PR_3_CREATE_LPF_ERROR	set-aside: repair failure
+problem-codes	PR_3_ROOT_NOT_DIR_ABORT	EXT4-INV-DIR-033
+problem-codes	PR_3_NO_ROOT_INODE_ABORT	EXT4-INV-DIR-033
+problem-codes	PR_3_NO_DIRINFO	set-aside: internal error of the checker (missing dir_info), not a format rule
+problem-codes	PR_3_LPF_NOTDIR	EXT4-INV-DIR-034
+problem-codes	PR_3_LPF_NO_SPACE	set-aside: no space to create lost+found; resource condition, not a format rule
+problem-codes	PR_3_NO_SPACE_TO_RECOVER	set-aside: no space to recover lost files; resource condition, not a format rule
+problem-codes	PR_3_LOOPED_DIR	EXT4-INV-DIR-032
+kernel-checks	fs/ext4/dir.c:__ext4_check_dir_entry:115	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004,EXT4-INV-DIR-005,EXT4-INV-DIR-006
+kernel-checks	fs/ext4/dir.c:__ext4_check_dir_entry:121	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004,EXT4-INV-DIR-005,EXT4-INV-DIR-006
+kernel-checks	fs/ext4/dir.c:ext4_readdir:224	EXT4-INV-DIR-029
+kernel-checks	fs/ext4/dir.c:ext4_readdir:267	EXT4-INV-DIR-004
+kernel-checks	fs/ext4/dir.c:ext4_check_all_de:676	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004,EXT4-INV-DIR-005
+kernel-checks	fs/ext4/dir.c:ext4_check_all_de:682	EXT4-INV-DIR-003,EXT4-INV-DIR-004
+kernel-checks	fs/ext4/namei.c:ext4_append:79	EXT4-INV-DIR-027
+kernel-checks	fs/ext4/namei.c:ext4_append:80	EXT4-INV-DIR-027
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:135	EXT4-INV-DIR-026
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:138	EXT4-INV-DIR-026
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:156	EXT4-INV-DIR-023,EXT4-INV-HTREE-003
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:159	EXT4-INV-DIR-023,EXT4-INV-HTREE-003
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:174	EXT4-INV-HTREE-015
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:177	EXT4-INV-HTREE-015
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:193	EXT4-INV-HTREE-019
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:194	EXT4-INV-HTREE-019
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:197	EXT4-INV-HTREE-019
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:205	EXT4-INV-DIR-029
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:206	EXT4-INV-DIR-029
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:209	EXT4-INV-DIR-029
+kernel-checks	fs/ext4/namei.c:__warn_no_space_for_csum:362	EXT4-INV-DIR-028
+kernel-checks	fs/ext4/namei.c:ext4_search_dir:1477	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004,EXT4-INV-DIR-005
+kernel-checks	fs/ext4/namei.c:ext4_search_dir:1485	EXT4-INV-DIR-001
+kernel-checks	fs/ext4/namei.c:__ext4_find_entry:1615	set-aside: reports an I/O error reading a block, not a format rule
+kernel-checks	fs/ext4/namei.c:__ext4_find_entry:1626	EXT4-INV-DIR-029
+kernel-checks	fs/ext4/namei.c:__ext4_find_entry:1626#2	EXT4-INV-DIR-029
+kernel-checks	fs/ext4/namei.c:__ext4_find_entry:1630	EXT4-INV-DIR-029
+kernel-checks	fs/ext4/namei.c:ext4_lookup:1779	EXT4-INV-DIR-005
+kernel-checks	fs/ext4/namei.c:ext4_lookup:1780	EXT4-INV-DIR-005
+kernel-checks	fs/ext4/namei.c:ext4_lookup:1783	EXT4-INV-DIR-012
+kernel-checks	fs/ext4/namei.c:ext4_lookup:1785	EXT4-INV-DIR-012
+kernel-checks	fs/ext4/namei.c:ext4_lookup:1789	EXT4-INV-DIR-018
+kernel-checks	fs/ext4/namei.c:ext4_lookup:1792	EXT4-INV-DIR-018
+kernel-checks	fs/ext4/namei.c:ext4_lookup:1797	set-aside: warning about inconsistent encryption contexts; belongs to the CRYPT area, not directory structure
+kernel-checks	fs/ext4/namei.c:ext4_get_parent:1833	EXT4-INV-DIR-005
+kernel-checks	fs/ext4/namei.c:ext4_get_parent:1835	EXT4-INV-DIR-005
+kernel-checks	fs/ext4/namei.c:ext4_find_dest_de:2053	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004,EXT4-INV-DIR-005
+kernel-checks	fs/ext4/namei.c:__ext4_add_entry:2401	set-aside: reports ERR_BAD_DX_DIR from the htree add path; the htree rules belong to the HTREE area
+kernel-checks	fs/ext4/namei.c:__ext4_add_entry:2403	set-aside: reports ERR_BAD_DX_DIR from the htree add path; the htree rules belong to the HTREE area
+kernel-checks	fs/ext4/namei.c:ext4_generic_delete_entry:2676	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004,EXT4-INV-DIR-005
+kernel-checks	fs/ext4/namei.c:ext4_empty_dir:3084	EXT4-INV-DIR-025
+kernel-checks	fs/ext4/namei.c:ext4_empty_dir:3096	EXT4-INV-DIR-007
+kernel-checks	fs/ext4/namei.c:ext4_empty_dir:3106	EXT4-INV-DIR-009
+kernel-checks	fs/ext4/namei.c:ext4_rmdir:3168	set-aside: compares the found entry with the dentry's inode; a race detector, not an on-disk rule
+kernel-checks	fs/ext4/namei.c:ext4_rmdir:3191	set-aside: warning about the link count of an empty directory; belongs to the LINKS area
+kernel-checks	fs/ext4/namei.c:__ext4_unlink:3284	set-aside: warning about deleting an inode with no links; belongs to the LINKS area
+kernel-checks	fs/ext4/namei.c:ext4_get_first_dir_block:3550	EXT4-INV-DIR-007
+kernel-checks	fs/ext4/namei.c:ext4_get_first_dir_block:3552	EXT4-INV-DIR-007
+kernel-checks	fs/ext4/namei.c:ext4_get_first_dir_block:3562	EXT4-INV-DIR-009
+kernel-checks	fs/ext4/namei.c:ext4_get_first_dir_block:3564	EXT4-INV-DIR-009
+kernel-checks	fs/ext4/namei.c:ext4_rename_dir_prepare:3608	EXT4-INV-DIR-010
+kernel-checks	fs/ext4/namei.c:ext4_rename_delete:3739	set-aside: warning after a failed delete during rename, not a corruption report
+kernel-checks	fs/ext4/namei.c:ext4_rename:3821	EXT4-INV-DIR-018
+kernel-checks	fs/ext4/namei.c:ext4_rename:3823	EXT4-INV-DIR-018
+kernel-checks	fs/ext4/symlink.c:ext4_get_link:106	EXT4-INV-DIR-036
+kernel-checks	fs/ext4/symlink.c:ext4_get_link:107	EXT4-INV-DIR-036
+kernel-validators	fs/ext4/dir.c:__ext4_check_dir_entry	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004,EXT4-INV-DIR-005,EXT4-INV-DIR-006
+kernel-validators	fs/ext4/dir.c:ext4_check_all_de	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004,EXT4-INV-DIR-005
+checksums	dirent_tail	EXT4-INV-DIR-028,EXT4-INV-DIR-029
+tests	tests/f_bad_fname	EXT4-INV-DIR-030
+tests	tests/f_baddir	EXT4-INV-DIR-007,EXT4-INV-DIR-009,EXT4-INV-DIR-010,EXT4-INV-DIR-012,EXT4-INV-DIR-014,EXT4-INV-DIR-015,EXT4-INV-DIR-016,EXT4-INV-DIR-018
+tests	tests/f_baddir2	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004
+tests	tests/f_baddotdir	EXT4-INV-DIR-006,EXT4-INV-DIR-007,EXT4-INV-DIR-008,EXT4-INV-DIR-009,EXT4-INV-DIR-010
+tests	tests/f_badroot	EXT4-INV-DIR-018,EXT4-INV-DIR-031,EXT4-INV-DIR-033,EXT4-INV-DIR-034
+tests	tests/f_badsymlinks2	EXT4-INV-DIR-035
+tests	tests/f_bigalloc_badinode	EXT4-INV-DIR-035,EXT4-INV-DIR-036
+tests	tests/f_corrupt_dirent_tail	EXT4-INV-DIR-004,EXT4-INV-DIR-028
+tests	tests/f_dir_bad_csum	EXT4-INV-DIR-004,EXT4-INV-DIR-007,EXT4-INV-DIR-009,EXT4-INV-DIR-028,EXT4-INV-DIR-029
+tests	tests/f_dir_bad_mode	set-aside: pass 1 inode mode repair (a directory with a socket mode); belongs to the INODE area
+tests	tests/f_dirlink	EXT4-INV-DIR-017
+tests	tests/f_dup_de	EXT4-INV-DIR-030
+tests	tests/f_dup_de2	EXT4-INV-DIR-030
+tests	tests/f_dup_de_crypt	EXT4-INV-DIR-030
+tests	tests/f_dupdot	EXT4-INV-DIR-011
+tests	tests/f_encrypted_lpf	EXT4-INV-DIR-031,EXT4-INV-DIR-034
+tests	tests/f_expand	set-aside: expands lost+found; a repair action, no invariant is broken
+tests	tests/f_expandroot_create_lnf	EXT4-INV-DIR-034
+tests	tests/f_imagic	EXT4-INV-DIR-034
+tests	tests/f_imagic_fs	EXT4-INV-DIR-034
+tests	tests/f_inlinedata_dirblocks	EXT4-INV-DIR-005,EXT4-INV-DIR-010
+tests	tests/f_inlinedata_repair	EXT4-INV-DIR-039
+tests	tests/f_inlinedir_bad_symlink	EXT4-INV-DIR-039
+tests	tests/f_invalid_extent_symlink	EXT4-INV-DIR-037
+tests	tests/f_lpf	EXT4-INV-DIR-034
+tests	tests/f_lpf2	EXT4-INV-DIR-031,EXT4-INV-DIR-034
+tests	tests/f_lpffile	EXT4-INV-DIR-034
+tests	tests/f_noroot	EXT4-INV-DIR-018,EXT4-INV-DIR-031,EXT4-INV-DIR-033,EXT4-INV-DIR-034
+tests	tests/f_nospc_create_lnf	EXT4-INV-DIR-034
+tests	tests/f_quota_deallocate_inode	EXT4-INV-DIR-035,EXT4-INV-DIR-036
+tests	tests/f_quota_shrinkdir	EXT4-INV-DIR-034
+tests	tests/f_rebuild_csum_rootdir	EXT4-INV-DIR-007,EXT4-INV-DIR-009,EXT4-INV-DIR-010,EXT4-INV-DIR-031,EXT4-INV-DIR-034
+tests	tests/f_resize_inode_meta_bg	EXT4-INV-DIR-004,EXT4-INV-DIR-007,EXT4-INV-DIR-009,EXT4-INV-DIR-010,EXT4-INV-DIR-013,EXT4-INV-DIR-031,EXT4-INV-DIR-034
+tests	tests/f_salvage_dir	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-021
+tests	tests/f_selinux	set-aside: clean filesystem with SELinux xattrs on symlinks, exit status 0; no invariant is broken
+tests	tests/f_trunc_dirent_header	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-004
+tests	tests/f_uninit_dir	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-007,EXT4-INV-DIR-009
+tests	tests/t_write_subdirectory	set-aside: debugfs write test, no corruption

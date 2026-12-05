@@ -1,0 +1,1424 @@
+list	item	invariant_ids_or_reason
+problem-codes	PR_0_BB_NOT_GROUP	EXT4-INV-GROUPS-001
+problem-codes	PR_0_IB_NOT_GROUP	EXT4-INV-GROUPS-002
+problem-codes	PR_0_ITABLE_NOT_GROUP	EXT4-INV-GROUPS-003
+problem-codes	PR_0_SB_CORRUPT	set-aside: summary message printed after an open failure; the individual rules are mapped from the ext2fs_open2 and kernel sites
+problem-codes	PR_0_FS_SIZE_WRONG	EXT4-INV-SUPER-011
+problem-codes	PR_0_NO_FRAGMENTS	set-aside: defined in problem.c with no call site in e2fsck v1.47.4; the rule is covered by EXT4-INV-SUPER-003
+problem-codes	PR_0_BLOCKS_PER_GROUP	set-aside: defined in problem.c with no call site in e2fsck v1.47.4; the rule is covered by EXT4-INV-SUPER-004
+problem-codes	PR_0_FIRST_DATA_BLOCK	EXT4-INV-SUPER-010,EXT4-INV-SUPER-028
+problem-codes	PR_0_ADD_UUID	EXT4-INV-SUPER-043
+problem-codes	PR_0_RELOCATE_HINT	set-aside: hint text printed after relocation prompts, not a rule
+problem-codes	PR_0_MISC_CORRUPT_SUPER	EXT4-INV-SUPER-002,EXT4-INV-SUPER-003,EXT4-INV-SUPER-004,EXT4-INV-SUPER-005,EXT4-INV-SUPER-006,EXT4-INV-SUPER-007,EXT4-INV-SUPER-009,EXT4-INV-SUPER-012,EXT4-INV-SUPER-013,EXT4-INV-SUPER-014,EXT4-INV-SUPER-019,EXT4-INV-SUPER-020,EXT4-INV-SUPER-021
+problem-codes	PR_0_GETSIZE_ERROR	set-aside: error reading the device size (I/O), not a format rule
+problem-codes	PR_0_INODE_COUNT_WRONG	EXT4-INV-SUPER-007
+problem-codes	PR_0_HURD_CLEAR_FILETYPE	EXT4-INV-SUPER-034
+problem-codes	PR_0_JOURNAL_BAD_INODE	EXT4-INV-JOURNAL-001,EXT4-INV-JOURNAL-006,EXT4-INV-JOURNAL-020,EXT4-INV-JOURNAL-021,EXT4-INV-JOURNAL-022,EXT4-INV-JOURNAL-023,EXT4-INV-JOURNAL-024
+problem-codes	PR_0_JOURNAL_UNSUPP_MULTIFS	EXT4-INV-JOURNAL-015
+problem-codes	PR_0_CANT_FIND_JOURNAL	set-aside: e2fsck cannot locate the external journal device on the host; not a format rule
+problem-codes	PR_0_EXT_JOURNAL_BAD_SUPER	EXT4-INV-JOURNAL-016
+problem-codes	PR_0_JOURNAL_BAD_UUID	EXT4-INV-JOURNAL-018
+problem-codes	PR_0_JOURNAL_UNSUPP_SUPER	set-aside: defined in problem.c, no call site in e2fsck/*.c
+problem-codes	PR_0_JOURNAL_BAD_SUPER	EXT4-INV-JOURNAL-002,EXT4-INV-JOURNAL-003,EXT4-INV-JOURNAL-004,EXT4-INV-JOURNAL-009,EXT4-INV-JOURNAL-010,EXT4-INV-JOURNAL-011,EXT4-INV-JOURNAL-012,EXT4-INV-JOURNAL-043
+problem-codes	PR_0_JOURNAL_HAS_JOURNAL	EXT4-INV-JOURNAL-026
+problem-codes	PR_0_JOURNAL_RECOVER_SET	EXT4-INV-JOURNAL-027
+problem-codes	PR_0_JOURNAL_RECOVERY_CLEAR	EXT4-INV-JOURNAL-028
+problem-codes	PR_0_JOURNAL_RESET_JOURNAL	set-aside: prompt of PR_0_JOURNAL_RECOVERY_CLEAR (reset answer); rule is EXT4-INV-JOURNAL-028
+problem-codes	PR_0_FS_REV_LEVEL	EXT4-INV-SUPER-023
+problem-codes	PR_0_ORPHAN_CLEAR_INODE	set-aside: informational message ('Clearing' or 'Truncating' orphaned inode) printed for each valid orphan, not a violation
+problem-codes	PR_0_ORPHAN_ILLEGAL_BLOCK_NUM	EXT4-INV-ORPHAN-018
+problem-codes	PR_0_ORPHAN_ALREADY_CLEARED_BLOCK	EXT4-INV-ORPHAN-019
+problem-codes	PR_0_ORPHAN_ILLEGAL_HEAD_INODE	EXT4-INV-ORPHAN-001
+problem-codes	PR_0_ORPHAN_ILLEGAL_INODE	EXT4-INV-ORPHAN-002,EXT4-INV-ORPHAN-006
+problem-codes	PR_0_JOURNAL_UNSUPP_ROCOMPAT	EXT4-INV-JOURNAL-007
+problem-codes	PR_0_JOURNAL_UNSUPP_INCOMPAT	EXT4-INV-JOURNAL-007
+problem-codes	PR_0_JOURNAL_UNSUPP_VERSION	EXT4-INV-JOURNAL-003
+problem-codes	PR_0_MOVE_JOURNAL	set-aside: migration of a visible-file journal to inode 8, not a violated rule (case EXT4-JOURNAL-008)
+problem-codes	PR_0_ERR_MOVE_JOURNAL	set-aside: I/O error while e2fsck moves the journal inode
+problem-codes	PR_0_CLEAR_V2_JOURNAL	EXT4-INV-JOURNAL-013,EXT4-INV-JOURNAL-014
+problem-codes	PR_0_JOURNAL_RUN	set-aside: prompt of PR_0_JOURNAL_RECOVERY_CLEAR (run answer); rule is EXT4-INV-JOURNAL-028
+problem-codes	PR_0_JOURNAL_RUN_DEFAULT	set-aside: prompt of PR_0_JOURNAL_RECOVERY_CLEAR (run by default with a backup superblock); rule is EXT4-INV-JOURNAL-028
+problem-codes	PR_0_BACKUP_JNL	EXT4-INV-JOURNAL-025
+problem-codes	PR_0_NONZERO_RESERVED_GDT_BLOCKS	EXT4-INV-SUPER-015
+problem-codes	PR_0_CLEAR_RESIZE_INODE	EXT4-INV-SUPER-018
+problem-codes	PR_0_RESIZE_INODE_INVALID	EXT4-INV-SUPER-017
+problem-codes	PR_0_FUTURE_SB_LAST_MOUNT	EXT4-INV-SUPER-042
+problem-codes	PR_0_FUTURE_SB_LAST_WRITE	EXT4-INV-SUPER-042
+problem-codes	PR_0_EXTERNAL_JOURNAL_HINT	EXT4-INV-JOURNAL-029
+problem-codes	PR_0_DIRHASH_HINT	EXT4-INV-HTREE-021
+problem-codes	PR_0_GDT_CSUM	EXT4-INV-GROUPS-006
+problem-codes	PR_0_GDT_UNINIT	EXT4-INV-GROUPS-012
+problem-codes	PR_0_GDT_ITABLE_UNUSED	EXT4-INV-GROUPS-013,EXT4-INV-GROUPS-014
+problem-codes	PR_0_BB_UNINIT_LAST	EXT4-INV-GROUPS-011
+problem-codes	PR_0_JNL_TXN_CORRUPT	EXT4-INV-JOURNAL-038,EXT4-INV-JOURNAL-041
+problem-codes	PR_0_CLEAR_TESTFS_FLAG	set-aside: policy prompt: clears the test_fs flag when the ext4 driver is available; the flag is not a corruption
+problem-codes	PR_0_FUTURE_SB_LAST_MOUNT_FUDGED	EXT4-INV-SUPER-042
+problem-codes	PR_0_FUTURE_SB_LAST_WRITE_FUDGED	EXT4-INV-SUPER-042
+problem-codes	PR_0_GDT_CSUM_LATCH	EXT4-INV-GROUPS-006
+problem-codes	PR_0_FREE_INODE_COUNT	EXT4-INV-GROUPS-029
+problem-codes	PR_0_FREE_BLOCK_COUNT	EXT4-INV-GROUPS-028
+problem-codes	PR_0_HIDE_QUOTA	EXT4-INV-QUOTA-001
+problem-codes	PR_0_MMP_INVALID_BLK	EXT4-INV-SUPER-039
+problem-codes	PR_0_MMP_INVALID_MAGIC	EXT4-INV-SUPER-040
+problem-codes	PR_0_OPEN_FAILED	set-aside: wrapper message for any ext2fs_open2 error; the individual rules are mapped from the open sites (EXT4-INV-SUPER-001, EXT4-INV-SUPER-002, EXT4-INV-SUPER-003, EXT4-INV-SUPER-019, EXT4-INV-SUPER-020, EXT4-INV-SUPER-022, EXT4-INV-SUPER-024, EXT4-INV-SUPER-025, EXT4-INV-SUPER-026, EXT4-INV-SUPER-031, EXT4-INV-SUPER-032, EXT4-INV-SUPER-038)
+problem-codes	PR_0_CHECK_DESC_FAILED	EXT4-INV-GROUPS-001,EXT4-INV-GROUPS-002,EXT4-INV-GROUPS-003,EXT4-INV-GROUPS-004,EXT4-INV-GROUPS-005
+problem-codes	PR_0_META_AND_GDT_CSUM_SET	EXT4-INV-SUPER-029
+problem-codes	PR_0_MMP_CSUM_INVALID	EXT4-INV-SUPER-041
+problem-codes	PR_0_64BIT_WITHOUT_EXTENTS	EXT4-INV-EXTENTS-024
+problem-codes	PR_0_FIRST_META_BG_TOO_BIG	EXT4-INV-SUPER-038
+problem-codes	PR_0_EXT_JOURNAL_SUPER_CSUM_INVALID	EXT4-INV-JOURNAL-017
+problem-codes	PR_0_CSUM_SEED_WITHOUT_META_CSUM	EXT4-INV-SUPER-030
+problem-codes	PR_0_QUOTA_INIT_CTX	EXT4-INV-QUOTA-006,EXT4-INV-QUOTA-009,EXT4-INV-QUOTA-010,EXT4-INV-QUOTA-011
+problem-codes	PR_0_BAD_MIN_EXTRA_ISIZE	EXT4-INV-SUPER-036,EXT4-INV-SUPER-037
+problem-codes	PR_0_BAD_WANT_EXTRA_ISIZE	EXT4-INV-SUPER-036,EXT4-INV-SUPER-037
+problem-codes	PR_0_INVALID_QUOTA_INO	EXT4-INV-QUOTA-002
+problem-codes	PR_0_INODE_COUNT_BIG	EXT4-INV-SUPER-008
+problem-codes	PR_0_DISABLE_RESIZE_INODE	EXT4-INV-SUPER-016
+problem-codes	PR_0_ORPHAN_FILE_HOLE	EXT4-INV-ORPHAN-010
+problem-codes	PR_0_ORPHAN_FILE_BAD_MAGIC	EXT4-INV-ORPHAN-011
+problem-codes	PR_0_ORPHAN_FILE_BAD_CHECKSUM	EXT4-INV-ORPHAN-012
+problem-codes	PR_0_ORPHAN_FILE_WRONG_SIZE	EXT4-INV-ORPHAN-008
+problem-codes	PR_1_PASS_HEADER	set-aside: pass header, not a rule
+problem-codes	PR_1_ROOT_NO_DIR	EXT4-INV-DIR-033
+problem-codes	PR_1_ROOT_DTIME	EXT4-INV-INODE-009
+problem-codes	PR_1_RESERVED_BAD_MODE	EXT4-INV-INODE-012
+problem-codes	PR_1_ZERO_DTIME	EXT4-INV-INODE-010
+problem-codes	PR_1_SET_DTIME	EXT4-INV-INODE-009
+problem-codes	PR_1_ZERO_LENGTH_DIR	EXT4-INV-INODE-008
+problem-codes	PR_1_BB_CONFLICT	EXT4-INV-GROUPS-004,EXT4-INV-GROUPS-005
+problem-codes	PR_1_IB_CONFLICT	EXT4-INV-GROUPS-004,EXT4-INV-GROUPS-005
+problem-codes	PR_1_ITABLE_CONFLICT	EXT4-INV-GROUPS-004,EXT4-INV-GROUPS-005
+problem-codes	PR_1_BB_BAD_BLOCK	EXT4-INV-GROUPS-035
+problem-codes	PR_1_IB_BAD_BLOCK	EXT4-INV-GROUPS-035
+problem-codes	PR_1_BAD_I_SIZE	EXT4-INV-INODE-024,EXT4-INV-INODE-025,EXT4-INV-INODE-026
+problem-codes	PR_1_BAD_I_BLOCKS	EXT4-INV-INODE-027
+problem-codes	PR_1_ILLEGAL_BLOCK_NUM	EXT4-INV-EXTENTS-027
+problem-codes	PR_1_BLOCK_OVERLAPS_METADATA	set-aside: defined in problem.c and problem.h, emitted by no e2fsck v1.47.4 source file
+problem-codes	PR_1_INODE_BLOCK_LATCH	EXT4-INV-EXTENTS-027
+problem-codes	PR_1_TOO_MANY_BAD_BLOCKS	set-aside: threshold prompt after every 12 illegal block pointers; the rule (pointer outside the filesystem) belongs to the BLOCKMAP and EXTENTS areas
+problem-codes	PR_1_BB_ILLEGAL_BLOCK_NUM	EXT4-INV-GROUPS-033
+problem-codes	PR_1_INODE_BBLOCK_LATCH	EXT4-INV-GROUPS-033
+problem-codes	PR_1_DUP_BLOCKS_PREENSTOP	set-aside: preen-mode stop message printed before pass 1B, not a format rule
+problem-codes	PR_1_BBINODE_BAD_METABLOCK	EXT4-INV-GROUPS-034
+problem-codes	PR_1_BBINODE_BAD_METABLOCK_PROMPT	set-aside: prompt text printed after PR_1_BBINODE_BAD_METABLOCK; the rule is EXT4-INV-GROUPS-034
+problem-codes	PR_1_BAD_PRIMARY_BLOCK	set-aside: message printed after PR_1_BAD_PRIMARY_SUPERBLOCK or PR_1_BAD_PRIMARY_GROUP_DESCRIPTOR (PR_AFTER_CODE); the rule is EXT4-INV-GROUPS-035
+problem-codes	PR_1_BAD_PRIMARY_BLOCK_PROMPT	set-aside: prompt for the removal offered after PR_1_BAD_PRIMARY_BLOCK; the rule is EXT4-INV-GROUPS-035
+problem-codes	PR_1_BAD_PRIMARY_SUPERBLOCK	EXT4-INV-GROUPS-035
+problem-codes	PR_1_BAD_PRIMARY_GROUP_DESCRIPTOR	EXT4-INV-GROUPS-035
+problem-codes	PR_1_BAD_SUPERBLOCK	EXT4-INV-GROUPS-035
+problem-codes	PR_1_BAD_GROUP_DESCRIPTORS	EXT4-INV-GROUPS-035
+problem-codes	PR_1_PROGERR_CLAIMED_BLOCK	set-aside: e2fsck programming-error message, not a format rule
+problem-codes	PR_1_RELOC_BLOCK_ALLOCATE	set-aside: checker action error (allocation, read or write failure while relocating a table); not a rule about the on-disk format
+problem-codes	PR_1_RELOC_MEMORY_ALLOCATE	set-aside: checker action error (allocation, read or write failure while relocating a table); not a rule about the on-disk format
+problem-codes	PR_1_RELOC_FROM_TO	set-aside: progress message of the relocation that PR_*_NOT_GROUP and PR_1_*_CONFLICT trigger; not a rule
+problem-codes	PR_1_RELOC_TO	set-aside: progress message of the relocation that PR_*_NOT_GROUP and PR_1_*_CONFLICT trigger; not a rule
+problem-codes	PR_1_RELOC_READ_ERR	set-aside: checker action error (allocation, read or write failure while relocating a table); not a rule about the on-disk format
+problem-codes	PR_1_RELOC_WRITE_ERR	set-aside: checker action error (allocation, read or write failure while relocating a table); not a rule about the on-disk format
+problem-codes	PR_1_ALLOCATE_IBITMAP_ERROR	set-aside: checker memory allocation failure (PR_FATAL); not a rule about the on-disk format
+problem-codes	PR_1_ALLOCATE_BBITMAP_ERROR	set-aside: checker memory allocation failure (PR_FATAL); not a rule about the on-disk format
+problem-codes	PR_1_ALLOCATE_ICOUNT	set-aside: e2fsck memory allocation failure
+problem-codes	PR_1_ALLOCATE_DBCOUNT	set-aside: e2fsck memory allocation failure
+problem-codes	PR_1_ISCAN_ERROR	set-aside: inode scan I/O or library error
+problem-codes	PR_1_BLOCK_ITERATE	set-aside: block iteration library error
+problem-codes	PR_1_ICOUNT_STORE	set-aside: e2fsck internal table error
+problem-codes	PR_1_ADD_DBLOCK	set-aside: e2fsck internal table error
+problem-codes	PR_1_READ_INODE	set-aside: I/O error reading an inode, not a format rule
+problem-codes	PR_1_SUPPRESS_MESSAGES	set-aside: latch question that suppresses further messages
+problem-codes	PR_1_SET_IMAGIC	EXT4-INV-INODE-015
+problem-codes	PR_1_SET_IMMUTABLE	EXT4-INV-INODE-017,EXT4-INV-INODE-018
+problem-codes	PR_1_SET_NONZSIZE	EXT4-INV-INODE-016
+problem-codes	PR_1_FS_REV_LEVEL	EXT4-INV-SUPER-023
+problem-codes	PR_1_JOURNAL_INODE_NOT_CLEAR	EXT4-INV-JOURNAL-030
+problem-codes	PR_1_JOURNAL_BAD_MODE	EXT4-INV-JOURNAL-021
+problem-codes	PR_1_LOW_DTIME	EXT4-INV-INODE-011
+problem-codes	PR_1_ORPHAN_LIST_REFUGEES	set-aside: latch question header printed once before PR_1_LOW_DTIME items; the dtime rule belongs to the INODE area
+problem-codes	PR_1_ALLOCATE_REFCOUNT	set-aside: allocation failure of an in-memory refcount structure, not a format rule
+problem-codes	PR_1_READ_EA_BLOCK	set-aside: I/O error reading the block (bad header and bad checksum are handled before this code)
+problem-codes	PR_1_BAD_EA_BLOCK	EXT4-INV-XATTR-001
+problem-codes	PR_1_EXTATTR_READ_ABORT	set-aside: I/O error while re-reading a block, fatal
+problem-codes	PR_1_EXTATTR_REFCOUNT	EXT4-INV-XATTR-030
+problem-codes	PR_1_EXTATTR_WRITE_ABORT	set-aside: I/O error while writing a block, fatal
+problem-codes	PR_1_EA_MULTI_BLOCK	EXT4-INV-XATTR-002
+problem-codes	PR_1_EA_ALLOC_REGION_ABORT	set-aside: allocation failure of an in-memory region structure
+problem-codes	PR_1_EA_ALLOC_COLLISION	EXT4-INV-XATTR-013
+problem-codes	PR_1_EA_BAD_NAME	EXT4-INV-XATTR-006
+problem-codes	PR_1_EA_BAD_VALUE	EXT4-INV-XATTR-011,EXT4-INV-XATTR-012
+problem-codes	PR_1_INODE_TOOBIG	set-aside: latch question text for PR_LATCH_TOOBIG; the rules are the PR_1_TOOBIG_* codes
+problem-codes	PR_1_TOOBIG_DIR	EXT4-INV-INODE-045
+problem-codes	PR_1_TOOBIG_REG	EXT4-INV-INODE-046
+problem-codes	PR_1_TOOBIG_SYMLINK	EXT4-INV-DIR-037
+problem-codes	PR_1_HTREE_SET	EXT4-INV-INODE-041
+problem-codes	PR_1_HTREE_NODIR	EXT4-INV-HTREE-001
+problem-codes	PR_1_HTREE_BADROOT	EXT4-INV-HTREE-003,EXT4-INV-HTREE-004
+problem-codes	PR_1_HTREE_HASHV	EXT4-INV-HTREE-005
+problem-codes	PR_1_HTREE_INCOMPAT	EXT4-INV-HTREE-007
+problem-codes	PR_1_HTREE_DEPTH	EXT4-INV-HTREE-008
+problem-codes	PR_1_BB_FS_BLOCK	EXT4-INV-GROUPS-034
+problem-codes	PR_1_RESIZE_INODE_CREATE	set-aside: failure to recreate the resize inode (I/O or space), not a format rule
+problem-codes	PR_1_EXTRA_ISIZE	EXT4-INV-INODE-003,EXT4-INV-INODE-004
+problem-codes	PR_1_ATTR_NAME_LEN	EXT4-INV-XATTR-004
+problem-codes	PR_1_ATTR_VALUE_OFFSET	set-aside: defined in problem.c and never raised: no e2fsck source file uses it (grep of e2fsck/*.c)
+problem-codes	PR_1_ATTR_VALUE_BLOCK	set-aside: defined in problem.c and never raised: no e2fsck source file uses it (grep of e2fsck/*.c)
+problem-codes	PR_1_ATTR_VALUE_SIZE	EXT4-INV-XATTR-009,EXT4-INV-XATTR-010,EXT4-INV-XATTR-012
+problem-codes	PR_1_ATTR_HASH	EXT4-INV-XATTR-014,EXT4-INV-XATTR-015,EXT4-INV-XATTR-016,EXT4-INV-XATTR-036
+problem-codes	PR_1_TREAT_AS_DIRECTORY	set-aside: heuristic repair of a damaged i_mode (check_is_really_dir guesses a directory from the block contents); the format rule is EXT4-INV-INODE-022
+problem-codes	PR_1_READ_EXTENT	set-aside: ext2fs_extent_open2 failure after the header check passed (memory or I/O error)
+problem-codes	PR_1_EXTENT_ITERATE_FAILURE	EXT4-INV-EXTENTS-008,EXT4-INV-EXTENTS-020
+problem-codes	PR_1_EXTENT_BAD_START_BLK	EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-012
+problem-codes	PR_1_EXTENT_ENDS_BEYOND	EXT4-INV-EXTENTS-011
+problem-codes	PR_1_EXTENTS_SET	EXT4-INV-EXTENTS-001,EXT4-INV-EXTENTS-021
+problem-codes	PR_1_EXTENT_FEATURE	EXT4-INV-EXTENTS-021
+problem-codes	PR_1_UNSET_EXTENT_FL	EXT4-INV-EXTENTS-022
+problem-codes	PR_1_FAST_SYMLINK_EXTENT_FL	EXT4-INV-EXTENTS-023
+problem-codes	PR_1_OUT_OF_ORDER_EXTENTS	EXT4-INV-EXTENTS-014,EXT4-INV-EXTENTS-015
+problem-codes	PR_1_EXTENT_HEADER_INVALID	EXT4-INV-EXTENTS-001,EXT4-INV-EXTENTS-005,EXT4-INV-EXTENTS-006,EXT4-INV-EXTENTS-007
+problem-codes	PR_1_CONVERT_SUBCLUSTER	set-aside: fatal error converting the in-memory bitmap (allocation failure), not a format rule
+problem-codes	PR_1_QUOTA_BAD_MODE	EXT4-INV-QUOTA-004
+problem-codes	PR_1_QUOTA_INODE_NOT_CLEAR	EXT4-INV-QUOTA-005
+problem-codes	PR_1_QUOTA_INODE_NOT_HIDDEN	set-aside: code is in problem.c and problem.h but no e2fsck source file passes it to fix_problem at v1.47.4, so no check enforces it
+problem-codes	PR_1_INVALID_BAD_INODE	EXT4-INV-INODE-013
+problem-codes	PR_1_EXTENT_LENGTH_ZERO	EXT4-INV-EXTENTS-009
+problem-codes	PR_1_INODE_IS_GARBAGE	EXT4-INV-INODE-005
+problem-codes	PR_1_INODE_ONLY_CSUM_INVALID	EXT4-INV-INODE-005
+problem-codes	PR_1_INODE_EA_ALLOC_COLLISION	EXT4-INV-XATTR-013
+problem-codes	PR_1_EXTENT_ONLY_CSUM_INVALID	EXT4-INV-EXTENTS-019
+problem-codes	PR_1_EA_BLOCK_ONLY_CSUM_INVALID	EXT4-INV-XATTR-003
+problem-codes	PR_1_EXTENT_INDEX_START_INVALID	EXT4-INV-EXTENTS-016
+problem-codes	PR_1_EXTENT_END_OUT_OF_BOUNDS	EXT4-INV-EXTENTS-017
+problem-codes	PR_1_INLINE_DATA_FEATURE	EXT4-INV-INLINE-001
+problem-codes	PR_1_INLINE_DATA_SET	EXT4-INV-INLINE-001,EXT4-INV-INLINE-002
+problem-codes	PR_1_CRITICAL_METADATA_COLLISION	EXT4-INV-GROUPS-031,EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+problem-codes	PR_1_COLLAPSE_DBLOCK	EXT4-INV-DIR-024
+problem-codes	PR_1_UNINIT_DBLOCK	EXT4-INV-EXTENTS-025
+problem-codes	PR_1_MISALIGNED_CLUSTER	EXT4-INV-GROUPS-036
+problem-codes	PR_1_INLINE_DATA_NO_ATTR	EXT4-INV-INLINE-002
+problem-codes	PR_1_SPECIAL_EXTENTS_IDATA	EXT4-INV-INLINE-006
+problem-codes	PR_1_CLEAR_INLINE_DATA_FOR_EXTENT	EXT4-INV-INLINE-005
+problem-codes	PR_1_CLEAR_EXTENT_FOR_INLINE_DATA	EXT4-INV-INLINE-005
+problem-codes	PR_1_CLEAR_EXTENT_INLINE_DATA_FLAGS	EXT4-INV-INLINE-005
+problem-codes	PR_1_CLEAR_EXTENT_INLINE_DATA_INODE	EXT4-INV-INLINE-005
+problem-codes	PR_1_BADBLOCKS_IN_BADBLOCKS	EXT4-INV-INODE-014
+problem-codes	PR_1_EXTENT_ALLOC_REGION_ABORT	set-aside: fatal allocation failure for the extent region tracker
+problem-codes	PR_1_EXTENT_COLLISION	EXT4-INV-EXTENTS-014,EXT4-INV-EXTENTS-018
+problem-codes	PR_1_ALLOCATE_ENCRYPTED_INODE_LIST	set-aside: memory allocation failure in e2fsck, not a format rule
+problem-codes	PR_1_EXTENT_BAD_MAX_DEPTH	EXT4-INV-EXTENTS-004
+problem-codes	PR_1_NO_BIGALLOC_BLOCKMAP_FILES	EXT4-INV-GROUPS-037
+problem-codes	PR_1_MISSING_EXTENT_HEADER	EXT4-INV-EXTENTS-001,EXT4-INV-EXTENTS-005,EXT4-INV-EXTENTS-006,EXT4-INV-EXTENTS-007
+problem-codes	PR_1_EA_TIME_OUT_OF_RANGE	set-aside: inode timestamp epoch repair (negative-epoch encoding), not an xattr rule; belongs to the inode timestamp area
+problem-codes	PR_1_ATTR_VALUE_EA_INODE	EXT4-INV-XATTR-008,EXT4-INV-XATTR-016
+problem-codes	PR_1_ATTR_NO_EA_INODE_FL	EXT4-INV-XATTR-018
+problem-codes	PR_1_ATTR_SET_EA_INODE_FL	EXT4-INV-XATTR-018
+problem-codes	PR_1_CLEAR_UNINIT_EXTENT	set-aside: compiled only with CONFIG_DEVELOPER_FEATURES and run only with the clear_uninit debug option; not a rule violation
+problem-codes	PR_1_CASEFOLD_NONDIR	EXT4-INV-HTREE-022
+problem-codes	PR_1_CASEFOLD_FEATURE	EXT4-INV-HTREE-023
+problem-codes	PR_1_MISSING_ENCRYPTION_XATTR	EXT4-INV-CRYPT-001
+problem-codes	PR_1_CORRUPT_ENCRYPTION_XATTR	EXT4-INV-CRYPT-002
+problem-codes	PR_1_ALLOCATE_CASEFOLDED_DIRLIST	set-aside: memory-allocation failure while building a list; not a format rule
+problem-codes	PR_1_HTREE_NEEDS_SIPHASH	EXT4-INV-HTREE-006
+problem-codes	PR_1_HTREE_CANNOT_SIPHASH	EXT4-INV-HTREE-006
+problem-codes	PR_1_ORPHAN_FILE_BAD_MODE	EXT4-INV-ORPHAN-013
+problem-codes	PR_1_ORPHAN_FILE_NOT_CLEAR	EXT4-INV-ORPHAN-014
+problem-codes	PR_1_EA_INODE_NONREG	EXT4-INV-XATTR-026
+problem-codes	PR_1_EA_INODE_FEATURE	EXT4-INV-XATTR-007
+problem-codes	PR_1B_PASS_HEADER	set-aside: pass header
+problem-codes	PR_1B_DUP_BLOCK_HEADER	EXT4-INV-EXTENTS-030
+problem-codes	PR_1B_DUP_BLOCK	set-aside: formatting fragment of the PR_1B_DUP_BLOCK_HEADER block listing
+problem-codes	PR_1B_DUP_BLOCK_END	set-aside: formatting fragment (line end) of the PR_1B_DUP_BLOCK_HEADER block listing
+problem-codes	PR_1B_ISCAN_ERROR	set-aside: inode scan I/O error
+problem-codes	PR_1B_ALLOCATE_IBITMAP_ERROR	set-aside: checker memory allocation failure (PR_FATAL); not a rule about the on-disk format
+problem-codes	PR_1B_BLOCK_ITERATE	set-aside: block iteration error during the rescan (I/O or library error), not a format rule
+problem-codes	PR_1B_ADJ_EA_REFCOUNT	set-aside: error path of the refcount adjustment (I/O), not a format rule
+problem-codes	PR_1B_DUP_RANGE	set-aside: formatting fragment (block range) of the PR_1B_DUP_BLOCK_HEADER block listing
+problem-codes	PR_1C_PASS_HEADER	set-aside: pass header
+problem-codes	PR_1D_PASS_HEADER	set-aside: pass header
+problem-codes	PR_1D_DUP_FILE	EXT4-INV-EXTENTS-030
+problem-codes	PR_1D_DUP_FILE_LIST	EXT4-INV-EXTENTS-030
+problem-codes	PR_1D_SHARE_METADATA	EXT4-INV-EXTENTS-013
+problem-codes	PR_1D_NUM_DUP_INODES	set-aside: summary count line
+problem-codes	PR_1D_DUP_BLOCKS_DEALT	set-aside: status line (blocks already reassigned or cloned)
+problem-codes	PR_1D_CLONE_QUESTION	set-aside: prompt (the fix of EXT4-INV-EXTENTS-030 and -013)
+problem-codes	PR_1D_DELETE_QUESTION	set-aside: prompt (the fallback fix of EXT4-INV-EXTENTS-030 and -013)
+problem-codes	PR_1D_CLONE_ERROR	set-aside: failure of the clone fix (no free block), not a format rule
+problem-codes	PR_1E_PASS_HEADER	set-aside: pass header
+problem-codes	PR_1E_OPTIMIZE_EXT_ERR	set-aside: failure of the optimize action (I/O or library error)
+problem-codes	PR_1E_OPTIMIZE_EXT_HEADER	set-aside: progress line of the optimize pass
+problem-codes	PR_1E_OPTIMIZE_EXT	set-aside: progress line of the optimize pass
+problem-codes	PR_1E_OPTIMIZE_EXT_END	set-aside: progress line of the optimize pass
+problem-codes	PR_1E_MAX_EXTENT_TREE_DEPTH	set-aside: internal limit of the checker statistics array, not a format rule
+problem-codes	PR_1E_CAN_COLLAPSE_EXTENT_TREE	set-aside: optimization suggestion (PR_NOT_A_FIX); a taller than needed tree is valid
+problem-codes	PR_1E_CAN_NARROW_EXTENT_TREE	set-aside: optimization suggestion (PR_NOT_A_FIX); a wider than needed tree is valid
+problem-codes	PR_2_PASS_HEADER	set-aside: pass header, not an inconsistency
+problem-codes	PR_2_BAD_INODE_DOT	EXT4-INV-DIR-007
+problem-codes	PR_2_BAD_INO	EXT4-INV-DIR-005
+problem-codes	PR_2_UNUSED_INODE	EXT4-INV-DIR-018
+problem-codes	PR_2_LINK_DOT	EXT4-INV-DIR-012
+problem-codes	PR_2_BB_INODE	EXT4-INV-DIR-019
+problem-codes	PR_2_LINK_DIR	EXT4-INV-DIR-017
+problem-codes	PR_2_LINK_ROOT	EXT4-INV-DIR-016
+problem-codes	PR_2_BAD_NAME	EXT4-INV-DIR-014,EXT4-INV-DIR-015
+problem-codes	PR_2_MISSING_DOT	EXT4-INV-DIR-007
+problem-codes	PR_2_MISSING_DOT_DOT	EXT4-INV-DIR-009
+problem-codes	PR_2_1ST_NOT_DOT	EXT4-INV-DIR-007
+problem-codes	PR_2_2ND_NOT_DOT_DOT	EXT4-INV-DIR-009
+problem-codes	PR_2_FADDR_ZERO	EXT4-INV-INODE-030
+problem-codes	PR_2_FILE_ACL_ZERO	EXT4-INV-XATTR-028
+problem-codes	PR_2_DIR_SIZE_HIGH_ZERO	EXT4-INV-INODE-029
+problem-codes	PR_2_FRAG_ZERO	EXT4-INV-INODE-031
+problem-codes	PR_2_FSIZE_ZERO	EXT4-INV-INODE-031
+problem-codes	PR_2_BAD_MODE	EXT4-INV-INODE-022
+problem-codes	PR_2_DIR_CORRUPTED	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004
+problem-codes	PR_2_FILENAME_LONG	set-aside: defined in problem.c but no fix_problem call raises it in e2fsck v1.47.4
+problem-codes	PR_2_DIRECTORY_HOLE	EXT4-INV-DIR-023,EXT4-INV-DIR-024
+problem-codes	PR_2_DOT_NULL_TERM	EXT4-INV-DIR-008
+problem-codes	PR_2_DOT_DOT_NULL_TERM	EXT4-INV-DIR-008
+problem-codes	PR_2_BAD_CHAR_DEV	EXT4-INV-INODE-019,EXT4-INV-INODE-020
+problem-codes	PR_2_BAD_BLOCK_DEV	EXT4-INV-INODE-019,EXT4-INV-INODE-020
+problem-codes	PR_2_DUP_DOT	EXT4-INV-DIR-011
+problem-codes	PR_2_DUP_DOT_DOT	EXT4-INV-DIR-011
+problem-codes	PR_2_NO_DIRINFO	set-aside: internal error of the checker (missing dir_info), not a format rule
+problem-codes	PR_2_FINAL_RECLEN	EXT4-INV-DIR-004
+problem-codes	PR_2_ALLOCATE_ICOUNT	set-aside: checker memory allocation failure
+problem-codes	PR_2_DBLIST_ITERATE	set-aside: checker I/O or iteration error, not a format rule
+problem-codes	PR_2_READ_DIRBLOCK	set-aside: I/O error reading a block, not a format rule
+problem-codes	PR_2_WRITE_DIRBLOCK	set-aside: I/O error writing a block, not a format rule
+problem-codes	PR_2_ALLOC_DIRBOCK	set-aside: checker failed to allocate a replacement block during repair
+problem-codes	PR_2_DEALLOC_INODE	set-aside: checker error while deallocating an inode during repair
+problem-codes	PR_2_SPLIT_DOT	EXT4-INV-DIR-006
+problem-codes	PR_2_BAD_FIFO	EXT4-INV-INODE-019,EXT4-INV-INODE-020
+problem-codes	PR_2_BAD_SOCKET	EXT4-INV-INODE-019,EXT4-INV-INODE-020
+problem-codes	PR_2_SET_FILETYPE	EXT4-INV-DIR-021
+problem-codes	PR_2_BAD_FILETYPE	EXT4-INV-DIR-021
+problem-codes	PR_2_CLEAR_FILETYPE	EXT4-INV-DIR-022
+problem-codes	PR_2_NULL_NAME	EXT4-INV-DIR-013
+problem-codes	PR_2_INVALID_SYMLINK	EXT4-INV-DIR-035,EXT4-INV-DIR-036,EXT4-INV-DIR-037,EXT4-INV-DIR-038,EXT4-INV-DIR-039
+problem-codes	PR_2_FILE_ACL_BAD	EXT4-INV-INODE-033
+problem-codes	PR_2_FEATURE_LARGE_FILES	EXT4-INV-INODE-032
+problem-codes	PR_2_HTREE_NOTREF	EXT4-INV-HTREE-013
+problem-codes	PR_2_HTREE_DUPREF	EXT4-INV-HTREE-013,EXT4-INV-HTREE-017
+problem-codes	PR_2_HTREE_MIN_HASH	EXT4-INV-HTREE-014
+problem-codes	PR_2_HTREE_MAX_HASH	EXT4-INV-HTREE-014
+problem-codes	PR_2_HTREE_CLEAR	set-aside: summary prompt asked after the pass-2 htree problem codes (it carries no condition of its own)
+problem-codes	PR_2_FEATURE_LARGE_DIRS	EXT4-INV-HTREE-008
+problem-codes	PR_2_HTREE_BADBLK	EXT4-INV-HTREE-011
+problem-codes	PR_2_ADJ_EA_REFCOUNT	set-aside: error path of the refcount adjustment (I/O), not a format rule
+problem-codes	PR_2_HTREE_BAD_ROOT	EXT4-INV-HTREE-004,EXT4-INV-HTREE-008,EXT4-INV-HTREE-018
+problem-codes	PR_2_HTREE_BAD_LIMIT	EXT4-INV-HTREE-009
+problem-codes	PR_2_HTREE_BAD_COUNT	EXT4-INV-HTREE-010
+problem-codes	PR_2_HTREE_HASH_ORDER	EXT4-INV-HTREE-012
+problem-codes	PR_2_HTREE_BAD_DEPTH	EXT4-INV-HTREE-015,EXT4-INV-HTREE-016
+problem-codes	PR_2_DUPLICATE_DIRENT	EXT4-INV-DIR-030
+problem-codes	PR_2_NON_UNIQUE_FILE	EXT4-INV-DIR-030
+problem-codes	PR_2_REPORT_DUP_DIRENT	EXT4-INV-DIR-030
+problem-codes	PR_2_BLOCKS_HI_ZERO	EXT4-INV-INODE-028
+problem-codes	PR_2_UNEXPECTED_HTREE_BLOCK	set-aside: consistency check between pass 1's block count for the directory and pass 2's block list; the on-disk rule behind it is EXT4-INV-HTREE-011
+problem-codes	PR_2_INOREF_BG_INO_UNINIT	EXT4-INV-GROUPS-015
+problem-codes	PR_2_INOREF_IN_UNUSED	EXT4-INV-DIR-020
+problem-codes	PR_2_I_FILE_ACL_HI_ZERO	EXT4-INV-XATTR-029
+problem-codes	PR_2_HTREE_ROOT_CSUM_INVALID	EXT4-INV-HTREE-019
+problem-codes	PR_2_HTREE_NODE_CSUM_INVALID	EXT4-INV-HTREE-019
+problem-codes	PR_2_LEAF_NODE_MISSING_CSUM	EXT4-INV-DIR-028
+problem-codes	PR_2_LEAF_NODE_ONLY_CSUM_INVALID	EXT4-INV-DIR-028,EXT4-INV-DIR-029
+problem-codes	PR_2_BAD_INLINE_DIR_SIZE	EXT4-INV-INLINE-007
+problem-codes	PR_2_FIX_INLINE_DIR_FAILED	EXT4-INV-INLINE-007
+problem-codes	PR_2_BAD_ENCRYPTED_NAME	EXT4-INV-CRYPT-014
+problem-codes	PR_2_UNENCRYPTED_FILE	EXT4-INV-CRYPT-015
+problem-codes	PR_2_INCONSISTENT_ENCRYPTION_POLICY	EXT4-INV-CRYPT-016
+problem-codes	PR_2_BAD_ENCODED_NAME	EXT4-INV-HTREE-024
+problem-codes	PR_2_NON_UNIQUE_FILE_NO_RENAME	EXT4-INV-DIR-030
+problem-codes	PR_2_EA_INODE_DIR_LINK	EXT4-INV-XATTR-024
+problem-codes	PR_3_PASS_HEADER	set-aside: pass header, not an inconsistency
+problem-codes	PR_3_NO_ROOT_INODE	EXT4-INV-DIR-033
+problem-codes	PR_3_EXPAND_LF_DIR	set-aside: lost+found has no free entry; a repair-space message, not a format rule
+problem-codes	PR_3_UNCONNECTED_DIR	EXT4-INV-DIR-031
+problem-codes	PR_3_NO_LF_DIR	EXT4-INV-DIR-034
+problem-codes	PR_3_BAD_DOT_DOT	EXT4-INV-DIR-010
+problem-codes	PR_3_NO_LPF	set-aside: reconnect impossible without lost+found; consequence message of a repair failure
+problem-codes	PR_3_CANT_EXPAND_LPF	set-aside: repair I/O failure
+problem-codes	PR_3_CANT_RECONNECT	set-aside: repair failure
+problem-codes	PR_3_ERR_FIND_LPF	set-aside: lookup I/O failure
+problem-codes	PR_3_ERR_LPF_NEW_BLOCK	set-aside: repair allocation failure
+problem-codes	PR_3_ERR_LPF_NEW_INODE	set-aside: repair allocation failure
+problem-codes	PR_3_ERR_LPF_NEW_DIR_BLOCK	set-aside: repair failure
+problem-codes	PR_3_ERR_LPF_WRITE_BLOCK	set-aside: repair I/O failure
+problem-codes	PR_3_ADJUST_INODE	set-aside: repair failure while adjusting a link count
+problem-codes	PR_3_FIX_PARENT_ERR	set-aside: repair failure
+problem-codes	PR_3_FIX_PARENT_NOFIND	set-aside: repair failure
+problem-codes	PR_3_ALLOCATE_IBITMAP_ERROR	set-aside: checker memory allocation failure (PR_FATAL); not a rule about the on-disk format
+problem-codes	PR_3_CREATE_ROOT_ERROR	set-aside: repair failure
+problem-codes	PR_3_CREATE_LPF_ERROR	set-aside: repair failure
+problem-codes	PR_3_ROOT_NOT_DIR_ABORT	EXT4-INV-DIR-033
+problem-codes	PR_3_NO_ROOT_INODE_ABORT	EXT4-INV-DIR-033
+problem-codes	PR_3_NO_DIRINFO	set-aside: internal error of the checker (missing dir_info), not a format rule
+problem-codes	PR_3_LPF_NOTDIR	EXT4-INV-DIR-034
+problem-codes	PR_3_LPF_INLINE_DATA	EXT4-INV-INLINE-012
+problem-codes	PR_3_LPF_NO_SPACE	set-aside: no space to create lost+found; resource condition, not a format rule
+problem-codes	PR_3_NO_SPACE_TO_RECOVER	set-aside: no space to recover lost files; resource condition, not a format rule
+problem-codes	PR_3_LPF_ENCRYPTED	EXT4-INV-CRYPT-017
+problem-codes	PR_3_LOOPED_DIR	EXT4-INV-DIR-032
+problem-codes	PR_3A_PASS_HEADER	set-aside: pass header message
+problem-codes	PR_3A_OPTIMIZE_ITER	set-aside: internal iterator allocation failure, not a format rule
+problem-codes	PR_3A_OPTIMIZE_DIR_ERR	set-aside: error from the rebuild itself (I/O or memory), not a format rule
+problem-codes	PR_3A_OPTIMIZE_DIR_HEADER	set-aside: progress message
+problem-codes	PR_3A_OPTIMIZE_DIR	set-aside: progress message listing a directory being rebuilt
+problem-codes	PR_3A_OPTIMIZE_DIR_END	set-aside: progress message end of line
+problem-codes	PR_4_PASS_HEADER	set-aside: pass header, not a rule
+problem-codes	PR_4_ZERO_LEN_INODE	EXT4-INV-INODE-042
+problem-codes	PR_4_UNATTACHED_INODE	EXT4-INV-INODE-042
+problem-codes	PR_4_BAD_REF_COUNT	EXT4-INV-INODE-043
+problem-codes	PR_4_INCONSISTENT_COUNT	set-aside: e2fsck programming-bug warning (live filesystem or internal count mismatch), no fix
+problem-codes	PR_4_EA_INODE_REF_COUNT	EXT4-INV-XATTR-022
+problem-codes	PR_4_DIR_NLINK_FEATURE	EXT4-INV-INODE-044
+problem-codes	PR_4_DIR_OVERFLOW_REF_COUNT	set-aside: e2fsck code comment says the overflow link count 1 is fixed but not considered an error; the form is case EXT4-LINKS-007
+problem-codes	PR_4_EA_INODE_SPURIOUS_FLAG	EXT4-INV-XATTR-025
+problem-codes	PR_5_PASS_HEADER	set-aside: pass header
+problem-codes	PR_5_INODE_BMAP_PADDING	EXT4-INV-GROUPS-018
+problem-codes	PR_5_BLOCK_BMAP_PADDING	EXT4-INV-GROUPS-017
+problem-codes	PR_5_BLOCK_BITMAP_HEADER	set-aside: header of the block bitmap difference list; the rules are the PR_5_BLOCK_USED and PR_5_BLOCK_UNUSED ones
+problem-codes	PR_5_BLOCK_UNUSED	EXT4-INV-GROUPS-021
+problem-codes	PR_5_BLOCK_USED	EXT4-INV-GROUPS-019,EXT4-INV-GROUPS-020
+problem-codes	PR_5_BLOCK_BITMAP_END	set-aside: end line and fix prompt of the block bitmap difference list
+problem-codes	PR_5_INODE_BITMAP_HEADER	set-aside: header of the inode bitmap difference list; the rules are the PR_5_INODE_USED and PR_5_INODE_UNUSED ones
+problem-codes	PR_5_INODE_UNUSED	EXT4-INV-GROUPS-023
+problem-codes	PR_5_INODE_USED	EXT4-INV-GROUPS-022,EXT4-INV-GROUPS-024
+problem-codes	PR_5_INODE_BITMAP_END	set-aside: end line and fix prompt of the inode bitmap difference list
+problem-codes	PR_5_FREE_INODE_COUNT_GROUP	EXT4-INV-GROUPS-026
+problem-codes	PR_5_FREE_DIR_COUNT_GROUP	EXT4-INV-GROUPS-027
+problem-codes	PR_5_FREE_INODE_COUNT	EXT4-INV-GROUPS-029
+problem-codes	PR_5_FREE_BLOCK_COUNT_GROUP	EXT4-INV-GROUPS-025
+problem-codes	PR_5_FREE_BLOCK_COUNT	EXT4-INV-GROUPS-028
+problem-codes	PR_5_BMAP_ENDPOINTS	set-aside: checker internal error (PR_FATAL: programming error or bitmap fudge failure); not a rule about the on-disk format
+problem-codes	PR_5_FUDGE_BITMAP_ERROR	set-aside: checker internal error (PR_FATAL: programming error or bitmap fudge failure); not a rule about the on-disk format
+problem-codes	PR_5_COPY_IBITMAP_ERROR	set-aside: checker action error (copying the replacement bitmap failed); not a rule about the on-disk format
+problem-codes	PR_5_COPY_BBITMAP_ERROR	set-aside: checker action error (copying the replacement bitmap failed); not a rule about the on-disk format
+problem-codes	PR_5_BLOCK_RANGE_UNUSED	EXT4-INV-GROUPS-021
+problem-codes	PR_5_BLOCK_RANGE_USED	EXT4-INV-GROUPS-019,EXT4-INV-GROUPS-020
+problem-codes	PR_5_INODE_RANGE_UNUSED	EXT4-INV-GROUPS-023
+problem-codes	PR_5_INODE_RANGE_USED	EXT4-INV-GROUPS-022
+problem-codes	PR_5_BLOCK_UNINIT	EXT4-INV-GROUPS-016
+problem-codes	PR_5_INODE_UNINIT	EXT4-INV-GROUPS-015
+problem-codes	PR_5_INODE_BITMAP_CSUM_INVALID	EXT4-INV-GROUPS-008
+problem-codes	PR_5_BLOCK_BITMAP_CSUM_INVALID	EXT4-INV-GROUPS-007
+problem-codes	PR_6_RECREATE_JOURNAL	set-aside: prompt for recreating the journal after it was cleared; no rule of its own
+problem-codes	PR_6_UPDATE_QUOTAS	EXT4-INV-QUOTA-006,EXT4-INV-QUOTA-009,EXT4-INV-QUOTA-010,EXT4-INV-QUOTA-011,EXT4-INV-QUOTA-012,EXT4-INV-QUOTA-016
+problem-codes	PR_6_SET_BG_CHECKSUM	set-aside: checker error while writing the group checksum (PR_FATAL); not a rule about the on-disk format
+problem-codes	PR_6_FLUSH_FILESYSTEM	set-aside: error writing the filesystem at the end of the run (I/O)
+problem-codes	PR_6_IO_FLUSH	set-aside: error flushing writes (I/O)
+problem-codes	PR_6_WRITE_QUOTAS	set-aside: reports an error returned while writing the quota file, not a format rule
+problem-codes	PR_6_ORPHAN_FILE_WITHOUT_JOURNAL	EXT4-INV-ORPHAN-015
+problem-codes	PR_6_ORPHAN_FILE_TRUNC_FAILED	set-aside: reports that a repair step (truncating the orphan file) failed; not a format rule
+problem-codes	PR_6_ORPHAN_FILE_CORRUPTED	EXT4-INV-ORPHAN-008,EXT4-INV-ORPHAN-010
+problem-codes	PR_6_ORPHAN_FILE_BITMAP_INVALID	set-aside: the checker declines to repair the orphan file because the bitmaps are invalid; a limit of the repair, not a rule
+problem-codes	PR_6_ORPHAN_FILE_CREATE_FAILED	set-aside: reports that recreating the orphan file failed; not a format rule
+problem-codes	PR_6_ORPHAN_BLOCK_DIRTY	EXT4-INV-ORPHAN-011,EXT4-INV-ORPHAN-012,EXT4-INV-ORPHAN-020
+problem-codes	PR_6_ORPHAN_PRESENT_CLEAN_FILE	EXT4-INV-ORPHAN-017
+problem-codes	PR_6_ORPHAN_PRESENT_NO_FILE	EXT4-INV-ORPHAN-016
+problem-codes	PR_6_ORPHAN_FILE_WRONG_SIZE	EXT4-INV-ORPHAN-008
+problem-codes	PR_6_ORPHAN_FILE_HOLE	EXT4-INV-ORPHAN-010
+kernel-checks	fs/crypto/fname.c:fscrypt_fname_disk_to_usr:284	EXT4-INV-CRYPT-014,EXT4-INV-CRYPT-019
+kernel-checks	fs/crypto/hooks.c:fscrypt_get_symlink:388	EXT4-INV-CRYPT-019
+kernel-checks	fs/crypto/hooks.c:fscrypt_get_symlink:394	EXT4-INV-CRYPT-019
+kernel-checks	fs/crypto/hooks.c:fscrypt_get_symlink:397	EXT4-INV-CRYPT-019
+kernel-checks	fs/crypto/hooks.c:fscrypt_get_symlink:407	EXT4-INV-CRYPT-021
+kernel-checks	fs/ext4/balloc.c:ext4_init_block_bitmap:194	EXT4-INV-GROUPS-006
+kernel-checks	fs/ext4/balloc.c:ext4_init_block_bitmap:197	EXT4-INV-GROUPS-006
+kernel-checks	fs/ext4/balloc.c:ext4_init_block_bitmap:203	EXT4-INV-GROUPS-030
+kernel-checks	fs/ext4/balloc.c:ext4_get_group_desc:280	set-aside: argument check: a caller passed a group number past the group count; the on-disk rule is the one that produced the bad number
+kernel-checks	fs/ext4/balloc.c:ext4_get_group_desc:296	set-aside: in-memory descriptor array not loaded; not an on-disk rule
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:419	set-aside: consequence: the group is already marked corrupt in memory by an earlier check
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:427	EXT4-INV-GROUPS-007
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:428	EXT4-INV-GROUPS-007
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:430	EXT4-INV-GROUPS-007
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:435	EXT4-INV-GROUPS-001,EXT4-INV-GROUPS-002,EXT4-INV-GROUPS-003,EXT4-INV-GROUPS-019
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:437	EXT4-INV-GROUPS-001,EXT4-INV-GROUPS-002,EXT4-INV-GROUPS-003,EXT4-INV-GROUPS-019
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:439	EXT4-INV-GROUPS-001,EXT4-INV-GROUPS-002,EXT4-INV-GROUPS-003,EXT4-INV-GROUPS-019
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:444	EXT4-INV-GROUPS-017
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:446	EXT4-INV-GROUPS-017
+kernel-checks	fs/ext4/balloc.c:ext4_validate_block_bitmap:448	EXT4-INV-GROUPS-017
+kernel-checks	fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:482	set-aside: consequence: ext4_get_group_desc returned NULL for a group number past the group count
+kernel-checks	fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:486	EXT4-INV-GROUPS-001
+kernel-checks	fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:488	EXT4-INV-GROUPS-001
+kernel-checks	fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:490	EXT4-INV-GROUPS-001
+kernel-checks	fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:494	set-aside: memory allocation failure (no buffer for the bitmap block); not a format rule
+kernel-checks	fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:520	EXT4-INV-GROUPS-009
+kernel-checks	fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:522	EXT4-INV-GROUPS-009
+kernel-checks	fs/ext4/balloc.c:ext4_read_block_bitmap_nowait:529	EXT4-INV-GROUPS-006,EXT4-INV-GROUPS-030
+kernel-checks	fs/ext4/balloc.c:ext4_wait_block_bitmap:583	set-aside: consequence: ext4_get_group_desc returned NULL for a group number past the group count
+kernel-checks	fs/ext4/balloc.c:ext4_wait_block_bitmap:586	set-aside: I/O error reading the bitmap block; not a format rule
+kernel-checks	fs/ext4/balloc.c:ext4_wait_block_bitmap:589	set-aside: I/O error reading the bitmap block (corruption flag set after it); not a format rule
+kernel-checks	fs/ext4/block_validity.c:add_system_zone:85	EXT4-INV-GROUPS-004,EXT4-INV-GROUPS-005,EXT4-INV-GROUPS-031
+kernel-checks	fs/ext4/block_validity.c:ext4_protect_reserved_inode:178	EXT4-INV-GROUPS-031
+kernel-checks	fs/ext4/block_validity.c:ext4_protect_reserved_inode:179	EXT4-INV-GROUPS-031
+kernel-checks	fs/ext4/block_validity.c:ext4_check_blockref:363	EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/block_validity.c:ext4_check_blockref:365	EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/crypto.c:ext4_set_context:215	set-aside: reports a failed inode write while setting a context, not a format rule
+kernel-checks	fs/ext4/dir.c:__ext4_check_dir_entry:115	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004,EXT4-INV-DIR-005,EXT4-INV-DIR-006
+kernel-checks	fs/ext4/dir.c:__ext4_check_dir_entry:121	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004,EXT4-INV-DIR-005,EXT4-INV-DIR-006
+kernel-checks	fs/ext4/dir.c:ext4_readdir:224	EXT4-INV-DIR-029
+kernel-checks	fs/ext4/dir.c:ext4_readdir:267	EXT4-INV-DIR-004
+kernel-checks	fs/ext4/dir.c:ext4_check_all_de:676	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004,EXT4-INV-DIR-005
+kernel-checks	fs/ext4/dir.c:ext4_check_all_de:682	EXT4-INV-DIR-003,EXT4-INV-DIR-004
+kernel-checks	fs/ext4/ext4_jbd2.c:ext4_journal_check_start:94	set-aside: runtime state of the running journal, not an on-disk format rule
+kernel-checks	fs/ext4/ext4_jbd2.c:ext4_check_bdev_write_error:234	set-aside: kernel site reports an I/O or write error, not a format rule
+kernel-checks	fs/ext4/ext4_jbd2.c:__ext4_forget:329	set-aside: kernel site reports an I/O or write error, not a format rule
+kernel-checks	fs/ext4/ext4_jbd2.c:__ext4_handle_dirty_metadata:403	set-aside: runtime state of the running journal, not an on-disk format rule
+kernel-checks	fs/ext4/ext4_jbd2.c:__ext4_handle_dirty_metadata:425	set-aside: kernel site reports an I/O or write error, not a format rule
+kernel-checks	fs/ext4/extents.c:__ext4_ext_check:460	EXT4-INV-EXTENTS-001,EXT4-INV-EXTENTS-002,EXT4-INV-EXTENTS-005,EXT4-INV-EXTENTS-007,EXT4-INV-EXTENTS-008,EXT4-INV-EXTENTS-009,EXT4-INV-EXTENTS-010,EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-012,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-014,EXT4-INV-EXTENTS-015,EXT4-INV-EXTENTS-016
+kernel-checks	fs/ext4/extents.c:__ext4_ext_check:499	EXT4-INV-EXTENTS-019
+kernel-checks	fs/ext4/extents.c:__ext4_ext_check:505	EXT4-INV-EXTENTS-001,EXT4-INV-EXTENTS-002,EXT4-INV-EXTENTS-005,EXT4-INV-EXTENTS-007,EXT4-INV-EXTENTS-008,EXT4-INV-EXTENTS-009,EXT4-INV-EXTENTS-010,EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-012,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-014,EXT4-INV-EXTENTS-015,EXT4-INV-EXTENTS-016
+kernel-checks	fs/ext4/extents.c:ext4_find_extent:903	EXT4-INV-EXTENTS-003
+kernel-checks	fs/ext4/extents.c:ext4_find_extent:905	EXT4-INV-EXTENTS-003
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_index:987	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_index:990	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_index:995	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_index:999	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_index:1015	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_index:1016	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_index:1033	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_index:1034	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1079	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1080	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1123	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1124	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1149	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1152	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1194	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1195	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1234	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_split:1237	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_left:1476	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_left:1477	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_left:1493	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_left:1496	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_left:1501	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_left:1506	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_left:1513	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_left:1516	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_right:1544	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_right:1545	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_right:1561	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_right:1564	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_right:1569	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_right:1572	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_right:1579	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_search_right:1582	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_correct_indexes:1716	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_correct_indexes:1718	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_correct_indexes:1740	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_correct_indexes:1744	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_correct_indexes:1759	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_correct_indexes:1763	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_try_to_merge_right:1856	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_extent:2009	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_extent:2010	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_extent:2017	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_insert_extent:2018	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_rm_idx:2323	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_rm_idx:2324	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_remove_blocks:2500	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_rm_leaf:2645	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_rm_leaf:2646	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_rm_leaf:2694	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_rm_leaf:2699	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_remove_space:2895	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_remove_space:2898	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_remove_space:2978	EXT4-INV-EXTENTS-001,EXT4-INV-EXTENTS-002,EXT4-INV-EXTENTS-005,EXT4-INV-EXTENTS-007,EXT4-INV-EXTENTS-008,EXT4-INV-EXTENTS-009,EXT4-INV-EXTENTS-010,EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-012,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-014,EXT4-INV-EXTENTS-015,EXT4-INV-EXTENTS-016
+kernel-checks	fs/ext4/extents.c:ext4_ext_remove_space:3033	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_split_extent_at:3279	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_split_extent_at:3287	EXT4-INV-EXTENTS-008
+kernel-checks	fs/ext4/extents.c:ext4_split_extent_at:3290	EXT4-INV-EXTENTS-008
+kernel-checks	fs/ext4/extents.c:ext4_split_extent:3460	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_split_extent:3463	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_handle_unwritten_extents:4068	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_handle_unwritten_extents:4070	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_map_blocks:4308	EXT4-INV-EXTENTS-008
+kernel-checks	fs/ext4/extents.c:ext4_ext_map_blocks:4312	EXT4-INV-EXTENTS-008
+kernel-checks	fs/ext4/extents.c:ext4_convert_unwritten_extents_atomic:5109	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_convert_unwritten_extents:5170	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_shift_path_extents:5410	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_shift_extents:5579	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_ext_shift_extents:5581	set-aside: write-path assertion on the in-memory path while the tree is modified (insert, split, merge, remove, shift, convert); the on-disk conditions behind it are the read-time rules EXT4-INV-EXTENTS-001 to -018
+kernel-checks	fs/ext4/extents.c:ext4_clu_mapped:6090	EXT4-INV-EXTENTS-008
+kernel-checks	fs/ext4/extents.c:ext4_clu_mapped:6094	EXT4-INV-EXTENTS-008
+kernel-checks	fs/ext4/extents.c:ext4_ext_replay_update_ex:6151	EXT4-INV-FASTCOMMIT-008
+kernel-checks	fs/ext4/extents_status.c:ext4_es_cache_extent:1079	set-aside: in-memory extent status cache, not an on-disk rule
+kernel-checks	fs/ext4/extents_status.c:es_reclaim_extents:1961	set-aside: in-memory extent status cache, not an on-disk rule
+kernel-checks	fs/ext4/fast_commit.c:ext4_fc_replay_inode:1996	EXT4-INV-FASTCOMMIT-007
+kernel-checks	fs/ext4/fast_commit.c:ext4_fc_replay_scan:2481	set-aside: off is the block index that fc_do_one_pass (jbd2/recovery.c) counts up from 0, so no image content can make it differ from fc_replay_expected_off; not a format rule
+kernel-checks	fs/ext4/fast_commit.c:ext4_fc_replay_scan:2534	EXT4-INV-FASTCOMMIT-003,EXT4-INV-FASTCOMMIT-004
+kernel-checks	fs/ext4/fsmap.c:ext4_getfsmap_find_fixed_metadata:483	set-aside: consequence: ext4_get_group_desc returned NULL for a group number past the group count
+kernel-checks	fs/ext4/hash.c:__ext4fs_dirhash:290	set-aside: encrypted casefolded directory opened without its key; a missing key is not corruption
+kernel-checks	fs/ext4/hash.c:__ext4fs_dirhash:301	EXT4-INV-HTREE-005
+kernel-checks	fs/ext4/ialloc.c:ext4_validate_inode_bitmap:97	set-aside: consequence: the group is already marked corrupt in memory by an earlier check
+kernel-checks	fs/ext4/ialloc.c:ext4_validate_inode_bitmap:106	EXT4-INV-GROUPS-008
+kernel-checks	fs/ext4/ialloc.c:ext4_validate_inode_bitmap:108	EXT4-INV-GROUPS-008
+kernel-checks	fs/ext4/ialloc.c:ext4_validate_inode_bitmap:110	EXT4-INV-GROUPS-008
+kernel-checks	fs/ext4/ialloc.c:ext4_read_inode_bitmap:135	set-aside: consequence: ext4_get_group_desc returned NULL for a group number past the group count
+kernel-checks	fs/ext4/ialloc.c:ext4_read_inode_bitmap:140	EXT4-INV-GROUPS-002
+kernel-checks	fs/ext4/ialloc.c:ext4_read_inode_bitmap:142	EXT4-INV-GROUPS-002
+kernel-checks	fs/ext4/ialloc.c:ext4_read_inode_bitmap:144	EXT4-INV-GROUPS-002
+kernel-checks	fs/ext4/ialloc.c:ext4_read_inode_bitmap:148	set-aside: memory allocation failure (no buffer for the bitmap block); not a format rule
+kernel-checks	fs/ext4/ialloc.c:ext4_read_inode_bitmap:168	EXT4-INV-GROUPS-010
+kernel-checks	fs/ext4/ialloc.c:ext4_read_inode_bitmap:170	EXT4-INV-GROUPS-010
+kernel-checks	fs/ext4/ialloc.c:ext4_read_inode_bitmap:203	set-aside: I/O error reading the bitmap block; not a format rule
+kernel-checks	fs/ext4/ialloc.c:ext4_read_inode_bitmap:206	set-aside: I/O error reading the bitmap block (corruption flag set after it); not a format rule
+kernel-checks	fs/ext4/ialloc.c:ext4_free_inode:284	set-aside: argument check on the inode number being freed (reserved or past the inode count); the number comes from the caller, not from a group structure
+kernel-checks	fs/ext4/ialloc.c:ext4_free_inode:299	set-aside: consequence: the inode bitmap of the group is already marked corrupt in memory
+kernel-checks	fs/ext4/ialloc.c:ext4_free_inode:356	EXT4-INV-GROUPS-022
+kernel-checks	fs/ext4/ialloc.c:ext4_free_inode:357	EXT4-INV-GROUPS-022
+kernel-checks	fs/ext4/ialloc.c:ext4_mark_inode_used:771	set-aside: argument check on the inode number during fast-commit replay; not a group structure rule
+kernel-checks	fs/ext4/ialloc.c:__ext4_new_inode:1082	EXT4-INV-GROUPS-024
+kernel-checks	fs/ext4/ialloc.c:__ext4_new_inode:1084	EXT4-INV-GROUPS-024
+kernel-checks	fs/ext4/ialloc.c:__ext4_new_inode:1198	set-aside: consequence: the group info of the group is missing in memory
+kernel-checks	fs/ext4/ialloc.c:__ext4_new_inode:1288	EXT4-INV-GROUPS-022
+kernel-checks	fs/ext4/ialloc.c:__ext4_new_inode:1290	EXT4-INV-GROUPS-022
+kernel-checks	fs/ext4/ialloc.c:ext4_orphan_get:1385	set-aside: initialiser err = -EFSCORRUPTED of the value returned by the bad_orphan exit; the checks are the goto sites (1429)
+kernel-checks	fs/ext4/ialloc.c:ext4_orphan_get:1406	EXT4-INV-ORPHAN-004
+kernel-checks	fs/ext4/ialloc.c:ext4_orphan_get:1429	EXT4-INV-ORPHAN-001,EXT4-INV-ORPHAN-002,EXT4-INV-ORPHAN-003,EXT4-INV-ORPHAN-005,EXT4-INV-ORPHAN-006
+kernel-checks	fs/ext4/ialloc.c:ext4_init_inode_table:1565	EXT4-INV-GROUPS-013
+kernel-checks	fs/ext4/ialloc.c:ext4_init_inode_table:1581	EXT4-INV-GROUPS-014
+kernel-checks	fs/ext4/indirect.c:ext4_block_to_path:105	set-aside: warning for a logical block beyond the block map range, a request and not a stored value
+kernel-checks	fs/ext4/indirect.c:ext4_get_branch:163	EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/indirect.c:ext4_ind_map_blocks:603	set-aside: write-path allocation refusal for a block-mapped inode on bigalloc; the bigalloc-requires-extents rule is a superblock rule (fs/ext4/super.c: ext4_feature_set_ok)
+kernel-checks	fs/ext4/indirect.c:ext4_ind_map_blocks:605	set-aside: write-path allocation refusal for a block-mapped inode on bigalloc; the bigalloc-requires-extents rule is a superblock rule (fs/ext4/super.c: ext4_feature_set_ok)
+kernel-checks	fs/ext4/indirect.c:ext4_clear_blocks:874	EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/indirect.c:ext4_free_data:980	EXT4-INV-EXTENTS-028
+kernel-checks	fs/ext4/indirect.c:ext4_free_branches:1020	EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/indirect.c:ext4_free_branches:1035	set-aside: reports an I/O error, not a format rule
+kernel-checks	fs/ext4/inline.c:get_max_inline_xattr_value_size:72	EXT4-INV-XATTR-004
+kernel-checks	fs/ext4/inline.c:ext4_get_max_inline_size:120	set-aside: reports an I/O error from ext4_get_inode_loc, not a format rule
+kernel-checks	fs/ext4/inline.c:ext4_find_inline_data_nolock:167	EXT4-INV-INLINE-003
+kernel-checks	fs/ext4/inline.c:ext4_find_inline_data_nolock:169	EXT4-INV-INLINE-003
+kernel-checks	fs/ext4/inline.c:ext4_create_inline_data:306	EXT4-INV-INLINE-011
+kernel-checks	fs/ext4/inline.c:ext4_create_inline_data:307	EXT4-INV-INLINE-011
+kernel-checks	fs/ext4/inline.c:ext4_update_inline_data:361	EXT4-INV-INLINE-002
+kernel-checks	fs/ext4/inline.c:ext4_update_inline_data:362	EXT4-INV-INLINE-002
+kernel-checks	fs/ext4/inline.c:ext4_read_inline_folio:514	set-aside: defensive check that cannot fire; BUG_ON(!ext4_has_inline_data) precedes it and ext4_has_inline_data requires i_inline_off, which this check tests; the flag-without-system.data case is INV-INLINE-002
+kernel-checks	fs/ext4/inline.c:ext4_read_inline_folio:526	EXT4-INV-INLINE-010
+kernel-checks	fs/ext4/inline.c:ext4_read_inline_folio:528	EXT4-INV-INLINE-010
+kernel-checks	fs/ext4/inline.c:empty_inline_dir:1768	set-aside: reports an I/O error from ext4_get_inode_loc, not a format rule
+kernel-checks	fs/ext4/inline.c:empty_inline_dir:1783	EXT4-INV-INLINE-009
+kernel-checks	fs/ext4/inline.c:empty_inline_dir:1797	EXT4-INV-INLINE-008
+kernel-checks	fs/ext4/inline.c:ext4_inline_data_truncate:1917	EXT4-INV-INLINE-002
+kernel-checks	fs/ext4/inline.c:ext4_inline_data_truncate:1919	EXT4-INV-INLINE-002
+kernel-checks	fs/ext4/inode.c:ext4_evict_inode:196	set-aside: warning, data loss on eviction, not corruption
+kernel-checks	fs/ext4/inode.c:ext4_evict_inode:271	set-aside: warning, runtime journal failure
+kernel-checks	fs/ext4/inode.c:ext4_evict_inode:278	set-aside: runtime truncate failure, not a format rule
+kernel-checks	fs/ext4/inode.c:ext4_evict_inode:288	set-aside: warning, runtime xattr delete failure
+kernel-checks	fs/ext4/inode.c:ext4_da_update_reserve_space:356	set-aside: warning, delayed allocation accounting
+kernel-checks	fs/ext4/inode.c:__check_block_validity:402	EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/inode.c:__check_block_validity:406	EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/inode.c:ext4_map_query_blocks_next_in_leaf:530	set-aside: extent status cache length assertion, in-memory only
+kernel-checks	fs/ext4/inode.c:ext4_map_query_blocks:578	set-aside: extent status cache length assertion, in-memory only
+kernel-checks	fs/ext4/inode.c:ext4_map_create_blocks:646	set-aside: extent status cache length assertion, in-memory only
+kernel-checks	fs/ext4/inode.c:ext4_map_blocks:725	set-aside: rejects a request at or beyond EXT_MAX_BLOCKS, a caller argument and not a stored value
+kernel-checks	fs/ext4/inode.c:ext4_da_release_space:1662	set-aside: warning, delayed allocation accounting
+kernel-checks	fs/ext4/inode.c:mpage_map_and_submit_extent:2539	set-aside: writeback error, not a format rule
+kernel-checks	fs/ext4/inode.c:mpage_prepare_extent_to_map:2708	set-aside: writeback error, not a format rule
+kernel-checks	fs/ext4/inode.c:ext4_map_blocks_atomic_write_slow:3554	set-aside: write-path allocation check for atomic writes
+kernel-checks	fs/ext4/inode.c:ext4_map_blocks_atomic_write_slow:3555	set-aside: write-path allocation check for atomic writes
+kernel-checks	fs/ext4/inode.c:ext4_map_blocks_atomic_write_slow:3566	set-aside: write-path allocation check for atomic writes
+kernel-checks	fs/ext4/inode.c:ext4_map_blocks_atomic_write_slow:3570	set-aside: write-path allocation check for atomic writes
+kernel-checks	fs/ext4/inode.c:ext4_map_blocks_atomic_write_slow:3594	set-aside: write-path allocation check for atomic writes
+kernel-checks	fs/ext4/inode.c:ext4_inode_blocks_set:4763	set-aside: write-path guard (i_blocks above 32 bits without huge_file); the read-side rule is EXT4-INV-INODE-028
+kernel-checks	fs/ext4/inode.c:ext4_fill_raw_inode:4868	set-aside: write-path guard (nonzero project id without the project feature); no read-path check exists
+kernel-checks	fs/ext4/inode.c:__ext4_get_inode_loc:4897	EXT4-INV-DIR-005
+kernel-checks	fs/ext4/inode.c:__ext4_get_inode_loc:4915	EXT4-INV-INODE-002
+kernel-checks	fs/ext4/inode.c:__ext4_get_inode_loc:4917	EXT4-INV-INODE-002
+kernel-checks	fs/ext4/inode.c:__ext4_get_inode_loc_noinmem:5038	set-aside: I/O error reading the inode table block, not a format rule
+kernel-checks	fs/ext4/inode.c:ext4_get_inode_loc:5053	set-aside: I/O error reading the inode table block, not a format rule
+kernel-checks	fs/ext4/inode.c:ext4_get_inode_loc_noio:5076	EXT4-INV-DIR-005
+kernel-checks	fs/ext4/inode.c:ext4_get_inode_loc_noio:5091	EXT4-INV-INODE-002
+kernel-checks	fs/ext4/inode.c:ext4_get_inode_loc_noio:5094	EXT4-INV-INODE-002
+kernel-checks	fs/ext4/inode.c:check_igot_inode:5280	EXT4-INV-XATTR-018,EXT4-INV-XATTR-019,EXT4-INV-XATTR-024
+kernel-checks	fs/ext4/inode.c:check_igot_inode:5281	EXT4-INV-XATTR-018,EXT4-INV-XATTR-019,EXT4-INV-XATTR-024
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5339	EXT4-INV-DIR-005
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5342	EXT4-INV-DIR-005
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5391	EXT4-INV-INODE-003,EXT4-INV-INODE-004
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5396	EXT4-INV-INODE-003,EXT4-INV-INODE-004
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5416	EXT4-INV-INODE-005
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5417	EXT4-INV-INODE-005
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5418	EXT4-INV-INODE-005
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5455	EXT4-INV-INODE-006
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5457	EXT4-INV-INODE-006
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5474	EXT4-INV-INLINE-005
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5476	EXT4-INV-INLINE-005
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5487	EXT4-INV-INODE-023,EXT4-INV-INODE-024
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5489	EXT4-INV-INODE-023,EXT4-INV-INODE-024
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5500	EXT4-INV-INODE-041
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5502	EXT4-INV-INODE-041
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5578	EXT4-INV-INODE-033
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5581	EXT4-INV-INODE-033
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5608	EXT4-INV-INODE-017
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5611	EXT4-INV-INODE-017
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5628	EXT4-INV-INODE-035
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5631	EXT4-INV-INODE-035
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5639	EXT4-INV-DIR-035
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5642	EXT4-INV-DIR-035
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5663	EXT4-INV-INODE-022
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5664	EXT4-INV-INODE-022
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5669	EXT4-INV-HTREE-023
+kernel-checks	fs/ext4/inode.c:__ext4_iget:5671	EXT4-INV-HTREE-023
+kernel-checks	fs/ext4/inode.c:ext4_do_update_inode:5801	set-aside: write-path consequence of the guards at ext4_inode_blocks_set and ext4_fill_raw_inode, not a read rule
+kernel-checks	fs/ext4/inode.c:ext4_sync_inode_metadata:5915	set-aside: WARN_ON guard for journaled mode, not a format rule
+kernel-checks	fs/ext4/inode.c:ext4_sync_inode_metadata:5928	set-aside: I/O error syncing the inode, not a format rule
+kernel-checks	fs/ext4/inode.c:__ext4_expand_extra_isize:6540	EXT4-INV-INODE-003,EXT4-INV-INODE-004
+kernel-checks	fs/ext4/inode.c:__ext4_expand_extra_isize:6543	EXT4-INV-INODE-003,EXT4-INV-INODE-004
+kernel-checks	fs/ext4/inode.c:__ext4_mark_inode_dirty:6710	set-aside: generic error from marking an inode dirty, not a format rule
+kernel-checks	fs/ext4/ioctl.c:ext4_update_superblocks_fn:247	EXT4-INV-SUPER-045
+kernel-checks	fs/ext4/ioctl.c:swap_inode_boot_loader:479	set-aside: warning, runtime failure marking the inode dirty
+kernel-checks	fs/ext4/ioctl.c:swap_inode_boot_loader:495	set-aside: warning, runtime failure marking the inode dirty
+kernel-checks	fs/ext4/ioctl.c:ext4_force_shutdown:843	set-aside: forced shutdown ioctl, journal abort; not a format rule
+kernel-checks	fs/ext4/ioctl.c:ext4_force_shutdown:848	set-aside: forced shutdown ioctl, journal abort; not a format rule
+kernel-checks	fs/ext4/ioctl.c:__ext4_ioctl:1563	set-aside: warning about an unsupported ioctl request, not about corruption
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_generate_buddy:1314	EXT4-INV-GROUPS-025
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_generate_buddy:1323	EXT4-INV-GROUPS-025
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_init_cache:1480	set-aside: consequence: the group info of the group is missing in memory
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_init_group:1617	set-aside: consequence: the group info of the group is missing in memory
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_load_buddy_gfp:1691	set-aside: consequence: the group info of the group is missing in memory
+kernel-checks	fs/ext4/mballoc.c:mb_free_blocks:2044	EXT4-INV-GROUPS-020
+kernel-checks	fs/ext4/mballoc.c:mb_free_blocks:2046	EXT4-INV-GROUPS-020
+kernel-checks	fs/ext4/mballoc.c:mb_find_extent:2135	set-aside: inconsistency of the in-memory buddy cache (extent past the group end), not a rule about an on-disk structure
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_find_by_goal:2441	set-aside: consequence: the group info of the group is missing in memory
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_simple_scan_group:2525	EXT4-INV-GROUPS-025
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_simple_scan_group:2528	EXT4-INV-GROUPS-025
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_complex_scan_group:2581	EXT4-INV-GROUPS-025
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_complex_scan_group:2583	EXT4-INV-GROUPS-025
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_complex_scan_group:2612	EXT4-INV-GROUPS-025
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_complex_scan_group:2614	EXT4-INV-GROUPS-025
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_good_group_nolock:2788	set-aside: consequence: the group info of the group is missing in memory
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_mark_diskspace_used:4222	EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_mark_diskspace_used:4234	EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_mark_bb:4284	EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_mark_pa_deleted:5126	set-aside: in-memory preallocation bookkeeping; not an on-disk structure
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_release_inode_pa:5459	set-aside: in-memory preallocation bookkeeping; not an on-disk structure
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_release_group_pa:5481	set-aside: in-memory preallocation bookkeeping; not an on-disk structure
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_discard_group_preallocations:5521	set-aside: I/O or consequence error while reading the bitmap for preallocation discard; not a format rule
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_discard_group_preallocations:5529	set-aside: error loading the in-memory buddy cache; consequence of an earlier bitmap check
+kernel-checks	fs/ext4/mballoc.c:ext4_discard_preallocations:5689	set-aside: error loading the in-memory buddy cache; consequence of an earlier bitmap check
+kernel-checks	fs/ext4/mballoc.c:ext4_discard_preallocations:5697	set-aside: I/O or consequence error while reading the bitmap for preallocation discard; not a format rule
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_discard_lg_preallocations:5995	set-aside: error loading the in-memory buddy cache; consequence of an earlier bitmap check
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_free_metadata:6472	set-aside: in-memory list of blocks to free; not an on-disk structure
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_clear_bb:6551	EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/mballoc.c:ext4_mb_clear_bb:6588	EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/mballoc.c:ext4_free_blocks:6718	EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/mballoc.c:ext4_group_add_blocks:6819	set-aside: online resize bookkeeping (blocks added past the group end); not a rule about an existing structure
+kernel-checks	fs/ext4/mballoc.c:ext4_group_add_blocks:6830	EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+kernel-checks	fs/ext4/mballoc.c:ext4_group_add_blocks:6844	set-aside: online resize path: bit already clear while adding blocks to a group; not a rule about an existing structure
+kernel-checks	fs/ext4/mballoc.c:ext4_trim_all_free:7004	set-aside: error loading the in-memory buddy cache during FITRIM; consequence of an earlier bitmap check
+kernel-checks	fs/ext4/mmp.c:read_mmp_block:98	EXT4-INV-SUPER-040
+kernel-checks	fs/ext4/mmp.c:read_mmp_block:102	EXT4-INV-SUPER-041
+kernel-checks	fs/ext4/mmp.c:read_mmp_block:109	set-aside: I/O error while reading the MMP block
+kernel-checks	fs/ext4/mmp.c:__dump_mmp_msg:120	set-aside: message printing only
+kernel-checks	fs/ext4/mmp.c:__dump_mmp_msg:121	set-aside: message printing only
+kernel-checks	fs/ext4/mmp.c:kmmpd:162	set-aside: kmmpd thread runtime event, not a format rule
+kernel-checks	fs/ext4/mmp.c:kmmpd:180	set-aside: I/O error writing the MMP block
+kernel-checks	fs/ext4/mmp.c:kmmpd:203	set-aside: I/O error reading MMP data at runtime
+kernel-checks	fs/ext4/mmp.c:kmmpd:217	set-aside: kmmpd abort at runtime
+kernel-checks	fs/ext4/mmp.c:ext4_multi_mount_protect:287	EXT4-INV-SUPER-039
+kernel-checks	fs/ext4/mmp.c:ext4_multi_mount_protect:323	set-aside: warning about the wait time for an MMP sequence in use (runtime state, not corruption)
+kernel-checks	fs/ext4/mmp.c:ext4_multi_mount_protect:327	set-aside: mount interrupted by a signal
+kernel-checks	fs/ext4/mmp.c:ext4_multi_mount_protect:362	set-aside: mount interrupted by a signal
+kernel-checks	fs/ext4/mmp.c:ext4_multi_mount_protect:392	set-aside: kernel thread creation failure
+kernel-checks	fs/ext4/move_extent.c:mext_move_extent:404	set-aside: reports an I/O error while copying data, not a format rule
+kernel-checks	fs/ext4/namei.c:ext4_append:79	EXT4-INV-DIR-027
+kernel-checks	fs/ext4/namei.c:ext4_append:80	EXT4-INV-DIR-027
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:135	EXT4-INV-DIR-026
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:138	EXT4-INV-DIR-026
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:156	EXT4-INV-DIR-023,EXT4-INV-HTREE-003
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:159	EXT4-INV-DIR-023,EXT4-INV-HTREE-003
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:174	EXT4-INV-HTREE-015
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:177	EXT4-INV-HTREE-015
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:193	EXT4-INV-HTREE-019
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:194	EXT4-INV-HTREE-019
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:197	EXT4-INV-HTREE-019
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:205	EXT4-INV-DIR-029
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:206	EXT4-INV-DIR-029
+kernel-checks	fs/ext4/namei.c:__ext4_read_dirblock:209	EXT4-INV-DIR-029
+kernel-checks	fs/ext4/namei.c:__warn_no_space_for_csum:362	EXT4-INV-DIR-028
+kernel-checks	fs/ext4/namei.c:ext4_dx_csum_verify:470	EXT4-INV-HTREE-018,EXT4-INV-HTREE-019
+kernel-checks	fs/ext4/namei.c:ext4_dx_csum_set:499	EXT4-INV-HTREE-018,EXT4-INV-HTREE-019
+kernel-checks	fs/ext4/namei.c:dx_probe:800	EXT4-INV-HTREE-005
+kernel-checks	fs/ext4/namei.c:dx_probe:806	EXT4-INV-HTREE-006
+kernel-checks	fs/ext4/namei.c:dx_probe:812	EXT4-INV-HTREE-006
+kernel-checks	fs/ext4/namei.c:dx_probe:836	EXT4-INV-HTREE-007
+kernel-checks	fs/ext4/namei.c:dx_probe:843	EXT4-INV-HTREE-008
+kernel-checks	fs/ext4/namei.c:dx_probe:848	EXT4-INV-HTREE-008
+kernel-checks	fs/ext4/namei.c:dx_probe:859	EXT4-INV-HTREE-009
+kernel-checks	fs/ext4/namei.c:dx_probe:871	EXT4-INV-HTREE-010
+kernel-checks	fs/ext4/namei.c:dx_probe:900	EXT4-INV-HTREE-017
+kernel-checks	fs/ext4/namei.c:dx_probe:920	EXT4-INV-HTREE-009
+kernel-checks	fs/ext4/namei.c:dx_probe:933	EXT4-INV-HTREE-005,EXT4-INV-HTREE-006,EXT4-INV-HTREE-007,EXT4-INV-HTREE-008,EXT4-INV-HTREE-009,EXT4-INV-HTREE-010,EXT4-INV-HTREE-017
+kernel-checks	fs/ext4/namei.c:dx_make_map:1297	set-aside: write-path split of a leaf; the check is ext4_check_dir_entry, a rule of the DIR area
+kernel-checks	fs/ext4/namei.c:ext4_search_dir:1477	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004,EXT4-INV-DIR-005
+kernel-checks	fs/ext4/namei.c:ext4_search_dir:1485	EXT4-INV-DIR-001
+kernel-checks	fs/ext4/namei.c:__ext4_find_entry:1615	set-aside: reports an I/O error reading a block, not a format rule
+kernel-checks	fs/ext4/namei.c:__ext4_find_entry:1626	EXT4-INV-DIR-029
+kernel-checks	fs/ext4/namei.c:__ext4_find_entry:1626#2	EXT4-INV-DIR-029
+kernel-checks	fs/ext4/namei.c:__ext4_find_entry:1630	EXT4-INV-DIR-029
+kernel-checks	fs/ext4/namei.c:ext4_dx_find_entry:1746	set-aside: reports an I/O error reading an index block, not a format rule
+kernel-checks	fs/ext4/namei.c:ext4_lookup:1779	EXT4-INV-DIR-005
+kernel-checks	fs/ext4/namei.c:ext4_lookup:1780	EXT4-INV-DIR-005
+kernel-checks	fs/ext4/namei.c:ext4_lookup:1783	EXT4-INV-DIR-012
+kernel-checks	fs/ext4/namei.c:ext4_lookup:1785	EXT4-INV-DIR-012
+kernel-checks	fs/ext4/namei.c:ext4_lookup:1789	EXT4-INV-DIR-018
+kernel-checks	fs/ext4/namei.c:ext4_lookup:1792	EXT4-INV-DIR-018
+kernel-checks	fs/ext4/namei.c:ext4_lookup:1797	set-aside: warning about inconsistent encryption contexts; belongs to the CRYPT area, not directory structure
+kernel-checks	fs/ext4/namei.c:ext4_get_parent:1833	EXT4-INV-DIR-005
+kernel-checks	fs/ext4/namei.c:ext4_get_parent:1835	EXT4-INV-DIR-005
+kernel-checks	fs/ext4/namei.c:do_split:1979	set-aside: write-path guard (WARN_ON_ONCE) for a split point of 0 while splitting a leaf; no on-disk rule
+kernel-checks	fs/ext4/namei.c:do_split:1982	set-aside: write-path guard (WARN_ON_ONCE) for a split point of 0 while splitting a leaf; no on-disk rule
+kernel-checks	fs/ext4/namei.c:ext4_find_dest_de:2053	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004,EXT4-INV-DIR-005
+kernel-checks	fs/ext4/namei.c:ext4_check_dx_root:2202	EXT4-INV-HTREE-018
+kernel-checks	fs/ext4/namei.c:make_indexed_dir:2245	EXT4-INV-HTREE-018
+kernel-checks	fs/ext4/namei.c:make_indexed_dir:2272	set-aside: write-path conversion of a one-block directory; the check is ext4_check_dir_entry, a rule of the DIR area
+kernel-checks	fs/ext4/namei.c:__ext4_add_entry:2401	set-aside: reports ERR_BAD_DX_DIR from the htree add path; the htree rules belong to the HTREE area
+kernel-checks	fs/ext4/namei.c:__ext4_add_entry:2403	set-aside: reports ERR_BAD_DX_DIR from the htree add path; the htree rules belong to the HTREE area
+kernel-checks	fs/ext4/namei.c:ext4_dx_add_entry:2535	set-aside: capacity limit on adding an entry (-ENOSPC when the index is at its maximum depth), not corruption; the depth rule is EXT4-INV-HTREE-008
+kernel-checks	fs/ext4/namei.c:ext4_dx_add_entry:2539	set-aside: capacity limit on adding an entry (-ENOSPC when the index is at its maximum depth), not corruption; the depth rule is EXT4-INV-HTREE-008
+kernel-checks	fs/ext4/namei.c:ext4_generic_delete_entry:2676	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004,EXT4-INV-DIR-005
+kernel-checks	fs/ext4/namei.c:ext4_empty_dir:3084	EXT4-INV-DIR-025
+kernel-checks	fs/ext4/namei.c:ext4_empty_dir:3096	EXT4-INV-DIR-007
+kernel-checks	fs/ext4/namei.c:ext4_empty_dir:3106	EXT4-INV-DIR-009
+kernel-checks	fs/ext4/namei.c:ext4_rmdir:3168	set-aside: compares the found entry with the dentry's inode; a race detector, not an on-disk rule
+kernel-checks	fs/ext4/namei.c:ext4_rmdir:3191	set-aside: warning about the link count of an empty directory; belongs to the LINKS area
+kernel-checks	fs/ext4/namei.c:__ext4_unlink:3284	set-aside: warning about deleting an inode with no links; belongs to the LINKS area
+kernel-checks	fs/ext4/namei.c:ext4_get_first_dir_block:3550	EXT4-INV-DIR-007
+kernel-checks	fs/ext4/namei.c:ext4_get_first_dir_block:3552	EXT4-INV-DIR-007
+kernel-checks	fs/ext4/namei.c:ext4_get_first_dir_block:3562	EXT4-INV-DIR-009
+kernel-checks	fs/ext4/namei.c:ext4_get_first_dir_block:3564	EXT4-INV-DIR-009
+kernel-checks	fs/ext4/namei.c:ext4_rename_dir_prepare:3608	EXT4-INV-DIR-010
+kernel-checks	fs/ext4/namei.c:ext4_rename_delete:3739	set-aside: warning after a failed delete during rename, not a corruption report
+kernel-checks	fs/ext4/namei.c:ext4_rename:3821	EXT4-INV-DIR-018
+kernel-checks	fs/ext4/namei.c:ext4_rename:3823	EXT4-INV-DIR-018
+kernel-checks	fs/ext4/orphan.c:ext4_init_orphan_info:596	EXT4-INV-ORPHAN-009
+kernel-checks	fs/ext4/orphan.c:ext4_init_orphan_info:619	EXT4-INV-ORPHAN-011
+kernel-checks	fs/ext4/orphan.c:ext4_init_orphan_info:625	EXT4-INV-ORPHAN-012
+kernel-checks	fs/ext4/page-io.c:ext4_end_io_end:189	set-aside: data writeback I/O error, not a format rule
+kernel-checks	fs/ext4/page-io.c:ext4_end_bio:360	set-aside: data writeback I/O error, not a format rule
+kernel-checks	fs/ext4/resize.c:ext4_resize_begin:60	EXT4-INV-SUPER-015
+kernel-checks	fs/ext4/resize.c:ext4_resize_begin:61	EXT4-INV-SUPER-015
+kernel-checks	fs/ext4/resize.c:ext4_resize_begin:71	set-aside: online resize refused when mounted from a backup superblock; request policy, not a stored-structure rule
+kernel-checks	fs/ext4/resize.c:ext4_resize_begin:81	set-aside: online resize refused on a filesystem with recorded errors; request policy
+kernel-checks	fs/ext4/resize.c:verify_group_input:136	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:156	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:158	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:161	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:166	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:169	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:172	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:176	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:179	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:182	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:187	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:192	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:196	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_group_input:201	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-checks	fs/ext4/resize.c:verify_reserved_gdb:791	EXT4-INV-SUPER-017
+kernel-checks	fs/ext4/resize.c:add_new_gdb:859	EXT4-INV-SUPER-017
+kernel-checks	fs/ext4/resize.c:add_new_gdb:892	set-aside: out of memory
+kernel-checks	fs/ext4/resize.c:add_new_gdb_meta_bg:979	set-aside: out of memory
+kernel-checks	fs/ext4/resize.c:reserve_backup_gdb:1053	EXT4-INV-SUPER-017
+kernel-checks	fs/ext4/resize.c:update_backups:1234	set-aside: I/O failure updating backups during a resize
+kernel-checks	fs/ext4/resize.c:ext4_group_add:1715	set-aside: online resize policy: non-sparse filesystems are not grown
+kernel-checks	fs/ext4/resize.c:ext4_group_add:1721	set-aside: validation of the resize request (overflow)
+kernel-checks	fs/ext4/resize.c:ext4_group_add:1727	set-aside: validation of the resize request (overflow)
+kernel-checks	fs/ext4/resize.c:ext4_group_add:1734	set-aside: online resize policy: needs reserved GDT blocks
+kernel-checks	fs/ext4/resize.c:ext4_group_add:1740	EXT4-INV-SUPER-017
+kernel-checks	fs/ext4/resize.c:ext4_group_extend_no_check:1783	set-aside: journal error during a resize
+kernel-checks	fs/ext4/resize.c:ext4_group_extend_no_check:1791	set-aside: journal error during a resize
+kernel-checks	fs/ext4/resize.c:ext4_group_extend:1861	set-aside: validation of the resize request
+kernel-checks	fs/ext4/resize.c:ext4_group_extend:1869	set-aside: validation of the resize request
+kernel-checks	fs/ext4/resize.c:ext4_group_extend:1876	set-aside: validation of the resize request
+kernel-checks	fs/ext4/resize.c:ext4_group_extend:1884	set-aside: validation of the resize request
+kernel-checks	fs/ext4/resize.c:ext4_group_extend:1890	set-aside: validation of the resize request
+kernel-checks	fs/ext4/resize.c:ext4_convert_meta_bg:1922	EXT4-INV-SUPER-015
+kernel-checks	fs/ext4/resize.c:ext4_convert_meta_bg:1986	EXT4-INV-SUPER-017
+kernel-checks	fs/ext4/resize.c:ext4_resize_fs:2018	set-aside: validation of the resize request
+kernel-checks	fs/ext4/resize.c:ext4_resize_fs:2041	set-aside: validation of the resize request
+kernel-checks	fs/ext4/resize.c:ext4_resize_fs:2051	set-aside: validation of the resize request
+kernel-checks	fs/ext4/resize.c:ext4_resize_fs:2063	EXT4-INV-SUPER-016
+kernel-checks	fs/ext4/resize.c:ext4_resize_fs:2083	EXT4-INV-SUPER-017
+kernel-checks	fs/ext4/resize.c:ext4_resize_fs:2187	set-aside: generic resize failure report
+kernel-checks	fs/ext4/super.c:-:621	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:-:622	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:save_error_info:655	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:ext4_handle_error:708	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:__ext4_error:834	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:__ext4_error_inode:868	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:__ext4_error_file:909	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:__ext4_error_file:911	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:ext4_decode_error:921	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:ext4_decode_error:924	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:__ext4_std_error:978	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:__ext4_grp_locked_error:1083	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:__ext4_grp_locked_error:1090	set-aside: error-reporting plumbing (translates or propagates an error code or aborts the journal); no format rule
+kernel-checks	fs/ext4/super.c:ext4_update_dynamic_rev:1145	set-aside: runtime upgrade of a rev 0 superblock when a feature flag is set; an action, not a validation
+kernel-checks	fs/ext4/super.c:ext4_put_super:1325	set-aside: I/O error cleaning up the journal at unmount
+kernel-checks	fs/ext4/super.c:count_overhead:4240	EXT4-INV-GROUPS-030
+kernel-checks	fs/ext4/super.c:ext4_init_metadata_csum:4709	EXT4-INV-SUPER-029
+kernel-checks	fs/ext4/super.c:ext4_init_metadata_csum:4725	EXT4-INV-SUPER-032
+kernel-checks	fs/ext4/super.c:ext4_group_desc_init:4975	EXT4-INV-GROUPS-001,EXT4-INV-GROUPS-002,EXT4-INV-GROUPS-003,EXT4-INV-GROUPS-004,EXT4-INV-GROUPS-006
+kernel-checks	fs/ext4/super.c:__ext4_fill_super:5640	EXT4-INV-DIR-033
+kernel-checks	fs/ext4/super.c:ext4_get_journal_inode:5946	EXT4-INV-JOURNAL-021
+kernel-checks	fs/ext4/super.c:ext4_get_journal_inode:5951	EXT4-INV-JOURNAL-021,EXT4-INV-JOURNAL-022
+kernel-checks	fs/ext4/super.c:ext4_journal_bmap:5979	EXT4-INV-JOURNAL-023,EXT4-INV-JOURNAL-024
+kernel-checks	fs/ext4/super.c:ext4_journal_bmap:5979#2	EXT4-INV-JOURNAL-023,EXT4-INV-JOURNAL-024
+kernel-checks	fs/ext4/super.c:ext4_get_journal_blkdev:6057	EXT4-INV-JOURNAL-016
+kernel-checks	fs/ext4/super.c:ext4_get_journal_blkdev:6065	EXT4-INV-JOURNAL-017
+kernel-checks	fs/ext4/super.c:ext4_get_journal_blkdev:6071	EXT4-INV-JOURNAL-018
+kernel-checks	fs/ext4/super.c:ext4_load_journal:6138	set-aside: WARN_ON_ONCE guard against a caller bug (has_journal tested before the call)
+kernel-checks	fs/ext4/super.c:ext4_mark_recovery_complete:6393	set-aside: runtime state of the running journal, not an on-disk format rule (journal feature cleared while mounted)
+kernel-checks	fs/ext4/super.c:ext4_mark_recovery_complete:6395	set-aside: runtime state of the running journal, not an on-disk format rule (journal feature cleared while mounted)
+kernel-checks	fs/ext4/super.c:ext4_mark_recovery_complete:6407	set-aside: orphan file state, belongs to the ORPHAN area
+kernel-checks	fs/ext4/super.c:ext4_mark_recovery_complete:6408	set-aside: orphan file state, belongs to the ORPHAN area
+kernel-checks	fs/ext4/super.c:ext4_clear_journal_err:6433	set-aside: runtime state of the running journal, not an on-disk format rule (journal feature cleared while mounted)
+kernel-checks	fs/ext4/super.c:ext4_clear_journal_err:6434	set-aside: runtime state of the running journal, not an on-disk format rule (journal feature cleared while mounted)
+kernel-checks	fs/ext4/super.c:ext4_clear_journal_err:6449	set-aside: warning that reports an error recorded in the journal by a previous mount (case EXT4-JOURNAL-043), not a rule
+kernel-checks	fs/ext4/super.c:ext4_clear_journal_err:6457	set-aside: warning that marks the filesystem for checking after a recorded journal error (case EXT4-JOURNAL-043), not a rule
+kernel-checks	fs/ext4/super.c:__ext4_remount:6777	set-aside: group descriptor checksum on remount; belongs to the GROUPS area
+kernel-checks	fs/ext4/super.c:__ext4_remount:6882	set-aside: abort forced by the user
+kernel-checks	fs/ext4/super.c:ext4_write_dquot:7057	EXT4-INV-QUOTA-012,EXT4-INV-QUOTA-013,EXT4-INV-QUOTA-014,EXT4-INV-QUOTA-015
+kernel-checks	fs/ext4/super.c:ext4_acquire_dquot:7077	EXT4-INV-QUOTA-012,EXT4-INV-QUOTA-013,EXT4-INV-QUOTA-014,EXT4-INV-QUOTA-015
+kernel-checks	fs/ext4/super.c:ext4_release_dquot:7113	EXT4-INV-QUOTA-012,EXT4-INV-QUOTA-013,EXT4-INV-QUOTA-014,EXT4-INV-QUOTA-015
+kernel-checks	fs/ext4/super.c:ext4_quota_enable:7265	EXT4-INV-QUOTA-001,EXT4-INV-QUOTA-002
+kernel-checks	fs/ext4/super.c:ext4_quota_enable:7267	EXT4-INV-QUOTA-001,EXT4-INV-QUOTA-002
+kernel-checks	fs/ext4/super.c:ext4_quota_enable:7272	EXT4-INV-INODE-006,EXT4-INV-QUOTA-004
+kernel-checks	fs/ext4/super.c:ext4_enable_quotas:7310	set-aside: warning that reports the error code returned by ext4_quota_enable and the quota loader; the rules behind it are EXT4-INV-QUOTA-001, EXT4-INV-QUOTA-002, EXT4-INV-QUOTA-003, EXT4-INV-QUOTA-004, EXT4-INV-QUOTA-006, EXT4-INV-QUOTA-007, EXT4-INV-QUOTA-008, EXT4-INV-QUOTA-009, EXT4-INV-QUOTA-010, EXT4-INV-QUOTA-011
+kernel-checks	fs/ext4/symlink.c:ext4_encrypted_get_link:46	EXT4-INV-DIR-036
+kernel-checks	fs/ext4/symlink.c:ext4_encrypted_get_link:47	EXT4-INV-DIR-036
+kernel-checks	fs/ext4/symlink.c:ext4_get_link:106	EXT4-INV-DIR-036
+kernel-checks	fs/ext4/symlink.c:ext4_get_link:107	EXT4-INV-DIR-036
+kernel-checks	fs/ext4/sysfs.c:trigger_test_error:130	set-aside: test hook that injects an error from sysfs
+kernel-checks	fs/ext4/verity.c:ext4_begin_enable_verity:134	set-aside: enable-time refusal (FS_IOC_ENABLE_VERITY on a block-mapped file returns -EOPNOTSUPP), not a rule about stored structures; the stored-form rule is EXT4-INV-VERITY-001
+kernel-checks	fs/ext4/verity.c:ext4_get_verity_descriptor_location:290	EXT4-INV-VERITY-001
+kernel-checks	fs/ext4/verity.c:ext4_get_verity_descriptor_location:291	EXT4-INV-VERITY-001
+kernel-checks	fs/ext4/verity.c:ext4_get_verity_descriptor_location:300	EXT4-INV-VERITY-002
+kernel-checks	fs/ext4/verity.c:ext4_get_verity_descriptor_location:302	EXT4-INV-VERITY-002
+kernel-checks	fs/ext4/verity.c:ext4_get_verity_descriptor_location:337	EXT4-INV-VERITY-003,EXT4-INV-VERITY-004
+kernel-checks	fs/ext4/verity.c:ext4_get_verity_descriptor_location:338	EXT4-INV-VERITY-003,EXT4-INV-VERITY-004
+kernel-checks	fs/ext4/xattr.c:check_xattrs:192	EXT4-INV-XATTR-001,EXT4-INV-XATTR-002,EXT4-INV-XATTR-004,EXT4-INV-XATTR-005,EXT4-INV-XATTR-007,EXT4-INV-XATTR-008,EXT4-INV-XATTR-009,EXT4-INV-XATTR-011,EXT4-INV-XATTR-012
+kernel-checks	fs/ext4/xattr.c:check_xattrs:204	EXT4-INV-XATTR-003
+kernel-checks	fs/ext4/xattr.c:check_xattrs:289	EXT4-INV-XATTR-001,EXT4-INV-XATTR-002,EXT4-INV-XATTR-003,EXT4-INV-XATTR-004,EXT4-INV-XATTR-005,EXT4-INV-XATTR-007,EXT4-INV-XATTR-008,EXT4-INV-XATTR-009,EXT4-INV-XATTR-011,EXT4-INV-XATTR-012
+kernel-checks	fs/ext4/xattr.c:check_xattrs:294	EXT4-INV-XATTR-001,EXT4-INV-XATTR-002,EXT4-INV-XATTR-003,EXT4-INV-XATTR-004,EXT4-INV-XATTR-005,EXT4-INV-XATTR-007,EXT4-INV-XATTR-008,EXT4-INV-XATTR-009,EXT4-INV-XATTR-011,EXT4-INV-XATTR-012
+kernel-checks	fs/ext4/xattr.c:xattr_find_entry:333	EXT4-INV-XATTR-004
+kernel-checks	fs/ext4/xattr.c:xattr_find_entry:334	EXT4-INV-XATTR-004
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_read:402	EXT4-INV-XATTR-023
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_iget:432	EXT4-INV-XATTR-020
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_iget:434	EXT4-INV-XATTR-020
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_iget:440	set-aside: duplicate site: reports the failure of ext4_iget on the EA inode, whose checks map to EXT4-INV-XATTR-018, 019, 024
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_iget:470	EXT4-INV-XATTR-021
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_iget:475	EXT4-INV-XATTR-021
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_verify_hashes:507	EXT4-INV-XATTR-017
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_verify_hashes:528	EXT4-INV-XATTR-016
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_get:555	EXT4-INV-XATTR-010
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_get:558	EXT4-INV-XATTR-010
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_get:570	EXT4-INV-XATTR-016,EXT4-INV-XATTR-017
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_update_ref:1048	set-aside: refcount underflow or overflow guard on an update; the stored-state rule for a zero count is EXT4-INV-XATTR-021
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_update_ref:1052	set-aside: refcount underflow or overflow guard on an update; the stored-state rule for a zero count is EXT4-INV-XATTR-021
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_update_ref:1079	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_inc_ref_all:1117	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_inc_ref_all:1138	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_inc_ref_all:1145	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_restart_fn:1162	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_dec_ref_all:1190	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_dec_ref_all:1215	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_dec_ref_all:1224	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_dec_ref_all:1234	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_dec_ref_all:1266	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_write:1434	set-aside: write path: ext4_getblk returned no buffer while writing an EA inode, an allocation failure and not a stored-form rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_write:1436	set-aside: write path: same site as line 1434
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_create:1484	set-aside: warning about creating an EA inode during unmount, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_create:1510	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_lookup_create:1613	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_set_entry:1676	EXT4-INV-XATTR-004
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_set_entry:1677	EXT4-INV-XATTR-004
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_set_entry:1779	set-aside: warning that i_inline_off could not be updated, not about corruption
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_block_set:1971	EXT4-INV-XATTR-004
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_block_set:2038	EXT4-INV-XATTR-004
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_block_set:2156	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_block_set:2203	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_block_set:2223	EXT4-INV-XATTR-004
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_ibody_set:2285	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_expand_extra_isize_ea:2862	set-aside: warning that the inode could not be expanded, not about corruption
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_delete_inode:2891	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_delete_inode:2900	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_delete_inode:2907	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_delete_inode:2926	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_delete_inode:2964	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_block_cache_find:3131	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/jbd2/checkpoint.c:__jbd2_log_wait_for_space:116	set-aside: runtime state of the running journal, not an on-disk format rule (checkpoint state in memory)
+kernel-checks	fs/jbd2/checkpoint.c:jbd2_log_do_checkpoint:276	set-aside: runtime state of the running journal, not an on-disk format rule (checkpoint state in memory)
+kernel-checks	fs/jbd2/checkpoint.c:jbd2_log_do_checkpoint:276#2	set-aside: runtime state of the running journal, not an on-disk format rule (checkpoint state in memory)
+kernel-checks	fs/jbd2/checkpoint.c:jbd2_log_do_checkpoint:277	set-aside: runtime state of the running journal, not an on-disk format rule (checkpoint state in memory)
+kernel-checks	fs/jbd2/checkpoint.c:jbd2_cleanup_journal_tail:337	set-aside: runtime state of the running journal, not an on-disk format rule (checkpoint state in memory)
+kernel-checks	fs/jbd2/checkpoint.c:jbd2_cleanup_journal_tail:337#2	set-aside: runtime state of the running journal, not an on-disk format rule (checkpoint state in memory)
+kernel-checks	fs/jbd2/checkpoint.c:jbd2_cleanup_journal_tail:338	set-aside: runtime state of the running journal, not an on-disk format rule (checkpoint state in memory)
+kernel-checks	fs/jbd2/commit.c:jbd2_journal_commit_transaction:574	set-aside: kernel site reports an I/O or write error, not a format rule (abort while committing)
+kernel-checks	fs/jbd2/commit.c:jbd2_journal_commit_transaction:640	set-aside: kernel site reports an I/O or write error, not a format rule (abort while committing)
+kernel-checks	fs/jbd2/commit.c:jbd2_journal_commit_transaction:668	set-aside: kernel site reports an I/O or write error, not a format rule (abort while committing)
+kernel-checks	fs/jbd2/commit.c:jbd2_journal_commit_transaction:811	set-aside: kernel site reports an I/O or write error, not a format rule (abort while committing)
+kernel-checks	fs/jbd2/commit.c:jbd2_journal_commit_transaction:892	set-aside: kernel site reports an I/O or write error, not a format rule (abort while committing)
+kernel-checks	fs/jbd2/commit.c:jbd2_journal_commit_transaction:904	set-aside: kernel site reports an I/O or write error, not a format rule (abort while committing)
+kernel-checks	fs/jbd2/commit.c:jbd2_journal_commit_transaction:915	set-aside: kernel site reports an I/O or write error, not a format rule (abort while committing)
+kernel-checks	fs/jbd2/journal.c:jbd2_journal_bmap:939	EXT4-INV-JOURNAL-023
+kernel-checks	fs/jbd2/journal.c:jbd2_journal_bmap:939#2	EXT4-INV-JOURNAL-023
+kernel-checks	fs/jbd2/journal.c:journal_check_superblock:1388	EXT4-INV-JOURNAL-012
+kernel-checks	fs/jbd2/journal.c:jbd2_write_superblock:1833	set-aside: kernel site reports an I/O or write error, not a format rule
+kernel-checks	fs/jbd2/journal.c:jbd2_journal_update_sb_log_tail:1860	set-aside: kernel site reports an I/O or write error, not a format rule
+kernel-checks	fs/jbd2/journal.c:jbd2_journal_load:2077	EXT4-INV-JOURNAL-038,EXT4-INV-JOURNAL-041
+kernel-checks	fs/jbd2/journal.c:jbd2_journal_destroy:2152	set-aside: kernel site reports an I/O or write error, not a format rule
+kernel-checks	fs/jbd2/journal.c:jbd2_journal_initialize_fast_commit:2256	EXT4-INV-JOURNAL-043
+kernel-checks	fs/jbd2/recovery.c:jread:136	EXT4-INV-JOURNAL-031
+kernel-checks	fs/jbd2/recovery.c:jbd2_do_replay:544	EXT4-INV-JOURNAL-037
+kernel-checks	fs/jbd2/recovery.c:do_one_pass:715	EXT4-INV-JOURNAL-034
+kernel-checks	fs/jbd2/recovery.c:do_one_pass:807	EXT4-INV-JOURNAL-034,EXT4-INV-JOURNAL-035,EXT4-INV-JOURNAL-036,EXT4-INV-JOURNAL-038
+kernel-checks	fs/jbd2/transaction.c:do_get_write_access:1044	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-checks	fs/jbd2/transaction.c:do_get_write_access:1082	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-checks	fs/jbd2/transaction.c:do_get_write_access:1097	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-checks	fs/jbd2/transaction.c:jbd2_journal_get_write_access:1252	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-checks	fs/jbd2/transaction.c:jbd2_journal_get_create_access:1322	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-checks	fs/jbd2/transaction.c:jbd2_journal_get_create_access:1329	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-checks	fs/jbd2/transaction.c:jbd2_journal_dirty_metadata:1527	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-checks	fs/jbd2/transaction.c:jbd2_journal_forget:1861	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-checks	fs/jbd2/transaction.c:jbd2_journal_file_inode:2770	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-checks	fs/jbd2/transaction.c:jbd2_journal_begin_ordered_truncate:2832	set-aside: in-memory transaction handling bug guard, not an on-disk format rule
+kernel-validators	fs/ext4/balloc.c:ext4_validate_block_bitmap	EXT4-INV-GROUPS-001,EXT4-INV-GROUPS-002,EXT4-INV-GROUPS-003,EXT4-INV-GROUPS-007,EXT4-INV-GROUPS-017,EXT4-INV-GROUPS-019
+kernel-validators	fs/ext4/block_validity.c:ext4_check_blockref	EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+kernel-validators	fs/ext4/dir.c:__ext4_check_dir_entry	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004,EXT4-INV-DIR-005,EXT4-INV-DIR-006
+kernel-validators	fs/ext4/dir.c:ext4_check_all_de	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004,EXT4-INV-DIR-005
+kernel-validators	fs/ext4/ext4_jbd2.c:ext4_journal_check_start	set-aside: runtime state of the running journal, not an on-disk format rule
+kernel-validators	fs/ext4/ext4_jbd2.c:ext4_check_bdev_write_error	set-aside: kernel site reports an I/O or write error, not a format rule
+kernel-validators	fs/ext4/extents.c:__ext4_ext_check	EXT4-INV-EXTENTS-001,EXT4-INV-EXTENTS-002,EXT4-INV-EXTENTS-005,EXT4-INV-EXTENTS-007,EXT4-INV-EXTENTS-008,EXT4-INV-EXTENTS-009,EXT4-INV-EXTENTS-010,EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-012,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-014,EXT4-INV-EXTENTS-015,EXT4-INV-EXTENTS-016,EXT4-INV-EXTENTS-019
+kernel-validators	fs/ext4/ialloc.c:ext4_validate_inode_bitmap	EXT4-INV-GROUPS-008
+kernel-validators	fs/ext4/inode.c:__check_block_validity	EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027
+kernel-validators	fs/ext4/inode.c:check_igot_inode	EXT4-INV-XATTR-018,EXT4-INV-XATTR-019,EXT4-INV-XATTR-024
+kernel-validators	fs/ext4/namei.c:ext4_dx_csum_verify	EXT4-INV-HTREE-019
+kernel-validators	fs/ext4/namei.c:ext4_check_dx_root	EXT4-INV-HTREE-018
+kernel-validators	fs/ext4/resize.c:verify_group_input	set-aside: validates the caller-supplied new group of an online resize request, not stored structures
+kernel-validators	fs/ext4/xattr.c:check_xattrs	EXT4-INV-XATTR-001,EXT4-INV-XATTR-002,EXT4-INV-XATTR-003,EXT4-INV-XATTR-004,EXT4-INV-XATTR-005,EXT4-INV-XATTR-007,EXT4-INV-XATTR-008,EXT4-INV-XATTR-009,EXT4-INV-XATTR-011,EXT4-INV-XATTR-012
+kernel-validators	fs/ext4/xattr.c:ext4_xattr_inode_verify_hashes	EXT4-INV-XATTR-016,EXT4-INV-XATTR-017
+kernel-validators	fs/jbd2/checkpoint.c:jbd2_log_do_checkpoint	set-aside: runtime state of the running journal, not an on-disk format rule (checkpoint state in memory)
+kernel-validators	fs/jbd2/journal.c:journal_check_superblock	EXT4-INV-JOURNAL-001,EXT4-INV-JOURNAL-002,EXT4-INV-JOURNAL-003,EXT4-INV-JOURNAL-004,EXT4-INV-JOURNAL-005,EXT4-INV-JOURNAL-006,EXT4-INV-JOURNAL-007,EXT4-INV-JOURNAL-009,EXT4-INV-JOURNAL-010,EXT4-INV-JOURNAL-011,EXT4-INV-JOURNAL-012,EXT4-INV-JOURNAL-043
+checksums	superblock	EXT4-INV-SUPER-032
+checksums	group_desc	EXT4-INV-GROUPS-006
+checksums	inode	EXT4-INV-INODE-005
+checksums	extent_block	EXT4-INV-EXTENTS-019
+checksums	dirent_tail	EXT4-INV-DIR-028,EXT4-INV-DIR-029
+checksums	htree_tail	EXT4-INV-HTREE-019
+checksums	xattr_block	EXT4-INV-XATTR-003
+checksums	ea_inode_hash	EXT4-INV-XATTR-017
+checksums	block_bitmap	EXT4-INV-GROUPS-007
+checksums	inode_bitmap	EXT4-INV-GROUPS-008
+checksums	mmp	EXT4-INV-SUPER-041
+checksums	orphan_file_block	EXT4-INV-ORPHAN-012
+checksums	jbd2_superblock	EXT4-INV-JOURNAL-011,EXT4-INV-JOURNAL-012
+checksums	jbd2_commit	EXT4-INV-JOURNAL-038,EXT4-INV-JOURNAL-039,EXT4-INV-JOURNAL-040,EXT4-INV-JOURNAL-041
+checksums	jbd2_block_tail	EXT4-INV-JOURNAL-034,EXT4-INV-JOURNAL-035
+checksums	jbd2_block_tag	EXT4-INV-JOURNAL-037
+checksums	fc_tail	EXT4-INV-FASTCOMMIT-003
+tests	tests/d_bad_ostype	set-aside: dumpe2fs/debugfs display behaviour, no violated rule
+tests	tests/d_corrupt_journal_nr_users	EXT4-INV-JOURNAL-014,EXT4-INV-JOURNAL-015
+tests	tests/d_dumpe2fs_group_only	set-aside: dumpe2fs/debugfs display behaviour, no violated rule
+tests	tests/d_fallocate	set-aside: debugfs fallocate behaviour, no violated rule
+tests	tests/d_fallocate_bigalloc	set-aside: debugfs fallocate behaviour, no violated rule
+tests	tests/d_fallocate_blkmap	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is fallocate on a block-mapped filesystem (debugfs)
+tests	tests/d_inline_dump	set-aside: debugfs stat dump of valid inline files, no damaged structure
+tests	tests/d_loaddump	set-aside: debugfs load/dump functional test, no damaged image
+tests	tests/d_punch	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is hole punching (debugfs)
+tests	tests/d_punch_bigalloc	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is hole punching on bigalloc (debugfs); the check is that the free counts end up right after writes, not a damaged image
+tests	tests/d_special_files	set-aside: debugfs mknod functional test on a clean image, expects a clean fsck
+tests	tests/d_xattr_edits	set-aside: clean image: debugfs ea_set/ea_get/ea_rm round trip, no rule is violated (valid forms belong to the feature cases)
+tests	tests/d_xattr_sorting	set-aside: clean image: debugfs entry ordering; neither the kernel nor e2fsck checks entry order, so no invariant exists
+tests	tests/e_brel_bma	set-aside: library unit test of the block relocation table; no image is checked
+tests	tests/e_icount_normal	set-aside: unit test of an e2fsck data structure
+tests	tests/e_icount_opt	set-aside: unit test of an e2fsck data structure
+tests	tests/e_irel_ima	set-aside: unit test of an e2fsck data structure (skipped script)
+tests	tests/f_16384_block	set-aside: valid filesystem with large block sizes; no violated rule
+tests	tests/f_8192_block	set-aside: valid filesystem with large block sizes; no violated rule
+tests	tests/f_bad_bbitmap	EXT4-INV-GROUPS-006,EXT4-INV-GROUPS-007
+tests	tests/f_bad_bmap_csum	EXT4-INV-GROUPS-006,EXT4-INV-GROUPS-007,EXT4-INV-GROUPS-008
+tests	tests/f_bad_disconnected_inode	EXT4-INV-XATTR-026,EXT4-INV-XATTR-028
+tests	tests/f_bad_encryption	EXT4-INV-CRYPT-001,EXT4-INV-CRYPT-002,EXT4-INV-CRYPT-015,EXT4-INV-CRYPT-016
+tests	tests/f_bad_fname	EXT4-INV-DIR-030
+tests	tests/f_bad_gdt_csum	EXT4-INV-GROUPS-006
+tests	tests/f_bad_ibitmap	EXT4-INV-GROUPS-006,EXT4-INV-GROUPS-008
+tests	tests/f_bad_inode_csum	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is inode checksum failures
+tests	tests/f_bad_local_jnl	EXT4-INV-JOURNAL-013,EXT4-INV-JOURNAL-025
+tests	tests/f_badbblocks	EXT4-INV-GROUPS-033
+tests	tests/f_badcluster	EXT4-INV-EXTENTS-030
+tests	tests/f_baddir	EXT4-INV-DIR-007,EXT4-INV-DIR-009,EXT4-INV-DIR-010,EXT4-INV-DIR-012,EXT4-INV-DIR-014,EXT4-INV-DIR-015,EXT4-INV-DIR-016,EXT4-INV-DIR-018
+tests	tests/f_baddir2	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-004
+tests	tests/f_baddotdir	EXT4-INV-DIR-006,EXT4-INV-DIR-007,EXT4-INV-DIR-008,EXT4-INV-DIR-009,EXT4-INV-DIR-010
+tests	tests/f_badinode	EXT4-INV-INODE-028,EXT4-INV-DIR-035
+tests	tests/f_badjour_encrypted	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a journal inode with the encrypt flag
+tests	tests/f_badjour_indblks	EXT4-INV-HTREE-021
+tests	tests/f_badjourblks	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is illegal blocks in the journal inode
+tests	tests/f_badorphan	set-aside: orphan list test; journal only involved through the PR_0_BACKUP_JNL backup (EXT4-INV-JOURNAL-025)
+tests	tests/f_badprimary	EXT4-INV-GROUPS-035
+tests	tests/f_badroot	EXT4-INV-DIR-018,EXT4-INV-DIR-031,EXT4-INV-DIR-033,EXT4-INV-DIR-034
+tests	tests/f_badsymlinks	EXT4-INV-INODE-017,EXT4-INV-DIR-035,EXT4-INV-DIR-037
+tests	tests/f_badsymlinks2	EXT4-INV-DIR-035
+tests	tests/f_badtable	EXT4-INV-GROUPS-035
+tests	tests/f_bb_in_bb	EXT4-INV-INODE-014
+tests	tests/f_bbfile	EXT4-INV-EXTENTS-030
+tests	tests/f_bbinode	EXT4-INV-GROUPS-035
+tests	tests/f_big_sparse	set-aside: clean check of a large sparse file, no violated rule
+tests	tests/f_bigalloc_badinode	EXT4-INV-DIR-035,EXT4-INV-DIR-036
+tests	tests/f_bigalloc_orphan_list	set-aside: test exercises processing of a valid orphan list or orphan file (or a resize); it breaks none of the rules
+tests	tests/f_bigalloc_symlink_with_xattr	set-aside: clean image (expect.1 reports no problem): valid xattr block on a fast symlink under bigalloc
+tests	tests/f_bitmaps	EXT4-INV-GROUPS-018,EXT4-INV-GROUPS-020,EXT4-INV-GROUPS-021,EXT4-INV-GROUPS-022,EXT4-INV-GROUPS-023
+tests	tests/f_boundscheck	EXT4-INV-GROUPS-003
+tests	tests/f_clear_orphan_file	set-aside: test exercises processing of a valid orphan list or orphan file (or a resize); it breaks none of the rules
+tests	tests/f_clear_xattr	EXT4-INV-XATTR-028
+tests	tests/f_cloneblock_alloc_error	EXT4-INV-EXTENTS-030
+tests	tests/f_collapse_extent_tree	set-aside: extent tree optimization (pass 1E), a valid tree being rewritten
+tests	tests/f_compress_extent_tree_level	set-aside: extent tree optimization (pass 1E), a valid tree being rewritten
+tests	tests/f_convert_bmap	set-aside: block map to extent conversion (bmap2extent), not a rule
+tests	tests/f_convert_bmap_and_extent	set-aside: block map to extent conversion (bmap2extent), not a rule
+tests	tests/f_convert_bmap_sparse	set-aside: block map to extent conversion (bmap2extent), not a rule
+tests	tests/f_corrupt_dirent_tail	EXT4-INV-DIR-004,EXT4-INV-DIR-028
+tests	tests/f_crashdisk	EXT4-INV-SUPER-002
+tests	tests/f_create_symlinks	set-aside: creates valid symlinks (the l_1024 failure is a debugfs argument error, not an on-disk rule)
+tests	tests/f_del_dup_quota	EXT4-INV-EXTENTS-030
+tests	tests/f_deleted_inode_bad_csum	EXT4-INV-INODE-005
+tests	tests/f_desc_size_128	set-aside: valid image with 128-byte group descriptors; no rule is broken
+tests	tests/f_desc_size_bad	set-aside: the broken rule is the descriptor size (s_desc_size not a power of two), which belongs to the SUPER area
+tests	tests/f_desc_size_zero	EXT4-INV-SUPER-019
+tests	tests/f_detect_junk	EXT4-INV-SUPER-001
+tests	tests/f_detect_xfs	EXT4-INV-SUPER-001
+tests	tests/f_dir_bad_csum	EXT4-INV-DIR-004,EXT4-INV-DIR-007,EXT4-INV-DIR-009,EXT4-INV-DIR-028,EXT4-INV-DIR-029
+tests	tests/f_dir_bad_mode	set-aside: pass 1 inode mode repair (a directory with a socket mode); belongs to the INODE area
+tests	tests/f_dirlink	EXT4-INV-DIR-017
+tests	tests/f_dup	EXT4-INV-EXTENTS-030
+tests	tests/f_dup2	EXT4-INV-EXTENTS-030
+tests	tests/f_dup3	EXT4-INV-EXTENTS-030
+tests	tests/f_dup4	EXT4-INV-EXTENTS-030
+tests	tests/f_dup_ba	EXT4-INV-EXTENTS-030
+tests	tests/f_dup_de	EXT4-INV-DIR-030
+tests	tests/f_dup_de2	EXT4-INV-DIR-030
+tests	tests/f_dup_de_crypt	EXT4-INV-DIR-030
+tests	tests/f_dup_resize	EXT4-INV-SUPER-017,EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-030
+tests	tests/f_dupdot	EXT4-INV-DIR-011
+tests	tests/f_dupfsblks	EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-030
+tests	tests/f_dupsuper	EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-030
+tests	tests/f_ea_bad_csum	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is an extended attribute block checksum
+tests	tests/f_ea_checks	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is extended attribute block checks
+tests	tests/f_ea_inode_dir_ref	EXT4-INV-XATTR-024
+tests	tests/f_ea_inode_disconnected	EXT4-INV-XATTR-025
+tests	tests/f_ea_inode_fast_symlink	set-aside: clean image (expect.1 reports no problem): EA inode referenced from a fast symlink
+tests	tests/f_ea_inode_no_feature	EXT4-INV-XATTR-007
+tests	tests/f_ea_inode_self_ref	EXT4-INV-XATTR-009,EXT4-INV-XATTR-020
+tests	tests/f_ea_inode_spurious_flag_dir	EXT4-INV-XATTR-024,EXT4-INV-XATTR-026
+tests	tests/f_ea_signed_hash	EXT4-INV-XATTR-014,EXT4-INV-XATTR-015
+tests	tests/f_ea_unsigned_hash	EXT4-INV-XATTR-014,EXT4-INV-XATTR-015
+tests	tests/f_ea_value_crash	EXT4-INV-XATTR-013
+tests	tests/f_ea_zero_size	EXT4-INV-XATTR-009,EXT4-INV-XATTR-025
+tests	tests/f_emptydir	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is directory block 0 iteration
+tests	tests/f_encrypted_lpf	EXT4-INV-DIR-031,EXT4-INV-DIR-034
+tests	tests/f_end-bitmap	EXT4-INV-GROUPS-017,EXT4-INV-GROUPS-018,EXT4-INV-GROUPS-025
+tests	tests/f_eofblocks	set-aside: i_size against allocated blocks, an inode size rule outside this area
+tests	tests/f_expand	set-aside: expands lost+found; a repair action, no invariant is broken
+tests	tests/f_expandroot_create_lnf	EXT4-INV-DIR-034
+tests	tests/f_ext_journal	set-aside: external journal recovery test with no corruption expected
+tests	tests/f_ext_zero_len	EXT4-INV-EXTENTS-009
+tests	tests/f_extent_bad_node	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is an extent tree node checksum
+tests	tests/f_extent_htree	set-aside: valid indexed directory under an extent-conversion test; no rule is broken
+tests	tests/f_extent_int_bad_csum	EXT4-INV-EXTENTS-019
+tests	tests/f_extent_int_bad_extent	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a bad extent in an internal extent node
+tests	tests/f_extent_int_bad_magic	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a bad magic number in an internal extent node
+tests	tests/f_extent_interior_start_lblk	EXT4-INV-EXTENTS-016
+tests	tests/f_extent_leaf_bad_csum	EXT4-INV-EXTENTS-019
+tests	tests/f_extent_leaf_bad_extent	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a bad extent in a leaf extent node
+tests	tests/f_extent_leaf_bad_magic	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a bad magic number in a leaf extent node
+tests	tests/f_extent_oobounds	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is an extent past the allowed bounds
+tests	tests/f_extent_too_deep	EXT4-INV-EXTENTS-003,EXT4-INV-EXTENTS-004
+tests	tests/f_extents	EXT4-INV-EXTENTS-001,EXT4-INV-EXTENTS-018,EXT4-INV-EXTENTS-021,EXT4-INV-EXTENTS-022
+tests	tests/f_extents2	EXT4-INV-EXTENTS-011,EXT4-INV-EXTENTS-014
+tests	tests/f_extra_journal	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a journal inode without the has_journal feature
+tests	tests/f_fast_symlink_extents	EXT4-INV-EXTENTS-023
+tests	tests/f_file_acl_high	EXT4-INV-XATTR-029
+tests	tests/f_filetype	EXT4-INV-INODE-018,EXT4-INV-INODE-019,EXT4-INV-INODE-020
+tests	tests/f_first_meta_bg_too_big	EXT4-INV-SUPER-038
+tests	tests/f_full_bg	set-aside: valid image with the inode table in the last block of the first group; no rule is broken
+tests	tests/f_h_badnode	EXT4-INV-HTREE-013,EXT4-INV-HTREE-014,EXT4-INV-HTREE-015,EXT4-INV-HTREE-016
+tests	tests/f_h_badroot	EXT4-INV-HTREE-003,EXT4-INV-HTREE-004,EXT4-INV-HTREE-005,EXT4-INV-HTREE-007,EXT4-INV-HTREE-008,EXT4-INV-HTREE-009,EXT4-INV-HTREE-010,EXT4-INV-HTREE-012,EXT4-INV-HTREE-014
+tests	tests/f_h_normal	set-aside: valid signed-hash htree directory; no rule is broken
+tests	tests/f_h_reindex	EXT4-INV-JOURNAL-025
+tests	tests/f_h_unsigned	set-aside: valid unsigned-hash htree directory; no rule is broken
+tests	tests/f_holedir	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is directories with holes and illegal blocks
+tests	tests/f_holedir2	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is directories with holes and zero i_size
+tests	tests/f_holedir3	EXT4-INV-DIR-024
+tests	tests/f_holedir4	EXT4-INV-GROUPS-036
+tests	tests/f_htree_bad_csum	EXT4-INV-HTREE-019
+tests	tests/f_htree_leaf_csum	EXT4-INV-DIR-028,EXT4-INV-DIR-029
+tests	tests/f_hugedir_blocks	EXT4-INV-INODE-045
+tests	tests/f_hurd	EXT4-INV-SUPER-034
+tests	tests/f_idata_and_extents	EXT4-INV-INLINE-005,EXT4-INV-INLINE-006
+tests	tests/f_illbbitmap	EXT4-INV-GROUPS-001
+tests	tests/f_illibitmap	EXT4-INV-GROUPS-002
+tests	tests/f_illitable	EXT4-INV-GROUPS-003
+tests	tests/f_illitable_flexbg	EXT4-INV-GROUPS-003,EXT4-INV-GROUPS-006
+tests	tests/f_imagic	EXT4-INV-DIR-034
+tests	tests/f_imagic_fs	EXT4-INV-DIR-034
+tests	tests/f_ind_inode_collision	EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-027,EXT4-INV-EXTENTS-030
+tests	tests/f_inlinedata_dirblocks	EXT4-INV-DIR-005,EXT4-INV-DIR-010
+tests	tests/f_inlinedata_flags	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is inline data flags
+tests	tests/f_inlinedata_repair	EXT4-INV-DIR-039
+tests	tests/f_inlinedir_bad_symlink	EXT4-INV-DIR-039
+tests	tests/f_inlinedir_detector	EXT4-INV-INODE-016,EXT4-INV-INLINE-006
+tests	tests/f_inode_ea_collision	EXT4-INV-XATTR-013
+tests	tests/f_invalid_bad_inode	EXT4-INV-INODE-013
+tests	tests/f_invalid_extent_symlink	EXT4-INV-DIR-037
+tests	tests/f_itable_collision	EXT4-INV-EXTENTS-013,EXT4-INV-EXTENTS-030
+tests	tests/f_jnl_32bit	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is the 32-bit journal format
+tests	tests/f_jnl_64bit	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is the 64-bit journal format
+tests	tests/f_jnl_errno	set-aside: journal s_errno recording (case EXT4-JOURNAL-043), no rule
+tests	tests/f_jnl_etb_alloc_fail	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is extent tree block allocation failure while recreating the journal
+tests	tests/f_journal	EXT4-INV-JOURNAL-025,EXT4-INV-JOURNAL-030
+tests	tests/f_large_dir	set-aside: builds a three-level htree and runs the rebuild; no rule is broken
+tests	tests/f_large_dir_csum	set-aside: builds a three-level htree with metadata_csum and runs the rebuild; no rule is broken
+tests	tests/f_lotsbad	EXT4-INV-INODE-045
+tests	tests/f_lpf	EXT4-INV-DIR-034
+tests	tests/f_lpf2	EXT4-INV-DIR-031,EXT4-INV-DIR-034
+tests	tests/f_lpffile	EXT4-INV-DIR-034
+tests	tests/f_many_subdirs	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a directory with more than 65000 subdirectories
+tests	tests/f_messy_inode	EXT4-INV-XATTR-028
+tests	tests/f_miss_blk_bmap	EXT4-INV-GROUPS-001
+tests	tests/f_miss_journal	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a missing journal inode
+tests	tests/f_misstable	EXT4-INV-GROUPS-003
+tests	tests/f_mke2fs2b	EXT4-INV-GROUPS-029
+tests	tests/f_mke2fs_baddisk	set-aside: mke2fs on a device that returns I/O errors; not a format rule
+tests	tests/f_mmp	set-aside: MMP sequence left at the fsck value by a killed e2fsck: runtime state, not corruption
+tests	tests/f_mmp_garbage	EXT4-INV-SUPER-040
+tests	tests/f_no	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is answering 'no' to the repair prompts
+tests	tests/f_no_cache_corrupt_inode	EXT4-INV-INODE-005
+tests	tests/f_noroot	EXT4-INV-DIR-018,EXT4-INV-DIR-031,EXT4-INV-DIR-033,EXT4-INV-DIR-034
+tests	tests/f_nospc_create_lnf	EXT4-INV-DIR-034
+tests	tests/f_okgroup	set-aside: valid image of 8193 blocks; no rule is broken
+tests	tests/f_opt_extent	set-aside: extent tree optimization (pass 1E), a valid tree being rewritten
+tests	tests/f_opt_extent_ext3	set-aside: conversion of a block-mapped file to extents, not a rule
+tests	tests/f_orphan	set-aside: test exercises processing of a valid orphan list or orphan file (or a resize); it breaks none of the rules
+tests	tests/f_orphan_dotdot_ft	EXT4-INV-INODE-016
+tests	tests/f_orphan_extents_inode	set-aside: test exercises processing of a valid orphan list or orphan file (or a resize); it breaks none of the rules
+tests	tests/f_orphan_indirect_inode	set-aside: test exercises processing of a valid orphan list or orphan file (or a resize); it breaks none of the rules
+tests	tests/f_orphquot	set-aside: test exercises processing of a valid orphan list or orphan file (or a resize); it breaks none of the rules
+tests	tests/f_overfsblks	EXT4-INV-GROUPS-005
+tests	tests/f_pre_1970_date_encoding	EXT4-INV-INODE-048
+tests	tests/f_preen	set-aside: preen mode keeping backup superblocks intact; tool behaviour
+tests	tests/f_preen_htree_csum	EXT4-INV-HTREE-019
+tests	tests/f_quota	EXT4-INV-QUOTA-016
+tests	tests/f_quota_deallocate_inode	EXT4-INV-DIR-035,EXT4-INV-DIR-036
+tests	tests/f_quota_extent_opt	EXT4-INV-QUOTA-016
+tests	tests/f_quota_invalid_inum	EXT4-INV-QUOTA-002
+tests	tests/f_quota_shrinkdir	EXT4-INV-DIR-034
+tests	tests/f_readonly_fsck	EXT4-INV-GROUPS-028
+tests	tests/f_rebuild_csum_rootdir	EXT4-INV-DIR-007,EXT4-INV-DIR-009,EXT4-INV-DIR-010,EXT4-INV-DIR-031,EXT4-INV-DIR-034
+tests	tests/f_recnect_bad	EXT4-INV-INODE-030,EXT4-INV-INODE-042
+tests	tests/f_reconnect	EXT4-INV-INODE-042,EXT4-INV-INODE-043
+tests	tests/f_rehash_dir	set-aside: directory rebuild test on valid directories; no rule is broken
+tests	tests/f_resize_inode	EXT4-INV-SUPER-017
+tests	tests/f_resize_inode_meta_bg	EXT4-INV-SUPER-016,EXT4-INV-SUPER-018,EXT4-INV-DIR-004,EXT4-INV-DIR-007,EXT4-INV-DIR-009,EXT4-INV-DIR-010,EXT4-INV-DIR-013,EXT4-INV-DIR-031,EXT4-INV-DIR-034
+tests	tests/f_salvage_dir	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-003,EXT4-INV-DIR-021
+tests	tests/f_sb_extra_isize	EXT4-INV-SUPER-036,EXT4-INV-SUPER-037
+tests	tests/f_selinux	set-aside: clean filesystem with SELinux xattrs on symlinks, exit status 0; no invariant is broken
+tests	tests/f_shared_blocks_ok	EXT4-INV-EXTENTS-030
+tests	tests/f_short_encrypted_dirent	EXT4-INV-CRYPT-014
+tests	tests/f_special_ea	EXT4-INV-JOURNAL-025
+tests	tests/f_summary_counts	EXT4-INV-GROUPS-025,EXT4-INV-GROUPS-026,EXT4-INV-GROUPS-027
+tests	tests/f_super_bad_csum	EXT4-INV-SUPER-032
+tests	tests/f_toobig_extent_dir	EXT4-INV-INODE-045
+tests	tests/f_trunc_dirent_header	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-004
+tests	tests/f_uninit_bad_free_inodes	EXT4-INV-GROUPS-013,EXT4-INV-GROUPS-026,EXT4-INV-GROUPS-029
+tests	tests/f_uninit_blk_used_not_set	EXT4-INV-GROUPS-013,EXT4-INV-GROUPS-016
+tests	tests/f_uninit_cat	set-aside: debugfs reading unwritten extents as zeros, feature behaviour and not a violated rule
+tests	tests/f_uninit_checksum_bad	EXT4-INV-GROUPS-006
+tests	tests/f_uninit_dir	EXT4-INV-DIR-001,EXT4-INV-DIR-002,EXT4-INV-DIR-007,EXT4-INV-DIR-009
+tests	tests/f_uninit_disable	set-aside: group descriptor uninit flags, a group descriptor rule
+tests	tests/f_uninit_enable	EXT4-INV-GROUPS-006
+tests	tests/f_uninit_ext_past_eof	EXT4-INV-EXTENTS-017
+tests	tests/f_uninit_ext_past_eof2	EXT4-INV-EXTENTS-017
+tests	tests/f_uninit_inode_past_unused	EXT4-INV-GROUPS-015
+tests	tests/f_uninit_last_uninit	EXT4-INV-GROUPS-011
+tests	tests/f_uninit_restart_fsck	set-aside: inode table uninit area handling, a group descriptor rule
+tests	tests/f_uninit_set_inode_not_set	EXT4-INV-GROUPS-013,EXT4-INV-GROUPS-016
+tests	tests/f_unshare_blocks_no_space	EXT4-INV-EXTENTS-030
+tests	tests/f_unshare_blocks_ok	EXT4-INV-EXTENTS-030
+tests	tests/f_unsorted_EAs	EXT4-INV-HTREE-021
+tests	tests/f_unused_itable	EXT4-INV-GROUPS-015,EXT4-INV-GROUPS-026
+tests	tests/f_valid_ea_in_inode	set-aside: clean image (expect.1 reports no problem): valid in-inode xattr forms
+tests	tests/f_verity	set-aside: valid verity image that e2fsck passes clean (exit 0); cited as an example context for the VERITY invariants but it exercises no violation
+tests	tests/f_write_ea_no_extra_isize	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is writing an extended attribute when i_extra_isize is zero
+tests	tests/f_write_ea_toobig_extra_isize	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is writing an extended attribute when i_extra_isize is too big
+tests	tests/f_write_ea_toosmall_extra_isize	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is writing an extended attribute when i_extra_isize is too small
+tests	tests/f_yes	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is answering 'yes' to the repair prompts
+tests	tests/f_yesall	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is answering 'yes to all' to the repair prompts
+tests	tests/f_yesthenall	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is answering 'yes' then 'all' to the repair prompts
+tests	tests/f_yesthenno	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is answering 'yes' then 'no' to the repair prompts
+tests	tests/f_zero_group	EXT4-INV-GROUPS-001,EXT4-INV-GROUPS-025
+tests	tests/f_zero_inode_size	EXT4-INV-SUPER-020
+tests	tests/f_zero_super	EXT4-INV-SUPER-001
+tests	tests/f_zero_xattr	set-aside: clean image (expect.1 reports no problem): zero-length in-inode xattr value is valid
+tests	tests/f_zeroed_ext_header	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is an inode with a zeroed extent header
+tests	tests/i_bad_csum	set-aside: e2image behaviour on a valid or checksum-damaged image; no single superblock rule
+tests	tests/i_bitmaps	set-aside: e2image bitmap round trip; no rule is checked
+tests	tests/i_qcow	set-aside: e2image behaviour on a valid or checksum-damaged image; no single superblock rule
+tests	tests/i_zero_super	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is an image with a zeroed superblock restored from a backup
+tests	tests/j_corrupt_commit_csum	EXT4-INV-JOURNAL-038
+tests	tests/j_corrupt_commit_tid	EXT4-INV-JOURNAL-032
+tests	tests/j_corrupt_descr_csum	EXT4-INV-JOURNAL-034
+tests	tests/j_corrupt_descr_tid	EXT4-INV-JOURNAL-032
+tests	tests/j_corrupt_ext_jnl_sb_block	EXT4-INV-JOURNAL-018
+tests	tests/j_corrupt_ext_jnl_sb_csum	EXT4-INV-JOURNAL-017
+tests	tests/j_corrupt_journal_block	EXT4-INV-JOURNAL-037
+tests	tests/j_corrupt_revoke_block	set-aside: journal-level scenario; belongs to the JOURNAL area
+tests	tests/j_corrupt_revoke_csum	EXT4-INV-JOURNAL-035
+tests	tests/j_corrupt_revoke_rcount	EXT4-INV-JOURNAL-042
+tests	tests/j_corrupt_sb_csum	EXT4-INV-JOURNAL-012
+tests	tests/j_corrupt_sb_magic	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a corrupt journal superblock magic
+tests	tests/j_ext_dumpe2fs	set-aside: journal-level scenario; belongs to the JOURNAL area
+tests	tests/j_ext_long_revoke_trans	set-aside: long revoke transaction replay with no corruption (case EXT4-JOURNAL-031)
+tests	tests/j_ext_long_trans	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a journal transaction that overwrites free space (external journal)
+tests	tests/j_long_revoke_trans	set-aside: long revoke transaction replay with no corruption (case EXT4-JOURNAL-031)
+tests	tests/j_long_revoke_trans_mcsum_32bit	set-aside: long revoke transaction replay with no corruption (case EXT4-JOURNAL-031)
+tests	tests/j_long_revoke_trans_mcsum_64bit	set-aside: long revoke transaction replay with no corruption (case EXT4-JOURNAL-031)
+tests	tests/j_long_trans	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a journal transaction that overwrites free space
+tests	tests/j_long_trans_mcsum_32bit	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a journal transaction that overwrites free space (32bit, metadata_csum)
+tests	tests/j_long_trans_mcsum_64bit	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is a journal transaction that overwrites free space (64bit, metadata_csum)
+tests	tests/j_recover_csum2_32bit	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is journal recovery with checksum v2
+tests	tests/j_recover_csum2_64bit	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is journal recovery with checksum v2
+tests	tests/j_recover_csum3_64bit	set-aside: incidental: the expected output carries PR_5 free-count or bitmap lines that follow from another repair; the test's own subject is journal recovery with checksum v3
+tests	tests/j_recover_fast_commit	set-aside: positive test, replays a valid fast-commit area (expect lists files a/new and a/data); exercises no violated rule
+tests	tests/j_short_revoke_trans	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is journal revoke records
+tests	tests/j_short_revoke_trans_mcsum_64bit	set-aside: journal revoke replay, a journal rule
+tests	tests/j_short_trans	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is a journal transaction that overwrites the bitmaps
+tests	tests/j_short_trans_64bit	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is a journal transaction that overwrites the bitmaps
+tests	tests/j_short_trans_mcsum_64bit	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is a journal transaction that overwrites the bitmaps
+tests	tests/j_short_trans_old_csum	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is a journal transaction that overwrites the bitmaps
+tests	tests/j_short_trans_open_recover	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is journal recovery of an open journal
+tests	tests/j_short_trans_recover	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is journal recovery with debugfs
+tests	tests/j_short_trans_recover_mcsum_64bit	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is journal recovery of an uncommitted transaction
+tests	tests/j_short_uncommitted_trans	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is an uncommitted journal transaction
+tests	tests/j_short_uncommitted_trans_mcsum_64bit	set-aside: journal replay, a journal rule
+tests	tests/m_64bit_flexbg	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_assume_storage_prezeroed	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_bigjournal	set-aside: mke2fs output test for a large journal, no corruption
+tests	tests/m_dasd_bs	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_desc_size_128	set-aside: mke2fs functional test of the group descriptor size on a clean image
+tests	tests/m_devdir	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_error_behavior	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_extent_journal	set-aside: mke2fs output test for an extent-mapped journal, no corruption
+tests	tests/m_hugefile	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_hugefile_slack	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_image_mmp	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_large_file	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_mcsum_extjournal	set-aside: mke2fs output test for an external journal with metadata_csum, no corruption
+tests	tests/m_meta_bg	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_minrootdir	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_mkfs_overhead	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_mmp	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_mmp_bad_csum	EXT4-INV-SUPER-041
+tests	tests/m_mmp_bad_magic	EXT4-INV-SUPER-040
+tests	tests/m_no_opt	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_offset	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_quota	set-aside: builds or converts a quota-enabled filesystem and expects a clean check; no damaged structure
+tests	tests/m_raid_opt	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_resize_inode_meta_bg	EXT4-INV-SUPER-016
+tests	tests/m_root_owner	set-aside: mke2fs functional test of -E root_owner on a clean image
+tests	tests/m_root_perms	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_root_selinux	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_rootdir	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_rootdir_acl	set-aside: mke2fs -d output listing with ACL xattrs, no rule is violated
+tests	tests/m_rootgnutar	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_rootpaxtar	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_roottar	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_std	set-aside: mke2fs output of a valid filesystem; no violated rule
+tests	tests/m_uninit	set-aside: mke2fs layout output, no violated rule
+tests	tests/r_1024_small_bg	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_32to64bit	set-aside: resize2fs test: the result is checked with e2fsck on a valid image; no rule is broken on input
+tests	tests/r_32to64bit_expand_full	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_32to64bit_meta	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_32to64bit_move_itable	set-aside: resize2fs test: the result is checked with e2fsck on a valid image; no rule is broken on input
+tests	tests/r_64bit_big_expand	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_64to32bit	set-aside: resize2fs test: the result is checked with e2fsck on a valid image; no rule is broken on input
+tests	tests/r_64to32bit_meta	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_bigalloc_big_expand	set-aside: resize2fs test: the result is checked with e2fsck on a valid image; no rule is broken on input
+tests	tests/r_corrupt_fs	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_expand_full	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_ext4_big_expand	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_ext4_small_bg	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_fixup_lastbg	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_fixup_lastbg_big	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_inline_xattr	set-aside: resize2fs keeps in-inode xattr readable, no rule is violated
+tests	tests/r_meta_bg_shrink	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/r_min_itable	set-aside: resize2fs test: the result is checked with e2fsck on a valid image; no rule is broken on input
+tests	tests/r_move_inode_int_extent	set-aside: resize2fs moving an extent tree block, no violated rule
+tests	tests/r_move_itable	set-aside: resize2fs test: the result is checked with e2fsck on a valid image; no rule is broken on input
+tests	tests/r_move_itable_nostride	set-aside: resize2fs test: the result is checked with e2fsck on a valid image; no rule is broken on input
+tests	tests/r_move_itable_realloc	set-aside: resize2fs test: the result is checked with e2fsck on a valid image; no rule is broken on input
+tests	tests/r_orphan_file	set-aside: test exercises processing of a valid orphan list or orphan file (or a resize); it breaks none of the rules
+tests	tests/r_resize_inode	set-aside: resize2fs behaviour on a valid (or group-level damaged) filesystem; no single superblock rule
+tests	tests/t_change_uuid	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_change_uuid_mcsum	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_change_uuid_mcsum_mounted	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_change_uuid_mcsum_seed_mounted	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_change_uuid_mounted	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_dangerous	set-aside: tune2fs prompt test; journal only involved through PR_0_BACKUP_JNL
+tests	tests/t_disable_changed_csum_seed	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_disable_changed_csum_seed_mounted	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_disable_csum_seed	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_disable_mcsum	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_disable_mcsum_noinitbg	set-aside: tune2fs feature toggling, no violated rule
+tests	tests/t_disable_mcsum_yesinitbg	set-aside: tune2fs feature toggling, no violated rule
+tests	tests/t_disable_meta_csum_and_seed	EXT4-INV-SUPER-030
+tests	tests/t_enable_csum_seed	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_enable_mcsum	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_enable_mcsum_ext3	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_enable_mcsum_initbg	set-aside: tune2fs feature toggling, no violated rule
+tests	tests/t_ext_jnl_fail	set-aside: tune2fs behaviour with a failing external journal, no rule
+tests	tests/t_ext_jnl_rm	set-aside: tune2fs journal removal, no rule
+tests	tests/t_format_csum_seed	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_iexpand_full	set-aside: resize2fs inode-expansion functional test on a clean image
+tests	tests/t_iexpand_mcsum	EXT4-INV-JOURNAL-025
+tests	tests/t_mmp_1on	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_mmp_2off	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_mmp_fail	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_project_1on	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_project_2off	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_project_3on	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_project_4off	set-aside: tune2fs behaviour (feature toggling or UUID change) with a valid result; no violated rule
+tests	tests/t_quota_1on	set-aside: builds or converts a quota-enabled filesystem and expects a clean check; no damaged structure
+tests	tests/t_quota_2off	set-aside: builds or converts a quota-enabled filesystem and expects a clean check; no damaged structure
+tests	tests/t_quota_add	set-aside: builds or converts a quota-enabled filesystem and expects a clean check; no damaged structure
+tests	tests/t_replay_and_set	set-aside: journal replay test: the journal overwrites the bitmaps on purpose and the expected output shows the padding or count repair that follows; the test's own subject is journal replay followed by clearing features
+tests	tests/t_uninit_bg_rm	set-aside: tune2fs feature toggling, no violated rule
+tests	tests/t_write_subdirectory	set-aside: debugfs write test, no corruption
+tests	tests/u_bounce_io	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_compound_bad_rollback	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_compound_rollback	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_corrupt_blk_csum	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_corrupt_blk_csum_force	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_corrupt_hdr_csum	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_corrupt_key_csum	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_debugfs_opt	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_direct_io	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_dryrun	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_e2fsck_opt	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_errorout	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_force	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_force_dryrun	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_incomplete	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_mke2fs	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_mke2fs_opt	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_mke2fs_opt_oddsize	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_mke2fs_opt_offset	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_not_undo	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_offset	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_onefile_bad	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_resize2fs_opt	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_revert_64bitmcsum_onefile	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_revert_all_onefile	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_revert_upgrade_to_64bitmcsum	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_tune2fs	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_tune2fs_opt	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_undo_undo	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)
+tests	tests/u_wrong_fs	set-aside: e2undo undo-file format and tool behaviour (undo header and block checksums are not filesystem structures)

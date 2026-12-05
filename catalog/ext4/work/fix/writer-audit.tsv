@@ -1,0 +1,565 @@
+id	since	automatic_writer_found	evidence
+EXT4-ACL-001	<= v2.6.28	yes	trigger: setfacl -m u:1001:rw,g:1002:r file on a fs mounted with acl; creates a 6-entry access ACL under index 2.
+EXT4-ACL-002	<= v2.6.28	yes	trigger: setfacl -d -m u:1001:rwx dir; create a file inside to see the inherited access ACL.
+EXT4-ACL-003	<= v2.6.28	yes	trigger: setfacl -m u::rw,g::r,o::r on a file: the driver turns it into mode bits and stores no xattr.
+EXT4-ACL-004	<= v2.6.28	yes	trigger: setfacl -d -m u::rwx,g::rx,o::rx dir (minimal default ACL).
+EXT4-ACL-005	<= v2.6.28	yes	trigger: setfacl with about 60 named user entries (about 500 bytes) on a 256-byte-inode fs: too big for the ibody, stored in the block.
+EXT4-ACL-006	<= v2.6.28	yes	trigger: On a 128-byte-inode fs set user.x, an access ACL and a default ACL on a directory so all live in the block.
+EXT4-ACL-007	<= v2.6.28	yes	trigger: setfacl -m u:4000000:r,g:4000001:r file.
+EXT4-ACL-008	<= v2.6.28	yes	trigger: Set a default ACL with a named entry on a directory, create a symlink inside it, then dump the symlink's xattrs.
+EXT4-BIGALLOC-012	e2fsprogs v1.42	yes	written_by.option: mke2fs -b 1024 -O bigalloc,extents,meta_bg,^resize_inode
+EXT4-BITMAPS-001	<= v2.6.28	yes	written_by.option: mke2fs -b 4096
+EXT4-BITMAPS-002	<= v2.6.28	yes	written_by.option: mke2fs -g <n> | blocksize >= 8192
+EXT4-BITMAPS-003	<= v2.6.28	yes	written_by.option: mke2fs
+EXT4-BITMAPS-004	<= v2.6.28	yes	written_by.option: mke2fs
+EXT4-BITMAPS-005	<= v2.6.28	yes	written_by.option: mke2fs -i 4096 -b 4096
+EXT4-BITMAPS-006	<= v2.6.28	yes	written_by.option: mke2fs -O uninit_bg (default with metadata_csum)
+EXT4-BITMAPS-007	<= v2.6.28	yes	written_by.option: mke2fs -O uninit_bg
+EXT4-BITMAPS-008	<= v2.6.28	yes	written_by.option: mke2fs -E lazy_itable_init=1 | =0
+EXT4-BITMAPS-009	<= v2.6.28	yes	written_by.option: mke2fs; mount, create files
+EXT4-BITMAPS-010	<= v2.6.28	yes	written_by.option: mke2fs -O uninit_bg,flex_bg
+EXT4-BITMAPS-011	<= v2.6.28	no	written_by.option: debugfs -w -R 'set_bg <last> flags 3'
+EXT4-BITMAPS-013	<= v2.6.28	yes	trigger: Allocate one block (or inode) whose bitmap index is 1 inside a group and compare the bitmap byte with 0x02 plus the bits that are already se
+EXT4-BITMAPS-014	<= v2.6.28	yes	trigger: Build one image with 1 KiB blocks and one with 4 KiB blocks; allocate the first free block of group 1 and the first free inode of group 1.
+EXT4-BITMAPS-015	<= v2.6.28	yes	written_by.option: mke2fs -O flex_bg,uninit_bg
+EXT4-BITMAPS-016	<= v2.6.28	yes	written_by.option: mke2fs -O flex_bg,uninit_bg
+EXT4-BLOCKMAP-001	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-002	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-003	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-004	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-005	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-006	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-007	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-008	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-009	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-010	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-011	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-012	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-013	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-014	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-015	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-016	<= v2.6.28	no	written_by.option: debugfs manipulation
+EXT4-BLOCKMAP-017	v3.9	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-018	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-019	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-020	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-021	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-022	e2fsprogs v1.42	no	written_by.option: debugfs only
+EXT4-BLOCKMAP-024	<= v2.6.28	yes	written_by.option: tune2fs -O extent after population
+EXT4-BLOCKMAP-025	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-026	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-BLOCKMAP-032	v3.5	yes	written_by.option: mke2fs -O metadata_csum,^extent
+EXT4-BLOCKSIZE-001	<= v2.6.28	yes	written_by.option: mke2fs -b 1024
+EXT4-BLOCKSIZE-002	<= v2.6.28	yes	written_by.option: mke2fs -b 2048
+EXT4-BLOCKSIZE-003	<= v2.6.28	yes	written_by.option: mke2fs -b 4096
+EXT4-BLOCKSIZE-004	<= v2.6.28	yes	written_by.option: mke2fs -b 65536 -F
+EXT4-BLOCKSIZE-005	<= v2.6.28	yes	written_by.option: mke2fs -b 8192 -F
+EXT4-CASEFOLD-003	v6.15	yes	written_by.option: no e2fsprogs option; patch s_encoding_flags |= 0x2 or use EXT4_IOC_SET_TUNE_SB_PARAM on a mounted fs
+EXT4-CASEFOLD-005	v5.2	yes	trigger: Inside the flagged directory of case 004 create a sub-directory, a regular file and a symlink. subject = the sub-directory; control = the re
+EXT4-CASEFOLD-007	v5.2	yes	trigger: In an indexed +F directory create names such as 'Stra\xc3\x9fe' (sharp s, folds to 'strasse'), the precomposed 'caf\xc3\xa9' and one using a
+EXT4-CASEFOLD-008	v5.2	yes	trigger: In an indexed +F directory create a file whose name contains bytes that are not valid UTF-8 (e.g. 'bad\xff\xfe'); control = a valid UTF-8 na
+EXT4-CASEFOLD-011	v5.2	yes	written_by.option: mkfs -O inline_data
+EXT4-CASEFOLD-012	v5.2	yes	written_by.option: mkfs -O ^dir_index
+EXT4-CASEFOLD-020	v5.2	yes	trigger: In a +F directory create a file whose name holds a precomposed Hangul syllable without a final consonant (a syllable with SIndex divisible b
+EXT4-CASEFOLD-021	v5.2	yes	trigger: In a +F directory create a file whose name holds a precomposed Hangul syllable with a final consonant (SIndex not divisible by 28, e.g. U+AC
+EXT4-CASEFOLD-022	v5.2	yes	trigger: In a +F directory create one file named with a base letter followed by two combining marks of different non-zero classes. Do not also create
+EXT4-CASEFOLD-023	v5.2	yes	trigger: In a +F directory create a file whose whole name is one or more Default_Ignorable_Code_Point characters (for example U+200B or U+00AD follow
+EXT4-CASEFOLD-024	v5.2	yes	trigger: In a +F directory create a file named with a ligature or full-width letter whose UnicodeData decomposition is tagged (for example the fi lig
+EXT4-CASEFOLD-025	v5.2	yes	trigger: In a +F directory create a file named with a valid UTF-8 code point first assigned in a Unicode version above 12.1, and a second file named 
+EXT4-CASEFOLD-026	v5.2	no	trigger: written by a non-kernel writer (cut-off name bytes); no tool path named
+EXT4-CASEFOLD-027	v5.2	no	trigger: written by a non-kernel writer; no tool path named
+EXT4-CRYPT-002	v4.1	yes	written_by.option: issue FS_IOC_GET_ENCRYPTION_PWSALT on a mounted encrypt filesystem
+EXT4-CRYPT-007	v4.1	yes	written_by.option: policy flags 0/1/2/3 in the policy
+EXT4-CRYPT-008	v4.1	yes	trigger: In an encrypted directory create files named with 150, 200 and 255 plaintext bytes (key loaded); control = a 20-byte name.
+EXT4-CRYPT-009	v5.0	yes	written_by.option: policy flags |= FSCRYPT_POLICY_FLAG_DIRECT_KEY with modes Adiantum/Adiantum
+EXT4-CRYPT-010	v5.5	yes	written_by.option: v2 policy, AES-256-XTS contents, flags |= 0x08
+EXT4-CRYPT-011	v5.8	yes	written_by.option: v2 policy, AES-256-XTS, flags |= 0x10
+EXT4-CRYPT-013	v4.13	yes	written_by.option: policy contents_mode=5, filenames_mode=6
+EXT4-CRYPT-014	v5.0	yes	written_by.option: policy contents_mode=9, filenames_mode=9
+EXT4-CRYPT-015	v6.0	yes	written_by.option: v2 policy contents_mode=1, filenames_mode=10
+EXT4-CRYPT-016	v6.2	yes	written_by.option: v2 policy contents_mode=7, filenames_mode=8; needs kernel SM4 support
+EXT4-CRYPT-017	v4.1	yes	trigger: Write a 100,000-byte file of a known pattern into an encrypted directory (key loaded), sync, drop the key. control = identical file in an un
+EXT4-CRYPT-018	v4.1	yes	trigger: In an encrypted directory create a file with a hole at the start, middle and end (truncate to extend, write data at offsets).
+EXT4-CRYPT-019	v4.1	yes	written_by.option: fallocate then a small write in the middle to trigger the zero-out path
+EXT4-CRYPT-020	v4.1	yes	trigger: Create 10-20 files and a sub-directory in an encrypted directory (key loaded), then drop the key.
+EXT4-CRYPT-021	v4.1	yes	trigger: Create several hundred files in an encrypted directory so it converts to an htree; control = same in an unencrypted directory.
+EXT4-CRYPT-022	v4.2	yes	written_by.option: mkfs -O inline_data
+EXT4-CRYPT-023	v4.1	yes	written_by.option: mkfs -O encrypt; encrypted directory
+EXT4-CRYPT-024	v4.1	yes	written_by.option: mkfs -O encrypt; encrypted directory
+EXT4-CRYPT-025	v4.1	yes	trigger: In an encrypted directory create a symlink with a 1021-byte target on a 1 KiB fs; a 1022-byte target must fail with ENAMETOOLONG.
+EXT4-CRYPT-026	v4.1	yes	trigger: Create a fifo and a device node in an encrypted directory (key loaded).
+EXT4-CRYPT-027	v4.1	yes	written_by.option: inode_size=128 so there is no in-inode xattr space, or fill the ibody first
+EXT4-CRYPT-032	v4.1	yes	trigger: Create a regular file under a directory with a v2 policy and flags 0, write several blocks.
+EXT4-CRYPT-033	v5.0	yes	trigger: Set a policy with DIRECT_KEY and Adiantum on a directory, write a file.
+EXT4-CRYPT-034	v5.5	yes	trigger: Set a v2 policy with flag 0x08 on a directory, write a file.
+EXT4-CRYPT-035	v5.8	yes	trigger: Set a v2 policy with flag 0x10 on a directory, write a file that spans the wrap point for its inode number.
+EXT4-CRYPT-037	v4.1	yes	trigger: Set a v1 policy without DIRECT_KEY on a directory, write a file.
+EXT4-CRYPT-038	v5.4	yes	trigger: Set a v2 policy with flags 0 on a directory, write a file.
+EXT4-CRYPT-039	v5.4	yes	trigger: Add a raw key with FS_IOC_ADD_ENCRYPTION_KEY, set a v2 policy with the returned identifier.
+EXT4-CRYPT-040	v6.16	yes	written_by.option: FS_IOC_ADD_ENCRYPTION_KEY with FSCRYPT_ADD_KEY_FLAG_HW_WRAPPED, then FS_IOC_SET_ENCRYPTION_POLICY with the returned identifier
+EXT4-CSUM-001	<= v2.6.28	yes	written_by.option: mke2fs -O ^uninit_bg,^metadata_csum
+EXT4-CSUM-006	v3.5	no	option: debugfs feature uninit_bg; mke2fs and tune2fs do not write it
+EXT4-CSUM-020	v3.5	no	written_by.option: debugfs -w set_super_value creator_os
+EXT4-CSUM-021	v3.5	no	written_by.option: debugfs -w 'ssv checksum_type 0' (corrupt on purpose)
+EXT4-CSUM-022	v3.5	no	written_by.option: debugfs -w set_inode_field / ssv checksum without recalculation
+EXT4-CSUM-024	v3.5	yes	written_by.option: mke2fs -O metadata_csum -E lazy_itable_init=1
+EXT4-DIR-001	<= v2.6.28	yes	trigger: Format with filetype (the mke2fs default) and create a few files, a subdirectory, a symlink and a fifo in a directory that stays within one 
+EXT4-DIR-002	<= v2.6.28	yes	written_by.option: mkfs -O ^filetype
+EXT4-DIR-003	<= v2.6.28	yes	trigger: Create files on a filesystem formatted with ^filetype, then run 'tune2fs -O filetype' without the following e2fsck -fD; old entries keep fil
+EXT4-DIR-004	<= v2.6.28	yes	trigger: Create files with names of length 1, 2, 3, 4, 5 and 8 bytes in a fresh directory so adjacent entries get minimal rec_len 12, 12, 12, 12, 16,
+EXT4-DIR-005	<= v2.6.28	yes	trigger: Format with ^metadata_csum and create a directory with a few files; the final entry's rec_len covers all remaining space.
+EXT4-DIR-009	<= v2.6.28	yes	trigger: With ^dir_index fill a directory past two blocks then delete every name stored in a later block; the block is left in place as one inode-0 e
+EXT4-DIR-010	<= v2.6.28	yes	trigger: mkdir a new directory and put nothing in it.
+EXT4-DIR-011	<= v2.6.28	yes	trigger: Format with ^dir_index and create enough files in one directory to need at least 8 blocks; no INDEX_FL is ever set.
+EXT4-DIR-015	<= v2.6.28	yes	trigger: Format with blocksize=65536 and ^metadata_csum, create a subdirectory (empty dx_node-like blocks need a htree; or an empty block from EXT4-D
+EXT4-DIR-017	<= v2.6.28	yes	trigger: Any mkfs creates it; lookup '..' in the root.
+EXT4-DIR-018	<= v2.6.28	yes	trigger: Create files in one directory until a second, third and fourth block are appended; read i_size after each growth step.
+EXT4-DIR-019	v3.5	yes	trigger: On a metadata_csum filesystem list a directory with readdir and check that the tail is not returned as an entry.
+EXT4-DIR-026	v3.5	yes	written_by.option: mke2fs -O ^filetype,metadata_csum
+EXT4-EAINODE-001	v4.13	yes	trigger: With ea_inode and 128-byte inodes (or a full ibody) set one xattr whose value exceeds blocksize-20-32-4 (4040 at 4K, 968 at 1K), e.g. 8000 b
+EXT4-EAINODE-002	v4.13	yes	trigger: On a 256-byte fs with ea_inode set a large xattr (e.g. 8000 bytes) as the first xattr: the entry lives in the ibody and the value in an EA i
+EXT4-EAINODE-003	v4.13	yes	trigger: Create a large xattr as in EAINODE-001; inspect the EA inode (number from e_value_inum).
+EXT4-EAINODE-004	v4.13	yes	trigger: With ea_inode enabled on a clean 128-byte-inode fs set a value of size EXT4_XATTR_MIN_LARGE_EA_SIZE(blocksize), then one 4-byte unit more. S
+EXT4-EAINODE-005	v4.13	yes	trigger: Set the same large value on two or more files with ea_inode enabled.
+EXT4-EAINODE-006	v4.13	yes	trigger: Large xattr as in EAINODE-001/002; compare e_hash with the name hash fed one extra word (the EA inode's i_atime hash).
+EXT4-EAINODE-007	v4.13	yes	trigger: setfattr -n user.big with a 65536-byte value on a file (the VFS XATTR_SIZE_MAX).
+EXT4-EAINODE-008	e2fsprogs v1.44.0	yes	trigger: debugfs -w 'ea_set -f bigfile / user.huge' with a 200KiB file (the kernel VFS cannot create it).
+EXT4-EAINODE-009	v4.14	no	option: Lustre/ldiskfs, manual patch (out-of-tree writer)
+EXT4-EAINODE-010	v4.13	yes	trigger: With quota and ea_inode enabled create a file, note owner usage, set a large xattr and compare usage.
+EXT4-EAINODE-011	v4.13	yes	trigger: On a 128-byte-inode ea_inode fs give two files identical xattr sets containing a large value so they share a block.
+EXT4-EAINODE-013	v4.13	yes	trigger: On a filesystem made with ea_inode and 128-byte inodes, set an xattr whose value is above the EA-inode threshold, with a value whose crc32c 
+EXT4-EXTENTS-001	<= v2.6.28	yes	trigger: Create an empty regular file (touch) on an extents filesystem; the kernel calls ext4_ext_tree_init, which writes the header with eh_entries=
+EXT4-EXTENTS-002	<= v2.6.28	yes	trigger: Write one contiguous run of data to a new file and sync (delayed allocation allocates one extent).
+EXT4-EXTENTS-003	<= v2.6.28	yes	trigger: Write a file whose blocks are interleaved with those of a second file (alternate block writes with fsync) so the file gets 2 or 3 separate e
+EXT4-EXTENTS-004	<= v2.6.28	yes	trigger: Create a file with 5 or more non-adjacent extents on a filesystem without metadata_csum (interleaved block writes with a second file).
+EXT4-EXTENTS-006	<= v2.6.28	yes	trigger: Fragment a file on a 1024-byte-block filesystem so that it needs more than one leaf (> 84 extents, leaf split) but at most four leaves (<= ~
+EXT4-EXTENTS-007	<= v2.6.28	yes	trigger: On a 1024-byte-block fs, write one block out of every two (or use fallocate on alternate blocks) until the file needs more than four leaves 
+EXT4-EXTENTS-008	<= v2.6.28	unclear	depth 3 reachable by about 28000 extents on the kernel; depth 4 only via debugfs extent_open per trigger
+EXT4-EXTENTS-009	<= v2.6.28	no	trigger: not produced by current mke2fs or Linux; crafted with debugfs
+EXT4-EXTENTS-010	<= v2.6.28	no	trigger: crafted with a block editor
+EXT4-EXTENTS-011	<= v2.6.28	yes	trigger: Write a contiguous file of at least 32769 blocks (e.g. 33000 blocks) on an empty filesystem; the mapping splits into 32768 + remainder.
+EXT4-EXTENTS-012	<= v2.6.28	yes	trigger: fallocate -l <33000 blocks> on a new file: kernel splits into an unwritten extent of 32767 blocks then one of 233 blocks.
+EXT4-EXTENTS-013	<= v2.6.28	yes	trigger: Create a file, then fallocate (mode 0, or FALLOC_FL_ZERO_RANGE over written data) inside the current size so a range is unwritten but lies b
+EXT4-EXTENTS-014	<= v2.6.28	yes	trigger: fallocate --keep-size -o <size> -l <n blocks> on a file; i_size stays unchanged while blocks beyond it are allocated.
+EXT4-EXTENTS-015	e2fsprogs v1.42	yes	trigger: On a 64bit filesystem larger than 2^32 blocks (e.g. blocksize=1024, > 4 TiB sparse image) allocate a file whose data lands above block 2^32 
+EXT4-EXTENTS-016	<= v2.6.28	yes	trigger: Write a file of several blocks, then fallocate -z (ZERO_RANGE) block-aligned over the middle blocks, producing three contiguous extents: phy
+EXT4-EXTENTS-017	e2fsprogs v1.42	yes	trigger: On a >2^32-block 64bit filesystem, fragment a file so a leaf block is allocated above 2^32; or craft a depth-1 tree with debugfs 'extent_ope
+EXT4-EXTENTS-018	<= v2.6.28	yes	trigger: On a small extents filesystem pwrite one block at the highest offset ext4 allows (s_maxbytes - blocksize), producing a sparse file with a si
+EXT4-EXTENTS-019	<= v2.6.28	yes	trigger: mkdir on an extents filesystem (default); grow a directory past a depth-0 root by adding enough entries with long names to need fragmented b
+EXT4-EXTENTS-021	<= v2.6.28	yes	trigger: Build a depth-1 file (EXT4-EXTENTS-004) with several leaves or a full leaf, then punch holes/truncate so few extents remain; removal does no
+EXT4-EXTENTS-022	<= v2.6.28	yes	trigger: Create a block-mapped file on a filesystem that later gains the extent feature (mkfs -O ^extent; write file; tune2fs -O extent), mount, then
+EXT4-EXTENTS-033	<= v2.6.28	yes	trigger: Write a file whose blocks are interleaved with those of a second file (alternate block writes with fsync) so the file gets exactly 4 separat
+EXT4-EXTENTS-034	v4.18	unclear	trigger builds depth 5 with debugfs extent_open/split_node; no kernel or tool path to it named
+EXT4-FASTCOMMIT-002	v5.10	yes	written_by.option: tune2fs -O fast_commit
+EXT4-FASTCOMMIT-005	v5.10	yes	trigger: Mount a fast_commit fs, run: create A, fsync, write, fsync (each fsync becomes a fast commit); then cut power (dm-flakey) or VM freeze. e2fs
+EXT4-FASTCOMMIT-006	v5.10	yes	trigger: Any fast commit when s_fc_bytes==0 (first fast commit after a full commit).
+EXT4-FASTCOMMIT-007	v5.10	yes	trigger: Every completed fast commit ends with a TAIL.
+EXT4-FASTCOMMIT-008	v5.10	yes	trigger: fsync twice with intervening modifications (create A + unlink B, fsync, append A, truncate A, fsync).
+EXT4-FASTCOMMIT-010	v5.10	yes	trigger: touch dir/f; fsync f (create without full commit).
+EXT4-FASTCOMMIT-011	v5.10	yes	trigger: mkdir d; fsync d.
+EXT4-FASTCOMMIT-012	v5.10	yes	trigger: ln a b (or rename target part) then fsync.
+EXT4-FASTCOMMIT-013	v5.10	yes	trigger: rm f; fsync dir.
+EXT4-FASTCOMMIT-014	v5.10	yes	trigger: mv a b; fsync b.
+EXT4-FASTCOMMIT-015	v5.10	yes	trigger: Append data to an existing file and fsync (delayed allocation resolved at fsync).
+EXT4-FASTCOMMIT-016	v5.10	yes	trigger: fallocate -l 1M file; fsync file (unwritten extent).
+EXT4-FASTCOMMIT-017	v5.10	yes	trigger: truncate -s smaller file; fsync, or fallocate -p (punch) then fsync.
+EXT4-FASTCOMMIT-018	v5.10	yes	trigger: chmod/utimes then fsync; or any fast commit of a modified inode. Setup condition: extra-isize variant.
+EXT4-FASTCOMMIT-019	v5.10	yes	trigger: Create a 1-byte-named file and fsync it.
+EXT4-FASTCOMMIT-020	v5.10	yes	trigger: Power cut during a fast commit write (dm-flakey) so the final commit has no TAIL.
+EXT4-FASTCOMMIT-021	v5.10	yes	trigger: After a full commit that follows fast commits (the full commit invalidates the FC area), crash: area holds old HEAD tid.
+EXT4-FASTCOMMIT-023	None	yes	trigger: setxattr, cross-rename, dir rename, fallocate range ops, resize, journal-data flag change, verity, move_ext, encrypted filename ops, migrate
+EXT4-FASTCOMMIT-024	v5.10	yes	written_by.option: mke2fs -O fast_commit -J device=
+EXT4-FASTCOMMIT-025	v5.10	yes	written_by.option: mount -o fc_debug_force on a CONFIG_EXT4_DEBUG kernel
+EXT4-FEATURES-001	<= v2.6.28	yes	trigger: mke2fs -t ext2.
+EXT4-FEATURES-002	<= v2.6.28	yes	trigger: mke2fs -t ext3.
+EXT4-FEATURES-003	<= v2.6.28	no	written_by.option: debugfs set_super_value
+EXT4-FEATURES-004	<= v2.6.28	no	written_by.option: debugfs set_super_value
+EXT4-FEATURES-005	<= v2.6.28	no	written_by.option: debugfs set_super_value
+EXT4-FEATURES-006	<= v2.6.28	unclear	option names tune2fs -O dir_prealloc,imagic_inodes (or debugfs); whether tune2fs accepts the bits is not shown in the record
+EXT4-FEATURES-007	<= v2.6.28	no	written_by.option: debugfs feature lazy_bg
+EXT4-FEATURES-008	<= v2.6.28	no	written_by.option: debugfs set_super_value
+EXT4-FEATURES-009	e2fsprogs v1.41.13	no	written_by.option: debugfs set_super_value (or feature has_snapshot)
+EXT4-FEATURES-010	e2fsprogs v1.44.3	yes	written_by.option: tune2fs -O shared_blocks / mke2fs -O shared_blocks
+EXT4-FEATURES-011	v4.0	yes	written_by.option: tune2fs -O read-only / mke2fs -O read-only
+EXT4-FEATURES-012	<= v2.6.28	no	written_by.option: debugfs feature compression
+EXT4-FEATURES-013	v2.6.34	no	written_by.option: debugfs feature dirdata
+EXT4-GROUPS-001	<= v2.6.28	yes	written_by.option: mke2fs
+EXT4-GROUPS-002	<= v2.6.28	yes	written_by.option: mke2fs -O ^flex_bg
+EXT4-GROUPS-003	<= v2.6.28	yes	written_by.option: mke2fs -O sparse_super (profile default)
+EXT4-GROUPS-004	<= v2.6.28	yes	written_by.option: mke2fs -O ^sparse_super
+EXT4-GROUPS-008	<= v2.6.28	yes	written_by.option: mke2fs -O ^64bit
+EXT4-GROUPS-010	e2fsprogs v1.42.9	yes	written_by.option: mke2fs -O 64bit -E desc_size=128
+EXT4-GROUPS-011	e2fsprogs v1.42.9	yes	written_by.option: mke2fs -O 64bit -E desc_size=1024 -b 1024
+EXT4-GROUPS-017	<= v2.6.28	yes	written_by.option: mke2fs -O flex_bg -G <n>
+EXT4-GROUPS-019	e2fsprogs v1.42.10	yes	written_by.option: mke2fs -O flex_bg -E packed_meta_blocks=1
+EXT4-GROUPS-020	<= v2.6.28	yes	written_by.option: mke2fs -O meta_bg,^resize_inode
+EXT4-GROUPS-021	<= v2.6.28	yes	written_by.option: MKE2FS_FIRST_META_BG=1 mke2fs -O meta_bg; or online resize past the reserved GDT
+EXT4-GROUPS-022	<= v2.6.28	yes	written_by.option: mke2fs -O meta_bg
+EXT4-GROUPS-023	<= v2.6.28	yes	written_by.option: mke2fs -b 1024 -O meta_bg,^resize_inode
+EXT4-GROUPS-024	<= v2.6.28	yes	written_by.option: mke2fs -O meta_bg,flex_bg
+EXT4-GROUPS-025	<= v2.6.28	yes	written_by.option: mke2fs -O meta_bg,^sparse_super,^resize_inode
+EXT4-GROUPS-026	<= v2.6.28	yes	written_by.option: mke2fs
+EXT4-GROUPS-027	<= v2.6.28	yes	written_by.option: mke2fs
+EXT4-GROUPS-028	<= v2.6.28	yes	written_by.option: mke2fs
+EXT4-GROUPS-029	<= v2.6.28	yes	written_by.option: mke2fs -g <n>
+EXT4-GROUPS-030	<= v2.6.28	yes	written_by.option: mke2fs -N <n> / -i <ratio>
+EXT4-GROUPS-031	<= v2.6.28	yes	written_by.option: mke2fs -O ^flex_bg -E stride=13
+EXT4-GROUPS-036	e2fsprogs v1.42	no	written_by.option: n/a (only crafted)
+EXT4-HTREE-001	<= v2.6.28	yes	trigger: On a dir_index filesystem create a directory and add a few files that fit one block.
+EXT4-HTREE-002	<= v2.6.28	yes	trigger: On a dir_index filesystem create files in one directory until the first block overflows; the kernel converts it (block 0 becomes root, old e
+EXT4-HTREE-003	<= v2.6.28	yes	trigger: Fill a directory with long (255 byte) names on a dir_index filesystem until the root index is full and the next split adds an interior level
+EXT4-HTREE-004	<= v2.6.28	yes	trigger: Same directory as EXT4-HTREE-003; examine an interior node block.
+EXT4-HTREE-005	v4.13	yes	trigger: Format with 1 KiB blocks and large_dir, then create hundreds of thousands of 255-byte-name files in one directory (f_large_dir builds this w
+EXT4-HTREE-006	<= v2.6.28	yes	trigger: Create an htree directory on a default filesystem.
+EXT4-HTREE-007	<= v2.6.28	yes	trigger: Set hash_alg = legacy for the filesystem type in mke2fs.conf before formatting, or run 'tune2fs -E hash_alg=legacy' before the directory is 
+EXT4-HTREE-008	<= v2.6.28	yes	trigger: Run 'tune2fs -E hash_alg=tea' on an empty filesystem, then fill a directory past one block.
+EXT4-HTREE-009	<= v2.6.28	yes	trigger: Make one htree directory under hash_alg half_md4, run 'tune2fs -E hash_alg=tea', make a second htree directory.
+EXT4-HTREE-014	<= v2.6.28	yes	trigger: Create a multi-level htree directory, then delete all files in it; nothing removes the index or the blocks.
+EXT4-HTREE-016	<= v2.6.28	yes	trigger: Fill a directory past several blocks on a ^dir_index filesystem, then 'tune2fs -O dir_index'; the directory stays linear until e2fsck -fD. S
+EXT4-HTREE-017	<= v2.6.28	yes	trigger: Build an htree directory, unmount and clear INDEX_FL with 'debugfs -w -R "sif /dir flags 0"' (an old kernel that rewrites the inode without 
+EXT4-HTREE-018	<= v2.6.28	yes	trigger: Build an htree directory, unmount, run 'tune2fs -O ^dir_index' (without metadata_csum, no rewrite is done) and inspect.
+EXT4-HTREE-020	v3.5	yes	trigger: Two-level htree on a metadata_csum filesystem (1 KiB blocks to reach it quickly). Setup condition: block size 1024 recommended.
+EXT4-HTREE-021	<= v2.6.28	yes	trigger: Compute (offline, using the filesystem's seed) several names with identical 31-bit hash, enough to overflow one leaf, and create them in an 
+EXT4-HTREE-022	<= v2.6.28	yes	trigger: Create the same htree directory on 1024-byte and 4096-byte block filesystems. Setup condition: two images: block size 1024 and 4096.
+EXT4-HTREE-023	v4.13	yes	trigger: With large_dir and a 3-level htree, create several million long-named files; or fake the size by writing a directory i_size of 2^32 bytes or
+EXT4-HTREE-024	<= v2.6.28	yes	trigger: On a ^large_dir filesystem with 1 KiB blocks fill a directory until create returns ENOSPC.
+EXT4-HTREE-030	v4.13	yes	written_by.option: mkfs.ext4:-O large_dir
+EXT4-HTREE-031	<= v2.6.28	yes	trigger: In a directory of an ext4 filesystem with dir_index, create enough files to make it indexed, including files whose names are 31, 32 and 33 b
+EXT4-HTREE-032	<= v2.6.28	yes	trigger: Set the filesystem default hash to tea (`tune2fs -E hash_alg=tea`) before creating the directory, create enough files to make it indexed, in
+EXT4-IFLAGS-001	<= v2.6.28	yes	trigger: chattr +S on a file or directory.
+EXT4-IFLAGS-002	<= v2.6.28	yes	trigger: chattr +i.
+EXT4-IFLAGS-003	<= v2.6.28	yes	trigger: chattr +a.
+EXT4-IFLAGS-004	<= v2.6.28	yes	trigger: chattr +d.
+EXT4-IFLAGS-005	<= v2.6.28	yes	trigger: chattr +A.
+EXT4-IFLAGS-006	<= v2.6.28	yes	trigger: chattr +s (accepted by ext4_ioctl_setflags, no secure deletion happens).
+EXT4-IFLAGS-007	<= v2.6.28	yes	trigger: chattr +u.
+EXT4-IFLAGS-008	<= v2.6.28	yes	trigger: chattr +c (settable; no compression exists in ext4).
+EXT4-IFLAGS-009	<= v2.6.28	yes	trigger: chattr +t.
+EXT4-IFLAGS-010	<= v2.6.28	yes	trigger: chattr +D on a directory.
+EXT4-IFLAGS-011	<= v2.6.28	yes	trigger: chattr +T on a directory.
+EXT4-IFLAGS-012	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-IFLAGS-013	v5.8	yes	trigger: chattr +x (not allowed when mounted dax=always or dax=never).
+EXT4-IFLAGS-014	<= v2.6.28	no	written_by.option: debugfs only; historic e2compr
+EXT4-IFLAGS-015	<= v2.6.28	no	written_by.option: debugfs set_inode_field only
+EXT4-IFLAGS-019	<= v2.6.28	no	written_by.option: debugfs set_inode_field only
+EXT4-INLINE-001	e2fsprogs v1.43	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-002	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-003	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-004	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-005	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-006	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-007	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-008	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-009	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-010	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-011	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-012	v7.0	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-013	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-014	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-015	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-016	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-017	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-018	v3.8	no	option: crafted with debugfs feature inline_data; mke2fs refuses
+EXT4-INLINE-019	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-020	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-021	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-022	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-023	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-024	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-025	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-026	e2fsprogs v1.43	yes	written_by.option: mkfs -O inline_data
+EXT4-INLINE-033	v3.8	yes	written_by.option: mkfs -O inline_data
+EXT4-INODE-004	<= v2.6.28	yes	trigger: mke2fs -t ext4 -I 512 (also -I 1024).
+EXT4-INODE-005	<= v2.6.28	yes	trigger: mke2fs -t ext4 -b 1024 -I 1024.
+EXT4-INODE-007	<= v2.6.28	yes	written_by.option: ext3 mkfs -I 256, or debugfs
+EXT4-INODE-009	<= v2.6.28	yes	written_by.option: s_want_extra_isize via debugfs ssv, or mount -o debug_want_extra_isize
+EXT4-INODE-010	<= v2.6.28	yes	trigger: 256-byte inodes, debugfs ssv want_extra_isize 128, mount and touch files so inodes grow to 128 (in-inode xattr area must be empty or movable
+EXT4-INODE-011	<= v2.6.28	no	written_by.option: debugfs set_inode_field only
+EXT4-INODE-012	<= v2.6.28	yes	written_by.option: -O extra_isize; non-default values need debugfs ssv
+EXT4-INODE-013	<= v2.6.28	yes	trigger: mke2fs -t ext4 -O ^extra_isize -I 256.
+EXT4-INODE-014	v5.5	no	written_by.option: debugfs set_inode_field only
+EXT4-INODE-016	<= v2.6.28	yes	trigger: Create a normal small file.
+EXT4-INODE-017	<= v2.6.28	yes	written_by.option: -O ^large_file to observe the lazy set
+EXT4-INODE-018	<= v2.6.28	yes	trigger: truncate -s 5G on a regular file (sparse).
+EXT4-INODE-020	<= v2.6.28	no	written_by.option: debugfs set_inode_field only
+EXT4-INODE-021	<= v2.6.28	yes	written_by.option: -O ^large_file
+EXT4-INODE-022	<= v2.6.28	yes	trigger: mke2fs -O ^huge_file; write a file.
+EXT4-INODE-025	<= v2.6.28	yes	trigger: Write a fragmented file so the extent tree has depth >= 1 and add an xattr that overflows the inode (setfattr -n user.big).
+EXT4-INODE-026	e2fsprogs v1.42	yes	trigger: mke2fs -O bigalloc -C 16384; write a 1-byte file.
+EXT4-INODE-027	<= v2.6.28	yes	trigger: Create files on the mounted fs (random generation); root and lost+found made by mke2fs have 0. Compare with EXT4_IOC_GETVERSION.
+EXT4-INODE-031	<= v2.6.28	no	written_by.option: debugfs set_inode_field only
+EXT4-INODE-032	<= v2.6.28	no	written_by.option: debugfs set_inode_field only
+EXT4-INODE-033	<= v2.6.28	yes	trigger: Create then rm a file, sync, unmount; the inode content stays in the table.
+EXT4-INODE-034	<= v2.6.28	yes	trigger: Default mkfs zeroes the table (lazy_itable_init=0), or the kernel does it in the background (mount option init_itable).
+EXT4-INODE-035	<= v2.6.28	yes	trigger: mke2fs -E lazy_itable_init=1 on a non-zero scratch device (or an image reused without discarding): entries beyond bg_itable_unused are not z
+EXT4-INODE-036	<= v2.6.28	yes	trigger: mke2fs -N <large> on a big sparse image so inodes_count nears 2^32-1, then place a file in the last group (debugfs write with explicit place
+EXT4-INODE-037	<= v2.6.28	no	trigger: raw inode bytes edited
+EXT4-JOURNAL-001	<= v2.6.28	yes	trigger: mke2fs -t ext4 (or -O has_journal,extent) creates the journal inode with EXT4_EXTENTS_FL, mid-disk, zeroed. Setup condition: inode 8 allocat
+EXT4-JOURNAL-002	<= v2.6.28	yes	written_by.option: mkfs -O ^extent
+EXT4-JOURNAL-003	<= v2.6.28	yes	written_by.option: mkfs -O ^extent
+EXT4-JOURNAL-004	<= v2.6.28	yes	written_by.option: mkfs -O ^extent
+EXT4-JOURNAL-005	<= v2.6.28	yes	trigger: mke2fs -t ext4 -J size=256 at 4096-byte blocks (65536 blocks): one extent cannot exceed 32768 blocks, so >= 2 extents in i_block (depth 0). 
+EXT4-JOURNAL-006	<= v2.6.28	yes	trigger: With ^flex_bg and 1k blocks (8192-block groups) each group's bitmaps/inode table splits the journal; a >=40000-block journal needs >4 extent
+EXT4-JOURNAL-008	<= v2.6.28	yes	written_by.option: tune2fs -j on a mounted fs
+EXT4-JOURNAL-009	<= v2.6.28	yes	written_by.option: mkfs -J device=<dev>
+EXT4-JOURNAL-010	<= v2.6.28	yes	written_by.option: mke2fs -O journal_dev
+EXT4-JOURNAL-012	<= v2.6.28	yes	written_by.option: tune2fs -J device= for a second fs
+EXT4-JOURNAL-013	<= v2.6.28	yes	trigger: mke2fs -t ext4 and do not mount: jsb has h_blocktype=4, all feature words 0, s_nr_users=1, s_first=1, s_sequence=1, s_start=0.
+EXT4-JOURNAL-014	<= v2.6.28	yes	written_by.option: mke2fs -J v1_superblock
+EXT4-JOURNAL-015	<= v2.6.28	yes	trigger: Delete a metadata-journalled block (e.g. rm a file whose directory/extent block was journalled, then let the txn commit).
+EXT4-JOURNAL-016	<= v2.6.28	yes	written_by.option: mkfs -O ^64bit
+EXT4-JOURNAL-017	e2fsprogs v1.42	yes	written_by.option: mkfs -O 64bit
+EXT4-JOURNAL-018	<= v2.6.28	yes	written_by.option: mke2fs -J size=<MiB>
+EXT4-JOURNAL-021	<= v2.6.28	yes	trigger: Mount rw and cut power / dm-flakey drop writes before the first transaction commits (right after mount); or umount -f with fs frozen.
+EXT4-JOURNAL-022	<= v2.6.28	no	trigger: needs_recovery cleared by hand with debugfs feature
+EXT4-JOURNAL-023	<= v2.6.28	yes	trigger: On a journal with no checksum feature, commit one small transaction (debugfs jw -b <blk>,<blk> /dev/zero then jc; or kernel). Setup conditio
+EXT4-JOURNAL-024	<= v2.6.28	yes	trigger: Any transaction with >= 2 data blocks: the first tag lacks SAME_UUID and is followed by a 16-byte uuid, later tags set SAME_UUID (flag 2) an
+EXT4-JOURNAL-025	<= v2.6.28	yes	trigger: With data=journal write a file whose first 4 bytes are c0 3b 39 98 (one block), commit; or debugfs 'jw -b N file' where file starts with tho
+EXT4-JOURNAL-026	<= v2.6.28	yes	trigger: Commit a transaction with more data blocks than fit in one descriptor block (4096-byte block, 32-bit, no checksum: about (4096-12-16)/8 = 50
+EXT4-JOURNAL-027	<= v2.6.28	yes	trigger: Run enough metadata activity that the kernel journals the superblock block (it journals sb updates); cut power. Or debugfs jw -b 0 (1k fs: b
+EXT4-JOURNAL-028	<= v2.6.28	yes	trigger: On a 32-bit journal: free a journalled metadata block (rm a directory) and let the txn commit; or debugfs 'jw -r <blocks>'. Setup condition:
+EXT4-JOURNAL-029	e2fsprogs v1.42	yes	trigger: On a 64-bit journal produce a revoke block as in revoke32 (debugfs 'jw -r'). Setup condition: journal 32bit.
+EXT4-JOURNAL-030	<= v2.6.28	yes	trigger: Journal block B in transaction 1, revoke B in transaction 2, journal B again in transaction 3 (debugfs jo/jw/jc x3). Setup condition: EXT4-J
+EXT4-JOURNAL-031	<= v2.6.28	yes	trigger: Revoke more blocks than fit in one block ((blocksize-16)/rec, minus csum tail on v2/v3), e.g. 1000+ blocks at 4k/32-bit; debugfs jw -r with 
+EXT4-JOURNAL-032	<= v2.6.28	yes	written_by.option: mount -o journal_checksum on fs without metadata_csum
+EXT4-JOURNAL-034	v3.17	yes	written_by.option: mount of fs with metadata_csum (default for mke2fs 1.43+)
+EXT4-JOURNAL-035	v3.17	yes	written_by.option: mkfs -O metadata_csum,^64bit
+EXT4-JOURNAL-036	<= v2.6.28	yes	written_by.option: mount -o journal_async_commit,data=writeback
+EXT4-JOURNAL-037	<= v2.6.28	yes	trigger: Generate enough journal traffic to wrap (journal 1024 blocks: many small fsynced transactions), crash while s_start is mid-journal. Easiest 
+EXT4-JOURNAL-038	<= v2.6.28	yes	trigger: Crash after several fsync-driven commits (or debugfs jo; jw; jc repeated, each jc closes one transaction).
+EXT4-JOURNAL-039	<= v2.6.28	yes	trigger: debugfs -w 'jo; jw -b <bitmaps> -c /dev/zero; jc': -c leaves the transaction without a commit block. Natural form: power cut mid-commit.
+EXT4-JOURNAL-040	<= v2.6.28	no	trigger: byte corrupted with dd
+EXT4-JOURNAL-041	<= v2.6.28	yes	trigger: After the log has wrapped once, crash: blocks beyond the head still hold old valid-looking transactions with lower sequence numbers.
+EXT4-JOURNAL-042	<= v2.6.28	no	trigger: s_sequence set by hand; cannot be reached naturally
+EXT4-JOURNAL-043	<= v2.6.28	yes	trigger: Cause an I/O error on journal writes (dm-flakey/dm-error under a mounted fs, errors=remount-ro) so jbd2_journal_abort stores -EIO; or set js
+EXT4-JOURNAL-044	<= v2.6.28	yes	trigger: Mount with -o data=journal (or chattr +j / default_mount_opts journal_data), write a file, crash before checkpoint. Setup condition: mount o
+EXT4-JOURNAL-046	None	yes	trigger: Negative case: mount the same fs under data=ordered and data=writeback and compare journals; only ordering of data writeback differs.
+EXT4-JOURNAL-049	v5.14	yes	written_by.option: EXT4_IOC_CHECKPOINT flags=ZEROOUT
+EXT4-JOURNAL-050	e2fsprogs v1.42	yes	written_by.option: mke2fs -E lazy_journal_init=1
+EXT4-JOURNAL-054	<= v2.6.28	yes	written_by.option: mke2fs -J size=<MiB>
+EXT4-LINKS-001	<= v2.6.28	yes	trigger: Create a file.
+EXT4-LINKS-002	<= v2.6.28	yes	trigger: ln a b c within one directory.
+EXT4-LINKS-003	<= v2.6.28	yes	trigger: ln dir1/a dir2/b dir3/c.
+EXT4-LINKS-004	<= v2.6.28	yes	trigger: mkdir d (nlink 2); mkdir d/a d/b d/c (nlink 5). Root with lost+found has nlink 3.
+EXT4-LINKS-005	<= v2.6.28	yes	trigger: Create one file and 64999 hard links to it (spread across directories).
+EXT4-LINKS-006	<= v2.6.28	yes	trigger: mkfs -O ^dir_nlink; mkdir 64998 subdirectories; the next mkdir fails with EMLINK. Setup condition: inodes >= 66000.
+EXT4-LINKS-007	<= v2.6.28	yes	written_by.option: -O dir_nlink
+EXT4-LINKS-008	<= v2.6.28	yes	trigger: As EXT4-LINKS-007, then rmdir almost all subdirectories.
+EXT4-MMP-002	v3.0	yes	trigger: Mount the MMP filesystem read-write and snapshot the device while mounted (fsfreeze + copy, or a dm snapshot); kmmpd updates every update in
+EXT4-MMP-004	v3.0	yes	trigger: Mount rw and crash the host (kill the VM) so kmmpd never writes SEQ_CLEAN, or debugfs -w -R 'set_mmp_value seq 12345'.
+EXT4-MMP-005	v3.0	no	written_by.option: debugfs set_mmp_value
+EXT4-MMP-011	v3.5	yes	written_by.option: mke2fs -O mmp,metadata_csum
+EXT4-NAMES-001	<= v2.6.28	yes	trigger: Create a file whose name is 255 'a' bytes in $MNT/cases/<id>/ (touch).
+EXT4-NAMES-002	<= v2.6.28	yes	trigger: Create a file named by 85 repetitions of U+20AC (3 bytes each) in a UTF-8 shell; another with 63 4-byte emoji plus 3 ASCII bytes.
+EXT4-NAMES-003	<= v2.6.28	yes	trigger: touch a one-byte name such as 'x'.
+EXT4-NAMES-004	<= v2.6.28	yes	trigger: In bash: touch $'bad\x80cont' (lone continuation), $'\xc0\xaf' (overlong '/'), $'\xff\xfe', $'caf\xe9' (Latin-1), $'\xed\xa0\x80' (see also 
+EXT4-NAMES-005	<= v2.6.28	yes	trigger: touch names containing $'\n', $'\t', $'\x01', $'\x1b', $'\x7f' and a name consisting only of $'\n'.
+EXT4-NAMES-006	<= v2.6.28	yes	trigger: touch Readme readme README ReadMe in one directory. The directory has no casefold flag (the default).
+EXT4-NAMES-007	<= v2.6.28	yes	trigger: touch $'\xc3\xa9.txt' and $'e\xcc\x81.txt' in one directory. The directory has no casefold flag (the default).
+EXT4-NAMES-008	<= v2.6.28	yes	trigger: touch names containing each of: \ : * ? < > | " (one file per character, plus one with all).
+EXT4-NAMES-009	<= v2.6.28	yes	trigger: touch 'name.' 'name ' ' name' 'name. ' alongside 'name'.
+EXT4-NAMES-010	<= v2.6.28	yes	trigger: touch CON NUL aux.txt COM1 lpt9 'Con.d' in one directory.
+EXT4-NAMES-011	<= v2.6.28	yes	trigger: touch '...' ' .' '. ' '.. ' in a directory.
+EXT4-NAMES-012	<= v2.6.28	yes	trigger: touch ' ' ' ' and a name of 255 spaces.
+EXT4-NAMES-013	<= v2.6.28	yes	trigger: touch 'Program Files' 'PROGRA~1' 'PROGRA~1.TXT' 'LONGFI~1.TXT' 'longfilename.txt' in a directory.
+EXT4-NAMES-014	<= v2.6.28	yes	trigger: touch $'\U0001F600.txt' $'\U00010000' $'\U0010FFFF' in a UTF-8 locale (or printf bytes).
+EXT4-NAMES-016	<= v2.6.28	yes	trigger: touch $'\xed\xa0\x80' $'\xed\xb0\x80' $'\xef\xbf\xbe' $'\xef\xbb\xbfbom' $'\xe2\x80\xaegnp.txt' $'zero\xe2\x80\x8bwidth'.
+EXT4-NAMES-017	<= v2.6.28	yes	trigger: Create 2100 nested directories of one-character name via relative mkdir+chdir (or 20 levels of 255-byte names); then a file at the bottom.
+EXT4-ORPHAN-001	<= v2.6.28	yes	written_by.option: snapshot of a live filesystem
+EXT4-ORPHAN-002	<= v2.6.28	yes	trigger: Open and unlink three or more files (keep the descriptors), sync, crash. Each new orphan is inserted at the head: s_last_orphan = newest, it
+EXT4-ORPHAN-003	<= v2.6.28	yes	trigger: Truncate a large, many-extent file to a smaller size so that the truncate needs several transactions, and crash the machine or cut the block
+EXT4-ORPHAN-004	<= v2.6.28	yes	trigger: Open a directory (O_DIRECTORY fd or cwd of a process), rmdir it, sync, then crash the machine or cut the block device (dm-flakey drop_writes
+EXT4-ORPHAN-005	v4.13	yes	trigger: Either unlink a symlink while another reference to its inode is held (ext4_unlink calls ext4_orphan_add when i_nlink reaches 0), or fail ext
+EXT4-ORPHAN-006	v4.13	yes	trigger: Create a file with a large xattr (value larger than fits in-inode or in the xattr block) so an EA inode is used, remove the xattr or the fil
+EXT4-OWNER-001	<= v2.6.28	yes	trigger: chown 1000:1000.
+EXT4-OWNER-002	<= v2.6.28	yes	trigger: chown 100000:200000.
+EXT4-OWNER-003	<= v2.6.28	yes	trigger: chown 70000:5 and chown 5:70000 on two files.
+EXT4-OWNER-004	<= v2.6.28	yes	trigger: chown 4294967294:4294967294 (init user namespace).
+EXT4-OWNER-005	<= v2.6.28	no	written_by.option: debugfs set_inode_field only
+EXT4-OWNER-006	<= v2.6.28	yes	written_by.option: mount -o nouid32 or tune2fs -o uid16
+EXT4-OWNER-007	<= v2.6.28	yes	trigger: Create a file as uid 100000, rm it, sync; inspect the free inode.
+EXT4-OWNER-008	e2fsprogs v1.42.8	yes	written_by.option: -E root_owner
+EXT4-OWNER-009	e2fsprogs v1.47.1	yes	written_by.option: -E root_perms
+EXT4-OWNER-010	<= v2.6.28	yes	trigger: chmod 4755, 2755, 1777 on files and directories.
+EXT4-OWNER-011	<= v2.6.28	yes	trigger: mkdir g; chgrp 100000 g; chmod g+s g; create a file and a subdirectory in it as another user.
+EXT4-QUOTA-019	e2fsprogs v1.42	no	written_by.option: debugfs -w set_super_value usr_quota_inum <inode of /aquota.user> on a quota-feature filesystem
+EXT4-RESIZE-001	<= v2.6.28	yes	written_by.option: mke2fs (resize_inode in base_features)
+EXT4-RESIZE-002	<= v2.6.28	yes	written_by.option: mke2fs -O resize_inode
+EXT4-RESIZE-003	<= v2.6.28	yes	written_by.option: mke2fs -E resize=<blocks>
+EXT4-RESIZE-004	<= v2.6.28	yes	written_by.option: mke2fs
+EXT4-RESIZE-006	<= v2.6.28	yes	trigger: Use mke2fs <= 1.44.2 with parameters of EXT4-RESIZE-005, or fake it with debugfs -w -R 'feature meta_bg'. Setup condition: old mke2fs, or de
+EXT4-RESIZE-007	e2fsprogs v1.42	yes	written_by.option: mke2fs -O 64bit
+EXT4-RESIZE-008	<= v2.6.28	yes	written_by.option: mke2fs -O ^resize_inode
+EXT4-RESIZE-009	<= v2.6.28	yes	written_by.option: resize2fs on a mounted ext4 (EXT4_IOC_RESIZE_FS)
+EXT4-RESIZE-010	v3.3	yes	written_by.option: resize2fs on a mounted ext4
+EXT4-RESIZE-011	v3.7	yes	written_by.option: resize2fs on a mounted ext4 without resize_inode
+EXT4-RESIZE-012	<= v2.6.28	yes	written_by.option: resize2fs on a mounted ext4 (EXT4_IOC_RESIZE_FS / EXT4_IOC_GROUP_EXTEND)
+EXT4-RESIZE-013	<= v2.6.28	yes	written_by.option: custom program calling EXT4_IOC_GROUP_ADD
+EXT4-RESIZE-014	v6.0	yes	written_by.option: resize2fs on mounted bigalloc ext4
+EXT4-RESIZE-015	<= v2.6.28	yes	written_by.option: crash injection during resize2fs (dm-flakey or EXT4_IOC_SHUTDOWN)
+EXT4-RESIZE-016	<= v2.6.28	yes	written_by.option: resize2fs on an unmounted fs
+EXT4-RESIZE-017	<= v2.6.28	yes	written_by.option: resize2fs <size> on an unmounted fs
+EXT4-RESIZE-018	e2fsprogs v1.43	yes	written_by.option: resize2fs -b / resize2fs -s
+EXT4-RESIZE-019	<= v2.6.28	unclear	trigger sets i_mode of inode 7 with debugfs sif; "early on-line resize" writer named in the case name without release or code path
+EXT4-SPARSE-001	<= v2.6.28	yes	trigger: Create a file, write a block at an offset of several blocks (dd seek=) leaving blocks 0..n-1 unwritten.
+EXT4-SPARSE-002	<= v2.6.28	yes	trigger: Write blocks 0-3 and 10-13 of a file (skip 4-9).
+EXT4-SPARSE-003	<= v2.6.28	yes	trigger: Write blocks 0-3, then truncate up (truncate -s) to many blocks, or punch the tail with KEEP_SIZE.
+EXT4-SPARSE-004	<= v2.6.28	yes	trigger: truncate -s 1M on a new empty file, or punch an entire file with KEEP_SIZE.
+EXT4-SPARSE-005	<= v2.6.28	yes	trigger: Fragment a file into a depth-1 tree (EXT4-EXTENTS-004/006) with a large gap in logical space between the last extent of one leaf and the fir
+EXT4-SPECIAL-001	<= v2.6.28	yes	trigger: tools/corpus/ext4/triggers/EXT4-SPECIAL-001.sh
+EXT4-SPECIAL-002	<= v2.6.28	yes	trigger: tools/corpus/ext4/triggers/EXT4-SPECIAL-002.sh
+EXT4-SPECIAL-003	<= v2.6.28	yes	trigger: tools/corpus/ext4/triggers/EXT4-SPECIAL-003.sh
+EXT4-SPECIAL-004	<= v2.6.28	yes	trigger: tools/corpus/ext4/triggers/EXT4-SPECIAL-004.sh
+EXT4-SPECIAL-005	<= v2.6.28	yes	trigger: tools/corpus/ext4/triggers/EXT4-SPECIAL-005.sh
+EXT4-SPECIAL-006	v3.18	yes	trigger: tools/corpus/ext4/triggers/EXT4-SPECIAL-006.sh
+EXT4-SPECIAL-007	<= v2.6.28	yes	trigger: tools/corpus/ext4/triggers/EXT4-SPECIAL-007.sh
+EXT4-SPECIAL-008	<= v2.6.28	yes	trigger: tools/corpus/ext4/triggers/EXT4-SPECIAL-008.sh
+EXT4-SPECIAL-009	<= v2.6.28	yes	trigger: tools/corpus/ext4/triggers/EXT4-SPECIAL-009.sh
+EXT4-SPECIAL-011	<= v2.6.28	yes	trigger: tools/corpus/ext4/triggers/EXT4-SPECIAL-011.sh
+EXT4-SPECIAL-013	<= v2.6.28	no	written_by.option: debugfs set_inode_field block[N] on a device inode
+EXT4-SPECIALINO-001	<= v2.6.28	yes	written_by.option: mke2fs
+EXT4-SPECIALINO-002	<= v2.6.28	yes	written_by.option: mke2fs -l <file> (or -c)
+EXT4-SPECIALINO-003	<= v2.6.28	yes	written_by.option: mke2fs -l <file with 13..(12+apb) blocks>
+EXT4-SPECIALINO-004	<= v2.6.28	yes	written_by.option: mke2fs -l <file with > 12+apb blocks>
+EXT4-SPECIALINO-005	<= v2.6.28	yes	written_by.option: mke2fs -l <file with a block of a backup GDT>
+EXT4-SPECIALINO-007	<= v2.6.28	yes	written_by.option: mke2fs
+EXT4-SPECIALINO-008	v3.10	yes	written_by.option: ioctl(fd, EXT4_IOC_SWAP_BOOT) on a regular file
+EXT4-SPECIALINO-009	<= v2.6.28	yes	written_by.option: mke2fs
+EXT4-SPECIALINO-010	<= v2.6.28	yes	written_by.option: mke2fs -O uninit_bg
+EXT4-SPECIALINO-011	<= v2.6.28	yes	written_by.option: mke2fs
+EXT4-SPECIALINO-015	<= v2.6.28	yes	written_by.option: mke2fs
+EXT4-SPECIALINO-016	<= v2.6.28	yes	written_by.option: mke2fs -b 1024
+EXT4-SPECIALINO-017	<= v2.6.28	yes	written_by.option: mke2fs -b 65536 -F
+EXT4-SPECIALINO-018	<= v2.6.28	no	debugfs set_inode_field only
+EXT4-STATE-001	<= v2.6.28	yes	trigger: Mount, write, umount normally.
+EXT4-STATE-002	<= v2.6.28	yes	trigger: mkfs without a journal (-O ^has_journal), mount, write, umount.
+EXT4-STATE-003	<= v2.6.28	yes	trigger: Mount, write and fsync, then crash the machine or cut the block device (dm-flakey drop_writes, VM power-off) after a journal commit; or use 
+EXT4-STATE-004	<= v2.6.28	yes	trigger: Mount a no-journal ext4, write, then crash or snapshot while mounted (dm-flakey, VM power-off, or copy the device while mounted).
+EXT4-STATE-006	v2.6.36	yes	trigger: As EXT4-STATE-005 but hit two or more different corruptions with different errno (e.g. one EFSBADCRC inode, one EFSCORRUPTED directory).
+EXT4-STATE-007	v5.6	yes	trigger: Codes 4 (`EXT4_ERR_EFSBADCRC`), 5 (`EXT4_ERR_EFSCORRUPTED`) and 2 (`EXT4_ERR_EIO`, via dm-error) come from real faults; the others come from
+EXT4-STATE-008	<= v2.6.28	yes	trigger: tune2fs -E force_fsck (tool-written). Journal form: mount read-write a fs whose journal superblock has a nonzero s_errno and unmount; ext4_c
+EXT4-STATE-009	<= v2.6.28	yes	trigger: Mount with errors=remount-ro (set the policy with tune2fs -e remount-ro), trigger an ext4_error, umount; or mount -o remount,abort.
+EXT4-STATE-010	<= v2.6.28	yes	trigger: Unlink an open file (or truncate) and crash the machine or cut the block device (dm-flakey drop_writes / VM power-off) after a journal commi
+EXT4-STATE-011	<= v2.6.28	yes	trigger: While an unlinked file is open, fsfreeze the fs and copy the block device (LVM-snapshot style); the copy has the journal flushed and needs_r
+EXT4-STATE-012	<= v2.6.28	yes	trigger: Create orphans (EXT4-ORPHAN-001), and set the error state (tune2fs -E force_fsck on the crashed image counts as a tool manipulation) before 
+EXT4-STATE-013	<= v2.6.28	no	written_by.option: debugfs set_super_value state
+EXT4-STATE-014	v4.11	yes	trigger: Call ioctl(EXT4_IOC_SHUTDOWN, &0) on a mounted fs, then umount.
+EXT4-STATE-015	v4.11	yes	trigger: Write data, then ioctl(EXT4_IOC_SHUTDOWN, &1) (LOGFLUSH) or &2 (NOLOGFLUSH), then umount. s_state itself is not rewritten by put_super in th
+EXT4-STATE-017	<= v2.6.28	yes	trigger: Run e2fsck read-write (for example -p; -n sets E2F_OPT_READONLY and writes nothing) on a copy of an image whose bitmaps or group descriptors
+EXT4-STATE-023	<= v2.6.28	yes	trigger: Write a recognisable generated pattern to a file, delete it, sync, unmount (no -o discard).
+EXT4-SUPER-001	<= v2.6.28	yes	trigger: Any mke2fs run produces it; make one image per block size (1024 puts the superblock in block 1, larger sizes put it inside block 0 at offset
+EXT4-SUPER-002	<= v2.6.28	yes	trigger: Default mke2fs output (s_rev_level = 1, s_first_ino = 11, s_inode_size = 256 on e2fsprogs >= 1.46.4).
+EXT4-SUPER-003	<= v2.6.28	yes	written_by.option: mke2fs -E revision=0
+EXT4-SUPER-004	<= v2.6.28	unclear	option says debugfs ssv on a rev 0 image; mke2fs -r 0 may write rev 0 but the record does not cite it for this case
+EXT4-SUPER-005	<= v2.6.28	no	written_by.option: debugfs set_super_value
+EXT4-SUPER-007	<= v2.6.28	no	written_by.option: debugfs set_super_value
+EXT4-SUPER-008	<= v2.6.28	no	written_by.option: debugfs set_super_value
+EXT4-SUPER-009	<= v2.6.28	yes	trigger: Default mke2fs output.
+EXT4-SUPER-011	<= v2.6.28	yes	written_by.option: mke2fs -o freebsd|lites|masix (or numeric)
+EXT4-SUPER-015	<= v2.6.28	yes	trigger: Default mke2fs value (EXT2_ERRORS_DEFAULT = continue); or tune2fs -e continue.
+EXT4-SUPER-016	<= v2.6.28	yes	trigger: mke2fs -e remount-ro or tune2fs -e remount-ro.
+EXT4-SUPER-017	<= v2.6.28	yes	trigger: mke2fs -e panic or tune2fs -e panic.
+EXT4-SUPER-018	<= v2.6.28	no	written_by.option: debugfs set_super_value
+EXT4-SUPER-022	v2.6.29	no	written_by.option: debugfs set_super_value
+EXT4-SUPER-023	<= v2.6.28	yes	written_by.option: mke2fs -E test_fs / tune2fs -E test_fs
+EXT4-SUPER-024	<= v2.6.28	yes	trigger: Default mke2fs (random UUID as hash seed, half_md4); mke2fs -E hash_seed=<uuid> pins it.
+EXT4-SUPER-025	<= v2.6.28	unclear	option says "debugfs set_super_value / old filesystems"; no named writer
+EXT4-SUPER-027	<= v2.6.28	yes	trigger: Default mke2fs output (profile default_mntopts = acl,user_xattr).
+EXT4-SUPER-028	<= v2.6.28	yes	written_by.option: tune2fs -o ^acl,^user_xattr / mke2fs.conf default_mntopts = (empty)
+EXT4-SUPER-029	<= v2.6.28	yes	written_by.option: tune2fs -o journal_data | journal_data_ordered | journal_data_writeback
+EXT4-SUPER-030	<= v2.6.28	yes	written_by.option: tune2fs -o debug,bsdgroups,uid16
+EXT4-SUPER-031	v2.6.36	yes	written_by.option: tune2fs -E mount_opts=
+EXT4-SUPER-033	<= v2.6.28	yes	trigger: mke2fs without -L.
+EXT4-SUPER-034	<= v2.6.28	yes	trigger: mke2fs -L 'ABCDEFGHIJKLMNOP' (16 characters); a label of non-ASCII characters can be set the same way.
+EXT4-SUPER-035	<= v2.6.28	yes	written_by.option: mke2fs -U clear
+EXT4-SUPER-036	<= v2.6.28	yes	trigger: Default mke2fs, or mke2fs -U <uuid> to pin it.
+EXT4-SUPER-037	<= v2.6.28	yes	trigger: mke2fs without -M and no mount.
+EXT4-SUPER-039	<= v2.6.28	yes	trigger: mke2fs -M with a 64-character path (kernel d_path cannot produce this).
+EXT4-SUPER-040	<= v2.6.28	yes	trigger: Default mke2fs (enable_periodic_fsck = 0 writes 0xFFFF).
+EXT4-SUPER-041	<= v2.6.28	yes	trigger: tune2fs -c 30 -C 29 and mount rw once (or -C 30 directly).
+EXT4-SUPER-042	<= v2.6.28	unclear	option is debugfs ssv then a rw mount; the record does not say which part writes the field
+EXT4-SUPER-043	<= v2.6.28	yes	trigger: tune2fs -i 180d -T 20200101000000.
+EXT4-SUPER-044	<= v2.6.28	yes	trigger: mke2fs without any mount.
+EXT4-SUPER-045	v4.19	no	written_by.option: debugfs set_super_value
+EXT4-SUPER-046	e2fsprogs v1.41.5	yes	written_by.option: mke2fs -r 0 style / ext2-only feature set
+EXT4-SUPER-048	v2.6.30	yes	trigger: Mount read-write, write a few MiB, unmount.
+EXT4-SUPER-049	v2.6.36	yes	trigger: Any fresh filesystem.
+EXT4-SUPER-053	v2.6.36	yes	trigger: Cause an error in a function whose name is at least 32 characters, or debugfs -w -R 'ssv first_error_func <32 chars>'.
+EXT4-SUPER-054	<= v2.6.28	yes	written_by.option: mke2fs before 1.46.0
+EXT4-SUPER-059	<= v2.6.28	no	written_by.option: debugfs set_super_value
+EXT4-SUPER-061	e2fsprogs v1.42	yes	written_by.option: mke2fs -O 64bit
+EXT4-SUPER-062	e2fsprogs v1.42	yes	trigger: On the same huge sparse image leave it mostly empty (free count above 2^32) and use tune2fs -m 50 for a reserved count above 2^32. Setup con
+EXT4-SUPER-063	<= v2.6.28	yes	written_by.option: mke2fs -m <percent>; tune2fs -r <blocks>
+EXT4-SUPER-064	<= v2.6.28	yes	trigger: tune2fs -u 1000 -g 1000.
+EXT4-SUPER-065	v6.18	unclear	trigger is debugfs ssv def_resuid_hi; tune2fs -u writes only the low half; no kernel or tool writer named for the _hi fields
+EXT4-SUPER-066	<= v2.6.28	yes	trigger: Mount read-write, create and delete files, capture the image without a clean unmount (journal replay not required) so the superblock counts 
+EXT4-SUPER-067	<= v2.6.28	yes	written_by.option: mke2fs -E stride=N,stripe_width=M
+EXT4-SUPER-068	<= v2.6.28	yes	written_by.option: tune2fs -E stride=... / debugfs
+EXT4-SUPER-069	<= v2.6.28	yes	trigger: Default mke2fs with a journal.
+EXT4-SUPER-070	<= v2.6.28	yes	written_by.option: mke2fs -O ^extent with a journal
+EXT4-SUPER-071	<= v2.6.28	unclear	option names "journal added by an old tool" without naming the tool or release
+EXT4-SUPER-072	<= v2.6.28	no	written_by.option: debugfs set_super_value
+EXT4-SUPER-073	<= v2.6.28	yes	written_by.option: mke2fs; any mount that changes free counts
+EXT4-SUPER-074	<= v2.6.28	yes	trigger: Create, mount read-write, write data, unmount; compare backup and primary.
+EXT4-SUPER-075	<= v2.6.28	yes	trigger: mke2fs -b 1024 -O sparse_super on a sparse image of at least 640 GiB (group 78125 = 5^7 holds a backup). Setup condition: groups > 65535 (bl
+EXT4-SUPER-076	<= v2.6.28	no	written_by.option: debugfs set_super_value
+EXT4-SUPER-079	<= v2.6.28	yes	trigger: Take a filesystem made by e2fsprogs 1.11 or earlier, or write the backup copies by hand with s_block_group_nr 0.
+EXT4-SYMLINK-001	<= v2.6.28	yes	trigger: tools/corpus/ext4/triggers/EXT4-SYMLINK-001.sh
+EXT4-SYMLINK-002	<= v2.6.28	yes	trigger: tools/corpus/ext4/triggers/EXT4-SYMLINK-002.sh
+EXT4-SYMLINK-003	<= v2.6.28	yes	trigger: tools/corpus/ext4/triggers/EXT4-SYMLINK-003.sh
+EXT4-SYMLINK-004	<= v2.6.28	yes	written_by.option: mke2fs -t ext2|ext3 or -O ^extent
+EXT4-SYMLINK-005	<= v2.6.28	yes	trigger: tools/corpus/ext4/triggers/EXT4-SYMLINK-005.sh One image per block size: 1024 (1023-byte target), 2048 (2047), 4096 (4095 = PATH_MAX-1).
+EXT4-SYMLINK-010	v4.13	yes	trigger: tools/corpus/ext4/triggers/EXT4-SYMLINK-010.sh
+EXT4-SYMLINK-014	<= v2.6.28	yes	trigger: tools/corpus/ext4/triggers/EXT4-SYMLINK-014.sh
+EXT4-SYMLINK-015	<= v2.6.28	yes	trigger: Create a symlink with a target shorter than 60 bytes on a filesystem without ea_inode, then set an extended attribute large enough to need a
+EXT4-TIME-001	<= v2.6.28	yes	trigger: On a 128-byte-inode filesystem create an object and touch it with a date between 1970 and 2038 (touch -d @1700000000).
+EXT4-TIME-002	<= v2.6.28	yes	trigger: touch -d @-1 and touch -d @-2147483648 on objects in a 128-byte-inode filesystem (1969-12-31 and 1901-12-13).
+EXT4-TIME-003	v5.4	yes	trigger: touch -d @4000000000 on a 128-byte-inode filesystem; the VFS clamps to sb->s_time_max (S32_MAX) before ext4 stores it.
+EXT4-TIME-004	<= v2.6.28	yes	trigger: Objects written by mke2fs/e2fsck/debugfs (root, lost+found, journal, resize inode) get extra fields with nsec 0; or debugfs -w 'sif <ino> mt
+EXT4-TIME-005	<= v2.6.28	yes	trigger: Set the extra field directly: debugfs -w 'sif <ino> mtime_extra 0x4' (kernel only reaches 1 ns by a utimensat with tv_nsec=1).
+EXT4-TIME-006	<= v2.6.28	yes	trigger: utimensat/touch with tv_nsec=999999999, or debugfs -w 'sif <ino> mtime_extra 0xEE6B27FC'.
+EXT4-TIME-007	<= v2.6.28	no	trigger: only by manipulation; the kernel never writes a non-normalised nsec
+EXT4-TIME-008	<= v2.6.28	yes	trigger: touch -d @2147483648 (2038-01-19 03:14:08Z) on a large-inode filesystem.
+EXT4-TIME-009	<= v2.6.28	yes	trigger: touch -d @4294967296 (2106-02-07 06:28:16Z).
+EXT4-TIME-010	<= v2.6.28	yes	trigger: touch -d @8589934592 (2242-03-16) and touch -d @6442450944 (2174-02-25).
+EXT4-TIME-011	<= v2.6.28	yes	trigger: touch -d @15032385535 (2446-05-10 22:38:55Z).
+EXT4-TIME-012	v5.4	yes	trigger: touch -d @20000000000 on a large-inode filesystem: the VFS clamps to sb->s_time_max.
+EXT4-TIME-013	<= v2.6.28	yes	trigger: touch -d @-1 and touch -d @-2147483648 on a large-inode filesystem.
+EXT4-TIME-014	<= v2.6.28	yes	trigger: utimensat with tv_sec=-1, tv_nsec=500000000.
+EXT4-TIME-016	<= v2.6.28	no	written_by.option: debugfs set_inode_field only
+EXT4-TIME-017	<= v2.6.28	unclear	extra_isize 8 set by debugfs sif per trigger; record cites no kernel or tool that writes it
+EXT4-TIME-018	<= v2.6.28	unclear	trigger is debugfs sif; notes say inodes created by older kernels with a 16-byte extra area look like this, no release named
+EXT4-TIME-019	<= v2.6.28	unclear	extra_isize 20 set by debugfs sif per trigger; record cites no kernel or tool that writes it
+EXT4-TIME-020	<= v2.6.28	yes	trigger: Default for any kernel-created object on a large-inode filesystem (i_extra_isize = sizeof(struct ext4_inode)-128 = 32).
+EXT4-TIME-021	<= v2.6.28	no	trigger: debugfs sif extra_isize 0
+EXT4-TIME-023	<= v2.6.28	yes	trigger: Any object on a 128-byte-inode filesystem.
+EXT4-TIME-024	<= v2.6.28	yes	trigger: Create a file on a large-inode filesystem with no later modification.
+EXT4-TIME-025	<= v2.6.28	unclear	trigger is debugfs sif crtime 0; notes say an inode written with unset i_crtime looks like this, no writer named
+EXT4-TIME-026	e2fsprogs v1.47.1	yes	trigger: Run mke2fs (journal, resize inode via ext2fs_inode_xtime_set; root/lost+found via ext2fs_write_new_inode) without SOURCE_DATE_EPOCH; compare
+EXT4-TIME-029	<= v2.6.28	yes	trigger: mkfs then mount and unmount once: mke2fs sets s_mkfs_time/s_lastcheck, mount sets s_mtime, every superblock write sets s_wtime.
+EXT4-TIME-030	<= v2.6.28	unclear	extra_isize 12 set by debugfs sif per trigger; record cites no kernel or tool that writes it
+EXT4-XATTR-001	<= v2.6.28	yes	trigger: On a 256-byte-inode fs set one small user xattr (e.g. 10-byte value) on a file; it lands in the inode body and no block is allocated.
+EXT4-XATTR-002	<= v2.6.28	yes	trigger: Set an xattr whose entry plus value does not fit the inode body (or use 128-byte inodes) so the driver allocates a block; i_file_acl becomes
+EXT4-XATTR-003	<= v2.6.28	yes	trigger: On a 256-byte-inode fs set a small xattr (goes in ibody), then set a second xattr too big for the remaining ibody space (goes to the block).
+EXT4-XATTR-004	<= v2.6.28	yes	trigger: Put several xattrs into one block with differing index and name length (user.zz, user.a, security.x, trusted.b, user.longername) inserted in
+EXT4-XATTR-005	<= v2.6.28	yes	trigger: On a 256-byte-inode fs set user.zz then user.a (two small values) so both stay in the ibody.
+EXT4-XATTR-006	<= v2.6.28	yes	trigger: Give two or more files exactly the same xattr set, large enough to live in a block (not ibody); the driver reuses one block and bumps h_refc
+EXT4-XATTR-007	<= v2.6.28	yes	trigger: Create 1025 files with an identical block-sized xattr set; the first 1024 share one block, the 1025th gets a new identical block. Setup cond
+EXT4-XATTR-008	<= v2.6.28	yes	trigger: Set two block-resident xattrs via the kernel; the driver computes and stores both hashes.
+EXT4-XATTR-009	<= v2.6.28	unclear	trigger says not produced normally; "or use a writer that" (trigger truncated in record read), no named writer
+EXT4-XATTR-010	<= v2.6.28	yes	trigger: Needs a pre-6.2 kernel on a signed-char arch (x86) writing an xattr whose name contains a byte >=0x80; the current driver writes only the un
+EXT4-XATTR-011	<= v2.6.28	unclear	option names ext2fs_xattr_set (library, reachable via debugfs ea_set); no tool path named that writes an unknown prefix automatically
+EXT4-XATTR-012	<= v2.6.28	yes	trigger: Set user.a, trusted.b, security.c on one file (root for trusted); on disk these are index 1/4/6 with names a/b/c.
+EXT4-XATTR-014	<= v2.6.28	no	trigger: not writable by the mainline kernel; image patched by hand
+EXT4-XATTR-015	v5.8	yes	trigger: Set an xattr named gnu.foo on a file (the kernel Hurd handler prefix is gnu.; needs the user_xattr mount option).
+EXT4-XATTR-017	<= v2.6.28	yes	trigger: setfattr -n user.empty -v '' file (or security./trusted. on special files).
+EXT4-XATTR-018	<= v2.6.28	yes	trigger: On a 256-byte fs with i_extra_isize 32 (96 bytes after the extra area) set one user xattr with the largest value that still fits the ibody, 
+EXT4-XATTR-019	<= v2.6.28	yes	trigger: Without ea_inode set a value of blocksize-32-4-entry_len bytes (4040 at 4K, 968 at 1K for a 1-3 byte name) and a value one unit larger (fail
+EXT4-XATTR-020	<= v2.6.28	yes	trigger: Set xattrs with value sizes 1, 2, 3, 5 and name lengths 1..5 so entry and value padding are exercised.
+EXT4-XATTR-022	<= v2.6.28	yes	trigger: mke2fs -I 128, then set any small xattr; the driver allocates an xattr block.
+EXT4-XATTR-023	e2fsprogs v1.42	yes	trigger: On a 64bit fs larger than 16TiB (4K blocks) get the allocator to place the xattr block above block 2^32 (e.g. fill low groups), then set an 
+EXT4-XATTR-024	v3.9	yes	trigger: Create two files, one with an external xattr block and one without, and compare i_blocks; repeat with bigalloc to see a whole cluster charge
+EXT4-XATTR-029	<= v2.6.28	yes	trigger: setfattr a name of exactly 255 bytes with the user. prefix (250-byte suffix) on a file, then one further name 256 bytes long.
+EXT4-XATTR-031	<= v2.6.28	yes	trigger: On a 256-byte fs set one user xattr one 4-byte unit larger than the largest value that fits the ibody; the value goes to the xattr block.
+EXT4-XATTR-032	<= v2.6.28	yes	trigger: Create 1025 files with an identical block-sized xattr set; the 1025th gets a new block with h_refcount 1. Setup condition: inodes>=1025.
+EXT4-XATTR-033	<= v2.6.28	yes	trigger: On a quota filesystem create three files, two owned by one uid/gid and one by another, with identical xattr sets that fit the xattr block (s

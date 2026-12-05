@@ -1,0 +1,11 @@
+repo	path	decision	reason
+e2fsprogs	resize/Android.bp	skip	build glue (Android build file)
+e2fsprogs	resize/Makefile.in	skip	build glue (automake template; lists objects and programs only)
+e2fsprogs	resize/extent.c	skip	in-memory-only: ext2fs_create_extent_table and friends allocate a translation table with ext2fs_get_mem; no disk I/O and no on-disk structure
+e2fsprogs	resize/resize2fs.h	skip	in-memory resizer state (struct ext2_resize_struct, progress and debug flags); declares no on-disk structure
+e2fsprogs	resize/resource_track.c	skip	in-memory-only statistics (timing, rusage, sbrk) for resize2fs -d 16
+e2fsprogs	resize/sim_progress.c	skip	UI only: progress meter output
+e2fsprogs	resize/test_extent.c	skip	test harness for the in-memory extent table in extent.c
+e2fsprogs	resize/test_extent.in	skip	test input and expectation for test_extent (in-memory extent table commands)
+e2fsprogs	resize/resize2fs.8.in	read	man page that names format changes: -b and -s toggle the 64bit feature, and resize_inode is named
+e2fsprogs	resize/test-resize	read	test script that builds an 8T mke2fs -O 64bit image and resizes it to 20T and 21T, so it sets up a specific on-disk state

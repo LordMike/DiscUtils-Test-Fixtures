@@ -1,0 +1,22 @@
+item	list	cases	reason
+EXT4_FT_UNKNOWN	file-types	EXT4-SPECIAL-010	file_type 0 when filetype is off
+EXT4_FT_REG_FILE	file-types	not-relevant	regular files belong to the dir/extents areas; covered there
+EXT4_FT_DIR	file-types	not-relevant	directories belong to the dir area
+EXT4_FT_CHRDEV	file-types	EXT4-SPECIAL-009,EXT4-SPECIAL-006	
+EXT4_FT_BLKDEV	file-types	EXT4-SPECIAL-009	
+EXT4_FT_FIFO	file-types	EXT4-SPECIAL-009	
+EXT4_FT_SOCK	file-types	EXT4-SPECIAL-009	
+EXT4_FT_SYMLINK	file-types	EXT4-SPECIAL-009	
+EXT4_FT_MAX	file-types	not-relevant	upper bound of valid types, not a stored value (get_dtype returns DT_UNKNOWN at or above it)
+EXT4_FT_DIR_CSUM	file-types	not-relevant	0xDE tail marker in directory blocks, owned by the dir/csum areas
+S_IFMT	file-types	EXT4-SPECIAL-014	mask that must be applied to i_mode
+S_IFSOCK	file-types	EXT4-SPECIAL-008	
+S_IFLNK	file-types	EXT4-SYMLINK-001,EXT4-SYMLINK-003	
+S_IFREG	file-types	not-relevant	regular files, other areas
+S_IFBLK	file-types	EXT4-SPECIAL-001,EXT4-SPECIAL-003	
+S_IFDIR	file-types	not-relevant	directories, other areas
+S_IFCHR	file-types	EXT4-SPECIAL-001,EXT4-SPECIAL-006	
+S_IFIFO	file-types	EXT4-SPECIAL-007	
+ext4_inode.i_block	struct-fields	EXT4-SPECIAL-001,EXT4-SPECIAL-003,EXT4-SPECIAL-007,EXT4-SYMLINK-001,EXT4-SYMLINK-003,EXT4-SYMLINK-004,EXT4-SYMLINK-006	i_block as device number, fast symlink text, slow-symlink mapping; extent/block-map/inline uses are owned by their areas
+EXT4_N_BLOCKS	limits	EXT4-SYMLINK-002,EXT4-SYMLINK-003	60-byte threshold between fast and slow symlinks (EXT4_N_BLOCKS * 4)
+EXT4_MIN_INLINE_DATA_SIZE	limits	EXT4-SYMLINK-006,EXT4-SYMLINK-007	60 bytes of i_block used by inline symlinks; inline area owns the general case

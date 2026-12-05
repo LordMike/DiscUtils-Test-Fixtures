@@ -1,0 +1,21 @@
+item	value	comment	source
+EXT4_BAD_INO	1	Bad blocks inode	fs/ext4/ext4.h:313
+EXT4_ROOT_INO	2	Root inode	fs/ext4/ext4.h:314
+EXT4_USR_QUOTA_INO	3	User quota inode	fs/ext4/ext4.h:315
+EXT4_GRP_QUOTA_INO	4	Group quota inode	fs/ext4/ext4.h:316
+EXT4_BOOT_LOADER_INO	5	Boot loader inode	fs/ext4/ext4.h:317
+EXT4_UNDEL_DIR_INO	6	Undelete directory inode	fs/ext4/ext4.h:318
+EXT4_RESIZE_INO	7	Reserved group descriptors inode	fs/ext4/ext4.h:319
+EXT4_JOURNAL_INO	8	Journal inode	fs/ext4/ext4.h:320
+EXT4_GOOD_OLD_FIRST_INO	11		fs/ext4/ext4.h:323
+EXT2_BAD_INO	1	Bad blocks inode	e2fsprogs:lib/ext2fs/ext2_fs.h:66
+EXT2_ROOT_INO	2	Root inode	e2fsprogs:lib/ext2fs/ext2_fs.h:67
+EXT4_USR_QUOTA_INO	3	User quota inode	e2fsprogs:lib/ext2fs/ext2_fs.h:68
+EXT4_GRP_QUOTA_INO	4	Group quota inode	e2fsprogs:lib/ext2fs/ext2_fs.h:69
+EXT2_BOOT_LOADER_INO	5	Boot loader inode	e2fsprogs:lib/ext2fs/ext2_fs.h:70
+EXT2_UNDEL_DIR_INO	6	Undelete directory inode	e2fsprogs:lib/ext2fs/ext2_fs.h:71
+EXT2_RESIZE_INO	7	Reserved group descriptors inode	e2fsprogs:lib/ext2fs/ext2_fs.h:72
+EXT2_JOURNAL_INO	8	Journal inode	e2fsprogs:lib/ext2fs/ext2_fs.h:73
+EXT2_EXCLUDE_INO	9	The "exclude" inode, for snapshots	e2fsprogs:lib/ext2fs/ext2_fs.h:74
+EXT4_REPLICA_INO	10	Used by non-upstream feature	e2fsprogs:lib/ext2fs/ext2_fs.h:75
+EXT2_GOOD_OLD_FIRST_INO	11		e2fsprogs:lib/ext2fs/ext2_fs.h:78

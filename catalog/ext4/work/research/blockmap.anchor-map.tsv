@@ -1,0 +1,33 @@
+item	list	cases	reason
+ext4_inode.i_block	struct-fields	EXT4-BLOCKMAP-001,EXT4-BLOCKMAP-002,EXT4-BLOCKMAP-003,EXT4-BLOCKMAP-004,EXT4-BLOCKMAP-023,EXT4-BLOCKMAP-024	block-map use of the 15 words (12 direct, IND, DIND, TIND); other uses are in other areas
+ext4_inode.i_blocks_lo	struct-fields	EXT4-BLOCKMAP-018,EXT4-BLOCKMAP-021	counts indirect blocks; 2^32 sector cap without huge_file
+ext4_inode.osd2.linux2.l_i_blocks_high	struct-fields	EXT4-BLOCKMAP-021	high bits unused below the 2^32 sector cap
+EXT4_N_BLOCKS	limits	EXT4-BLOCKMAP-001,EXT4-BLOCKMAP-002,EXT4-BLOCKMAP-003,EXT4-BLOCKMAP-004	15 words: 12 direct + IND + DIND + TIND
+EXT4_MAX_BLOCK_FILE_PHYS	limits	EXT4-BLOCKMAP-022	0xFFFFFFFF physical limit for non-extent files
+EXT4_FEATURE_INCOMPAT_EXTENTS	feature-flags	EXT4-BLOCKMAP-023,EXT4-BLOCKMAP-024	absent means block maps; present with per-inode mixing
+EXT3_FEATURE_INCOMPAT_EXTENTS	feature-flags	EXT4-BLOCKMAP-023,EXT4-BLOCKMAP-024	e2fsprogs name of the same flag
+e2p:extent	feature-flags	EXT4-BLOCKMAP-024	tune2fs -O extent after population gives the mixed filesystem
+e2p:extents	feature-flags	EXT4-BLOCKMAP-024	alias of extent
+EXT4_FEATURE_RO_COMPAT_LARGE_FILE	feature-flags	EXT4-BLOCKMAP-019	block-mapped files over 2 GiB
+EXT2_FEATURE_RO_COMPAT_LARGE_FILE	feature-flags	EXT4-BLOCKMAP-019	e2fsprogs name
+e2p:large_file	feature-flags	EXT4-BLOCKMAP-019	mke2fs name
+EXT4_FEATURE_RO_COMPAT_HUGE_FILE	feature-flags	EXT4-BLOCKMAP-021	changes the i_blocks cap and the file size limit
+e2p:huge_file	feature-flags	EXT4-BLOCKMAP-021	mke2fs name
+EXT4_EXTENTS_FL	inode-flags	EXT4-BLOCKMAP-001,EXT4-BLOCKMAP-023,EXT4-BLOCKMAP-024	flag absent selects the block map
+EXT4_INODE_EXTENTS	inode-flags	EXT4-BLOCKMAP-001,EXT4-BLOCKMAP-023,EXT4-BLOCKMAP-024	bit 19, same flag
+FS_EXTENT_FL	inode-flags	EXT4-BLOCKMAP-023	uapi name used by the ioctl
+EXT4_JOURNAL_DATA_FL	inode-flags	EXT4-BLOCKMAP-031	combined with a block map
+EXT4_INODE_JOURNAL_DATA	inode-flags	EXT4-BLOCKMAP-031	bit 14
+EXT4_HUGE_FILE_FL	inode-flags	not-relevant	needs more than 2^48 sectors, unreachable for block maps (case 021)
+EXT4_INODE_HUGE_FILE	inode-flags	not-relevant	needs more than 2^48 sectors, unreachable for block maps
+EXT4_BAD_INO	special-inodes	EXT4-BLOCKMAP-030	inode 1 is a block map
+EXT4_RESIZE_INO	special-inodes	EXT4-BLOCKMAP-028	inode 7 is always a block map
+EXT4_JOURNAL_INO	special-inodes	EXT4-BLOCKMAP-029	inode 8 block-mapped without extents
+mke2fs:-t	tool-options	EXT4-BLOCKMAP-001,EXT4-BLOCKMAP-029	-t ext2 or -t ext3 selects no extents (mke2fs.conf [fs_types]: ext3 = has_journal, ext2 absent, ext4 has extent)
+mke2fs:-T	tool-options	not-relevant	usage type picks blocksize/inode_ratio stanzas, not the mapping
+mke2fs:-j	tool-options	EXT4-BLOCKMAP-029	ext3 journal; with no extents the journal inode is block-mapped
+mke2fs:-O	tool-options	EXT4-BLOCKMAP-024,EXT4-BLOCKMAP-032	-O ^extent builds a block-mapped filesystem
+mke2fs:-l	tool-options	EXT4-BLOCKMAP-030	bad block list written into inode 1
+mke2fs:-b	tool-options	EXT4-BLOCKMAP-003,EXT4-BLOCKMAP-004,EXT4-BLOCKMAP-020	block size sets the thresholds
+mount:bh	mount-options	not-relevant	removed option, no on-disk effect
+mount:nobh	mount-options	not-relevant	removed option, no on-disk effect

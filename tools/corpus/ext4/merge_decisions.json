@@ -1,0 +1,1422 @@
+{
+ "_comment": "Hand decisions read by merge_research.py. remove: duplicate case -> kept case(s); first target receives sources and the note. interacts: final interactions with other areas per case (same-area references from the staging file are kept). status: overrides. gaps: interactions named in the staging notes for which no case exists.",
+ "remove": {
+  "EXT4-INODE-006": {
+   "into": [
+    "EXT4-SUPER-003"
+   ],
+   "note": "Merged EXT4-INODE-006: the same revision 0 form seen from the inode side; the inode size is fixed at 128 (mke2fs refuses an inode size above 128 with revision 0)."
+  },
+  "EXT4-SPECIALINO-013": {
+   "into": [
+    "EXT4-SUPER-003"
+   ],
+   "note": "Merged EXT4-SPECIALINO-013: the reserved-inode view of revision 0: s_first_ino is not read and the first inode is 11; descriptors are 32 bytes; mke2fs -E resize is refused for revision 0."
+  },
+  "EXT4-HTREE-010": {
+   "into": [
+    "EXT4-SUPER-019"
+   ],
+   "note": "Merged EXT4-HTREE-010: the flag decides the hash of names with bytes >= 0x80 in indexed directories; dx_root hash_version still reads 0..2. mke2fs picks the flag from the host's char signedness (x86 signed, ARM unsigned), so it is per filesystem.",
+   "trigger_add": "To make the hash effect visible, also create an indexed (htree) directory whose names contain bytes >= 0x80.",
+   "proof_add": "htree_dump hashes of those names differ from the other signedness."
+  },
+  "EXT4-HTREE-011": {
+   "into": [
+    "EXT4-SUPER-020"
+   ],
+   "note": "Merged EXT4-HTREE-011: the kernel maps a stored hash_version v <= TEA to v+3 in memory when UNSIGNED_HASH is set; versions 3..5 never appear on disk.",
+   "trigger_add": "To make the hash effect visible, also create an indexed (htree) directory whose names contain bytes >= 0x80.",
+   "proof_add": "htree_dump hashes of those names differ from the other signedness."
+  },
+  "EXT4-HTREE-012": {
+   "into": [
+    "EXT4-SUPER-021"
+   ],
+   "note": "Merged EXT4-HTREE-012: filesystems from before e2fsprogs 1.40 look like this; a rw mount writes the guess into s_flags, so inspect the image before any mount. An indexed directory with non-ASCII names makes the missing flag observable.",
+   "trigger_add": "To make the hash effect visible, also create an indexed (htree) directory whose names contain bytes >= 0x80.",
+   "proof_add": "htree_dump hashes of those names differ from the other signedness."
+  },
+  "EXT4-HTREE-013": {
+   "into": [
+    "EXT4-SUPER-025",
+    "EXT4-SUPER-024"
+   ],
+   "note": "Merged EXT4-HTREE-013: mke2fs does not accept an all-zero hash_seed option (treated as not given), so a zero seed is reachable only through debugfs or old images; a zero seed selects the built-in initial hash constants and a non-zero seed overrides them; hashes of the same names differ between the two."
+  },
+  "EXT4-NAMES-015": {
+   "into": [
+    "EXT4-SUPER-019",
+    "EXT4-SUPER-020"
+   ],
+   "note": "Merged EXT4-NAMES-015: names with bytes >= 0x80 in an htree directory hash differently under SIGNED_HASH and UNSIGNED_HASH, so a reader doing hash lookup picks the wrong leaf with the wrong signedness; the flag is per filesystem (one image per value), and e2fsck -fD after changing the flag re-hashes the directory into the other form."
+  },
+  "EXT4-SPECIAL-010": {
+   "into": [
+    "EXT4-DIR-002"
+   ],
+   "note": "Merged EXT4-SPECIAL-010: with the filetype feature off, dirents of char, block, fifo, socket and symlink inodes also carry file_type 0 and readdir reports DT_UNKNOWN; the kind comes only from i_mode. Cannot share an image with the filetype-on case EXT4-SPECIAL-009."
+  },
+  "EXT4-FEATURES-017": {
+   "into": [
+    "EXT4-CSUM-006"
+   ],
+   "note": "Merged EXT4-FEATURES-017: the doc says GDT_CSUM must not be set together with METADATA_CSUM."
+  },
+  "EXT4-FEATURES-015": {
+   "into": [
+    "EXT4-CSUM-018"
+   ],
+   "note": "Merged EXT4-FEATURES-015: the kernel also derives a seed from the UUID when ea_inode is set without metadata_csum; mke2fs enables metadata_csum_seed by default since e2fsprogs 1.47.0 (doc/RelNotes/v1.47.0.txt)."
+  },
+  "EXT4-FEATURES-016": {
+   "into": [
+    "EXT4-CSUM-019"
+   ],
+   "note": "Merged EXT4-FEATURES-016: without the feature tune2fs -U rewrites every checksum (a fsck is required) and refuses on a mounted filesystem."
+  },
+  "EXT4-FASTCOMMIT-022": {
+   "into": [
+    "EXT4-STATE-013"
+   ],
+   "note": "Merged EXT4-FASTCOMMIT-022: example of FC_REPLAY on disk: e2fsck replaying a fast-commit dirty image sets s_state |= EXT4_FC_REPLAY (with ERROR_FS) and an interruption leaves it set; Linux v7.3 keeps EXT4_FC_REPLAY in s_mount_state (memory) only, so e2fsck is the only writer."
+  },
+  "EXT4-SYMLINK-008": {
+   "into": [
+    "EXT4-XATTR-024"
+   ],
+   "note": "Merged EXT4-SYMLINK-008: on a fast symlink (target in i_block, i_size < 60) with an external xattr block, i_file_acl != 0 and i_blocks = blocksize/512; fast versus slow must be decided from i_size, or from i_blocks minus the xattr block, never from i_blocks == 0 (doc/RelNotes/v1.36.txt, e2fsprogs tests f_fast_symlink_extents)."
+  },
+  "EXT4-SYMLINK-009": {
+   "into": [
+    "EXT4-XATTR-024"
+   ],
+   "note": "Merged EXT4-SYMLINK-009: on bigalloc the xattr block is charged as a whole cluster, so a fast symlink with a xattr block has i_blocks = cluster size / 512 (e2fsprogs tests f_bigalloc_symlink_with_xattr)."
+  },
+  "EXT4-SPECIAL-012": {
+   "into": [
+    "EXT4-XATTR-024"
+   ],
+   "note": "Merged EXT4-SPECIAL-012: a special file with an external xattr block has i_file_acl != 0 and i_blocks = blocksize/512 (or cluster/512) while i_block still holds only the device number; a reader must not infer a block map from non-zero i_blocks."
+  },
+  "EXT4-SYMLINK-006": {
+   "into": [
+    "EXT4-INLINE-031"
+   ],
+   "note": "Merged EXT4-SYMLINK-006: INLINE_DATA_FL set, EXTENTS_FL clear, i_size = full target length, i_blocks 0; i_block holds the first 60 bytes and the rest is the value of the system.data xattr in the inode body; the v7.3 kernel only reads these."
+  },
+  "EXT4-SYMLINK-007": {
+   "into": [
+    "EXT4-INLINE-030"
+   ],
+   "note": "Merged EXT4-SYMLINK-007: a target of exactly 60 bytes fills i_block and system.data has an empty value."
+  },
+  "EXT4-INLINE-032": {
+   "into": [
+    "EXT4-SYMLINK-003"
+   ],
+   "note": "Merged EXT4-INLINE-032: on an inline_data filesystem the Linux driver still writes ordinary symlinks: a 60-byte target is a block symlink (length + NUL > 60), while debugfs and e2fsprogs store it inline (EXT4-INLINE-030)."
+  },
+  "EXT4-SYMLINK-012": {
+   "into": [
+    "EXT4-CRYPT-023"
+   ],
+   "note": "Merged EXT4-SYMLINK-012: i_size = ciphertext length + 2 (the NUL is not counted); the fast form holds while 2 + ciphertext + 1 <= 60, so the padded ciphertext is at most 57 bytes."
+  },
+  "EXT4-SYMLINK-013": {
+   "into": [
+    "EXT4-CRYPT-024"
+   ],
+   "note": "Merged EXT4-SYMLINK-013: the data block begins with the le16 ciphertext length and i_size = ciphertext length + 2."
+  },
+  "EXT4-SPECIAL-014": {
+   "into": [
+    "EXT4-OWNER-010"
+   ],
+   "note": "Merged EXT4-SPECIAL-014: the same i_mode bits sit on device nodes, fifos and sockets."
+  },
+  "EXT4-STATE-022": {
+   "into": [
+    "EXT4-INODE-033"
+   ],
+   "note": "Merged EXT4-STATE-022: e2fsck treats dtime != 0 with links 0 as deleted; ext4 zeroes i_size and the mapping on truncate but not i_mode or the timestamps, and no directory entry or orphan-list link references the inode."
+  },
+  "EXT4-TIME-027": {
+   "into": [
+    "EXT4-INODE-033"
+   ],
+   "note": "Merged EXT4-TIME-027: i_dtime is a 32-bit unsigned seconds value (compared with time_before32, wraps in 2106) with no extra field; while an inode is on the orphan list it holds the next orphan inode number instead."
+  },
+  "EXT4-BLOCKMAP-027": {
+   "into": [
+    "EXT4-SYMLINK-004"
+   ],
+   "note": "Merged EXT4-BLOCKMAP-027: slow means block map here and extent tree in EXT4-SYMLINK-003."
+  },
+  "EXT4-BLOCKMAP-028": {
+   "into": [
+    "EXT4-RESIZE-001"
+   ],
+   "note": "Merged EXT4-BLOCKMAP-028: the resize inode is always block-mapped with only i_block[13] set, even on extents filesystems."
+  },
+  "EXT4-BLOCKMAP-029": {
+   "into": [
+    "EXT4-JOURNAL-002"
+   ],
+   "note": "Merged EXT4-BLOCKMAP-029: a block-mapped journal inode is mirrored in s_jnl_blocks (EXT4-SUPER-070); jbd2 reads the map through bmap."
+  },
+  "EXT4-BLOCKMAP-030": {
+   "into": [
+    "EXT4-SPECIALINO-002",
+    "EXT4-SPECIALINO-003",
+    "EXT4-SPECIALINO-004"
+   ],
+   "note": "Merged EXT4-BLOCKMAP-030: inode 1 is always block-mapped."
+  },
+  "EXT4-BLOCKMAP-031": {
+   "into": [
+    "EXT4-IFLAGS-012"
+   ],
+   "note": "Merged EXT4-BLOCKMAP-031: EXT4_JOURNAL_DATA_FL on a block-mapped file adds no map form; the difference shows only in a dirty journal, where its data blocks are logged."
+  },
+  "EXT4-JOURNAL-007": {
+   "into": [
+    "EXT4-SUPER-069",
+    "EXT4-SUPER-070"
+   ],
+   "note": "Merged EXT4-JOURNAL-007: s_jnl_blocks is 17 words (68 bytes); only e2fsck and the other e2fsprogs tools read it, the kernel never does; a reader that cannot read inode 8 can rebuild the journal location from it."
+  },
+  "EXT4-JOURNAL-045": {
+   "into": [
+    "EXT4-SUPER-029"
+   ],
+   "note": "Merged EXT4-JOURNAL-045: compare the EXT4_DEFM_JMODE mask (0x60) as a value, not bit by bit."
+  },
+  "EXT4-JOURNAL-047": {
+   "into": [
+    "EXT4-IFLAGS-012"
+   ],
+   "note": "Merged EXT4-JOURNAL-047: the flag makes fast commit ineligible (EXT4_FC_REASON_INODE_JOURNAL_DATA), and the kernel refuses to toggle it on a file that has data."
+  },
+  "EXT4-JOURNAL-019": {
+   "into": [
+    "EXT4-STATE-001"
+   ],
+   "note": "Merged EXT4-JOURNAL-019: at unmount jbd2_mark_journal_empty writes s_start = 0, s_sequence = next tid and s_head = first unused block; s_head is valid only in this state and journal blocks after it are stale. The jbd2 doc warning that s_start == 0 does not imply a clean journal does not match the code, which uses s_start == 0 only to skip recovery."
+  },
+  "EXT4-JOURNAL-020": {
+   "into": [
+    "EXT4-STATE-003"
+   ],
+   "note": "Merged EXT4-JOURNAL-020: two manifests apply (DESIGN.md): raw (untouched image, read with debugfs) and replayed (mount rw, or e2fsck -fy -E journal_only on a copy). Ways to produce it: debugfs 'jo; jw; jc' (e2fsprogs 1.43 and later), a power cut or dm-flakey during writes, EXT4_IOC_SHUTDOWN with NOLOGFLUSH; the journal superblock then has s_start != 0."
+  },
+  "EXT4-GROUPS-032": {
+   "into": [
+    "EXT4-SUPER-067"
+   ],
+   "note": "Merged EXT4-GROUPS-032: same fields (s_raid_stride, s_raid_stripe_width); the layout effect of a stride is EXT4-GROUPS-031."
+  },
+  "EXT4-GROUPS-013": {
+   "into": [
+    "EXT4-SUPER-059"
+   ],
+   "note": "Merged EXT4-GROUPS-013: group descriptor hi fields are gated differently from the superblock ones: on s_desc_size (>= 64) rather than on the 64bit flag."
+  },
+  "EXT4-GROUPS-014": {
+   "into": [
+    "EXT4-SUPER-061"
+   ],
+   "note": "Merged EXT4-GROUPS-014: the group descriptor hi halves are non-zero as well (EXT4-GROUPS-036)."
+  },
+  "EXT4-GROUPS-033": {
+   "into": [
+    "EXT4-SUPER-063",
+    "EXT4-SUPER-062"
+   ],
+   "note": "Merged EXT4-GROUPS-033: the default reserved count is 5 percent of the blocks (mke2fs -m 5); reserved and free counts are stored as lo/hi pairs."
+  },
+  "EXT4-GROUPS-034": {
+   "into": [
+    "EXT4-SUPER-073",
+    "EXT4-SUPER-074"
+   ],
+   "note": "Merged EXT4-GROUPS-034: backups are written at mkfs and on resize while ordinary use updates only the primary, so a fallback reader must not trust counters or UNINIT flags in them (e2fsck -b recomputes the counts)."
+  },
+  "EXT4-GROUPS-035": {
+   "into": [
+    "EXT4-CSUM-002",
+    "EXT4-CSUM-001",
+    "EXT4-CSUM-005"
+   ],
+   "note": "Merged EXT4-GROUPS-035: three images (no checksum feature, uninit_bg, metadata_csum) cover the presence of bg_checksum; with neither feature bg_flags and bg_itable_unused are not trustworthy."
+  },
+  "EXT4-STATE-018": {
+   "into": [
+    "EXT4-SUPER-041",
+    "EXT4-SUPER-040",
+    "EXT4-SUPER-042",
+    "EXT4-SUPER-043"
+   ],
+   "note": "Merged EXT4-STATE-018: s_max_mnt_count is a signed 16-bit field (-1 or 0 means disabled), a 'should be checked' condition is not an error for a reader, and the kernel resets 0 to 20 (EXT4_DFL_MAX_MNT_COUNT) on a rw mount."
+  },
+  "EXT4-STATE-019": {
+   "into": [
+    "EXT4-SUPER-023"
+   ],
+   "note": "Merged EXT4-STATE-019: same s_flags bit (EXT2_FLAGS_TEST_FILESYS)."
+  },
+  "EXT4-STATE-020": {
+   "into": [
+    "EXT4-SUPER-048",
+    "EXT4-SUPER-046",
+    "EXT4-SUPER-047"
+   ],
+   "note": "Merged EXT4-STATE-020: the fresh mkfs value is EXT4-SUPER-047 and the kernel-accumulated value is EXT4-SUPER-048."
+  },
+  "EXT4-STATE-021": {
+   "into": [
+    "EXT4-RESIZE-015"
+   ],
+   "note": "Merged EXT4-STATE-021: the journal makes each growth batch atomic, so the filesystem is consistent at an intermediate size; the residue is stale backup copies, which e2fsck rewrites."
+  },
+  "EXT4-STATE-016": {
+   "into": [
+    "EXT4-FEATURES-011"
+   ],
+   "note": "Merged EXT4-STATE-016: the flag can be combined with a dirty journal or orphans (set after the crash image is made) to show that no cleanup is expected."
+  },
+  "EXT4-SUPER-012": {
+   "into": [
+    "EXT4-STATE-001",
+    "EXT4-STATE-002"
+   ],
+   "note": "Merged EXT4-SUPER-012: s_state = VALID_FS (0x0001) only."
+  },
+  "EXT4-SUPER-013": {
+   "into": [
+    "EXT4-STATE-004"
+   ],
+   "note": "Merged EXT4-SUPER-013: with a journal the kernel keeps VALID_FS and sets needs_recovery instead (EXT4-STATE-003); debugfs 'ssv state 0' also produces the cleared bit."
+  },
+  "EXT4-SUPER-014": {
+   "into": [
+    "EXT4-STATE-005",
+    "EXT4-STATE-008"
+   ],
+   "note": "Merged EXT4-SUPER-014: ERROR_FS also arises from tune2fs -E force_fsck (EXT4-STATE-008); the kernel warns 'mounting fs with errors' and e2fsck forces a full check."
+  },
+  "EXT4-SUPER-050": {
+   "into": [
+    "EXT4-STATE-005"
+   ],
+   "note": "Merged EXT4-SUPER-050: first and last error records are identical; inode and block are zero when the error was not tied to one."
+  },
+  "EXT4-SUPER-051": {
+   "into": [
+    "EXT4-STATE-006"
+   ],
+   "note": "Merged EXT4-SUPER-051: first_* is written once (when s_first_error_time is zero) and last_* is overwritten every time."
+  },
+  "EXT4-SUPER-052": {
+   "into": [
+    "EXT4-STATE-007"
+   ],
+   "note": "Merged EXT4-SUPER-052: mapping: 1 unknown, 2 EIO, 3 ENOMEM, 4 EFSBADCRC, 5 EFSCORRUPTED, 6 ENOSPC, 7 ENOKEY, 8 EROFS, 9 EFBIG, 10 EEXIST, 11 ERANGE, 12 EOVERFLOW, 13 EBUSY, 14 ENOTDIR, 15 ENOTEMPTY, 16 ESHUTDOWN, 17 EFAULT; the synthetic form is debugfs 'ssv first_error_errcode N'."
+  },
+  "EXT4-INODE-037": {
+   "into": [
+    "EXT4-BITMAPS-005"
+   ],
+   "note": "Merged EXT4-INODE-037: at 1 KiB blocks the maximum is 8192 inodes per group; the padding bits after the last inode are absent."
+  },
+  "EXT4-BITMAPS-012": {
+   "into": [
+    "EXT4-CSUM-001"
+   ],
+   "note": "Merged EXT4-BITMAPS-012: the kernel guards every UNINIT and bg_itable_unused use with ext4_has_group_desc_csum; without a descriptor checksum feature every group's bitmaps are read from disk, and stray flag bits on foreign images carry no meaning."
+  },
+  "EXT4-BITMAPS-013": {
+   "into": [
+    "EXT4-CSUM-007",
+    "EXT4-CSUM-008"
+   ],
+   "note": "Merged EXT4-BITMAPS-013: 32-byte descriptors store only the low 16 bits of each bitmap checksum; 64-byte descriptors store the low and the high 16 bits."
+  },
+  "EXT4-FEATURES-014": {
+   "into": [
+    "EXT4-CRYPT-012"
+   ],
+   "note": "Merged EXT4-FEATURES-014: doc/RelNotes/v1.46.0.txt introduces stable_inodes; super.rst does not list it."
+  },
+  "EXT4-CSUM-016": {
+   "into": [
+    "EXT4-MMP-011"
+   ],
+   "note": "Merged EXT4-CSUM-016: the doc says the checksum covers the UUID and the MMP structure; the kernel seeds with s_csum_seed (crc32c(~0, uuid) unless csum_seed)."
+  },
+  "EXT4-CSUM-011": {
+   "into": [
+    "EXT4-EXTENTS-005"
+   ],
+   "note": "Merged EXT4-CSUM-011: the tail sits after eh_max entries (header + 12 * eh_max); at least 4 bytes always remain."
+  },
+  "EXT4-CSUM-012": {
+   "into": [
+    "EXT4-DIR-006"
+   ],
+   "note": "Merged EXT4-CSUM-012: the checksum is seeded per inode (inode number and generation); leaf blocks of htree directories carry the same tail."
+  },
+  "EXT4-CSUM-013": {
+   "into": [
+    "EXT4-HTREE-019",
+    "EXT4-HTREE-020"
+   ],
+   "note": "Merged EXT4-CSUM-013: dx_tail follows the count/limit entries; the limit is reduced by one entry to make room."
+  },
+  "EXT4-CSUM-014": {
+   "into": [
+    "EXT4-DIR-014"
+   ],
+   "note": "Merged EXT4-CSUM-014: the doc says such directories stay unprotected until e2fsck -D."
+  },
+  "EXT4-CSUM-015": {
+   "into": [
+    "EXT4-XATTR-026"
+   ],
+   "note": "Merged EXT4-CSUM-015: the seed is the filesystem seed plus the 64-bit block number, not the inode number; shared blocks (refcount > 1) are checked the same way."
+  },
+  "EXT4-CSUM-017": {
+   "into": [
+    "EXT4-ORPHAN-012"
+   ],
+   "note": "Merged EXT4-CSUM-017: the seed is the orphan file inode's per-inode seed plus the block number; orphan_file first supported in Linux 5.15 (doc/RelNotes/v1.47.0.txt)."
+  },
+  "EXT4-HTREE-015": {
+   "into": [
+    "EXT4-CASEFOLD-016"
+   ],
+   "note": "Merged EXT4-HTREE-015: SIPHASH is valid in dx_root only when the hash lives in the dirent; s_def_hash_version may never be 6 (ext4_hash_info_init rejects it)."
+  },
+  "EXT4-INLINE-027": {
+   "into": [
+    "EXT4-CASEFOLD-011"
+   ],
+   "note": "Merged EXT4-INLINE-027: no kernel refusal exists for casefold with inline data; CASEFOLD_FL can be set on an empty inline directory."
+  },
+  "EXT4-INLINE-028": {
+   "into": [
+    "EXT4-CRYPT-022"
+   ],
+   "note": "Merged EXT4-INLINE-028: the encryption context xattr uses the same ibody space as inline data; both features can be set on one filesystem."
+  },
+  "EXT4-INLINE-029": {
+   "into": [
+    "EXT4-VERITY-015"
+   ],
+   "note": "Merged EXT4-INLINE-029: verity files are never inline: enabling verity converts the inline file first."
+  },
+  "EXT4-XATTR-013": {
+   "into": [
+    "EXT4-INLINE-033"
+   ],
+   "note": "Merged EXT4-XATTR-013: e2fsprogs maps name index 7 to the prefix 'system.'."
+  },
+  "EXT4-XATTR-016": {
+   "into": [
+    "EXT4-CRYPT-004"
+   ],
+   "note": "Merged EXT4-XATTR-016: the context is an xattr with name index 9 and name 'c' on every encrypted inode; it competes for ibody space and the xattr block like any entry and is hidden from getxattr."
+  },
+  "EXT4-XATTR-021": {
+   "into": [
+    "EXT4-INLINE-014",
+    "EXT4-INLINE-017"
+   ],
+   "note": "Merged EXT4-XATTR-021: a reader must locate the ibody header from each inode's i_extra_isize (offset 128 + i_extra_isize, which differs between 28-byte and 32-byte extra areas); the kernel moves ordinary entries to the block when i_extra_isize grows but never system.data."
+  },
+  "EXT4-INODE-019": {
+   "into": [
+    "EXT4-EXTENTS-018"
+   ],
+   "note": "Merged EXT4-INODE-019: the resulting i_size is just under 16 TiB at 4 KiB blocks (about 2^32 - 1 blocks)."
+  },
+  "EXT4-BIGALLOC-011": {
+   "into": [
+    "EXT4-EXTENTS-020"
+   ],
+   "note": "Merged EXT4-BIGALLOC-011: a file or directory consumes whole clusters, and i_blocks counts whole clusters."
+  },
+  "EXT4-DIR-016": {
+   "into": [
+    "EXT4-SPECIALINO-015",
+    "EXT4-SPECIALINO-016",
+    "EXT4-SPECIALINO-017"
+   ],
+   "note": "Merged EXT4-DIR-016: mke2fs expands lost+found until it holds at least 16 KiB and 2 blocks, limited to 12 direct blocks (12 blocks at 1 KiB, 4 at 4 KiB, 2 at 64 KiB); the empty blocks have the EXT4-DIR-009 form."
+  },
+  "EXT4-NAMES-018": {
+   "into": [
+    "EXT4-DIR-004"
+   ],
+   "note": "Merged EXT4-NAMES-018: a directory holding one entry of every name length 1..255 exercises the rounding and the last-entry rec_len extension; at small block sizes it spans several blocks (an htree when dir_index is on)."
+  },
+  "EXT4-SPECIALINO-014": {
+   "into": [
+    "EXT4-SUPER-076"
+   ],
+   "note": "Merged EXT4-SPECIALINO-014: s_lpf_ino is only editable through debugfs ('ssv lpf_ino 11'); neither mke2fs nor the kernel writes it."
+  },
+  "EXT4-SPECIALINO-012": {
+   "into": [
+    "EXT4-SUPER-005"
+   ],
+   "note": "Merged EXT4-SPECIALINO-012: same field value; the trigger is debugfs 'ssv first_ino 16' on a mke2fs image, after which inode 11 (lost+found) lies below s_first_ino."
+  },
+  "EXT4-BIGALLOC-008": {
+   "into": [
+    "EXT4-SUPER-055"
+   ],
+   "note": "Merged EXT4-BIGALLOC-008: counts the superblock, GDT, reserved GDT, bitmaps, inode tables and the internal journal; the kernel trusts it only for bigalloc and recomputes otherwise; newer kernels also rewrite it on a rw mount."
+  },
+  "EXT4-BIGALLOC-009": {
+   "into": [
+    "EXT4-SUPER-054"
+   ],
+   "note": "Merged EXT4-BIGALLOC-009: e2fsprogs before 1.46.0 leave the field at 0; modern mke2fs always writes it."
+  },
+  "EXT4-SUPER-056": {
+   "into": [
+    "EXT4-GROUPS-020"
+   ],
+   "note": "Merged EXT4-SUPER-056: s_first_meta_bg is meaningful only with the meta_bg feature; without it the value is ignored."
+  },
+  "EXT4-SUPER-057": {
+   "into": [
+    "EXT4-GROUPS-021"
+   ],
+   "note": "Merged EXT4-SUPER-057: field view: s_first_meta_bg > 0."
+  },
+  "EXT4-INODE-030": {
+   "into": [
+    "EXT4-SUPER-010"
+   ],
+   "note": "Merged EXT4-INODE-030: osd1 is h_i_translator (Linux never sets one; debugfs 'sif <ino> translator <blk>'); with HURD_COMPAT the kernel writes no i_version or i_extra_isize."
+  },
+  "EXT4-INODE-008": {
+   "into": [
+    "EXT4-TIME-016",
+    "EXT4-TIME-017",
+    "EXT4-TIME-018",
+    "EXT4-TIME-019",
+    "EXT4-TIME-020"
+   ],
+   "note": "Merged EXT4-INODE-008: a field is valid only if its end offset <= 128 + i_extra_isize: 4 gives i_checksum_hi, 12 adds ctime/mtime extra, 16 adds atime_extra, 20 adds crtime, 24 adds crtime_extra, 28 adds i_version_hi, 32 adds i_projid (28 is EXT4-INODE-003)."
+  },
+  "EXT4-TIME-021": {
+   "into": [
+    "EXT4-INODE-007"
+   ],
+   "note": "Merged EXT4-TIME-021: v7.3 sets the in-memory i_extra_isize to 32 and decodes the extra time fields at 0x84.. anyway, writing 32 back; a parser that honours i_extra_isize strictly reads seconds only, so the two disagree when those bytes are non-zero; e2fsck allows extra_isize == 0."
+  },
+  "EXT4-TIME-022": {
+   "into": [
+    "EXT4-INODE-011"
+   ],
+   "note": "Merged EXT4-TIME-022: e2fsck also requires i_extra_isize >= 4."
+  },
+  "EXT4-TIME-028": {
+   "into": [
+    "EXT4-EAINODE-003"
+   ],
+   "note": "Merged EXT4-TIME-028: the time fields are overloaded only when EXT4_EA_INODE_FL is set; when the value is >= 2^31 the stored extra epoch bits are non-zero (u32 stored as tv_sec)."
+  },
+  "EXT4-TIME-030": {
+   "into": [
+    "EXT4-SUPER-045"
+   ],
+   "note": "Merged EXT4-TIME-030: the kernel clamps its own writes to 0..2^40-1; e2fsprogs v1.47.4 __sb_set_tstamp stores only (seconds >> 32) & 3 in the hi byte, so it writes at most 34 bits; reading uses the whole byte in both."
+  },
+  "EXT4-TIME-031": {
+   "into": [
+    "EXT4-SUPER-044",
+    "EXT4-SUPER-049"
+   ],
+   "note": "Merged EXT4-TIME-031: zero means absent, not 1970-01-01 (dumpe2fs prints n/a); s_first_error_time and s_last_error_time stay 0 on an error-free filesystem."
+  },
+  "EXT4-TIME-032": {
+   "into": [
+    "EXT4-STATE-005"
+   ],
+   "note": "Merged EXT4-TIME-032: s_first_error_time is written only when both its lo and hi halves are zero."
+  },
+  "EXT4-OWNER-012": {
+   "into": [
+    "EXT4-PROJECT-001"
+   ],
+   "note": "Merged EXT4-OWNER-012: the ioctl returns EOPNOTSUPP without inode_size > 128 and i_extra_isize >= 32."
+  },
+  "EXT4-OWNER-013": {
+   "into": [
+    "EXT4-PROJECT-007",
+    "EXT4-PROJECT-008",
+    "EXT4-INODE-003"
+   ],
+   "note": "Merged EXT4-OWNER-013: i_projid is absent on 128-byte inodes (EXT4-INODE-001) and when i_extra_isize < 32."
+  },
+  "EXT4-PROJECT-004": {
+   "into": [
+    "EXT4-IFLAGS-017"
+   ],
+   "note": "Merged EXT4-PROJECT-004: regular files mask the flag off (EXT4_REG_FLMASK) and FS_IOC_FSGETXATTR hides it for them; children created in the directory inherit its project id."
+  },
+  "EXT4-LINKS-009": {
+   "into": [
+    "EXT4-ORPHAN-001"
+   ],
+   "note": "Merged EXT4-LINKS-009: i_links_count 0 with the inode still allocated."
+  },
+  "EXT4-SYMLINK-015": {
+   "into": [
+    "EXT4-ORPHAN-005"
+   ],
+   "note": "Merged EXT4-SYMLINK-015: a symlink inode with i_nlink 0, i_size 0 and garbage in i_block on the s_last_orphan chain; orphan cleanup skips the length checks for it."
+  }
+ },
+ "status": {
+  "EXT4-JOURNAL-046": {
+   "status": "not-relevant",
+   "note": "data=ordered and data=writeback leave no on-disk difference in the journal, so there is no form to build or prove."
+  },
+  "EXT4-JOURNAL-051": {
+   "status": "not-relevant",
+   "note": "documents the validity expectations for journal inode 8 (regular, non-encrypted file); it is the normal form and needs no separate image."
+  },
+  "EXT4-FASTCOMMIT-023": {
+   "status": "not-relevant",
+   "note": "an ineligible operation produces a full commit and no fast-commit tag, so no on-disk form exists beyond the journal cases."
+  }
+ },
+ "gaps": {
+  "EXT4-MMP-001": "No case covers the block bitmap bit of the MMP block (the first free block when enabled at mkfs).",
+  "EXT4-ORPHAN-008": "No case covers the orphan file inode number (allocated by ext2fs_new_inode, not a fixed reserved number).",
+  "EXT4-JOURNAL-048": "No case covers the reserved-inode form of inode 8 outside the journal area.",
+  "EXT4-FEATURES-010": "No case covers extent sharing between inodes that shared_blocks permits."
+ },
+ "interacts": {
+  "EXT4-SUPER-001": [
+   "EXT4-BLOCKSIZE-001",
+   "EXT4-BLOCKSIZE-002"
+  ],
+  "EXT4-SUPER-002": [
+   "EXT4-INODE-001",
+   "EXT4-INODE-002"
+  ],
+  "EXT4-SUPER-003": [
+   "EXT4-INODE-001",
+   "EXT4-SPECIALINO-011"
+  ],
+  "EXT4-SUPER-004": [
+   "EXT4-FEATURES-001"
+  ],
+  "EXT4-SUPER-005": [
+   "EXT4-SPECIALINO-011"
+  ],
+  "EXT4-SUPER-010": [
+   "EXT4-INODE-031",
+   "EXT4-OWNER-002",
+   "EXT4-XATTR-015"
+  ],
+  "EXT4-SUPER-011": [
+   "EXT4-CSUM-020"
+  ],
+  "EXT4-SUPER-019": [
+   "EXT4-HTREE-006",
+   "EXT4-HTREE-007",
+   "EXT4-HTREE-008"
+  ],
+  "EXT4-SUPER-020": [
+   "EXT4-HTREE-006",
+   "EXT4-HTREE-007",
+   "EXT4-HTREE-008"
+  ],
+  "EXT4-SUPER-021": [
+   "EXT4-HTREE-006",
+   "EXT4-HTREE-007",
+   "EXT4-HTREE-008"
+  ],
+  "EXT4-SUPER-022": [
+   "EXT4-HTREE-006",
+   "EXT4-HTREE-007",
+   "EXT4-HTREE-008"
+  ],
+  "EXT4-SUPER-024": [
+   "EXT4-HTREE-006"
+  ],
+  "EXT4-SUPER-025": [
+   "EXT4-HTREE-006",
+   "EXT4-HTREE-007",
+   "EXT4-HTREE-008"
+  ],
+  "EXT4-SUPER-026": [
+   "EXT4-CASEFOLD-016"
+  ],
+  "EXT4-SUPER-027": [],
+  "EXT4-SUPER-029": [
+   "EXT4-JOURNAL-044"
+  ],
+  "EXT4-SUPER-035": [
+   "EXT4-CSUM-018"
+  ],
+  "EXT4-SUPER-036": [
+   "EXT4-CSUM-018",
+   "EXT4-CSUM-019"
+  ],
+  "EXT4-SUPER-044": [
+   "EXT4-TIME-029"
+  ],
+  "EXT4-SUPER-045": [
+   "EXT4-TIME-029"
+  ],
+  "EXT4-SUPER-049": [
+   "EXT4-STATE-005"
+  ],
+  "EXT4-SUPER-054": [
+   "EXT4-BIGALLOC-001"
+  ],
+  "EXT4-SUPER-055": [
+   "EXT4-BIGALLOC-001"
+  ],
+  "EXT4-SUPER-058": [
+   "EXT4-GROUPS-020",
+   "EXT4-GROUPS-021"
+  ],
+  "EXT4-SUPER-059": [
+   "EXT4-GROUPS-012",
+   "EXT4-GROUPS-008"
+  ],
+  "EXT4-SUPER-060": [
+   "EXT4-GROUPS-009",
+   "EXT4-GROUPS-036"
+  ],
+  "EXT4-SUPER-061": [
+   "EXT4-GROUPS-036"
+  ],
+  "EXT4-SUPER-064": [],
+  "EXT4-SUPER-065": [
+   "EXT4-OWNER-002"
+  ],
+  "EXT4-SUPER-066": [
+   "EXT4-GROUPS-036"
+  ],
+  "EXT4-SUPER-067": [
+   "EXT4-GROUPS-031"
+  ],
+  "EXT4-SUPER-068": [
+   "EXT4-BIGALLOC-001"
+  ],
+  "EXT4-SUPER-069": [
+   "EXT4-JOURNAL-001"
+  ],
+  "EXT4-SUPER-070": [
+   "EXT4-JOURNAL-002",
+   "EXT4-JOURNAL-003",
+   "EXT4-JOURNAL-004"
+  ],
+  "EXT4-SUPER-071": [
+   "EXT4-JOURNAL-008"
+  ],
+  "EXT4-SUPER-072": [
+   "EXT4-JOURNAL-001"
+  ],
+  "EXT4-SUPER-073": [
+   "EXT4-GROUPS-003"
+  ],
+  "EXT4-SUPER-074": [
+   "EXT4-GROUPS-003"
+  ],
+  "EXT4-SUPER-075": [
+   "EXT4-GROUPS-003"
+  ],
+  "EXT4-SUPER-076": [
+   "EXT4-FEATURES-007",
+   "EXT4-FEATURES-009"
+  ],
+  "EXT4-FEATURES-001": [
+   "EXT4-SUPER-002"
+  ],
+  "EXT4-FEATURES-002": [
+   "EXT4-JOURNAL-002",
+   "EXT4-BLOCKMAP-024"
+  ],
+  "EXT4-FEATURES-006": [],
+  "EXT4-FEATURES-008": [],
+  "EXT4-FEATURES-009": [],
+  "EXT4-FEATURES-010": [],
+  "EXT4-FEATURES-013": [],
+  "EXT4-MMP-001": [],
+  "EXT4-MMP-002": [
+   "EXT4-STATE-003"
+  ],
+  "EXT4-MMP-011": [
+   "EXT4-CSUM-018"
+  ],
+  "EXT4-MMP-012": [
+   "EXT4-CSUM-018"
+  ],
+  "EXT4-TIME-001": [
+   "EXT4-INODE-001"
+  ],
+  "EXT4-TIME-016": [
+   "EXT4-XATTR-001"
+  ],
+  "EXT4-TIME-017": [
+   "EXT4-XATTR-001"
+  ],
+  "EXT4-TIME-029": [
+   "EXT4-SUPER-045"
+  ],
+  "EXT4-TIME-032": [],
+  "EXT4-BLOCKMAP-023": [
+   "EXT4-EXTENTS-002",
+   "EXT4-EXTENTS-022"
+  ],
+  "EXT4-BLOCKMAP-024": [
+   "EXT4-EXTENTS-002"
+  ],
+  "EXT4-BLOCKMAP-025": [
+   "EXT4-DIR-011"
+  ],
+  "EXT4-BLOCKMAP-026": [
+   "EXT4-HTREE-002",
+   "EXT4-HTREE-003"
+  ],
+  "EXT4-BLOCKMAP-032": [
+   "EXT4-CSUM-009"
+  ],
+  "EXT4-INLINE-007": [
+   "EXT4-BLOCKMAP-001"
+  ],
+  "EXT4-INLINE-014": [
+   "EXT4-XATTR-001",
+   "EXT4-XATTR-018"
+  ],
+  "EXT4-INLINE-015": [
+   "EXT4-XATTR-002",
+   "EXT4-XATTR-003"
+  ],
+  "EXT4-INLINE-017": [
+   "EXT4-TIME-020",
+   "EXT4-INODE-009"
+  ],
+  "EXT4-INLINE-019": [
+   "EXT4-DIR-010"
+  ],
+  "EXT4-INLINE-020": [
+   "EXT4-DIR-001"
+  ],
+  "EXT4-INLINE-023": [
+   "EXT4-DIR-001",
+   "EXT4-HTREE-001"
+  ],
+  "EXT4-INLINE-025": [
+   "EXT4-DIR-006"
+  ],
+  "EXT4-INLINE-026": [
+   "EXT4-SPECIALINO-015"
+  ],
+  "EXT4-INLINE-030": [
+   "EXT4-SYMLINK-003"
+  ],
+  "EXT4-INLINE-031": [
+   "EXT4-SYMLINK-003"
+  ],
+  "EXT4-INLINE-033": [
+   "EXT4-XATTR-001",
+   "EXT4-XATTR-012"
+  ],
+  "EXT4-INLINE-034": [
+   "EXT4-EXTENTS-001"
+  ],
+  "EXT4-INODE-002": [
+   "EXT4-XATTR-001"
+  ],
+  "EXT4-INODE-004": [
+   "EXT4-XATTR-001"
+  ],
+  "EXT4-INODE-005": [],
+  "EXT4-INODE-007": [
+   "EXT4-XATTR-001",
+   "EXT4-TIME-016"
+  ],
+  "EXT4-INODE-009": [
+   "EXT4-XATTR-001"
+  ],
+  "EXT4-INODE-010": [
+   "EXT4-XATTR-002"
+  ],
+  "EXT4-INODE-018": [],
+  "EXT4-INODE-020": [
+   "EXT4-HTREE-023"
+  ],
+  "EXT4-INODE-025": [
+   "EXT4-XATTR-024",
+   "EXT4-EXTENTS-004",
+   "EXT4-BLOCKMAP-018"
+  ],
+  "EXT4-INODE-026": [
+   "EXT4-BIGALLOC-001"
+  ],
+  "EXT4-INODE-027": [
+   "EXT4-CSUM-009"
+  ],
+  "EXT4-INODE-028": [
+   "EXT4-EAINODE-003"
+  ],
+  "EXT4-INODE-033": [
+   "EXT4-ORPHAN-001"
+  ],
+  "EXT4-INODE-034": [
+   "EXT4-BITMAPS-008"
+  ],
+  "EXT4-INODE-035": [
+   "EXT4-BITMAPS-008",
+   "EXT4-BITMAPS-009"
+  ],
+  "EXT4-INODE-036": [],
+  "EXT4-INODE-031": [
+   "EXT4-SUPER-010"
+  ],
+  "EXT4-IFLAGS-012": [
+   "EXT4-JOURNAL-044"
+  ],
+  "EXT4-IFLAGS-016": [
+   "EXT4-EXTENTS-014"
+  ],
+  "EXT4-IFLAGS-017": [
+   "EXT4-PROJECT-001"
+  ],
+  "EXT4-LINKS-003": [],
+  "EXT4-LINKS-007": [],
+  "EXT4-OWNER-010": [],
+  "EXT4-SPECIAL-011": [
+   "EXT4-EXTENTS-001"
+  ],
+  "EXT4-SYMLINK-003": [
+   "EXT4-EXTENTS-002"
+  ],
+  "EXT4-SYMLINK-004": [
+   "EXT4-BLOCKMAP-001"
+  ],
+  "EXT4-SYMLINK-005": [],
+  "EXT4-SYMLINK-010": [
+   "EXT4-EAINODE-001"
+  ],
+  "EXT4-SYMLINK-011": [
+   "EXT4-EXTENTS-001"
+  ],
+  "EXT4-SYMLINK-014": [],
+  "EXT4-DIR-012": [
+   "EXT4-SPARSE-002",
+   "EXT4-SPARSE-003"
+  ],
+  "EXT4-DIR-017": [],
+  "EXT4-HTREE-019": [],
+  "EXT4-HTREE-022": [
+   "EXT4-BLOCKSIZE-001",
+   "EXT4-BLOCKSIZE-003"
+  ],
+  "EXT4-NAMES-001": [
+   "EXT4-DIR-004"
+  ],
+  "EXT4-NAMES-003": [
+   "EXT4-DIR-004"
+  ],
+  "EXT4-NAMES-004": [
+   "EXT4-CASEFOLD-008",
+   "EXT4-CASEFOLD-009"
+  ],
+  "EXT4-NAMES-006": [
+   "EXT4-CASEFOLD-004"
+  ],
+  "EXT4-NAMES-007": [
+   "EXT4-CASEFOLD-007"
+  ],
+  "EXT4-NAMES-011": [
+   "EXT4-DIR-010"
+  ],
+  "EXT4-NAMES-017": [
+   "EXT4-LINKS-004"
+  ],
+  "EXT4-CASEFOLD-004": [
+   "EXT4-DIR-001"
+  ],
+  "EXT4-CASEFOLD-005": [
+   "EXT4-IFLAGS-018"
+  ],
+  "EXT4-CASEFOLD-006": [
+   "EXT4-HTREE-002",
+   "EXT4-SUPER-019",
+   "EXT4-SUPER-020"
+  ],
+  "EXT4-CASEFOLD-007": [
+   "EXT4-NAMES-007",
+   "EXT4-HTREE-002"
+  ],
+  "EXT4-CASEFOLD-008": [
+   "EXT4-NAMES-004",
+   "EXT4-HTREE-002"
+  ],
+  "EXT4-CASEFOLD-009": [
+   "EXT4-NAMES-004"
+  ],
+  "EXT4-CASEFOLD-010": [
+   "EXT4-NAMES-006"
+  ],
+  "EXT4-CASEFOLD-011": [
+   "EXT4-INLINE-020"
+  ],
+  "EXT4-CASEFOLD-012": [
+   "EXT4-DIR-011",
+   "EXT4-HTREE-016"
+  ],
+  "EXT4-CASEFOLD-015": [
+   "EXT4-DIR-001"
+  ],
+  "EXT4-CASEFOLD-016": [
+   "EXT4-HTREE-002",
+   "EXT4-SUPER-026"
+  ],
+  "EXT4-CASEFOLD-017": [
+   "EXT4-DIR-001"
+  ],
+  "EXT4-CRYPT-004": [
+   "EXT4-XATTR-001"
+  ],
+  "EXT4-CRYPT-007": [
+   "EXT4-NAMES-001"
+  ],
+  "EXT4-CRYPT-008": [
+   "EXT4-NAMES-001"
+  ],
+  "EXT4-CRYPT-012": [
+   "EXT4-RESIZE-017"
+  ],
+  "EXT4-CRYPT-017": [
+   "EXT4-EXTENTS-002"
+  ],
+  "EXT4-CRYPT-018": [
+   "EXT4-SPARSE-002"
+  ],
+  "EXT4-CRYPT-019": [
+   "EXT4-EXTENTS-013",
+   "EXT4-EXTENTS-016"
+  ],
+  "EXT4-CRYPT-020": [
+   "EXT4-DIR-001",
+   "EXT4-NAMES-005"
+  ],
+  "EXT4-CRYPT-021": [
+   "EXT4-HTREE-002"
+  ],
+  "EXT4-CRYPT-022": [
+   "EXT4-INLINE-019"
+  ],
+  "EXT4-CRYPT-023": [
+   "EXT4-SYMLINK-001"
+  ],
+  "EXT4-CRYPT-024": [
+   "EXT4-SYMLINK-003"
+  ],
+  "EXT4-CRYPT-025": [
+   "EXT4-SYMLINK-005"
+  ],
+  "EXT4-CRYPT-026": [
+   "EXT4-SPECIAL-001",
+   "EXT4-SPECIAL-007"
+  ],
+  "EXT4-CRYPT-027": [
+   "EXT4-XATTR-002"
+  ],
+  "EXT4-CRYPT-031": [
+   "EXT4-JOURNAL-001"
+  ],
+  "EXT4-XATTR-022": [
+   "EXT4-INODE-001"
+  ],
+  "EXT4-XATTR-023": [
+   "EXT4-SUPER-061"
+  ],
+  "EXT4-XATTR-024": [
+   "EXT4-SYMLINK-001",
+   "EXT4-SYMLINK-010",
+   "EXT4-BIGALLOC-001",
+   "EXT4-INODE-025"
+  ],
+  "EXT4-XATTR-025": [
+   "EXT4-SYMLINK-001",
+   "EXT4-SPECIAL-001"
+  ],
+  "EXT4-XATTR-026": [
+   "EXT4-CSUM-018"
+  ],
+  "EXT4-ACL-007": [
+   "EXT4-OWNER-002"
+  ],
+  "EXT4-EAINODE-003": [
+   "EXT4-INODE-028"
+  ],
+  "EXT4-EAINODE-007": [
+   "EXT4-EXTENTS-002"
+  ],
+  "EXT4-EAINODE-010": [
+   "EXT4-QUOTA-001"
+  ],
+  "EXT4-JOURNAL-002": [
+   "EXT4-BLOCKMAP-002"
+  ],
+  "EXT4-JOURNAL-003": [
+   "EXT4-BLOCKMAP-003"
+  ],
+  "EXT4-JOURNAL-004": [
+   "EXT4-BLOCKMAP-004"
+  ],
+  "EXT4-JOURNAL-005": [
+   "EXT4-EXTENTS-011"
+  ],
+  "EXT4-JOURNAL-006": [
+   "EXT4-EXTENTS-004"
+  ],
+  "EXT4-JOURNAL-008": [],
+  "EXT4-JOURNAL-011": [
+   "EXT4-CSUM-004"
+  ],
+  "EXT4-JOURNAL-021": [
+   "EXT4-STATE-003"
+  ],
+  "EXT4-JOURNAL-022": [
+   "EXT4-STATE-003"
+  ],
+  "EXT4-JOURNAL-027": [
+   "EXT4-STATE-003",
+   "EXT4-SUPER-001"
+  ],
+  "EXT4-JOURNAL-033": [],
+  "EXT4-JOURNAL-034": [],
+  "EXT4-JOURNAL-035": [],
+  "EXT4-JOURNAL-040": [],
+  "EXT4-JOURNAL-048": [],
+  "EXT4-FASTCOMMIT-023": [],
+  "EXT4-FASTCOMMIT-025": [],
+  "EXT4-JOURNAL-043": [
+   "EXT4-STATE-009"
+  ],
+  "EXT4-JOURNAL-044": [
+   "EXT4-IFLAGS-012"
+  ],
+  "EXT4-JOURNAL-051": [
+   "EXT4-CRYPT-031"
+  ],
+  "EXT4-FASTCOMMIT-002": [
+   "EXT4-JOURNAL-001"
+  ],
+  "EXT4-FASTCOMMIT-003": [
+   "EXT4-JOURNAL-001"
+  ],
+  "EXT4-FASTCOMMIT-005": [
+   "EXT4-STATE-003"
+  ],
+  "EXT4-FASTCOMMIT-010": [
+   "EXT4-DIR-001"
+  ],
+  "EXT4-FASTCOMMIT-011": [
+   "EXT4-DIR-010"
+  ],
+  "EXT4-FASTCOMMIT-012": [
+   "EXT4-LINKS-002"
+  ],
+  "EXT4-FASTCOMMIT-013": [
+   "EXT4-LINKS-002"
+  ],
+  "EXT4-FASTCOMMIT-014": [
+   "EXT4-LINKS-003"
+  ],
+  "EXT4-FASTCOMMIT-015": [
+   "EXT4-EXTENTS-002"
+  ],
+  "EXT4-FASTCOMMIT-016": [
+   "EXT4-EXTENTS-013"
+  ],
+  "EXT4-FASTCOMMIT-017": [
+   "EXT4-SPARSE-002"
+  ],
+  "EXT4-FASTCOMMIT-018": [
+   "EXT4-INODE-001",
+   "EXT4-INODE-002"
+  ],
+  "EXT4-FASTCOMMIT-019": [
+   "EXT4-NAMES-001",
+   "EXT4-NAMES-003"
+  ],
+  "EXT4-ORPHAN-001": [
+   "EXT4-JOURNAL-001"
+  ],
+  "EXT4-ORPHAN-003": [],
+  "EXT4-ORPHAN-004": [
+   "EXT4-DIR-010"
+  ],
+  "EXT4-ORPHAN-005": [
+   "EXT4-SYMLINK-001",
+   "EXT4-SYMLINK-003"
+  ],
+  "EXT4-ORPHAN-006": [
+   "EXT4-EAINODE-003"
+  ],
+  "EXT4-ORPHAN-008": [],
+  "EXT4-ORPHAN-009": [
+   "EXT4-BLOCKSIZE-001",
+   "EXT4-BLOCKSIZE-003"
+  ],
+  "EXT4-ORPHAN-010": [
+   "EXT4-BIGALLOC-001"
+  ],
+  "EXT4-ORPHAN-012": [
+   "EXT4-CSUM-009"
+  ],
+  "EXT4-ORPHAN-019": [
+   "EXT4-BLOCKMAP-002"
+  ],
+  "EXT4-STATE-001": [
+   "EXT4-JOURNAL-021"
+  ],
+  "EXT4-STATE-003": [
+   "EXT4-JOURNAL-023",
+   "EXT4-JOURNAL-021",
+   "EXT4-JOURNAL-022"
+  ],
+  "EXT4-STATE-005": [
+   "EXT4-SUPER-049",
+   "EXT4-SUPER-053"
+  ],
+  "EXT4-STATE-009": [
+   "EXT4-JOURNAL-043"
+  ],
+  "EXT4-STATE-010": [
+   "EXT4-JOURNAL-023"
+  ],
+  "EXT4-STATE-013": [
+   "EXT4-FASTCOMMIT-005"
+  ],
+  "EXT4-STATE-015": [
+   "EXT4-JOURNAL-043"
+  ],
+  "EXT4-STATE-024": [
+   "EXT4-DIR-001"
+  ],
+  "EXT4-QUOTA-004": [],
+  "EXT4-QUOTA-006": [
+   "EXT4-OWNER-004"
+  ],
+  "EXT4-QUOTA-012": [],
+  "EXT4-QUOTA-017": [
+   "EXT4-BLOCKMAP-002"
+  ],
+  "EXT4-QUOTA-018": [
+   "EXT4-STATE-003"
+  ],
+  "EXT4-PROJECT-001": [
+   "EXT4-INODE-002",
+   "EXT4-INODE-003"
+  ],
+  "EXT4-PROJECT-002": [
+   "EXT4-QUOTA-001",
+   "EXT4-SPECIALINO-009"
+  ],
+  "EXT4-PROJECT-003": [
+   "EXT4-QUOTA-002"
+  ],
+  "EXT4-PROJECT-006": [
+   "EXT4-QUOTA-006"
+  ],
+  "EXT4-PROJECT-007": [
+   "EXT4-INODE-003"
+  ],
+  "EXT4-PROJECT-008": [
+   "EXT4-INODE-001"
+  ],
+  "EXT4-CSUM-001": [],
+  "EXT4-CSUM-002": [
+   "EXT4-BITMAPS-006",
+   "EXT4-BITMAPS-007"
+  ],
+  "EXT4-CSUM-003": [
+   "EXT4-GROUPS-009"
+  ],
+  "EXT4-CSUM-004": [],
+  "EXT4-CSUM-005": [
+   "EXT4-GROUPS-036"
+  ],
+  "EXT4-CSUM-007": [
+   "EXT4-BITMAPS-006",
+   "EXT4-BITMAPS-007"
+  ],
+  "EXT4-CSUM-008": [
+   "EXT4-BITMAPS-006",
+   "EXT4-GROUPS-009",
+   "EXT4-BIGALLOC-006"
+  ],
+  "EXT4-CSUM-009": [
+   "EXT4-INODE-002",
+   "EXT4-INODE-007"
+  ],
+  "EXT4-CSUM-010": [
+   "EXT4-INODE-001",
+   "EXT4-TIME-016"
+  ],
+  "EXT4-CSUM-019": [
+   "EXT4-EAINODE-006"
+  ],
+  "EXT4-CSUM-020": [
+   "EXT4-SUPER-010",
+   "EXT4-SUPER-011"
+  ],
+  "EXT4-CSUM-022": [
+   "EXT4-STATE-005"
+  ],
+  "EXT4-CSUM-023": [
+   "EXT4-SUPER-073",
+   "EXT4-GROUPS-003"
+  ],
+  "EXT4-CSUM-024": [
+   "EXT4-BITMAPS-006",
+   "EXT4-BITMAPS-007"
+  ],
+  "EXT4-VERITY-001": [],
+  "EXT4-VERITY-002": [
+   "EXT4-EXTENTS-002"
+  ],
+  "EXT4-VERITY-003": [],
+  "EXT4-VERITY-004": [
+   "EXT4-SPARSE-002"
+  ],
+  "EXT4-VERITY-010": [
+   "EXT4-BLOCKSIZE-003"
+  ],
+  "EXT4-VERITY-014": [
+   "EXT4-CRYPT-017"
+  ],
+  "EXT4-VERITY-015": [
+   "EXT4-INLINE-006"
+  ],
+  "EXT4-VERITY-016": [
+   "EXT4-BLOCKMAP-001"
+  ],
+  "EXT4-VERITY-017": [
+   "EXT4-ORPHAN-003"
+  ]
+ },
+ "version_notes": {
+  "merge": [
+   {
+    "match": [
+     "^mke2fs enables metadata_csum and 64bit by default",
+     "^mke2fs ext4 profile enables 64bit and metadata_csum by default"
+    ]
+   },
+   {
+    "match": [
+     "^mke2fs writes s_overhead_clusters; older tools",
+     "^mke2fs writes s_overhead_clusters$"
+    ]
+   },
+   {
+    "match": [
+     "^Directory hash signedness hints",
+     "^Unsigned directory hash flag and s_flags"
+    ]
+   },
+   {
+    "match": [
+     "^Fast-symlink detection changes when ea_inode",
+     "^Fast-symlink detection in the kernel"
+    ]
+   },
+   {
+    "match": [
+     "^stable_inodes \\(compat 0x800\\) supported by e2fsprogs",
+     "^stable_inodes \\(compat\\) introduced for IV_INO"
+    ]
+   },
+   {
+    "match": [
+     "^metadata_csum_seed and orphan_file enabled by default",
+     "^mke2fs enables metadata_csum_seed and orphan_file by default;",
+     "^mke2fs.conf default features for the ext4 profile now include orphan_file"
+    ]
+   },
+   {
+    "match": [
+     "^The Linux driver no longer creates inline symlinks",
+     "^The v7.3 kernel never creates inline-data symlinks"
+    ]
+   },
+   {
+    "match": [
+     "^ext2fs_symlink of exactly 60 bytes with inline_data",
+     "^ext2fs_symlink\\(\\) before 1.44.0 wrote an inline symlink"
+    ]
+   },
+   {
+    "match": [
+     "^mke2fs -r option removed",
+     "^mke2fs -r other than 1 removed"
+    ]
+   },
+   {
+    "match": [
+     "^Kernel picks the journal checksum format at mount",
+     "^Journal checksum version chosen at mount"
+    ]
+   },
+   {
+    "match": [
+     "^mke2fs default inode size became 256",
+     "^mke2fs default inode size changed from 128 to 256"
+    ]
+   },
+   {
+    "match": [
+     "^Kernel first supported the quota feature",
+     "^Project quota first supported in e2fsprogs 1.43"
+    ]
+   }
+  ],
+  "add_cases": {
+   "^dirdata \\(INCOMPAT 0x1000\\)": [
+    "EXT4-FEATURES-013"
+   ]
+  }
+ },
+ "not_covered": [
+  {
+   "title": "Features whose on-disk form is not covered",
+   "items": [
+    "dirdata (incompat 0x1000, EXT4_FEATURE_INCOMPAT_DIRDATA): Lustre ldiskfs only. Mainline Linux v7.3 refuses to mount it and e2fsprogs v1.47.4 cannot set it, so no driver in the pinned set can produce the extended directory-entry data. Covering it needs a Lustre-patched kernel, which is a different origin driver. EXT4-FEATURES-013 covers only the flag bit being set (a reader refuses); the dirent layout behind it is not catalogued.",
+    "compression (incompat 0x1): no kernel ever supported it and e2fsprogs removed it; only the flag bit is catalogued (EXT4-FEATURES-012), together with the inert inode flags (EXT4-IFLAGS-008, EXT4-IFLAGS-014).",
+    "snapshot patch (ro_compat has_snapshot 0x80, compat exclude_bitmap 0x100, s_flags 0x10/0x20/0x40, inode flags 0x01000000/0x04000000/0x08000000, bg_exclude_bitmap): out-of-tree; neither Linux v7.3 nor e2fsprogs v1.47.4 writes or reads the structures. Only the bits and never-used fields are catalogued (EXT4-FEATURES-007, EXT4-FEATURES-009, EXT4-IFLAGS-019, EXT4-SUPER-076).",
+    "btree_dir, replica, imagic_inodes, dir_prealloc and lazy_bg: legacy bits with no implementation behind them; catalogued as flag bits only (EXT4-FEATURES-006 to EXT4-FEATURES-009).",
+    "Masix, FreeBSD and Lites creator OS inode layouts: Linux never produces or reads them; catalogued as the s_creator_os value only (EXT4-SUPER-011). Hurd is covered (EXT4-SUPER-010, EXT4-INODE-031).",
+    "pre-fscrypt ext4 encryption (modes 2 AES-256-GCM and 3 AES-256-CBC): fscrypt_valid_enc_modes_v1 rejects them, so no valid inode carries them. Modes 1 and 4 are the same values as the fscrypt modes and are covered by EXT4-CRYPT-004 and EXT4-CRYPT-005.",
+    "EXT4-FALLOC: no separate cases. The on-disk results of fallocate (unwritten extents, KEEP_SIZE beyond EOF, punched holes, zeroed ranges) are the extent and hole forms in EXT4-EXTENTS-013 to EXT4-EXTENTS-016, EXT4-EXTENTS-014 and EXT4-BLOCKMAP-017."
+   ]
+  },
+  {
+   "title": "Behaviour with no on-disk form",
+   "items": [
+    "Mount options that change run-time behaviour only (barrier, delalloc, discard, commit, journal_ioprio, inode_readahead_blks, ...): the anchor rows below give the reason for each. The default mount options that are stored in the superblock are covered by EXT4-SUPER-027 to EXT4-SUPER-030.",
+    "In-memory enums and tunables (EXT4_STATE_*, EXT4_FC_REASON_*, EXT4_MB_*, EXT4_GET_BLOCKS_*, journal handle types, lazy-init and batching delays): never stored.",
+    "Tool options that only change output, safety checks, undo files or device I/O (mke2fs -n, -q, -v, -F, -z, -E discard, tune2fs -l, -f, -z, ...): no on-disk form of their own.",
+    "Read-only ioctls (FS_IOC_GETFSMAP, EXT4_IOC_GETSTATE, EXT4_IOC_GET_ES_CACHE, FS_IOC_GET_ENCRYPTION_POLICY, ...): no effect on the image."
+   ]
+  }
+ ]
+}

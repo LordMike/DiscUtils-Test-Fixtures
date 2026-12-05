@@ -1,0 +1,12 @@
+e2fsprogs	debugfs/filefrag.c	display of extent runs through ext2fs_block_iterate3; reads no structure not already covered by extent and block-map cases
+e2fsprogs	debugfs/icheck.c	maps blocks to owning inodes through library iteration; skips links 0 and dtime inodes, no on-disk form of its own
+e2fsprogs	debugfs/ncheck.c	maps inodes to names through ext2fs_dir_iterate; the only format point, dirent file_type versus i_mode, is covered by EXT4-DIR-020 and EXT4-SPECIAL-009
+e2fsprogs	debugfs/quota.c	list_quota and get_quota print dquots through libquota; quota file layout is covered by EXT4-QUOTA cases
+e2fsprogs	debugfs/unused.c	prints non-zero data in unallocated blocks; no format content
+e2fsprogs	debugfs/zap.c	raw block zap and hexdump commands; no format content
+e2fsprogs	debugfs/util.c	argument parsing and time-string helpers; ext2_file_type is cited by EXT4-SPECIAL-009
+e2fsprogs	debugfs/debugfs.h	prototypes and flags of the debugfs command implementations; no on-disk content
+e2fsprogs	debugfs/journal.h	prototypes of the journal replay and checksum helpers read in journal.c
+e2fsprogs	debugfs/debug_cmds.ct	command table of the debugfs request names; no on-disk content
+e2fsprogs	debugfs/extent_cmds.ct	command table of the extent editor request names; no on-disk content
+e2fsprogs	debugfs/debugfs.8.in	manual page for debugfs commands; its statements about logdump, orphan_inodes and journal_open describe command options, covered by the code in logdump.c and journal.c; the lsdel remark is recorded in the ledger file

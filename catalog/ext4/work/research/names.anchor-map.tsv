@@ -1,0 +1,3 @@
+item	list	cases	reason
+EXT4_NAME_LEN	limits	EXT4-NAMES-001,EXT4-NAMES-002,EXT4-NAMES-018	
+EXT4_BASE_DIR_LEN	limits	EXT4-NAMES-018	struct owned by dir area; name-length variation only here

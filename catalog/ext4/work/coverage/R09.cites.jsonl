@@ -1,0 +1,6 @@
+{"id": "EXT4-DIR-007", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/unlink.c: unlink_proc (non-first entry: prev->rec_len += dirent->rec_len)"}}
+{"id": "EXT4-DIR-008", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/unlink.c: unlink_proc (first entry in block: dirent->inode = 0, rec_len kept)"}}
+{"id": "EXT4-SUPER-001", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/tst_super_size.c: main (ext2_super_block field offsets and sizes, total 1024 bytes)"}}
+{"id": "EXT4-INODE-002", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/tst_inode_size.c: main (ext2_inode_large: 128-byte base, extra fields i_extra_isize to i_projid)"}}
+{"id": "EXT4-INODE-003", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/tst_inode_size.c: main (i_projid is the last field, at offset 156; fields before it fill extra space up to 28 bytes)"}}
+{"id": "EXT4-PROJECT-001", "source_add": {"kind": "e2fsprogs", "ref": "lib/ext2fs/tst_inode_size.c: main (i_projid in ext2_inode_large, after i_version_hi)"}}

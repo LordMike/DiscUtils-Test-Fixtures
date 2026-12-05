@@ -1,0 +1,60 @@
+{"id": "EXT4-IFLAGS-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.c: flags_array", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-002", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.c: flags_array", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-003", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.c: flags_array", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-004", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.c: flags_array", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-005", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.c: flags_array", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-006", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.c: flags_array", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-007", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.c: flags_array", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-008", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.c: flags_array", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-009", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.c: flags_array", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-010", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.c: flags_array", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-011", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.c: flags_array", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-012", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.c: flags_array", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-013", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.c: flags_array", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-014", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.c: flags_array", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-017", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.c: flags_array", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: ATTRIBUTES", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-002", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: ATTRIBUTES", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-003", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: ATTRIBUTES", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-004", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: ATTRIBUTES", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-005", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: ATTRIBUTES", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-006", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: ATTRIBUTES", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-007", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: ATTRIBUTES", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-008", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: ATTRIBUTES", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-009", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: ATTRIBUTES", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-010", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: ATTRIBUTES", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-011", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: ATTRIBUTES", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-012", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: ATTRIBUTES", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-013", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: ATTRIBUTES", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-014", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: ATTRIBUTES", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-017", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: ATTRIBUTES", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-010", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.c: change_attributes (clears EXT2_DIRSYNC_FL on non-directories)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-018", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: ATTRIBUTES (x: inherited by files and subdirectories created later)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-013", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: ATTRIBUTES (x: inherited by files and subdirectories created later)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-006", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: BUGS AND LIMITATIONS (c, s, u not honored by ext2/ext3/ext4)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-007", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: BUGS AND LIMITATIONS (c, s, u not honored by ext2/ext3/ext4)", "at": "v1.47.4"}}
+{"id": "EXT4-IFLAGS-008", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: BUGS AND LIMITATIONS (c, s, u not honored by ext2/ext3/ext4)", "at": "v1.47.4"}}
+{"id": "EXT4-CASEFOLD-013", "source_add": {"kind": "e2fsprogs", "ref": "misc/chattr.1.in: ATTRIBUTES (F: only changed in empty directories on filesystems with casefold)", "at": "v1.47.4"}}
+{"id": "EXT4-SUPER-034", "source_add": {"kind": "e2fsprogs", "ref": "misc/e2label.c: print_label, change_label (VOLNAMSZ 16, EXT2_LEN_STR, truncation warning)", "at": "v1.47.4"}}
+{"id": "EXT4-SUPER-033", "source_add": {"kind": "e2fsprogs", "ref": "misc/e2label.c: print_label", "at": "v1.47.4"}}
+{"id": "EXT4-BITMAPS-006", "source_add": {"kind": "e2fsprogs", "ref": "misc/dumpe2fs.c: print_bg_opts (bg_flags read only when ext2fs_has_group_desc_csum)", "at": "v1.47.4"}}
+{"id": "EXT4-BITMAPS-007", "source_add": {"kind": "e2fsprogs", "ref": "misc/dumpe2fs.c: print_bg_opts (bg_flags read only when ext2fs_has_group_desc_csum)", "at": "v1.47.4"}}
+{"id": "EXT4-BITMAPS-008", "source_add": {"kind": "e2fsprogs", "ref": "misc/dumpe2fs.c: print_bg_opts (bg_flags read only when ext2fs_has_group_desc_csum)", "at": "v1.47.4"}}
+{"id": "EXT4-BITMAPS-009", "source_add": {"kind": "e2fsprogs", "ref": "misc/dumpe2fs.c: list_desc (bg_itable_unused)", "at": "v1.47.4"}}
+{"id": "EXT4-GROUPS-021", "source_add": {"kind": "e2fsprogs", "ref": "misc/dumpe2fs.c: list_desc (old_desc_blocks = s_first_meta_bg under meta_bg)", "at": "v1.47.4"}}
+{"id": "EXT4-RESIZE-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/dumpe2fs.c: list_desc (reserved GDT blocks follow the group descriptors)", "at": "v1.47.4"}}
+{"id": "EXT4-RESIZE-002", "source_add": {"kind": "e2fsprogs", "ref": "misc/dumpe2fs.c: list_desc (reserved GDT blocks follow the group descriptors)", "at": "v1.47.4"}}
+{"id": "EXT4-CSUM-024", "source_add": {"kind": "e2fsprogs", "ref": "misc/dumpe2fs.c: list_desc (group descriptor checksum compared with ext2fs_group_desc_csum)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-010", "source_add": {"kind": "e2fsprogs", "ref": "misc/dumpe2fs.c: print_journal_information (journal superblock at s_first_data_block + 1, JBD2_SUPERBLOCK_V2 check)", "at": "v1.47.4"}}
+{"id": "EXT4-MMP-002", "source_add": {"kind": "e2fsprogs", "ref": "misc/dumpe2fs.c: print_mmp_block, check_mmp", "at": "v1.47.4"}}
+{"id": "EXT4-MMP-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/e2mmpstatus.8.in: DESCRIPTION", "at": "v1.47.4"}}
+{"id": "EXT4-MMP-002", "source_add": {"kind": "e2fsprogs", "ref": "misc/e2mmpstatus.8.in: DESCRIPTION", "at": "v1.47.4"}}
+{"id": "EXT4-DIR-015", "source_add": {"kind": "e2fsprogs", "ref": "misc/e2image.c: scramble_dir_block (EXT4_MAX_REC_LEN means whole block)", "at": "v1.47.4"}}
+{"id": "EXT4-BITMAPS-006", "source_add": {"kind": "e2fsprogs", "ref": "misc/e2image.c: mark_table_blocks", "at": "v1.47.4"}}
+{"id": "EXT4-BITMAPS-007", "source_add": {"kind": "e2fsprogs", "ref": "misc/e2image.c: mark_table_blocks", "at": "v1.47.4"}}
+{"id": "EXT4-BITMAPS-009", "source_add": {"kind": "e2fsprogs", "ref": "misc/e2image.c: mark_table_blocks", "at": "v1.47.4"}}
+{"id": "EXT4-MMP-001", "source_add": {"kind": "e2fsprogs", "ref": "misc/e2image.c: mark_table_blocks (MMP block at s_mmp_block)", "at": "v1.47.4"}}
+{"id": "EXT4-CRYPT-005", "source_add": {"kind": "e2fsprogs", "ref": "misc/e4crypt.c: set_policy (version 0 policy, 8-byte master_key_descriptor)", "at": "v1.47.4"}}
+{"id": "EXT4-CRYPT-007", "source_add": {"kind": "e2fsprogs", "ref": "misc/e4crypt.c: set_policy (policy.flags = log2(pad >> 2), pad 4/8/16/32)", "at": "v1.47.4"}}
+{"id": "EXT4-CRYPT-007", "source_add": {"kind": "e2fsprogs", "ref": "misc/e4crypt.8.in: add_key (pad values 4, 8, 16, 32)", "at": "v1.47.4"}}
+{"id": "EXT4-CRYPT-002", "source_add": {"kind": "e2fsprogs", "ref": "misc/e4crypt.c: parse_salt (EXT4_IOC_GET_ENCRYPTION_PWSALT, 16-byte salt)", "at": "v1.47.4"}}

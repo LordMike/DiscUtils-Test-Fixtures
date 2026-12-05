@@ -1,0 +1,7 @@
+repo	path	decision	reason
+linux	Documentation/filesystems/ext4/allocators.rst	read	describes on-disk block group placement and allocation policy (128MB groups, directory inode placement); not sure it is format-free
+linux	Documentation/filesystems/ext4/atomic_writes.rst	read	describes extents, bigalloc cluster layout, mkfs options and sysfs/statx feature exposure with version claims (v6.13)
+linux	Documentation/filesystems/ext4/dynamic.rst	skip	toctree index page only; no format content
+linux	Documentation/filesystems/ext4/globals.rst	skip	toctree index page only; no format content
+linux	Documentation/filesystems/ext4/index.rst	skip	toctree index page only; no format content
+linux	Documentation/filesystems/ext4/inode_table.rst	read	describes on-disk inode table layout (static mkfs-time allocation, superblock inodes-per-group field)

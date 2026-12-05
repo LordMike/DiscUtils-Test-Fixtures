@@ -1,0 +1,34 @@
+item	list	cases	reason
+ext4_super_block.s_mtime	struct-fields	EXT4-TIME-029,EXT4-TIME-030,EXT4-TIME-031	
+ext4_super_block.s_wtime	struct-fields	EXT4-TIME-029,EXT4-TIME-030,EXT4-TIME-031	
+ext4_super_block.s_lastcheck	struct-fields	EXT4-TIME-029,EXT4-TIME-030	
+ext4_super_block.s_checkinterval	struct-fields	not-relevant	duration in seconds (policy for e2fsck/mount warning), not a timestamp; super area
+ext4_super_block.s_mkfs_time	struct-fields	EXT4-TIME-029,EXT4-TIME-030	
+ext4_super_block.s_first_error_time	struct-fields	EXT4-TIME-030,EXT4-TIME-031,EXT4-TIME-032	
+ext4_super_block.s_last_error_time	struct-fields	EXT4-TIME-030,EXT4-TIME-031,EXT4-TIME-032	
+ext4_super_block.s_wtime_hi	struct-fields	EXT4-TIME-030,EXT4-TIME-029	
+ext4_super_block.s_mtime_hi	struct-fields	EXT4-TIME-030,EXT4-TIME-029	
+ext4_super_block.s_mkfs_time_hi	struct-fields	EXT4-TIME-030,EXT4-TIME-029	
+ext4_super_block.s_lastcheck_hi	struct-fields	EXT4-TIME-030,EXT4-TIME-029	
+ext4_super_block.s_first_error_time_hi	struct-fields	EXT4-TIME-030,EXT4-TIME-029	
+ext4_super_block.s_last_error_time_hi	struct-fields	EXT4-TIME-030,EXT4-TIME-029	
+ext4_inode.i_atime	struct-fields	EXT4-TIME-001,EXT4-TIME-002,EXT4-TIME-004,EXT4-TIME-008,EXT4-TIME-028	
+ext4_inode.i_ctime	struct-fields	EXT4-TIME-001,EXT4-TIME-002,EXT4-TIME-004,EXT4-TIME-011,EXT4-TIME-015,EXT4-TIME-028	
+ext4_inode.i_mtime	struct-fields	EXT4-TIME-001,EXT4-TIME-002,EXT4-TIME-004,EXT4-TIME-009,EXT4-TIME-010,EXT4-TIME-013,EXT4-TIME-028	
+ext4_inode.i_dtime	struct-fields	EXT4-TIME-027	
+ext4_inode.i_extra_isize	struct-fields	EXT4-TIME-016,EXT4-TIME-017,EXT4-TIME-018,EXT4-TIME-019,EXT4-TIME-020,EXT4-TIME-021,EXT4-TIME-022	
+ext4_inode.i_ctime_extra	struct-fields	EXT4-TIME-005,EXT4-TIME-006,EXT4-TIME-007,EXT4-TIME-014,EXT4-TIME-017	
+ext4_inode.i_mtime_extra	struct-fields	EXT4-TIME-005,EXT4-TIME-006,EXT4-TIME-007,EXT4-TIME-014,EXT4-TIME-017	
+ext4_inode.i_atime_extra	struct-fields	EXT4-TIME-005,EXT4-TIME-006,EXT4-TIME-018	
+ext4_inode.i_crtime	struct-fields	EXT4-TIME-018,EXT4-TIME-019,EXT4-TIME-023,EXT4-TIME-024,EXT4-TIME-025	
+ext4_inode.i_crtime_extra	struct-fields	EXT4-TIME-019,EXT4-TIME-020,EXT4-TIME-024	
+ext4_super_block.s_min_extra_isize	struct-fields	EXT4-TIME-020	owned by the inode/super areas; only noted for default i_extra_isize
+ext4_super_block.s_want_extra_isize	struct-fields	EXT4-TIME-020	owned by the inode/super areas; only noted for default i_extra_isize
+EXT4_EPOCH_BITS	limits	EXT4-TIME-008,EXT4-TIME-009,EXT4-TIME-010,EXT4-TIME-011,EXT4-TIME-015	
+EXT4_EXTRA_TIMESTAMP_MAX	limits	EXT4-TIME-011,EXT4-TIME-012	
+EXT4_NON_EXTRA_TIMESTAMP_MAX	limits	EXT4-TIME-001,EXT4-TIME-003	
+EXT4_TIMESTAMP_MIN	limits	EXT4-TIME-002,EXT4-TIME-013	
+EXT4_DEF_MIN_BATCH_TIME	limits	not-relevant	journal commit batching tunable, runtime only
+EXT4_DEF_MAX_BATCH_TIME	limits	not-relevant	journal commit batching tunable, runtime only
+mount:min_batch_time	mount-options	not-relevant	journal commit batching, mount behaviour with no on-disk effect
+mount:max_batch_time	mount-options	not-relevant	journal commit batching, mount behaviour with no on-disk effect

@@ -1,0 +1,118 @@
+item	value	comment	source	kind
+EXT4_APPEND_FL	0x00000020	writes to file may only append	fs/ext4/ext4.h:486	literal
+EXT4_CASEFOLD_FL	0x40000000	Casefolded directory	fs/ext4/ext4.h:512	literal
+EXT4_COMPRBLK_FL	0x00000200	One or more compressed clusters	fs/ext4/ext4.h:491	literal
+EXT4_COMPR_FL	0x00000004	Compress file	fs/ext4/ext4.h:483	literal
+EXT4_DAX_FL	0x02000000	Inode is DAX	fs/ext4/ext4.h:508	literal
+EXT4_DIRSYNC_FL	0x00010000	dirsync behaviour (directories only)	fs/ext4/ext4.h:500	literal
+EXT4_DIRTY_FL	0x00000100		fs/ext4/ext4.h:490	literal
+EXT4_EA_INODE_FL	0x00200000	Inode used for large EA	fs/ext4/ext4.h:505	literal
+EXT4_ENCRYPT_FL	0x00000800	encrypted file	fs/ext4/ext4.h:494	literal
+EXT4_EXTENTS_FL	0x00080000	Inode uses extents	fs/ext4/ext4.h:503	literal
+EXT4_HUGE_FILE_FL	0x00040000	Set to each huge file	fs/ext4/ext4.h:502	literal
+EXT4_IMAGIC_FL	0x00002000	AFS directory	fs/ext4/ext4.h:497	literal
+EXT4_IMMUTABLE_FL	0x00000010	Immutable file	fs/ext4/ext4.h:485	literal
+EXT4_INDEX_FL	0x00001000	hash-indexed directory	fs/ext4/ext4.h:496	literal
+EXT4_INLINE_DATA_FL	0x10000000	Inode has inline data.	fs/ext4/ext4.h:510	literal
+EXT4_JOURNAL_DATA_FL	0x00004000	file data should be journaled	fs/ext4/ext4.h:498	literal
+EXT4_NOATIME_FL	0x00000080	do not update atime	fs/ext4/ext4.h:488	literal
+EXT4_NOCOMPR_FL	0x00000400	Don't compress	fs/ext4/ext4.h:492	literal
+EXT4_NODUMP_FL	0x00000040	do not dump file	fs/ext4/ext4.h:487	literal
+EXT4_NOTAIL_FL	0x00008000	file tail should not be merged	fs/ext4/ext4.h:499	literal
+EXT4_PROJINHERIT_FL	0x20000000	Create with parents projid	fs/ext4/ext4.h:511	literal
+EXT4_RESERVED_FL	0x80000000	reserved for ext4 lib	fs/ext4/ext4.h:513	literal
+EXT4_SECRM_FL	0x00000001	Secure deletion	fs/ext4/ext4.h:481	literal
+EXT4_SYNC_FL	0x00000008	Synchronous updates	fs/ext4/ext4.h:484	literal
+EXT4_TOPDIR_FL	0x00020000	Top of directory hierarchies	fs/ext4/ext4.h:501	literal
+EXT4_UNRM_FL	0x00000002	Undelete	fs/ext4/ext4.h:482	literal
+EXT4_VERITY_FL	0x00100000	Verity protected inode	fs/ext4/ext4.h:504	literal
+EXT2_APPEND_FL	0x00000020	writes to file may only append	e2fsprogs:lib/ext2fs/ext2_fs.h:326	literal
+EXT2_BTREE_FL	0x00001000	btree format dir	e2fsprogs:lib/ext2fs/ext2_fs.h:336	literal
+EXT2_COMPRBLK_FL	0x00000200	One or more compressed clusters	e2fsprogs:lib/ext2fs/ext2_fs.h:331	literal
+EXT2_COMPR_FL	0x00000004	Compress file	e2fsprogs:lib/ext2fs/ext2_fs.h:323	literal
+EXT2_DIRSYNC_FL	0x00010000	Synchronous directory modifications	e2fsprogs:lib/ext2fs/ext2_fs.h:341	literal
+EXT2_DIRTY_FL	0x00000100		e2fsprogs:lib/ext2fs/ext2_fs.h:330	literal
+EXT2_IMAGIC_FL	0x00002000		e2fsprogs:lib/ext2fs/ext2_fs.h:338	literal
+EXT2_IMMUTABLE_FL	0x00000010	Immutable file	e2fsprogs:lib/ext2fs/ext2_fs.h:325	literal
+EXT2_INDEX_FL	0x00001000	hash-indexed directory	e2fsprogs:lib/ext2fs/ext2_fs.h:337	literal
+EXT2_NOATIME_FL	0x00000080	do not update atime	e2fsprogs:lib/ext2fs/ext2_fs.h:328	literal
+EXT2_NOCOMPR_FL	0x00000400	Access raw compressed data	e2fsprogs:lib/ext2fs/ext2_fs.h:332	literal
+EXT2_NODUMP_FL	0x00000040	do not dump file	e2fsprogs:lib/ext2fs/ext2_fs.h:327	literal
+EXT2_NOTAIL_FL	0x00008000	file tail should not be merged	e2fsprogs:lib/ext2fs/ext2_fs.h:340	literal
+EXT2_RESERVED_FL	0x80000000	reserved for ext2 lib	e2fsprogs:lib/ext2fs/ext2_fs.h:356	literal
+EXT2_SECRM_FL	0x00000001	Secure deletion	e2fsprogs:lib/ext2fs/ext2_fs.h:321	literal
+EXT2_SYNC_FL	0x00000008	Synchronous updates	e2fsprogs:lib/ext2fs/ext2_fs.h:324	literal
+EXT2_TOPDIR_FL	0x00020000	Top of directory hierarchies	e2fsprogs:lib/ext2fs/ext2_fs.h:342	literal
+EXT2_UNRM_FL	0x00000002	Undelete	e2fsprogs:lib/ext2fs/ext2_fs.h:322	literal
+EXT3_JOURNAL_DATA_FL	0x00004000	file data should be journaled	e2fsprogs:lib/ext2fs/ext2_fs.h:339	literal
+EXT4_CASEFOLD_FL	0x40000000	Casefolded file	e2fsprogs:lib/ext2fs/ext2_fs.h:355	literal
+EXT4_EA_INODE_FL	0x00200000	Inode used for large EA	e2fsprogs:lib/ext2fs/ext2_fs.h:346	literal
+EXT4_ENCRYPT_FL	0x00000800	encrypted inode	e2fsprogs:lib/ext2fs/ext2_fs.h:334	literal
+EXT4_ENC_STRICT_MODE_FL	(1 << 0)	Reject invalid sequences	e2fsprogs:lib/ext2fs/ext2_fs.h:1203	literal
+EXT4_EXTENTS_FL	0x00080000	Inode uses extents	e2fsprogs:lib/ext2fs/ext2_fs.h:344	literal
+EXT4_HUGE_FILE_FL	0x00040000	Set to each huge file	e2fsprogs:lib/ext2fs/ext2_fs.h:343	literal
+EXT4_INLINE_DATA_FL	0x10000000	Inode has inline data	e2fsprogs:lib/ext2fs/ext2_fs.h:353	literal
+EXT4_PROJINHERIT_FL	0x20000000	Create with parents projid	e2fsprogs:lib/ext2fs/ext2_fs.h:354	literal
+EXT4_SNAPFILE_DELETED_FL	0x04000000	Snapshot is being deleted	e2fsprogs:lib/ext2fs/ext2_fs.h:351	literal
+EXT4_SNAPFILE_FL	0x01000000	Inode is a snapshot	e2fsprogs:lib/ext2fs/ext2_fs.h:349	literal
+EXT4_SNAPFILE_SHRUNK_FL	0x08000000	Snapshot shrink has completed	e2fsprogs:lib/ext2fs/ext2_fs.h:352	literal
+EXT4_VERITY_FL	0x00100000	Verity protected inode	e2fsprogs:lib/ext2fs/ext2_fs.h:345	literal
+FS_DAX_FL	0x02000000	Inode is DAX	e2fsprogs:lib/ext2fs/ext2_fs.h:350	literal
+FS_NOCOW_FL	0x00800000	Do not cow file	e2fsprogs:lib/ext2fs/ext2_fs.h:348	literal
+FS_APPEND_FL	0x00000020	writes to file may only append	include/uapi/linux/fs.h:373	literal
+FS_BTREE_FL	0x00001000	btree format dir	include/uapi/linux/fs.h:382	literal
+FS_CASEFOLD_FL	0x40000000		include/uapi/linux/fs.h:407	literal
+FS_COMPRBLK_FL	0x00000200	One or more compressed clusters	include/uapi/linux/fs.h:378	literal
+FS_COMPR_FL	0x00000004	Compress file	include/uapi/linux/fs.h:370	literal
+FS_DAX_FL	0x02000000	Inode is DAX	include/uapi/linux/fs.h:395	literal
+FS_DIRSYNC_FL	0x00010000	dirsync behaviour (directories only)	include/uapi/linux/fs.h:387	literal
+FS_DIRTY_FL	0x00000100		include/uapi/linux/fs.h:377	literal
+FS_EA_INODE_FL	0x00200000	Inode used for large EA	include/uapi/linux/fs.h:392	literal
+FS_ENCRYPT_FL	0x00000800	Encrypted file	include/uapi/linux/fs.h:381	literal
+FS_EOFBLOCKS_FL	0x00400000	Reserved for ext4	include/uapi/linux/fs.h:393	literal
+FS_EXTENT_FL	0x00080000	Extents	include/uapi/linux/fs.h:390	literal
+FS_HUGE_FILE_FL	0x00040000	Reserved for ext4	include/uapi/linux/fs.h:389	literal
+FS_IMAGIC_FL	0x00002000	AFS directory	include/uapi/linux/fs.h:384	literal
+FS_IMMUTABLE_FL	0x00000010	Immutable file	include/uapi/linux/fs.h:372	literal
+FS_INDEX_FL	0x00001000	hash-indexed directory	include/uapi/linux/fs.h:383	literal
+FS_INLINE_DATA_FL	0x10000000	Reserved for ext4	include/uapi/linux/fs.h:396	literal
+FS_JOURNAL_DATA_FL	0x00004000	Reserved for ext3	include/uapi/linux/fs.h:385	literal
+FS_NOATIME_FL	0x00000080	do not update atime	include/uapi/linux/fs.h:375	literal
+FS_NOCOMP_FL	0x00000400	Don't compress	include/uapi/linux/fs.h:379	literal
+FS_NOCOW_FL	0x00800000	Do not cow file	include/uapi/linux/fs.h:394	literal
+FS_NODUMP_FL	0x00000040	do not dump file	include/uapi/linux/fs.h:374	literal
+FS_NOTAIL_FL	0x00008000	file tail should not be merged	include/uapi/linux/fs.h:386	literal
+FS_PROJINHERIT_FL	0x20000000	Create with parents projid	include/uapi/linux/fs.h:397	literal
+FS_RESERVED_FL	0x80000000	reserved for ext2 lib	include/uapi/linux/fs.h:408	literal
+FS_SECRM_FL	0x00000001	Secure deletion	include/uapi/linux/fs.h:368	literal
+FS_SYNC_FL	0x00000008	Synchronous updates	include/uapi/linux/fs.h:371	literal
+FS_TOPDIR_FL	0x00020000	Top of directory hierarchies	include/uapi/linux/fs.h:388	literal
+FS_UNRM_FL	0x00000002	Undelete	include/uapi/linux/fs.h:369	literal
+FS_VERITY_FL	0x00100000	Verity protected inode	include/uapi/linux/fs.h:391	literal
+EXT4_INODE_SECRM	bit 0	Secure deletion	fs/ext4/ext4.h:581	bit
+EXT4_INODE_UNRM	bit 1	Undelete	fs/ext4/ext4.h:582	bit
+EXT4_INODE_COMPR	bit 2	Compress file	fs/ext4/ext4.h:583	bit
+EXT4_INODE_SYNC	bit 3	Synchronous updates	fs/ext4/ext4.h:584	bit
+EXT4_INODE_IMMUTABLE	bit 4	Immutable file	fs/ext4/ext4.h:585	bit
+EXT4_INODE_APPEND	bit 5	writes to file may only append	fs/ext4/ext4.h:586	bit
+EXT4_INODE_NODUMP	bit 6	do not dump file	fs/ext4/ext4.h:587	bit
+EXT4_INODE_NOATIME	bit 7	do not update atime	fs/ext4/ext4.h:588	bit
+EXT4_INODE_DIRTY	bit 8		fs/ext4/ext4.h:590	bit
+EXT4_INODE_COMPRBLK	bit 9	One or more compressed clusters	fs/ext4/ext4.h:591	bit
+EXT4_INODE_NOCOMPR	bit 10	Don't compress	fs/ext4/ext4.h:592	bit
+EXT4_INODE_ENCRYPT	bit 11	Encrypted file	fs/ext4/ext4.h:593	bit
+EXT4_INODE_INDEX	bit 12	hash-indexed directory	fs/ext4/ext4.h:595	bit
+EXT4_INODE_IMAGIC	bit 13	AFS directory	fs/ext4/ext4.h:596	bit
+EXT4_INODE_JOURNAL_DATA	bit 14	file data should be journaled	fs/ext4/ext4.h:597	bit
+EXT4_INODE_NOTAIL	bit 15	file tail should not be merged	fs/ext4/ext4.h:598	bit
+EXT4_INODE_DIRSYNC	bit 16	dirsync behaviour (directories only)	fs/ext4/ext4.h:599	bit
+EXT4_INODE_TOPDIR	bit 17	Top of directory hierarchies	fs/ext4/ext4.h:600	bit
+EXT4_INODE_HUGE_FILE	bit 18	Set to each huge file	fs/ext4/ext4.h:601	bit
+EXT4_INODE_EXTENTS	bit 19	Inode uses extents	fs/ext4/ext4.h:602	bit
+EXT4_INODE_VERITY	bit 20	Verity protected inode	fs/ext4/ext4.h:603	bit
+EXT4_INODE_EA_INODE	bit 21	Inode used for large EA	fs/ext4/ext4.h:604	bit
+EXT4_INODE_DAX	bit 25	Inode is DAX	fs/ext4/ext4.h:606	bit
+EXT4_INODE_INLINE_DATA	bit 28	Data in inode.	fs/ext4/ext4.h:607	bit
+EXT4_INODE_PROJINHERIT	bit 29	Create with parents projid	fs/ext4/ext4.h:608	bit
+EXT4_INODE_CASEFOLD	bit 30	Casefolded directory	fs/ext4/ext4.h:609	bit
+EXT4_INODE_RESERVED	bit 31	reserved for ext4 lib	fs/ext4/ext4.h:610	bit

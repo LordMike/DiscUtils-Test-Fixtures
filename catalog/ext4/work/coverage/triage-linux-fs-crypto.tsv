@@ -1,0 +1,4 @@
+repo	path	decision	reason
+linux	fs/crypto/Kconfig	skip	build configuration: declares FS_ENCRYPTION, FS_ENCRYPTION_ALGS and FS_ENCRYPTION_INLINE_CRYPT and their select lists; no on-disk structure or format content
+linux	fs/crypto/Makefile	skip	build glue: obj-/fscrypto-y object lists only; no format content
+linux	fs/crypto/hkdf.c	read	not skipped: HKDF key derivation from fscrypt master keys, which determines key material and key identifiers that an encrypted file on disk depends on

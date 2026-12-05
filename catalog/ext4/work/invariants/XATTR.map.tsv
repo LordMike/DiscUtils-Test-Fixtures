@@ -1,0 +1,109 @@
+problem-codes	PR_1_ALLOCATE_REFCOUNT	set-aside: allocation failure of an in-memory refcount structure, not a format rule
+problem-codes	PR_1_READ_EA_BLOCK	set-aside: I/O error reading the block (bad header and bad checksum are handled before this code)
+problem-codes	PR_1_BAD_EA_BLOCK	EXT4-INV-XATTR-001
+problem-codes	PR_1_EXTATTR_READ_ABORT	set-aside: I/O error while re-reading a block, fatal
+problem-codes	PR_1_EXTATTR_REFCOUNT	EXT4-INV-XATTR-030
+problem-codes	PR_1_EXTATTR_WRITE_ABORT	set-aside: I/O error while writing a block, fatal
+problem-codes	PR_1_EA_MULTI_BLOCK	EXT4-INV-XATTR-002
+problem-codes	PR_1_EA_ALLOC_REGION_ABORT	set-aside: allocation failure of an in-memory region structure
+problem-codes	PR_1_EA_ALLOC_COLLISION	EXT4-INV-XATTR-013
+problem-codes	PR_1_EA_BAD_NAME	EXT4-INV-XATTR-006
+problem-codes	PR_1_EA_BAD_VALUE	EXT4-INV-XATTR-011,EXT4-INV-XATTR-012
+problem-codes	PR_1_ATTR_NAME_LEN	EXT4-INV-XATTR-004
+problem-codes	PR_1_ATTR_VALUE_OFFSET	set-aside: defined in problem.c and never raised: no e2fsck source file uses it (grep of e2fsck/*.c)
+problem-codes	PR_1_ATTR_VALUE_BLOCK	set-aside: defined in problem.c and never raised: no e2fsck source file uses it (grep of e2fsck/*.c)
+problem-codes	PR_1_ATTR_VALUE_SIZE	EXT4-INV-XATTR-009,EXT4-INV-XATTR-010,EXT4-INV-XATTR-012
+problem-codes	PR_1_ATTR_HASH	EXT4-INV-XATTR-014,EXT4-INV-XATTR-015,EXT4-INV-XATTR-016
+problem-codes	PR_1_INODE_EA_ALLOC_COLLISION	EXT4-INV-XATTR-013
+problem-codes	PR_1_EA_BLOCK_ONLY_CSUM_INVALID	EXT4-INV-XATTR-003
+problem-codes	PR_1_EA_TIME_OUT_OF_RANGE	set-aside: inode timestamp epoch repair (negative-epoch encoding), not an xattr rule; belongs to the inode timestamp area
+problem-codes	PR_1_ATTR_VALUE_EA_INODE	EXT4-INV-XATTR-008,EXT4-INV-XATTR-016
+problem-codes	PR_1_ATTR_NO_EA_INODE_FL	EXT4-INV-XATTR-018
+problem-codes	PR_1_ATTR_SET_EA_INODE_FL	EXT4-INV-XATTR-018
+problem-codes	PR_1_EA_INODE_NONREG	EXT4-INV-XATTR-026
+problem-codes	PR_1_EA_INODE_FEATURE	EXT4-INV-XATTR-007
+problem-codes	PR_1B_ADJ_EA_REFCOUNT	set-aside: error path of the refcount adjustment (I/O), not a format rule
+problem-codes	PR_2_FILE_ACL_ZERO	EXT4-INV-XATTR-028
+problem-codes	PR_2_FILE_ACL_BAD	EXT4-INV-XATTR-027
+problem-codes	PR_2_ADJ_EA_REFCOUNT	set-aside: error path of the refcount adjustment (I/O), not a format rule
+problem-codes	PR_2_I_FILE_ACL_HI_ZERO	EXT4-INV-XATTR-029
+problem-codes	PR_2_EA_INODE_DIR_LINK	EXT4-INV-XATTR-024
+problem-codes	PR_4_EA_INODE_REF_COUNT	EXT4-INV-XATTR-022
+problem-codes	PR_4_EA_INODE_SPURIOUS_FLAG	EXT4-INV-XATTR-025
+kernel-checks	fs/ext4/xattr.c:check_xattrs:192	EXT4-INV-XATTR-001,EXT4-INV-XATTR-002,EXT4-INV-XATTR-004,EXT4-INV-XATTR-005,EXT4-INV-XATTR-007,EXT4-INV-XATTR-008,EXT4-INV-XATTR-009,EXT4-INV-XATTR-011,EXT4-INV-XATTR-012
+kernel-checks	fs/ext4/xattr.c:check_xattrs:204	EXT4-INV-XATTR-003
+kernel-checks	fs/ext4/xattr.c:check_xattrs:289	EXT4-INV-XATTR-001,EXT4-INV-XATTR-002,EXT4-INV-XATTR-003,EXT4-INV-XATTR-004,EXT4-INV-XATTR-005,EXT4-INV-XATTR-007,EXT4-INV-XATTR-008,EXT4-INV-XATTR-009,EXT4-INV-XATTR-011,EXT4-INV-XATTR-012
+kernel-checks	fs/ext4/xattr.c:check_xattrs:294	EXT4-INV-XATTR-001,EXT4-INV-XATTR-002,EXT4-INV-XATTR-003,EXT4-INV-XATTR-004,EXT4-INV-XATTR-005,EXT4-INV-XATTR-007,EXT4-INV-XATTR-008,EXT4-INV-XATTR-009,EXT4-INV-XATTR-011,EXT4-INV-XATTR-012
+kernel-checks	fs/ext4/xattr.c:xattr_find_entry:333	EXT4-INV-XATTR-004
+kernel-checks	fs/ext4/xattr.c:xattr_find_entry:334	EXT4-INV-XATTR-004
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_read:402	EXT4-INV-XATTR-023
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_iget:432	EXT4-INV-XATTR-020
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_iget:434	EXT4-INV-XATTR-020
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_iget:440	set-aside: duplicate site: reports the failure of ext4_iget on the EA inode, whose checks map to EXT4-INV-XATTR-018, 019, 024
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_iget:470	EXT4-INV-XATTR-021
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_iget:475	EXT4-INV-XATTR-021
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_verify_hashes:507	EXT4-INV-XATTR-017
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_verify_hashes:528	EXT4-INV-XATTR-016
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_get:555	EXT4-INV-XATTR-010
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_get:558	EXT4-INV-XATTR-010
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_get:570	EXT4-INV-XATTR-016,EXT4-INV-XATTR-017
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_update_ref:1048	set-aside: refcount underflow or overflow guard on an update; the stored-state rule for a zero count is EXT4-INV-XATTR-021
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_update_ref:1052	set-aside: refcount underflow or overflow guard on an update; the stored-state rule for a zero count is EXT4-INV-XATTR-021
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_update_ref:1079	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_inc_ref_all:1117	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_inc_ref_all:1138	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_inc_ref_all:1145	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_restart_fn:1162	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_dec_ref_all:1190	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_dec_ref_all:1215	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_dec_ref_all:1224	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_dec_ref_all:1234	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_dec_ref_all:1266	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_write:1434	set-aside: write path: ext4_getblk returned no buffer while writing an EA inode, an allocation failure and not a stored-form rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_write:1436	set-aside: write path: same site as line 1434
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_create:1484	set-aside: warning about creating an EA inode during unmount, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_create:1510	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_inode_lookup_create:1613	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_set_entry:1676	EXT4-INV-XATTR-004
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_set_entry:1677	EXT4-INV-XATTR-004
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_set_entry:1779	set-aside: warning that i_inline_off could not be updated, not about corruption
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_block_set:1971	EXT4-INV-XATTR-004
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_block_set:2038	EXT4-INV-XATTR-004
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_block_set:2156	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_block_set:2203	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_block_set:2223	EXT4-INV-XATTR-004
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_ibody_set:2285	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_expand_extra_isize_ea:2862	set-aside: warning that the inode could not be expanded, not about corruption
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_delete_inode:2891	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_delete_inode:2900	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_delete_inode:2907	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_delete_inode:2926	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_delete_inode:2964	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-checks	fs/ext4/xattr.c:ext4_xattr_block_cache_find:3131	set-aside: I/O, journal or resource failure on a write or update path, not a format rule
+kernel-validators	fs/ext4/xattr.c:check_xattrs	EXT4-INV-XATTR-001,EXT4-INV-XATTR-002,EXT4-INV-XATTR-003,EXT4-INV-XATTR-004,EXT4-INV-XATTR-005,EXT4-INV-XATTR-007,EXT4-INV-XATTR-008,EXT4-INV-XATTR-009,EXT4-INV-XATTR-011,EXT4-INV-XATTR-012
+kernel-validators	fs/ext4/xattr.c:ext4_xattr_inode_verify_hashes	EXT4-INV-XATTR-016,EXT4-INV-XATTR-017
+checksums	xattr_block	EXT4-INV-XATTR-003
+checksums	ea_inode_hash	EXT4-INV-XATTR-017
+tests	tests/d_xattr_edits	set-aside: clean image: debugfs ea_set/ea_get/ea_rm round trip, no rule is violated (valid forms belong to the feature cases)
+tests	tests/d_xattr_sorting	set-aside: clean image: debugfs entry ordering; neither the kernel nor e2fsck checks entry order, so no invariant exists
+tests	tests/f_bad_disconnected_inode	EXT4-INV-XATTR-026,EXT4-INV-XATTR-028
+tests	tests/f_bigalloc_symlink_with_xattr	set-aside: clean image (expect.1 reports no problem): valid xattr block on a fast symlink under bigalloc
+tests	tests/f_clear_xattr	EXT4-INV-XATTR-028
+tests	tests/f_ea_inode_dir_ref	EXT4-INV-XATTR-024
+tests	tests/f_ea_inode_disconnected	EXT4-INV-XATTR-025
+tests	tests/f_ea_inode_fast_symlink	set-aside: clean image (expect.1 reports no problem): EA inode referenced from a fast symlink
+tests	tests/f_ea_inode_no_feature	EXT4-INV-XATTR-007
+tests	tests/f_ea_inode_self_ref	EXT4-INV-XATTR-009,EXT4-INV-XATTR-020
+tests	tests/f_ea_inode_spurious_flag_dir	EXT4-INV-XATTR-024,EXT4-INV-XATTR-026
+tests	tests/f_ea_signed_hash	EXT4-INV-XATTR-014,EXT4-INV-XATTR-015
+tests	tests/f_ea_unsigned_hash	EXT4-INV-XATTR-014,EXT4-INV-XATTR-015
+tests	tests/f_ea_value_crash	EXT4-INV-XATTR-013
+tests	tests/f_ea_zero_size	EXT4-INV-XATTR-009,EXT4-INV-XATTR-025
+tests	tests/f_file_acl_high	EXT4-INV-XATTR-029
+tests	tests/f_inode_ea_collision	EXT4-INV-XATTR-013
+tests	tests/f_messy_inode	EXT4-INV-XATTR-028
+tests	tests/f_valid_ea_in_inode	set-aside: clean image (expect.1 reports no problem): valid in-inode xattr forms
+tests	tests/f_zero_xattr	set-aside: clean image (expect.1 reports no problem): zero-length in-inode xattr value is valid
+tests	tests/m_rootdir_acl	set-aside: mke2fs -d output listing with ACL xattrs, no rule is violated
+tests	tests/r_inline_xattr	set-aside: resize2fs keeps in-inode xattr readable, no rule is violated
+tests	tests/f_ea_inode	EXT4-INV-XATTR-008,EXT4-INV-XATTR-016,EXT4-INV-XATTR-018,EXT4-INV-XATTR-022

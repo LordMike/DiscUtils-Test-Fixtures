@@ -1,0 +1,4 @@
+repo	path	decision	reason
+linux	fs/jbd2/Makefile	skip	build glue: obj-$(CONFIG_JBD2) and jbd2-objs object list only; no format content
+linux	fs/jbd2/Kconfig	skip	Kconfig help text and JBD2/JBD2_DEBUG build options; the debug knob only controls printk output, no on-disk format content
+linux	fs/jbd2/checkpoint.c	read	journal checkpointing and tail cleanup (jbd2_cleanup_journal_tail, jbd2_log_do_checkpoint, write_dirty_buffer of journal checkpoint buffers): drives on-disk journal tail and space state, so it must be read

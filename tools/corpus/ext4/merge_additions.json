@@ -1,0 +1,1246 @@
+{
+ "_comment": "Cases and anchor-map rows added while closing the anchor map (Phase 1 step 5). Read by merge_research.py after the staging merge.",
+ "cases": [
+  {
+   "id": "EXT4-HTREE-025",
+   "feature": "EXT4-HTREE",
+   "name": "dx_root unused_flags with bit 0 set (unimplemented hash flags, index refused)",
+   "basis": "observed",
+   "source": [
+    {
+     "kind": "kernel",
+     "ref": "fs/ext4/namei.c: dx_probe (unused_flags & 1 -> \"Unimplemented hash flags\")",
+     "at": "v7.3"
+    },
+    {
+     "kind": "kernel",
+     "ref": "fs/ext4/namei.c: ext4_find_entry (ERR_BAD_DX_DIR falls back to a linear search)",
+     "at": "v7.3"
+    },
+    {
+     "kind": "e2fsprogs",
+     "ref": "lib/ext2fs/ext2_fs.h: EXT2_HASH_FLAG_INCOMPAT",
+     "at": "v1.47.4"
+    },
+    {
+     "kind": "e2fsprogs",
+     "ref": "e2fsck/pass1.c: handle_htree (PR_1_HTREE_INCOMPAT)",
+     "at": "v1.47.4"
+    }
+   ],
+   "applies_to": [
+    "directory"
+   ],
+   "interacts_with": [
+    "EXT4-HTREE-002",
+    "EXT4-HTREE-017"
+   ],
+   "requires": [
+    "mkfs -O dir_index",
+    "debugfs -w or a hex edit of the directory block"
+   ],
+   "trigger": "Build a single-level htree directory, then set bit 0 of dx_root_info.unused_flags (byte 0x1F of block 0) with a hex edit of the directory block; no tool writes the bit.",
+   "proof": "A hexdump of directory block 0 shows bit 0 set at offset 0x1F while INDEX_FL is set; debugfs htree_dump reports the root.",
+   "logical_effect": "The kernel rejects the index (dx_probe fails with \"Unimplemented hash flags\") and looks the name up by scanning the leaf blocks linearly; an index-walking reader must do the same, and e2fsck clears the htree (PR_1_HTREE_INCOMPAT).",
+   "notes": "dx_root_info starts at byte 0x18 of block 0: reserved_zero(4), hash_version at 0x1C, info_length at 0x1D, indirect_levels at 0x1E, unused_flags at 0x1F.",
+   "status": "hypothesis",
+   "since": null,
+   "version_signal": "none",
+   "written_by": {
+    "from": null,
+    "to": null,
+    "option": null
+   },
+   "excludes": [],
+   "variants": [],
+   "producible_by": null
+  },
+  {
+   "id": "EXT4-DIR-020",
+   "feature": "EXT4-DIR",
+   "name": "Dirent file_type above EXT4_FT_MAX (unknown type code) on a filetype filesystem",
+   "basis": "observed",
+   "source": [
+    {
+     "kind": "kernel",
+     "ref": "fs/ext4/ext4.h: get_dtype (filetype >= EXT4_FT_MAX returns DT_UNKNOWN)",
+     "at": "v7.3"
+    },
+    {
+     "kind": "kernel",
+     "ref": "fs/ext4/ext4.h: EXT4_FT_MAX",
+     "at": "v7.3"
+    },
+    {
+     "kind": "e2fsprogs",
+     "ref": "e2fsck/pass2.c: check_filetype",
+     "at": "v1.47.4"
+    }
+   ],
+   "version_signal": "flag:incompat",
+   "applies_to": [
+    "directory"
+   ],
+   "interacts_with": [
+    "EXT4-DIR-019",
+    "EXT4-DIR-003",
+    "EXT4-SPECIAL-009"
+   ],
+   "requires": [
+    "mkfs -O filetype",
+    "debugfs -w or a hex edit of the directory block"
+   ],
+   "trigger": "On a filetype filesystem set the file_type byte of one entry (byte +7) to a value from 8 to 0xDD with a hex edit of the directory block; no tool writes such a value.",
+   "proof": "A hexdump of the entry shows file_type >= 8 at +7; debugfs ls -l prints no type for it.",
+   "logical_effect": "readdir reports DT_UNKNOWN for the entry and the kind must be taken from the inode; the value 0xDE is reserved for the checksum tail (EXT4-DIR-019); e2fsck pass 2 compares file_type with the inode kind.",
+   "notes": "EXT4_FT_MAX is 8: valid codes are 0..7 (unknown, regular, directory, char, block, fifo, socket, symlink).",
+   "status": "hypothesis",
+   "since": null,
+   "written_by": {
+    "from": null,
+    "to": null,
+    "option": null
+   },
+   "excludes": [],
+   "variants": [],
+   "producible_by": null
+  }
+ ],
+ "map": [
+  {
+   "list": "enum-values",
+   "item": "JBD2_SUPERBLOCK_V2",
+   "cases": [
+    "EXT4-JOURNAL-013"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "JBD2_SUPERBLOCK_V1",
+   "cases": [
+    "EXT4-JOURNAL-014"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "JBD2_MIN_JOURNAL_BLOCKS",
+   "cases": [
+    "EXT4-JOURNAL-018"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "JBD2_DEFAULT_FAST_COMMIT_BLOCKS",
+   "cases": [
+    "EXT4-FASTCOMMIT-002"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_DFL_MAX_MNT_COUNT",
+   "cases": [
+    "EXT4-SUPER-042"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_DFL_CHECKINTERVAL",
+   "cases": [
+    "EXT4-SUPER-043"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_DEF_RESUID",
+   "cases": [
+    "EXT4-SUPER-064"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_DEF_RESGID",
+   "cases": [
+    "EXT4-SUPER-064"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_DEF_PROJID",
+   "cases": [
+    "EXT4-PROJECT-001"
+   ],
+   "reason": "default 0: an inode without a project id reads as project 0"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_NDIR_BLOCKS",
+   "cases": [
+    "EXT4-BLOCKMAP-001"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_IND_BLOCK",
+   "cases": [
+    "EXT4-BLOCKMAP-002"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_DIND_BLOCK",
+   "cases": [
+    "EXT4-BLOCKMAP-003"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_TIND_BLOCK",
+   "cases": [
+    "EXT4-BLOCKMAP-004"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_DIR_PAD",
+   "cases": [
+    "EXT4-DIR-004"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_ACL_VERSION",
+   "cases": [
+    "EXT4-ACL-001"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "DELTA",
+   "cases": [
+    "EXT4-HTREE-008"
+   ],
+   "reason": "TEA hash constant"
+  },
+  {
+   "list": "enum-values",
+   "item": "K1",
+   "cases": [
+    "EXT4-HTREE-006"
+   ],
+   "reason": "half_md4 round constant"
+  },
+  {
+   "list": "enum-values",
+   "item": "K2",
+   "cases": [
+    "EXT4-HTREE-006"
+   ],
+   "reason": "half_md4 round constant"
+  },
+  {
+   "list": "enum-values",
+   "item": "K3",
+   "cases": [
+    "EXT4-HTREE-006"
+   ],
+   "reason": "half_md4 round constant"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_INLINE_DOTDOT_OFFSET",
+   "cases": [
+    "EXT4-INLINE-019",
+    "EXT4-INLINE-020"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_INLINE_DOTDOT_SIZE",
+   "cases": [
+    "EXT4-INLINE-019",
+    "EXT4-INLINE-020"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_MAX_ORPHAN_FILE_BLOCKS",
+   "cases": [
+    "EXT4-ORPHAN-011"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "NAME_HASH_SHIFT",
+   "cases": [
+    "EXT4-XATTR-008",
+    "EXT4-XATTR-010"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "VALUE_HASH_SHIFT",
+   "cases": [
+    "EXT4-XATTR-008",
+    "EXT4-XATTR-010"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "BLOCK_HASH_SHIFT",
+   "cases": [
+    "EXT4-XATTR-008",
+    "EXT4-XATTR-010"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "FSCRYPT_FNAME_MIN_MSG_LEN",
+   "cases": [
+    "EXT4-CRYPT-007"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "HKDF_CONTEXT_KEY_IDENTIFIER_FOR_RAW_KEY",
+   "cases": [
+    "EXT4-CRYPT-004"
+   ],
+   "reason": "v2 policy key identifier derived from the raw key"
+  },
+  {
+   "list": "enum-values",
+   "item": "HKDF_CONTEXT_PER_FILE_ENC_KEY",
+   "cases": [
+    "EXT4-CRYPT-004",
+    "EXT4-CRYPT-017"
+   ],
+   "reason": "default per-file key derivation"
+  },
+  {
+   "list": "enum-values",
+   "item": "HKDF_CONTEXT_DIRECT_KEY",
+   "cases": [
+    "EXT4-CRYPT-009"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "HKDF_CONTEXT_IV_INO_LBLK_64_KEY",
+   "cases": [
+    "EXT4-CRYPT-010"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "HKDF_CONTEXT_IV_INO_LBLK_32_KEY",
+   "cases": [
+    "EXT4-CRYPT-011"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "HKDF_CONTEXT_INODE_HASH_KEY",
+   "cases": [
+    "EXT4-CRYPT-011"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "HKDF_CONTEXT_DIRHASH_KEY",
+   "cases": [
+    "EXT4-CASEFOLD-015",
+    "EXT4-CASEFOLD-016"
+   ],
+   "reason": "keyed SipHash of encrypted casefolded names"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_GOING_FLAGS_DEFAULT",
+   "cases": [
+    "EXT4-STATE-014"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_GOING_FLAGS_LOGFLUSH",
+   "cases": [
+    "EXT4-STATE-015"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_GOING_FLAGS_NOLOGFLUSH",
+   "cases": [
+    "EXT4-STATE-015"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_IOC_CHECKPOINT_FLAG_DISCARD",
+   "cases": [
+    "EXT4-JOURNAL-049"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_IOC_CHECKPOINT_FLAG_ZEROOUT",
+   "cases": [
+    "EXT4-JOURNAL-049"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_IOC_CHECKPOINT_FLAG_DRY_RUN",
+   "cases": "not-relevant",
+   "reason": "fs/ext4/ioctl.c returns 0 for this flag before any journal flush, so nothing is written"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT3_JNL_BACKUP_BLOCKS",
+   "cases": [
+    "EXT4-SUPER-069",
+    "EXT4-SUPER-070"
+   ],
+   "reason": "value of s_jnl_backup_type"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT2_HASH_LEGACY",
+   "cases": [
+    "EXT4-HTREE-007"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT2_HASH_HALF_MD4",
+   "cases": [
+    "EXT4-HTREE-006"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT2_HASH_TEA",
+   "cases": [
+    "EXT4-HTREE-008"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT2_HASH_LEGACY_UNSIGNED",
+   "cases": [
+    "EXT4-SUPER-020"
+   ],
+   "reason": "e2fsprogs name of the in-memory unsigned variant selected by s_flags UNSIGNED_HASH"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT2_HASH_HALF_MD4_UNSIGNED",
+   "cases": [
+    "EXT4-SUPER-020"
+   ],
+   "reason": "e2fsprogs name of the in-memory unsigned variant selected by s_flags UNSIGNED_HASH"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT2_HASH_TEA_UNSIGNED",
+   "cases": [
+    "EXT4-SUPER-020"
+   ],
+   "reason": "e2fsprogs name of the in-memory unsigned variant selected by s_flags UNSIGNED_HASH"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT2_HASH_SIPHASH",
+   "cases": [
+    "EXT4-CASEFOLD-016"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT2_HASH_FLAG_INCOMPAT",
+   "cases": [
+    "EXT4-HTREE-025"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT2_FLAGS_IS_SNAPSHOT",
+   "cases": "not-relevant",
+   "reason": "defined in e2fsprogs ext2_fs.h for the out-of-tree ext4 snapshot patch; neither Linux v7.3 nor e2fsprogs v1.47.4 uses it"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT2_FLAGS_FIX_SNAPSHOT",
+   "cases": "not-relevant",
+   "reason": "defined in e2fsprogs ext2_fs.h for the out-of-tree ext4 snapshot patch; neither Linux v7.3 nor e2fsprogs v1.47.4 uses it"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT2_FLAGS_FIX_EXCLUDE",
+   "cases": "not-relevant",
+   "reason": "defined in e2fsprogs ext2_fs.h for the out-of-tree ext4 snapshot patch; neither Linux v7.3 nor e2fsprogs v1.47.4 uses it"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_ENCRYPTION_MODE_INVALID",
+   "cases": "not-relevant",
+   "reason": "pre-fscrypt ext4 mode id used only by e2fsprogs crypto_mode.c names; fscrypt rejects it, so no valid inode carries it"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_ENCRYPTION_MODE_AES_256_XTS",
+   "cases": [
+    "EXT4-CRYPT-004",
+    "EXT4-CRYPT-005"
+   ],
+   "reason": "mode id 1, the same value as FSCRYPT_MODE_AES_256_XTS"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_ENCRYPTION_MODE_AES_256_CTS",
+   "cases": [
+    "EXT4-CRYPT-004",
+    "EXT4-CRYPT-005"
+   ],
+   "reason": "mode id 4, the same value as FSCRYPT_MODE_AES_256_CTS"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_ENCRYPTION_MODE_AES_256_GCM",
+   "cases": "not-relevant",
+   "reason": "pre-fscrypt mode id 2, never implemented; fscrypt_valid_enc_modes_v1 rejects it"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_ENCRYPTION_MODE_AES_256_CBC",
+   "cases": "not-relevant",
+   "reason": "pre-fscrypt mode id 3; fscrypt_valid_enc_modes_v1 rejects it"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_AES_256_XTS_KEY_SIZE",
+   "cases": "not-relevant",
+   "reason": "raw key and passphrase sizes used by e4crypt in e2fsprogs; keys and passphrases are never stored in the filesystem"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_AES_256_GCM_KEY_SIZE",
+   "cases": "not-relevant",
+   "reason": "raw key and passphrase sizes used by e4crypt in e2fsprogs; keys and passphrases are never stored in the filesystem"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_AES_256_CBC_KEY_SIZE",
+   "cases": "not-relevant",
+   "reason": "raw key and passphrase sizes used by e4crypt in e2fsprogs; keys and passphrases are never stored in the filesystem"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_AES_256_CTS_KEY_SIZE",
+   "cases": "not-relevant",
+   "reason": "raw key and passphrase sizes used by e4crypt in e2fsprogs; keys and passphrases are never stored in the filesystem"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_MAX_KEY_SIZE",
+   "cases": "not-relevant",
+   "reason": "raw key and passphrase sizes used by e4crypt in e2fsprogs; keys and passphrases are never stored in the filesystem"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_MAX_PASSPHRASE_SIZE",
+   "cases": "not-relevant",
+   "reason": "raw key and passphrase sizes used by e4crypt in e2fsprogs; keys and passphrases are never stored in the filesystem"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_MAX_SALT_SIZE",
+   "cases": "not-relevant",
+   "reason": "raw key and passphrase sizes used by e4crypt in e2fsprogs; keys and passphrases are never stored in the filesystem"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_PBKDF2_ITERATIONS",
+   "cases": "not-relevant",
+   "reason": "raw key and passphrase sizes used by e4crypt in e2fsprogs; keys and passphrases are never stored in the filesystem"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_KEY_DESCRIPTOR_SIZE",
+   "cases": [
+    "EXT4-CRYPT-005"
+   ],
+   "reason": "master_key_descriptor of a v1 context is 8 bytes"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_CRYPTO_BLOCK_SIZE",
+   "cases": [
+    "EXT4-CRYPT-007"
+   ],
+   "reason": "e2fsck pass 2 requires an encrypted name of at least 16 bytes"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT2_MIN_BLOCK_LOG_SIZE",
+   "cases": [
+    "EXT4-BLOCKSIZE-001"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT2_MAX_BLOCK_LOG_SIZE",
+   "cases": [
+    "EXT4-BLOCKSIZE-004"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT2_MAX_CLUSTER_LOG_SIZE",
+   "cases": [
+    "EXT4-BIGALLOC-004"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT2_MIN_DESC_SIZE",
+   "cases": [
+    "EXT4-GROUPS-008"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT2_MIN_DESC_SIZE_64BIT",
+   "cases": [
+    "EXT4-GROUPS-009"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT2_LABEL_LEN",
+   "cases": [
+    "EXT4-SUPER-034"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "JBD2_FC_BLOCK",
+   "cases": "not-relevant",
+   "reason": "defined in e2fsprogs kernel-jbd.h with no user; the kernel has no journal block type 6 (the fast-commit area has no jbd2 block header)"
+  },
+  {
+   "list": "enum-values",
+   "item": "QFMT_VFS_OLD",
+   "cases": [
+    "EXT4-QUOTA-015"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "QFMT_VFS_V0",
+   "cases": [
+    "EXT4-QUOTA-013"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "QFMT_VFS_V1",
+   "cases": [
+    "EXT4-QUOTA-014"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "V2_VERSION_R0",
+   "cases": [
+    "EXT4-QUOTA-013"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "V2_VERSION_R1",
+   "cases": [
+    "EXT4-QUOTA-014",
+    "EXT4-QUOTA-004"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "QT_TREEOFF",
+   "cases": [
+    "EXT4-QUOTA-004"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "QT_BLKSIZE_BITS",
+   "cases": [
+    "EXT4-QUOTA-004"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "QT_BLKSIZE",
+   "cases": [
+    "EXT4-QUOTA-004"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "QT_TREEDEPTH",
+   "cases": [
+    "EXT4-QUOTA-005"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_FC_REASON_XATTR",
+   "cases": "not-relevant",
+   "reason": "in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_FC_REASON_CROSS_RENAME",
+   "cases": "not-relevant",
+   "reason": "in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_FC_REASON_JOURNAL_FLAG_CHANGE",
+   "cases": "not-relevant",
+   "reason": "in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_FC_REASON_NOMEM",
+   "cases": "not-relevant",
+   "reason": "in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_FC_REASON_SWAP_BOOT",
+   "cases": "not-relevant",
+   "reason": "in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_FC_REASON_RESIZE",
+   "cases": "not-relevant",
+   "reason": "in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_FC_REASON_RENAME_DIR",
+   "cases": "not-relevant",
+   "reason": "in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_FC_REASON_FALLOC_RANGE",
+   "cases": "not-relevant",
+   "reason": "in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_FC_REASON_INODE_JOURNAL_DATA",
+   "cases": "not-relevant",
+   "reason": "in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_FC_REASON_ENCRYPTED_FILENAME",
+   "cases": "not-relevant",
+   "reason": "in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_FC_REASON_MIGRATE",
+   "cases": "not-relevant",
+   "reason": "in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_FC_REASON_VERITY",
+   "cases": "not-relevant",
+   "reason": "in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_FC_REASON_MOVE_EXT",
+   "cases": "not-relevant",
+   "reason": "in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023"
+  },
+  {
+   "list": "enum-values",
+   "item": "EXT4_FC_REASON_MAX",
+   "cases": "not-relevant",
+   "reason": "in-memory fast-commit ineligibility reason (counted in fc_ineligible_reason_count, shown by tracepoints); never written to disk, see EXT4-FASTCOMMIT-023"
+  },
+  {
+   "list": "inode-flags",
+   "item": "EXT2_BTREE_FL",
+   "cases": [
+    "EXT4-HTREE-002",
+    "EXT4-HTREE-003"
+   ],
+   "reason": "alias of the INDEX flag bit (0x1000)"
+  },
+  {
+   "list": "inode-flags",
+   "item": "FS_BTREE_FL",
+   "cases": [
+    "EXT4-HTREE-002",
+    "EXT4-HTREE-003"
+   ],
+   "reason": "alias of the INDEX flag bit (0x1000)"
+  },
+  {
+   "list": "ioctls",
+   "item": "FS_IOC_GETFSLABEL",
+   "cases": [
+    "EXT4-SUPER-033",
+    "EXT4-SUPER-034"
+   ],
+   "reason": "reads s_volume_name"
+  },
+  {
+   "list": "ioctls",
+   "item": "FS_IOC_SETFSLABEL",
+   "cases": [
+    "EXT4-SUPER-033",
+    "EXT4-SUPER-034"
+   ],
+   "reason": "writes s_volume_name"
+  },
+  {
+   "list": "ioctls",
+   "item": "EXT4_IOC_GETFSUUID",
+   "cases": [
+    "EXT4-SUPER-036"
+   ],
+   "reason": "reads s_uuid"
+  },
+  {
+   "list": "ioctls",
+   "item": "EXT4_IOC_GET_TUNE_SB_PARAM",
+   "cases": "not-relevant",
+   "reason": "read-only ioctl that returns superblock fields already covered by the EXT4-SUPER cases"
+  },
+  {
+   "list": "limits",
+   "item": "EXT4_MOUNT_MINIX_DF",
+   "cases": "not-relevant",
+   "reason": "mount flag (minixdf/bsddf) only; s_default_mount_opts has no such bit"
+  },
+  {
+   "list": "limits",
+   "item": "EXT4_LABEL_MAX",
+   "cases": [
+    "EXT4-SUPER-034"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "limits",
+   "item": "EXT4_MAX_SUPP_REV",
+   "cases": [
+    "EXT4-SUPER-007"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "limits",
+   "item": "EXT4_FEATURE_RO_COMPAT_EXTRA_ISIZE",
+   "cases": [
+    "EXT4-INODE-012",
+    "EXT4-INODE-013",
+    "EXT4-INODE-014"
+   ],
+   "reason": "feature bit 0x0040, same as in feature-flags"
+  },
+  {
+   "list": "limits",
+   "item": "EXT4_FT_MAX",
+   "cases": [
+    "EXT4-DIR-020"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "file-types",
+   "item": "EXT4_FT_MAX",
+   "cases": [
+    "EXT4-DIR-020"
+   ],
+   "reason": "upper bound of the valid file_type codes; a larger value is the DIR-020 form",
+   "replace": true
+  },
+  {
+   "list": "limits",
+   "item": "EXT4_DEF_LI_MAX_START_DELAY",
+   "cases": "not-relevant",
+   "reason": "lazy-init thread delay in seconds; run-time only"
+  },
+  {
+   "list": "limits",
+   "item": "EXT4_MMP_SEQ_MAX",
+   "cases": [
+    "EXT4-MMP-005"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "limits",
+   "item": "EXT4_MMP_MIN_CHECK_INTERVAL",
+   "cases": [
+    "EXT4-MMP-007"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "limits",
+   "item": "EXT4_MMP_MAX_CHECK_INTERVAL",
+   "cases": [
+    "EXT4-MMP-008"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "limits",
+   "item": "EXT4_MAX_CONTENTION",
+   "cases": "not-relevant",
+   "reason": "mballoc lock-contention threshold; run-time only"
+  },
+  {
+   "list": "limits",
+   "item": "NAMEI_RA_SIZE",
+   "cases": "not-relevant",
+   "reason": "directory read-ahead window in blocks; run-time only"
+  },
+  {
+   "list": "special-inodes",
+   "item": "EXT4_ROOT_INO",
+   "cases": [
+    "EXT4-DIR-017"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "special-inodes",
+   "item": "EXT2_ROOT_INO",
+   "cases": [
+    "EXT4-DIR-017"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "struct-fields",
+   "item": "fscrypt_symlink_data.len",
+   "cases": [
+    "EXT4-CRYPT-023",
+    "EXT4-CRYPT-024",
+    "EXT4-CRYPT-025"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "struct-fields",
+   "item": "fscrypt_symlink_data.encrypted_path",
+   "cases": [
+    "EXT4-CRYPT-023",
+    "EXT4-CRYPT-024",
+    "EXT4-CRYPT-025"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "struct-fields",
+   "item": "v2r0_disk_dqblk.dqb_id",
+   "cases": [
+    "EXT4-QUOTA-013",
+    "EXT4-QUOTA-010"
+   ],
+   "reason": "quota format vfsv0 entry (32-bit limits)"
+  },
+  {
+   "list": "struct-fields",
+   "item": "v2r0_disk_dqblk.dqb_ihardlimit",
+   "cases": [
+    "EXT4-QUOTA-013",
+    "EXT4-QUOTA-010"
+   ],
+   "reason": "quota format vfsv0 entry (32-bit limits)"
+  },
+  {
+   "list": "struct-fields",
+   "item": "v2r0_disk_dqblk.dqb_isoftlimit",
+   "cases": [
+    "EXT4-QUOTA-013",
+    "EXT4-QUOTA-010"
+   ],
+   "reason": "quota format vfsv0 entry (32-bit limits)"
+  },
+  {
+   "list": "struct-fields",
+   "item": "v2r0_disk_dqblk.dqb_curinodes",
+   "cases": [
+    "EXT4-QUOTA-013",
+    "EXT4-QUOTA-010"
+   ],
+   "reason": "quota format vfsv0 entry (32-bit limits)"
+  },
+  {
+   "list": "struct-fields",
+   "item": "v2r0_disk_dqblk.dqb_bhardlimit",
+   "cases": [
+    "EXT4-QUOTA-013",
+    "EXT4-QUOTA-010"
+   ],
+   "reason": "quota format vfsv0 entry (32-bit limits)"
+  },
+  {
+   "list": "struct-fields",
+   "item": "v2r0_disk_dqblk.dqb_bsoftlimit",
+   "cases": [
+    "EXT4-QUOTA-013",
+    "EXT4-QUOTA-010"
+   ],
+   "reason": "quota format vfsv0 entry (32-bit limits)"
+  },
+  {
+   "list": "struct-fields",
+   "item": "v2r0_disk_dqblk.dqb_curspace",
+   "cases": [
+    "EXT4-QUOTA-013",
+    "EXT4-QUOTA-010"
+   ],
+   "reason": "quota format vfsv0 entry (32-bit limits)"
+  },
+  {
+   "list": "struct-fields",
+   "item": "v2r0_disk_dqblk.dqb_btime",
+   "cases": [
+    "EXT4-QUOTA-013",
+    "EXT4-QUOTA-012"
+   ],
+   "reason": "quota format vfsv0 entry"
+  },
+  {
+   "list": "struct-fields",
+   "item": "v2r0_disk_dqblk.dqb_itime",
+   "cases": [
+    "EXT4-QUOTA-013",
+    "EXT4-QUOTA-012"
+   ],
+   "reason": "quota format vfsv0 entry"
+  },
+  {
+   "list": "struct-fields",
+   "item": "dx_root.unused_flags",
+   "cases": [
+    "EXT4-HTREE-025"
+   ],
+   "reason": ""
+  },
+  {
+   "list": "tool-options",
+   "item": "mke2fs:-d",
+   "cases": "not-relevant",
+   "reason": "populates the new filesystem from a directory tree through ordinary create paths; adds no on-disk form"
+  },
+  {
+   "list": "tool-options",
+   "item": "mke2fs:-n",
+   "cases": "not-relevant",
+   "reason": "dry run, writes nothing; no on-disk form of its own"
+  },
+  {
+   "list": "tool-options",
+   "item": "mke2fs:-q",
+   "cases": "not-relevant",
+   "reason": "output verbosity; no on-disk form of its own"
+  },
+  {
+   "list": "tool-options",
+   "item": "mke2fs:-v",
+   "cases": "not-relevant",
+   "reason": "output verbosity; no on-disk form of its own"
+  },
+  {
+   "list": "tool-options",
+   "item": "mke2fs:-D",
+   "cases": "not-relevant",
+   "reason": "direct I/O to the device; no on-disk form of its own"
+  },
+  {
+   "list": "tool-options",
+   "item": "mke2fs:-F",
+   "cases": "not-relevant",
+   "reason": "overrides safety checks; no on-disk form of its own"
+  },
+  {
+   "list": "tool-options",
+   "item": "mke2fs:-K",
+   "cases": "not-relevant",
+   "reason": "deprecated spelling of -E nodiscard; no on-disk form of its own"
+  },
+  {
+   "list": "tool-options",
+   "item": "mke2fs:-R",
+   "cases": "not-relevant",
+   "reason": "deprecated spelling of -E; no on-disk form of its own"
+  },
+  {
+   "list": "tool-options",
+   "item": "mke2fs:-V",
+   "cases": "not-relevant",
+   "reason": "prints the version; no on-disk form of its own"
+  },
+  {
+   "list": "tool-options",
+   "item": "mke2fs:-z",
+   "cases": "not-relevant",
+   "reason": "undo file for the tool run; no on-disk form of its own"
+  },
+  {
+   "list": "tool-options",
+   "item": "mke2fs:-S",
+   "cases": "not-relevant",
+   "reason": "recovery mode that rewrites only the superblock and group descriptors over existing structures; no on-disk form of its own"
+  },
+  {
+   "list": "tool-options",
+   "item": "mke2fs:-E",
+   "cases": "not-relevant",
+   "reason": "switch that introduces the extended options, each of which has its own row; no on-disk form of its own"
+  },
+  {
+   "list": "tool-options",
+   "item": "mke2fs:-s",
+   "cases": "not-relevant",
+   "reason": "the option has been removed: mke2fs exits with an error and asks for -O sparse_super"
+  },
+  {
+   "list": "tool-options",
+   "item": "mke2fs:-E discard",
+   "cases": "not-relevant",
+   "reason": "TRIM at mkfs time, affects the device content only"
+  },
+  {
+   "list": "tool-options",
+   "item": "mke2fs:-E nodiscard",
+   "cases": "not-relevant",
+   "reason": "skips TRIM at mkfs time, affects the device content only"
+  },
+  {
+   "list": "tool-options",
+   "item": "mke2fs:-E android_sparse",
+   "cases": "not-relevant",
+   "reason": "output container (Android sparse image), not a filesystem structure"
+  },
+  {
+   "list": "tool-options",
+   "item": "tune2fs:-s",
+   "cases": [
+    "EXT4-GROUPS-003",
+    "EXT4-GROUPS-004"
+   ],
+   "reason": "deprecated switch for the sparse_super feature"
+  },
+  {
+   "list": "tool-options",
+   "item": "tune2fs:-E",
+   "cases": "not-relevant",
+   "reason": "switch that introduces the extended options, each of which has its own row; no on-disk form of its own"
+  },
+  {
+   "list": "tool-options",
+   "item": "tune2fs:-z",
+   "cases": "not-relevant",
+   "reason": "undo file for the tool run; no on-disk form of its own"
+  },
+  {
+   "list": "tool-options",
+   "item": "tune2fs:-E usr",
+   "cases": [
+    "EXT4-QUOTA-001",
+    "EXT4-QUOTA-002"
+   ],
+   "reason": "-Q usr: enables user quota"
+  },
+  {
+   "list": "tool-options",
+   "item": "tune2fs:-E grp",
+   "cases": [
+    "EXT4-QUOTA-003"
+   ],
+   "reason": "-Q grp: enables group quota"
+  },
+  {
+   "list": "tool-options",
+   "item": "tune2fs:-E ^usr",
+   "cases": [
+    "EXT4-QUOTA-003"
+   ],
+   "reason": "-Q ^usr: disables user quota"
+  },
+  {
+   "list": "tool-options",
+   "item": "tune2fs:-E ^grp",
+   "cases": [
+    "EXT4-QUOTA-002"
+   ],
+   "reason": "-Q ^grp: disables group quota"
+  }
+ ]
+}

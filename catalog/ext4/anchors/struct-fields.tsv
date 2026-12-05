@@ -1,0 +1,381 @@
+item	struct	field	type	comment	source	offset	size
+ext4_super_block.s_inodes_count	ext4_super_block	s_inodes_count	__le32	Inodes count	fs/ext4/ext4.h:1370	0	4
+ext4_super_block.s_blocks_count_lo	ext4_super_block	s_blocks_count_lo	__le32	Blocks count	fs/ext4/ext4.h:1371	4	4
+ext4_super_block.s_r_blocks_count_lo	ext4_super_block	s_r_blocks_count_lo	__le32	Reserved blocks count	fs/ext4/ext4.h:1372	8	4
+ext4_super_block.s_free_blocks_count_lo	ext4_super_block	s_free_blocks_count_lo	__le32	Free blocks count	fs/ext4/ext4.h:1373	12	4
+ext4_super_block.s_free_inodes_count	ext4_super_block	s_free_inodes_count	__le32	Free inodes count	fs/ext4/ext4.h:1374	16	4
+ext4_super_block.s_first_data_block	ext4_super_block	s_first_data_block	__le32	First Data Block	fs/ext4/ext4.h:1375	20	4
+ext4_super_block.s_log_block_size	ext4_super_block	s_log_block_size	__le32	Block size	fs/ext4/ext4.h:1376	24	4
+ext4_super_block.s_log_cluster_size	ext4_super_block	s_log_cluster_size	__le32	Allocation cluster size	fs/ext4/ext4.h:1377	28	4
+ext4_super_block.s_blocks_per_group	ext4_super_block	s_blocks_per_group	__le32	# Blocks per group	fs/ext4/ext4.h:1378	32	4
+ext4_super_block.s_clusters_per_group	ext4_super_block	s_clusters_per_group	__le32	# Clusters per group	fs/ext4/ext4.h:1379	36	4
+ext4_super_block.s_inodes_per_group	ext4_super_block	s_inodes_per_group	__le32	# Inodes per group	fs/ext4/ext4.h:1380	40	4
+ext4_super_block.s_mtime	ext4_super_block	s_mtime	__le32	Mount time	fs/ext4/ext4.h:1381	44	4
+ext4_super_block.s_wtime	ext4_super_block	s_wtime	__le32	Write time	fs/ext4/ext4.h:1382	48	4
+ext4_super_block.s_mnt_count	ext4_super_block	s_mnt_count	__le16	Mount count	fs/ext4/ext4.h:1383	52	2
+ext4_super_block.s_max_mnt_count	ext4_super_block	s_max_mnt_count	__le16	Maximal mount count	fs/ext4/ext4.h:1384	54	2
+ext4_super_block.s_magic	ext4_super_block	s_magic	__le16	Magic signature	fs/ext4/ext4.h:1385	56	2
+ext4_super_block.s_state	ext4_super_block	s_state	__le16	File system state	fs/ext4/ext4.h:1386	58	2
+ext4_super_block.s_errors	ext4_super_block	s_errors	__le16	Behaviour when detecting errors	fs/ext4/ext4.h:1387	60	2
+ext4_super_block.s_minor_rev_level	ext4_super_block	s_minor_rev_level	__le16	minor revision level	fs/ext4/ext4.h:1388	62	2
+ext4_super_block.s_lastcheck	ext4_super_block	s_lastcheck	__le32	time of last check	fs/ext4/ext4.h:1389	64	4
+ext4_super_block.s_checkinterval	ext4_super_block	s_checkinterval	__le32	max. time between checks	fs/ext4/ext4.h:1390	68	4
+ext4_super_block.s_creator_os	ext4_super_block	s_creator_os	__le32	OS	fs/ext4/ext4.h:1391	72	4
+ext4_super_block.s_rev_level	ext4_super_block	s_rev_level	__le32	Revision level	fs/ext4/ext4.h:1392	76	4
+ext4_super_block.s_def_resuid	ext4_super_block	s_def_resuid	__le16	Default uid for reserved blocks	fs/ext4/ext4.h:1393	80	2
+ext4_super_block.s_def_resgid	ext4_super_block	s_def_resgid	__le16	Default gid for reserved blocks	fs/ext4/ext4.h:1394	82	2
+ext4_super_block.s_first_ino	ext4_super_block	s_first_ino	__le32	First non-reserved inode	fs/ext4/ext4.h:1408	84	4
+ext4_super_block.s_inode_size	ext4_super_block	s_inode_size	__le16	size of inode structure	fs/ext4/ext4.h:1409	88	2
+ext4_super_block.s_block_group_nr	ext4_super_block	s_block_group_nr	__le16	block group # of this superblock	fs/ext4/ext4.h:1410	90	2
+ext4_super_block.s_feature_compat	ext4_super_block	s_feature_compat	__le32	compatible feature set	fs/ext4/ext4.h:1411	92	4
+ext4_super_block.s_feature_incompat	ext4_super_block	s_feature_incompat	__le32	incompatible feature set	fs/ext4/ext4.h:1412	96	4
+ext4_super_block.s_feature_ro_compat	ext4_super_block	s_feature_ro_compat	__le32	readonly-compatible feature set	fs/ext4/ext4.h:1413	100	4
+ext4_super_block.s_uuid	ext4_super_block	s_uuid	__u8[16]	128-bit uuid for volume	fs/ext4/ext4.h:1414	104	16
+ext4_super_block.s_volume_name	ext4_super_block	s_volume_name	char[16]	volume name	fs/ext4/ext4.h:1415	120	16
+ext4_super_block.s_last_mounted	ext4_super_block	s_last_mounted	char[64]	directory where last mounted	fs/ext4/ext4.h:1416	136	64
+ext4_super_block.s_algorithm_usage_bitmap	ext4_super_block	s_algorithm_usage_bitmap	__le32	For compression	fs/ext4/ext4.h:1417	200	4
+ext4_super_block.s_prealloc_blocks	ext4_super_block	s_prealloc_blocks	__u8	Nr of blocks to try to preallocate	fs/ext4/ext4.h:1422	204	1
+ext4_super_block.s_prealloc_dir_blocks	ext4_super_block	s_prealloc_dir_blocks	__u8	Nr to preallocate for dirs	fs/ext4/ext4.h:1423	205	1
+ext4_super_block.s_reserved_gdt_blocks	ext4_super_block	s_reserved_gdt_blocks	__le16	Per group desc for online growth	fs/ext4/ext4.h:1424	206	2
+ext4_super_block.s_journal_uuid	ext4_super_block	s_journal_uuid	__u8[16]	uuid of journal superblock	fs/ext4/ext4.h:1428	208	16
+ext4_super_block.s_journal_inum	ext4_super_block	s_journal_inum	__le32	inode number of journal file	fs/ext4/ext4.h:1429	224	4
+ext4_super_block.s_journal_dev	ext4_super_block	s_journal_dev	__le32	device number of journal file	fs/ext4/ext4.h:1430	228	4
+ext4_super_block.s_last_orphan	ext4_super_block	s_last_orphan	__le32	start of list of inodes to delete	fs/ext4/ext4.h:1431	232	4
+ext4_super_block.s_hash_seed	ext4_super_block	s_hash_seed	__le32[4]	HTREE hash seed	fs/ext4/ext4.h:1432	236	16
+ext4_super_block.s_def_hash_version	ext4_super_block	s_def_hash_version	__u8	Default hash version to use	fs/ext4/ext4.h:1433	252	1
+ext4_super_block.s_jnl_backup_type	ext4_super_block	s_jnl_backup_type	__u8	E0*/ __le32 s_journal_inum;  /* inode number of journal file __le32 s_journal_dev;  /* device number of journal file __le32 s_last_orphan;  /* start of list of inodes to delete __le32 s_hash_seed[4];  /* HTREE hash seed __u8 s_def_hash_version; /* Default hash version to use	fs/ext4/ext4.h:1434	253	1
+ext4_super_block.s_desc_size	ext4_super_block	s_desc_size	__le16	size of group descriptor	fs/ext4/ext4.h:1435	254	2
+ext4_super_block.s_default_mount_opts	ext4_super_block	s_default_mount_opts	__le32	__le16  s_desc_size;  /* size of group descriptor	fs/ext4/ext4.h:1436	256	4
+ext4_super_block.s_first_meta_bg	ext4_super_block	s_first_meta_bg	__le32	First metablock block group	fs/ext4/ext4.h:1437	260	4
+ext4_super_block.s_mkfs_time	ext4_super_block	s_mkfs_time	__le32	When the filesystem was created	fs/ext4/ext4.h:1438	264	4
+ext4_super_block.s_jnl_blocks	ext4_super_block	s_jnl_blocks	__le32[17]	Backup of the journal inode	fs/ext4/ext4.h:1439	268	68
+ext4_super_block.s_blocks_count_hi	ext4_super_block	s_blocks_count_hi	__le32	Blocks count	fs/ext4/ext4.h:1441	336	4
+ext4_super_block.s_r_blocks_count_hi	ext4_super_block	s_r_blocks_count_hi	__le32	Reserved blocks count	fs/ext4/ext4.h:1442	340	4
+ext4_super_block.s_free_blocks_count_hi	ext4_super_block	s_free_blocks_count_hi	__le32	Free blocks count	fs/ext4/ext4.h:1443	344	4
+ext4_super_block.s_min_extra_isize	ext4_super_block	s_min_extra_isize	__le16	All inodes have at least # bytes	fs/ext4/ext4.h:1444	348	2
+ext4_super_block.s_want_extra_isize	ext4_super_block	s_want_extra_isize	__le16	New inodes should reserve # bytes	fs/ext4/ext4.h:1445	350	2
+ext4_super_block.s_flags	ext4_super_block	s_flags	__le32	Miscellaneous flags	fs/ext4/ext4.h:1446	352	4
+ext4_super_block.s_raid_stride	ext4_super_block	s_raid_stride	__le16	RAID stride	fs/ext4/ext4.h:1447	356	2
+ext4_super_block.s_mmp_update_interval	ext4_super_block	s_mmp_update_interval	__le16	# seconds to wait in MMP checking	fs/ext4/ext4.h:1448	358	2
+ext4_super_block.s_mmp_block	ext4_super_block	s_mmp_block	__le64	Block for multi-mount protection	fs/ext4/ext4.h:1449	360	8
+ext4_super_block.s_raid_stripe_width	ext4_super_block	s_raid_stripe_width	__le32	blocks on all data disks (N*stride)	fs/ext4/ext4.h:1450	368	4
+ext4_super_block.s_log_groups_per_flex	ext4_super_block	s_log_groups_per_flex	__u8	FLEX_BG group size	fs/ext4/ext4.h:1451	372	1
+ext4_super_block.s_checksum_type	ext4_super_block	s_checksum_type	__u8	metadata checksum algorithm used	fs/ext4/ext4.h:1452	373	1
+ext4_super_block.s_encryption_level	ext4_super_block	s_encryption_level	__u8	versioning level for encryption	fs/ext4/ext4.h:1453	374	1
+ext4_super_block.s_reserved_pad	ext4_super_block	s_reserved_pad	__u8	Padding to next 32bits	fs/ext4/ext4.h:1454	375	1
+ext4_super_block.s_kbytes_written	ext4_super_block	s_kbytes_written	__le64	nr of lifetime kilobytes written	fs/ext4/ext4.h:1455	376	8
+ext4_super_block.s_snapshot_inum	ext4_super_block	s_snapshot_inum	__le32	Inode number of active snapshot	fs/ext4/ext4.h:1456	384	4
+ext4_super_block.s_snapshot_id	ext4_super_block	s_snapshot_id	__le32	sequential ID of active snapshot	fs/ext4/ext4.h:1457	388	4
+ext4_super_block.s_snapshot_r_blocks_count	ext4_super_block	s_snapshot_r_blocks_count	__le64	reserved blocks for active	fs/ext4/ext4.h:1458	392	8
+ext4_super_block.s_snapshot_list	ext4_super_block	s_snapshot_list	__le32	inode number of the head of the	fs/ext4/ext4.h:1460	400	4
+ext4_super_block.s_error_count	ext4_super_block	s_error_count	__le32	number of fs errors	fs/ext4/ext4.h:1463	404	4
+ext4_super_block.s_first_error_time	ext4_super_block	s_first_error_time	__le32	first time an error happened	fs/ext4/ext4.h:1464	408	4
+ext4_super_block.s_first_error_ino	ext4_super_block	s_first_error_ino	__le32	inode involved in first error	fs/ext4/ext4.h:1465	412	4
+ext4_super_block.s_first_error_block	ext4_super_block	s_first_error_block	__le64	block involved of first error	fs/ext4/ext4.h:1466	416	8
+ext4_super_block.s_first_error_func	ext4_super_block	s_first_error_func	__u8[32]	function where the error happened	fs/ext4/ext4.h:1467	424	32
+ext4_super_block.s_first_error_line	ext4_super_block	s_first_error_line	__le32	line number where error happened	fs/ext4/ext4.h:1468	456	4
+ext4_super_block.s_last_error_time	ext4_super_block	s_last_error_time	__le32	most recent time of an error	fs/ext4/ext4.h:1469	460	4
+ext4_super_block.s_last_error_ino	ext4_super_block	s_last_error_ino	__le32	inode involved in last error	fs/ext4/ext4.h:1470	464	4
+ext4_super_block.s_last_error_line	ext4_super_block	s_last_error_line	__le32	line number where error happened	fs/ext4/ext4.h:1471	468	4
+ext4_super_block.s_last_error_block	ext4_super_block	s_last_error_block	__le64	block involved of last error	fs/ext4/ext4.h:1472	472	8
+ext4_super_block.s_last_error_func	ext4_super_block	s_last_error_func	__u8[32]	function where the error happened	fs/ext4/ext4.h:1473	480	32
+ext4_super_block.s_mount_opts	ext4_super_block	s_mount_opts	__u8[64]		fs/ext4/ext4.h:1475	512	64
+ext4_super_block.s_usr_quota_inum	ext4_super_block	s_usr_quota_inum	__le32	inode for tracking user quota	fs/ext4/ext4.h:1476	576	4
+ext4_super_block.s_grp_quota_inum	ext4_super_block	s_grp_quota_inum	__le32	inode for tracking group quota	fs/ext4/ext4.h:1477	580	4
+ext4_super_block.s_overhead_clusters	ext4_super_block	s_overhead_clusters	__le32	overhead blocks/clusters in fs	fs/ext4/ext4.h:1478	584	4
+ext4_super_block.s_backup_bgs	ext4_super_block	s_backup_bgs	__le32[2]	groups with sparse_super2 SBs	fs/ext4/ext4.h:1479	588	8
+ext4_super_block.s_encrypt_algos	ext4_super_block	s_encrypt_algos	__u8[4]	Encryption algorithms in use	fs/ext4/ext4.h:1480	596	4
+ext4_super_block.s_encrypt_pw_salt	ext4_super_block	s_encrypt_pw_salt	__u8[16]	Salt used for string2key algorithm	fs/ext4/ext4.h:1481	600	16
+ext4_super_block.s_lpf_ino	ext4_super_block	s_lpf_ino	__le32	Location of the lost+found inode	fs/ext4/ext4.h:1482	616	4
+ext4_super_block.s_prj_quota_inum	ext4_super_block	s_prj_quota_inum	__le32	inode for tracking project quota	fs/ext4/ext4.h:1483	620	4
+ext4_super_block.s_checksum_seed	ext4_super_block	s_checksum_seed	__le32	crc32c(uuid) if csum_seed set	fs/ext4/ext4.h:1484	624	4
+ext4_super_block.s_wtime_hi	ext4_super_block	s_wtime_hi	__u8	__le32 s_usr_quota_inum; /* inode for tracking user quota __le32 s_grp_quota_inum; /* inode for tracking group quota __le32 s_overhead_clusters; /* overhead blocks/clusters in fs __le32 s_backup_bgs[2]; /* groups with sparse_super2 SBs __u8 s_encrypt_algos[4]; /* Encryption algorithms in use __u8 s_encrypt_pw_salt[16]; /* Salt used for string2key algorithm __le32 s_lpf_ino;  /* Location of the lost+found inode __le32 s_prj_quota_inum; /* inode for tracking project quota __le32 s_checksum_seed; /* crc32c(uuid) if csum_seed set	fs/ext4/ext4.h:1485	628	1
+ext4_super_block.s_mtime_hi	ext4_super_block	s_mtime_hi	__u8		fs/ext4/ext4.h:1486	629	1
+ext4_super_block.s_mkfs_time_hi	ext4_super_block	s_mkfs_time_hi	__u8		fs/ext4/ext4.h:1487	630	1
+ext4_super_block.s_lastcheck_hi	ext4_super_block	s_lastcheck_hi	__u8		fs/ext4/ext4.h:1488	631	1
+ext4_super_block.s_first_error_time_hi	ext4_super_block	s_first_error_time_hi	__u8		fs/ext4/ext4.h:1489	632	1
+ext4_super_block.s_last_error_time_hi	ext4_super_block	s_last_error_time_hi	__u8		fs/ext4/ext4.h:1490	633	1
+ext4_super_block.s_first_error_errcode	ext4_super_block	s_first_error_errcode	__u8		fs/ext4/ext4.h:1491	634	1
+ext4_super_block.s_last_error_errcode	ext4_super_block	s_last_error_errcode	__u8		fs/ext4/ext4.h:1492	635	1
+ext4_super_block.s_encoding	ext4_super_block	s_encoding	__le16	Filename charset encoding	fs/ext4/ext4.h:1493	636	2
+ext4_super_block.s_encoding_flags	ext4_super_block	s_encoding_flags	__le16	Filename charset encoding flags	fs/ext4/ext4.h:1494	638	2
+ext4_super_block.s_orphan_file_inum	ext4_super_block	s_orphan_file_inum	__le32	Inode for tracking orphan inodes	fs/ext4/ext4.h:1495	640	4
+ext4_super_block.s_def_resuid_hi	ext4_super_block	s_def_resuid_hi	__le16	__le16  s_encoding;  /* Filename charset encoding __le16  s_encoding_flags; /* Filename charset encoding flags __le32  s_orphan_file_inum; /* Inode for tracking orphan inodes	fs/ext4/ext4.h:1496	644	2
+ext4_super_block.s_def_resgid_hi	ext4_super_block	s_def_resgid_hi	__le16		fs/ext4/ext4.h:1497	646	2
+ext4_super_block.s_reserved	ext4_super_block	s_reserved	__le32[93]	Padding to the end of the block	fs/ext4/ext4.h:1498	648	372
+ext4_super_block.s_checksum	ext4_super_block	s_checksum	__le32	crc32c(superblock)	fs/ext4/ext4.h:1499	1020	4
+ext4_group_desc.bg_block_bitmap_lo	ext4_group_desc	bg_block_bitmap_lo	__le32	Blocks bitmap block	fs/ext4/ext4.h:404	0	4
+ext4_group_desc.bg_inode_bitmap_lo	ext4_group_desc	bg_inode_bitmap_lo	__le32	Inodes bitmap block	fs/ext4/ext4.h:405	4	4
+ext4_group_desc.bg_inode_table_lo	ext4_group_desc	bg_inode_table_lo	__le32	Inodes table block	fs/ext4/ext4.h:406	8	4
+ext4_group_desc.bg_free_blocks_count_lo	ext4_group_desc	bg_free_blocks_count_lo	__le16	Free blocks count	fs/ext4/ext4.h:407	12	2
+ext4_group_desc.bg_free_inodes_count_lo	ext4_group_desc	bg_free_inodes_count_lo	__le16	Free inodes count	fs/ext4/ext4.h:408	14	2
+ext4_group_desc.bg_used_dirs_count_lo	ext4_group_desc	bg_used_dirs_count_lo	__le16	Directories count	fs/ext4/ext4.h:409	16	2
+ext4_group_desc.bg_flags	ext4_group_desc	bg_flags	__le16	EXT4_BG_flags (INODE_UNINIT, etc)	fs/ext4/ext4.h:410	18	2
+ext4_group_desc.bg_exclude_bitmap_lo	ext4_group_desc	bg_exclude_bitmap_lo	__le32	Exclude bitmap for snapshots	fs/ext4/ext4.h:411	20	4
+ext4_group_desc.bg_block_bitmap_csum_lo	ext4_group_desc	bg_block_bitmap_csum_lo	__le16	crc32c(s_uuid+grp_num+bbitmap) LE	fs/ext4/ext4.h:412	24	2
+ext4_group_desc.bg_inode_bitmap_csum_lo	ext4_group_desc	bg_inode_bitmap_csum_lo	__le16	crc32c(s_uuid+grp_num+ibitmap) LE	fs/ext4/ext4.h:413	26	2
+ext4_group_desc.bg_itable_unused_lo	ext4_group_desc	bg_itable_unused_lo	__le16	Unused inodes count	fs/ext4/ext4.h:414	28	2
+ext4_group_desc.bg_checksum	ext4_group_desc	bg_checksum	__le16	crc16(sb_uuid+group+desc)	fs/ext4/ext4.h:415	30	2
+ext4_group_desc.bg_block_bitmap_hi	ext4_group_desc	bg_block_bitmap_hi	__le32	Blocks bitmap block MSB	fs/ext4/ext4.h:416	32	4
+ext4_group_desc.bg_inode_bitmap_hi	ext4_group_desc	bg_inode_bitmap_hi	__le32	Inodes bitmap block MSB	fs/ext4/ext4.h:417	36	4
+ext4_group_desc.bg_inode_table_hi	ext4_group_desc	bg_inode_table_hi	__le32	Inodes table block MSB	fs/ext4/ext4.h:418	40	4
+ext4_group_desc.bg_free_blocks_count_hi	ext4_group_desc	bg_free_blocks_count_hi	__le16	Free blocks count MSB	fs/ext4/ext4.h:419	44	2
+ext4_group_desc.bg_free_inodes_count_hi	ext4_group_desc	bg_free_inodes_count_hi	__le16	Free inodes count MSB	fs/ext4/ext4.h:420	46	2
+ext4_group_desc.bg_used_dirs_count_hi	ext4_group_desc	bg_used_dirs_count_hi	__le16	Directories count MSB	fs/ext4/ext4.h:421	48	2
+ext4_group_desc.bg_itable_unused_hi	ext4_group_desc	bg_itable_unused_hi	__le16	Unused inodes count MSB	fs/ext4/ext4.h:422	50	2
+ext4_group_desc.bg_exclude_bitmap_hi	ext4_group_desc	bg_exclude_bitmap_hi	__le32	Exclude bitmap block MSB	fs/ext4/ext4.h:423	52	4
+ext4_group_desc.bg_block_bitmap_csum_hi	ext4_group_desc	bg_block_bitmap_csum_hi	__le16	crc32c(s_uuid+grp_num+bbitmap) BE	fs/ext4/ext4.h:424	56	2
+ext4_group_desc.bg_inode_bitmap_csum_hi	ext4_group_desc	bg_inode_bitmap_csum_hi	__le16	crc32c(s_uuid+grp_num+ibitmap) BE	fs/ext4/ext4.h:425	58	2
+ext4_group_desc.bg_reserved	ext4_group_desc	bg_reserved	__u32	__le32 bg_block_bitmap_lo; /* Blocks bitmap block __le32 bg_inode_bitmap_lo; /* Inodes bitmap block __le32 bg_inode_table_lo; /* Inodes table block __le16 bg_free_blocks_count_lo;/* Free blocks count __le16 bg_free_inodes_count_lo;/* Free inodes count __le16 bg_used_dirs_count_lo; /* Directories count __le16 bg_flags;  /* EXT4_BG_flags (INODE_UNINIT, etc) __le32  bg_exclude_bitmap_lo;   /* Exclude bitmap for snapshots __le16  bg_block_bitmap_csum_lo;/* crc32c(s_uuid+grp_num+bbitmap) LE __le16  bg_inode_bitmap_csum_lo;/* crc32c(s_uuid+grp_num+ibitmap) LE __le16  bg_itable_unused_lo; /* Unused inodes count __le16  bg_checksum;  /* crc16(sb_uuid+group+desc) __le32 bg_block_bitmap_hi; /* Blocks bitmap block MSB __le32 bg_inode_bitmap_hi; /* Inodes bitmap block MSB __le32 bg_inode_table_hi; /* Inodes table block MSB __le16 bg_free_blocks_count_hi;/* Free blocks count MSB __le16 bg_free_inodes_count_hi;/* Free inodes count MSB __le16 bg_used_dirs_count_hi; /* Directories count MSB __le16  bg_itable_unused_hi;    /* Unused inodes count MSB __le32  bg_exclude_bitmap_hi;   /* Exclude bitmap block MSB __le16  bg_block_bitmap_csum_hi;/* crc32c(s_uuid+grp_num+bbitmap) BE __le16  bg_inode_bitmap_csum_hi;/* crc32c(s_uuid+grp_num+ibitmap) BE	fs/ext4/ext4.h:426	60	4
+ext4_inode.i_mode	ext4_inode	i_mode	__le16	File mode	fs/ext4/ext4.h:795	0	2
+ext4_inode.i_uid	ext4_inode	i_uid	__le16	Low 16 bits of Owner Uid	fs/ext4/ext4.h:796	2	2
+ext4_inode.i_size_lo	ext4_inode	i_size_lo	__le32	Size in bytes	fs/ext4/ext4.h:797	4	4
+ext4_inode.i_atime	ext4_inode	i_atime	__le32	Access time	fs/ext4/ext4.h:798	8	4
+ext4_inode.i_ctime	ext4_inode	i_ctime	__le32	Inode Change time	fs/ext4/ext4.h:799	12	4
+ext4_inode.i_mtime	ext4_inode	i_mtime	__le32	Modification time	fs/ext4/ext4.h:800	16	4
+ext4_inode.i_dtime	ext4_inode	i_dtime	__le32	Deletion Time	fs/ext4/ext4.h:801	20	4
+ext4_inode.i_gid	ext4_inode	i_gid	__le16	Low 16 bits of Group Id	fs/ext4/ext4.h:802	24	2
+ext4_inode.i_links_count	ext4_inode	i_links_count	__le16	Links count	fs/ext4/ext4.h:803	26	2
+ext4_inode.i_blocks_lo	ext4_inode	i_blocks_lo	__le32	Blocks count	fs/ext4/ext4.h:804	28	4
+ext4_inode.i_flags	ext4_inode	i_flags	__le32	File flags	fs/ext4/ext4.h:805	32	4
+ext4_inode.osd1.linux1.l_i_version	ext4_inode	osd1.linux1.l_i_version	__le32		fs/ext4/ext4.h:808	36	4
+ext4_inode.osd1.hurd1.h_i_translator	ext4_inode	osd1.hurd1.h_i_translator	__u32		fs/ext4/ext4.h:811	36	4
+ext4_inode.osd1.masix1.m_i_reserved1	ext4_inode	osd1.masix1.m_i_reserved1	__u32		fs/ext4/ext4.h:814	36	4
+ext4_inode.i_block	ext4_inode	i_block	__le32[15]	Pointers to blocks	fs/ext4/ext4.h:817	40	60
+ext4_inode.i_generation	ext4_inode	i_generation	__le32	File version (for NFS)	fs/ext4/ext4.h:818	100	4
+ext4_inode.i_file_acl_lo	ext4_inode	i_file_acl_lo	__le32	File ACL	fs/ext4/ext4.h:819	104	4
+ext4_inode.i_size_high	ext4_inode	i_size_high	__le32	} osd1;    /* OS dependent 1 __le32 i_block[EXT4_N_BLOCKS];/* Pointers to blocks __le32 i_generation; /* File version (for NFS) __le32 i_file_acl_lo; /* File ACL	fs/ext4/ext4.h:820	108	4
+ext4_inode.i_obso_faddr	ext4_inode	i_obso_faddr	__le32	Obsoleted fragment address	fs/ext4/ext4.h:821	112	4
+ext4_inode.osd2.linux2.l_i_blocks_high	ext4_inode	osd2.linux2.l_i_blocks_high	__le16	were l_i_reserved1	fs/ext4/ext4.h:824	116	2
+ext4_inode.osd2.linux2.l_i_file_acl_high	ext4_inode	osd2.linux2.l_i_file_acl_high	__le16	__le16 l_i_blocks_high; /* were l_i_reserved1	fs/ext4/ext4.h:825	118	2
+ext4_inode.osd2.linux2.l_i_uid_high	ext4_inode	osd2.linux2.l_i_uid_high	__le16	these 2 fields	fs/ext4/ext4.h:826	120	2
+ext4_inode.osd2.linux2.l_i_gid_high	ext4_inode	osd2.linux2.l_i_gid_high	__le16	were reserved2[0]	fs/ext4/ext4.h:827	122	2
+ext4_inode.osd2.linux2.l_i_checksum_lo	ext4_inode	osd2.linux2.l_i_checksum_lo	__le16	crc32c(uuid+inum+inode) LE	fs/ext4/ext4.h:828	124	2
+ext4_inode.osd2.linux2.l_i_reserved	ext4_inode	osd2.linux2.l_i_reserved	__le16	__le16 l_i_uid_high; /* these 2 fields __le16 l_i_gid_high; /* were reserved2[0] __le16 l_i_checksum_lo;/* crc32c(uuid+inum+inode) LE	fs/ext4/ext4.h:829	126	2
+ext4_inode.osd2.hurd2.h_i_reserved1	ext4_inode	osd2.hurd2.h_i_reserved1	__le16	Obsoleted fragment number/size which are removed in ext4	fs/ext4/ext4.h:832	116	2
+ext4_inode.osd2.hurd2.h_i_mode_high	ext4_inode	osd2.hurd2.h_i_mode_high	__u16	__le16 h_i_reserved1; /* Obsoleted fragment number/size which are removed in ext4	fs/ext4/ext4.h:833	118	2
+ext4_inode.osd2.hurd2.h_i_uid_high	ext4_inode	osd2.hurd2.h_i_uid_high	__u16		fs/ext4/ext4.h:834	120	2
+ext4_inode.osd2.hurd2.h_i_gid_high	ext4_inode	osd2.hurd2.h_i_gid_high	__u16		fs/ext4/ext4.h:835	122	2
+ext4_inode.osd2.hurd2.h_i_author	ext4_inode	osd2.hurd2.h_i_author	__u32		fs/ext4/ext4.h:836	124	4
+ext4_inode.osd2.masix2.h_i_reserved1	ext4_inode	osd2.masix2.h_i_reserved1	__le16	Obsoleted fragment number/size which are removed in ext4	fs/ext4/ext4.h:839	116	2
+ext4_inode.osd2.masix2.m_i_file_acl_high	ext4_inode	osd2.masix2.m_i_file_acl_high	__le16	__le16 h_i_reserved1; /* Obsoleted fragment number/size which are removed in ext4	fs/ext4/ext4.h:840	118	2
+ext4_inode.osd2.masix2.m_i_reserved2	ext4_inode	osd2.masix2.m_i_reserved2	__u32[2]		fs/ext4/ext4.h:841	120	8
+ext4_inode.i_extra_isize	ext4_inode	i_extra_isize	__le16	} osd2;    /* OS dependent 2	fs/ext4/ext4.h:844	128	2
+ext4_inode.i_checksum_hi	ext4_inode	i_checksum_hi	__le16	crc32c(uuid+inum+inode) BE	fs/ext4/ext4.h:845	130	2
+ext4_inode.i_ctime_extra	ext4_inode	i_ctime_extra	__le32	extra Change time      (nsec << 2 | epoch)	fs/ext4/ext4.h:846	132	4
+ext4_inode.i_mtime_extra	ext4_inode	i_mtime_extra	__le32	extra Modification time(nsec << 2 | epoch)	fs/ext4/ext4.h:847	136	4
+ext4_inode.i_atime_extra	ext4_inode	i_atime_extra	__le32	extra Access time      (nsec << 2 | epoch)	fs/ext4/ext4.h:848	140	4
+ext4_inode.i_crtime	ext4_inode	i_crtime	__le32	File Creation time	fs/ext4/ext4.h:849	144	4
+ext4_inode.i_crtime_extra	ext4_inode	i_crtime_extra	__le32	extra FileCreationtime (nsec << 2 | epoch)	fs/ext4/ext4.h:850	148	4
+ext4_inode.i_version_hi	ext4_inode	i_version_hi	__le32	high 32 bits for 64-bit version	fs/ext4/ext4.h:851	152	4
+ext4_inode.i_projid	ext4_inode	i_projid	__le32	Project ID	fs/ext4/ext4.h:852	156	4
+ext4_dir_entry.inode	ext4_dir_entry	inode	__le32	Inode number	fs/ext4/ext4.h:2505	0	4
+ext4_dir_entry.rec_len	ext4_dir_entry	rec_len	__le16	Directory entry length	fs/ext4/ext4.h:2506	4	2
+ext4_dir_entry.name_len	ext4_dir_entry	name_len	__le16	Name length	fs/ext4/ext4.h:2507	6	2
+ext4_dir_entry.name	ext4_dir_entry	name	char[255]	File name	fs/ext4/ext4.h:2508	8	255
+ext4_dir_entry_2.inode	ext4_dir_entry_2	inode	__le32	Inode number	fs/ext4/ext4.h:2529	0	4
+ext4_dir_entry_2.rec_len	ext4_dir_entry_2	rec_len	__le16	Directory entry length	fs/ext4/ext4.h:2530	4	2
+ext4_dir_entry_2.name_len	ext4_dir_entry_2	name_len	__u8	Name length	fs/ext4/ext4.h:2531	6	1
+ext4_dir_entry_2.file_type	ext4_dir_entry_2	file_type	__u8	See file type macros EXT4_FT_* below	fs/ext4/ext4.h:2532	7	1
+ext4_dir_entry_2.name	ext4_dir_entry_2	name	char[255]	File name	fs/ext4/ext4.h:2533	8	255
+ext4_dir_entry_hash.hash	ext4_dir_entry_hash	hash	__le32		fs/ext4/ext4.h:2518	0	4
+ext4_dir_entry_hash.minor_hash	ext4_dir_entry_hash	minor_hash	__le32		fs/ext4/ext4.h:2519	4	4
+ext4_dir_entry_tail.det_reserved_zero1	ext4_dir_entry_tail	det_reserved_zero1	__le32	Pretend to be unused	fs/ext4/ext4.h:2557	0	4
+ext4_dir_entry_tail.det_rec_len	ext4_dir_entry_tail	det_rec_len	__le16	__le32 det_reserved_zero1; /* Pretend to be unused	fs/ext4/ext4.h:2558	4	2
+ext4_dir_entry_tail.det_reserved_zero2	ext4_dir_entry_tail	det_reserved_zero2	__u8	Zero name length	fs/ext4/ext4.h:2559	6	1
+ext4_dir_entry_tail.det_reserved_ft	ext4_dir_entry_tail	det_reserved_ft	__u8	0xDE, fake file type	fs/ext4/ext4.h:2560	7	1
+ext4_dir_entry_tail.det_checksum	ext4_dir_entry_tail	det_checksum	__le32	crc32c(uuid+inum+dirblock)	fs/ext4/ext4.h:2561	8	4
+mmp_struct.mmp_magic	mmp_struct	mmp_magic	__le32	Magic number for MMP	fs/ext4/ext4.h:2811	0	4
+mmp_struct.mmp_seq	mmp_struct	mmp_seq	__le32	Sequence no. updated periodically	fs/ext4/ext4.h:2812	4	4
+mmp_struct.mmp_time	mmp_struct	mmp_time	__le64	Time last updated	fs/ext4/ext4.h:2818	8	8
+mmp_struct.mmp_nodename	mmp_struct	mmp_nodename	char[64]	Node which last updated MMP block	fs/ext4/ext4.h:2819	16	64
+mmp_struct.mmp_bdevname	mmp_struct	mmp_bdevname	char[32]	Bdev which last updated MMP block	fs/ext4/ext4.h:2820	80	32
+mmp_struct.mmp_check_interval	mmp_struct	mmp_check_interval	__le16	mmp_check_interval is used to verify if the MMP block has been updated on the block device. The value is updated based on the maximum time to write the MMP block during an update cycle.	fs/ext4/ext4.h:2827	112	2
+mmp_struct.mmp_pad1	mmp_struct	mmp_pad1	__le16		fs/ext4/ext4.h:2829	114	2
+mmp_struct.mmp_pad2	mmp_struct	mmp_pad2	__le32[226]		fs/ext4/ext4.h:2830	116	904
+mmp_struct.mmp_checksum	mmp_struct	mmp_checksum	__le32	crc32c(uuid+mmp_block)	fs/ext4/ext4.h:2831	1020	4
+ext4_orphan_block_tail.ob_magic	ext4_orphan_block_tail	ob_magic	__le32		fs/ext4/ext4.h:1534	0	4
+ext4_orphan_block_tail.ob_checksum	ext4_orphan_block_tail	ob_checksum	__le32		fs/ext4/ext4.h:1535	4	4
+ext4_extent_header.eh_magic	ext4_extent_header	eh_magic	__le16	probably will support different formats	fs/ext4/ext4_extents.h:79	0	2
+ext4_extent_header.eh_entries	ext4_extent_header	eh_entries	__le16	number of valid entries	fs/ext4/ext4_extents.h:80	2	2
+ext4_extent_header.eh_max	ext4_extent_header	eh_max	__le16	capacity of store in entries	fs/ext4/ext4_extents.h:81	4	2
+ext4_extent_header.eh_depth	ext4_extent_header	eh_depth	__le16	has tree real underlying blocks?	fs/ext4/ext4_extents.h:82	6	2
+ext4_extent_header.eh_generation	ext4_extent_header	eh_generation	__le32	generation of the tree	fs/ext4/ext4_extents.h:83	8	4
+ext4_extent.ee_block	ext4_extent	ee_block	__le32	first logical block extent covers	fs/ext4/ext4_extents.h:57	0	4
+ext4_extent.ee_len	ext4_extent	ee_len	__le16	number of blocks covered by extent	fs/ext4/ext4_extents.h:58	4	2
+ext4_extent.ee_start_hi	ext4_extent	ee_start_hi	__le16	high 16 bits of physical block	fs/ext4/ext4_extents.h:59	6	2
+ext4_extent.ee_start_lo	ext4_extent	ee_start_lo	__le32	low 32 bits of physical block	fs/ext4/ext4_extents.h:60	8	4
+ext4_extent_idx.ei_block	ext4_extent_idx	ei_block	__le32	index covers logical blocks from 'block'	fs/ext4/ext4_extents.h:68	0	4
+ext4_extent_idx.ei_leaf_lo	ext4_extent_idx	ei_leaf_lo	__le32	pointer to the physical block of the next *	fs/ext4/ext4_extents.h:69	4	4
+ext4_extent_idx.ei_leaf_hi	ext4_extent_idx	ei_leaf_hi	__le16	high 16 bits of physical block	fs/ext4/ext4_extents.h:71	8	2
+ext4_extent_idx.ei_unused	ext4_extent_idx	ei_unused	__u16	level. leaf or next index could be there __le16 ei_leaf_hi; /* high 16 bits of physical block	fs/ext4/ext4_extents.h:72	10	2
+ext4_extent_tail.et_checksum	ext4_extent_tail	et_checksum	__le32	crc32c(uuid+inum+extent_block)	fs/ext4/ext4_extents.h:49	0	4
+ext4_xattr_header.h_magic	ext4_xattr_header	h_magic	__le32	magic number for identification	fs/ext4/xattr.h:31	0	4
+ext4_xattr_header.h_refcount	ext4_xattr_header	h_refcount	__le32	reference count	fs/ext4/xattr.h:32	4	4
+ext4_xattr_header.h_blocks	ext4_xattr_header	h_blocks	__le32	number of disk blocks used	fs/ext4/xattr.h:33	8	4
+ext4_xattr_header.h_hash	ext4_xattr_header	h_hash	__le32	hash value of all attributes	fs/ext4/xattr.h:34	12	4
+ext4_xattr_header.h_checksum	ext4_xattr_header	h_checksum	__le32	crc32c(uuid+blknum+xattrblock)	fs/ext4/xattr.h:35	16	4
+ext4_xattr_header.h_reserved	ext4_xattr_header	h_reserved	__u32[3]	zero right now	fs/ext4/xattr.h:36	20	12
+ext4_xattr_ibody_header.h_magic	ext4_xattr_ibody_header	h_magic	__le32	magic number for identification	fs/ext4/xattr.h:40	0	4
+ext4_xattr_entry.e_name_len	ext4_xattr_entry	e_name_len	__u8	length of name	fs/ext4/xattr.h:44	0	1
+ext4_xattr_entry.e_name_index	ext4_xattr_entry	e_name_index	__u8	attribute name index	fs/ext4/xattr.h:45	1	1
+ext4_xattr_entry.e_value_offs	ext4_xattr_entry	e_value_offs	__le16	offset in disk block of value	fs/ext4/xattr.h:46	2	2
+ext4_xattr_entry.e_value_inum	ext4_xattr_entry	e_value_inum	__le32	inode in which the value is stored	fs/ext4/xattr.h:47	4	4
+ext4_xattr_entry.e_value_size	ext4_xattr_entry	e_value_size	__le32	size of attribute value	fs/ext4/xattr.h:48	8	4
+ext4_xattr_entry.e_hash	ext4_xattr_entry	e_hash	__le32	hash value of name and value	fs/ext4/xattr.h:49	12	4
+ext4_xattr_entry.e_name	ext4_xattr_entry	e_name	char[]	attribute name	fs/ext4/xattr.h:50	16	0
+fake_dirent.inode	fake_dirent	inode	__le32		fs/ext4/namei.c:223	0	4
+fake_dirent.rec_len	fake_dirent	rec_len	__le16		fs/ext4/namei.c:224	4	2
+fake_dirent.name_len	fake_dirent	name_len	u8		fs/ext4/namei.c:225	6	1
+fake_dirent.file_type	fake_dirent	file_type	u8		fs/ext4/namei.c:226	7	1
+dx_countlimit.limit	dx_countlimit	limit	__le16		fs/ext4/namei.c:231	0	2
+dx_countlimit.count	dx_countlimit	count	__le16		fs/ext4/namei.c:232	2	2
+dx_entry.hash	dx_entry	hash	__le32		fs/ext4/namei.c:237	0	4
+dx_entry.block	dx_entry	block	__le32		fs/ext4/namei.c:238	4	4
+dx_root.dot	dx_root	dot	struct fake_dirent		fs/ext4/namei.c:249	0	8
+dx_root.dot_name	dx_root	dot_name	char[4]		fs/ext4/namei.c:250	8	4
+dx_root.dotdot	dx_root	dotdot	struct fake_dirent		fs/ext4/namei.c:251	12	8
+dx_root.dotdot_name	dx_root	dotdot_name	char[4]		fs/ext4/namei.c:252	20	4
+dx_root.info.reserved_zero	dx_root	info.reserved_zero	__le32		fs/ext4/namei.c:255	24	4
+dx_root.info.hash_version	dx_root	info.hash_version	u8		fs/ext4/namei.c:256	28	1
+dx_root.info.info_length	dx_root	info.info_length	u8		fs/ext4/namei.c:257	29	1
+dx_root.info.indirect_levels	dx_root	info.indirect_levels	u8	u8 info_length; /* 8	fs/ext4/namei.c:258	30	1
+dx_root.info.unused_flags	dx_root	info.unused_flags	u8		fs/ext4/namei.c:259	31	1
+dx_root.entries	dx_root	entries	struct dx_entry[]		fs/ext4/namei.c:262	32	0
+dx_node.fake	dx_node	fake	struct fake_dirent		fs/ext4/namei.c:267	0	8
+dx_node.entries	dx_node	entries	struct dx_entry[]		fs/ext4/namei.c:268	8	0
+dx_tail.dt_reserved	dx_tail	dt_reserved	u32		fs/ext4/namei.c:290	0	4
+dx_tail.dt_checksum	dx_tail	dt_checksum	__le32	crc32c(uuid+inum+dirblock)	fs/ext4/namei.c:291	4	4
+ext4_acl_entry.e_tag	ext4_acl_entry	e_tag	__le16		fs/ext4/acl.h:13	0	2
+ext4_acl_entry.e_perm	ext4_acl_entry	e_perm	__le16		fs/ext4/acl.h:14	2	2
+ext4_acl_entry.e_id	ext4_acl_entry	e_id	__le32		fs/ext4/acl.h:15	4	4
+ext4_acl_entry_short.e_tag	ext4_acl_entry_short	e_tag	__le16		fs/ext4/acl.h:19	0	2
+ext4_acl_entry_short.e_perm	ext4_acl_entry_short	e_perm	__le16		fs/ext4/acl.h:20	2	2
+ext4_acl_header.a_version	ext4_acl_header	a_version	__le32		fs/ext4/acl.h:24	0	4
+ext4_fc_tl.fc_tag	ext4_fc_tl	fc_tag	__le16		fs/ext4/fast_commit.h:28	0	2
+ext4_fc_tl.fc_len	ext4_fc_tl	fc_len	__le16		fs/ext4/fast_commit.h:29	2	2
+ext4_fc_head.fc_features	ext4_fc_head	fc_features	__le32		fs/ext4/fast_commit.h:34	0	4
+ext4_fc_head.fc_tid	ext4_fc_head	fc_tid	__le32		fs/ext4/fast_commit.h:35	4	4
+ext4_fc_add_range.fc_ino	ext4_fc_add_range	fc_ino	__le32		fs/ext4/fast_commit.h:40	0	4
+ext4_fc_add_range.fc_ex	ext4_fc_add_range	fc_ex	__u8[12]		fs/ext4/fast_commit.h:41	4	12
+ext4_fc_del_range.fc_ino	ext4_fc_del_range	fc_ino	__le32		fs/ext4/fast_commit.h:46	0	4
+ext4_fc_del_range.fc_lblk	ext4_fc_del_range	fc_lblk	__le32		fs/ext4/fast_commit.h:47	4	4
+ext4_fc_del_range.fc_len	ext4_fc_del_range	fc_len	__le32		fs/ext4/fast_commit.h:48	8	4
+ext4_fc_dentry_info.fc_parent_ino	ext4_fc_dentry_info	fc_parent_ino	__le32		fs/ext4/fast_commit.h:56	0	4
+ext4_fc_dentry_info.fc_ino	ext4_fc_dentry_info	fc_ino	__le32		fs/ext4/fast_commit.h:57	4	4
+ext4_fc_dentry_info.fc_dname	ext4_fc_dentry_info	fc_dname	__u8[]		fs/ext4/fast_commit.h:58	8	0
+ext4_fc_inode.fc_ino	ext4_fc_inode	fc_ino	__le32		fs/ext4/fast_commit.h:63	0	4
+ext4_fc_inode.fc_raw_inode	ext4_fc_inode	fc_raw_inode	__u8[]		fs/ext4/fast_commit.h:64	4	0
+ext4_fc_tail.fc_tid	ext4_fc_tail	fc_tid	__le32		fs/ext4/fast_commit.h:69	0	4
+ext4_fc_tail.fc_crc	ext4_fc_tail	fc_crc	__le32		fs/ext4/fast_commit.h:70	4	4
+journal_header_s.h_magic	journal_header_s	h_magic	__be32		include/linux/jbd2.h:130	0	4
+journal_header_s.h_blocktype	journal_header_s	h_blocktype	__be32		include/linux/jbd2.h:131	4	4
+journal_header_s.h_sequence	journal_header_s	h_sequence	__be32		include/linux/jbd2.h:132	8	4
+journal_block_tag3_s.t_blocknr	journal_block_tag3_s	t_blocknr	__be32	The on-disk block number	include/linux/jbd2.h:184	0	4
+journal_block_tag3_s.t_flags	journal_block_tag3_s	t_flags	__be32	See below	include/linux/jbd2.h:185	4	4
+journal_block_tag3_s.t_blocknr_high	journal_block_tag3_s	t_blocknr_high	__be32	most-significant high 32bits.	include/linux/jbd2.h:186	8	4
+journal_block_tag3_s.t_checksum	journal_block_tag3_s	t_checksum	__be32	crc32c(uuid+seq+block)	include/linux/jbd2.h:187	12	4
+journal_block_tag_s.t_blocknr	journal_block_tag_s	t_blocknr	__be32	The on-disk block number	include/linux/jbd2.h:192	0	4
+journal_block_tag_s.t_checksum	journal_block_tag_s	t_checksum	__be16	truncated crc32c(uuid+seq+block)	include/linux/jbd2.h:193	4	2
+journal_block_tag_s.t_flags	journal_block_tag_s	t_flags	__be16	See below	include/linux/jbd2.h:194	6	2
+journal_block_tag_s.t_blocknr_high	journal_block_tag_s	t_blocknr_high	__be32	most-significant high 32bits.	include/linux/jbd2.h:195	8	4
+jbd2_journal_block_tail.t_checksum	jbd2_journal_block_tail	t_checksum	__be32	crc32c(uuid+descr_block)	include/linux/jbd2.h:200	0	4
+jbd2_journal_revoke_header_s.r_header	jbd2_journal_revoke_header_s	r_header	journal_header_t		include/linux/jbd2.h:209	0	12
+jbd2_journal_revoke_header_s.r_count	jbd2_journal_revoke_header_s	r_count	__be32	Count of bytes used in the block	include/linux/jbd2.h:210	12	4
+commit_header.h_magic	commit_header	h_magic	__be32		include/linux/jbd2.h:165	0	4
+commit_header.h_blocktype	commit_header	h_blocktype	__be32		include/linux/jbd2.h:166	4	4
+commit_header.h_sequence	commit_header	h_sequence	__be32		include/linux/jbd2.h:167	8	4
+commit_header.h_chksum_type	commit_header	h_chksum_type	unsigned char		include/linux/jbd2.h:168	12	1
+commit_header.h_chksum_size	commit_header	h_chksum_size	unsigned char		include/linux/jbd2.h:169	13	1
+commit_header.h_padding	commit_header	h_padding	unsigned char[2]		include/linux/jbd2.h:170	14	2
+commit_header.h_chksum	commit_header	h_chksum	__be32[8]		include/linux/jbd2.h:171	16	32
+commit_header.h_commit_sec	commit_header	h_commit_sec	__be64		include/linux/jbd2.h:172	48	8
+commit_header.h_commit_nsec	commit_header	h_commit_nsec	__be32		include/linux/jbd2.h:173	56	4
+journal_superblock_s.s_header	journal_superblock_s	s_header	journal_header_t	0x0000	include/linux/jbd2.h:226	0	12
+journal_superblock_s.s_blocksize	journal_superblock_s	s_blocksize	__be32	journal device blocksize	include/linux/jbd2.h:230	12	4
+journal_superblock_s.s_maxlen	journal_superblock_s	s_maxlen	__be32	total blocks in journal file	include/linux/jbd2.h:231	16	4
+journal_superblock_s.s_first	journal_superblock_s	s_first	__be32	first block of log information	include/linux/jbd2.h:232	20	4
+journal_superblock_s.s_sequence	journal_superblock_s	s_sequence	__be32	first commit ID expected in log	include/linux/jbd2.h:236	24	4
+journal_superblock_s.s_start	journal_superblock_s	s_start	__be32	blocknr of start of log	include/linux/jbd2.h:237	28	4
+journal_superblock_s.s_errno	journal_superblock_s	s_errno	__be32	Error value, as set by jbd2_journal_abort().	include/linux/jbd2.h:241	32	4
+journal_superblock_s.s_feature_compat	journal_superblock_s	s_feature_compat	__be32	compatible feature set	include/linux/jbd2.h:245	36	4
+journal_superblock_s.s_feature_incompat	journal_superblock_s	s_feature_incompat	__be32	incompatible feature set	include/linux/jbd2.h:246	40	4
+journal_superblock_s.s_feature_ro_compat	journal_superblock_s	s_feature_ro_compat	__be32	readonly-compatible feature set	include/linux/jbd2.h:247	44	4
+journal_superblock_s.s_uuid	journal_superblock_s	s_uuid	__u8[16]	128-bit uuid for journal	include/linux/jbd2.h:249	48	16
+journal_superblock_s.s_nr_users	journal_superblock_s	s_nr_users	__be32	Nr of filesystems sharing log	include/linux/jbd2.h:252	64	4
+journal_superblock_s.s_dynsuper	journal_superblock_s	s_dynsuper	__be32	Blocknr of dynamic superblock copy	include/linux/jbd2.h:254	68	4
+journal_superblock_s.s_max_transaction	journal_superblock_s	s_max_transaction	__be32	Limit of journal blocks per trans.	include/linux/jbd2.h:257	72	4
+journal_superblock_s.s_max_trans_data	journal_superblock_s	s_max_trans_data	__be32	Limit of data blocks per trans.	include/linux/jbd2.h:258	76	4
+journal_superblock_s.s_checksum_type	journal_superblock_s	s_checksum_type	__u8	checksum type	include/linux/jbd2.h:261	80	1
+journal_superblock_s.s_padding2	journal_superblock_s	s_padding2	__u8[3]	0x0050 __u8 s_checksum_type; /* checksum type	include/linux/jbd2.h:262	81	3
+journal_superblock_s.s_num_fc_blks	journal_superblock_s	s_num_fc_blks	__be32	Number of fast commit blocks	include/linux/jbd2.h:264	84	4
+journal_superblock_s.s_head	journal_superblock_s	s_head	__be32	blocknr of head of log, only uptodate	include/linux/jbd2.h:265	88	4
+journal_superblock_s.s_padding	journal_superblock_s	s_padding	__u32[40]	0x005C	include/linux/jbd2.h:268	92	160
+journal_superblock_s.s_checksum	journal_superblock_s	s_checksum	__be32	crc32c(superblock)	include/linux/jbd2.h:269	252	4
+journal_superblock_s.s_users	journal_superblock_s	s_users	__u8[768]	ids of all fs'es sharing the log	include/linux/jbd2.h:272	256	768
+fscrypt_context_v1.version	fscrypt_context_v1	version	u8	FSCRYPT_CONTEXT_V1	fs/crypto/fscrypt_private.h:70	0	1
+fscrypt_context_v1.contents_encryption_mode	fscrypt_context_v1	contents_encryption_mode	u8	u8 version; /* FSCRYPT_CONTEXT_V1	fs/crypto/fscrypt_private.h:71	1	1
+fscrypt_context_v1.filenames_encryption_mode	fscrypt_context_v1	filenames_encryption_mode	u8		fs/crypto/fscrypt_private.h:72	2	1
+fscrypt_context_v1.flags	fscrypt_context_v1	flags	u8		fs/crypto/fscrypt_private.h:73	3	1
+fscrypt_context_v1.master_key_descriptor	fscrypt_context_v1	master_key_descriptor	u8[8]		fs/crypto/fscrypt_private.h:74	4	8
+fscrypt_context_v1.nonce	fscrypt_context_v1	nonce	u8[16]		fs/crypto/fscrypt_private.h:75	12	16
+fscrypt_context_v2.version	fscrypt_context_v2	version	u8	FSCRYPT_CONTEXT_V2	fs/crypto/fscrypt_private.h:79	0	1
+fscrypt_context_v2.contents_encryption_mode	fscrypt_context_v2	contents_encryption_mode	u8	u8 version; /* FSCRYPT_CONTEXT_V2	fs/crypto/fscrypt_private.h:80	1	1
+fscrypt_context_v2.filenames_encryption_mode	fscrypt_context_v2	filenames_encryption_mode	u8		fs/crypto/fscrypt_private.h:81	2	1
+fscrypt_context_v2.flags	fscrypt_context_v2	flags	u8		fs/crypto/fscrypt_private.h:82	3	1
+fscrypt_context_v2.log2_data_unit_size	fscrypt_context_v2	log2_data_unit_size	u8		fs/crypto/fscrypt_private.h:83	4	1
+fscrypt_context_v2.__reserved	fscrypt_context_v2	__reserved	u8[3]		fs/crypto/fscrypt_private.h:84	5	3
+fscrypt_context_v2.master_key_identifier	fscrypt_context_v2	master_key_identifier	u8[16]		fs/crypto/fscrypt_private.h:85	8	16
+fscrypt_context_v2.nonce	fscrypt_context_v2	nonce	u8[16]		fs/crypto/fscrypt_private.h:86	24	16
+fscrypt_symlink_data.len	fscrypt_symlink_data	len	__le16		fs/crypto/fscrypt_private.h:227	0	2
+fscrypt_symlink_data.encrypted_path	fscrypt_symlink_data	encrypted_path	char[]		fs/crypto/fscrypt_private.h:228	2	0
+fsverity_descriptor.version	fsverity_descriptor	version	__u8	must be 1	include/uapi/linux/fsverity.h:48	0	1
+fsverity_descriptor.hash_algorithm	fsverity_descriptor	hash_algorithm	__u8	Merkle tree hash algorithm	include/uapi/linux/fsverity.h:49	1	1
+fsverity_descriptor.log_blocksize	fsverity_descriptor	log_blocksize	__u8	log2 of size of data and tree blocks	include/uapi/linux/fsverity.h:50	2	1
+fsverity_descriptor.salt_size	fsverity_descriptor	salt_size	__u8	size of salt in bytes; 0 if none	include/uapi/linux/fsverity.h:51	3	1
+fsverity_descriptor.sig_size	fsverity_descriptor	sig_size	__le32		include/uapi/linux/fsverity.h:53	4	4
+fsverity_descriptor.data_size	fsverity_descriptor	data_size	__le64	size of file the Merkle tree is built over	include/uapi/linux/fsverity.h:57	8	8
+fsverity_descriptor.root_hash	fsverity_descriptor	root_hash	__u8[64]	Merkle tree root hash	include/uapi/linux/fsverity.h:58	16	64
+fsverity_descriptor.salt	fsverity_descriptor	salt	__u8[32]	salt prepended to each hashed block	include/uapi/linux/fsverity.h:59	80	32
+fsverity_descriptor.__reserved	fsverity_descriptor	__reserved	__u8[144]	must be 0's	include/uapi/linux/fsverity.h:60	112	144
+fsverity_descriptor.signature	fsverity_descriptor	signature	__u8[]		include/uapi/linux/fsverity.h:62	256	0
+v2_disk_dqheader.dqh_magic	v2_disk_dqheader	dqh_magic	__le32	Magic number identifying file	fs/quota/quotaio_v2.h:29	0	4
+v2_disk_dqheader.dqh_version	v2_disk_dqheader	dqh_version	__le32	File version	fs/quota/quotaio_v2.h:30	4	4
+v2_disk_dqinfo.dqi_bgrace	v2_disk_dqinfo	dqi_bgrace	__le32	Time before block soft limit becomes hard limit	fs/quota/quotaio_v2.h:65	0	4
+v2_disk_dqinfo.dqi_igrace	v2_disk_dqinfo	dqi_igrace	__le32	Time before inode soft limit becomes hard limit	fs/quota/quotaio_v2.h:66	4	4
+v2_disk_dqinfo.dqi_flags	v2_disk_dqinfo	dqi_flags	__le32	Flags for quotafile (DQF_*)	fs/quota/quotaio_v2.h:67	8	4
+v2_disk_dqinfo.dqi_blocks	v2_disk_dqinfo	dqi_blocks	__le32	Number of blocks in file	fs/quota/quotaio_v2.h:68	12	4
+v2_disk_dqinfo.dqi_free_blk	v2_disk_dqinfo	dqi_free_blk	__le32	Number of first free block in the list	fs/quota/quotaio_v2.h:69	16	4
+v2_disk_dqinfo.dqi_free_entry	v2_disk_dqinfo	dqi_free_entry	__le32	Number of block with at least one free entry	fs/quota/quotaio_v2.h:70	20	4
+v2r0_disk_dqblk.dqb_id	v2r0_disk_dqblk	dqb_id	__le32	id this quota applies to	fs/quota/quotaio_v2.h:39	0	4
+v2r0_disk_dqblk.dqb_ihardlimit	v2r0_disk_dqblk	dqb_ihardlimit	__le32	absolute limit on allocated inodes	fs/quota/quotaio_v2.h:40	4	4
+v2r0_disk_dqblk.dqb_isoftlimit	v2r0_disk_dqblk	dqb_isoftlimit	__le32	preferred inode limit	fs/quota/quotaio_v2.h:41	8	4
+v2r0_disk_dqblk.dqb_curinodes	v2r0_disk_dqblk	dqb_curinodes	__le32	current # allocated inodes	fs/quota/quotaio_v2.h:42	12	4
+v2r0_disk_dqblk.dqb_bhardlimit	v2r0_disk_dqblk	dqb_bhardlimit	__le32	absolute limit on disk space (in QUOTABLOCK_SIZE)	fs/quota/quotaio_v2.h:43	16	4
+v2r0_disk_dqblk.dqb_bsoftlimit	v2r0_disk_dqblk	dqb_bsoftlimit	__le32	preferred limit on disk space (in QUOTABLOCK_SIZE)	fs/quota/quotaio_v2.h:44	20	4
+v2r0_disk_dqblk.dqb_curspace	v2r0_disk_dqblk	dqb_curspace	__le64	current space occupied (in bytes)	fs/quota/quotaio_v2.h:45	24	8
+v2r0_disk_dqblk.dqb_btime	v2r0_disk_dqblk	dqb_btime	__le64	time limit for excessive disk use	fs/quota/quotaio_v2.h:46	32	8
+v2r0_disk_dqblk.dqb_itime	v2r0_disk_dqblk	dqb_itime	__le64	time limit for excessive inode use	fs/quota/quotaio_v2.h:47	40	8
+v2r1_disk_dqblk.dqb_id	v2r1_disk_dqblk	dqb_id	__le32	id this quota applies to	fs/quota/quotaio_v2.h:51	0	4
+v2r1_disk_dqblk.dqb_pad	v2r1_disk_dqblk	dqb_pad	__le32	__le32 dqb_id;  /* id this quota applies to	fs/quota/quotaio_v2.h:52	4	4
+v2r1_disk_dqblk.dqb_ihardlimit	v2r1_disk_dqblk	dqb_ihardlimit	__le64	absolute limit on allocated inodes	fs/quota/quotaio_v2.h:53	8	8
+v2r1_disk_dqblk.dqb_isoftlimit	v2r1_disk_dqblk	dqb_isoftlimit	__le64	preferred inode limit	fs/quota/quotaio_v2.h:54	16	8
+v2r1_disk_dqblk.dqb_curinodes	v2r1_disk_dqblk	dqb_curinodes	__le64	current # allocated inodes	fs/quota/quotaio_v2.h:55	24	8
+v2r1_disk_dqblk.dqb_bhardlimit	v2r1_disk_dqblk	dqb_bhardlimit	__le64	absolute limit on disk space (in QUOTABLOCK_SIZE)	fs/quota/quotaio_v2.h:56	32	8
+v2r1_disk_dqblk.dqb_bsoftlimit	v2r1_disk_dqblk	dqb_bsoftlimit	__le64	preferred limit on disk space (in QUOTABLOCK_SIZE)	fs/quota/quotaio_v2.h:57	40	8
+v2r1_disk_dqblk.dqb_curspace	v2r1_disk_dqblk	dqb_curspace	__le64	current space occupied (in bytes)	fs/quota/quotaio_v2.h:58	48	8
+v2r1_disk_dqblk.dqb_btime	v2r1_disk_dqblk	dqb_btime	__le64	time limit for excessive disk use	fs/quota/quotaio_v2.h:59	56	8
+v2r1_disk_dqblk.dqb_itime	v2r1_disk_dqblk	dqb_itime	__le64	time limit for excessive inode use	fs/quota/quotaio_v2.h:60	64	8
+qt_disk_dqdbheader.dqdh_next_free	qt_disk_dqdbheader	dqdh_next_free	__le32	Number of next block with free entry	fs/quota/quota_tree.h:17	0	4
+qt_disk_dqdbheader.dqdh_prev_free	qt_disk_dqdbheader	dqdh_prev_free	__le32	Number of previous block with free entry	fs/quota/quota_tree.h:18	4	4
+qt_disk_dqdbheader.dqdh_entries	qt_disk_dqdbheader	dqdh_entries	__le16	Number of valid entries in block	fs/quota/quota_tree.h:19	8	2
+qt_disk_dqdbheader.dqdh_pad1	qt_disk_dqdbheader	dqdh_pad1	__le16	__le32 dqdh_next_free; /* Number of next block with free entry __le32 dqdh_prev_free; /* Number of previous block with free entry __le16 dqdh_entries; /* Number of valid entries in block	fs/quota/quota_tree.h:20	10	2
+qt_disk_dqdbheader.dqdh_pad2	qt_disk_dqdbheader	dqdh_pad2	__le32		fs/quota/quota_tree.h:21	12	4
+v1_disk_dqblk.dqb_bhardlimit	v1_disk_dqblk	dqb_bhardlimit	__u32	absolute limit on disk blks alloc	fs/quota/quotaio_v1.h:22	0	4
+v1_disk_dqblk.dqb_bsoftlimit	v1_disk_dqblk	dqb_bsoftlimit	__u32	preferred limit on disk blks	fs/quota/quotaio_v1.h:23	4	4
+v1_disk_dqblk.dqb_curblocks	v1_disk_dqblk	dqb_curblocks	__u32	current block count	fs/quota/quotaio_v1.h:24	8	4
+v1_disk_dqblk.dqb_ihardlimit	v1_disk_dqblk	dqb_ihardlimit	__u32	absolute limit on allocated inodes	fs/quota/quotaio_v1.h:25	12	4
+v1_disk_dqblk.dqb_isoftlimit	v1_disk_dqblk	dqb_isoftlimit	__u32	preferred inode limit	fs/quota/quotaio_v1.h:26	16	4
+v1_disk_dqblk.dqb_curinodes	v1_disk_dqblk	dqb_curinodes	__u32	current # allocated inodes	fs/quota/quotaio_v1.h:27	20	4
+v1_disk_dqblk.dqb_btime	v1_disk_dqblk	dqb_btime	unsigned long	time limit for excessive disk use	fs/quota/quotaio_v1.h:30	24	8
+v1_disk_dqblk.dqb_itime	v1_disk_dqblk	dqb_itime	unsigned long	time limit for excessive inode use	fs/quota/quotaio_v1.h:31	32	8

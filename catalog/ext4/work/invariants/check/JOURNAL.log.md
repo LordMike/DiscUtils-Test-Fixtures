@@ -1,0 +1,19 @@
+# inv-check JOURNAL and FASTCOMMIT log
+
+43 packets in `JOURNAL.jsonl`, 8 in `FASTCOMMIT.jsonl`; each parses and matches its packet's ids in order. Sources read (cache copy, not WSL): linux v7.3 fs/jbd2/journal.c, recovery.c; fs/ext4/super.c, inode.c, block_validity.c, fast_commit.c, extents.c; include/linux/jbd2.h; e2fsprogs v1.47.4 e2fsck/journal.c, recovery.c, problem.c, pass1.c, unix.c.
+
+Class rule applied: kernel refuses the mount (any path, replay included) strict; otherwise the class follows e2fsck (`fix-discards-data` strict; `fix-no-data-loss`, `report-only`, `none` lenient). Where e2fsck resets the journal superblock (`PR_0_JOURNAL_BAD_SUPER`) or clears the journal (`PR_0_JOURNAL_BAD_INODE`) I recorded `fix-discards-data`.
+
+Judgement calls and open points:
+- Replay errors (031, 034, 035, 037, 038, 041, 042; FASTCOMMIT 002, 003, 006): e2fsck prints the error from `e2fsck_run_ext3_journal` and then releases the journal with `s_start` reset to 0, so unreplayed log content is dropped; there is no problem code for it, so recorded `report-only` (PR_0_JNL_TXN_CORRUPT is a PROMPT_NONE message). If the orchestrator counts the reset as a discarding fix, class is unchanged (kernel refuses).
+- JOURNAL-023: a hole in the journal inode returns 0 from `ext4_journal_bmap` after `jbd2_journal_abort`, with the logical block number left as the physical one; the mount continues with the error recorded. Only a negative `ext4_map_blocks` result fails the mount. Recorded `warn-continue`; class is strict because e2fsck clears the journal.
+- JOURNAL-024: the journal inode is exempt from `__check_block_validity` only once `s_journal` is set, which is after load; the system zone is not built yet either, so only the range test applies. Block 0 is mapped at open and fails the mount without replay.
+- JOURNAL-030: kernel never reads inode 8 when `s_journal_inum` is not 8; the class is strict only because `PR_1_JOURNAL_INODE_NOT_CLEAR` zeroes an inode that holds data. A judgement on "discards data"; lenient if the orchestrator reads that inode as dead.
+- JOURNAL-014: the cited kernel site has no `s_nr_users` test; the test is in `ext4_open_dev_journal` (external only), recorded in JOURNAL-015. Recorded `none-on-read` for the internal-journal case. e2fsck's fix zeroes the V2 fields (features included) without a prompt.
+- JOURNAL-005, 019: no e2fsck site (searched e2fsck/journal.c, recovery.c, super.c, unix.c, pass1.c and lib/ext2fs/openfs.c for the field names).
+- JOURNAL-006: the e2fsck site tests the journal inode size, not `s_maxlen`; the kernel tests `s_maxlen < 1024` only for V2 superblocks and `journal_reset` tests `s_first + 1024 > s_maxlen + 1` for all.
+- JOURNAL-021: pass-1 `PR_1_JOURNAL_BAD_MODE` is reachable only for inode 8 when it is the journal; the startup journal check clears the journal first for a non-regular journal inode (`EXT2_ET_NO_JOURNAL`), so I recorded the clearing fix.
+- JOURNAL-029: the cited kernel behaviour needs the `journal_dev=` mount option; without it a stale `s_journal_dev` is just used to open the device.
+- JOURNAL-040: e2fsck has no partial commit-block verification; the kernel accepts, so recorded `warn-continue` and e2fsck `none`.
+- JOURNAL-043: `jbd2_journal_initialize_fast_commit` runs only from `jbd2_journal_set_features`; the read-path site is `journal_check_superblock`.
+- FASTCOMMIT: replay of the fast commit area happens inside `do_one_pass`, which `jbd2_journal_recover` runs only when the journal superblock `s_start` is non-zero (`j_tail`) and the journal has the fast-commit feature. FASTCOMMIT-001: e2fsck has no `fc_len` test. FASTCOMMIT-007: only e2fsck's `i_extra_isize` bound relates; `i_mode` is not read there. FASTCOMMIT-008: no e2fsck equivalent; I did not establish how the kernel reaches a NULL `p_ext` after `ext4_map_blocks` returned a mapping.

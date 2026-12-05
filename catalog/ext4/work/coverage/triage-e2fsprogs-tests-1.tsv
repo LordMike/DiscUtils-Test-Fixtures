@@ -1,0 +1,124 @@
+repo	path	decision	reason
+e2fsprogs	tests/Makefile.in	skip	build glue: test Makefile template
+e2fsprogs	tests/README	skip	test-suite documentation; describes the harness, no format content
+e2fsprogs	tests/d_bad_ostype	read	script-built or bzip2-image state: handle bad (negative) os_type
+e2fsprogs	tests/d_corrupt_journal_nr_users	read	crafted image (image.gz): journal superblock corrupted, nr_users too high
+e2fsprogs	tests/d_dumpe2fs_group_only	skip	dumpe2fs -g output formatting on an ordinary mke2fs ext4 image
+e2fsprogs	tests/d_fallocate	read	script-built or bzip2-image state: fallocate sparse files and big files
+e2fsprogs	tests/d_fallocate_bigalloc	read	script-built or bzip2-image state: fallocate sparse files and big files with bigalloc
+e2fsprogs	tests/d_fallocate_blkmap	read	script-built or bzip2-image state: fallocate sparse files and big files on a blockmap fs
+e2fsprogs	tests/d_inline_dump	read	crafted image (image.gz): debugfs dump inline data test
+e2fsprogs	tests/d_loaddump	read	script-built or bzip2-image state: debugfs load/dump test
+e2fsprogs	tests/d_punch	read	script-built or bzip2-image state: punch sparse files and big files
+e2fsprogs	tests/d_punch_bigalloc	read	script-built or bzip2-image state: punch sparse files and big files with bigalloc
+e2fsprogs	tests/d_special_files	read	script-built or bzip2-image state: create special files in debugfs
+e2fsprogs	tests/d_xattr_edits	read	script-built or bzip2-image state: edit extended attributes in debugfs
+e2fsprogs	tests/defaults	skip	shared harness scripts (e_script, f_script, j_script) that run tools; no crafted state of its own
+e2fsprogs	tests/e_brel_bma	skip	in-memory relocation table implementation; test body only echoes skipped
+e2fsprogs	tests/e_icount_normal	skip	in-memory inode counting structure in e2fsck; no on-disk state
+e2fsprogs	tests/e_icount_opt	skip	in-memory inode counting structure in e2fsck; no on-disk state
+e2fsprogs	tests/e_irel_ima	skip	in-memory relocation table implementation; test body only echoes skipped
+e2fsprogs	tests/f_16384_block	read	crafted image (image.gz): 16384 byte blocksize
+e2fsprogs	tests/f_8192_block	read	crafted image (image.gz): 8192 byte blocksize
+e2fsprogs	tests/f_bad_bbitmap	read	crafted image (image.gz): corrupt block bitmap (metadata_csum)
+e2fsprogs	tests/f_bad_bmap_csum	read	crafted image (image.gz): bad block/inode bitmap csum (metadata_csum)
+e2fsprogs	tests/f_bad_disconnected_inode	read	crafted image (image.gz): disconnected inode with bad fields
+e2fsprogs	tests/f_bad_encryption	read	crafted image (image.gz): missing, corrupt, and inconsistent encryption policies
+e2fsprogs	tests/f_bad_fname	read	crafted image (image.gz): case-insensitive directory with broken file names
+e2fsprogs	tests/f_bad_gdt_csum	read	crafted image (image.gz): bad group descriptor csum (metadata_csum)
+e2fsprogs	tests/f_bad_ibitmap	read	crafted image (image.gz): corrupt inode bitmap (metadata_csum)
+e2fsprogs	tests/f_bad_inode_csum	read	crafted image (image.gz): inode table corruption (metadata_csum)
+e2fsprogs	tests/f_bad_local_jnl	read	crafted image (image.gz): test for corrupt local journal (bad V1->V2 journal upgrade)
+e2fsprogs	tests/f_badbblocks	read	crafted image (image.gz): illegal blocks in bad block inode
+e2fsprogs	tests/f_badcluster	read	crafted image (image.gz): test alignment problems with bigalloc clusters
+e2fsprogs	tests/f_baddir	read	crafted image (image.gz): corrupted directory entries
+e2fsprogs	tests/f_baddir2	read	crafted image (image.gz): salvage last directory entry
+e2fsprogs	tests/f_baddotdir	read	crafted image (image.gz): bad '.' and '..' entries
+e2fsprogs	tests/f_badinode	read	crafted image (image.gz): corrupted inode entries
+e2fsprogs	tests/f_badjour_encrypted	read	script-built or bzip2-image state: journal inode has encrypt flag
+e2fsprogs	tests/f_badjour_indblks	read	crafted image (image.gz): corruption in journal inode's indirect blocks
+e2fsprogs	tests/f_badjourblks	read	crafted image (image.gz): illegal blocks in journal inode (and backup in superblock)
+e2fsprogs	tests/f_badprimary	read	crafted image (image.gz): bad blocks in the primary superblock and group descriptors
+e2fsprogs	tests/f_badroot	read	crafted image (image.gz): file in root directory inode
+e2fsprogs	tests/f_badsymlinks	read	crafted image (image.gz): corrupted symlinks
+e2fsprogs	tests/f_badsymlinks2	read	crafted image (image.gz): more types of corrupted symlinks
+e2fsprogs	tests/f_badtable	read	crafted image (image.gz): bad blocks in bitmaps and inode table
+e2fsprogs	tests/f_bb_in_bb	read	crafted image (image.gz): bad block inode table block in bad block list
+e2fsprogs	tests/f_bbfile	read	crafted image (image.gz): bad blocks in files
+e2fsprogs	tests/f_bbinode	read	crafted image (image.gz): bad blocks in inode table
+e2fsprogs	tests/f_big_sparse	read	crafted image (image.gz): big sparse file
+e2fsprogs	tests/f_bigalloc_orphan_list	read	script-built or bzip2-image state: orphaned list handling with bigalloc file systems
+e2fsprogs	tests/f_bitmaps	read	crafted image (image.gz): corrupted inode and block bitmaps
+e2fsprogs	tests/f_boundscheck	read	script-built or bzip2-image state: infinite loop when finding table free space
+e2fsprogs	tests/f_clear_orphan_file	read	crafted image (image.gz): clear orphan file
+e2fsprogs	tests/f_clear_xattr	read	crafted image (image.gz): clearing i_file_acl when !ext_attr feature
+e2fsprogs	tests/f_cloneblock_alloc_error	read	crafted image (image.gz): decrement badcount after remapping duplicate block
+e2fsprogs	tests/f_collapse_extent_tree	read	crafted image (image.gz): extent tree can be collapsed one level
+e2fsprogs	tests/f_compress_extent_tree_level	read	crafted image (image.gz): compress an extent tree level
+e2fsprogs	tests/f_convert_bmap	read	crafted image (image.gz): convert blockmap file to extents file
+e2fsprogs	tests/f_convert_bmap_and_extent	read	crafted image (image.gz): convert blockmap to extents files
+e2fsprogs	tests/f_convert_bmap_sparse	read	crafted image (image.gz): convert sparse blockmap file to extents file
+e2fsprogs	tests/f_corrupt_dirent_tail	read	crafted image (image.gz): rebuild a directory with corrupt dirent tail
+e2fsprogs	tests/f_crashdisk	read	crafted image (image.gz): superblock with illegal values
+e2fsprogs	tests/f_del_dup_quota	read	script-built or bzip2-image state: delete file containing multiply claimed blocks with quota
+e2fsprogs	tests/f_deleted_inode_bad_csum	read	crafted image (image.gz): deleted inode with bad metadata_csum wasn't fixed
+e2fsprogs	tests/f_desc_size_128	read	crafted image (image.gz): 128-byte group descriptors
+e2fsprogs	tests/f_detect_junk	skip	libmagic detection of non-filesystem data; userspace detection only
+e2fsprogs	tests/f_detect_xfs	read	script-built or bzip2-image state: detect xfs filesystem
+e2fsprogs	tests/f_dirlink	read	crafted image (image.gz): directory hard links
+e2fsprogs	tests/f_dup	read	crafted image (image.gz): blocks claimed by two different files
+e2fsprogs	tests/f_dup3	read	crafted image (image.gz): blocks claimed by one file multiple times
+e2fsprogs	tests/f_dup4	read	script-built or bzip2-image state: find all directory pathnames
+e2fsprogs	tests/f_dup_ba	read	crafted image (image.gz): multiply claimed blocks with bigalloc
+e2fsprogs	tests/f_dup_de	read	crafted image (image.gz): duplicate directory entries
+e2fsprogs	tests/f_dup_de2	read	crafted image (image.gz): duplicate directory entries for non-indexed dirs
+e2fsprogs	tests/f_dup_de_crypt	read	crafted image (image.gz): duplicate directory entries for encrypted dirs
+e2fsprogs	tests/f_dup_resize	read	script-built or bzip2-image state: blocks claimed by the resize inode and another inode
+e2fsprogs	tests/f_dupdot	read	crafted image (image.gz): duplicate '.' and '..' entries
+e2fsprogs	tests/f_dupfsblks	read	crafted image (image.gz): blocks claimed by a file and bitmaps or inode tables
+e2fsprogs	tests/f_dupsuper	read	crafted image (image.gz): blocks claimed by a file and superblock or group descriptors
+e2fsprogs	tests/f_ea_bad_csum	read	crafted image (image.gz): EA block with bad checksum (metadata_csum)
+e2fsprogs	tests/f_ea_checks	read	crafted image (image.gz): extended attribute block checks
+e2fsprogs	tests/f_ea_inode_dir_ref	read	crafted image (image.gz): true ea inode referenced from a directory
+e2fsprogs	tests/f_ea_inode_disconnected	read	crafted image (image.gz): ea inode that is not connected anywhere
+e2fsprogs	tests/f_ea_inode_no_feature	read	crafted image (image.gz): inode with ea inode but EA_INODE feature is not set
+e2fsprogs	tests/f_ea_inode_spurious_flag_dir	read	crafted image (image.gz): ea inode flag set on a directory
+e2fsprogs	tests/f_ea_unsigned_hash	read	crafted image (image.gz): extended attribute name hash signedness (unsigned hash variant), checked by e2fsck one pass
+e2fsprogs	tests/f_ea_value_crash	read	crafted image (image.gz): extended attribute value conflicts with key
+e2fsprogs	tests/f_ea_zero_size	read	crafted image (image.gz): zero extended attribute size with ea_inode
+e2fsprogs	tests/f_emptydir	read	crafted image (image.gz): always iterate dir block 0 or e2fsck goes into infinite loop
+e2fsprogs	tests/f_encrypted_lpf	read	crafted image (image.gz): encrypted lost+found directory
+e2fsprogs	tests/f_end-bitmap	read	crafted image (image.gz): corruption at end of block bitmap
+e2fsprogs	tests/f_eofblocks	read	crafted image (image.gz): blocks after i_size
+e2fsprogs	tests/f_expand	read	crafted image (image.gz): expanding lost+found
+e2fsprogs	tests/f_expandroot_create_lnf	read	crafted image (image.gz): no space in root to create lost+found entry
+e2fsprogs	tests/f_ext_zero_len	read	crafted image (image.gz): extent with zero length
+e2fsprogs	tests/f_extent_bad_node	read	crafted image (image.gz): bad interior node in extent tree (metadata_csum)
+e2fsprogs	tests/f_extent_htree	read	script-built or bzip2-image state: htree extent compression
+e2fsprogs	tests/f_extent_int_bad_csum	read	crafted image (image.gz): bad csum in internal extent (metadata_csum)
+e2fsprogs	tests/f_extent_int_bad_extent	read	crafted image (image.gz): bad extent in internal extent (metadata_csum)
+e2fsprogs	tests/f_extent_int_bad_magic	read	crafted image (image.gz): bad magic number in internal extent (metadata_csum)
+e2fsprogs	tests/f_extent_interior_start_lblk	read	crafted image (image.gz): incorrect starting lblk in an interior node
+e2fsprogs	tests/f_extent_leaf_bad_csum	read	crafted image (image.gz): bad csum in leaf extent (metadata_csum)
+e2fsprogs	tests/f_extent_leaf_bad_extent	read	crafted image (image.gz): bad extent in leaf extent (metadata_csum)
+e2fsprogs	tests/f_extent_leaf_bad_magic	read	crafted image (image.gz): bad magic number in leaf extent (metadata_csum)
+e2fsprogs	tests/f_extent_too_deep	read	crafted image (image.gz): extent tree is deeper than it needs to be
+e2fsprogs	tests/f_filetype	read	crafted image (image.gz): set filetype information and illegal special files
+e2fsprogs	tests/f_full_bg	read	crafted image (image.gz): inode table in last block of first bg
+e2fsprogs	tests/f_h_badroot	read	crafted image (image.gz): bad htree root nodes
+e2fsprogs	tests/f_holedir	read	crafted image (image.gz): directory with holes and illegal blocks
+e2fsprogs	tests/f_holedir2	read	crafted image (image.gz): directories with holes and zero i_size
+e2fsprogs	tests/f_holedir3	read	crafted image (image.gz): real directories with holes and zero i_size
+e2fsprogs	tests/f_holedir4	read	crafted image (image.gz): bigalloc directory with hole and misaligned extent after hole
+e2fsprogs	tests/f_htree_bad_csum	read	crafted image (image.gz): htree block bad csum/tail dirent/htree index corruption
+e2fsprogs	tests/f_htree_leaf_csum	read	crafted image (image.gz): bad csum in htree leaf block
+e2fsprogs	tests/f_hugedir_blocks	read	crafted image (image.gz): dir crashes e2fsck with impossible logical blk offset
+e2fsprogs	tests/f_hurd	read	crafted image (image.gz): GNU/Hurd specific tests
+e2fsprogs	tests/f_illbbitmap	read	crafted image (image.gz): illegal block bitmap
+e2fsprogs	tests/f_illibitmap	read	crafted image (image.gz): illegal inode bitmap
+e2fsprogs	tests/f_illitable	read	crafted image (image.gz): illegal inode table
+e2fsprogs	tests/f_illitable_flexbg	read	crafted image (image.gz): illegal inode table with FLEX_BG
+e2fsprogs	tests/f_imagic	read	crafted image (image.gz): non-imagic filesystem with imagic inodes
+e2fsprogs	tests/f_imagic_fs	read	script-built or bzip2-image state: imagic filesystem with imagic inodes
+e2fsprogs	tests/f_ind_inode_collision	read	crafted image (image.gz): multiple *ind collisions with critical metadata
+e2fsprogs	tests/f_inlinedata_dirblocks	read	crafted image (image.gz): check inline dir as two dirent blocks

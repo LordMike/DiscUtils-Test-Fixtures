@@ -1,0 +1,5 @@
+repo	path	decision	reason
+linux	fs/ext4/.kunitconfig	skip	build glue: KUnit test kernel config fragment (CONFIG_EXT4_KUNIT_TESTS) with no on-disk format content
+linux	fs/ext4/Makefile	skip	build glue: kbuild object list and CONFIG_ switches for fs/ext4 with no format content
+linux	fs/ext4/mballoc.h	skip	in-memory-only: multiblock allocator tunables and in-memory state structs (ext4_free_data, ext4_prealloc_space, ext4_locality_group, ext4_allocation_context, ext4_buddy); on-disk effects are in mballoc.c, which is read
+linux	fs/ext4/truncate.h	read	defines ext4_blocks_for_truncate, which computes journal transaction credits and clamps a corrupt i_blocks value (reader-relevant handling); not clearly in-memory-only

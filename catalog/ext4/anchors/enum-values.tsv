@@ -1,0 +1,243 @@
+item	field	value	comment	source
+EXT4_VALID_FS	s_state	0x0001	Unmounted cleanly	fs/ext4/ext4.h:1241
+EXT4_ERROR_FS	s_state	0x0002	Errors detected	fs/ext4/ext4.h:1242
+EXT4_ORPHAN_FS	s_state	0x0004	Orphans being recovered	fs/ext4/ext4.h:1243
+EXT4_FC_REPLAY	s_state	0x0020	Fast commit replay ongoing	fs/ext4/ext4.h:1244
+EXT4_ERRORS_CONTINUE	s_errors	1	Continue execution	fs/ext4/ext4.h:1356
+EXT4_ERRORS_RO	s_errors	2	Remount fs read-only	fs/ext4/ext4.h:1357
+EXT4_ERRORS_PANIC	s_errors	3	Panic	fs/ext4/ext4.h:1358
+EXT4_ERRORS_DEFAULT	s_errors	EXT4_ERRORS_CONTINUE		fs/ext4/ext4.h:1359
+EXT4_OS_LINUX	s_creator_os	0		fs/ext4/ext4.h:2156
+EXT4_OS_HURD	s_creator_os	1		fs/ext4/ext4.h:2157
+EXT4_OS_MASIX	s_creator_os	2		fs/ext4/ext4.h:2158
+EXT4_OS_FREEBSD	s_creator_os	3		fs/ext4/ext4.h:2159
+EXT4_OS_LITES	s_creator_os	4		fs/ext4/ext4.h:2160
+EXT4_GOOD_OLD_REV	s_rev_level	0	The good old (original) format	fs/ext4/ext4.h:2165
+EXT4_DYNAMIC_REV	s_rev_level	1	V2 format w/ dynamic inode sizes	fs/ext4/ext4.h:2166
+EXT4_DEFM_DEBUG	s_default_mount_opts	0x0001		fs/ext4/ext4.h:2461
+EXT4_DEFM_BSDGROUPS	s_default_mount_opts	0x0002		fs/ext4/ext4.h:2462
+EXT4_DEFM_XATTR_USER	s_default_mount_opts	0x0004		fs/ext4/ext4.h:2463
+EXT4_DEFM_ACL	s_default_mount_opts	0x0008		fs/ext4/ext4.h:2464
+EXT4_DEFM_UID16	s_default_mount_opts	0x0010		fs/ext4/ext4.h:2465
+EXT4_DEFM_JMODE	s_default_mount_opts	0x0060		fs/ext4/ext4.h:2466
+EXT4_DEFM_JMODE_DATA	s_default_mount_opts	0x0020		fs/ext4/ext4.h:2467
+EXT4_DEFM_JMODE_ORDERED	s_default_mount_opts	0x0040		fs/ext4/ext4.h:2468
+EXT4_DEFM_JMODE_WBACK	s_default_mount_opts	0x0060		fs/ext4/ext4.h:2469
+EXT4_DEFM_NOBARRIER	s_default_mount_opts	0x0100		fs/ext4/ext4.h:2470
+EXT4_DEFM_BLOCK_VALIDITY	s_default_mount_opts	0x0200		fs/ext4/ext4.h:2471
+EXT4_DEFM_DISCARD	s_default_mount_opts	0x0400		fs/ext4/ext4.h:2472
+EXT4_DEFM_NODELALLOC	s_default_mount_opts	0x0800		fs/ext4/ext4.h:2473
+EXT2_FLAGS_SIGNED_HASH	s_flags	0x0001	Signed dirhash in use	fs/ext4/ext4.h:1249
+EXT2_FLAGS_UNSIGNED_HASH	s_flags	0x0002	Unsigned dirhash in use	fs/ext4/ext4.h:1250
+EXT2_FLAGS_TEST_FILESYS	s_flags	0x0004	to test development code	fs/ext4/ext4.h:1251
+DX_HASH_LEGACY	s_def_hash_version / dx_root_info.hash_version	0		fs/ext4/ext4.h:2648
+DX_HASH_HALF_MD4	s_def_hash_version / dx_root_info.hash_version	1		fs/ext4/ext4.h:2649
+DX_HASH_TEA	s_def_hash_version / dx_root_info.hash_version	2		fs/ext4/ext4.h:2650
+DX_HASH_LEGACY_UNSIGNED	s_def_hash_version / dx_root_info.hash_version	3		fs/ext4/ext4.h:2651
+DX_HASH_HALF_MD4_UNSIGNED	s_def_hash_version / dx_root_info.hash_version	4		fs/ext4/ext4.h:2652
+DX_HASH_TEA_UNSIGNED	s_def_hash_version / dx_root_info.hash_version	5		fs/ext4/ext4.h:2653
+DX_HASH_SIPHASH	s_def_hash_version / dx_root_info.hash_version	6		fs/ext4/ext4.h:2654
+DX_HASH_LAST	s_def_hash_version / dx_root_info.hash_version	DX_HASH_SIPHASH		fs/ext4/ext4.h:2655
+EXT4_ENC_UTF8_12_1	s_encoding / s_encoding_flags	1		fs/ext4/ext4.h:1509
+EXT4_CRC32C_CHKSUM	s_checksum_type	1		fs/ext4/ext4.h:1362
+EXT4_BG_INODE_BITMAP_CSUM_HI_END	bg_flags	(offsetof(struct ext4_group_desc, bg_inode_bitmap_csum_hi) + sizeof(__le16))		fs/ext4/ext4.h:429
+EXT4_BG_BLOCK_BITMAP_CSUM_HI_END	bg_flags	(offsetof(struct ext4_group_desc, bg_block_bitmap_csum_hi) + sizeof(__le16))		fs/ext4/ext4.h:432
+EXT4_BG_INODE_UNINIT	bg_flags	0x0001	Inode table/bitmap not in use	fs/ext4/ext4.h:446
+EXT4_BG_BLOCK_UNINIT	bg_flags	0x0002	Block bitmap not in use	fs/ext4/ext4.h:447
+EXT4_BG_INODE_ZEROED	bg_flags	0x0004	On-disk itable initialized to zero	fs/ext4/ext4.h:448
+EXT4_MMP_MAGIC	mmp_struct	0x004D4D50U	ASCII for MMP	fs/ext4/ext4.h:2805
+EXT4_MMP_SEQ_CLEAN	mmp_struct	0xFF4D4D50U	mmp_seq value for clean unmount	fs/ext4/ext4.h:2806
+EXT4_MMP_SEQ_FSCK	mmp_struct	0xE24D4D50U	mmp_seq value when being fscked	fs/ext4/ext4.h:2807
+EXT4_MMP_SEQ_MAX	mmp_struct	0xE24D4D4FU	maximum valid mmp_seq value	fs/ext4/ext4.h:2808
+EXT4_MMP_CHECK_MULT	mmp_struct	2UL		fs/ext4/ext4.h:2848
+EXT4_MMP_MIN_CHECK_INTERVAL	mmp_struct	5UL		fs/ext4/ext4.h:2853
+EXT4_MMP_MAX_CHECK_INTERVAL	mmp_struct	300UL		fs/ext4/ext4.h:2858
+EXT4_ERR_UNKNOWN	s_first_error_errcode / s_last_error_errcode	1		fs/ext4/ext4.h:2018
+EXT4_ERR_EIO	s_first_error_errcode / s_last_error_errcode	2		fs/ext4/ext4.h:2019
+EXT4_ERR_ENOMEM	s_first_error_errcode / s_last_error_errcode	3		fs/ext4/ext4.h:2020
+EXT4_ERR_EFSBADCRC	s_first_error_errcode / s_last_error_errcode	4		fs/ext4/ext4.h:2021
+EXT4_ERR_EFSCORRUPTED	s_first_error_errcode / s_last_error_errcode	5		fs/ext4/ext4.h:2022
+EXT4_ERR_ENOSPC	s_first_error_errcode / s_last_error_errcode	6		fs/ext4/ext4.h:2023
+EXT4_ERR_ENOKEY	s_first_error_errcode / s_last_error_errcode	7		fs/ext4/ext4.h:2024
+EXT4_ERR_EROFS	s_first_error_errcode / s_last_error_errcode	8		fs/ext4/ext4.h:2025
+EXT4_ERR_EFBIG	s_first_error_errcode / s_last_error_errcode	9		fs/ext4/ext4.h:2026
+EXT4_ERR_EEXIST	s_first_error_errcode / s_last_error_errcode	10		fs/ext4/ext4.h:2027
+EXT4_ERR_ERANGE	s_first_error_errcode / s_last_error_errcode	11		fs/ext4/ext4.h:2028
+EXT4_ERR_EOVERFLOW	s_first_error_errcode / s_last_error_errcode	12		fs/ext4/ext4.h:2029
+EXT4_ERR_EBUSY	s_first_error_errcode / s_last_error_errcode	13		fs/ext4/ext4.h:2030
+EXT4_ERR_ENOTDIR	s_first_error_errcode / s_last_error_errcode	14		fs/ext4/ext4.h:2031
+EXT4_ERR_ENOTEMPTY	s_first_error_errcode / s_last_error_errcode	15		fs/ext4/ext4.h:2032
+EXT4_ERR_ESHUTDOWN	s_first_error_errcode / s_last_error_errcode	16		fs/ext4/ext4.h:2033
+EXT4_ERR_EFAULT	s_first_error_errcode / s_last_error_errcode	17		fs/ext4/ext4.h:2034
+EXT4_ORPHAN_BLOCK_MAGIC	magic	0x0b10ca04		fs/ext4/ext4.h:1530
+EXT4_FT_DIR_CSUM	dirent tail	0xDE		fs/ext4/ext4.h:2584
+EXT4_EXT_MAGIC	extent	cpu_to_le16(0xf30a)		fs/ext4/ext4_extents.h:86
+EXT_INIT_MAX_LEN	extent	(1UL << 15)		fs/ext4/ext4_extents.h:149
+EXT_UNWRITTEN_MAX_LEN	extent	(EXT_INIT_MAX_LEN - 1)		fs/ext4/ext4_extents.h:150
+EXT4_XATTR_MAGIC	xattr	0xEA020000		fs/ext4/xattr.h:13
+EXT4_XATTR_REFCOUNT_MAX	xattr	1024		fs/ext4/xattr.h:16
+EXT4_XATTR_INDEX_USER	xattr	1		fs/ext4/xattr.h:19
+EXT4_XATTR_INDEX_POSIX_ACL_ACCESS	xattr	2		fs/ext4/xattr.h:20
+EXT4_XATTR_INDEX_POSIX_ACL_DEFAULT	xattr	3		fs/ext4/xattr.h:21
+EXT4_XATTR_INDEX_TRUSTED	xattr	4		fs/ext4/xattr.h:22
+EXT4_XATTR_INDEX_LUSTRE	xattr	5		fs/ext4/xattr.h:23
+EXT4_XATTR_INDEX_SECURITY	xattr	6		fs/ext4/xattr.h:24
+EXT4_XATTR_INDEX_SYSTEM	xattr	7		fs/ext4/xattr.h:25
+EXT4_XATTR_INDEX_RICHACL	xattr	8		fs/ext4/xattr.h:26
+EXT4_XATTR_INDEX_ENCRYPTION	xattr	9		fs/ext4/xattr.h:27
+EXT4_XATTR_INDEX_HURD	xattr	10	Reserved for Hurd	fs/ext4/xattr.h:28
+EXT4_XATTR_PAD_BITS	xattr	2		fs/ext4/xattr.h:53
+EXT4_XATTR_PAD	xattr	(1<<EXT4_XATTR_PAD_BITS)		fs/ext4/xattr.h:54
+EXT4_XATTR_ROUND	xattr	(EXT4_XATTR_PAD-1)		fs/ext4/xattr.h:55
+EXT4_XATTR_SIZE_MAX	xattr	(1 << 24)		fs/ext4/xattr.h:84
+EXT4_XATTR_NAME_ENCRYPTION_CONTEXT	xattr	"c"		fs/ext4/xattr.h:139
+EXT4_FC_TAG_ADD_RANGE	fast commit tag	0x0001		fs/ext4/fast_commit.h:12
+EXT4_FC_TAG_DEL_RANGE	fast commit tag	0x0002		fs/ext4/fast_commit.h:13
+EXT4_FC_TAG_CREAT	fast commit tag	0x0003		fs/ext4/fast_commit.h:14
+EXT4_FC_TAG_LINK	fast commit tag	0x0004		fs/ext4/fast_commit.h:15
+EXT4_FC_TAG_UNLINK	fast commit tag	0x0005		fs/ext4/fast_commit.h:16
+EXT4_FC_TAG_INODE	fast commit tag	0x0006		fs/ext4/fast_commit.h:17
+EXT4_FC_TAG_PAD	fast commit tag	0x0007		fs/ext4/fast_commit.h:18
+EXT4_FC_TAG_TAIL	fast commit tag	0x0008		fs/ext4/fast_commit.h:19
+EXT4_FC_TAG_HEAD	fast commit tag	0x0009		fs/ext4/fast_commit.h:20
+EXT4_FC_TAG_BASE_LEN	fast commit tag	(sizeof(struct ext4_fc_tl))		fs/ext4/fast_commit.h:74
+EXT4_FC_REASON_XATTR	fast commit ineligibility reason	0		fs/ext4/fast_commit.h:90
+EXT4_FC_REASON_CROSS_RENAME	fast commit ineligibility reason	1		fs/ext4/fast_commit.h:91
+EXT4_FC_REASON_JOURNAL_FLAG_CHANGE	fast commit ineligibility reason	2		fs/ext4/fast_commit.h:92
+EXT4_FC_REASON_NOMEM	fast commit ineligibility reason	3		fs/ext4/fast_commit.h:93
+EXT4_FC_REASON_SWAP_BOOT	fast commit ineligibility reason	4		fs/ext4/fast_commit.h:94
+EXT4_FC_REASON_RESIZE	fast commit ineligibility reason	5		fs/ext4/fast_commit.h:95
+EXT4_FC_REASON_RENAME_DIR	fast commit ineligibility reason	6		fs/ext4/fast_commit.h:96
+EXT4_FC_REASON_FALLOC_RANGE	fast commit ineligibility reason	7		fs/ext4/fast_commit.h:97
+EXT4_FC_REASON_INODE_JOURNAL_DATA	fast commit ineligibility reason	8		fs/ext4/fast_commit.h:98
+EXT4_FC_REASON_ENCRYPTED_FILENAME	fast commit ineligibility reason	9		fs/ext4/fast_commit.h:99
+EXT4_FC_REASON_MIGRATE	fast commit ineligibility reason	10		fs/ext4/fast_commit.h:100
+EXT4_FC_REASON_VERITY	fast commit ineligibility reason	11		fs/ext4/fast_commit.h:101
+EXT4_FC_REASON_MOVE_EXT	fast commit ineligibility reason	12		fs/ext4/fast_commit.h:102
+EXT4_FC_REASON_MAX	fast commit ineligibility reason	13		fs/ext4/fast_commit.h:103
+JBD2_MAGIC_NUMBER	journal	0xc03b3998U	The first 4 bytes of /dev/random!	include/linux/jbd2.h:109
+JBD2_DESCRIPTOR_BLOCK	journal	1		include/linux/jbd2.h:119
+JBD2_COMMIT_BLOCK	journal	2		include/linux/jbd2.h:120
+JBD2_REVOKE_BLOCK	journal	5		include/linux/jbd2.h:123
+JBD2_CRC32_CHKSUM	journal	1		include/linux/jbd2.h:138
+JBD2_MD5_CHKSUM	journal	2		include/linux/jbd2.h:139
+JBD2_SHA1_CHKSUM	journal	3		include/linux/jbd2.h:140
+JBD2_CRC32C_CHKSUM	journal	4		include/linux/jbd2.h:141
+JBD2_CRC32_CHKSUM_SIZE	journal	4		include/linux/jbd2.h:143
+JBD2_FLAG_ESCAPE	journal	1	on-disk block is escaped	include/linux/jbd2.h:214
+JBD2_FLAG_SAME_UUID	journal	2	block has same uuid as previous	include/linux/jbd2.h:215
+JBD2_FLAG_DELETED	journal	4	block deleted by this transaction	include/linux/jbd2.h:216
+JBD2_FLAG_LAST_TAG	journal	8	last tag in this descriptor block	include/linux/jbd2.h:217
+JBD2_SUPERBLOCK_V1	journal block type (superblock v1 / v2)	3		include/linux/jbd2.h:121
+JBD2_SUPERBLOCK_V2	journal block type (superblock v1 / v2)	4		include/linux/jbd2.h:122
+JBD2_MIN_JOURNAL_BLOCKS	journal size	1024		include/linux/jbd2.h:66
+JBD2_DEFAULT_FAST_COMMIT_BLOCKS	journal size	256		include/linux/jbd2.h:67
+EXT4_DFL_MAX_MNT_COUNT	s_def_resuid / s_def_resgid / s_checkinterval / s_max_mnt_count defaults	20	Allow 20 mounts	fs/ext4/ext4.h:1350
+EXT4_DFL_CHECKINTERVAL	s_def_resuid / s_def_resgid / s_checkinterval / s_max_mnt_count defaults	0	Don't use interval check	fs/ext4/ext4.h:1351
+EXT4_DEF_RESUID	s_def_resuid / s_def_resgid / s_checkinterval / s_max_mnt_count defaults	0		fs/ext4/ext4.h:2448
+EXT4_DEF_RESGID	s_def_resuid / s_def_resgid / s_checkinterval / s_max_mnt_count defaults	0		fs/ext4/ext4.h:2449
+EXT4_DEF_PROJID	s_def_resuid / s_def_resgid / s_checkinterval / s_max_mnt_count defaults	0		fs/ext4/ext4.h:2454
+EXT4_NDIR_BLOCKS	i_block slots / dirent padding	12		fs/ext4/ext4.h:472
+EXT4_IND_BLOCK	i_block slots / dirent padding	EXT4_NDIR_BLOCKS		fs/ext4/ext4.h:473
+EXT4_DIND_BLOCK	i_block slots / dirent padding	(EXT4_IND_BLOCK + 1)		fs/ext4/ext4.h:474
+EXT4_TIND_BLOCK	i_block slots / dirent padding	(EXT4_DIND_BLOCK + 1)		fs/ext4/ext4.h:475
+EXT4_DIR_PAD	i_block slots / dirent padding	4		fs/ext4/ext4.h:2591
+EXT4_ACL_VERSION	ext4_acl_header.a_version	0x0001		fs/ext4/acl.h:10
+DELTA	htree hash algorithm constants	0x9E3779B9		fs/ext4/hash.c:15
+K1	htree hash algorithm constants	0		fs/ext4/hash.c:47
+K2	htree hash algorithm constants	013240474631UL		fs/ext4/hash.c:48
+K3	htree hash algorithm constants	015666365641UL		fs/ext4/hash.c:49
+EXT4_INLINE_DOTDOT_OFFSET	inline directory layout	2		fs/ext4/inline.c:20
+EXT4_INLINE_DOTDOT_SIZE	inline directory layout	4		fs/ext4/inline.c:21
+EXT4_MAX_ORPHAN_FILE_BLOCKS	orphan file size	512		fs/ext4/orphan.c:12
+NAME_HASH_SHIFT	xattr entry / block hash	5		fs/ext4/xattr.c:3145
+VALUE_HASH_SHIFT	xattr entry / block hash	16		fs/ext4/xattr.c:3146
+BLOCK_HASH_SHIFT	xattr entry / block hash	16		fs/ext4/xattr.c:3196
+FSCRYPT_FNAME_MIN_MSG_LEN	encrypted filename	16		fs/crypto/fname.c:28
+HKDF_CONTEXT_KEY_IDENTIFIER_FOR_RAW_KEY	fscrypt key derivation / filename	1	info=<empty>	fs/crypto/fscrypt_private.h:384
+HKDF_CONTEXT_PER_FILE_ENC_KEY	fscrypt key derivation / filename	2	info=file_nonce	fs/crypto/fscrypt_private.h:385
+HKDF_CONTEXT_DIRECT_KEY	fscrypt key derivation / filename	3	info=mode_num	fs/crypto/fscrypt_private.h:386
+HKDF_CONTEXT_IV_INO_LBLK_64_KEY	fscrypt key derivation / filename	4	info=mode_num||fs_uuid	fs/crypto/fscrypt_private.h:387
+HKDF_CONTEXT_DIRHASH_KEY	fscrypt key derivation / filename	5	info=file_nonce	fs/crypto/fscrypt_private.h:388
+HKDF_CONTEXT_IV_INO_LBLK_32_KEY	fscrypt key derivation / filename	6	info=mode_num||fs_uuid	fs/crypto/fscrypt_private.h:389
+HKDF_CONTEXT_INODE_HASH_KEY	fscrypt key derivation / filename	7	info=<empty>	fs/crypto/fscrypt_private.h:390
+HKDF_CONTEXT_KEY_IDENTIFIER_FOR_HW_WRAPPED_KEY	fscrypt key derivation / filename	8		fs/crypto/fscrypt_private.h:391
+EXT4_GOING_FLAGS_DEFAULT	EXT4_IOC_SHUTDOWN flags	0x0	going down	include/uapi/linux/ext4.h:98
+EXT4_GOING_FLAGS_LOGFLUSH	EXT4_IOC_SHUTDOWN flags	0x1	flush log but not data	include/uapi/linux/ext4.h:99
+EXT4_GOING_FLAGS_NOLOGFLUSH	EXT4_IOC_SHUTDOWN flags	0x2	don't flush log nor data	include/uapi/linux/ext4.h:100
+EXT4_IOC_CHECKPOINT_FLAG_DISCARD	EXT4_IOC_CHECKPOINT flags	0x1		include/uapi/linux/ext4.h:67
+EXT4_IOC_CHECKPOINT_FLAG_ZEROOUT	EXT4_IOC_CHECKPOINT flags	0x2		include/uapi/linux/ext4.h:68
+EXT4_IOC_CHECKPOINT_FLAG_DRY_RUN	EXT4_IOC_CHECKPOINT flags	0x4		include/uapi/linux/ext4.h:69
+EXT4_IOC_CHECKPOINT_FLAG_VALID	EXT4_IOC_CHECKPOINT flags	(EXT4_IOC_CHECKPOINT_FLAG_DISCARD | EXT4_IOC_CHECKPOINT_FLAG_ZEROOUT | EXT4_IOC_CHECKPOINT_FLAG_DRY_RUN)		include/uapi/linux/ext4.h:70
+EXT3_JNL_BACKUP_BLOCKS	s_jnl_blocks (journal inode i_block backup)	1		e2fsprogs:lib/ext2fs/ext2_fs.h:811
+EXT2_HASH_LEGACY	s_def_hash_version (e2fsprogs names)	0		e2fsprogs:lib/ext2fs/ext2_fs.h:247
+EXT2_HASH_HALF_MD4	s_def_hash_version (e2fsprogs names)	1		e2fsprogs:lib/ext2fs/ext2_fs.h:248
+EXT2_HASH_TEA	s_def_hash_version (e2fsprogs names)	2		e2fsprogs:lib/ext2fs/ext2_fs.h:249
+EXT2_HASH_LEGACY_UNSIGNED	s_def_hash_version (e2fsprogs names)	3	reserved for userspace lib	e2fsprogs:lib/ext2fs/ext2_fs.h:250
+EXT2_HASH_HALF_MD4_UNSIGNED	s_def_hash_version (e2fsprogs names)	4	reserved for userspace lib	e2fsprogs:lib/ext2fs/ext2_fs.h:251
+EXT2_HASH_TEA_UNSIGNED	s_def_hash_version (e2fsprogs names)	5	reserved for userspace lib	e2fsprogs:lib/ext2fs/ext2_fs.h:252
+EXT2_HASH_SIPHASH	s_def_hash_version (e2fsprogs names)	6		e2fsprogs:lib/ext2fs/ext2_fs.h:253
+EXT2_HASH_FLAG_INCOMPAT	s_def_hash_version (e2fsprogs names)	0x1		e2fsprogs:lib/ext2fs/ext2_fs.h:255
+EXT2_FLAGS_IS_SNAPSHOT	s_flags (e2fsprogs only)	0x0010	This is a snapshot image	e2fsprogs:lib/ext2fs/ext2_fs.h:566
+EXT2_FLAGS_FIX_SNAPSHOT	s_flags (e2fsprogs only)	0x0020	Snapshot inodes corrupted	e2fsprogs:lib/ext2fs/ext2_fs.h:567
+EXT2_FLAGS_FIX_EXCLUDE	s_flags (e2fsprogs only)	0x0040	Exclude bitmaps corrupted	e2fsprogs:lib/ext2fs/ext2_fs.h:568
+EXT4_ENCRYPTION_MODE_INVALID	pre-fscrypt ext4 encryption context	0		e2fsprogs:lib/ext2fs/ext2_fs.h:610
+EXT4_ENCRYPTION_MODE_AES_256_XTS	pre-fscrypt ext4 encryption context	1		e2fsprogs:lib/ext2fs/ext2_fs.h:611
+EXT4_ENCRYPTION_MODE_AES_256_GCM	pre-fscrypt ext4 encryption context	2		e2fsprogs:lib/ext2fs/ext2_fs.h:612
+EXT4_ENCRYPTION_MODE_AES_256_CBC	pre-fscrypt ext4 encryption context	3		e2fsprogs:lib/ext2fs/ext2_fs.h:613
+EXT4_ENCRYPTION_MODE_AES_256_CTS	pre-fscrypt ext4 encryption context	4		e2fsprogs:lib/ext2fs/ext2_fs.h:614
+EXT4_AES_256_XTS_KEY_SIZE	pre-fscrypt ext4 encryption context	64		e2fsprogs:lib/ext2fs/ext2_fs.h:616
+EXT4_AES_256_GCM_KEY_SIZE	pre-fscrypt ext4 encryption context	32		e2fsprogs:lib/ext2fs/ext2_fs.h:617
+EXT4_AES_256_CBC_KEY_SIZE	pre-fscrypt ext4 encryption context	32		e2fsprogs:lib/ext2fs/ext2_fs.h:618
+EXT4_AES_256_CTS_KEY_SIZE	pre-fscrypt ext4 encryption context	32		e2fsprogs:lib/ext2fs/ext2_fs.h:619
+EXT4_MAX_KEY_SIZE	pre-fscrypt ext4 encryption context	64		e2fsprogs:lib/ext2fs/ext2_fs.h:620
+EXT4_KEY_DESCRIPTOR_SIZE	pre-fscrypt ext4 encryption context	8		e2fsprogs:lib/ext2fs/ext2_fs.h:622
+EXT4_CRYPTO_BLOCK_SIZE	pre-fscrypt ext4 encryption context	16		e2fsprogs:lib/ext2fs/ext2_fs.h:623
+EXT4_MAX_PASSPHRASE_SIZE	pre-fscrypt ext4 encryption context	1024		e2fsprogs:lib/ext2fs/ext2_fs.h:626
+EXT4_MAX_SALT_SIZE	pre-fscrypt ext4 encryption context	256		e2fsprogs:lib/ext2fs/ext2_fs.h:627
+EXT4_PBKDF2_ITERATIONS	pre-fscrypt ext4 encryption context	0xFFFF		e2fsprogs:lib/ext2fs/ext2_fs.h:628
+EXT2_MIN_BLOCK_LOG_SIZE	format limits	10	1024	e2fsprogs:lib/ext2fs/ext2_fs.h:102
+EXT2_MAX_BLOCK_LOG_SIZE	format limits	16	65536	e2fsprogs:lib/ext2fs/ext2_fs.h:103
+EXT2_MAX_CLUSTER_LOG_SIZE	format limits	29	512MB	e2fsprogs:lib/ext2fs/ext2_fs.h:126
+EXT2_MIN_DESC_SIZE	format limits	32		e2fsprogs:lib/ext2fs/ext2_fs.h:280
+EXT2_MIN_DESC_SIZE_64BIT	format limits	64		e2fsprogs:lib/ext2fs/ext2_fs.h:281
+EXT2_LABEL_LEN	format limits	16		e2fsprogs:lib/ext2fs/ext2_fs.h:630
+JBD2_FC_BLOCK	journal block type (fast commit, e2fsprogs)	6		e2fsprogs:lib/ext2fs/kernel-jbd.h:83
+QFMT_VFS_OLD	quota format id	1		e2fsprogs:lib/support/quotaio.h:85
+QFMT_VFS_V0	quota format id	2		e2fsprogs:lib/support/quotaio.h:86
+QFMT_VFS_V1	quota format id	4		e2fsprogs:lib/support/quotaio.h:87
+V2_VERSION_R1	quota file version	1		e2fsprogs:lib/support/quotaio_v2.h:16
+V2_VERSION_R0	quota file version	0		e2fsprogs:lib/support/quotaio_v2.h:17
+QT_TREEOFF	quota tree	1	Offset of tree in file in blocks	e2fsprogs:lib/support/quotaio_tree.h:12
+QT_TREEDEPTH	quota tree	4	Depth of quota tree	e2fsprogs:lib/support/quotaio_tree.h:13
+QT_BLKSIZE_BITS	quota tree	10		e2fsprogs:lib/support/quotaio_tree.h:14
+QT_BLKSIZE	quota tree	(1 << QT_BLKSIZE_BITS)	Size of block with quota	e2fsprogs:lib/support/quotaio_tree.h:15
+FSCRYPT_POLICY_FLAGS_PAD_4	fscrypt	0x00		include/uapi/linux/fscrypt.h:15
+FSCRYPT_POLICY_FLAGS_PAD_8	fscrypt	0x01		include/uapi/linux/fscrypt.h:16
+FSCRYPT_POLICY_FLAGS_PAD_16	fscrypt	0x02		include/uapi/linux/fscrypt.h:17
+FSCRYPT_POLICY_FLAGS_PAD_32	fscrypt	0x03		include/uapi/linux/fscrypt.h:18
+FSCRYPT_POLICY_FLAGS_PAD_MASK	fscrypt	0x03		include/uapi/linux/fscrypt.h:19
+FSCRYPT_POLICY_FLAG_DIRECT_KEY	fscrypt	0x04		include/uapi/linux/fscrypt.h:20
+FSCRYPT_POLICY_FLAG_IV_INO_LBLK_64	fscrypt	0x08		include/uapi/linux/fscrypt.h:21
+FSCRYPT_POLICY_FLAG_IV_INO_LBLK_32	fscrypt	0x10		include/uapi/linux/fscrypt.h:22
+FSCRYPT_MODE_AES_256_XTS	fscrypt	1		include/uapi/linux/fscrypt.h:25
+FSCRYPT_MODE_AES_256_CTS	fscrypt	4		include/uapi/linux/fscrypt.h:26
+FSCRYPT_MODE_AES_128_CBC	fscrypt	5		include/uapi/linux/fscrypt.h:27
+FSCRYPT_MODE_AES_128_CTS	fscrypt	6		include/uapi/linux/fscrypt.h:28
+FSCRYPT_MODE_SM4_XTS	fscrypt	7		include/uapi/linux/fscrypt.h:29
+FSCRYPT_MODE_SM4_CTS	fscrypt	8		include/uapi/linux/fscrypt.h:30
+FSCRYPT_MODE_ADIANTUM	fscrypt	9		include/uapi/linux/fscrypt.h:31
+FSCRYPT_MODE_AES_256_HCTR2	fscrypt	10		include/uapi/linux/fscrypt.h:32
+FSCRYPT_POLICY_V1	fscrypt	0		include/uapi/linux/fscrypt.h:40
+FSCRYPT_KEY_DESCRIPTOR_SIZE	fscrypt	8		include/uapi/linux/fscrypt.h:41
+FSCRYPT_POLICY_V2	fscrypt	2		include/uapi/linux/fscrypt.h:66
+FSCRYPT_KEY_IDENTIFIER_SIZE	fscrypt	16		include/uapi/linux/fscrypt.h:67
+FSCRYPT_FILE_NONCE_SIZE	fscrypt context	16		fs/crypto/fscrypt_private.h:22
+FSCRYPT_CONTEXT_V1	fscrypt context	1		fs/crypto/fscrypt_private.h:66
+FSCRYPT_CONTEXT_V2	fscrypt context	2		fs/crypto/fscrypt_private.h:67
+FS_VERITY_HASH_ALG_SHA256	fsverity descriptor	1		include/uapi/linux/fsverity.h:16
+FS_VERITY_HASH_ALG_SHA512	fsverity descriptor	2		include/uapi/linux/fsverity.h:17
+V2_INITQMAGICS	quota file	{ 0xd9c01f11, 0xd9c01927, 0xd9c03f14, }		fs/quota/quotaio_v2.h:15
+V2_INITQVERSIONS	quota file	{ 1, 1, 1, }		fs/quota/quotaio_v2.h:21
+V2_DQINFOOFF	quota file	sizeof(struct v2_disk_dqheader)	Offset of info header in file	fs/quota/quotaio_v2.h:73
+V2_DQBLKSIZE_BITS	quota file	10	Size of leaf block in tree	fs/quota/quotaio_v2.h:74

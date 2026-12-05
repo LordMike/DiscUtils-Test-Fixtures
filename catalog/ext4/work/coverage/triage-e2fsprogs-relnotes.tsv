@@ -1,0 +1,40 @@
+repo	path	decision	reason
+e2fsprogs	doc/RelNotes/v1.02.txt	skip	user-facing mke2fs warning and -F flag, fsck scheduling, lsattr named-pipe hang and build fixes; no on-disk structure or default change
+e2fsprogs	doc/RelNotes/v1.03.txt	read	mentions an in-development on-disk format revision with dynamically sized inodes
+e2fsprogs	doc/RelNotes/v1.04.txt	read	debugfs prints the HURD translator field of an inode; mentions on-disk translator data
+e2fsprogs	doc/RelNotes/v1.05.txt	read	new superblock fields (volume name, UUID, last mounted), creator_os handling, default checkinterval change, HURD translator block
+e2fsprogs	doc/RelNotes/v1.06.txt	read	backup superblock and block descriptor write rules in ext2fs_close; boot-loader mode bits; A attribute
+e2fsprogs	doc/RelNotes/v1.07.txt	read	e2fsck inode-table bad blocks, backup superblock fallback, directory entry format checks, feature-set checks, mke2fs root ownership
+e2fsprogs	doc/RelNotes/v1.08.txt	read	new incompatible feature sparse_super; mke2fs bitmap placement and blocks-per-group choice
+e2fsprogs	doc/RelNotes/v1.09.txt	read	ext2fs_initialize overhead calculation fix changes on-disk block group layout for last group
+e2fsprogs	doc/RelNotes/v1.10.txt	read	mke2fs default revision changed back to revision 0; RAID stride option; last-block-group corruption fix
+e2fsprogs	doc/RelNotes/v1.13.txt	read	mke2fs inode table minimum, e2fsck lost+found creation, bogus immutable special files
+e2fsprogs	doc/RelNotes/v1.16.txt	read	filetype and sparse_superblock become mke2fs defaults; tune2fs -O toggles feature flags; IMAGIC handling; directory filetype bytes
+e2fsprogs	doc/RelNotes/v1.17.txt	read	e2fsck pass 2 directory entry rules (zero-length names, 8-byte entries); debugfs dirty clears valid bit
+e2fsprogs	doc/RelNotes/v1.18.txt	read	e2fsck imagic inode and immutable flag handling; sets filetype on lost+found
+e2fsprogs	doc/RelNotes/v1.22.txt	read	e2fsck orphan inode handling for special files; big-endian directory block checks
+e2fsprogs	doc/RelNotes/v1.25.txt	read	e2fsck no longer falls back to alternate superblock when given one explicitly
+e2fsprogs	doc/RelNotes/v1.27.txt	read	mke2fs BSD disklabel handling, mkfs.ext3 creates a journal, e2fsck missing journal inode crash fix, debugfs dir index examination
+e2fsprogs	doc/RelNotes/v1.29.txt	read	mke2fs enables dir_index by default; tune2fs sets default hash algorithm and seed when enabling it
+e2fsprogs	doc/RelNotes/v1.31.txt	read	mke2fs 2k/4k minimum blocksize workaround; ext2fs_flush MASTER_SB_ONLY descriptor writes; e2fsck backup superblock updates
+e2fsprogs	doc/RelNotes/v1.32.txt	skip	unix I/O cache write-back optimisation and translations; in-memory caching only, no format content
+e2fsprogs	doc/RelNotes/v1.34.txt	read	mke2fs default block size and default size rounding change; journal with blocksize over 4096 warning; resize2fs bad block list
+e2fsprogs	doc/RelNotes/v1.35.txt	read	journal backup location saved in superblock; e2fsck superblock/inode fixes; mke2fs -T largefile division fix
+e2fsprogs	doc/RelNotes/v1.37.txt	read	e2fsck extended attribute validation; large inode extra fields initialised on new inodes; experimental extents detection in filefrag
+e2fsprogs	doc/RelNotes/v1.38.txt	read	mke2fs default journal size raised to 128 MB above 4 GB; refuses over 2**31-1 blocks; resize inode corruption handling
+e2fsprogs	doc/RelNotes/v1.43.2.txt	read	mke2fs default journal size raised to 1 GB above 128 GB; journal replay power-failure fix; 64-bit block journal alignment
+e2fsprogs	doc/RelNotes/v1.43.3.txt	read	e2fsck checks and repairs extra isize fields in inode and superblock; journal checksum recovery alignment
+e2fsprogs	doc/RelNotes/v1.43.4.txt	read	e2fsck requires system.data xattr on small files; mke2fs.conf uninit_bg default restored; ACL handling in mke2fs -d
+e2fsprogs	doc/RelNotes/v1.43.7.txt	read	e2fsck and debugfs hardening against maliciously corrupted filesystems; resize2fs off-line resize corner cases
+e2fsprogs	doc/RelNotes/v1.43.8.txt	read	newly added superblock fields were not byte-swapped on big-endian; e2fsck htree root repair; 64-bit block number bitmap checks
+e2fsprogs	doc/RelNotes/v1.43.9.txt	read	huge_file inode flag removed from libe2p and chattr/lsattr; encrypted and project flags described
+e2fsprogs	doc/RelNotes/v1.44.1.txt	read	htree internal node block number fix on big-endian; bigalloc e2image and orphan list handling; meta_bg e2image support
+e2fsprogs	doc/RelNotes/v1.44.2.txt	read	xattr value sanity checks against crafted filesystems; e2fsck quota usage adjusted when clearing orphan inodes
+e2fsprogs	doc/RelNotes/v1.44.6.txt	read	largedir feature for directories over 2 GiB; mke2fs hugefile metadata reservation; block group descriptor robustness
+e2fsprogs	doc/RelNotes/v1.45.0.txt	read	tune2fs force_fsck sets error bit; ZERO_RANGE in mke2fs; casefold feature added; debugfs can set inode checksum
+e2fsprogs	doc/RelNotes/v1.45.1.txt	read	casefold feature renamed from fname_encoding and finalised; unused bitmap bits check; ea_in_inode xattr printing
+e2fsprogs	doc/RelNotes/v1.45.2.txt	read	fs-verity files flagged spuriously for blocks beyond i_size (verity on-disk layout)
+e2fsprogs	doc/RelNotes/v1.45.3.txt	read	e2fsck fix for filesystems with both large_dir and inline directories enabled
+e2fsprogs	doc/RelNotes/v1.45.6.txt	read	e2fsck and debugfs handling of over 32000 subdirectories and inode numbers over 2**31; mke2fs -d permissions; filefrag large files
+e2fsprogs	doc/RelNotes/v1.46.3.txt	read	resize2fs with MMP could overwrite MMP block when reserved GDT missing; mke2fs block discard beyond end; e2fsck sets dot/dotdot file type to EXT2_FT_DIR
+e2fsprogs	doc/RelNotes/v1.47.2.txt	read	tune2fs -r replaced by -E revision; orphan_file feature fixes; tune2fs upgrades rev 0 before inode size change

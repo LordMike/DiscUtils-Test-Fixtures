@@ -1,0 +1,9 @@
+scanning linux for 2000 symbols
+  linux scan 64s
+scanning e2fsprogs for 318 symbols
+  e2fsprogs scan 8s
+resolved 677 unresolved 16 in 297s
+
+real	4m57.254s
+user	0m0.016s
+sys	0m0.015s

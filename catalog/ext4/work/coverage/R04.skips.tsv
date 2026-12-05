@@ -1,0 +1,7 @@
+e2fsprogs	e2fsck/Android.bp	Android build file listing e2fsck source files; no on-disk content
+e2fsprogs	e2fsck/Makefile.in	build rules and object lists; no on-disk content
+e2fsprogs	e2fsck/dirinfo.c	in-memory parent and dotdot table (optionally a tdb scratch file) used between passes; nothing is written to the volume
+e2fsprogs	e2fsck/e2fsck.c	allocates and resets the in-memory checker context and runs the passes; defaults it sets (time from E2FSCK_TIME, ea_ver 2, slack sentinel 255) are used only as notes in NEW-R04-007, NEW-R04-010 and NEW-R04-011; no on-disk content of its own
+e2fsprogs	e2fsck/ehandler.c	I/O read and write error handler prompts; no on-disk content
+e2fsprogs	e2fsck/extend.c	stand-alone helper that rewrites the last block of a file to extend it; no on-disk format content
+e2fsprogs	e2fsck/message.c	problem-message text expansion (abbreviations, reserved-inode names, time printing); output formatting only

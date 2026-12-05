@@ -1,0 +1,59 @@
+{"id": "EXT4-JOURNAL-016", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: journal_super_tag_bytes (tag size by 64BIT and CSUM features)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-017", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: journal_super_tag_bytes (tag size by 64BIT and CSUM features)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-016", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_revoke_block (4-byte records without 64BIT)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-017", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_revoke_block (8-byte records with 64BIT)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-028", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_revoke_block (4-byte records)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-029", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_revoke_block (8-byte records)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-033", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: journal_super_tag_bytes (CSUM_V2 adds a __u16 to journal_block_tag_t)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-033", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_descriptor_block (jbd2_journal_block_tail reserved at block end)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-033", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/journal.c: ext2fs_journal_sb_csum, jbd2_commit_block_csum_set, jbd2_descr_block_csum_set, jbd2_block_tag_csum_set", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-034", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: journal_super_tag_bytes (CSUM_V3 gives journal_block_tag3_t)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-034", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_descriptor_block (jbd2_journal_block_tail reserved at block end)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-034", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/journal.c: ext2fs_journal_load (csum v2 and v3 are mutually exclusive; s_checksum_type, s_checksum verified)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-024", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_descriptor_block (16 bytes skipped after a tag without JBD2_FLAG_SAME_UUID)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-026", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_descriptor_block (loop ends at JBD2_FLAG_LAST_TAG)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-037", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: WRAP macro, dump_journal (wrap from s_maxlen to s_first)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-010", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_journal (ext2 superblock header on a journal_dev device; journal superblock at block 2 for 1024-byte blocks, else block 1)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-010", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/journal.c: ext2fs_get_journal (external journal: superblock UUID match, journal_dev feature, journal superblock after the ext2 superblock)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-011", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/journal.c: ext2fs_get_journal (ext2 superblock checksum of the journal device verified)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-009", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/journal.c: ext2fs_get_journal (journal located by s_journal_uuid when set)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-041", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_journal (scan ends at a block whose h_sequence differs from the expected transaction)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-021", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_journal (s_start 0 means empty journal)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-014", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/journal.c: ext2fs_journal_load (JBD2_SUPERBLOCK_V1 handling; feature and s_nr_users fields cleared)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-012", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/journal.c: ext2fs_journal_load (s_nr_users > 1 handling)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-043", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/journal.c: ext2fs_check_ext3_journal (s_errno moved to s_state ERROR_FS and cleared)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-022", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/journal.c: ext2fs_check_ext3_journal (has_journal without needs_recovery and s_start != 0)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-018", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/journal.c: ext2fs_get_journal (JBD2_MIN_JOURNAL_BLOCKS minimum, journal inode size)", "at": "v1.47.4"}}
+{"id": "EXT4-JOURNAL-051", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/journal.c: ext2fs_get_journal (journal inode must be a regular file with i_links_count != 0)", "at": "v1.47.4"}}
+{"id": "EXT4-SUPER-069", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/journal.c: ext2fs_get_journal (try_backup_journal: s_jnl_blocks copied into a journal inode)", "at": "v1.47.4"}}
+{"id": "EXT4-SUPER-070", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/journal.c: ext2fs_get_journal (try_backup_journal: s_jnl_blocks copied into a journal inode)", "at": "v1.47.4"}}
+{"id": "EXT4-SUPER-072", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/journal.c: ext2fs_get_journal (try_backup_journal: s_jnl_blocks copied into a journal inode)", "at": "v1.47.4"}}
+{"id": "EXT4-FASTCOMMIT-003", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_fc_block (area start and tag walk)", "at": "v1.47.4"}}
+{"id": "EXT4-FASTCOMMIT-006", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_fc_block (EXT4_FC_TAG_HEAD)", "at": "v1.47.4"}}
+{"id": "EXT4-FASTCOMMIT-007", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_fc_block (EXT4_FC_TAG_TAIL)", "at": "v1.47.4"}}
+{"id": "EXT4-FASTCOMMIT-009", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_fc_block (EXT4_FC_TAG_PAD)", "at": "v1.47.4"}}
+{"id": "EXT4-FASTCOMMIT-010", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_fc_block (EXT4_FC_TAG_CREAT)", "at": "v1.47.4"}}
+{"id": "EXT4-FASTCOMMIT-012", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_fc_block (EXT4_FC_TAG_LINK)", "at": "v1.47.4"}}
+{"id": "EXT4-FASTCOMMIT-013", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_fc_block (EXT4_FC_TAG_UNLINK)", "at": "v1.47.4"}}
+{"id": "EXT4-FASTCOMMIT-015", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_fc_block (EXT4_FC_TAG_ADD_RANGE)", "at": "v1.47.4"}}
+{"id": "EXT4-FASTCOMMIT-016", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_fc_block (EXT4_FC_TAG_ADD_RANGE, ee_len above EXT_INIT_MAX_LEN)", "at": "v1.47.4"}}
+{"id": "EXT4-FASTCOMMIT-017", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_fc_block (EXT4_FC_TAG_DEL_RANGE)", "at": "v1.47.4"}}
+{"id": "EXT4-FASTCOMMIT-018", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_fc_block (EXT4_FC_TAG_INODE)", "at": "v1.47.4"}}
+{"id": "EXT4-FASTCOMMIT-021", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_fc_block (HEAD and TAIL fc_tid compared with the transaction)", "at": "v1.47.4"}}
+{"id": "EXT4-FASTCOMMIT-003", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/logdump.c: dump_journal (fast commit area starts at s_maxlen - jbd2_journal_get_num_fc_blks + 1)", "at": "v1.47.4"}}
+{"id": "EXT4-ORPHAN-002", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/do_orphan.c: do_orphan_inodes (chain from s_last_orphan, next inode taken from i_dtime)", "at": "v1.47.4"}}
+{"id": "EXT4-ORPHAN-009", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/do_orphan.c: process_orphan_block (ext2fs_inodes_per_orphan_block entries per block)", "at": "v1.47.4"}}
+{"id": "EXT4-ORPHAN-015", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/do_orphan.c: process_orphan_block (zero entries skipped, every block of the orphan file read)", "at": "v1.47.4"}}
+{"id": "EXT4-SYMLINK-001", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/dump.c: rdump_symlink (ext2fs_is_fast_symlink target read from i_block)", "at": "v1.47.4"}}
+{"id": "EXT4-SPECIAL-001", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/debugfs.c: internal_dump_inode (i_block[0] non-zero: old 8-bit major/minor)", "at": "v1.47.4"}}
+{"id": "EXT4-SPECIAL-003", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/debugfs.c: internal_dump_inode (i_block[0] zero: new encoding read from i_block[1])", "at": "v1.47.4"}}
+{"id": "EXT4-INODE-033", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/debugfs.c: kill_file_by_inode (sets i_dtime, releases blocks and inode bitmap bit), do_undel", "at": "v1.47.4"}}
+{"id": "EXT4-INODE-033", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/lsdel.c: do_lsdel (deleted inode recognised by i_dtime != 0)", "at": "v1.47.4"}}
+{"id": "EXT4-INODE-031", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/debugfs.c: internal_dump_inode (Hurd osd1 translator, osd2 frag and fsize)", "at": "v1.47.4"}}
+{"id": "EXT4-BITMAPS-006", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/debugfs.c: do_show_super_stats (EXT2_BG_BLOCK_UNINIT flag)", "at": "v1.47.4"}}
+{"id": "EXT4-BITMAPS-007", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/debugfs.c: do_show_super_stats (EXT2_BG_INODE_UNINIT flag)", "at": "v1.47.4"}}
+{"id": "EXT4-MMP-002", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/debugfs.c: do_dump_mmp (mmp_seq, mmp_time, node and device names)", "at": "v1.47.4"}}
+{"id": "EXT4-EXTENTS-013", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/debugfs.c: dump_extents (EXT2_EXTENT_FLAGS_UNINIT shown as unwritten)", "at": "v1.47.4"}}
+{"id": "EXT4-CSUM-009", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/debugfs.c: internal_dump_inode (i_checksum_hi read only when the inode includes it)", "at": "v1.47.4"}}
+{"id": "EXT4-TIME-020", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/debugfs.c: internal_dump_inode (ctime, atime, mtime, crtime extra fields shown when i_extra_isize covers them)", "at": "v1.47.4"}}
+{"id": "EXT4-SPECIAL-009", "source_add": {"kind": "e2fsprogs", "ref": "debugfs/util.c: ext2_file_type (mode to EXT2_FT_* mapping)", "at": "v1.47.4"}}

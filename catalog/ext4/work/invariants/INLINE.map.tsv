@@ -1,0 +1,31 @@
+list	item	invariant_ids
+problem-codes	PR_1_INLINE_DATA_FEATURE	EXT4-INV-INLINE-001
+problem-codes	PR_1_INLINE_DATA_SET	EXT4-INV-INLINE-001,EXT4-INV-INLINE-002
+problem-codes	PR_1_INLINE_DATA_NO_ATTR	EXT4-INV-INLINE-002
+problem-codes	PR_1_SPECIAL_EXTENTS_IDATA	EXT4-INV-INLINE-006
+problem-codes	PR_1_CLEAR_INLINE_DATA_FOR_EXTENT	EXT4-INV-INLINE-005
+problem-codes	PR_1_CLEAR_EXTENT_FOR_INLINE_DATA	EXT4-INV-INLINE-005
+problem-codes	PR_1_CLEAR_EXTENT_INLINE_DATA_FLAGS	EXT4-INV-INLINE-005
+problem-codes	PR_1_CLEAR_EXTENT_INLINE_DATA_INODE	EXT4-INV-INLINE-005
+problem-codes	PR_2_BAD_INLINE_DIR_SIZE	EXT4-INV-INLINE-007
+problem-codes	PR_2_FIX_INLINE_DIR_FAILED	EXT4-INV-INLINE-007
+problem-codes	PR_3_LPF_INLINE_DATA	EXT4-INV-INLINE-012
+kernel-checks	fs/ext4/inline.c:get_max_inline_xattr_value_size:72	EXT4-INV-INLINE-004
+kernel-checks	fs/ext4/inline.c:ext4_get_max_inline_size:120	set-aside: reports an I/O error from ext4_get_inode_loc, not a format rule
+kernel-checks	fs/ext4/inline.c:ext4_find_inline_data_nolock:167	EXT4-INV-INLINE-003
+kernel-checks	fs/ext4/inline.c:ext4_find_inline_data_nolock:169	EXT4-INV-INLINE-003
+kernel-checks	fs/ext4/inline.c:ext4_create_inline_data:306	EXT4-INV-INLINE-011
+kernel-checks	fs/ext4/inline.c:ext4_create_inline_data:307	EXT4-INV-INLINE-011
+kernel-checks	fs/ext4/inline.c:ext4_update_inline_data:361	EXT4-INV-INLINE-002
+kernel-checks	fs/ext4/inline.c:ext4_update_inline_data:362	EXT4-INV-INLINE-002
+kernel-checks	fs/ext4/inline.c:ext4_read_inline_folio:514	set-aside: defensive check that cannot fire; BUG_ON(!ext4_has_inline_data) precedes it and ext4_has_inline_data requires i_inline_off, which this check tests; the flag-without-system.data case is INV-INLINE-002
+kernel-checks	fs/ext4/inline.c:ext4_read_inline_folio:526	EXT4-INV-INLINE-010
+kernel-checks	fs/ext4/inline.c:ext4_read_inline_folio:528	EXT4-INV-INLINE-010
+kernel-checks	fs/ext4/inline.c:empty_inline_dir:1768	set-aside: reports an I/O error from ext4_get_inode_loc, not a format rule
+kernel-checks	fs/ext4/inline.c:empty_inline_dir:1783	EXT4-INV-INLINE-009
+kernel-checks	fs/ext4/inline.c:empty_inline_dir:1797	EXT4-INV-INLINE-008
+kernel-checks	fs/ext4/inline.c:ext4_inline_data_truncate:1917	EXT4-INV-INLINE-002
+kernel-checks	fs/ext4/inline.c:ext4_inline_data_truncate:1919	EXT4-INV-INLINE-002
+tests	tests/d_inline_dump	set-aside: debugfs stat dump of valid inline files, no damaged structure
+tests	tests/f_create_symlinks	set-aside: creates valid symlinks (the l_1024 failure is a debugfs argument error, not an on-disk rule)
+tests	tests/f_idata_and_extents	EXT4-INV-INLINE-005,EXT4-INV-INLINE-006

@@ -1,0 +1,7 @@
+{"id": "EXT4-HTREE-027", "kind": "notes edit", "detail": "(the name-sorted compact linear directory of e2fsck -fD (e2f"}
+{"id": "EXT4-INODE-003", "kind": "notes edit", "detail": "wrote 24 in v1.40 to v1.40.11 (the i_extra_isize 24 form (wr"}
+{"id": "EXT4-INODE-039", "kind": "notes edit", "detail": "Past form of the i_extra_isize 24 form (written only before "}
+{"id": "EXT4-INODE-039", "kind": "since", "detail": "'<= v2.6.12' -> '<= v2.6.28'"}
+{"id": "EXT4-LINKS-009", "kind": "since", "detail": "'<= v2.6.12' -> '<= v2.6.28'"}
+{"id": "EXT4-LINKS-010", "kind": "since", "detail": "'<= v2.6.12' -> '<= v2.6.28'"}
+{"id": "EXT4-TIME-029", "kind": "variants", "detail": "_hi byte (offset 0x274 s_wtime_hi, 0x275 s_mtime_hi, 0x276 s"}

@@ -1,0 +1,203 @@
+{"id": "EXT4-BIGALLOC-001", "kind": "written_by.from", "detail": "'1.42' -> 'e2fsprogs v1.42'"}
+{"id": "EXT4-BIGALLOC-002", "kind": "written_by.from", "detail": "'1.42' -> 'e2fsprogs v1.42'"}
+{"id": "EXT4-BIGALLOC-003", "kind": "written_by.from", "detail": "'1.42' -> 'e2fsprogs v1.42'"}
+{"id": "EXT4-BIGALLOC-004", "kind": "written_by.from", "detail": "'1.42' -> 'e2fsprogs v1.42'"}
+{"id": "EXT4-BIGALLOC-005", "kind": "written_by.from", "detail": "'1.42' -> 'e2fsprogs v1.42'"}
+{"id": "EXT4-BIGALLOC-006", "kind": "written_by.from", "detail": "'1.42' -> 'e2fsprogs v1.42'"}
+{"id": "EXT4-BIGALLOC-007", "kind": "written_by.from", "detail": "'1.42' -> 'e2fsprogs v1.42'"}
+{"id": "EXT4-BIGALLOC-010", "kind": "written_by.from", "detail": "'1.42' -> 'e2fsprogs v1.42'"}
+{"id": "EXT4-BIGALLOC-013", "kind": "written_by.from", "detail": "'1.42' -> 'e2fsprogs v1.42'"}
+{"id": "EXT4-BITMAPS-017", "kind": "written_by.from", "detail": "'1.42' -> 'e2fsprogs v1.42'"}
+{"id": "EXT4-BLOCKSIZE-006", "kind": "written_by.from", "detail": "'1.42.10' -> 'e2fsprogs v1.42.10'"}
+{"id": "EXT4-CASEFOLD-001", "kind": "written_by.from", "detail": "'e2fsprogs 1.45.1' -> 'e2fsprogs v1.45.1'"}
+{"id": "EXT4-CASEFOLD-002", "kind": "written_by.from", "detail": "'e2fsprogs 1.45.0' -> 'e2fsprogs v1.45.0'"}
+{"id": "EXT4-CASEFOLD-004", "kind": "written_by.from", "detail": "'e2fsprogs 1.45.1' -> 'e2fsprogs v1.45.1'"}
+{"id": "EXT4-CASEFOLD-006", "kind": "written_by.from", "detail": "'e2fsprogs 1.45.1' -> 'e2fsprogs v1.45.1'"}
+{"id": "EXT4-CASEFOLD-011", "kind": "notes: Merged -> Also covers", "detail": "EXT4-INLINE-027"}
+{"id": "EXT4-CASEFOLD-015", "kind": "written_by.from", "detail": "'kernel v5.13-rc1' -> 'v5.13'"}
+{"id": "EXT4-CASEFOLD-016", "kind": "written_by.from", "detail": "'kernel v5.13-rc1' -> 'v5.13'"}
+{"id": "EXT4-CASEFOLD-016", "kind": "notes: Merged -> Also covers", "detail": "EXT4-HTREE-015"}
+{"id": "EXT4-CASEFOLD-017", "kind": "written_by.from", "detail": "'kernel v5.13-rc1' -> 'v5.13'"}
+{"id": "EXT4-CASEFOLD-018", "kind": "written_by.from", "detail": "'e2fsprogs 1.45.0' -> 'e2fsprogs v1.45.0'"}
+{"id": "EXT4-CASEFOLD-018", "kind": "written_by.to", "detail": "'e2fsprogs 1.45.0' -> 'e2fsprogs v1.45.0'"}
+{"id": "EXT4-CASEFOLD-019", "kind": "written_by.from", "detail": "'kernel v5.13-rc1' -> 'v5.13'"}
+{"id": "EXT4-CASEFOLD-028", "kind": "written_by.from", "detail": "'kernel v5.13-rc1' -> 'v5.13'"}
+{"id": "EXT4-CASEFOLD-031", "kind": "written_by.from", "detail": "'kernel v6.12-rc3' -> 'v6.12'"}
+{"id": "EXT4-CASEFOLD-031", "kind": "written_by.to", "detail": "'kernel v6.13-rc2' -> 'v6.12'"}
+{"id": "EXT4-CRYPT-004", "kind": "notes: Merged -> Also covers", "detail": "EXT4-XATTR-016"}
+{"id": "EXT4-CRYPT-012", "kind": "written_by.from", "detail": "'e2fsprogs 1.46.0' -> 'e2fsprogs v1.46.0'"}
+{"id": "EXT4-CRYPT-022", "kind": "notes: Merged -> Also covers", "detail": "EXT4-INLINE-028"}
+{"id": "EXT4-CRYPT-023", "kind": "notes: Merged -> Also covers", "detail": "EXT4-SYMLINK-012"}
+{"id": "EXT4-CRYPT-024", "kind": "notes: Merged -> Also covers", "detail": "EXT4-SYMLINK-013"}
+{"id": "EXT4-CSUM-002", "kind": "written_by.from", "detail": "'e2fsprogs v1.41' -> '<= v2.6.28'"}
+{"id": "EXT4-CSUM-002", "kind": "notes: Merged -> Also covers", "detail": "EXT4-GROUPS-035"}
+{"id": "EXT4-CSUM-006", "kind": "notes: Merged -> Also covers", "detail": "EXT4-FEATURES-017"}
+{"id": "EXT4-DIR-002", "kind": "notes: Merged -> Also covers", "detail": "EXT4-SPECIAL-010"}
+{"id": "EXT4-DIR-006", "kind": "notes: Merged -> Also covers", "detail": "EXT4-CSUM-012"}
+{"id": "EXT4-DIR-007", "kind": "written_by.from", "detail": "'v5.13-rc1' -> 'v5.13'"}
+{"id": "EXT4-DIR-008", "kind": "written_by.from", "detail": "'v5.13-rc1' -> 'v5.13'"}
+{"id": "EXT4-DIR-014", "kind": "notes: Merged -> Also covers", "detail": "EXT4-CSUM-014"}
+{"id": "EXT4-DIR-021", "kind": "written_by.from", "detail": "'e2fsprogs 1.40' -> '<= v2.6.28'"}
+{"id": "EXT4-DIR-022", "kind": "written_by.from", "detail": "'e2fsprogs 0.5b' -> '<= v2.6.28'"}
+{"id": "EXT4-DIR-022", "kind": "written_by.to", "detail": "'e2fsprogs 1.39' -> 'e2fsprogs v1.39'"}
+{"id": "EXT4-DIR-023", "kind": "requires", "detail": "dropped mke2fs:-O ^dir_index (trigger does not need it)"}
+{"id": "EXT4-DIR-025", "kind": "written_by.to", "detail": "'e2fsprogs 1.29' -> 'e2fsprogs v1.29'"}
+{"id": "EXT4-EAINODE-003", "kind": "notes: Merged -> Also covers", "detail": "EXT4-TIME-028"}
+{"id": "EXT4-EAINODE-014", "kind": "written_by.from", "detail": "'v1.44.0-rc1' -> 'e2fsprogs v1.44.0'"}
+{"id": "EXT4-EXTENTS-005", "kind": "written_by.from", "detail": "'e2fsprogs 1.43' -> 'e2fsprogs v1.43'"}
+{"id": "EXT4-EXTENTS-020", "kind": "written_by.from", "detail": "'1.42' -> 'e2fsprogs v1.42'"}
+{"id": "EXT4-EXTENTS-023", "kind": "written_by.from", "detail": "'1.42.10' -> 'e2fsprogs v1.42.10'"}
+{"id": "EXT4-EXTENTS-024", "kind": "written_by.from", "detail": "'v2.6.23-rc1' -> '<= v2.6.28'"}
+{"id": "EXT4-EXTENTS-025", "kind": "written_by.from", "detail": "'v2.6.23-rc1' -> '<= v2.6.28'"}
+{"id": "EXT4-EXTENTS-026", "kind": "written_by.from", "detail": "'v2.6.23-rc1' -> '<= v2.6.28'"}
+{"id": "EXT4-EXTENTS-030", "kind": "written_by.from", "detail": "'v2.6.26-rc1' -> '<= v2.6.28'"}
+{"id": "EXT4-EXTENTS-031", "kind": "written_by.from", "detail": "'v7.0-rc1' -> 'v7.0'"}
+{"id": "EXT4-EXTENTS-035", "kind": "written_by.from", "detail": "'1.42' -> 'e2fsprogs v1.42'"}
+{"id": "EXT4-EXTENTS-036", "kind": "written_by.from", "detail": "'1.42' -> 'e2fsprogs v1.42'"}
+{"id": "EXT4-FASTCOMMIT-001", "kind": "written_by.from", "detail": "'e2fsprogs 1.46.0' -> 'e2fsprogs v1.46.0'"}
+{"id": "EXT4-FASTCOMMIT-003", "kind": "written_by.from", "detail": "'v5.10-rc1' -> 'v5.10'"}
+{"id": "EXT4-FASTCOMMIT-004", "kind": "written_by.from", "detail": "'v5.10-rc1' -> 'v5.10'"}
+{"id": "EXT4-FASTCOMMIT-029", "kind": "written_by.from", "detail": "'v5.10-rc1' -> 'v5.10'"}
+{"id": "EXT4-FEATURES-011", "kind": "notes: Merged -> Also covers", "detail": "EXT4-STATE-016"}
+{"id": "EXT4-FEATURES-014", "kind": "written_by.from", "detail": "'e2fsprogs 1.44.3' -> 'e2fsprogs v1.44.3'"}
+{"id": "EXT4-GROUPS-005", "kind": "written_by.from", "detail": "'1.42.10' -> 'e2fsprogs v1.42.10'"}
+{"id": "EXT4-GROUPS-006", "kind": "written_by.from", "detail": "'1.42.10' -> 'e2fsprogs v1.42.10'"}
+{"id": "EXT4-GROUPS-007", "kind": "written_by.from", "detail": "'1.42.10' -> 'e2fsprogs v1.42.10'"}
+{"id": "EXT4-GROUPS-009", "kind": "written_by.from", "detail": "'1.42' -> 'e2fsprogs v1.42'"}
+{"id": "EXT4-GROUPS-015", "kind": "written_by.from", "detail": "'1.41' -> '<= v2.6.28'"}
+{"id": "EXT4-GROUPS-016", "kind": "written_by.from", "detail": "'1.41' -> '<= v2.6.28'"}
+{"id": "EXT4-GROUPS-018", "kind": "written_by.from", "detail": "'1.42.12' -> 'e2fsprogs v1.42.12'"}
+{"id": "EXT4-GROUPS-020", "kind": "notes: Merged -> Also covers", "detail": "EXT4-SUPER-056"}
+{"id": "EXT4-GROUPS-021", "kind": "notes: Merged -> Also covers", "detail": "EXT4-SUPER-057"}
+{"id": "EXT4-GROUPS-037", "kind": "written_by.from", "detail": "'e2fsprogs v1.41' -> '<= v2.6.28'"}
+{"id": "EXT4-GROUPS-038", "kind": "written_by.from", "detail": "'1.42' -> 'e2fsprogs v1.42'"}
+{"id": "EXT4-GROUPS-039", "kind": "written_by.from", "detail": "'1.42.10' -> 'e2fsprogs v1.42.10'"}
+{"id": "EXT4-GROUPS-040", "kind": "written_by.from", "detail": "'e2fsprogs v1.41' -> '<= v2.6.28'"}
+{"id": "EXT4-HTREE-019", "kind": "notes: Merged -> Also covers", "detail": "EXT4-CSUM-013"}
+{"id": "EXT4-HTREE-026", "kind": "written_by.from", "detail": "'e2fsprogs 1.28' -> '<= v2.6.28'"}
+{"id": "EXT4-HTREE-026", "kind": "written_by.to", "detail": "'e2fsprogs 1.41.3' -> 'e2fsprogs v1.41.3'"}
+{"id": "EXT4-HTREE-027", "kind": "written_by.from", "detail": "'e2fsprogs v1.40.5' -> '<= v2.6.28'"}
+{"id": "EXT4-HTREE-033", "kind": "written_by.to", "detail": "'e2fsprogs 1.29' -> 'e2fsprogs v1.29'"}
+{"id": "EXT4-IFLAGS-012", "kind": "notes: Merged -> Also covers", "detail": "EXT4-BLOCKMAP-031"}
+{"id": "EXT4-IFLAGS-012", "kind": "notes: Merged -> Also covers", "detail": "EXT4-JOURNAL-047"}
+{"id": "EXT4-IFLAGS-017", "kind": "notes: Merged -> Also covers", "detail": "EXT4-PROJECT-004"}
+{"id": "EXT4-INLINE-018", "kind": "written_by.from", "detail": "'1.42.3' -> 'e2fsprogs v1.42.3'"}
+{"id": "EXT4-INLINE-030", "kind": "written_by.from", "detail": "'1.44.0' -> 'e2fsprogs v1.44.0'"}
+{"id": "EXT4-INLINE-031", "kind": "written_by.from", "detail": "'1.43.0' -> 'e2fsprogs v1.43.0'"}
+{"id": "EXT4-INLINE-036", "kind": "written_by.from", "detail": "'v5.13-rc1' -> 'v5.13'"}
+{"id": "EXT4-INODE-001", "kind": "written_by.from", "detail": "'<= v2.6.12' -> '<= v2.6.28'"}
+{"id": "EXT4-INODE-002", "kind": "written_by.from", "detail": "'v4.4-rc1' -> 'v4.4'"}
+{"id": "EXT4-INODE-003", "kind": "written_by.from", "detail": "'v2.6.25' -> '<= v2.6.28'"}
+{"id": "EXT4-INODE-011", "kind": "notes: Merged -> Also covers", "detail": "EXT4-TIME-022"}
+{"id": "EXT4-INODE-015", "kind": "written_by.from", "detail": "'e2fsprogs v1.41.0' -> '<= v2.6.28'"}
+{"id": "EXT4-INODE-028", "kind": "written_by.from", "detail": "'v2.6.25-rc1' -> '<= v2.6.28'"}
+{"id": "EXT4-INODE-033", "kind": "notes: Merged -> Also covers", "detail": "EXT4-STATE-022"}
+{"id": "EXT4-INODE-033", "kind": "notes: Merged -> Also covers", "detail": "EXT4-TIME-027"}
+{"id": "EXT4-INODE-038", "kind": "written_by.from", "detail": "'v2.6.25-rc1' -> '<= v2.6.28'"}
+{"id": "EXT4-INODE-039", "kind": "written_by.from", "detail": "'<= v2.6.12' -> '<= v2.6.28'"}
+{"id": "EXT4-JOURNAL-002", "kind": "notes: Merged -> Also covers", "detail": "EXT4-BLOCKMAP-029"}
+{"id": "EXT4-JOURNAL-058", "kind": "written_by.from", "detail": "'v2.6.23' -> '<= v2.6.28'"}
+{"id": "EXT4-LINKS-009", "kind": "written_by.from", "detail": "'<= v2.6.12' -> '<= v2.6.28'"}
+{"id": "EXT4-LINKS-010", "kind": "written_by.from", "detail": "'<= v2.6.12' -> '<= v2.6.28'"}
+{"id": "EXT4-MMP-011", "kind": "notes: Merged -> Also covers", "detail": "EXT4-CSUM-016"}
+{"id": "EXT4-NAMES-015", "kind": "written_by.from", "detail": "'v2.6.29-rc1' -> 'v2.6.29'"}
+{"id": "EXT4-ORPHAN-008", "kind": "written_by.from", "detail": "'e2fsprogs 1.47.0' -> 'e2fsprogs v1.47.0'"}
+{"id": "EXT4-ORPHAN-009", "kind": "written_by.from", "detail": "'e2fsprogs 1.47.0' -> 'e2fsprogs v1.47.0'"}
+{"id": "EXT4-ORPHAN-010", "kind": "written_by.from", "detail": "'e2fsprogs 1.47.4' -> 'e2fsprogs v1.47.4'"}
+{"id": "EXT4-ORPHAN-011", "kind": "written_by.from", "detail": "'e2fsprogs 1.47.0' -> 'e2fsprogs v1.47.0'"}
+{"id": "EXT4-ORPHAN-012", "kind": "written_by.from", "detail": "'e2fsprogs 1.47.0' -> 'e2fsprogs v1.47.0'"}
+{"id": "EXT4-ORPHAN-012", "kind": "notes: Merged -> Also covers", "detail": "EXT4-CSUM-017"}
+{"id": "EXT4-ORPHAN-013", "kind": "written_by.from", "detail": "'e2fsprogs 1.47.0' -> 'e2fsprogs v1.47.0'"}
+{"id": "EXT4-ORPHAN-014", "kind": "written_by.from", "detail": "'Linux 5.15 / e2fsprogs 1.47.0' -> 'v5.15'"}
+{"id": "EXT4-ORPHAN-015", "kind": "written_by.from", "detail": "'Linux 5.15 / e2fsprogs 1.47.0' -> 'v5.15'"}
+{"id": "EXT4-ORPHAN-016", "kind": "written_by.from", "detail": "'Linux 5.15 / e2fsprogs 1.47.0' -> 'v5.15'"}
+{"id": "EXT4-ORPHAN-017", "kind": "written_by.from", "detail": "'Linux 5.15 / e2fsprogs 1.47.0' -> 'v5.15'"}
+{"id": "EXT4-ORPHAN-018", "kind": "written_by.from", "detail": "'Linux 5.15 / e2fsprogs 1.47.0' -> 'v5.15'"}
+{"id": "EXT4-ORPHAN-019", "kind": "written_by.from", "detail": "'e2fsprogs 1.47.0' -> 'e2fsprogs v1.47.0'"}
+{"id": "EXT4-ORPHAN-021", "kind": "written_by.from", "detail": "'e2fsprogs 1.47.0' -> 'e2fsprogs v1.47.0'"}
+{"id": "EXT4-ORPHAN-021", "kind": "written_by.to", "detail": "'e2fsprogs 1.47.3' -> 'e2fsprogs v1.47.3'"}
+{"id": "EXT4-OWNER-010", "kind": "notes: Merged -> Also covers", "detail": "EXT4-SPECIAL-014"}
+{"id": "EXT4-OWNER-012", "kind": "written_by.from", "detail": "'e2fsprogs v1.07' -> '<= v2.6.28'"}
+{"id": "EXT4-PROJECT-007", "kind": "notes: Merged -> Also covers", "detail": "EXT4-OWNER-013"}
+{"id": "EXT4-QUOTA-004", "kind": "notes", "detail": "named the e2fsprogs v1.42 hidden-inode writer"}
+{"id": "EXT4-QUOTA-005", "kind": "notes", "detail": "named the e2fsprogs v1.42 hidden-inode writer"}
+{"id": "EXT4-QUOTA-006", "kind": "notes", "detail": "named the e2fsprogs v1.42 hidden-inode writer"}
+{"id": "EXT4-QUOTA-007", "kind": "notes", "detail": "named the e2fsprogs v1.42 hidden-inode writer"}
+{"id": "EXT4-QUOTA-008", "kind": "notes", "detail": "named the e2fsprogs v1.42 hidden-inode writer"}
+{"id": "EXT4-QUOTA-011", "kind": "notes", "detail": "named the e2fsprogs v1.42 hidden-inode writer"}
+{"id": "EXT4-QUOTA-018", "kind": "written_by.from -> null", "detail": "'any' -> None"}
+{"id": "EXT4-RESIZE-001", "kind": "notes: Merged -> Also covers", "detail": "EXT4-BLOCKMAP-028"}
+{"id": "EXT4-RESIZE-005", "kind": "written_by.from", "detail": "'e2fsprogs 1.44.3' -> 'e2fsprogs v1.44.3'"}
+{"id": "EXT4-RESIZE-006", "kind": "written_by.to", "detail": "'e2fsprogs 1.44.2' -> 'e2fsprogs v1.44.2'"}
+{"id": "EXT4-RESIZE-015", "kind": "notes: Merged -> Also covers", "detail": "EXT4-STATE-021"}
+{"id": "EXT4-RESIZE-021", "kind": "written_by.from", "detail": "'1.42.10' -> 'e2fsprogs v1.42.10'"}
+{"id": "EXT4-RESIZE-022", "kind": "written_by.from", "detail": "'1.42' -> 'e2fsprogs v1.42'"}
+{"id": "EXT4-SPECIALINO-002", "kind": "notes: Merged -> Also covers", "detail": "EXT4-BLOCKMAP-030"}
+{"id": "EXT4-SPECIALINO-015", "kind": "notes: Merged -> Also covers", "detail": "EXT4-DIR-016"}
+{"id": "EXT4-SPECIALINO-019", "kind": "written_by.from", "detail": "'e2fsprogs 1.30' -> '<= v2.6.28'"}
+{"id": "EXT4-SPECIALINO-020", "kind": "written_by.from", "detail": "'e2fsprogs 0.5b' -> '<= v2.6.28'"}
+{"id": "EXT4-SPECIALINO-020", "kind": "written_by.to", "detail": "'e2fsprogs 1.29' -> 'e2fsprogs v1.29'"}
+{"id": "EXT4-SPECIALINO-021", "kind": "written_by.from", "detail": "'e2fsprogs 1.19' -> '<= v2.6.28'"}
+{"id": "EXT4-SPECIALINO-022", "kind": "written_by.from", "detail": "'e2fsprogs 0.5b' -> '<= v2.6.28'"}
+{"id": "EXT4-SPECIALINO-022", "kind": "written_by.to", "detail": "'e2fsprogs 1.17' -> 'e2fsprogs v1.17'"}
+{"id": "EXT4-SPECIALINO-023", "kind": "written_by.from", "detail": "'e2fsprogs 0.5b' -> '<= v2.6.28'"}
+{"id": "EXT4-SPECIALINO-024", "kind": "written_by.from", "detail": "'e2fsprogs 0.5b' -> '<= v2.6.28'"}
+{"id": "EXT4-SPECIALINO-025", "kind": "written_by.from", "detail": "'mke2fs 0.2b' -> '<= v2.6.28'"}
+{"id": "EXT4-SPECIALINO-025", "kind": "written_by.to -> null", "detail": "'mke2fs 0.2b' -> None"}
+{"id": "EXT4-SPECIALINO-027", "kind": "written_by.from", "detail": "'0.5b' -> '<= v2.6.28'"}
+{"id": "EXT4-STATE-001", "kind": "notes: Merged -> Also covers", "detail": "EXT4-JOURNAL-019"}
+{"id": "EXT4-STATE-001", "kind": "notes: Merged -> Also covers", "detail": "EXT4-SUPER-012"}
+{"id": "EXT4-STATE-003", "kind": "notes: Merged -> Also covers", "detail": "EXT4-JOURNAL-020"}
+{"id": "EXT4-STATE-004", "kind": "notes: Merged -> Also covers", "detail": "EXT4-SUPER-013"}
+{"id": "EXT4-STATE-005", "kind": "written_by.from", "detail": "'v2.6.36-rc1' -> 'v2.6.36'"}
+{"id": "EXT4-STATE-005", "kind": "notes: Merged -> Also covers", "detail": "EXT4-SUPER-014"}
+{"id": "EXT4-STATE-005", "kind": "notes: Merged -> Also covers", "detail": "EXT4-SUPER-050"}
+{"id": "EXT4-STATE-005", "kind": "notes: Merged -> Also covers", "detail": "EXT4-TIME-032"}
+{"id": "EXT4-STATE-006", "kind": "notes: Merged -> Also covers", "detail": "EXT4-SUPER-051"}
+{"id": "EXT4-STATE-007", "kind": "notes: Merged -> Also covers", "detail": "EXT4-SUPER-052"}
+{"id": "EXT4-STATE-025", "kind": "written_by.from", "detail": "'v2.6.36-rc1' -> 'v2.6.36'"}
+{"id": "EXT4-STATE-028", "kind": "written_by.from", "detail": "'e2fsprogs 1.46.0' -> 'e2fsprogs v1.46.0'"}
+{"id": "EXT4-STATE-028", "kind": "notes: Merged -> Also covers", "detail": "EXT4-FASTCOMMIT-022"}
+{"id": "EXT4-SUPER-003", "kind": "notes: Merged -> Also covers", "detail": "EXT4-INODE-006"}
+{"id": "EXT4-SUPER-003", "kind": "notes: Merged -> Also covers", "detail": "EXT4-SPECIALINO-013"}
+{"id": "EXT4-SUPER-005", "kind": "notes: Merged -> Also covers", "detail": "EXT4-SPECIALINO-012"}
+{"id": "EXT4-SUPER-010", "kind": "written_by.from", "detail": "'e2fsprogs 1.05' -> '<= v2.6.28'"}
+{"id": "EXT4-SUPER-010", "kind": "notes: Merged -> Also covers", "detail": "EXT4-INODE-030"}
+{"id": "EXT4-SUPER-019", "kind": "written_by.from", "detail": "'e2fsprogs 1.40' -> '<= v2.6.28'"}
+{"id": "EXT4-SUPER-019", "kind": "notes: Merged -> Also covers", "detail": "EXT4-HTREE-010"}
+{"id": "EXT4-SUPER-020", "kind": "written_by.from", "detail": "'e2fsprogs 1.40' -> '<= v2.6.28'"}
+{"id": "EXT4-SUPER-020", "kind": "notes: Merged -> Also covers", "detail": "EXT4-HTREE-011"}
+{"id": "EXT4-SUPER-021", "kind": "written_by.to", "detail": "'e2fsprogs 1.39' -> 'e2fsprogs v1.39'"}
+{"id": "EXT4-SUPER-021", "kind": "notes: Merged -> Also covers", "detail": "EXT4-HTREE-012"}
+{"id": "EXT4-SUPER-023", "kind": "notes: Merged -> Also covers", "detail": "EXT4-STATE-019"}
+{"id": "EXT4-SUPER-025", "kind": "notes: Merged -> Also covers", "detail": "EXT4-HTREE-013"}
+{"id": "EXT4-SUPER-029", "kind": "notes: Merged -> Also covers", "detail": "EXT4-JOURNAL-045"}
+{"id": "EXT4-SUPER-041", "kind": "notes: Merged -> Also covers", "detail": "EXT4-STATE-018"}
+{"id": "EXT4-SUPER-047", "kind": "written_by.from", "detail": "'e2fsprogs 1.41.5' -> 'e2fsprogs v1.41.5'"}
+{"id": "EXT4-SUPER-048", "kind": "notes: Merged -> Also covers", "detail": "EXT4-STATE-020"}
+{"id": "EXT4-SUPER-054", "kind": "written_by.to", "detail": "'e2fsprogs 1.45.7' -> 'e2fsprogs v1.45.7'"}
+{"id": "EXT4-SUPER-054", "kind": "notes: Merged -> Also covers", "detail": "EXT4-BIGALLOC-009"}
+{"id": "EXT4-SUPER-055", "kind": "written_by.from", "detail": "'e2fsprogs 1.46.0' -> 'e2fsprogs v1.46.0'"}
+{"id": "EXT4-SUPER-055", "kind": "notes: Merged -> Also covers", "detail": "EXT4-BIGALLOC-008"}
+{"id": "EXT4-SUPER-059", "kind": "notes: Merged -> Also covers", "detail": "EXT4-GROUPS-013"}
+{"id": "EXT4-SUPER-060", "kind": "written_by.from", "detail": "'e2fsprogs 1.42' -> 'e2fsprogs v1.42'"}
+{"id": "EXT4-SUPER-061", "kind": "notes: Merged -> Also covers", "detail": "EXT4-GROUPS-014"}
+{"id": "EXT4-SUPER-063", "kind": "notes: Merged -> Also covers", "detail": "EXT4-GROUPS-033"}
+{"id": "EXT4-SUPER-067", "kind": "notes: Merged -> Also covers", "detail": "EXT4-GROUPS-032"}
+{"id": "EXT4-SUPER-069", "kind": "notes: Merged -> Also covers", "detail": "EXT4-JOURNAL-007"}
+{"id": "EXT4-SUPER-073", "kind": "notes: Merged -> Also covers", "detail": "EXT4-GROUPS-034"}
+{"id": "EXT4-SUPER-078", "kind": "written_by.from", "detail": "'e2fsprogs 1.39' -> '<= v2.6.28'"}
+{"id": "EXT4-SUPER-079", "kind": "written_by.to", "detail": "'e2fsprogs 1.11' -> 'e2fsprogs v1.11'"}
+{"id": "EXT4-SUPER-081", "kind": "written_by.from", "detail": "'e2fsprogs 1.41.13' -> 'e2fsprogs v1.41.13'"}
+{"id": "EXT4-SUPER-083", "kind": "notes: Merged -> Also covers", "detail": "EXT4-SPECIALINO-014"}
+{"id": "EXT4-SYMLINK-003", "kind": "notes: Merged -> Also covers", "detail": "EXT4-INLINE-032"}
+{"id": "EXT4-SYMLINK-004", "kind": "notes: Merged -> Also covers", "detail": "EXT4-BLOCKMAP-027"}
+{"id": "EXT4-SYMLINK-016", "kind": "written_by.from", "detail": "'v2.6.26-rc1' -> '<= v2.6.28'"}
+{"id": "EXT4-TIME-016", "kind": "notes: Merged -> Also covers", "detail": "EXT4-INODE-008"}
+{"id": "EXT4-VERITY-015", "kind": "notes: Merged -> Also covers", "detail": "EXT4-INLINE-029"}
+{"id": "EXT4-VERITY-019", "kind": "option key", "detail": "requires: mkfs.ext4:-O -> mke2fs:-O"}
+{"id": "EXT4-VERITY-020", "kind": "option key", "detail": "requires: mkfs.ext4:-O -> mke2fs:-O"}
+{"id": "EXT4-XATTR-024", "kind": "notes: Merged -> Also covers", "detail": "EXT4-SYMLINK-008"}
+{"id": "EXT4-XATTR-024", "kind": "notes: Merged -> Also covers", "detail": "EXT4-SYMLINK-009"}
+{"id": "EXT4-XATTR-024", "kind": "notes: Merged -> Also covers", "detail": "EXT4-SPECIAL-012"}
+{"id": "EXT4-XATTR-026", "kind": "notes: Merged -> Also covers", "detail": "EXT4-CSUM-015"}
