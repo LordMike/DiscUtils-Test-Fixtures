@@ -87,7 +87,7 @@ The work is a pipeline of five phases. Each phase produces one artefact, and the
 ```mermaid
 flowchart LR
     V([New driver version]) -. rerun, append cases .-> P1
-    P1["1 Discover<br/>Feature catalog, per filesystem"] --> P2["2 Prove and plan<br/>Proven cases, image plan + not-covered list"]
+    P1["1 Discover<br/>Feature catalog, failure cases, version ledger"] --> P2["2 Prove and plan<br/>Proven cases, image plan + not-covered list"]
     P2 --> P3["3 Build<br/>Images + build record"]
     P3 --> P4["4 Describe<br/>Manifests + evidence report"]
     P4 --> P5["5 Consume<br/>Deviation list + snapshots"]
@@ -152,9 +152,9 @@ A case ID is never renumbered and never reused. A case that turns out to be wron
 | ID and name | Permanent ID, short descriptive name |
 | Source | Citation: documentation section, driver source file, struct field or flag |
 | Basis | Specified (in the format documentation) or observed (seen in driver behaviour only) |
-| Since | Driver or format version in which it appeared |
+| Since | First release of an official writer (the driver or the filesystem's own tools) that produces it; mainline and upstream release tags only |
 | Version signal | How it is recorded on disk: version number, flag and compatibility class, per-structure version, or not recorded |
-| Written by | The range of driver versions that produce it, and the option needed if the latest still can |
+| Written by | The ranges of releases in which an official writer produces it, each naming the writer, and the option needed if the latest still can |
 | Trigger | How to make the origin driver produce it |
 | Proof | The assertion on the physical manifest that shows it is present in an image |
 | Logical effect | What a correct reader should expose because of it |
@@ -162,7 +162,8 @@ A case ID is never renumbered and never reused. A case that turns out to be wron
 | Excludes | Cases or format options it cannot coexist with |
 | Applies to | The kinds of object the case can sit on: file, directory, symlink, device node and so on |
 | Interacts with | Other cases whose on-disk form or reading logic changes when combined with this one |
-| Status | Active, retired, could not trigger, or not relevant, with a reason |
+| Status | Hypothesis, reader-only (no official writer produces it, the official driver reads it as valid), proven, could not trigger, not relevant, or retired (wrong, duplicate, out of scope, or moved to an invariant), with a reason |
+| Incomplete | What could not be established yet. Empty at the end of every phase |
 
 A case is not finished until it has both a trigger and a proof. A case that cannot be triggered cannot be built. A case that cannot be proven cannot be counted as covered.
 
@@ -328,15 +329,19 @@ One question is left open here: how far back each filesystem's history is in sco
 
 ### Failure cases: a second Phase 1 artifact
 
-The feature catalog covers what the driver writes. A reader also has to cope with volumes that break the format's rules, and a
-parser may offer a strict mode (every violation is an error) and a lenient mode (tolerable violations are passed and reported,
-while loops and impossible structures still fail). Counting bit flips would give trillions of cases; almost every flip breaks one
-of a few hundred rules, so Phase 1 also produces `invariants.jsonl`: one case per rule, with how to break it by a single targeted
-edit on a corpus image, the check in the reference driver or checker that enforces it, and the expected result in each mode. The
-class comes from the reference implementation: what the driver refuses is strict, what it tolerates or the checker fixes without
-loss is lenient. The rules are checked for completeness against lists extracted by script, such as e2fsck's problem table and the
-driver's corruption-report sites. These failure images are the one place where editing bytes is the point; the origin-built
-corpus itself never does it. Random bit flips stay with fuzzing in Phase 5.
+The feature catalog covers what the driver writes. A reader also has to cope with volumes that break the format's rules. Counting bit
+flips would give trillions of cases; almost every flip breaks one of a few hundred rules, so Phase 1 also produces
+`invariants.jsonl`: one case per rule, with how to break it by a single targeted edit on a corpus image, and what the official
+programs do when it is broken. The kernel's action is recorded per path (read, write, mount) as one of: refuse the mount, mount
+read-only only, fail on access to the object, remount read-only, log and carry on, or not detect it; and with the mount option or
+setting it depends on. The checker's action is recorded as fix without loss, fix that discards data, report only, abort, or not
+detect it. Each is cited at the check site.
+
+The corpus records behaviour, not a reader policy. Whether a reader stops or carries on depends on what it is for: a recovery tool
+reads as much as it can, a driver that aims to behave like the official one refuses where it refuses. A consumer derives its own
+strict or lenient policy from the recorded facts. The rules are checked for completeness against lists extracted by script, such as
+e2fsck's problem table and the driver's corruption-report sites. These failure images are the one place where editing bytes is the
+point; the origin-built corpus itself never does it. Random bit flips stay with fuzzing in Phase 5.
 
 ### How history is found (revised after the first ext4 run)
 
@@ -347,6 +352,38 @@ Discovery works off "now", the newest driver, and nobody is asked which version 
 3. **Checkpoints.** A person sets a cut-off, balancing effort against the likelihood of meeting volumes that old; effort counts both discovering old forms and implementing readers for them. The version-survey step reads `since` and the past forms, derives the releases at which something changed, and reads only those releases, for only those changes, to describe the past forms. Their anchor lists are also diffed against today's.
 
 The first ext4 run showed why: research on a single pinned release immediately met version-dependent forms (the xattr hash changed meaning in Linux 6.2), and had no place to put them.
+
+Versions are mainline release tags for kernels and upstream release tags for tools. Stable and distribution branches are out of
+scope, and back-ports are not traced: the corpus tests forms, not which build wrote them.
+
+### Writers, and where a form goes (decided after the first ext4 run)
+
+Only the official writers count: the filesystem's own driver and its own user-space tools (for ext4, the kernel driver, with the old
+ext3 driver up to its removal, and e2fsprogs). Many other programs can write a filesystem, DiscUtils among them; the goal is images
+the official driver reads and understands. A manual field edit is not a writer. So `since` is the first release of an official
+writer that produces the form, not the release that first defined it.
+
+A form no official writer produces goes by what the official driver does with it: if the driver or checker refuses or repairs it, it
+is an invariant; if the driver reads it as valid, it stays a case with status `reader-only`, built in Phase 2 by a field edit.
+Retirement is only for records that are wrong, duplicates, or entirely older than the cut-off. Whether `reader-only` cases are worth
+their cost is to be reviewed after the first Phase 2 run.
+
+### Every claim checked, every gap loud (decided after the first ext4 run)
+
+The catalog is too large for anyone to check by hand: the first ext4 run produced about 850 cases, 400 invariants and 100 ledger rows,
+each with citations into two source trees and a dozen releases. So the skills are built to catch mistakes and to make every gap
+visible, rather than to trust any one agent:
+
+- **Three outcomes per claim.** Found (a citation with a short quote), checked and absent (with a search anyone can rerun), or
+  incomplete (with what is missing). There is no fourth state: no empty fields, "unknown", "unclear" or guesses. Workers stop and
+  report instead of guessing, and scripts exit with an error instead of printing a default or "absent". A phase does not end while
+  anything is incomplete.
+- **Review rounds.** After every step that writes records, scripts check every citation and rerun the recorded searches. Then fresh
+  small-model agents, given only the record and the cited source, say whether the source supports each claim. A mid-tier agent settles
+  disagreements. Up to 1% confirmed errors in a worker's output are fixed in place; above that, a fresh worker redoes the unit
+  independently and the two versions are reconciled claim by claim, which also measures how reliable the step is.
+- **Proving is the final arbiter.** Phase 1 is hypotheses with citations; Phase 2 produces every case with the official driver and
+  observes it.
 
 ## Phase 2: Plan
 

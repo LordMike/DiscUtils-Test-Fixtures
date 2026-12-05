@@ -20,9 +20,11 @@ For the filesystem in question, check which artefacts exist and how complete the
 
 | Check | Where | Means |
 |---|---|---|
-| Pinned sources | `catalog/<fs>/sources.json` | Phase 1 has started |
+| Sources | `catalog/<fs>/sources.json` | Phase 1 has started |
 | Anchor lists and mapping | `catalog/<fs>/anchors/`, `anchor-map.tsv` | Count unmapped anchor items: each is a hole in the catalog |
-| Cases by status | `catalog/<fs>/cases.jsonl` | Count `hypothesis`, `proven`, `could-not-trigger`, `not-relevant`, `retired` |
+| Cases by status | `catalog/<fs>/cases.jsonl` | Count `hypothesis`, `reader-only`, `proven`, `could-not-trigger`, `not-relevant`, `retired` |
+| Open gaps | `lint-catalog.py --done` and `check-citations.py` on `cases.jsonl` and `invariants.jsonl` | Count records with `incomplete` entries and problems reported; Phase 1 is not done while either is above 0 |
+| Invariants | `catalog/<fs>/invariants.jsonl` | Count invariants, and list items not mapped |
 | Version ledger | `catalog/<fs>/ledger.jsonl` | Count rows with no decision on "driver needed" |
 | Image plan | `catalog/<fs>/plan.json` | Phase 2 done; check every `proven` case is in an image or in `not-covered.md` |
 | Images and build records | `dataset/<fs>/*.build.json` | Phase 3; compare against the plan |
@@ -35,10 +37,12 @@ Report it as a short table: phase, state, the one number that matters. The headl
 
 Take the first line that applies:
 
-Steps 1-2 are Phase 1. Its output is the complete, definite scenario list: Phase 2 does not start while either applies or
-`lint-catalog.py` reports anything. Steps 3-4 are Phase 2.
+Steps 1-2 are Phase 1. Its output is the complete, definite scenario list: Phase 2 does not start while either applies,
+`lint-catalog.py --done` or `check-citations.py` reports anything, or a review round is unfinished. Phase 1 ends with the questions
+for the user answered and the answers in the records; then the catalog and the kept scripts are committed (conventions section 1).
+Steps 3-4 are Phase 2.
 
-1. No `sources.json`, unmapped anchor items, or unread source files: `corpus-discover`.
+1. No `sources.json`, unmapped anchor items, unread source files, or `incomplete` entries in `cases.jsonl`: `corpus-discover`.
 2. No ledger, or ledger rows undecided: `corpus-version-survey`. No `invariants.jsonl`, or unmapped invariant list items:
    `corpus-invariants` (independent of the version survey; both can run at once).
 3. Cases in `hypothesis`: `corpus-prove-case`, one worker per case. These are independent, so several run in parallel. Done when
@@ -56,8 +60,13 @@ one is unanswered, carry on with work that does not depend on it, and ask again 
 
 - how many images per filesystem are acceptable
 - how far back the filesystem's version history is in scope
-- whether a `not-relevant` or `could-not-trigger` case can really be dropped
+- whether a `not-relevant` or `could-not-trigger` case can really be dropped, and the anchor items set aside as not-relevant
 - which view of dirty or old-version images a parser is held to
+- which policy a parser applies to broken volumes (the corpus records what the official programs do; it sets no policy)
+
+Settled once for every filesystem, so not asked again: only official writers count (conventions section 3, "Writers"); versions
+are mainline and upstream release tags, with no back-ports; a form no official writer produces goes by what the official driver does
+with it ("Where a form goes").
 
 ## Starting a new filesystem
 

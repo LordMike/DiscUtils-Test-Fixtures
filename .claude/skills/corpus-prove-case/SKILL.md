@@ -25,9 +25,18 @@ the pinned format tools and the driver hosts closest to the pinned version, as s
 user to pick a single route; pick per case, closest to the pinned driver.
 
 When this skill is loaded to prove many cases, you are the orchestrator. Select the `hypothesis` cases, write one brief per case (the
-case record, its citation, the pinned versions, the environment to use, the attempt limit), and dispatch. Each worker writes its
-scripts, its evidence folder and `work/prove/<CASE-ID>.json` with the outcome; a script merges the outcomes into `cases.jsonl`. You do
-not write triggers or proofs, build scratch images or read dumps yourself.
+case record, its citation, the pinned versions, the environment to use, the attempt limit), starting from
+[../_shared/brief-template.md](../_shared/brief-template.md), and dispatch. Each worker writes its scripts, its evidence and
+`.corpus-work/<fs>/prove/<CASE-ID>/out.json` with the outcome; a script merges the outcomes into `cases.jsonl`. You do not write
+triggers or proofs, build scratch images or read dumps yourself.
+
+After each batch, run a review round (conventions section 0): the reviewer gets the case record, the proof's output on `subject` and
+`control`, and the dumps, and says whether they show the claimed form. Above 1% confirmed errors in a worker's cases, a fresh worker
+redoes them.
+
+A `reader-only` case (no official writer produces it, the official driver reads it as valid) is proved by building the nearest form
+an official writer does produce, making the one field edit that turns it into the case, and showing that the official driver mounts
+and reads it without error. `producible_by` is `format-tools-only` with the edit named.
 
 A worker that is given one case runs the loop directly.
 
@@ -47,7 +56,8 @@ A worker that is given one case runs the loop directly.
    **If `control` passes:** the proof is too loose. Tighten it.
 7. **Stop** when `subject` exits 0 and `control` exits 1, or after five attempts.
 
-Keep each attempt's trigger, dump and proof output in `catalog/<fs>/evidence/<CASE-ID>/attempt-<n>/`.
+Keep each attempt's trigger, dump and proof output in `.corpus-work/<fs>/prove/<CASE-ID>/attempt-<n>/`. The committed result is the
+trigger, the proof and the case record; the attempts are working material.
 
 ## Why the control matters
 
@@ -71,8 +81,9 @@ nobody had listed, add it as a new `hypothesis` case; do not bend the current on
 
 ## Do not
 
-- Do not edit the image's bytes to make the case appear. If official means cannot reach it, that is `could-not-trigger`, and a person
-  decides whether a hand-edited image is acceptable.
+- Do not edit the image's bytes to make a case appear that an official writer is said to produce. If official means cannot reach it,
+  that is `could-not-trigger`, and a person decides whether a hand-edited image is acceptable. Only `reader-only` cases and invariant
+  breaks are made by a field edit, because no official writer produces them.
 - Do not mark a case proven on the strength of the trigger having run without error. Only the proof's exit codes count.
 - Do not write expected values (sizes, block numbers, hashes) into the proof. Assert on structure: flags, depths, counts relative to
   thresholds, presence of a record.

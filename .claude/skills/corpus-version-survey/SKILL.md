@@ -19,13 +19,20 @@ and `catalog/<fs>/ledger.jsonl` (per change, which driver can build the past for
 You are the orchestrator: you agree the cut-off with the user, compute the checkpoints by script, write briefs, dispatch, merge by
 script and report.
 
-| Step | Unit | Worker writes | Model tier |
+| Step | Unit | Worker writes (under `.corpus-work/<fs>/version/`) | Model tier |
 |---|---|---|---|
-| 1. Cut-off | (orchestrator, with the user) | `checkpoints.json` (`cutoff`) | - |
-| 2. Change points | one worker writes the script once, kept in `tools/corpus/common/` | `work/version/change-points.jsonl` | mid |
-| 3. Checkpoints | (orchestrator runs the script) | `checkpoints.json` (`releases`) | - |
-| 4. Read checkpoints | one worker per checkpoint release | `work/version/<release>.jsonl` (past-form cases) | mid |
-| 5. Decide | one worker per batch of changes | `work/version/ledger-<batch>.jsonl` | mid |
+| 1. Cut-off | (orchestrator, with the user) | `catalog/<fs>/checkpoints.json` (`cutoff`) | - |
+| 2. Change points | one worker writes the script once, kept in `tools/corpus/common/` | `change-points/out.jsonl` | mid |
+| 3. Checkpoints | (orchestrator runs the script) | `catalog/<fs>/checkpoints.json` (`releases`) | - |
+| 4. Read checkpoints | one worker per checkpoint release | `<release>/out.jsonl` (past-form cases) | mid |
+| 5. Decide | one worker per batch of change points | `decide-<batch>/out.jsonl` | mid |
+| Review | after steps 4 and 5: conventions section 0, "Review rounds" | `<step>/review/<batch>.jsonl` | small, mid to settle |
+
+Every brief starts from [../_shared/brief-template.md](../_shared/brief-template.md).
+
+**Versions are mainline.** Every version here is a mainline release tag for kernels and an upstream release tag for tools. Stable and
+distribution branches are out of scope, and back-ports are not traced: stable branches should not carry format features, and the
+corpus tests forms, not which build wrote them.
 
 ## 1. Agree the cut-off
 
@@ -42,7 +49,7 @@ older than it is out of scope: a case whose form predates it has `since: "<= <cu
 A change point is a version at which the on-disk form of something already in scope changed, so that an older release wrote it
 differently. Collect them by script from what discover already recorded:
 
-- every past-form case (`superseded_by` set) and its `written_by.to`
+- every past-form case (`superseded_by` set) and the end of its last `written_by` range
 - every line in `ledger-candidates.jsonl` that describes a changed form, meaning or default (not merely "introduced in")
 - every `since` of a case that adds a value to an existing field or flag set, where older releases wrote that field differently
 
@@ -50,7 +57,13 @@ A plain `since` on a new feature is **not** a change point. "Introduced in v4.4"
 all, which the case's version range already says; there is no older form to read. Those cases only tell Phase 2 which driver
 versions can build them.
 
-One line per change point: the version, the cases involved, what changed, and the range of releases that wrote the older form.
+**One change point per change**, identified by what changed: the field, flag or structure, and the kind of change (new meaning, new
+default, new layout, removed form). The same change seen at several releases (a kernel change and the tool release that followed, or
+a change and its later fix) is one change point that lists those releases; two unrelated changes at one release are two change
+points. The script groups by that key, and a check fails on a change point whose cases come from unrelated areas.
+
+One line per change point: the change key, what changed, the releases at which it happened, the cases involved, and the range of
+releases that wrote the older form.
 
 ## 3. Choose the checkpoints
 
@@ -63,13 +76,19 @@ approaches one release per change point, check that plain `since` values have no
 ## 4. Read each checkpoint for the identified changes
 
 One worker per checkpoint release. Its brief lists the change points that release covers, and gives the source at that tag (fetched
-the same way as the pins, `${CORPUS_SRC}/<name>/<tag>`) or, for a closed driver, the documentation for that version. It finds the
+by `fetch-sources.sh --tag <tag>` into `${CORPUS_SRC}/<repo>/<tag>`, and added to `checkpoints.json`) or, for a closed driver, the documentation for that version. It finds the
 code by symbol, not by today's file names, because files move between releases.
 
-For each change point the worker writes what the form looked like at that release, as a past-form case: `since` and
-`written_by.to`, `superseded_by` naming the current case (and `supersedes` on the current case naming it), a citation into that tag. It also runs the anchor extractors at that tag and
-diffs them against today's lists by script; a flag, field or constant that differs and is not yet a case becomes one. The same
-rules hold as in discover: definite statements only, every claim cited, nothing from memory.
+For each change point the worker writes what the form looked like at that release, as a past-form case: `since`, its `written_by`
+ranges with the writer of each, `superseded_by` naming the current case (and `supersedes` on the current case naming it), a citation
+with a quote into that tag. A claim that no release in a range wrote something carries its search in `searched`.
+
+It also runs the anchor extractors at that tag (`--at-tag`) and diffs them against today's lists by script; a flag, field or
+constant that differs and is not yet a case becomes one. Before the diff, each extractor's self-check runs at the oldest checkpoint.
+An extractor that fails there is fixed or reported first, because a failed parse that reads as "absent" would hide a real
+difference or invent one.
+
+The same rules hold as in discover: every claim found, checked and absent, or incomplete; nothing from memory.
 
 ## 5. Decide, per change, which driver can build the past form
 
@@ -85,11 +104,18 @@ Ask in this order and stop at the first answer that settles it:
 Step 2 is worth real effort: an option on the current tools is far cheaper than an old driver. The decision is recorded from the
 source and documentation here; trying it out is part of proving (Phase 2).
 
+One ledger row per change point:
+
 ```json
-{"id": "EXT4-V-007", "change": "...", "at": "v6.2", "cases": ["EXT4-XATTR-010", "EXT4-XATTR-031"],
- "recorded_as": "none", "past_form_writable_by_latest": "no", "past_form_readable_by_latest": "yes",
- "migration": "none|on-mount|on-first-write|explicit: <command>", "driver_needed": "v6.1", "source": [...]}
+{"id": "EXT4-V-007", "change_key": "xattr entry hash: signedness of name bytes", "change": "...", "at": ["v6.2"],
+ "cases": ["EXT4-XATTR-010", "EXT4-XATTR-031"], "recorded_as": "older-driver",
+ "past_form_writable_by_latest": "no", "past_form_readable_by_latest": "yes",
+ "migration": "none|on-mount|on-first-write|explicit: <command>", "driver_needed": "v6.1",
+ "source": [...], "searched": [], "incomplete": []}
 ```
+
+A row closed at question 1 (no bytes change) has `recorded_as: "none"`, `driver_needed: "none"`, and the evidence that the stored
+bytes are the same; it is never left with an empty field.
 
 A change can give rise to more than the past form. Add each that applies:
 
@@ -100,7 +126,15 @@ A change can give rise to more than the past form. Add each that applies:
 | Migrated volume | Converted automatically or by command; keep before and after |
 | Interrupted migration | A conversion cut off part-way; a state, see `corpus-build` |
 
+## Done means
+
+- every change point has exactly one ledger row, and every live past-form case is named in one (a script checks both)
+- `lint-catalog.py --done` on `cases.jsonl` and `check-citations.py` on `cases.jsonl` report nothing
+- every ledger row has `recorded_as` and `driver_needed` filled, and an empty `incomplete` list
+- every review round is finished
+
 ## Report
 
-Finish with: the cut-off and its reason, the checkpoint releases and what each covers, past-form cases added, and the driver versions
-that will have to be available for building.
+Add to `catalog/<fs>/report.md`: the cut-off, who decided it and why; the checkpoint releases and what each covers; the driver and
+tool versions that will have to be built (and any build flags, such as a configure option an old release needs); the review round
+counts.
