@@ -10,7 +10,7 @@ description: Survey how a filesystem's on-disk format changed across driver vers
 those findings back in time: it fixes how far back to go, picks the releases worth reading, and reads them for the changes already
 identified, adding the past forms as cases.
 
-Output: new cases in `cases.jsonl` (past forms, with `written_by` ranges and `supersedes` links), `catalog/<fs>/checkpoints.json`,
+Output: new cases in `cases.jsonl` (past forms, with `written_by` ranges and `superseded_by` links), `catalog/<fs>/checkpoints.json`,
 and `catalog/<fs>/ledger.jsonl` (per change, which driver can build the past form). See
 [../_shared/conventions.md](../_shared/conventions.md) for layout and IDs, and its section 0 for the orchestrator and worker roles.
 
@@ -42,7 +42,7 @@ older than it is out of scope: a case whose form predates it has `since: "<= <cu
 A change point is a version at which the on-disk form of something already in scope changed, so that an older release wrote it
 differently. Collect them by script from what discover already recorded:
 
-- every past-form case (`supersedes` set) and its `written_by.to`
+- every past-form case (`superseded_by` set) and its `written_by.to`
 - every line in `ledger-candidates.jsonl` that describes a changed form, meaning or default (not merely "introduced in")
 - every `since` of a case that adds a value to an existing field or flag set, where older releases wrote that field differently
 
@@ -67,7 +67,7 @@ the same way as the pins, `${CORPUS_SRC}/<name>/<tag>`) or, for a closed driver,
 code by symbol, not by today's file names, because files move between releases.
 
 For each change point the worker writes what the form looked like at that release, as a past-form case: `since` and
-`written_by.to`, `supersedes` naming the current case, a citation into that tag. It also runs the anchor extractors at that tag and
+`written_by.to`, `superseded_by` naming the current case (and `supersedes` on the current case naming it), a citation into that tag. It also runs the anchor extractors at that tag and
 diffs them against today's lists by script; a flag, field or constant that differs and is not yet a case becomes one. The same
 rules hold as in discover: definite statements only, every claim cited, nothing from memory.
 
