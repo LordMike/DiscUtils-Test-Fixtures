@@ -32,7 +32,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-023 | corpus-version-survey (steps 2-3) | Every `since` counted as a change point, so checkpoints approach one release each | applied (11337a0) |
 | SI-024 | corpus-invariants (strict and lenient) | Class rule does not cover checks that only fire on write paths | open |
 | SI-025 | _shared/conventions (section 0, workers) | A worker cleared the shared output folder other workers write to | open |
-| SI-026 | conventions (`since`, `written_by`), corpus-discover | No definition of a "writer", so `since` means different things in different cases | open (needs your decision) |
+| SI-026 | conventions (`since`, `written_by`), corpus-discover | No definition of a "writer", so `since` means different things in different cases | decided, not applied |
 | SI-027 | conventions (status), corpus-discover, corpus-invariants | No rule for where a form goes: feature case, invariant, or retired | open (needs your decision) |
 | SI-028 | conventions (case record) | `written_by` holds one range and is mostly left empty | open |
 | SI-029 | corpus-version-survey (steps 2, 5) | Ledger rows are per change point and tag, not per change | open |
@@ -675,6 +675,17 @@ with a tool that cannot write them, and the change points and checkpoints shift 
 - Whether out-of-tree writers (other OS drivers, forks such as Lustre) count is a per-filesystem decision for the user, recorded
   in `sources.json`.
 - `written_by.from` equals `since` unless the case says why not.
+
+**Decision (user, 5 December 2026).**
+- `since` is the first release of any writer that produces the form. The release that first defines or reads it goes in `notes`.
+- Writers are the official ones only: the filesystem's own driver, and the official user-space tools for that filesystem. For ext4
+  that is the kernel driver (with the in-tree ext3 driver up to its removal), and e2fsprogs (mke2fs, tune2fs, resize2fs, e2fsck,
+  fuse2fs and the rest). Out-of-tree and other-OS writers (the Hurd, Lustre, BSD or Windows drivers, and DiscUtils itself) are not
+  writers. There are many such tools; the goal is images the official driver reads and understands.
+- A manual field edit (`debugfs set_*`) is not a writer.
+- The "per-filesystem decision on out-of-tree writers" in the proposal is dropped: the rule is the same for every filesystem. The
+  official set is named per filesystem in `sources.json`.
+- Where an out-of-tree form still goes (retired, invariant, or a case the official driver reads) is SI-027.
 
 ## SI-027: No rule for where a form goes: feature case, invariant, or retired
 
