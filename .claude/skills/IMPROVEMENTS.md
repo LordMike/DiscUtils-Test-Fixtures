@@ -585,3 +585,6 @@ cases, ledger candidates describing a changed form, a new value in an existing f
 carries the range of releases that wrote the older form. Step 3: choose the smallest set of releases with one inside every range
 (greedy by range end, preferring long-term releases), plus the cut-off; a list approaching one release per change point is a
 warning sign.
+
+**Validated (ext4).** Rerun under the new rule on the current catalog: 34 change points and 4 checkpoint releases to read (plus the
+cut-off), against 66 change points and 48 releases before. Excluding plain `since` values removed 139 cases from the change points.
