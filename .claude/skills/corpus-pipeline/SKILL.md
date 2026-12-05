@@ -12,7 +12,8 @@ Read [DESIGN.md](../../../DESIGN.md) if you have not, and [../_shared/convention
 
 Every phase skill runs as an orchestrator with workers (conventions section 0). When you hand over to one, the session that loads it
 becomes the orchestrator: it coordinates, and subagents do the reading, scripting and building. Say so when you name the next skill,
-so the session starts in that mode instead of doing the first steps itself.
+so the session starts in that mode instead of doing the first steps itself. The orchestrating session runs on Opus, and it dispatches
+every unit to Sonnet or Haiku workers, naming the model on each dispatch (conventions section 0, "Models and parallelism").
 
 ## Work out the state
 

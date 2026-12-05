@@ -42,6 +42,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-033 | conventions (layout), all skills | Which scripts are kept, and they must run on another machine | applied (9cd257d) |
 | SI-034 | conventions section 5, all skills, lint | Gaps pass silently: guesses, empty fields and "not found" look like results | applied (9cd257d) |
 | SI-035 | conventions section 0 and 5, every skill's steps and Done means | No required review: second-reader checks were improvised by the session | applied (9cd257d) |
+| SI-036 | conventions section 0, corpus-pipeline | Model split not explicit: orchestrator model unnamed, dispatches could inherit Opus | applied (PENDING) |
 
 ---
 
@@ -962,4 +963,19 @@ not something a session may or may not think of.
     the unit is done. If the redo differs widely, the brief or the step is at fault; that is reported as a skill issue, not
     retried again.
   - Each round records which path it took and the agreement rate, so error rates per step can be compared across runs.
+
+## SI-036: Model split not explicit: orchestrator model unnamed, dispatches could inherit Opus
+
+**Skill:** conventions section 0 ("Models and parallelism"), corpus-pipeline
+**Run:** ext4 Phase 1; raised by the user, 5 December 2026
+
+**Observed.** The ext4 session named a model on every dispatch (244 Sonnet, 27 Haiku, no Opus), but the skills only gave model
+tiers. They did not say that the orchestrator is the one Opus session, that a dispatch without a model inherits the orchestrator's,
+or how far to push work down to Haiku.
+
+**Decision (user, 5 December 2026).** One Opus session coordinates; many small-model workers (Sonnet, Haiku) do the work.
+- The orchestrator is the only Opus session and does no unit work. Every dispatch names its model; no Opus workers.
+- Haiku for every step with a clear rule and a checkable answer (reviews, triage, gap filling); a step moves from Sonnet to Haiku
+  when its review rounds show Haiku meets the 1% rule.
+- Many small units, up to 15 at once with the queue kept full; a step's summary reports units per model.
 

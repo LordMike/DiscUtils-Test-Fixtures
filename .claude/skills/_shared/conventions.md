@@ -59,17 +59,29 @@ and what "done" means for the unit.
 rerun skips what is already in. Before merging a unit, it checks that the unit's output holds the number of records its log reports,
 so a missing or truncated file stops the merge instead of passing as "no findings".
 
-**Models and parallelism.** Unless the user says otherwise:
+**Models and parallelism: one large-model orchestrator, many small workers.** The orchestrator is the one session on the large
+model (Opus). It coordinates and never does unit work. Every unit goes to a worker on a smaller model, and every dispatch names the
+model explicitly: a dispatch without a model inherits the orchestrator's, which puts unit work on the large model by accident.
+Unless the user says otherwise:
 
-| Work | Model tier |
+| Work | Model |
 |---|---|
-| Research that reads driver source or documentation and decides what a case is | mid (e.g. Sonnet) |
-| Writing and debugging scripts: fetchers, extractors, triggers, proofs, walkers | mid |
-| Settling a disagreement from a review round | mid |
-| Review rounds; mechanical work with a clear rule (anchor-map gap filling, triage by file name) | small (e.g. Haiku) |
+| Coordinating: briefs, dispatch, merges, checks, questions to the user, the report | Opus (the orchestrator only) |
+| Research that reads driver source or documentation and decides what a case is | Sonnet |
+| Writing and debugging scripts: fetchers, extractors, triggers, proofs, walkers | Sonnet |
+| Settling a disagreement from a review round; redoing a unit above the 1% rule | Sonnet |
+| Review rounds; triage by file name; anchor-map gap filling; any step with a clear rule and a checkable answer | Haiku |
 
-Run at most 10 to 15 workers at once. Size a unit so it finishes in one worker's context with room to spare. If a worker reports that
-it ran short of room or skipped part of its input, split the unit and rerun it.
+Prefer the smaller model whenever a step can be written as a clear rule with an answer a script or a reviewer can check; move a step
+from Sonnet to Haiku when its review rounds show Haiku does it at or below the 1% error rate. Never dispatch an Opus worker; a unit
+that seems to need one is too large or too vague, so split it or sharpen its brief.
+
+Prefer many small units over few large ones: a small unit fits a small model's context with room to spare, fails cheaply, and is
+cheap to redo under the 1% rule. Run up to 15 workers at once, and keep the queue full: dispatch the next unit as soon as one
+finishes, rather than in waves. If a worker reports that it ran short of room or skipped part of its input, split the unit and rerun
+it.
+
+Report in each step's summary how many units ran on each model, so the split can be checked.
 
 ### Review rounds
 
