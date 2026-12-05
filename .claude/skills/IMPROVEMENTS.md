@@ -32,6 +32,14 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-023 | corpus-version-survey (steps 2-3) | Every `since` counted as a change point, so checkpoints approach one release each | applied (11337a0) |
 | SI-024 | corpus-invariants (strict and lenient) | Class rule does not cover checks that only fire on write paths | open |
 | SI-025 | _shared/conventions (section 0, workers) | A worker cleared the shared output folder other workers write to | open |
+| SI-026 | conventions (`since`, `written_by`), corpus-discover | No definition of a "writer", so `since` means different things in different cases | open (needs your decision) |
+| SI-027 | conventions (status), corpus-discover, corpus-invariants | No rule for where a form goes: feature case, invariant, or retired | open (needs your decision) |
+| SI-028 | conventions (case record) | `written_by` holds one range and is mostly left empty | open |
+| SI-029 | corpus-version-survey (steps 2, 5) | Ledger rows are per change point and tag, not per change | open |
+| SI-030 | corpus-discover (step 1 paths), conventions section 5 | Citations need files outside the pinned paths, and nothing says how to add them | open |
+| SI-031 | corpus-discover (step 2), corpus-version-survey (step 4) | Extractors written against "now" fail at older tags | open |
+| SI-032 | corpus-version-survey (steps 1, 3) | Stable back-ports and point releases between checkpoints are out of view | open (needs your decision) |
+| SI-033 | conventions (layout), all skills | The session changed shared tools in `tools/corpus/common/`; nothing says how that gets reviewed | open (needs your decision) |
 
 ---
 
@@ -506,6 +514,11 @@ them adds noise for no reuse. Briefs are either generic (and belong in the skill
   that every run repeats moves into the skills as templates.
 - A "Done means" check that `catalog/<fs>/` holds only the listed files.
 
+**Seen again (end of ext4 Phase 1, 5 December 2026).** The final report `catalog/ext4/phase1-report.md` is 157 KB and about 1,200
+lines, with 32 questions in section 8 and four appendices. It is a complete record, but not a document a person reads in one sitting.
+The questions a person must answer are buried in it. Proposed addition: Phase 1 ends with a short summary (counts, drivers needed)
+and a separate `questions.md` with one line per decision, each linking to the detail; the long report stays as reference.
+
 ## SI-020: No rule for test suites: nearly all e2fsprogs test directories go to full reading
 
 **Skill:** corpus-discover (step 6a triage), conventions section 5
@@ -609,6 +622,16 @@ kernel makes only on write paths is lenient for reading (tolerate and report) an
 read-write mount). A rule only e2fsck notices follows the existing rule (fix without loss: lenient; fix discards data: strict),
 applied to reading. Update the record example and the table.
 
+**Seen again (end of ext4 Phase 1, 5 December 2026).** With no rule in the skill, the orchestrator settled the classes by 16
+"readings" of its own (report section 6) and flagged them for confirmation. The main ones the skill should decide:
+- **Write-path-only check:** class follows e2fsck (the read side of the proposal above).
+- **Refuse read-write mount only** (read-only mount goes on): counted as tolerated, so lenient (SUPER-022 changed class on this).
+- **`ext4_error()` without an error return:** counted as warn-continue, because mke2fs defaults to `errors=continue`. The class
+  would flip under `errors=remount-ro`. The skill should name the mount settings the class is judged under.
+- **What counts as data loss:** e2fsck dropping orphan entries is counted as no loss (lenient); dropping quota limits as loss (strict).
+The `read`/`write` split above would settle the first two. The other two need a sentence each in the skill. These are report
+questions 17 to 21, 31 and 32.
+
 ## SI-025: A worker cleared the shared output folder other workers write to
 
 **Skill:** _shared/conventions.md (section 0, orchestrator and workers)
@@ -625,3 +648,144 @@ The merge would then see an area as empty or short, and only a count check would
 (`work/<step>/<unit>/`), never deletes anything it did not create in this run, and the merge script checks per unit that the
 expected count of output lines is present before merging.
 
+**Related (same run).** A worker's second report never arrived and had to be asked for again, and the last merge was cut off by a
+usage limit and resumed. The session handled both, by checking what was already applied. The merge scripts should be resumable by
+design (apply each operation once, by ID, and log what was applied), and the brief should say a worker reports once, at the end,
+with everything.
+
+## SI-026: No definition of a "writer", so `since` means different things in different cases
+
+**Skill:** conventions (case record: `since`, `written_by`), corpus-discover (step 3)
+**Run:** ext4 Phase 1, whole run; report sections 7 and 8, 5 December 2026
+
+**Observed.** Conventions define `since` as the "driver or format version that introduced it". For ext4 that has two readings: the
+kernel release that first defines the feature, or the first tool release that writes the form (often e2fsprogs, years later). The
+session made its own "writer rule" partway through (the earliest release, kernel or tool, that writes the form automatically;
+`debugfs` field pokes are not writers; fuse2fs is; the ext3 driver is, up to v4.3; an environment variable of a tool counts as an
+option). It applied the rule to 8 cases and left 19 others on the other reading. Eleven of the 32 report questions come from this
+gap: 1 to 6, 8, 15, 26, 28, and 3 (is an OS driver outside the pinned trees, such as the Hurd's, a writer?) and 2 (is Lustre?).
+
+**Why it matters.** `since` drives which driver Phase 2 builds an image with. Two readings in one catalog mean some cases are built
+with a tool that cannot write them, and the change points and checkpoints shift with the reading.
+
+**Proposed change.** Conventions, a short "Writers" paragraph that defines:
+- A writer is a pinned program that produces the form in normal use: the driver, or a format or repair tool. A manual field edit
+  (`debugfs set_*`) is not a writer; it is how Phase 2 makes invariant breaks.
+- `since` is the first release of any writer that produces the form; the release that only defines or reads it goes in `notes`.
+- Whether out-of-tree writers (other OS drivers, forks such as Lustre) count is a per-filesystem decision for the user, recorded
+  in `sources.json`.
+- `written_by.from` equals `since` unless the case says why not.
+
+## SI-027: No rule for where a form goes: feature case, invariant, or retired
+
+**Skill:** conventions (status values), corpus-discover (step 3), corpus-invariants
+**Run:** ext4 Phase 1, writer step and merge runs 7 and 8, 5 December 2026
+
+**Observed.** The session retired 85 cases under reasons it made up: "out of scope (cut-off)" 7, "defined, never written" 16, "no
+automatic writer (moved to invariants)" 26, "failure case (moved to invariants)" 34, "no path in the pinned drivers" 2. A form no
+writer produces became an invariant (a rule a reader checks), even where the reference driver reads it without complaint. Report
+questions 13, 20, 23, 29 and 30 ask the user to review these moves one by one.
+
+**Why it matters.** The line between "a valid volume a reader must handle" and "a broken volume a reader must detect" decides what
+gets built in Phase 2 and what a parser is held to. Retirement hides a form from Phase 2 entirely. Each move is a judgement, and
+without a rule they are made inconsistently and reviewed one at a time.
+
+**Proposed change.** Conventions, a table of the outcomes, each with its test:
+- **Case:** a writer produces it (SI-026).
+- **Invariant:** no writer produces it, and the reference driver or checker refuses or repairs it.
+- **Case with no writer** (a new status such as `reader-only`): no writer produces it, but the reference driver reads it as valid.
+  Phase 2 builds it by a field edit, like an invariant break.
+- **Retired:** only for wrong, duplicate or out-of-scope records; the reason is one of a fixed list.
+Each retired or moved case keeps a pointer to where it went (`moved_to`), and lint checks it.
+
+## SI-028: `written_by` holds one range and is mostly left empty
+
+**Skill:** conventions (case record)
+**Run:** ext4 Phase 1, report section 9 items 16 and 17, question 12
+
+**Observed.** 493 of 760 live cases have `written_by.from` null. RESIZE-006 has two separate write ranges (an explicit request before
+e2fsprogs 1.40.9, and automatic from 1.43 to 1.44.2) and the field holds one.
+
+**Why it matters.** Phase 2 picks a builder from `written_by`; a null means it falls back to `since` and guesses. A form written in two
+separate periods by different paths cannot be expressed.
+
+**Proposed change.** `written_by` becomes a list of ranges, each `{from, to, writer, option}`, and is required for every live case
+(lint). One range is the common case.
+
+## SI-029: Ledger rows are per change point and tag, not per change
+
+**Skill:** corpus-version-survey (steps 2 and 5)
+**Run:** ext4 Phase 1, report section 9 item 18, 5 December 2026
+
+**Observed.** The ledger has 105 rows, but 13 groups of rows describe the same change at different release tags (V-010/V-011,
+V-026/V-087/V-090, V-044/V-045/V-046 and others). V-028 does the opposite: it lumps a RAID stripe-width change and XATTR-011's fuse2fs
+name filter into one row.
+
+**Why it matters.** The ledger count does not say how many changes there are, and a row with two changes gets one driver decision for
+both.
+
+**Proposed change.** Step 2: one change point per change, identified by what changed (field or flag plus the kind of change), with the
+releases where it happened as a list. Step 5: one ledger row per change point. A check script flags rows that name cases from
+unrelated areas.
+
+## SI-030: Citations need files outside the pinned paths, and nothing says how to add them
+
+**Skill:** corpus-discover (step 1 paths list), conventions section 5
+**Run:** ext4 Phase 1, report section 7 "Sources", questions 14 and 25
+
+**Observed.** The session added `fs/readdir.c` to the kernel paths partway through. OWNER-005 and OWNER-011 rest on `kernel/user.c` and
+`fs/inode.c`, and INV INODE-051 on `kernel/user_namespace.c`, none of them pinned or fetched, so those claims are stated without a
+citation into the file, or left unresolved.
+
+**Why it matters.** Section 5 says every claim is cited, and the coverage check says every pinned file is read. A file needed but not
+pinned falls between the two: not read, and not cited.
+
+**Proposed change.** Step 1: add the VFS and generic kernel files the driver calls for names, ownership and directories to the ext4
+paths list. Section 5: when a worker needs a file outside the paths, it reports the file. The orchestrator adds it to `sources.json`
+and the coverage list, and has it read, before merging the claim.
+
+## SI-031: Extractors written against "now" fail at older tags
+
+**Skill:** corpus-discover (step 2), corpus-version-survey (step 4)
+**Run:** ext4 version survey, report section 9 item 20
+
+**Observed.** The version survey runs the anchor extractors at each checkpoint tag and diffs the lists. The extractors needed
+`--at-tag` fixes, and still fail for `struct-fields` and `xattr-namespaces` at older tags. Mount options at releases before the
+kernel's `fs_parser` (a `tokens[]` table instead) are not extracted and show as ABSENT, which reads as "option did not exist".
+
+**Why it matters.** The anchor diff is how the survey finds forms nobody flagged. A false ABSENT hides a real difference, or creates
+a false one.
+
+**Proposed change.** Step 2: extractors must fail (non-zero exit), not report ABSENT, when the structure they parse is not there at a
+tag. Survey step 4: before the diff, run each extractor's self-check at the oldest checkpoint and fix or report the extractor first.
+
+## SI-032: Stable back-ports and point releases between checkpoints are out of view
+
+**Skill:** corpus-version-survey (steps 1 and 3)
+**Run:** ext4 Phase 1, report section 9 item 21
+
+**Observed.** The survey reads mainline release tags only. Fixes back-ported to stable kernels (5.10.y, 5.15.y and so on), and e2fsprogs
+point releases between checkpoints, were not traced. A distribution kernel can write a form at a different version from mainline.
+
+**Why it matters.** `since` and `written_by` are stated as mainline versions. A volume from a distribution kernel can carry a form
+"before" its `since`. Whether that matters is a scope decision, like the cut-off.
+
+**Proposed change (needs your decision).** Either state in the skill that versions are mainline and stable branches are out of scope,
+or add a step: for each change point whose fix commit is tagged for stable (`Cc: stable`), record the stable releases it reached.
+
+## SI-033: The session changed shared tools in `tools/corpus/common/`; nothing says how that gets reviewed
+
+**Skill:** conventions (layout), all skills
+**Run:** ext4 Phase 1, end of run, 5 December 2026
+
+**Observed.** Uncommitted at the end of the run: `tools/corpus/common/lint-catalog.py` changed (cases marked not-relevant now also
+need `since`, which matches the conventions text "required on every case"), and a new `tools/corpus/common/change_points.py` (version
+survey steps 2 and 3, filesystem-independent, 450 lines with its rules in the header). Both are skill tooling, used by every
+filesystem.
+
+**Why it matters.** Shared tools change what every later run accepts. A change made inside one filesystem's run is reviewed only if
+someone looks.
+
+**Proposed change.** Conventions: `tools/corpus/common/` belongs to the skills. A run may change it, but lists each change in its
+report under "Shared tool changes", and they are committed with the skills, separately from the catalog. For now: review the two
+files and commit them with the skills.
