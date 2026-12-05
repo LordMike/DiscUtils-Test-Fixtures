@@ -33,7 +33,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-024 | corpus-invariants (strict and lenient) | Class rule does not cover checks that only fire on write paths | open |
 | SI-025 | _shared/conventions (section 0, workers) | A worker cleared the shared output folder other workers write to | open |
 | SI-026 | conventions (`since`, `written_by`), corpus-discover | No definition of a "writer", so `since` means different things in different cases | decided, not applied |
-| SI-027 | conventions (status), corpus-discover, corpus-invariants | No rule for where a form goes: feature case, invariant, or retired | open (needs your decision) |
+| SI-027 | conventions (status), corpus-discover, corpus-invariants | No rule for where a form goes: feature case, invariant, or retired | decided, not applied |
 | SI-028 | conventions (case record) | `written_by` holds one range and is mostly left empty | open |
 | SI-029 | corpus-version-survey (steps 2, 5) | Ledger rows are per change point and tag, not per change | open |
 | SI-030 | corpus-discover (step 1 paths), conventions section 5 | Citations need files outside the pinned paths, and nothing says how to add them | open |
@@ -708,6 +708,17 @@ without a rule they are made inconsistently and reviewed one at a time.
   Phase 2 builds it by a field edit, like an invariant break.
 - **Retired:** only for wrong, duplicate or out-of-scope records; the reason is one of a fixed list.
 Each retired or moved case keeps a pointer to where it went (`moved_to`), and lint checks it.
+
+**Decision (user, 5 December 2026).** Option 1: do what the official driver does.
+- A form no official writer (SI-026) produces is an invariant if the official driver or checker refuses or repairs it, and a case
+  with status `reader-only` if the official driver reads it as valid. Phase 2 builds `reader-only` cases by a manual field edit,
+  and a reader must accept them.
+- Retire only wrong, duplicate or out-of-scope records.
+- The alternative considered was to drop these forms (read them, ignore the fields nobody else reads, never call it corruption).
+  The user leans to option 1 but noted that dropping stays a fallback if `reader-only` turns out to cost more than it is worth;
+  revisit after the first Phase 2 run on ext4 by counting `reader-only` cases and what proving them took.
+- The session's existing moves (16 "defined, never written", 26 "no automatic writer", TIME-021 to INV INODE-053) are re-sorted
+  by this rule when the session is re-prompted.
 
 ## SI-028: `written_by` holds one range and is mostly left empty
 
