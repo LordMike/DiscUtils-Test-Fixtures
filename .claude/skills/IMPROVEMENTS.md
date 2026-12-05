@@ -40,6 +40,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-031 | corpus-discover (step 2), corpus-version-survey (step 4) | Extractors written against "now" fail at older tags | decided, not applied |
 | SI-032 | corpus-version-survey (steps 1, 3) | Stable back-ports and point releases between checkpoints are out of view | decided, not applied |
 | SI-033 | conventions (layout), all skills | Which scripts are kept, and they must run on another machine | decided, not applied |
+| SI-034 | conventions section 5, all skills, lint | Gaps pass silently: guesses, empty fields and "not found" look like results | decided, not applied |
 
 ---
 
@@ -884,3 +885,45 @@ be reusable over time, by a later run on a different machine.
   This takes in SI-016 (tool prerequisites unlisted).
 - **Done means** for Phase 1 gains: the kept scripts run from a clean clone with only the documented setup (checked by running the
   checks and one extractor from a fresh shell with nothing but `CORPUS_SRC` set).
+
+## SI-034: Gaps pass silently: guesses, empty fields and "not found" look like results
+
+**Skill:** conventions section 5, every skill's "Done means", `lint-catalog.py`, all scripts
+**Run:** ext4 Phase 1, whole run; raised by the user, 5 December 2026
+
+**Observed.** The hedge lint keeps "may", "likely" and "unclear" out of the record text, and the ext4 records are clean of them. The
+gaps moved elsewhere, where nothing checks them:
+- **Empty fields:** 493 of 760 live cases have `written_by.from` null. A null reads the same whether nobody looked, or someone looked
+  and found nothing.
+- **Guesses:** a worker whose libclang scan never finished filled in function names from memory (SI-022).
+- **False negatives:** extractors run at older tags report ABSENT when they failed to parse (SI-031); "absent" then reads as a fact
+  about the old driver.
+- **Unrecorded searches:** "no release wrote an older form" and "no driver sets this flag" are negative claims. Some carry the grep
+  that backs them (ledger V-049, V-055); others do not.
+- **Soft verdicts:** the writer audit left 16 cases "unclear", and 19 `since` values were judged "convention-only" and left alone.
+- **Unresolved and untraced:** INV INODE-051 is "unresolved" because a file was not fetched (SI-030), and back-ports were "not
+  traced" (now out of scope, SI-032).
+
+**Why it matters.** The corpus is too large for any contributor to check by hand: 847 cases, 396 invariants, 105 ledger rows, each
+with citations into two source trees and a dozen releases. A guess or a silent gap is only found when a test fails years later, and
+then nobody can tell which other records were made the same way. A run must therefore either prove a claim or stop and say what it
+could not do. The hedge lint only covers wording; it does not cover data that is missing or was guessed.
+
+**Decision (user, 5 December 2026).** Skills fail loudly. Applied as a principle in conventions section 5, and enforced mechanically:
+- **Every claim has one of three outcomes**, and the record says which:
+  - **found**, with a citation;
+  - **checked and absent**, with the search that shows it (command or symbol, tree, tag), so anyone can rerun it;
+  - **incomplete**, with what is missing and why.
+  There is no fourth state. An empty field, "unknown", "unclear", "not found" without a search, and "not traced" are lint errors.
+- **Incomplete blocks Done.** A Phase ends with zero incomplete records, or each one becomes a question for the user. It is never
+  quietly carried into the next phase.
+- **Workers stop rather than guess.** A worker that runs out of time, tools or sources reports "incomplete" with what is missing, and
+  writes no row it did not derive (SI-022). The orchestrator treats a guess found later as a failed worker, and redoes the unit.
+- **Scripts fail with a non-zero exit** on anything they cannot do: a missing source file, a structure they cannot parse, a count
+  that disagrees with the self-check. They never print a default value or ABSENT in place of an error (SI-031).
+- **Negative claims are reproducible.** "Absent", "never written" and "no driver does X" carry the search in the record (a `searched`
+  entry beside `source`), and the checks rerun a sample of them.
+- **Lint grows with it:** required fields may not be null (SI-028 makes `written_by` required); `incomplete` is a status the
+  `--proved` and Phase 1 Done checks count; a negative claim without `searched` is an error.
+- **Done means** in every skill states the counts: records found, checked-absent, incomplete (must be 0 or raised as questions).
+
