@@ -22,26 +22,26 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-013 | corpus-discover (step 3, merge) | Parallel areas duplicate shared topics and guess each other's IDs | applied (2877c80) |
 | SI-014 | corpus-discover, corpus-version-survey, DESIGN | Phase 1 researches one pinned version, but the format is a history | applied (aaab39a) |
 | SI-015 | corpus-pipeline, corpus-version-survey | Orchestrator settles a person's decision itself when the question goes unanswered | applied (99e04d8) |
-| SI-016 | environments, corpus-discover (step 2) | Tool prerequisites unlisted; orchestrator installs them itself | applied (PENDING) |
+| SI-016 | environments, corpus-discover (step 2) | Tool prerequisites unlisted; orchestrator installs them itself | applied (9cd257d) |
 | SI-017 | corpus-discover (step 1 paths, coverage rule) | "Pin broadly" plus "read every file" makes coverage expensive | applied (95cd98f) |
 | SI-018 | conventions (case record), lint | `requires`/`excludes` written as free text, so Phase 2 cannot pack by script | applied (9cd6256) |
-| SI-019 | conventions (layout, section 0), all skills | Phase 1 leaves ~150 files: work files and briefs mixed with the output | applied (PENDING) |
+| SI-019 | conventions (layout, section 0), all skills | Phase 1 leaves ~150 files: work files and briefs mixed with the output | applied (9cd257d) |
 | SI-020 | corpus-discover (step 6a) | No rule for test suites: nearly all e2fsprogs test directories go to full reading | applied (5ce91e4), via SI-021 |
 | SI-021 | new skill corpus-invariants, conventions, DESIGN | No place for failure cases (corrupt volumes, strict vs lenient) | applied (5ce91e4) |
-| SI-022 | corpus-discover (step 2), corpus-invariants (step 1), conventions section 5 | Whole-tree libclang scan never finishes; worker fills in guessed names | applied (PENDING) |
+| SI-022 | corpus-discover (step 2), corpus-invariants (step 1), conventions section 5 | Whole-tree libclang scan never finishes; worker fills in guessed names | applied (9cd257d) |
 | SI-023 | corpus-version-survey (steps 2-3) | Every `since` counted as a change point, so checkpoints approach one release each | applied (11337a0) |
-| SI-024 | corpus-invariants (strict and lenient) | Class rule does not cover checks that only fire on write paths | applied (PENDING) |
-| SI-025 | _shared/conventions (section 0, workers) | A worker cleared the shared output folder other workers write to | applied (PENDING) |
-| SI-026 | conventions (`since`, `written_by`), corpus-discover | No definition of a "writer", so `since` means different things in different cases | applied (PENDING) |
-| SI-027 | conventions (status), corpus-discover, corpus-invariants | No rule for where a form goes: feature case, invariant, or retired | applied (PENDING) |
-| SI-028 | conventions (case record) | `written_by` holds one range and is mostly left empty | applied (PENDING) |
-| SI-029 | corpus-version-survey (steps 2, 5) | Ledger rows are per change point and tag, not per change | applied (PENDING) |
-| SI-030 | corpus-discover (step 1 paths), conventions section 5 | Citations need files outside the pinned paths, and nothing says how to add them | applied (PENDING) |
-| SI-031 | corpus-discover (step 2), corpus-version-survey (step 4) | Extractors written against "now" fail at older tags | applied (PENDING) |
-| SI-032 | corpus-version-survey (steps 1, 3) | Stable back-ports and point releases between checkpoints are out of view | applied (PENDING) |
-| SI-033 | conventions (layout), all skills | Which scripts are kept, and they must run on another machine | applied (PENDING) |
-| SI-034 | conventions section 5, all skills, lint | Gaps pass silently: guesses, empty fields and "not found" look like results | applied (PENDING) |
-| SI-035 | conventions section 0 and 5, every skill's steps and Done means | No required review: second-reader checks were improvised by the session | applied (PENDING) |
+| SI-024 | corpus-invariants (strict and lenient) | Class rule does not cover checks that only fire on write paths | applied (9cd257d) |
+| SI-025 | _shared/conventions (section 0, workers) | A worker cleared the shared output folder other workers write to | applied (9cd257d) |
+| SI-026 | conventions (`since`, `written_by`), corpus-discover | No definition of a "writer", so `since` means different things in different cases | applied (9cd257d) |
+| SI-027 | conventions (status), corpus-discover, corpus-invariants | No rule for where a form goes: feature case, invariant, or retired | applied (9cd257d) |
+| SI-028 | conventions (case record) | `written_by` holds one range and is mostly left empty | applied (9cd257d) |
+| SI-029 | corpus-version-survey (steps 2, 5) | Ledger rows are per change point and tag, not per change | applied (9cd257d) |
+| SI-030 | corpus-discover (step 1 paths), conventions section 5 | Citations need files outside the pinned paths, and nothing says how to add them | applied (9cd257d) |
+| SI-031 | corpus-discover (step 2), corpus-version-survey (step 4) | Extractors written against "now" fail at older tags | applied (9cd257d) |
+| SI-032 | corpus-version-survey (steps 1, 3) | Stable back-ports and point releases between checkpoints are out of view | applied (9cd257d) |
+| SI-033 | conventions (layout), all skills | Which scripts are kept, and they must run on another machine | applied (9cd257d) |
+| SI-034 | conventions section 5, all skills, lint | Gaps pass silently: guesses, empty fields and "not found" look like results | applied (9cd257d) |
+| SI-035 | conventions section 0 and 5, every skill's steps and Done means | No required review: second-reader checks were improvised by the session | applied (9cd257d) |
 
 ---
 
