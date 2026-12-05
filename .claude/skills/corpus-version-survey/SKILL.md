@@ -34,6 +34,12 @@ Every brief starts from [../_shared/brief-template.md](../_shared/brief-template
 distribution branches are out of scope, and back-ports are not traced: stable branches should not carry format features, and the
 corpus tests forms, not which build wrote them.
 
+**A closed driver** has no history to search. Its versions are OS builds (for Windows, the build number and its release name).
+`since` and the change points come from dated documentation (the specification's change history, release notes) and from
+observations on successive builds; the checkpoints are OS builds instead of tags, and step 4 reads a checkpoint by running the
+official programs on that build (in a VM, `_shared/environments.md`) and committing the transcript as an observation. The rest of
+this skill holds.
+
 ## 1. Agree the cut-off
 
 How far back to go is a person's decision: a balance between effort and the likelihood of ever meeting a volume that old. Effort is

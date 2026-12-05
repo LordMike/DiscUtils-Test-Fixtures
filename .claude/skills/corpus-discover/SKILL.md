@@ -62,6 +62,12 @@ release notes, and the format tools' structure header and format, tune and check
 the cost of extra files low. A file a worker needs later is added the same way (conventions section 5, "Citations name files inside
 the sources"), never cited from outside.
 
+**A closed driver** (NTFS and ReFS on Windows) has no source to fetch. Its sources are the published specifications and vendor
+documentation, each fetched at a recorded version and converted to text (conventions section 1, "Sources"), and observations: an
+official program run on a recorded OS build, with its transcript committed in `catalog/<fs>/observations/` (`fsutil`, `chkdsk`,
+`format` output, or a dump of a volume the driver wrote). The writers are the Windows driver and Windows' own format and repair
+tools, listed per OS build. Everything else in this skill holds; where it says "the source", read "the documents and observations".
+
 Then dispatch one worker to write `tools/corpus/<fs>/fetch-sources.sh`. The script reads `sources.json`, fetches each source into a
 cache outside the repository (`${CORPUS_SRC:-$HOME/.cache/corpus-src}/<repo>/<tag>`, where `<repo>` is the last part of the repository
 URL: `linux`, `e2fsprogs`) with `git clone --branch <tag> --filter=blob:none --sparse` followed by
@@ -111,6 +117,11 @@ An anchor list is only useful if it is complete, because an item the extractor d
 
 A worker whose extractor cannot finish reports the list `incomplete` with what is missing, and writes no rows it did not extract
 (conventions section 5).
+
+For a closed driver the anchor lists come from the same kind of enumerable material, extracted by script: the specification's tables
+(attribute types, flags, structure layouts) from the document's text, and the vendor tools' own lists (`fsutil` and `format`
+options, `chkdsk` messages). The self-check counts the items a second way, for example the table rows against the document's own
+index, or two tools that list the same thing.
 
 ## 3. Research cases, one feature area at a time (workers, one per area)
 

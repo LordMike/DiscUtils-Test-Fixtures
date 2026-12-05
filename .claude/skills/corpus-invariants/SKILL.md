@@ -24,25 +24,27 @@ does not choose. It records, as cited facts, what the official programs do, and 
 
 For each invariant:
 
-- **What the kernel does**, per path where they differ (`read`, `write`, `mount`), as one of:
+- **What the driver does** (the official driver: for ext4 the Linux kernel's ext4 driver, for NTFS Windows' `ntfs.sys`), per path
+  where they differ (`read`, `write`, `mount`), as one of:
 
   | Action | Meaning |
   |---|---|
   | `refuse-mount` | the mount fails |
   | `mount-ro-only` | a read-only mount goes on; a read-write mount is refused |
-  | `error-on-access` | it mounts, and accessing the object returns an error (`-EIO`, `-EFSCORRUPTED`, `-EFSBADCRC`, `-EINVAL`) |
-  | `remount-ro` | meeting it remounts the filesystem read-only |
+  | `error-on-access` | it mounts, and accessing the object returns an error (on Linux `-EIO`, `-EFSCORRUPTED`, `-EFSBADCRC`; on Windows `STATUS_FILE_CORRUPT_ERROR`, `STATUS_DISK_CORRUPT_ERROR`) |
+  | `remount-ro` | meeting it switches the mounted volume to read-only |
   | `warn-continue` | it logs the problem and carries on |
-  | `not-detected` | the kernel does not check it (with the search that shows it, in `searched`) |
+  | `not-detected` | the driver does not check it (with the search or observation that shows it) |
 
   A check made only on allocate, free or lazy-init paths is recorded on the `write` path. When the action depends on a mount option
-  or a superblock setting (`errors=continue` against `errors=remount-ro`, a feature flag), record that in `depends_on`, and the
-  default that `mke2fs` sets.
-- **What the checker does** (for ext4, `e2fsck`), as one of `fix-no-loss`, `fix-discards-data`, `report-only`, `abort` or
+  or a volume setting (on ext4 `errors=continue` against `errors=remount-ro`, a feature flag), record that in `depends_on`, and the
+  default the official format tool sets.
+- **What the checker does** (the official checker: for ext4 `e2fsck`, for NTFS `chkdsk`), as one of `fix-no-loss`, `fix-discards-data`, `report-only`, `abort` or
   `not-detected`, with the problem code. Say what the fix changes when data is lost.
 
-Each action is cited at the check site, with a quote. The VFS layer counts as the kernel when it makes the check
-(`verify_dirent_name` in `fs/readdir.c`).
+Each action is cited at the check site, with a quote; for a closed driver, at the documentation or at a committed observation of
+the driver on a recorded OS build (conventions section 1, `observations/`). Generic operating-system code the driver relies on counts
+as the driver when it makes the check (on Linux the VFS, `verify_dirent_name` in `fs/readdir.c`).
 
 ## Where the rules come from
 
@@ -52,6 +54,7 @@ Anchor-style lists, extracted by script, so the catalog can be checked for compl
   description and the fix. Each problem code maps to an invariant or is set aside with a reason.
 - **The driver's own checks.** Every site that reports corruption (for ext4: `ext4_error`, `EXT4_ERROR_INODE`, `-EFSCORRUPTED`,
   `-EFSBADCRC`) and every validation function (`__ext4_check_dir_entry`, `ext4_ext_check`, ...). Each site maps to an invariant.
+  A closed driver has no sites to list; its event-log messages and documented error codes take their place.
 - **Checksums.** Every checksummed structure is an invariant of its own ("checksum matches").
 - **The checker's test suite.** For ext4, e2fsprogs `tests/`: mostly a damaged image plus the expected repair. Each test is a
   ready-made example of one or more invariants; cite it. These tests are read here, not in `corpus-discover`.
@@ -85,7 +88,7 @@ One JSON object per line in `catalog/<fs>/invariants.jsonl`. IDs are `<FS>-INV-<
 {
   "id": "EXT4-INV-DIR-007",
   "rule": "A directory entry's rec_len keeps the entry inside its block and is at least 12 plus the name length rounded up to 4",
-  "kernel": [
+  "driver": [
     {"path": "read", "action": "error-on-access", "depends_on": null,
      "source": [{"ref": "fs/ext4/dir.c:92 __ext4_check_dir_entry", "at": "v7.3", "quote": "if (unlikely(rlen < ext4_dir_rec_len(1, fake ? NULL : dir)))"}]}
   ],
@@ -110,13 +113,13 @@ as the feature catalog: every claim found, checked and absent, or incomplete; no
 ## Done means
 
 - every item in every list from step 1 maps to an invariant or is set aside with a reason
-- every invariant has a `rule`, a `break`, and at least one `kernel` and one `checker` entry, each with a cited action or, for
+- every invariant has a `rule`, a `break`, and at least one `driver` and one `checker` entry, each with a cited action or, for
   `not-detected`, a `searched` entry
 - `lint-catalog.py --done` and `check-citations.py`, run on `invariants.jsonl`, report nothing
 - every review round is finished
 
 ## Report
 
-Add to `catalog/<fs>/report.md`: invariants by area and by kernel action, the review round counts, and any rule whose behaviour
+Add to `catalog/<fs>/report.md`: invariants by area and by driver action, the review round counts, and any rule whose behaviour
 depends on a mount option or setting. List items set aside, for a person to review, in your message to the user, not in the
 repository.

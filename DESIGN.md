@@ -332,9 +332,9 @@ One question is left open here: how far back each filesystem's history is in sco
 The feature catalog covers what the driver writes. A reader also has to cope with volumes that break the format's rules. Counting bit
 flips would give trillions of cases; almost every flip breaks one of a few hundred rules, so Phase 1 also produces
 `invariants.jsonl`: one case per rule, with how to break it by a single targeted edit on a corpus image, and what the official
-programs do when it is broken. The kernel's action is recorded per path (read, write, mount) as one of: refuse the mount, mount
-read-only only, fail on access to the object, remount read-only, log and carry on, or not detect it; and with the mount option or
-setting it depends on. The checker's action is recorded as fix without loss, fix that discards data, report only, abort, or not
+programs do when it is broken. The official driver's action (the Linux kernel for ext4, Windows for NTFS) is recorded per path
+(read, write, mount) as one of: refuse the mount, mount read-only only, fail on access to the object, switch to read-only, log and
+carry on, or not detect it; and with the mount option or setting it depends on. The checker's action is recorded as fix without loss, fix that discards data, report only, abort, or not
 detect it. Each is cited at the check site.
 
 The corpus records behaviour, not a reader policy. Whether a reader stops or carries on depends on what it is for: a recovery tool

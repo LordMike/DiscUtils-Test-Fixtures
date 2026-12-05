@@ -14,8 +14,9 @@ citations without a quote or tag, negative claims ("never written", "no release 
 Cases (conventions section 3): status values, retirement reason and `moved_to`, `since` and `written_by` (a list of ranges) on every
 live case, version fields without a version-naming citation, machine-readable `requires` / `excludes`.
 
-Invariants (corpus-invariants): `rule`, `break`, and what the official programs do (`kernel` and `checker` entries with known
-actions). The old strict/lenient fields (`class`, `expected`) are reported: the corpus records behaviour, not a reader policy.
+Invariants (corpus-invariants): `rule`, `break`, and what the official programs do (`driver` and `checker` entries with known
+actions). The old strict/lenient fields (`class`, `expected`) and a `kernel` field (now `driver`) are reported: the corpus records
+behaviour, not a reader policy, and the official driver is not always a kernel.
 
 --done    end of a phase: every `incomplete` list must be empty.
 --proved  end of proving (Phase 2, implies --done): no case left in `hypothesis`, and every `proven`, `could-not-trigger` or
@@ -41,7 +42,7 @@ VERSIONED = re.compile(r"\bv?\d+\.\d+|\bcommit\b|\b[0-9a-f]{12,40}\b|release not
 PRODUCIBLE = ("latest-driver", "latest-tools-option", "older-driver", "format-tools-only", "none")
 STATUSES = ("hypothesis", "reader-only", "proven", "could-not-trigger", "not-relevant", "retired")
 RETIRED_REASONS = ("wrong", "duplicate", "out-of-scope", "moved-to-invariant")
-KERNEL_ACTIONS = ("refuse-mount", "mount-ro-only", "error-on-access", "remount-ro", "warn-continue", "not-detected")
+DRIVER_ACTIONS = ("refuse-mount", "mount-ro-only", "error-on-access", "remount-ro", "warn-continue", "not-detected")
 CHECKER_ACTIONS = ("fix-no-loss", "fix-discards-data", "report-only", "abort", "not-detected")
 SKIP_TEXT = ("source", "searched", "quote")
 
@@ -143,14 +144,14 @@ def lint_case(record, done, proved):
 def lint_invariant(record, done):
     problems = lint_common(record, done)
     rid = record.get("id", "?")
-    for old in ("class", "class_evidence", "expected"):
+    for old in ("class", "class_evidence", "expected", "kernel"):
         if old in record:
-            problems.append(f"{rid}: '{old}' is obsolete; record what the kernel and checker do instead")
+            problems.append(f"{rid}: '{old}' is obsolete; record what the driver and checker do instead")
     if not record.get("rule"):
         problems.append(f"{rid}: no rule")
     if not record.get("break"):
         problems.append(f"{rid}: no break")
-    for field, actions in (("kernel", KERNEL_ACTIONS), ("checker", CHECKER_ACTIONS)):
+    for field, actions in (("driver", DRIVER_ACTIONS), ("checker", CHECKER_ACTIONS)):
         entries = record.get(field)
         if not isinstance(entries, list) or not entries:
             problems.append(f"{rid}: '{field}' must list what the official {field} does")

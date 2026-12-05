@@ -8,14 +8,17 @@ Needs Python 3.9 or later and git. Source trees are read from ${CORPUS_SRC:-$HOM
 tools/corpus/<fs>/fetch-sources.sh); a tag without its own checkout is read with `git show <tag>:<path>` from any checkout of the
 same source, which needs that checkout to have history (it may fetch missing blobs).
 
-For each citation ({"ref": "<path>:<line> ...", "at": "<tag>", "quote": "..."}) anywhere in a record, including the `source` lists
-inside `kernel` and `checker` entries, it checks that:
-  - the file exists at the tag in exactly one of the sources in sources.json;
+Run it from the repository root. Sources are git trees at a tag, or documents kept as text files under <name>/<version>/; a
+citation of `catalog/<fs>/observations/...` is read from the repository.
+
+For each citation ({"ref": "<path>:<line> ...", "at": "<tag or version>", "quote": "..."}) anywhere in a record, including the
+`source` lists inside `driver` and `checker` entries, it checks that:
+  - the file exists at that version in exactly one of the sources in sources.json (or in the repository, for observations);
   - the ref names a line;
   - the quote occurs within 5 lines of it (whitespace is normalised).
 A citation whose ref is a commit ("1da177e4c3f4 ...") is checked for existence in a source's history instead.
-For each `searched` entry ({"pattern", "tree", "at", "paths", "result": "no match"}) it reruns `git grep -E` and checks that it still
-finds nothing. With --searched-sample N only every Nth entry is rerun.
+For each `searched` entry ({"pattern", "tree", "at", "paths", "result": "no match"}) it reruns `git grep -E` (or a regular
+expression search of a document's text files) and checks that it still finds nothing. With --searched-sample N only every Nth entry is rerun.
 
 Exits 1 when anything is reported; it never treats a file it could not read as a pass.
 """
@@ -36,7 +39,10 @@ def corpus_root():
 
 
 def cache_name(source):
-    return source["repo"].rstrip("/").rsplit("/", 1)[-1].removesuffix(".git")
+    """Cache folder of a source: the repo's last path part for a git tree, else the source's name."""
+    if source.get("repo"):
+        return source["repo"].rstrip("/").rsplit("/", 1)[-1].removesuffix(".git")
+    return source["name"].lower()
 
 
 def norm(text):
@@ -48,7 +54,7 @@ class Trees:
         self.root = corpus_root()
         # The cache folder of a source is the last part of its repo URL without ".git" (linux, e2fsprogs), as fetch-sources.sh
         # writes it. Sources that share a repo (the kernel and its documentation) share one folder.
-        self.names = sorted({cache_name(s) for s in sources})
+        self.names = sorted({cache_name(s) for s in sources if s.get("repo") or s.get("paths")})
         self.missing = [n for n in self.names if not (self.root / n).is_dir()]
         self.cache = {}
 
@@ -76,6 +82,20 @@ class Trees:
         return text
 
     def grep(self, name, tag, pattern, paths):
+        folder = self.root / name / tag
+        if folder.is_dir() and not (folder / ".git").exists():
+            # A document source: plain text files, searched directly.
+            regex, hits = re.compile(pattern), []
+            for rel in paths:
+                target = folder / rel
+                files = [target] if target.is_file() else sorted(p for p in target.rglob("*") if p.is_file())
+                if not files:
+                    return None, f"{target} does not exist"
+                for path in files:
+                    for number, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                        if regex.search(line):
+                            hits.append(f"{path.relative_to(folder)}:{number}:{line}")
+            return bool(hits), chr(10).join(hits)
         for repo in self.checkouts(name):
             run = subprocess.run(["git", "-C", str(repo), "grep", "-n", "-E", pattern, tag, "--", *paths], capture_output=True)
             if run.returncode in (0, 1):
@@ -112,7 +132,14 @@ def check_citation(trees, rid, where, cite):
     if not match:
         return [f"{rid} {where}: ref has no file path"]
     path, line = match.group(1), match.group(2)
-    found = [(name, trees.read(name, cite["at"], path)) for name in trees.names]
+    if path.startswith("catalog/"):
+        # A committed observation (closed drivers): read from the repository, `at` is the OS build it was recorded on.
+        local = Path(path)
+        found = [("repository", local.read_text(encoding="utf-8", errors="replace"))] if local.is_file() else []
+        if not found:
+            return [f"{rid} {where}: {path} not found in the repository"]
+    else:
+        found = [(name, trees.read(name, cite["at"], path)) for name in trees.names]
     found = [(name, text) for name, text in found if text is not None]
     if not found:
         return [f"{rid} {where}: {path} not found at {cite['at']} in any source"]

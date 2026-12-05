@@ -43,6 +43,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-034 | conventions section 5, all skills, lint | Gaps pass silently: guesses, empty fields and "not found" look like results | applied (9cd257d) |
 | SI-035 | conventions section 0 and 5, every skill's steps and Done means | No required review: second-reader checks were improvised by the session | applied (9cd257d) |
 | SI-036 | conventions section 0, corpus-pipeline | Model split not explicit: orchestrator model unnamed, dispatches could inherit Opus | applied (69f2da6) |
+| SI-037 | conventions, corpus-invariants, corpus-discover, corpus-version-survey, common scripts | Record shapes and checks assume an open-source Linux driver with git history | applied (PENDING) |
 
 ---
 
@@ -978,4 +979,29 @@ or how far to push work down to Haiku.
 - Haiku for every step with a clear rule and a checkable answer (reviews, triage, gap filling); a step moves from Sonnet to Haiku
   when its review rounds show Haiku meets the 1% rule.
 - Many small units, up to 15 at once with the queue kept full; a step's summary reports units per model.
+
+## SI-037: Record shapes and checks assume an open-source Linux driver with git history
+
+**Skill:** conventions (layout, sources, citations), corpus-invariants (record), corpus-discover (steps 1 and 2),
+corpus-version-survey, `lint-catalog.py`, `check-citations.py`
+**Run:** review before ext4 attempt 2, 5 December 2026
+
+**Observed.** The skills are written generically with ext4 as the example, but some parts assume a Linux driver with source:
+- the invariant record has a `kernel` field, though for NTFS or ReFS the official driver is Windows' `ntfs.sys` or `refs.sys`;
+- `check-citations.py` resolves every citation to a file and line in a git tree at a tag. Closed drivers have no source: their
+  citations are documentation (for example MS-FSCC), vendor tool output, or observed behaviour on a recorded OS build;
+- `since` and the version survey assume `git log -S` and `git describe`;
+- discover's extractors assume C headers.
+
+**Why it matters.** The first closed-source filesystem would fail every check, or the run would invent a way round it.
+
+**Decision (user, 5 December 2026).** Move to a generic representation now, before attempt 2 writes 400 invariants:
+- The invariant record names the `driver` and the `checker`, not the kernel.
+- Every source, git or not, sits in the source cache as text files under `<name>/<version>/`: a git tree at a tag, or a document
+  converted to text at its published version. A citation is always `path:line` plus a quote, so one checker covers both.
+- Behaviour observed by running an official program on a recorded OS build is committed as a transcript in
+  `catalog/<fs>/observations/`, and cited like a source file.
+- Without history, `since` comes from dated documentation or observation on successive OS builds; the version survey's checkpoints
+  are those builds.
+- Discover's anchor lists for a closed driver are extracted by script from the documentation's tables and the vendor tools' output.
 
