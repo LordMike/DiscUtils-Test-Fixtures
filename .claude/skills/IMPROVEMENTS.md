@@ -38,7 +38,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-029 | corpus-version-survey (steps 2, 5) | Ledger rows are per change point and tag, not per change | open |
 | SI-030 | corpus-discover (step 1 paths), conventions section 5 | Citations need files outside the pinned paths, and nothing says how to add them | open |
 | SI-031 | corpus-discover (step 2), corpus-version-survey (step 4) | Extractors written against "now" fail at older tags | open |
-| SI-032 | corpus-version-survey (steps 1, 3) | Stable back-ports and point releases between checkpoints are out of view | open (needs your decision) |
+| SI-032 | corpus-version-survey (steps 1, 3) | Stable back-ports and point releases between checkpoints are out of view | decided, not applied |
 | SI-033 | conventions (layout), all skills | The session changed shared tools in `tools/corpus/common/`; nothing says how that gets reviewed | open (needs your decision) |
 
 ---
@@ -829,6 +829,11 @@ point releases between checkpoints, were not traced. A distribution kernel can w
 
 **Proposed change (needs your decision).** Either state in the skill that versions are mainline and stable branches are out of scope,
 or add a step: for each change point whose fix commit is tagged for stable (`Cc: stable`), record the stable releases it reached.
+
+**Decision (user, 5 December 2026).** Mainline only. Back-ports are not traced: stable branches should not carry format features,
+and the corpus tests forms, not which kernel build wrote them. The skill states that every version in the catalog is a mainline
+release (for tools, an upstream release tag), and that stable and distribution branches are out of scope. Point releases of tools
+between checkpoints stay as they are: read only where a change point's range needs them.
 
 ## SI-033: The session changed shared tools in `tools/corpus/common/`; nothing says how that gets reviewed
 
