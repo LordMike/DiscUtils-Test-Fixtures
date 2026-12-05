@@ -31,6 +31,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-022 | corpus-discover (step 2), corpus-invariants (step 1), conventions section 5 | Whole-tree libclang scan never finishes; worker fills in guessed names | open |
 | SI-023 | corpus-version-survey (steps 2-3) | Every `since` counted as a change point, so checkpoints approach one release each | applied (11337a0) |
 | SI-024 | corpus-invariants (strict and lenient) | Class rule does not cover checks that only fire on write paths | open |
+| SI-025 | _shared/conventions (section 0, workers) | A worker cleared the shared output folder other workers write to | open |
 
 ---
 
@@ -607,3 +608,20 @@ the reference driver mounts and reads happily. A reader that also writes (DiscUt
 kernel makes only on write paths is lenient for reading (tolerate and report) and strict for writing (refuse to write, or refuse
 read-write mount). A rule only e2fsck notices follows the existing rule (fix without loss: lenient; fix discards data: strict),
 applied to reading. Update the record example and the table.
+
+## SI-025: A worker cleared the shared output folder other workers write to
+
+**Skill:** _shared/conventions.md (section 0, orchestrator and workers)
+**Run:** ext4 round-2 source checks, 5 December 2026
+
+**Observed.** Six source-check workers ran in parallel, each writing its area files into one shared `work/` folder. One worker
+cleared that folder while the others were still writing. The orchestrator found that nothing was lost (each area file still had
+one line per citation in its packet), but only by recounting.
+
+**Why it matters.** A worker that tidies "its" output folder before writing can silently delete another worker's finished output.
+The merge would then see an area as empty or short, and only a count check would catch it.
+
+**Proposed change.** Conventions section 0: each worker writes only to its own subfolder or files named in its brief
+(`work/<step>/<unit>/`), never deletes anything it did not create in this run, and the merge script checks per unit that the
+expected count of output lines is present before merging.
+
