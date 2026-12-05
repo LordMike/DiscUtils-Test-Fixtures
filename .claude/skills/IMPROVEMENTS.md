@@ -28,16 +28,16 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-019 | conventions (layout, section 0), all skills | Phase 1 leaves ~150 files: work files and briefs mixed with the output | decided, not applied |
 | SI-020 | corpus-discover (step 6a) | No rule for test suites: nearly all e2fsprogs test directories go to full reading | applied (5ce91e4), via SI-021 |
 | SI-021 | new skill corpus-invariants, conventions, DESIGN | No place for failure cases (corrupt volumes, strict vs lenient) | applied (5ce91e4) |
-| SI-022 | corpus-discover (step 2), corpus-invariants (step 1), conventions section 5 | Whole-tree libclang scan never finishes; worker fills in guessed names | open |
+| SI-022 | corpus-discover (step 2), corpus-invariants (step 1), conventions section 5 | Whole-tree libclang scan never finishes; worker fills in guessed names | decided, not applied |
 | SI-023 | corpus-version-survey (steps 2-3) | Every `since` counted as a change point, so checkpoints approach one release each | applied (11337a0) |
 | SI-024 | corpus-invariants (strict and lenient) | Class rule does not cover checks that only fire on write paths | decided, not applied (replaced by recording behaviour) |
-| SI-025 | _shared/conventions (section 0, workers) | A worker cleared the shared output folder other workers write to | open |
+| SI-025 | _shared/conventions (section 0, workers) | A worker cleared the shared output folder other workers write to | decided, not applied |
 | SI-026 | conventions (`since`, `written_by`), corpus-discover | No definition of a "writer", so `since` means different things in different cases | decided, not applied |
 | SI-027 | conventions (status), corpus-discover, corpus-invariants | No rule for where a form goes: feature case, invariant, or retired | decided, not applied |
-| SI-028 | conventions (case record) | `written_by` holds one range and is mostly left empty | open |
-| SI-029 | corpus-version-survey (steps 2, 5) | Ledger rows are per change point and tag, not per change | open |
-| SI-030 | corpus-discover (step 1 paths), conventions section 5 | Citations need files outside the pinned paths, and nothing says how to add them | open |
-| SI-031 | corpus-discover (step 2), corpus-version-survey (step 4) | Extractors written against "now" fail at older tags | open |
+| SI-028 | conventions (case record) | `written_by` holds one range and is mostly left empty | decided, not applied |
+| SI-029 | corpus-version-survey (steps 2, 5) | Ledger rows are per change point and tag, not per change | decided, not applied |
+| SI-030 | corpus-discover (step 1 paths), conventions section 5 | Citations need files outside the pinned paths, and nothing says how to add them | decided, not applied |
+| SI-031 | corpus-discover (step 2), corpus-version-survey (step 4) | Extractors written against "now" fail at older tags | decided, not applied |
 | SI-032 | corpus-version-survey (steps 1, 3) | Stable back-ports and point releases between checkpoints are out of view | decided, not applied |
 | SI-033 | conventions (layout), all skills | Which scripts are kept, and they must run on another machine | decided, not applied |
 
@@ -602,6 +602,8 @@ to prevent; nothing flagged the guessed rows as guessed.
   extract. A guessed row is worse than a missing one, because the completeness check cannot see it.
 - Each extractor records, per row, how it was found (`parsed`, `pre-filter only`), so a self-check can count the two.
 
+**Decision (user, 5 December 2026).** Accepted as proposed.
+
 ## SI-023: Every `since` counted as a change point, so checkpoints approach one release each
 
 **Skill:** corpus-version-survey (steps 2 and 3)
@@ -688,6 +690,8 @@ usage limit and resumed. The session handled both, by checking what was already 
 design (apply each operation once, by ID, and log what was applied), and the brief should say a worker reports once, at the end,
 with everything.
 
+**Decision (user, 5 December 2026).** Accepted as proposed.
+
 ## SI-026: No definition of a "writer", so `since` means different things in different cases
 
 **Skill:** conventions (case record: `since`, `written_by`), corpus-discover (step 3)
@@ -769,6 +773,8 @@ separate periods by different paths cannot be expressed.
 **Proposed change.** `written_by` becomes a list of ranges, each `{from, to, writer, option}`, and is required for every live case
 (lint). One range is the common case.
 
+**Decision (user, 5 December 2026).** Accepted as proposed.
+
 ## SI-029: Ledger rows are per change point and tag, not per change
 
 **Skill:** corpus-version-survey (steps 2 and 5)
@@ -784,6 +790,8 @@ both.
 **Proposed change.** Step 2: one change point per change, identified by what changed (field or flag plus the kind of change), with the
 releases where it happened as a list. Step 5: one ledger row per change point. A check script flags rows that name cases from
 unrelated areas.
+
+**Decision (user, 5 December 2026).** Accepted as proposed.
 
 ## SI-030: Citations need files outside the pinned paths, and nothing says how to add them
 
@@ -801,6 +809,8 @@ pinned falls between the two: not read, and not cited.
 paths list. Section 5: when a worker needs a file outside the paths, it reports the file. The orchestrator adds it to `sources.json`
 and the coverage list, and has it read, before merging the claim.
 
+**Decision (user, 5 December 2026).** Accepted as proposed.
+
 ## SI-031: Extractors written against "now" fail at older tags
 
 **Skill:** corpus-discover (step 2), corpus-version-survey (step 4)
@@ -815,6 +825,8 @@ a false one.
 
 **Proposed change.** Step 2: extractors must fail (non-zero exit), not report ABSENT, when the structure they parse is not there at a
 tag. Survey step 4: before the diff, run each extractor's self-check at the oldest checkpoint and fix or report the extractor first.
+
+**Decision (user, 5 December 2026).** Accepted as proposed.
 
 ## SI-032: Stable back-ports and point releases between checkpoints are out of view
 
