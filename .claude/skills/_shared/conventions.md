@@ -170,12 +170,20 @@ paths are relative to the repository root, and both are arguments. Each script's
 says how to set up a fresh machine. A script fails with a non-zero exit on anything it cannot do (section 5).
 
 **Sources.** Every source is a set of text files at a version, kept outside the repository in
-`${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<version>/`, never in a session's temporary folder. Two kinds:
+`${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<version>/`, never in a session's temporary folder. Three kinds:
 
 - **A git tree at a tag** (an open-source driver and its tools). `<name>` is the last part of the repository URL (`linux`,
   `e2fsprogs`), `<version>` the tag. Fetched with full history, because `since` is found from it.
+- **A release archive** (a release published as a tarball, or a release older than the project's git history), unpacked as plain
+  files. `<version>` is the release.
 - **Documents at a published version** (specifications, vendor documentation, release notes of a closed driver), converted to
   plain text by the fetch script, one file per document. `<version>` is the document's own revision or date.
+
+**History has a start.** A git history often begins later than the project: Linux's starts at v2.6.12-rc2 (commit 1da177e4c3f4),
+and a project moved from CVS or Subversion may have imported only part of its past. Each git source records `history_from`, the
+first release its history covers. A symbol already present in the first commit was introduced at or before that release, not in it.
+When the cut-off is older than `history_from`, the releases in between come in as release archives, and `since` and the version
+survey search those (below).
 
 ```json
 {"name": "linux", "kind": "git", "repo": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git", "tag": "v7.3",
@@ -248,7 +256,9 @@ One JSON object per line in `cases.jsonl`:
 | `basis` | `specified` (the format documentation says so) or `observed` (seen in driver behaviour or source only) |
 | `source` | Citations a second reader can open: `{"ref": "<path>:<line> <symbol>", "at": "<tag>", "quote": "<short verbatim text at that line>"}`, the path inside a source from `sources.json` (a file in a git tree, a document's text file, or `catalog/<fs>/observations/<name>.txt`), so a script can confirm it (section 0, review rounds). `at` is the tag, the document version, or the OS build. A commit is cited as `{"ref": "<sha> <subject>", "at": "<first release containing it>"}`. Never a directory, never only a function name |
 | `searched` | For every negative claim in the record ("never written", "no release does X", "not detected"): the search that shows it, `{"pattern": "EXT4_FOO\|ext4_foo", "tree": "linux", "at": "v3.16", "paths": ["fs/ext4/"], "result": "no match"}`. `check-citations.py` reruns it as `git grep -E <pattern> <at> -- <paths>`, or as a search of the document's text files. `tree` is the source's cache folder (`linux`, `e2fsprogs`, `ms-fscc`). For a closed driver, a claim that it does not do something is backed by a committed observation instead |
-| `since` | The first release of an official writer that produces the form (see "Writers"). The release that only defines or reads it goes in `notes`. Versions are mainline release tags for kernels and upstream release tags for tools; stable and distribution branches are out of scope. Found mechanically where source history exists: the first commit that makes the writer produce the form (`git log -S'<SYMBOL>' --reverse`, which searches content and so survives renamed files) and the first release containing it (`git describe --contains`). For closed drivers, which have no history to search: the first OS build whose dated documentation describes the form, or on which a committed observation shows an official writer producing it; the version survey's checkpoints are then OS builds. If the form is older than the cut-off, write `"<= <cut-off>"` |
+| `since` | The first release of an official writer that produces the form (see "Writers"). The release that only defines or reads it goes in `notes`. Versions are mainline release tags for kernels and upstream release tags for tools; stable and distribution branches are out of scope. Found mechanically where source history exists: the first commit that makes the writer produce the form (`git log -S'<SYMBOL>' --reverse`, which searches content and so survives renamed files) and the first release containing it (`git describe --contains`). When the form is already in the first commit of the git history, `since` is `"<= <history_from>"`, unless the cut-off is older:
+then the release archives between the cut-off and `history_from` are searched for the symbol, oldest first, and `since` is the first
+archive that has it (each archive searched is recorded in `searched`). For closed drivers, which have no history to search: the first OS build whose dated documentation describes the form, or on which a committed observation shows an official writer producing it; the version survey's checkpoints are then OS builds. If the form is older than the cut-off, write `"<= <cut-off>"` |
 | `written_by` | List of ranges in which an official writer produces the form: `{"from", "to", "writer", "option"}`. `to` is null while the latest still writes it; `option` names the option the latest needs, if any. Required on every live case; usually one range, whose `from` equals `since`. Two separate periods, or two writers with different paths, are two ranges. Same citation rule as `since` |
 | `supersedes` / `superseded_by` | Links between a past form and the form that replaced it, in the English sense: the newer form `supersedes` the older, and the older is `superseded_by` the newer. When code says "in the past we did X" (a compatibility branch, a legacy flag, a fallback for old volumes), record two cases: the past form X, with its last `written_by` range ending at the last version that wrote it, and the current form. Both get tested |
 | `version_signal` | How it is recorded on disk: `version-number`, `flag:compat`, `flag:ro_compat`, `flag:incompat`, `structure-version`, `none` |

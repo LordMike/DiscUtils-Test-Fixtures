@@ -34,6 +34,10 @@ Every brief starts from [../_shared/brief-template.md](../_shared/brief-template
 distribution branches are out of scope, and back-ports are not traced: stable branches should not carry format features, and the
 corpus tests forms, not which build wrote them.
 
+**Releases older than the git history** (conventions section 1, "History has a start") are read from release archives: fetched by
+`fetch-sources.sh --archive <release>`, read by symbol like any checkpoint, with the extractors run on the unpacked tree. Change
+points inside that span are found by comparing archives, oldest first, since there is no `git log` to search.
+
 **A closed driver** has no history to search. Its versions are OS builds (for Windows, the build number and its release name).
 `since` and the change points come from dated documentation (the specification's change history, release notes) and from
 observations on successive builds; the checkpoints are OS builds instead of tags, and step 4 reads a checkpoint by running the

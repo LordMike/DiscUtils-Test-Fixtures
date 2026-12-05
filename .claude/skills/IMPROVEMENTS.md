@@ -1004,4 +1004,9 @@ corpus-version-survey, `lint-catalog.py`, `check-citations.py`
 - Without history, `since` comes from dated documentation or observation on successive OS builds; the version survey's checkpoints
   are those builds.
 - Discover's anchor lists for a closed driver are extracted by script from the documentation's tables and the vendor tools' output.
+- **Addition (user, same day): history that is not all in git.** A driver's git history can start after the project did (Linux's
+  starts at v2.6.12-rc2; ext4 attempt 1 cited that first commit 13 times as `<= v2.6.12`), or a project may publish only release
+  tarballs. Sources gain a third kind, the release archive, and each git source records `history_from`. A symbol in the first commit
+  gives `since: "<= <history_from>"`, unless the cut-off is older; then the archives in between are searched, oldest first, and the
+  version survey reads those releases from archives.
 

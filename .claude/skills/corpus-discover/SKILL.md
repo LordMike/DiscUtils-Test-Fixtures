@@ -48,7 +48,8 @@ so the difference between the two is the work to do.
 upstream release of the format tools, and the documentation at the driver's tag. Stable and distribution branches are out of scope.
 Older versions are not a choice made here: they come in through `since`, past forms (step 3) and `corpus-version-survey`, which
 reads older releases for the specific changes found. Fetch the driver with history (`--filter=blob:none`, no `--depth`), because
-`since` is found from it.
+`since` is found from it. Record in `sources.json` where each history starts (`history_from`); if the cut-off may be older
+than that, the release archives in between are fetched as sources too.
 
 **Paths.** Each entry lists the source paths that matter: the driver's own directory, the journal or log code it uses, the headers
 that define its on-disk structures and ioctls (including `uapi` headers), shared code it calls for encryption, verity or name
@@ -184,7 +185,8 @@ Some things in the record are easy to leave for later, and must not be:
   `since: "e2fsprogs v1.43"`. `written_by` lists the ranges in which an official writer produces it, each with the writer; the first
   range's `from` equals `since`. With source history, the worker finds both by script: the first commit that makes the writer produce
   the form (`git log -S'<SYMBOL>' --reverse`, which follows content across renamed files) and the first release containing that
-  commit (`git describe --contains`). A claim the worker remembers but cannot find is recorded as incomplete and goes to
+  commit (`git describe --contains`). A symbol already in the first commit of the history falls under conventions section 1,
+  "History has a start". A claim the worker remembers but cannot find is recorded as incomplete and goes to
   `ledger-candidates.jsonl` as `unverified` until a follow-up worker settles it. Put this rule in the research brief.
 - **Past forms.** When today's code says "in the past we did X" (a compatibility branch, a legacy flag, a fallback for old
   volumes, a comment about older kernels or tools), the worker records two cases: the past form X and the current form, linked by
