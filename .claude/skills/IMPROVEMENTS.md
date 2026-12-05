@@ -39,7 +39,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-030 | corpus-discover (step 1 paths), conventions section 5 | Citations need files outside the pinned paths, and nothing says how to add them | open |
 | SI-031 | corpus-discover (step 2), corpus-version-survey (step 4) | Extractors written against "now" fail at older tags | open |
 | SI-032 | corpus-version-survey (steps 1, 3) | Stable back-ports and point releases between checkpoints are out of view | decided, not applied |
-| SI-033 | conventions (layout), all skills | The session changed shared tools in `tools/corpus/common/`; nothing says how that gets reviewed | open (needs your decision) |
+| SI-033 | conventions (layout), all skills | Which scripts are kept, and they must run on another machine | decided, not applied |
 
 ---
 
@@ -851,3 +851,24 @@ someone looks.
 **Proposed change.** Conventions: `tools/corpus/common/` belongs to the skills. A run may change it, but lists each change in its
 report under "Shared tool changes", and they are committed with the skills, separately from the catalog. For now: review the two
 files and commit them with the skills.
+
+**Decision (user, 5 December 2026).** ext4 is the first catalog, so nothing is shared with a second filesystem yet; who owns
+`common/` is settled when a second filesystem reuses something. What is decided now is which scripts are kept, and that they must
+be reusable over time, by a later run on a different machine.
+- **Kept and committed:** fetch (`tools/corpus/<fs>/fetch-sources.sh`), the extractors (`anchors/`, `invariants/`; rerun on a new
+  driver release and diffed against `anchor-map.tsv`, they show which features have no case yet), and the checks (`lint-catalog.py`,
+  `check_ledger.py`, `check_refs.py`, `coverage.py`, `compare_check.py`; filesystem-independent ones in `common/`).
+- **Not kept:** merge, apply, normalise, assemble, packet and lookup plumbing. It is tied to one run's worker output format; it goes
+  to `.corpus-work/<fs>/`. `change_points.py` is the exception if it proves filesystem-independent on review (version survey
+  steps 2 and 3).
+- **Portable:**
+  - no machine paths; the ext4 run left one, `/mnt/c/Users/<user>/.cache/corpus-src` in the usage text of
+    `invariants/kernel-checks.py`;
+  - paths come from `CORPUS_SRC` and the repository root;
+  - each script's header says how to run it and what it needs. The ext4 extractors need WSL or Linux, Python with the
+    `clang` bindings, libclang and gcc;
+  - one `tools/corpus/requirements.txt`, and a short `tools/corpus/README.md` with setup on a fresh machine;
+  - `__pycache__` is git-ignored.
+  This takes in SI-016 (tool prerequisites unlisted).
+- **Done means** for Phase 1 gains: the kept scripts run from a clean clone with only the documented setup (checked by running the
+  checks and one extractor from a fresh shell with nothing but `CORPUS_SRC` set).
