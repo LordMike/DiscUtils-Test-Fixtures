@@ -44,6 +44,19 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-035 | conventions section 0 and 5, every skill's steps and Done means | No required review: second-reader checks were improvised by the session | applied (9cd257d) |
 | SI-036 | conventions section 0, corpus-pipeline | Model split not explicit: orchestrator model unnamed, dispatches could inherit Opus | applied (69f2da6) |
 | SI-037 | conventions, corpus-invariants, corpus-discover, corpus-version-survey, common scripts | Record shapes and checks assume an open-source Linux driver with git history | applied (0a147fd) |
+| SI-038 | conventions section 3, corpus-discover | debugfs's ordinary commands are not covered by the definition of a writer | open (decided 6 Dec) |
+| SI-039 | conventions section 3 | No rule for a form first written by an unofficial tool and then kept by the official driver | open |
+| SI-040 | corpus-discover (step 1), conventions section 3 | The predecessor driver is a writer but not in the source paths | open |
+| SI-041 | corpus-discover (step 1) | The source path list is found one missing header at a time | open |
+| SI-042 | corpus-discover (step 2), corpus-version-survey (step 4) | Extractors that fail loudly at old tags have no way to say "did not exist then" | open |
+| SI-043 | corpus-discover (step 2), check-citations | Anchor-list line numbers are not checked | open |
+| SI-044 | corpus-discover (step 3, merge) | No scheme for references between research areas | open |
+| SI-045 | corpus-discover (step 5), scripts | The anchor-map key is too coarse | open |
+| SI-046 | brief template, conventions section 0 | A worker deleted a file it did not create | open |
+| SI-047 | conventions section 1, merge scripts | Merge scripts fail on Windows when the target file is open | open |
+| SI-048 | conventions section 0, corpus-pipeline | No budget pacing or orchestrator state file | open |
+| SI-049 | corpus-discover (coverage), brief template | Worker coverage records are lost when a worker's context is compacted | open |
+| SI-050 | conventions section 0, brief template | A finished worker re-sends its report | open |
 
 ---
 
@@ -1010,3 +1023,172 @@ corpus-version-survey, `lint-catalog.py`, `check-citations.py`
   gives `since: "<= <history_from>"`, unless the cut-off is older; then the archives in between are searched, oldest first, and the
   version survey reads those releases from archives.
 
+## SI-038: debugfs's ordinary commands are not covered by the definition of a writer
+
+**Skill:** conventions section 3 ("Writers"), corpus-discover (step 1, `sources.json` writers)
+**Run:** ext4 Phase 1 attempt 2, 6 December 2026
+
+**Observed.** "Writers" excludes a manual field edit (`debugfs set_super_value`, `set_inode_field`, `feature`) but says nothing
+about debugfs's other commands. The orchestrator listed debugfs's file operations (`write`, `mkdir`, `symlink`) as writers in
+`sources.json`; the journal worker also counted `journal_open` / `journal_write` / `journal_close`. The session had to ask.
+
+**Decision (user, 6 December 2026).** debugfs is an official writer: users do run it, so its forms will be met, and it can write
+forms nobody else writes. Its file and structure commands and its `journal_*` commands are writers. Raw field edits (`set_*`,
+`modify_inode`, `zap_block` and the like) stay excluded: they are how Phase 2 makes invariant breaks and `reader-only` cases.
+
+**Proposed change.** Conventions section 3: name debugfs's commands as writers and keep raw field edits as the exception, with the
+general rule behind it (a command that builds a structure through the tool's own library code is a writer; a command that sets bytes
+or fields the user names is an edit).
+
+## SI-039: No rule for a form first written by an unofficial tool and then kept by the official driver
+
+**Skill:** conventions section 3 ("Where a form goes"), corpus-discover (step 3)
+**Run:** ext4 Phase 1 attempt 2, quota area
+
+**Observed.** The older quota-file forms (vfsold, vfsv0, vfsv1) were recorded as `hypothesis`. Their files are created by
+`quotacheck` from quota-tools, which is not an official writer; the kernel then reads and updates them. The table in "Where a form
+goes" covers "an official writer produces it" and "no writer", but not "an unofficial tool creates it and the official driver
+maintains it". The orchestrator put it on the review list instead of deciding.
+
+**Why it matters.** The status decides how Phase 2 builds the form (by the driver, or by a field edit or foreign tool) and whether
+`since` and `written_by` can be filled at all.
+
+**Proposed change.** Add a row: when the official driver writes the form only after another program created it, the case is
+`reader-only` for its creation, with `written_by` ranges for the driver's updates; Phase 2 creates the starting file with the
+foreign tool or by a field edit and records which. Decision pending.
+
+## SI-040: The predecessor driver is a writer but not in the source paths
+
+**Skill:** corpus-discover (step 1 paths list), conventions section 3
+**Run:** ext4 Phase 1 attempt 2, xattr area
+
+**Observed.** Conventions say the in-tree ext3 driver is a writer up to its removal in v4.3. The ext4 paths list has no `fs/ext3/`,
+so the xattr worker cited `fs/ext3` files at v2.6.12-rc2 through `git show`, outside `sources.json`. `check-citations.py` and the
+coverage check do not see those files.
+
+**Proposed change.** Step 1: each writer named in "Writers" brings its source paths, with the tag range in which they exist
+(`fs/ext3/` until v4.3, `fs/ext2/` if ext2 counts). Paths that exist only at older tags are fetched at the checkpoint tags.
+Decision pending.
+
+## SI-041: The source path list is found one missing header at a time
+
+**Skill:** corpus-discover (step 1), conventions section 5 (SI-030 procedure)
+**Run:** ext4 Phase 1 attempt 2
+
+**Observed.** The SI-030 procedure worked: workers reported files outside the paths and the orchestrator fetched them. It happened
+at least seven times during research: `fs/ioctl.c`, `include/uapi/linux/fsmap.h`, `fs/file_attr.c`, `kdev_t.h`, `highuid.h`,
+`kernel/sys.c`, `uidgid.h`, `dqblk_qtree.h`, plus an `SB_ENC_*` header still unresolved. Each one left records incomplete and cost
+a follow-up dispatch; the ioctls list first ran with a fallback and had to be redone.
+
+**Proposed change.** Step 1: after the paths are fetched, a script follows `#include`s from the driver's own files one level
+(project headers only, not libc) and lists the headers not yet in the paths; the orchestrator adds them before research starts.
+Same for call targets the extractors already know (ioctl dispatch, VFS helpers). Decision pending.
+
+## SI-042: Extractors that fail loudly at old tags have no way to say "did not exist then"
+
+**Skill:** corpus-discover (step 2), corpus-version-survey (step 4)
+**Run:** ext4 Phase 1 attempt 2
+
+**Observed.** After SI-031 the extractors fail at old tags instead of reporting ABSENT, as intended. At the v2.6.28 / v1.41.0 cut-off
+several now fail because whole files did not exist yet: `fs/ext4/fast_commit.h`, `fs/ext4/mmp.c`, `ext4_acl.h`, the jbd2 feature
+list, `misc/mke2fs.conf.in`; others parse a different table (`problem.c` pass ranges, mount options before `ext4_mount_opts`,
+`EXT4_STATE` defines). The session listed them for a "fix pass" in the version survey.
+
+**Proposed change.** Extractors declare, per input file or table, the tag from which it is required. Before that tag a missing input
+yields an explicit "not present at <tag>" row backed by a `searched` entry (the file list at that tag), not a failure and not a
+silent ABSENT. A different table at an old tag still fails until the extractor handles it. Decision pending.
+
+## SI-043: Anchor-list line numbers are not checked
+
+**Skill:** corpus-discover (step 2 self-checks), `check-citations.py`
+**Run:** ext4 Phase 1 attempt 2
+
+**Observed.** The jbd2 struct-fields list had wrong line numbers in its `ref` column; the journal and fast-commit workers found it
+while citing. The anchor-map ref columns were also off by one column. The extractor's self-check compares counts, not refs.
+
+**Proposed change.** Every anchor and invariant list has a `ref` and a symbol on each row, and `check-citations.py` (or a list mode
+of it) checks that the symbol is on the cited line. Run it as part of each extractor's done check. Decision pending.
+
+## SI-044: No scheme for references between research areas
+
+**Skill:** corpus-discover (steps 3 and merge), conventions section 2 (IDs)
+**Run:** ext4 Phase 1 attempt 2
+
+**Observed.** Areas wrote `ref:<area>/<description>` placeholders for cases owned by other areas. At the first dry-run merge 146 were
+unresolved, later 257, partly because the owning area had not run and partly because the descriptions did not match the other
+area's wording. Resolving them took a Haiku mapping step before anything could merge.
+
+**Proposed change.** Before research, a short script-built list of shared topics with an owner area and a reserved ID each (from the
+anchor lists, which already name the items). Workers reference the reserved ID; a reference to anything not on the list is reported
+as a new shared topic. Decision pending.
+
+## SI-045: The anchor-map key is too coarse
+
+**Skill:** corpus-discover (step 5 mapping), `unmapped_anchors.py`, merge scripts
+**Run:** ext4 Phase 1 attempt 2
+
+**Observed.** Tool-option lists repeat the item (`mkfs.ext4:-O`) with different values. Keying the anchor map on the item alone made
+several areas map the same key, produced merge conflicts, and gave 1,273 and then about 2,150 near-duplicate case pairs, nearly all
+noise. The session switched to an `item|group|value` key mid-run.
+
+**Proposed change.** Conventions: the anchor key is `item|group|value` (empty parts allowed) for every list; extractors emit it as a
+column and the map and checks join on it. Decision pending.
+
+## SI-046: A worker deleted a file it did not create
+
+**Skill:** _shared/brief-template.md, conventions section 0 (workers)
+**Run:** ext4 Phase 1 attempt 2, struct-fields-shared extractor
+
+**Observed.** The worker deleted a stale `$TEMP/old.tsv` it had not created. Harmless here, but the same pattern as SI-025 (a worker
+clearing a shared folder). The brief says workers write only to their own folder; it says nothing about deleting.
+
+**Proposed change.** Brief template: a worker creates, changes and deletes files only in its own unit folder and its own temporary
+folder (`.corpus-work/<fs>/<step>/<unit>/tmp/`); it never removes anything else, and reports a stale file instead. Decision pending.
+
+## SI-047: Merge scripts fail on Windows when the target file is open
+
+**Skill:** conventions section 1 (kept scripts are portable), merge scripts
+**Run:** ext4 Phase 1 attempt 2
+
+**Observed.** `os.replace('cases.jsonl.tmp', 'cases.jsonl')` failed with `PermissionError: [WinError 5]` while another process had the
+file open (a worker reading it, or an indexer). Nothing was lost, but the merge stopped.
+
+**Proposed change.** Kept scripts write atomically with a short retry on `PermissionError`, and the orchestrator runs merges one at a
+time (a lock file in `.corpus-work/<fs>/`). Decision pending.
+
+## SI-048: No budget pacing or orchestrator state file
+
+**Skill:** conventions section 0, corpus-pipeline
+**Run:** ext4 Phase 1 attempt 2; usage pauses requested by the user, 5-6 December 2026
+
+**Observed.** The run was paused twice for plan usage (weekly 51% to 56% in about 30 minutes at 15 parallel Sonnet workers). It could
+pause and resume cleanly only because the orchestrator kept `.corpus-work/ext4/STATE.md` on its own initiative: done, running,
+queued, open questions, and an estimate of dispatches left. It also set its own usage stop lines. Neither is in the skills. When the
+plan changed, it rightly kept the user's cap until the user confirmed in that session.
+
+**Proposed change.** Section 0: the orchestrator keeps `.corpus-work/<fs>/STATE.md` (done, running, queued, open questions, units per
+model, dispatches left by step) and updates it after each merge. When the user gives a budget, it checks usage before each batch,
+stops dispatching at a margin below the limit, lets running workers finish, and reports. It finishes and merges areas before
+starting new ones when the budget is tight. Decision pending.
+
+## SI-049: Worker coverage records are lost when a worker's context is compacted
+
+**Skill:** corpus-discover (coverage), _shared/brief-template.md
+**Run:** ext4 Phase 1 attempt 2, layout area
+
+**Observed.** The layout worker's context was compacted mid-unit; it reconstructed its READ ranges from memory afterwards, so the
+coverage record for the layout files cannot be trusted and has to be rechecked.
+
+**Proposed change.** Brief template: a worker appends each read range to `log.md` as it reads, not at the end. The coverage check
+reads the log. Decision pending.
+
+## SI-050: A finished worker re-sends its report
+
+**Skill:** conventions section 0 (orchestrator)
+**Run:** ext4 Phase 1 attempt 2, quota area
+
+**Observed.** The quota worker sent the same final report three times. Each copy woke the Opus orchestrator for a turn with nothing
+new. Minor cost, but at 15 workers it could add up.
+
+**Proposed change.** Brief template: the worker ends after its final report and writes `DONE` in its unit folder. The orchestrator
+ignores repeat reports from a unit marked done. Decision pending.
