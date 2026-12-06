@@ -303,13 +303,19 @@ reads `cases.jsonl` and nothing else from Phase 1.
 
 A **writer** is an official program that produces the form in normal use: the filesystem's own driver, and the official user-space
 tools for that filesystem. For ext4 that is the kernel's ext4 driver (with the in-tree ext3 driver up to its removal in v4.3, for
-volumes the ext4 driver reads) and e2fsprogs (mke2fs, tune2fs, resize2fs, e2fsck, fuse2fs and the rest). The writers are listed in
-`sources.json`. These are not writers:
+volumes the ext4 driver reads) and e2fsprogs (mke2fs, tune2fs, resize2fs, e2fsck, fuse2fs, debugfs and the rest). The writers are
+listed in `sources.json`, with the commands that count for a tool that also edits fields.
+
+**A debugging tool is a writer for the commands that build structures** through the tool's own library code: for debugfs, creating
+files, directories, links and special files (`write`, `mkdir`, `symlink`, `mknod`, `ln`, ...) and writing journal transactions
+(`journal_open`, `journal_write`, `journal_close`, `journal_run`). People do run these tools, so their forms will be met, and they
+can produce forms no other writer does. Its commands that set bytes or fields the user names are field edits, below. These are not
+writers:
 
 - out-of-tree and other-OS drivers and tools (the Hurd, Lustre, BSD or Windows drivers, DiscUtils itself). Many programs can write a
   filesystem; the corpus targets what the official driver writes and reads.
-- a manual field edit (`debugfs set_super_value`, `set_inode_field`, `feature`). That is how Phase 2 makes invariant breaks and
-  `reader-only` cases.
+- a manual field edit (`debugfs set_super_value`, `set_inode_field`, `set_bg`, `modify_inode`, `feature`, `zap_block`). That is
+  how Phase 2 makes invariant breaks and `reader-only` cases.
 
 An environment variable or configuration file of an official tool counts as an option of it (`E2FSCK_CONFIG`).
 

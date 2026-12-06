@@ -15,7 +15,8 @@ brief. Cite file and line at the tag, with a short verbatim `quote` from that pl
 not cite it from memory; record the claim as `incomplete` and name the file in your summary.
 
 **Writers.** Only the official writers count (conventions section 3, "Writers"): `<writers from sources.json>`. A manual field edit
-(`debugfs set_*`) is not a writer.
+(`debugfs set_*`, `modify_inode`, `zap_block`) is not a writer; a debugging tool's commands that build structures (debugfs `write`,
+`mkdir`, `journal_write`) are, as `sources.json` lists them.
 
 **Every claim is found, checked and absent, or incomplete.**
 - Found: cite it, with the quote.

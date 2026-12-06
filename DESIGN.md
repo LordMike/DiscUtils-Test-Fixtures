@@ -359,8 +359,9 @@ scope, and back-ports are not traced: the corpus tests forms, not which build wr
 ### Writers, and where a form goes (decided after the first ext4 run)
 
 Only the official writers count: the filesystem's own driver and its own user-space tools (for ext4, the kernel driver, with the old
-ext3 driver up to its removal, and e2fsprogs). Many other programs can write a filesystem, DiscUtils among them; the goal is images
-the official driver reads and understands. A manual field edit is not a writer. So `since` is the first release of an official
+ext3 driver up to its removal, and e2fsprogs, debugfs included). Many other programs can write a filesystem, DiscUtils among them;
+the goal is images the official driver reads and understands. A debugging tool's commands that build structures (debugfs creating
+files or writing journal transactions) are writers; a manual field edit is not. So `since` is the first release of an official
 writer that produces the form, not the release that first defined it.
 
 A form no official writer produces goes by what the official driver does with it: if the driver or checker refuses or repairs it, it
