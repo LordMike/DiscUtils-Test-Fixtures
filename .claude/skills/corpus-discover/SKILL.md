@@ -37,7 +37,14 @@ briefs, dispatch, merge by script and report. You do not read the driver source 
 Every brief starts from [../_shared/brief-template.md](../_shared/brief-template.md), filled in with the sources, the cache path and
 the official writers from `sources.json`.
 
-## 1. Choose the sources (orchestrator), then fetch them (worker)
+## 1. Identify the authoritative source, choose the sources (orchestrator), then fetch them (worker)
+
+**Start with the authoritative source of the format**: the one source that decides what the format is when others disagree. For a
+format with an open driver it is the driver's own code at its tag: documentation describes, the code decides, and where they differ
+the difference is itself a finding (a case, or a question for the user). For a closed driver it is the vendor's published
+specification, with its revisions. Name it, and why, as `authority` in `sources.json` before choosing anything else. Every other
+source supports it: documentation explains it, the format tools' code or documentation says what the official writers produce, and
+release notes date it. A record that rests only on a supporting source says so in `basis`.
 
 Write `catalog/<fs>/sources.json` (format in conventions section 1): the driver source at an exact tag, the format tools at an exact
 version, the format documentation at an exact commit or date, and for each source its official writers (conventions section 3,
@@ -66,8 +73,9 @@ the sources"), never cited from outside.
 **A closed driver** (NTFS and ReFS on Windows) has no source to fetch. Its sources are the published specifications and vendor
 documentation, each fetched at a recorded version and converted to text (conventions section 1, "Sources"). In Phase 1 these
 documents are the only sources: the official programs' behaviour on the session's own machine is not a source (conventions section 1,
-"Never the machine the session runs on"), and observations on a recorded OS build in a VM come in Phase 2. A claim only an
-observation could settle is `incomplete`, with what to observe, and goes on the Phase 2 list. The writers are the Windows driver and
+"Never the machine the session runs on"), and observations on a recorded OS build in a VM come in Phase 2. What the closed driver
+does beyond what its documents say is best effort: a claim only an observation could settle goes in the record's `observe` list
+(conventions section 3), not in `incomplete`, and does not block Done. The writers are the Windows driver and
 Windows' own format and repair tools, as their documentation lists them. Everything else in this skill holds; where it says "the
 source", read "the documents".
 

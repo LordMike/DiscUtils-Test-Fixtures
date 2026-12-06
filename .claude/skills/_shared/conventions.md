@@ -205,7 +205,10 @@ fails while another process has the file open).
 - **A release archive** (a release published as a tarball, or a release older than the project's git history), unpacked as plain
   files. `<version>` is the release.
 - **Documents at a published version** (specifications, vendor documentation, release notes of a closed driver), converted to
-  plain text by the fetch script, one file per document. `<version>` is the document's own revision or date.
+  plain text by the fetch script, one file per document. `<version>` is the document's own revision or date. A specification's
+  published revisions and its errata are one source, not several: one entry with a `revisions` list (each revision or erratum with
+  its version or date), each fetched to its own `<name>/<version>/` folder. Cite the revision that states the claim; an erratum supersedes the text it corrects,
+  and the revision history dates each change, which is how `since` is found without code history.
 
 **History has a start.** A git history often begins later than the project: Linux's starts at v2.6.12-rc2 (commit 1da177e4c3f4),
 and a project moved from CVS or Subversion may have imported only part of its past. Each git source records `history_from`, the
@@ -236,7 +239,8 @@ help versions are unrecorded and differ from the next contributor's, and running
 elevation prompt, a mounted disk). Phase 1 therefore reads published documents only, for a closed driver as for any other. Nothing
 on the session's machine is run, queried or read as evidence: no vendor tool, cmdlet, `Get-Help` text, registry key, system header
 or SDK file. A header or tool reference comes from a published, versioned download or page. A claim that only running the program
-could settle is recorded `incomplete` with what to observe, and listed for Phase 2.
+could settle goes in the record's `observe` list (section 3). What a closed driver does beyond its documents is best effort:
+Phase 2 observes what it can on a recorded OS build, and what stays unobserved is listed in the report, not treated as a gap.
 
 Phases 1 and 2 read only `catalog/` and `tools/`, so a checkout without the LFS image content is enough for them.
 
@@ -304,6 +308,7 @@ archive that has it (each archive searched is recorded in `searched`). For close
 | `requires` / `excludes` | Machine-readable, because Phase 2 packs images from them by script. Each entry is either a format option, `{"option": "<tool>:<option>", "value": "<value>"}` with the option key taken from the tool-options anchor list (`mkfs.ext4:-O` with value `bigalloc`, or `^bigalloc` for off), a mount option `{"mount": "<option>"}`, or another case `{"case": "<CASE-ID>"}`. Never free text; a condition that is not an option (a file larger than the inode can hold) belongs in `trigger` |
 | `variants` | Volume-wide settings for which *every* listed value must appear in some image, e.g. `[{"setting": "directory hash signedness", "values": ["signed", "unsigned"]}]`. Use it when the point of the case is that a reader handles each value; one image per value follows in Phase 2 |
 | `logical_effect` | What a correct reader should expose |
+| `observe` | Closed drivers only. Claims the documents cannot settle and only running the official program could: `[{"field": "driver[0]", "what": "does the driver refuse to attach a VHDX whose log GUID is set but whose log is empty"}]`. Best effort: not a gap, does not block Done; Phase 2 observes what it can on a recorded OS build and moves each observed answer into the field, with the observation as its citation. A driver or checker entry waiting on one has the action `unobserved` |
 | `incomplete` | What could not be established yet: `[{"field": "written_by", "missing": "kernel/user.c is not in the sources; reported for adding"}]`. Empty when the record is finished. Every phase ends with this empty on every record, or each entry raised as a question for the user (section 5) |
 
 **Everything a later phase needs is in the record.** If a case needs two images, depends on an unverified claim, or must be revisited
@@ -378,7 +383,8 @@ other records were made the same way. These rules make every gap loud.
   There is no fourth state. An empty required field, "unknown", "unclear", "not found" without a search, "not traced" and
   "convention-only" are errors. `tools/corpus/common/lint-catalog.py` checks this.
 - **Incomplete blocks Done.** A phase ends with every `incomplete` list empty, or each remaining entry raised as a question for the
-  user. It is never carried quietly into the next phase.
+  user. It is never carried quietly into the next phase. The one exception is a closed driver's behaviour that only observation can
+  show: that goes in `observe` (section 3), which is best effort and listed in the report.
 - **The catalog states facts, not maybes.** No "may", "possibly", "likely", "probably", "seems" or "TBD" in a record's own words;
   quoting a source or a tool message that contains them is fine, inside quotation marks. A question a worker cannot answer from the
   source becomes an `incomplete` entry and a unit for another worker (read further in the source, its history or the documentation).

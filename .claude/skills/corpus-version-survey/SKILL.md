@@ -42,8 +42,8 @@ points inside that span are found by comparing archives, oldest first, since the
 `since` and the change points come from dated documentation (the specification's change history, release notes) and from
 the documentation published for successive builds; the checkpoints are OS builds instead of tags, and step 4 reads a checkpoint
 from the documents published for that build. Running the official programs on a checkpoint build (in a VM with that build,
-`_shared/environments.md`) is Phase 2 work: a change only an observation could confirm is recorded `incomplete` with the build to
-observe. The rest of
+`_shared/environments.md`) is Phase 2 work: a change only an observation could confirm goes in `observe` with the build to observe
+(best effort, conventions section 3). The rest of
 this skill holds.
 
 ## 1. Agree the cut-off

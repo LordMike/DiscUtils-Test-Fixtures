@@ -35,15 +35,18 @@ For each invariant:
   | `remount-ro` | meeting it switches the mounted volume to read-only |
   | `warn-continue` | it logs the problem and carries on |
   | `not-detected` | the driver does not check it (with the search or observation that shows it) |
+  | `unobserved` | closed drivers only: the documents do not say, and the record's `observe` list names what to observe (best effort) |
 
   A check made only on allocate, free or lazy-init paths is recorded on the `write` path. When the action depends on a mount option
   or a volume setting (on ext4 `errors=continue` against `errors=remount-ro`, a feature flag), record that in `depends_on`, and the
   default the official format tool sets.
 - **What the checker does** (the official checker: for ext4 `e2fsck`, for NTFS `chkdsk`), as one of `fix-no-loss`, `fix-discards-data`, `report-only`, `abort` or
-  `not-detected`, with the problem code. Say what the fix changes when data is lost.
+  `not-detected`, with the problem code, or `unobserved` for a closed checker the documents do not settle (with an `observe`
+  entry). Say what the fix changes when data is lost.
 
 Each action is cited at the check site, with a quote; for a closed driver, at the documentation. An action only an observation of
-the driver could show is `incomplete` until Phase 2 observes it on a recorded OS build (conventions section 1, `observations/`). Generic operating-system code the driver relies on counts
+the driver could show is `unobserved`, with an `observe` entry; Phase 2 observes what it can on a recorded OS build (conventions
+section 1, `observations/`), and the rest stays `unobserved` and is listed in the report. Generic operating-system code the driver relies on counts
 as the driver when it makes the check (on Linux the VFS, `verify_dirent_name` in `fs/readdir.c`).
 
 ## Where the rules come from
@@ -114,7 +117,7 @@ as the feature catalog: every claim found, checked and absent, or incomplete; no
 
 - every item in every list from step 1 maps to an invariant or is set aside with a reason
 - every invariant has a `rule`, a `break`, and at least one `driver` and one `checker` entry, each with a cited action or, for
-  `not-detected`, a `searched` entry
+  `not-detected`, a `searched` entry, or, for `unobserved`, an `observe` entry
 - `lint-catalog.py --done` and `check-citations.py`, run on `invariants.jsonl`, report nothing
 - every review round is finished
 

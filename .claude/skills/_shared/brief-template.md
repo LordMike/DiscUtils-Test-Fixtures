@@ -17,7 +17,8 @@ not cite it from memory; record the claim as `incomplete` and name the file in y
 **This machine is not a source.** Do not run, query or read the output of the operating system's or vendor's programs on the
 machine you run on (format, repair or disk tools, cmdlets and their help, registry, installed SDK headers) as evidence: its versions
 are unrecorded. Read the published documents named in the sources. Never run anything that needs elevation or an interactive answer.
-A claim only running the program could settle is `incomplete`, with what to observe.
+A claim only running the program could settle goes in the record's `observe` list, with what to observe (closed drivers; conventions
+section 3).
 
 **Writers.** Only the official writers count (conventions section 3, "Writers"): `<writers from sources.json>`. A manual field edit
 (`debugfs set_*`, `modify_inode`, `zap_block`) is not a writer; a debugging tool's commands that build structures (debugfs `write`,

@@ -18,7 +18,8 @@ Invariants (corpus-invariants): `rule`, `break`, and what the official programs 
 actions). The old strict/lenient fields (`class`, `expected`) and a `kernel` field (now `driver`) are reported: the corpus records
 behaviour, not a reader policy, and the official driver is not always a kernel.
 
---done    end of a phase: every `incomplete` list must be empty.
+--done    end of a phase: every `incomplete` list must be empty. `observe` lists (closed drivers: claims only an observation of
+          the official program can settle) are best effort and do not block it.
 --proved  end of proving (Phase 2, implies --done): no case left in `hypothesis`, and every `proven`, `could-not-trigger` or
           `reader-only` case has `producible_by`.
 """
@@ -42,8 +43,8 @@ VERSIONED = re.compile(r"\bv?\d+\.\d+|\bcommit\b|\b[0-9a-f]{12,40}\b|release not
 PRODUCIBLE = ("latest-driver", "latest-tools-option", "older-driver", "format-tools-only", "none")
 STATUSES = ("hypothesis", "reader-only", "proven", "could-not-trigger", "not-relevant", "retired")
 RETIRED_REASONS = ("wrong", "duplicate", "out-of-scope", "moved-to-invariant")
-DRIVER_ACTIONS = ("refuse-mount", "mount-ro-only", "error-on-access", "remount-ro", "warn-continue", "not-detected")
-CHECKER_ACTIONS = ("fix-no-loss", "fix-discards-data", "report-only", "abort", "not-detected")
+DRIVER_ACTIONS = ("refuse-mount", "mount-ro-only", "error-on-access", "remount-ro", "warn-continue", "not-detected", "unobserved")
+CHECKER_ACTIONS = ("fix-no-loss", "fix-discards-data", "report-only", "abort", "not-detected", "unobserved")
 SKIP_TEXT = ("source", "searched", "quote")
 
 
@@ -60,7 +61,8 @@ def strings(value, path=""):
 
 def skip(path):
     head = re.split(r"[.\[]", path, maxsplit=1)[0]
-    return head in SKIP_TEXT or path.endswith(".quote") or ".source[" in path or path.startswith("incomplete")
+    return (head in SKIP_TEXT or path.endswith(".quote") or ".source[" in path or path.startswith("incomplete")
+            or path.startswith("observe"))
 
 
 def lint_common(record, done):
@@ -99,6 +101,10 @@ def lint_common(record, done):
         problems.append(f"{rid} incomplete: each entry needs field and missing")
     elif done and incomplete:
         problems.append(f"{rid}: incomplete at the end of the phase: {json.dumps(incomplete)[:160]}")
+    observe = record.get("observe")
+    if observe is not None and not (isinstance(observe, list)
+                                    and all(isinstance(e, dict) and e.get("field") and e.get("what") for e in observe)):
+        problems.append(f"{rid} observe: each entry needs field and what")
     return problems
 
 
@@ -159,6 +165,9 @@ def lint_invariant(record, done):
         for index, entry in enumerate(entries):
             if not isinstance(entry, dict) or entry.get("action") not in actions:
                 problems.append(f"{rid} {field}[{index}]: action must be one of {', '.join(actions)}")
+            elif entry.get("action") == "unobserved":
+                if not record.get("observe"):
+                    problems.append(f"{rid} {field}[{index}]: unobserved without an 'observe' entry saying what to observe")
             elif entry.get("action") != "not-detected" and not entry.get("source"):
                 problems.append(f"{rid} {field}[{index}]: no citation for the action")
             elif entry.get("action") == "not-detected" and not record.get("searched"):
