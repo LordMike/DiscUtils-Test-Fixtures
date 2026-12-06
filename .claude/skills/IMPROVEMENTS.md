@@ -44,7 +44,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-035 | conventions section 0 and 5, every skill's steps and Done means | No required review: second-reader checks were improvised by the session | applied (9cd257d) |
 | SI-036 | conventions section 0, corpus-pipeline | Model split not explicit: orchestrator model unnamed, dispatches could inherit Opus | applied (69f2da6) |
 | SI-037 | conventions, corpus-invariants, corpus-discover, corpus-version-survey, common scripts | Record shapes and checks assume an open-source Linux driver with git history | applied (0a147fd) |
-| SI-038 | conventions section 3, corpus-discover | debugfs's ordinary commands are not covered by the definition of a writer | open (decided 6 Dec) |
+| SI-038 | conventions section 3, corpus-discover | debugfs's ordinary commands are not covered by the definition of a writer | applied (c6cb255) |
 | SI-039 | conventions section 3 | No rule for a form first written by an unofficial tool and then kept by the official driver | open |
 | SI-040 | corpus-discover (step 1), conventions section 3 | The predecessor driver is a writer but not in the source paths | open |
 | SI-041 | corpus-discover (step 1) | The source path list is found one missing header at a time | open |
@@ -1039,6 +1039,8 @@ forms nobody else writes. Its file and structure commands and its `journal_*` co
 **Proposed change.** Conventions section 3: name debugfs's commands as writers and keep raw field edits as the exception, with the
 general rule behind it (a command that builds a structure through the tool's own library code is a writer; a command that sets bytes
 or fields the user names is an edit).
+
+Applied in c6cb255 (conventions section 3, brief template, DESIGN).
 
 ## SI-039: No rule for a form first written by an unofficial tool and then kept by the official driver
 
