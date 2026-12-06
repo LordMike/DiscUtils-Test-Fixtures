@@ -42,6 +42,8 @@ from a unit with `DONE`. A worker:
 - writes only inside its own folder, `.corpus-work/<fs>/<step>/<unit>/`, and never deletes or rewrites a file it did not create in
   this unit. Its temporary files go in `<unit>/tmp/`, never in `$TEMP`, `/tmp` or any other shared place, where another worker's
   files look like stale ones. A stale file it finds elsewhere is reported in its summary, not removed;
+- runs nothing that needs elevation or an interactive answer (an administrator prompt, a `sudo` password, a confirmation
+  dialog): those land on the user's screen. Such a step is reported, not attempted;
 - appends to `log.md` as it works, not at the end: each file and line range it reads, each command it runs. Its context may be
   compacted mid-unit, and a log rebuilt from memory cannot back the coverage check;
 - stops rather than guesses. When it runs out of time, tools or sources, it reports the unit `incomplete` with what is missing, and
@@ -219,13 +221,22 @@ survey search those (below).
  "sha256": "<filled by fetch-sources.sh>", "paths": ["ms-fscc.txt"], "writers": []}
 ```
 
-`writers` names the official writers in that source (section 3, "Writers"). For a closed driver they are listed by program and OS
-build in their own entry, for example `{"name": "windows", "kind": "observed", "builds": ["10.0.26100"], "writers": ["ntfs.sys",
-"format.com", "chkdsk.exe"]}`.
+`writers` names the official writers in that source (section 3, "Writers"). For a closed driver they are listed by program in
+their own entry, each cited to the documentation that names it, for example `{"name": "windows", "kind": "observed", "builds": [],
+"writers": ["ntfs.sys", "format.com", "chkdsk.exe"]}`. `builds` stays empty in Phase 1; Phase 2 fills it with the recorded OS
+builds of the VMs it observes them on.
 
 **Observations.** What a closed driver does can only be seen by running it. A transcript of an official program run on a recorded
 OS build (the command, the full output, the build number, the date) is committed in `catalog/<fs>/observations/<name>.txt` and cited
 like a source file, with line and quote. It is a source, not a proof: proving a case is still Phase 2.
+
+**Never the machine the session runs on.** Observations are taken only in a VM or other environment with a recorded OS build
+(`environments.md`), from Phase 2 on. The machine running the session is not a source: its OS build, installed features, module and
+help versions are unrecorded and differ from the next contributor's, and running official programs on it has side effects (an
+elevation prompt, a mounted disk). Phase 1 therefore reads published documents only, for a closed driver as for any other. Nothing
+on the session's machine is run, queried or read as evidence: no vendor tool, cmdlet, `Get-Help` text, registry key, system header
+or SDK file. A header or tool reference comes from a published, versioned download or page. A claim that only running the program
+could settle is recorded `incomplete` with what to observe, and listed for Phase 2.
 
 Phases 1 and 2 read only `catalog/` and `tools/`, so a checkout without the LFS image content is enough for them.
 

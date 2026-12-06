@@ -42,8 +42,8 @@ For each invariant:
 - **What the checker does** (the official checker: for ext4 `e2fsck`, for NTFS `chkdsk`), as one of `fix-no-loss`, `fix-discards-data`, `report-only`, `abort` or
   `not-detected`, with the problem code. Say what the fix changes when data is lost.
 
-Each action is cited at the check site, with a quote; for a closed driver, at the documentation or at a committed observation of
-the driver on a recorded OS build (conventions section 1, `observations/`). Generic operating-system code the driver relies on counts
+Each action is cited at the check site, with a quote; for a closed driver, at the documentation. An action only an observation of
+the driver could show is `incomplete` until Phase 2 observes it on a recorded OS build (conventions section 1, `observations/`). Generic operating-system code the driver relies on counts
 as the driver when it makes the check (on Linux the VFS, `verify_dirent_name` in `fs/readdir.c`).
 
 ## Where the rules come from
@@ -64,8 +64,8 @@ Anchor-style lists, extracted by script, so the catalog can be checked for compl
 The extractors follow the same rules as discover's anchor extractors: narrow by text first, parse only the files that matter with
 time limits, fail with a non-zero exit instead of writing a short list, and a self-check that counts the items a second way.
 
-Closed drivers have no problem table; use the vendor's checker output (`chkdsk` messages) and the documentation, and say in the
-report that the list cannot be checked for completeness the same way.
+Closed drivers have no problem table; use the vendor's documented checker messages and the documentation, and say in the report
+that the list cannot be checked for completeness the same way.
 
 ## Workers
 

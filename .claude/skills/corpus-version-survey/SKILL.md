@@ -40,8 +40,10 @@ points inside that span are found by comparing archives, oldest first, since the
 
 **A closed driver** has no history to search. Its versions are OS builds (for Windows, the build number and its release name).
 `since` and the change points come from dated documentation (the specification's change history, release notes) and from
-observations on successive builds; the checkpoints are OS builds instead of tags, and step 4 reads a checkpoint by running the
-official programs on that build (in a VM, `_shared/environments.md`) and committing the transcript as an observation. The rest of
+the documentation published for successive builds; the checkpoints are OS builds instead of tags, and step 4 reads a checkpoint
+from the documents published for that build. Running the official programs on a checkpoint build (in a VM with that build,
+`_shared/environments.md`) is Phase 2 work: a change only an observation could confirm is recorded `incomplete` with the build to
+observe. The rest of
 this skill holds.
 
 ## 1. Agree the cut-off

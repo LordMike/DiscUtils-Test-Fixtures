@@ -64,10 +64,12 @@ the cost of extra files low. A file a worker needs later is added the same way (
 the sources"), never cited from outside.
 
 **A closed driver** (NTFS and ReFS on Windows) has no source to fetch. Its sources are the published specifications and vendor
-documentation, each fetched at a recorded version and converted to text (conventions section 1, "Sources"), and observations: an
-official program run on a recorded OS build, with its transcript committed in `catalog/<fs>/observations/` (`fsutil`, `chkdsk`,
-`format` output, or a dump of a volume the driver wrote). The writers are the Windows driver and Windows' own format and repair
-tools, listed per OS build. Everything else in this skill holds; where it says "the source", read "the documents and observations".
+documentation, each fetched at a recorded version and converted to text (conventions section 1, "Sources"). In Phase 1 these
+documents are the only sources: the official programs' behaviour on the session's own machine is not a source (conventions section 1,
+"Never the machine the session runs on"), and observations on a recorded OS build in a VM come in Phase 2. A claim only an
+observation could settle is `incomplete`, with what to observe, and goes on the Phase 2 list. The writers are the Windows driver and
+Windows' own format and repair tools, as their documentation lists them. Everything else in this skill holds; where it says "the
+source", read "the documents".
 
 Then dispatch one worker to write `tools/corpus/<fs>/fetch-sources.sh`. The script reads `sources.json`, fetches each source into a
 cache outside the repository (`${CORPUS_SRC:-$HOME/.cache/corpus-src}/<repo>/<tag>`, where `<repo>` is the last part of the repository
@@ -120,9 +122,10 @@ A worker whose extractor cannot finish reports the list `incomplete` with what i
 (conventions section 5).
 
 For a closed driver the anchor lists come from the same kind of enumerable material, extracted by script: the specification's tables
-(attribute types, flags, structure layouts) from the document's text, and the vendor tools' own lists (`fsutil` and `format`
-options, `chkdsk` messages). The self-check counts the items a second way, for example the table rows against the document's own
-index, or two tools that list the same thing.
+(attribute types, flags, structure layouts) from the document's text, and the vendor tools' documented lists (the published
+command references for `fsutil` and `format` options, `chkdsk` messages), never the tools' output on the session's machine. The
+self-check counts the items a second way, for example the table rows against the document's own index, or two documents that list
+the same thing.
 
 ## 3. Research cases, one feature area at a time (workers, one per area)
 

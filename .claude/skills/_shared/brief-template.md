@@ -14,6 +14,11 @@ You are a worker on the `<fs>` conformance corpus. You have one unit of work, de
 brief. Cite file and line at the tag, with a short verbatim `quote` from that place. A file you need that is not in the sources: do
 not cite it from memory; record the claim as `incomplete` and name the file in your summary.
 
+**This machine is not a source.** Do not run, query or read the output of the operating system's or vendor's programs on the
+machine you run on (format, repair or disk tools, cmdlets and their help, registry, installed SDK headers) as evidence: its versions
+are unrecorded. Read the published documents named in the sources. Never run anything that needs elevation or an interactive answer.
+A claim only running the program could settle is `incomplete`, with what to observe.
+
 **Writers.** Only the official writers count (conventions section 3, "Writers"): `<writers from sources.json>`. A manual field edit
 (`debugfs set_*`, `modify_inode`, `zap_block`) is not a writer; a debugging tool's commands that build structures (debugfs `write`,
 `mkdir`, `journal_write`) are, as `sources.json` lists them.
