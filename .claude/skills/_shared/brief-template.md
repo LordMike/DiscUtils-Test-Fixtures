@@ -15,7 +15,8 @@ brief. Cite file and line at the tag, with a short verbatim `quote` from that pl
 not cite it from memory; record the claim as `incomplete` and name the file in your summary.
 
 **Writers.** Only the official writers count (conventions section 3, "Writers"): `<writers from sources.json>`. A manual field edit
-(`debugfs set_*`) is not a writer.
+(`debugfs set_*`, `modify_inode`, `zap_block`) is not a writer; a debugging tool's commands that build structures (debugfs `write`,
+`mkdir`, `journal_write`) are, as `sources.json` lists them.
 
 **Every claim is found, checked and absent, or incomplete.**
 - Found: cite it, with the quote.
@@ -33,12 +34,17 @@ write it.
 them and what they need, and exit non-zero on anything they cannot do: never print a default, an empty result or `ABSENT` in place of
 an error.
 
-**Where you write.** Only inside `.corpus-work/<fs>/<step>/<unit>/`: `out.jsonl` (your records) and `log.md` (files you read, what
-you tried, what you could not do, and the number of records in `out.jsonl`). Do not delete or rewrite anything you did not create in
-this unit. Do not edit `catalog/` or `tools/corpus/common/`; the orchestrator merges.
+**Where you write.** Only inside `.corpus-work/<fs>/<step>/<unit>/`: `out.jsonl` (your records), `log.md`, and `tmp/` for any
+temporary file. Never use `$TEMP`, `/tmp` or another shared folder: other workers' files there look stale and are not. Do not delete
+or rewrite anything you did not create in this unit; if you find a stale file elsewhere, name it in your summary and leave it. Do not
+edit `catalog/` or `tools/corpus/common/`; the orchestrator merges.
+
+**Log as you go.** Append to `log.md` while you work, not at the end: each file and line range you read, each command you run, what
+you could not do, and finally the number of records in `out.jsonl`. Your context may be compacted during the unit; the log is what
+the coverage check trusts, so never rebuild it from memory.
 
 **When you finish**, reply once, in a few lines: what you wrote, counts (records found, checked-absent, incomplete), and what you
-could not do. Do not paste the content.
+could not do. Do not paste the content. Then write an empty `DONE` file in your folder and stop; do not send the summary again.
 
 ---
 

@@ -44,7 +44,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-035 | conventions section 0 and 5, every skill's steps and Done means | No required review: second-reader checks were improvised by the session | applied (9cd257d) |
 | SI-036 | conventions section 0, corpus-pipeline | Model split not explicit: orchestrator model unnamed, dispatches could inherit Opus | applied (69f2da6) |
 | SI-037 | conventions, corpus-invariants, corpus-discover, corpus-version-survey, common scripts | Record shapes and checks assume an open-source Linux driver with git history | applied (0a147fd) |
-| SI-038 | conventions section 3, corpus-discover | debugfs's ordinary commands are not covered by the definition of a writer | open (decided 6 Dec) |
+| SI-038 | conventions section 3, corpus-discover | debugfs's ordinary commands are not covered by the definition of a writer | applied (c6cb255) |
 | SI-039 | conventions section 3 | No rule for a form first written by an unofficial tool and then kept by the official driver | open |
 | SI-040 | corpus-discover (step 1), conventions section 3 | The predecessor driver is a writer but not in the source paths | open |
 | SI-041 | corpus-discover (step 1) | The source path list is found one missing header at a time | open |
@@ -52,11 +52,11 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-043 | corpus-discover (step 2), check-citations | Anchor-list line numbers are not checked | open |
 | SI-044 | corpus-discover (step 3, merge) | No scheme for references between research areas | open |
 | SI-045 | corpus-discover (step 5), scripts | The anchor-map key is too coarse | open |
-| SI-046 | brief template, conventions section 0 | A worker deleted a file it did not create | open |
-| SI-047 | conventions section 1, merge scripts | Merge scripts fail on Windows when the target file is open | open |
-| SI-048 | conventions section 0, corpus-pipeline | No budget pacing or orchestrator state file | open |
-| SI-049 | corpus-discover (coverage), brief template | Worker coverage records are lost when a worker's context is compacted | open |
-| SI-050 | conventions section 0, brief template | A finished worker re-sends its report | open |
+| SI-046 | brief template, conventions section 0 | A worker deleted a file it did not create | applied (7f14343) |
+| SI-047 | conventions section 1, merge scripts | Merge scripts fail on Windows when the target file is open | applied (7f14343) |
+| SI-048 | conventions section 0, corpus-pipeline | No budget pacing or orchestrator state file | applied (7f14343) |
+| SI-049 | corpus-discover (coverage), brief template | Worker coverage records are lost when a worker's context is compacted | applied (7f14343) |
+| SI-050 | conventions section 0, brief template | A finished worker re-sends its report | applied (7f14343) |
 
 ---
 
@@ -1040,6 +1040,8 @@ forms nobody else writes. Its file and structure commands and its `journal_*` co
 general rule behind it (a command that builds a structure through the tool's own library code is a writer; a command that sets bytes
 or fields the user names is an edit).
 
+Applied in c6cb255 (conventions section 3, brief template, DESIGN).
+
 ## SI-039: No rule for a form first written by an unofficial tool and then kept by the official driver
 
 **Skill:** conventions section 3 ("Where a form goes"), corpus-discover (step 3)
@@ -1143,7 +1145,7 @@ column and the map and checks join on it. Decision pending.
 clearing a shared folder). The brief says workers write only to their own folder; it says nothing about deleting.
 
 **Proposed change.** Brief template: a worker creates, changes and deletes files only in its own unit folder and its own temporary
-folder (`.corpus-work/<fs>/<step>/<unit>/tmp/`); it never removes anything else, and reports a stale file instead. Decision pending.
+folder (`.corpus-work/<fs>/<step>/<unit>/tmp/`); it never removes anything else, and reports a stale file instead. Accepted (user, 6 December 2026: "fix the generic stuff first"); applied in 7f14343.
 
 ## SI-047: Merge scripts fail on Windows when the target file is open
 
@@ -1154,7 +1156,7 @@ folder (`.corpus-work/<fs>/<step>/<unit>/tmp/`); it never removes anything else,
 file open (a worker reading it, or an indexer). Nothing was lost, but the merge stopped.
 
 **Proposed change.** Kept scripts write atomically with a short retry on `PermissionError`, and the orchestrator runs merges one at a
-time (a lock file in `.corpus-work/<fs>/`). Decision pending.
+time (a lock file in `.corpus-work/<fs>/`). Accepted (user, 6 December 2026: "fix the generic stuff first"); applied in 7f14343.
 
 ## SI-048: No budget pacing or orchestrator state file
 
@@ -1169,7 +1171,7 @@ plan changed, it rightly kept the user's cap until the user confirmed in that se
 **Proposed change.** Section 0: the orchestrator keeps `.corpus-work/<fs>/STATE.md` (done, running, queued, open questions, units per
 model, dispatches left by step) and updates it after each merge. When the user gives a budget, it checks usage before each batch,
 stops dispatching at a margin below the limit, lets running workers finish, and reports. It finishes and merges areas before
-starting new ones when the budget is tight. Decision pending.
+starting new ones when the budget is tight. Accepted (user, 6 December 2026: "fix the generic stuff first"); applied in 7f14343.
 
 ## SI-049: Worker coverage records are lost when a worker's context is compacted
 
@@ -1180,7 +1182,7 @@ starting new ones when the budget is tight. Decision pending.
 coverage record for the layout files cannot be trusted and has to be rechecked.
 
 **Proposed change.** Brief template: a worker appends each read range to `log.md` as it reads, not at the end. The coverage check
-reads the log. Decision pending.
+reads the log. Accepted (user, 6 December 2026: "fix the generic stuff first"); applied in 7f14343.
 
 ## SI-050: A finished worker re-sends its report
 
@@ -1191,4 +1193,4 @@ reads the log. Decision pending.
 new. Minor cost, but at 15 workers it could add up.
 
 **Proposed change.** Brief template: the worker ends after its final report and writes `DONE` in its unit folder. The orchestrator
-ignores repeat reports from a unit marked done. Decision pending.
+ignores repeat reports from a unit marked done. Accepted (user, 6 December 2026: "fix the generic stuff first"); applied in 7f14343.

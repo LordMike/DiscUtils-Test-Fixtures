@@ -31,6 +31,9 @@ For the filesystem in question, check which artefacts exist and how complete the
 | Images and build records | `dataset/<fs>/*.build.json` | Phase 3; compare against the plan |
 | Manifests and evidence | `dataset/<fs>/*.logical.jsonl`, `*.physical.jsonl`, `*.evidence.json` | Phase 4; count cases not proven in the built image |
 
+If `.corpus-work/<fs>/STATE.md` exists, a run was paused or interrupted: read it first. It names the steps done, the queue, the
+user's decisions and the open questions, and the next session resumes from it (conventions section 0, "State and budget").
+
 Report it as a short table: phase, state, the one number that matters. The headline figure for a filesystem is
 **cases proven in a built image / cases in the catalog**.
 

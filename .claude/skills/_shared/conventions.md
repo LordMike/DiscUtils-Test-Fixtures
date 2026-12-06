@@ -22,6 +22,7 @@ runs out of room exactly when the merge needs it.
 **The orchestrator** is the session that loaded the skill. It:
 
 - reads the skill and these conventions, and records decisions (scope, cut-off, budgets) in the repository
+- keeps the run's state file, `.corpus-work/<fs>/STATE.md` (below), so the run can pause and resume
 - splits the work into units and writes one brief per unit
 - dispatches workers, in parallel where units are independent
 - runs the review rounds below after every step that writes records
@@ -34,10 +35,15 @@ summary, a merged file's line count or a check script's output is fine; reading 
 
 **A worker** is a subagent with one bounded unit. It gets a brief and only the inputs that unit needs. It writes its result to the
 files the brief names, in the format the brief names, and returns one summary at the end, of a few lines: what it wrote, counts, and
-what it could not do. It does not return the content itself; the orchestrator reads files, not replies. A worker:
+what it could not do. It does not return the content itself; the orchestrator reads files, not replies. After that one summary it
+writes an empty `DONE` file in its folder and stops; it does not send the summary again. The orchestrator ignores any further report
+from a unit with `DONE`. A worker:
 
 - writes only inside its own folder, `.corpus-work/<fs>/<step>/<unit>/`, and never deletes or rewrites a file it did not create in
-  this unit;
+  this unit. Its temporary files go in `<unit>/tmp/`, never in `$TEMP`, `/tmp` or any other shared place, where another worker's
+  files look like stale ones. A stale file it finds elsewhere is reported in its summary, not removed;
+- appends to `log.md` as it works, not at the end: each file and line range it reads, each command it runs. Its context may be
+  compacted mid-unit, and a log rebuilt from memory cannot back the coverage check;
 - stops rather than guesses. When it runs out of time, tools or sources, it reports the unit `incomplete` with what is missing, and
   writes no row it did not derive (section 5). A guess found later counts as a failed unit, and the unit is redone.
 
@@ -47,7 +53,10 @@ git-ignored:
 ```
 .corpus-work/<fs>/briefs/<step>-<unit>.md         one brief per unit
 .corpus-work/<fs>/<step>/<unit>/out.jsonl         the unit's output, merged by script into the catalog files
-.corpus-work/<fs>/<step>/<unit>/log.md            the worker's notes: files read, what it tried, what it could not do
+.corpus-work/<fs>/<step>/<unit>/log.md            the worker's notes, appended as it works: files read, what it tried, what it could not do
+.corpus-work/<fs>/<step>/<unit>/tmp/              the worker's temporary files
+.corpus-work/<fs>/<step>/<unit>/DONE               written once the worker has sent its summary
+.corpus-work/<fs>/STATE.md                        the orchestrator's state file (below)
 .corpus-work/<fs>/<step>/review/<batch>.jsonl     review verdicts (below)
 ```
 
@@ -57,7 +66,10 @@ and what "done" means for the unit.
 
 **Merges are scripts, and they can be resumed.** A merge applies each operation once, by record ID, logs what it applied, and on a
 rerun skips what is already in. Before merging a unit, it checks that the unit's output holds the number of records its log reports,
-so a missing or truncated file stops the merge instead of passing as "no findings".
+so a missing or truncated file stops the merge instead of passing as "no findings". Only one merge runs at a time: a merge takes a
+lock file, `.corpus-work/<fs>/merge.lock`, and stops if another holds it. It writes a catalog file to a temporary file beside it and
+replaces the original, retrying the replace for a few seconds: on Windows the replace fails while another process (a worker reading
+the file, a virus scanner, an indexer) has it open.
 
 **Models and parallelism: one large-model orchestrator, many small workers.** The orchestrator is the one session on the large
 model (Opus). It coordinates and never does unit work. Every unit goes to a worker on a smaller model, and every dispatch names the
@@ -82,6 +94,18 @@ finishes, rather than in waves. If a worker reports that it ran short of room or
 it.
 
 Report in each step's summary how many units ran on each model, so the split can be checked.
+
+**State and budget.** The orchestrator keeps `.corpus-work/<fs>/STATE.md` and updates it after every merge and every decision: the
+steps done, the units running, the queue, the user's decisions and open questions, units per model so far, known problems to fix,
+and an estimate of the dispatches each remaining step needs. A paused or interrupted run resumes from this file, by the same session
+or a new one.
+
+When the user sets a usage budget (a share of the plan's limits, a stop line), the orchestrator checks the plan's usage before each
+new batch of dispatches. Below the stop line it carries on. At a margin below it (a few percent, enough for the running workers to
+finish) it starts nothing new, lets the running workers finish, merges their output, updates `STATE.md` and reports. Under a tight
+budget, finish and merge units already started before starting new ones, so the budget ends in finished records rather than many
+half-done units. A budget, like any other decision, comes from the user in the orchestrator's own session; a change relayed by
+another session is confirmed with the user before it applies.
 
 ### Review rounds
 
@@ -167,7 +191,9 @@ Merge, apply, normalise, packet and lookup helpers are tied to one run's worker 
 **Kept scripts run on another machine.** No machine paths: source trees come from `${CORPUS_SRC:-$HOME/.cache/corpus-src}`, repository
 paths are relative to the repository root, and both are arguments. Each script's header says how to run it and what it needs
 (operating system, packages, libraries); every Python package is in `tools/corpus/requirements.txt`, and `tools/corpus/README.md`
-says how to set up a fresh machine. A script fails with a non-zero exit on anything it cannot do (section 5).
+says how to set up a fresh machine. A script fails with a non-zero exit on anything it cannot do (section 5). A script that rewrites a
+file writes a temporary file beside it and replaces the original, retrying the replace briefly when it fails (on Windows a replace
+fails while another process has the file open).
 
 **Sources.** Every source is a set of text files at a version, kept outside the repository in
 `${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<version>/`, never in a session's temporary folder. Three kinds:
@@ -277,13 +303,19 @@ reads `cases.jsonl` and nothing else from Phase 1.
 
 A **writer** is an official program that produces the form in normal use: the filesystem's own driver, and the official user-space
 tools for that filesystem. For ext4 that is the kernel's ext4 driver (with the in-tree ext3 driver up to its removal in v4.3, for
-volumes the ext4 driver reads) and e2fsprogs (mke2fs, tune2fs, resize2fs, e2fsck, fuse2fs and the rest). The writers are listed in
-`sources.json`. These are not writers:
+volumes the ext4 driver reads) and e2fsprogs (mke2fs, tune2fs, resize2fs, e2fsck, fuse2fs, debugfs and the rest). The writers are
+listed in `sources.json`, with the commands that count for a tool that also edits fields.
+
+**A debugging tool is a writer for the commands that build structures** through the tool's own library code: for debugfs, creating
+files, directories, links and special files (`write`, `mkdir`, `symlink`, `mknod`, `ln`, ...) and writing journal transactions
+(`journal_open`, `journal_write`, `journal_close`, `journal_run`). People do run these tools, so their forms will be met, and they
+can produce forms no other writer does. Its commands that set bytes or fields the user names are field edits, below. These are not
+writers:
 
 - out-of-tree and other-OS drivers and tools (the Hurd, Lustre, BSD or Windows drivers, DiscUtils itself). Many programs can write a
   filesystem; the corpus targets what the official driver writes and reads.
-- a manual field edit (`debugfs set_super_value`, `set_inode_field`, `feature`). That is how Phase 2 makes invariant breaks and
-  `reader-only` cases.
+- a manual field edit (`debugfs set_super_value`, `set_inode_field`, `set_bg`, `modify_inode`, `feature`, `zap_block`). That is
+  how Phase 2 makes invariant breaks and `reader-only` cases.
 
 An environment variable or configuration file of an official tool counts as an option of it (`E2FSCK_CONFIG`).
 
