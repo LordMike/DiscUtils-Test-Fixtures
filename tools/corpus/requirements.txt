@@ -3,3 +3,6 @@
 
 # C parser for the anchor and invariant extractors (clang.cindex); ships libclang itself.
 libclang>=16
+
+# tools/corpus/vhdx/fetch_sources.py and docconv.py (document sources of the vhdx corpus) use the Python standard library only
+# and git; nothing to install for them.

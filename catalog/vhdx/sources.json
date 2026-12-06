@@ -1,0 +1,1547 @@
+{
+ "fs": "vhdx",
+ "note": "VHDX has a closed official driver (Windows' virtual disk stack). Phase 1 sources are published documents only (conventions section 1, 'Never the machine the session runs on'). Git sources here are documentation repositories pinned at a commit: their history is the documents' history, not the driver's. The learn-pages entry was replaced by git sources pinned at a commit (sdk-api, win32, windowsserverdocs) and a learn-snapshots document source; every URL of learn-urls.txt is under 'pages' of exactly one of them. MicrosoftDocs/windows-powershell-docs and the commercialization repositories named in the page metadata are not public (git ls-remote: Repository not found), so those pages are snapshots.",
+ "authority": {
+  "source": "ms-vhdx",
+  "title": "[MS-VHDX]: Virtual Hard Disk v2 (VHDX) File Format, Microsoft Open Specifications, with its published revisions and errata",
+  "reason": "VHDX's official driver (Windows' virtual disk stack) is closed, so no code can decide the format. [MS-VHDX] is Microsoft's own normative specification of the on-disk format (its section 5 lists the Windows releases it applies to). The virtdisk API documentation and header, the cmdlet, diskpart, WMI and DISM references, and the Hyper-V pages support it: they say which official programs write VHDX and with which options; they do not define the format."
+ },
+ "sources": [
+  {
+   "name": "ms-vhdx",
+   "kind": "document",
+   "title": "[MS-VHDX]: Virtual Hard Disk v2 (VHDX) File Format",
+   "url": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-vhdx/83e061f8-f6e2-4de1-91bd-5d518a43d477",
+   "revisions": [
+    {
+     "version": "v1.00",
+     "date": "2012-08-25",
+     "title": "VHDX Format Specification v1.00 (Microsoft Download Center id 34750)",
+     "format": "docx",
+     "url": "https://www.microsoft.com/en-us/download/details.aspx?id=34750",
+     "download": "https://download.microsoft.com/download/e/f/e/efed95b0-faed-4bed-8543-84b6c33b8824/VHDX%20Format%20Specification-v1.00.docx",
+     "version_check": "cover",
+     "sha256": "958e361db33c6203f758771d8783186ff01945307d6131c2aa677cc64dab294d",
+     "paths": [
+      "vhdx-format-spec-v1.00.txt"
+     ],
+     "selfcheck": {
+      "tables": 10,
+      "table_rows": 56,
+      "pictures": 7,
+      "toc_entries": 32,
+      "numbered_headings_in_toc_depth": 32,
+      "headings_total": 46,
+      "pictures_without_text": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "cover": "Version 1.00, 2012-08-25",
+      "picture_transcripts_used": [],
+      "transcripts_digest": "8de19d77d98005b480fc3dc495c9e437a02d2fb859edf4deb3693ca904e84b73"
+     }
+    },
+    {
+     "version": "1.0",
+     "date": "2016-07-14",
+     "format": "docx",
+     "download": "https://winprotocoldocs-bhdugrdyduf5h2e4.b02.azurefd.net/MS-VHDX/%5bMS-VHDX%5d-160714.docx",
+     "revision_class": "New",
+     "sha256": "347641e86b0e6c1a39ada7653c98ab9fef28e57e7fa70c5f30d59a6a0cb20e80",
+     "paths": [
+      "ms-vhdx.txt"
+     ],
+     "selfcheck": {
+      "tables": 25,
+      "table_rows": 151,
+      "pictures": 12,
+      "toc_entries": 53,
+      "numbered_headings_in_toc_depth": 53,
+      "headings_total": 53,
+      "pictures_without_text": [],
+      "revision_summary_rows": 1,
+      "revision_summary_last": "7/14/2016 | 1.0 | New",
+      "picture_transcripts_used": [
+       "28bbd4f94984872d8ad4c90639ccf843e2becabd6c621e32be84c50a99e33ea0",
+       "3592cfdd4f63b639867dd68e89026b2873aba967dc27d80a6945d4e0212a312a",
+       "56b7a7db71ebaf86480df15016ee096c9ed3324509f881d6768692c888ece37f",
+       "9585eb5f6fa3cd9d726c1c404cec179c7422667396e5739634b974c6118a5a10",
+       "f336a7d4fdff1537d8206099fb1ec972944d909f1126121bf76c86eb09adf669"
+      ],
+      "transcripts_digest": "8de19d77d98005b480fc3dc495c9e437a02d2fb859edf4deb3693ca904e84b73"
+     }
+    },
+    {
+     "version": "2.0",
+     "date": "2017-06-01",
+     "format": "docx",
+     "download": "https://winprotocoldocs-bhdugrdyduf5h2e4.b02.azurefd.net/MS-VHDX/%5bMS-VHDX%5d-170601.docx",
+     "revision_class": "Major",
+     "sha256": "3d67ecddb9ad7ad2983af211304da04dc75ca6537d918d1718c713ddd6ceac97",
+     "paths": [
+      "ms-vhdx.txt"
+     ],
+     "selfcheck": {
+      "tables": 26,
+      "table_rows": 159,
+      "pictures": 12,
+      "toc_entries": 53,
+      "numbered_headings_in_toc_depth": 53,
+      "headings_total": 53,
+      "pictures_without_text": [],
+      "revision_summary_rows": 2,
+      "revision_summary_last": "6/1/2017 | 2.0 | Major",
+      "picture_transcripts_used": [
+       "28bbd4f94984872d8ad4c90639ccf843e2becabd6c621e32be84c50a99e33ea0",
+       "3592cfdd4f63b639867dd68e89026b2873aba967dc27d80a6945d4e0212a312a",
+       "56b7a7db71ebaf86480df15016ee096c9ed3324509f881d6768692c888ece37f",
+       "9585eb5f6fa3cd9d726c1c404cec179c7422667396e5739634b974c6118a5a10",
+       "f336a7d4fdff1537d8206099fb1ec972944d909f1126121bf76c86eb09adf669"
+      ],
+      "transcripts_digest": "8de19d77d98005b480fc3dc495c9e437a02d2fb859edf4deb3693ca904e84b73"
+     }
+    },
+    {
+     "version": "3.0",
+     "date": "2017-09-15",
+     "format": "docx",
+     "download": "https://winprotocoldocs-bhdugrdyduf5h2e4.b02.azurefd.net/MS-VHDX/%5bMS-VHDX%5d-170915.docx",
+     "revision_class": "Major",
+     "sha256": "c9c684b9d5116cce1cdab200cf01694bf8b385707913652d9c04c4bf665193f5",
+     "paths": [
+      "ms-vhdx.txt"
+     ],
+     "selfcheck": {
+      "tables": 26,
+      "table_rows": 156,
+      "pictures": 12,
+      "toc_entries": 53,
+      "numbered_headings_in_toc_depth": 53,
+      "headings_total": 53,
+      "pictures_without_text": [],
+      "revision_summary_rows": 3,
+      "revision_summary_last": "9/15/2017 | 3.0 | Major",
+      "picture_transcripts_used": [
+       "28bbd4f94984872d8ad4c90639ccf843e2becabd6c621e32be84c50a99e33ea0",
+       "3592cfdd4f63b639867dd68e89026b2873aba967dc27d80a6945d4e0212a312a",
+       "56b7a7db71ebaf86480df15016ee096c9ed3324509f881d6768692c888ece37f",
+       "9585eb5f6fa3cd9d726c1c404cec179c7422667396e5739634b974c6118a5a10",
+       "f336a7d4fdff1537d8206099fb1ec972944d909f1126121bf76c86eb09adf669"
+      ],
+      "transcripts_digest": "8de19d77d98005b480fc3dc495c9e437a02d2fb859edf4deb3693ca904e84b73"
+     }
+    },
+    {
+     "version": "3.0-171201",
+     "date": "2017-12-01",
+     "format": "docx",
+     "download": "https://winprotocoldocs-bhdugrdyduf5h2e4.b02.azurefd.net/MS-VHDX/%5bMS-VHDX%5d-171201.docx",
+     "revision_class": "None",
+     "sha256": "380927de6c1f8771682d87eb74480dd281c10e9abe43441eff4edba878c0d00b",
+     "paths": [
+      "ms-vhdx.txt"
+     ],
+     "note": "Same protocol revision number as the previous published row; published 2017-12-01 with revision class None. Version = revision-ddmmyy of the file name so each file has its own cache folder.",
+     "selfcheck": {
+      "tables": 25,
+      "table_rows": 155,
+      "pictures": 12,
+      "toc_entries": 53,
+      "numbered_headings_in_toc_depth": 53,
+      "headings_total": 53,
+      "pictures_without_text": [],
+      "revision_summary_rows": 4,
+      "revision_summary_last": "12/1/2017 | 3.0 | None",
+      "picture_transcripts_used": [
+       "28bbd4f94984872d8ad4c90639ccf843e2becabd6c621e32be84c50a99e33ea0",
+       "3592cfdd4f63b639867dd68e89026b2873aba967dc27d80a6945d4e0212a312a",
+       "56b7a7db71ebaf86480df15016ee096c9ed3324509f881d6768692c888ece37f",
+       "9585eb5f6fa3cd9d726c1c404cec179c7422667396e5739634b974c6118a5a10",
+       "f336a7d4fdff1537d8206099fb1ec972944d909f1126121bf76c86eb09adf669"
+      ],
+      "transcripts_digest": "8de19d77d98005b480fc3dc495c9e437a02d2fb859edf4deb3693ca904e84b73"
+     }
+    },
+    {
+     "version": "4.0",
+     "date": "2018-09-12",
+     "format": "docx",
+     "download": "https://winprotocoldocs-bhdugrdyduf5h2e4.b02.azurefd.net/MS-VHDX/%5bMS-VHDX%5d-180912.docx",
+     "revision_class": "Major",
+     "sha256": "cdd0231ae71e8b91a46472403ed04e98cdd1861ddf1839ddbafda9f302e53124",
+     "paths": [
+      "ms-vhdx.txt"
+     ],
+     "selfcheck": {
+      "tables": 26,
+      "table_rows": 158,
+      "pictures": 12,
+      "toc_entries": 53,
+      "numbered_headings_in_toc_depth": 53,
+      "headings_total": 53,
+      "pictures_without_text": [],
+      "revision_summary_rows": 5,
+      "revision_summary_last": "9/12/2018 | 4.0 | Major",
+      "picture_transcripts_used": [
+       "28bbd4f94984872d8ad4c90639ccf843e2becabd6c621e32be84c50a99e33ea0",
+       "3592cfdd4f63b639867dd68e89026b2873aba967dc27d80a6945d4e0212a312a",
+       "56b7a7db71ebaf86480df15016ee096c9ed3324509f881d6768692c888ece37f",
+       "9585eb5f6fa3cd9d726c1c404cec179c7422667396e5739634b974c6118a5a10",
+       "f336a7d4fdff1537d8206099fb1ec972944d909f1126121bf76c86eb09adf669"
+      ],
+      "transcripts_digest": "8de19d77d98005b480fc3dc495c9e437a02d2fb859edf4deb3693ca904e84b73"
+     }
+    },
+    {
+     "version": "5.0",
+     "date": "2021-04-07",
+     "format": "docx",
+     "download": "https://winprotocoldocs-bhdugrdyduf5h2e4.b02.azurefd.net/MS-VHDX/%5bMS-VHDX%5d-210407.docx",
+     "revision_class": "Major",
+     "sha256": "30f94b4b8effd9a76491fbf82a523890c31f59ec58a353e31c6468b26549222d",
+     "paths": [
+      "ms-vhdx.txt"
+     ],
+     "selfcheck": {
+      "tables": 26,
+      "table_rows": 162,
+      "pictures": 12,
+      "toc_entries": 53,
+      "numbered_headings_in_toc_depth": 53,
+      "headings_total": 53,
+      "pictures_without_text": [],
+      "revision_summary_rows": 6,
+      "revision_summary_last": "4/7/2021 | 5.0 | Major",
+      "picture_transcripts_used": [
+       "0796eacae94619138aedafa85b90a01db494229987e99f90921041de48d8c33d",
+       "0df66fb7a38e0f6b6dd14e8baa80c9d7f62b1091e92aeb39c4e6bfb875e772cd",
+       "6d1802f3e503d4556d97153aac8ec56f563398c499b9101e16cf29181861b083",
+       "824b34980f831f97f4867139159059c7eaadc6618b5d75df6d6732ee5c5df11d",
+       "d95245af05bf7ec58fda768d035e8ce073c7bdf0cc6f79ee52559a38ec63f539"
+      ],
+      "transcripts_digest": "8de19d77d98005b480fc3dc495c9e437a02d2fb859edf4deb3693ca904e84b73"
+     }
+    },
+    {
+     "version": "6.0",
+     "date": "2021-06-25",
+     "format": "docx",
+     "download": "https://winprotocoldocs-bhdugrdyduf5h2e4.b02.azurefd.net/MS-VHDX/%5bMS-VHDX%5d-210625.docx",
+     "revision_class": "Major",
+     "sha256": "03f83a229d5c86f48449c2624343d3d911c15f7f91934bb6a076b10402790344",
+     "paths": [
+      "ms-vhdx.txt"
+     ],
+     "selfcheck": {
+      "tables": 26,
+      "table_rows": 160,
+      "pictures": 12,
+      "toc_entries": 53,
+      "numbered_headings_in_toc_depth": 53,
+      "headings_total": 53,
+      "pictures_without_text": [],
+      "revision_summary_rows": 7,
+      "revision_summary_last": "6/25/2021 | 6.0 | Major",
+      "picture_transcripts_used": [
+       "0796eacae94619138aedafa85b90a01db494229987e99f90921041de48d8c33d",
+       "0df66fb7a38e0f6b6dd14e8baa80c9d7f62b1091e92aeb39c4e6bfb875e772cd",
+       "6d1802f3e503d4556d97153aac8ec56f563398c499b9101e16cf29181861b083",
+       "824b34980f831f97f4867139159059c7eaadc6618b5d75df6d6732ee5c5df11d",
+       "d95245af05bf7ec58fda768d035e8ce073c7bdf0cc6f79ee52559a38ec63f539"
+      ],
+      "transcripts_digest": "8de19d77d98005b480fc3dc495c9e437a02d2fb859edf4deb3693ca904e84b73"
+     }
+    },
+    {
+     "version": "6.0-220429",
+     "date": "2022-04-29",
+     "format": "docx",
+     "download": "https://winprotocoldocs-bhdugrdyduf5h2e4.b02.azurefd.net/MS-VHDX/%5bMS-VHDX%5d-220429.docx",
+     "revision_class": "None",
+     "sha256": "c25b46019c9dafddca7f75889057e36e7fc89b7490c4c1e2797f0ad37e563b19",
+     "paths": [
+      "ms-vhdx.txt"
+     ],
+     "note": "Same protocol revision number as the previous published row; published 2022-04-29 with revision class None. Version = revision-ddmmyy of the file name so each file has its own cache folder.",
+     "selfcheck": {
+      "tables": 25,
+      "table_rows": 159,
+      "pictures": 12,
+      "toc_entries": 53,
+      "numbered_headings_in_toc_depth": 53,
+      "headings_total": 53,
+      "pictures_without_text": [],
+      "revision_summary_rows": 8,
+      "revision_summary_last": "4/29/2022 | 6.0 | None",
+      "picture_transcripts_used": [
+       "0796eacae94619138aedafa85b90a01db494229987e99f90921041de48d8c33d",
+       "0df66fb7a38e0f6b6dd14e8baa80c9d7f62b1091e92aeb39c4e6bfb875e772cd",
+       "6d1802f3e503d4556d97153aac8ec56f563398c499b9101e16cf29181861b083",
+       "824b34980f831f97f4867139159059c7eaadc6618b5d75df6d6732ee5c5df11d",
+       "d95245af05bf7ec58fda768d035e8ce073c7bdf0cc6f79ee52559a38ec63f539"
+      ],
+      "transcripts_digest": "8de19d77d98005b480fc3dc495c9e437a02d2fb859edf4deb3693ca904e84b73"
+     }
+    },
+    {
+     "version": "7.0",
+     "date": "2022-10-03",
+     "format": "docx",
+     "download": "https://winprotocoldocs-bhdugrdyduf5h2e4.b02.azurefd.net/MS-VHDX/%5bMS-VHDX%5d-221003.docx",
+     "revision_class": "Major",
+     "sha256": "d5f580519bbfefa5f4e78bfc790a3da1e6ecf7f5254589566e370bd69b27527c",
+     "paths": [
+      "ms-vhdx.txt"
+     ],
+     "selfcheck": {
+      "tables": 26,
+      "table_rows": 176,
+      "pictures": 12,
+      "toc_entries": 53,
+      "numbered_headings_in_toc_depth": 53,
+      "headings_total": 53,
+      "pictures_without_text": [],
+      "revision_summary_rows": 9,
+      "revision_summary_last": "10/3/2022 | 7.0 | Major",
+      "picture_transcripts_used": [
+       "5649c8c0b7dfa098edeef127cba1f1a976c4ef95568e4ac09f74bbf9a2ac9d33",
+       "6d1802f3e503d4556d97153aac8ec56f563398c499b9101e16cf29181861b083",
+       "9298c75dc7e26d97a4200b281a5670185bca6380ee56eca37737aace9e874078",
+       "b6dc4db1a17fa803e67e30708eab3f5e7ab084741fd1017427c95f51e83bbe41",
+       "d4f0ef52576445d5fa5f07de00c8e135e533f67a8b0302f7d45327b1c514bc29"
+      ],
+      "transcripts_digest": "8de19d77d98005b480fc3dc495c9e437a02d2fb859edf4deb3693ca904e84b73"
+     }
+    },
+    {
+     "version": "8.0",
+     "date": "2024-04-23",
+     "format": "docx",
+     "download": "https://winprotocoldocs-bhdugrdyduf5h2e4.b02.azurefd.net/MS-VHDX/%5bMS-VHDX%5d-240423.docx",
+     "revision_class": "Major",
+     "sha256": "773fc49f3a865dbb189a376c70e68cd82f3c85f52c88dcab1919b04f87f89d8a",
+     "paths": [
+      "ms-vhdx.txt"
+     ],
+     "selfcheck": {
+      "tables": 26,
+      "table_rows": 168,
+      "pictures": 12,
+      "toc_entries": 53,
+      "numbered_headings_in_toc_depth": 53,
+      "headings_total": 53,
+      "pictures_without_text": [],
+      "revision_summary_rows": 10,
+      "revision_summary_last": "4/23/2024 | 8.0 | Major",
+      "picture_transcripts_used": [
+       "5649c8c0b7dfa098edeef127cba1f1a976c4ef95568e4ac09f74bbf9a2ac9d33",
+       "6d1802f3e503d4556d97153aac8ec56f563398c499b9101e16cf29181861b083",
+       "9298c75dc7e26d97a4200b281a5670185bca6380ee56eca37737aace9e874078",
+       "b6dc4db1a17fa803e67e30708eab3f5e7ab084741fd1017427c95f51e83bbe41",
+       "d4f0ef52576445d5fa5f07de00c8e135e533f67a8b0302f7d45327b1c514bc29"
+      ],
+      "transcripts_digest": "8de19d77d98005b480fc3dc495c9e437a02d2fb859edf4deb3693ca904e84b73"
+     }
+    },
+    {
+     "version": "errata-2023-04-28",
+     "date": "2023-04-28",
+     "kind": "errata",
+     "title": "[MS-WINERRATA] errata for [MS-VHDX]",
+     "format": "html",
+     "url": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-winerrata/d5da972b-c182-4c44-91d0-e24cf22c6a40",
+     "sha256": "0bb4dbea8003b4de7bcb295a1525a4348a5474e99d367c44da2ce6417c097876",
+     "paths": [
+      "ms-winerrata-vhdx.txt"
+     ],
+     "selfcheck": {
+      "tables": 1,
+      "table_rows": 1,
+      "lines": 13
+     }
+    }
+   ],
+   "paths": [
+    "vhdx-format-spec-v1.00.txt",
+    "ms-vhdx.txt",
+    "ms-winerrata-vhdx.txt"
+   ],
+   "writers": []
+  },
+  {
+   "name": "windows-sdk-virtdisk",
+   "kind": "document",
+   "format": "nuget-member",
+   "title": "virtdisk.h from NuGet Microsoft.Windows.SDK.CPP",
+   "url": "https://www.nuget.org/packages/Microsoft.Windows.SDK.CPP/10.0.26100.9457",
+   "download": "https://www.nuget.org/api/v2/package/Microsoft.Windows.SDK.CPP/10.0.26100.9457",
+   "member": "c/Include/10.0.26100.0/um/virtdisk.h",
+   "version": "10.0.26100.9457",
+   "sha256": "1c8b332abba402808880ddba4d70e663f834ded44cf4771a2c191e9485e7cdcd",
+   "member_sha256": "b920639bce6e101c9a29f99d2d1bb5c36c9c36e9a2c665e20eb23b452b81996a",
+   "paths": [
+    "virtdisk.h"
+   ],
+   "writers": []
+  },
+  {
+   "name": "sdk-api",
+   "kind": "git",
+   "repo": "https://github.com/MicrosoftDocs/sdk-api",
+   "branch": "docs",
+   "tag": "656e9656bfaef34dd29cd7ee9e1146aec17e924c",
+   "commit": "656e9656bfaef34dd29cd7ee9e1146aec17e924c",
+   "paths": [
+    "sdk-api-src/content/_vstor/index.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-apply_snapshot_vhdset_flag.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-apply_snapshot_vhdset_version.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-attach_virtual_disk_flag.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-attach_virtual_disk_version.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-compact_virtual_disk_flag.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-compact_virtual_disk_version.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-create_virtual_disk_flag.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-create_virtual_disk_version.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-delete_snapshot_vhdset_flag.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-delete_snapshot_vhdset_version.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-dependent_disk_flag.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-detach_virtual_disk_flag.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-expand_virtual_disk_flag.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-expand_virtual_disk_version.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-get_storage_dependency_flag.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-get_virtual_disk_info_version.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-merge_virtual_disk_flag.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-merge_virtual_disk_version.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-mirror_virtual_disk_flag.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-mirror_virtual_disk_version.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-modify_vhdset_flag.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-modify_vhdset_version.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-open_virtual_disk_flag.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-open_virtual_disk_version.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-raw_scsi_virtual_disk_flag.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-raw_scsi_virtual_disk_version.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-resize_virtual_disk_flag.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-resize_virtual_disk_version.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-set_virtual_disk_info_version.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-storage_dependency_info_version.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-take_snapshot_vhdset_flag.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-take_snapshot_vhdset_version.md",
+    "sdk-api-src/content/virtdisk/ne-virtdisk-virtual_disk_access_mask~r1.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-addvirtualdiskparent.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-applysnapshotvhdset.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-attachvirtualdisk.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-breakmirrorvirtualdisk.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-compactvirtualdisk.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-createvirtualdisk.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-deletesnapshotvhdset.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-deletevirtualdiskmetadata.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-detachvirtualdisk.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-enumeratevirtualdiskmetadata.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-expandvirtualdisk.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-getstoragedependencyinformation.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-getvirtualdiskinformation.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-getvirtualdiskmetadata.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-getvirtualdiskoperationprogress.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-getvirtualdiskphysicalpath.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-mergevirtualdisk.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-mirrorvirtualdisk.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-modifyvhdset.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-openvirtualdisk.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-querychangesvirtualdisk.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-rawscsivirtualdisk.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-resizevirtualdisk.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-setvirtualdiskinformation.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-setvirtualdiskmetadata.md",
+    "sdk-api-src/content/virtdisk/nf-virtdisk-takesnapshotvhdset.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-apply_snapshot_vhdset_parameters.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-attach_virtual_disk_parameters.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-compact_virtual_disk_parameters.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-create_virtual_disk_parameters.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-delete_snapshot_vhdset_parameters.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-expand_virtual_disk_parameters.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-get_virtual_disk_info.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-merge_virtual_disk_parameters.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-mirror_virtual_disk_parameters.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-modify_vhdset_parameters.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-open_virtual_disk_parameters.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-query_changes_virtual_disk_range.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-raw_scsi_virtual_disk_parameters.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-raw_scsi_virtual_disk_response.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-resize_virtual_disk_parameters.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-set_virtual_disk_info.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-storage_dependency_info.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-storage_dependency_info_type_1.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-storage_dependency_info_type_2.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-take_snapshot_vhdset_parameters.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-virtual_disk_progress.md",
+    "sdk-api-src/content/virtdisk/ns-virtdisk-virtual_storage_type.md"
+   ],
+   "writers": [
+    "Virtual Disk API (virtdisk.dll)"
+   ],
+   "pages": [
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/_vstor/",
+     "path": "sdk-api-src/content/_vstor/index.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-apply_snapshot_vhdset_flag",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-apply_snapshot_vhdset_flag.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-apply_snapshot_vhdset_version",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-apply_snapshot_vhdset_version.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-attach_virtual_disk_flag",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-attach_virtual_disk_flag.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-attach_virtual_disk_version",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-attach_virtual_disk_version.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-compact_virtual_disk_flag",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-compact_virtual_disk_flag.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-compact_virtual_disk_version",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-compact_virtual_disk_version.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-create_virtual_disk_flag",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-create_virtual_disk_flag.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-create_virtual_disk_version",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-create_virtual_disk_version.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-delete_snapshot_vhdset_flag",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-delete_snapshot_vhdset_flag.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-delete_snapshot_vhdset_version",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-delete_snapshot_vhdset_version.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-dependent_disk_flag",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-dependent_disk_flag.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-detach_virtual_disk_flag",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-detach_virtual_disk_flag.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-expand_virtual_disk_flag",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-expand_virtual_disk_flag.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-expand_virtual_disk_version",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-expand_virtual_disk_version.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-get_storage_dependency_flag",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-get_storage_dependency_flag.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-get_virtual_disk_info_version",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-get_virtual_disk_info_version.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-merge_virtual_disk_flag",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-merge_virtual_disk_flag.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-merge_virtual_disk_version",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-merge_virtual_disk_version.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-mirror_virtual_disk_flag",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-mirror_virtual_disk_flag.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-mirror_virtual_disk_version",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-mirror_virtual_disk_version.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-modify_vhdset_flag",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-modify_vhdset_flag.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-modify_vhdset_version",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-modify_vhdset_version.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-open_virtual_disk_flag",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-open_virtual_disk_flag.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-open_virtual_disk_version",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-open_virtual_disk_version.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-raw_scsi_virtual_disk_flag",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-raw_scsi_virtual_disk_flag.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-raw_scsi_virtual_disk_version",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-raw_scsi_virtual_disk_version.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-resize_virtual_disk_flag",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-resize_virtual_disk_flag.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-resize_virtual_disk_version",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-resize_virtual_disk_version.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-set_virtual_disk_info_version",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-set_virtual_disk_info_version.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-storage_dependency_info_version",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-storage_dependency_info_version.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-take_snapshot_vhdset_flag",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-take_snapshot_vhdset_flag.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-take_snapshot_vhdset_version",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-take_snapshot_vhdset_version.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ne-virtdisk-virtual_disk_access_mask~r1",
+     "path": "sdk-api-src/content/virtdisk/ne-virtdisk-virtual_disk_access_mask~r1.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-addvirtualdiskparent",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-addvirtualdiskparent.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-applysnapshotvhdset",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-applysnapshotvhdset.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-attachvirtualdisk",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-attachvirtualdisk.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-breakmirrorvirtualdisk",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-breakmirrorvirtualdisk.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-compactvirtualdisk",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-compactvirtualdisk.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-createvirtualdisk",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-createvirtualdisk.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-deletesnapshotvhdset",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-deletesnapshotvhdset.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-deletevirtualdiskmetadata",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-deletevirtualdiskmetadata.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-detachvirtualdisk",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-detachvirtualdisk.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-enumeratevirtualdiskmetadata",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-enumeratevirtualdiskmetadata.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-expandvirtualdisk",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-expandvirtualdisk.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-getstoragedependencyinformation",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-getstoragedependencyinformation.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-getvirtualdiskinformation",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-getvirtualdiskinformation.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-getvirtualdiskmetadata",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-getvirtualdiskmetadata.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-getvirtualdiskoperationprogress",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-getvirtualdiskoperationprogress.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-getvirtualdiskphysicalpath",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-getvirtualdiskphysicalpath.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-mergevirtualdisk",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-mergevirtualdisk.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-mirrorvirtualdisk",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-mirrorvirtualdisk.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-modifyvhdset",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-modifyvhdset.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-openvirtualdisk",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-openvirtualdisk.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-querychangesvirtualdisk",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-querychangesvirtualdisk.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-rawscsivirtualdisk",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-rawscsivirtualdisk.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-resizevirtualdisk",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-resizevirtualdisk.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-setvirtualdiskinformation",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-setvirtualdiskinformation.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-setvirtualdiskmetadata",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-setvirtualdiskmetadata.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/nf-virtdisk-takesnapshotvhdset",
+     "path": "sdk-api-src/content/virtdisk/nf-virtdisk-takesnapshotvhdset.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-apply_snapshot_vhdset_parameters",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-apply_snapshot_vhdset_parameters.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-attach_virtual_disk_parameters",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-attach_virtual_disk_parameters.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-compact_virtual_disk_parameters",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-compact_virtual_disk_parameters.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-create_virtual_disk_parameters",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-create_virtual_disk_parameters.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-delete_snapshot_vhdset_parameters",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-delete_snapshot_vhdset_parameters.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-expand_virtual_disk_parameters",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-expand_virtual_disk_parameters.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-get_virtual_disk_info",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-get_virtual_disk_info.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-merge_virtual_disk_parameters",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-merge_virtual_disk_parameters.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-mirror_virtual_disk_parameters",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-mirror_virtual_disk_parameters.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-modify_vhdset_parameters",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-modify_vhdset_parameters.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-open_virtual_disk_parameters",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-open_virtual_disk_parameters.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-query_changes_virtual_disk_range",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-query_changes_virtual_disk_range.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-raw_scsi_virtual_disk_parameters",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-raw_scsi_virtual_disk_parameters.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-raw_scsi_virtual_disk_response",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-raw_scsi_virtual_disk_response.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-resize_virtual_disk_parameters",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-resize_virtual_disk_parameters.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-set_virtual_disk_info",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-set_virtual_disk_info.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-storage_dependency_info",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-storage_dependency_info.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-storage_dependency_info_type_1",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-storage_dependency_info_type_1.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-storage_dependency_info_type_2",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-storage_dependency_info_type_2.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-take_snapshot_vhdset_parameters",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-take_snapshot_vhdset_parameters.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-virtual_disk_progress",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-virtual_disk_progress.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/api/virtdisk/ns-virtdisk-virtual_storage_type",
+     "path": "sdk-api-src/content/virtdisk/ns-virtdisk-virtual_storage_type.md"
+    }
+   ]
+  },
+  {
+   "name": "win32",
+   "kind": "git",
+   "repo": "https://github.com/MicrosoftDocs/win32",
+   "branch": "docs",
+   "tag": "bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583",
+   "commit": "bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583",
+   "paths": [
+    "desktop-src/HyperV_v2/attachvirtualharddisk-msvm-imagemanagementservice.md",
+    "desktop-src/HyperV_v2/compactvirtualharddisk-msvm-imagemanagementservice.md",
+    "desktop-src/HyperV_v2/convertvirtualharddisk-msvm-imagemanagementservice.md",
+    "desktop-src/HyperV_v2/createvirtualfloppydisk-msvm-imagemanagementservice.md",
+    "desktop-src/HyperV_v2/createvirtualharddisk-msvm-imagemanagementservice.md",
+    "desktop-src/HyperV_v2/getvirtualharddisksettingdata-msvm-imagemanagementservice.md",
+    "desktop-src/HyperV_v2/getvirtualharddiskstate-msvm-imagemanagementservice.md",
+    "desktop-src/HyperV_v2/mergevirtualharddisk-msvm-imagemanagementservice.md",
+    "desktop-src/HyperV_v2/msvm-imagemanagementservice-convertvirtualharddisktovhdset.md",
+    "desktop-src/HyperV_v2/msvm-imagemanagementservice-deletevhdsnapshot.md",
+    "desktop-src/HyperV_v2/msvm-imagemanagementservice-findmountedstorageimageinstance.md",
+    "desktop-src/HyperV_v2/msvm-imagemanagementservice-getvhdsetinformation.md",
+    "desktop-src/HyperV_v2/msvm-imagemanagementservice-getvhdsnapshotinformation.md",
+    "desktop-src/HyperV_v2/msvm-imagemanagementservice-getvirtualdiskchanges.md",
+    "desktop-src/HyperV_v2/msvm-imagemanagementservice-optimizevhdset.md",
+    "desktop-src/HyperV_v2/msvm-imagemanagementservice-requeststatechange.md",
+    "desktop-src/HyperV_v2/msvm-imagemanagementservice-setvhdsnapshotinformation.md",
+    "desktop-src/HyperV_v2/msvm-imagemanagementservice-startservice.md",
+    "desktop-src/HyperV_v2/msvm-imagemanagementservice-stopservice.md",
+    "desktop-src/HyperV_v2/msvm-imagemanagementservice-validatepersistentreservationsupport.md",
+    "desktop-src/HyperV_v2/msvm-imagemanagementservice.md",
+    "desktop-src/HyperV_v2/msvm-virtualharddisksettingdata.md",
+    "desktop-src/HyperV_v2/resizevirtualharddisk-msvm-imagemanagementservice.md",
+    "desktop-src/HyperV_v2/setparentvirtualharddisk-msvm-imagemanagementservice.md",
+    "desktop-src/HyperV_v2/setvirtualharddisksettingdata-msvm-imagemanagementservice.md",
+    "desktop-src/HyperV_v2/validatevirtualharddisk-msvm-imagemanagementservice.md",
+    "desktop-src/VStor/about-vhd.md"
+   ],
+   "writers": [],
+   "pages": [
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/attachvirtualharddisk-msvm-imagemanagementservice",
+     "path": "desktop-src/HyperV_v2/attachvirtualharddisk-msvm-imagemanagementservice.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/compactvirtualharddisk-msvm-imagemanagementservice",
+     "path": "desktop-src/HyperV_v2/compactvirtualharddisk-msvm-imagemanagementservice.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/convertvirtualharddisk-msvm-imagemanagementservice",
+     "path": "desktop-src/HyperV_v2/convertvirtualharddisk-msvm-imagemanagementservice.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/createvirtualfloppydisk-msvm-imagemanagementservice",
+     "path": "desktop-src/HyperV_v2/createvirtualfloppydisk-msvm-imagemanagementservice.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/createvirtualharddisk-msvm-imagemanagementservice",
+     "path": "desktop-src/HyperV_v2/createvirtualharddisk-msvm-imagemanagementservice.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/getvirtualharddisksettingdata-msvm-imagemanagementservice",
+     "path": "desktop-src/HyperV_v2/getvirtualharddisksettingdata-msvm-imagemanagementservice.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/getvirtualharddiskstate-msvm-imagemanagementservice",
+     "path": "desktop-src/HyperV_v2/getvirtualharddiskstate-msvm-imagemanagementservice.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/mergevirtualharddisk-msvm-imagemanagementservice",
+     "path": "desktop-src/HyperV_v2/mergevirtualharddisk-msvm-imagemanagementservice.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/msvm-imagemanagementservice-convertvirtualharddisktovhdset",
+     "path": "desktop-src/HyperV_v2/msvm-imagemanagementservice-convertvirtualharddisktovhdset.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/msvm-imagemanagementservice-deletevhdsnapshot",
+     "path": "desktop-src/HyperV_v2/msvm-imagemanagementservice-deletevhdsnapshot.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/msvm-imagemanagementservice-findmountedstorageimageinstance",
+     "path": "desktop-src/HyperV_v2/msvm-imagemanagementservice-findmountedstorageimageinstance.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/msvm-imagemanagementservice-getvhdsetinformation",
+     "path": "desktop-src/HyperV_v2/msvm-imagemanagementservice-getvhdsetinformation.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/msvm-imagemanagementservice-getvhdsnapshotinformation",
+     "path": "desktop-src/HyperV_v2/msvm-imagemanagementservice-getvhdsnapshotinformation.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/msvm-imagemanagementservice-getvirtualdiskchanges",
+     "path": "desktop-src/HyperV_v2/msvm-imagemanagementservice-getvirtualdiskchanges.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/msvm-imagemanagementservice-optimizevhdset",
+     "path": "desktop-src/HyperV_v2/msvm-imagemanagementservice-optimizevhdset.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/msvm-imagemanagementservice-requeststatechange",
+     "path": "desktop-src/HyperV_v2/msvm-imagemanagementservice-requeststatechange.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/msvm-imagemanagementservice-setvhdsnapshotinformation",
+     "path": "desktop-src/HyperV_v2/msvm-imagemanagementservice-setvhdsnapshotinformation.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/msvm-imagemanagementservice-startservice",
+     "path": "desktop-src/HyperV_v2/msvm-imagemanagementservice-startservice.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/msvm-imagemanagementservice-stopservice",
+     "path": "desktop-src/HyperV_v2/msvm-imagemanagementservice-stopservice.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/msvm-imagemanagementservice-validatepersistentreservationsupport",
+     "path": "desktop-src/HyperV_v2/msvm-imagemanagementservice-validatepersistentreservationsupport.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/msvm-imagemanagementservice",
+     "path": "desktop-src/HyperV_v2/msvm-imagemanagementservice.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/msvm-virtualharddisksettingdata",
+     "path": "desktop-src/HyperV_v2/msvm-virtualharddisksettingdata.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/resizevirtualharddisk-msvm-imagemanagementservice",
+     "path": "desktop-src/HyperV_v2/resizevirtualharddisk-msvm-imagemanagementservice.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/setparentvirtualharddisk-msvm-imagemanagementservice",
+     "path": "desktop-src/HyperV_v2/setparentvirtualharddisk-msvm-imagemanagementservice.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/setvirtualharddisksettingdata-msvm-imagemanagementservice",
+     "path": "desktop-src/HyperV_v2/setvirtualharddisksettingdata-msvm-imagemanagementservice.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/validatevirtualharddisk-msvm-imagemanagementservice",
+     "path": "desktop-src/HyperV_v2/validatevirtualharddisk-msvm-imagemanagementservice.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows/win32/vstor/about-vhd",
+     "path": "desktop-src/VStor/about-vhd.md"
+    }
+   ]
+  },
+  {
+   "name": "windowsserverdocs",
+   "kind": "git",
+   "repo": "https://github.com/MicrosoftDocs/windowsserverdocs",
+   "branch": "main",
+   "tag": "cadbfed605b566125b8a41402e7e375e37238ed1",
+   "commit": "cadbfed605b566125b8a41402e7e375e37238ed1",
+   "paths": [
+    "WindowsServerDocs/administration/windows-commands/attach-vdisk.md",
+    "WindowsServerDocs/administration/windows-commands/compact-vdisk.md",
+    "WindowsServerDocs/administration/windows-commands/create.md",
+    "WindowsServerDocs/administration/windows-commands/detach-vdisk.md",
+    "WindowsServerDocs/administration/windows-commands/detail-vdisk.md",
+    "WindowsServerDocs/administration/windows-commands/diskpart.md",
+    "WindowsServerDocs/administration/windows-commands/expand-vdisk.md",
+    "WindowsServerDocs/administration/windows-commands/list.md",
+    "WindowsServerDocs/administration/windows-commands/merge-vdisk.md",
+    "WindowsServerDocs/administration/windows-commands/select-vdisk.md",
+    "WindowsServerDocs/storage/disk-management/manage-virtual-hard-disks.md",
+    "WindowsServerDocs/virtualization/hyper-v/checkpoints.md",
+    "WindowsServerDocs/virtualization/hyper-v/manage/Create-VHDSet-file.md"
+   ],
+   "writers": [],
+   "pages": [
+    {
+     "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/attach-vdisk",
+     "path": "WindowsServerDocs/administration/windows-commands/attach-vdisk.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/compact-vdisk",
+     "path": "WindowsServerDocs/administration/windows-commands/compact-vdisk.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detach-vdisk",
+     "path": "WindowsServerDocs/administration/windows-commands/detach-vdisk.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskpart",
+     "path": "WindowsServerDocs/administration/windows-commands/diskpart.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/expand-vdisk",
+     "path": "WindowsServerDocs/administration/windows-commands/expand-vdisk.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/merge-vdisk",
+     "path": "WindowsServerDocs/administration/windows-commands/merge-vdisk.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/select-vdisk",
+     "path": "WindowsServerDocs/administration/windows-commands/select-vdisk.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows-server/storage/disk-management/manage-virtual-hard-disks",
+     "path": "WindowsServerDocs/storage/disk-management/manage-virtual-hard-disks.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints",
+     "path": "WindowsServerDocs/virtualization/hyper-v/checkpoints.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/create-vhdset-file",
+     "path": "WindowsServerDocs/virtualization/hyper-v/manage/Create-VHDSet-file.md"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/detail-vdisk",
+     "path": "WindowsServerDocs/administration/windows-commands/detail-vdisk.md",
+     "extra": true
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/create",
+     "path": "WindowsServerDocs/administration/windows-commands/create.md",
+     "extra": true
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/list",
+     "path": "WindowsServerDocs/administration/windows-commands/list.md",
+     "extra": true
+    }
+   ]
+  },
+  {
+   "name": "learn-snapshots",
+   "kind": "document",
+   "format": "html-pages",
+   "title": "learn.microsoft.com pages with no public Markdown repository (PowerShell cmdlet references, Windows OEM/ADK pages, archive pages)",
+   "note": "Version is the fetch date. Pages are converted from the published HTML (main content); the header of each file carries the page's ms.date and updated_at. The pages are not pinned: refetching on another day may give different text.",
+   "version": "2026-12-06",
+   "paths": [
+    "archive__blogs__aviraj__microsoft-download-center-vhdx-format-specification.txt",
+    "powershell__module__hyper-v__checkpoint-vm.txt",
+    "powershell__module__hyper-v__convert-vhd.txt",
+    "powershell__module__hyper-v__dismount-vhd.txt",
+    "powershell__module__hyper-v__get-vhd.txt",
+    "powershell__module__hyper-v__get-vhdset.txt",
+    "powershell__module__hyper-v__merge-vhd.txt",
+    "powershell__module__hyper-v__mount-vhd.txt",
+    "powershell__module__hyper-v__new-vhd.txt",
+    "powershell__module__hyper-v__optimize-vhd.txt",
+    "powershell__module__hyper-v__optimize-vhdset.txt",
+    "powershell__module__hyper-v__remove-vhdsnapshot.txt",
+    "powershell__module__hyper-v__remove-vmsnapshot.txt",
+    "powershell__module__hyper-v__resize-vhd.txt",
+    "powershell__module__hyper-v__set-vhd.txt",
+    "powershell__module__hyper-v__test-vhd.txt",
+    "powershell__module__storage__dismount-diskimage.txt",
+    "powershell__module__storage__mount-diskimage.txt",
+    "powershell__module__storage__new-virtualdisk.txt",
+    "previous-versions__windows__it-pro__windows-server-2012-r2-and-2012__hh831446_v_ws.11.txt",
+    "windows-hardware__manufacture__desktop__bcdboot-command-line-options-techref-di.txt",
+    "windows-hardware__manufacture__desktop__deploy-windows-on-a-vhd--native-boot.txt",
+    "windows-hardware__manufacture__desktop__dism-image-management-command-line-options-s14.txt"
+   ],
+   "pages": [
+    {
+     "url": "https://learn.microsoft.com/en-us/archive/blogs/aviraj/microsoft-download-center-vhdx-format-specification",
+     "path": "archive__blogs__aviraj__microsoft-download-center-vhdx-format-specification.txt",
+     "sha256": "6eced6de339b5c4e67d65094ac8a44b460a6297b5d47d9219725554d2046f102",
+     "final_url": "https://learn.microsoft.com/en-us/archive/blogs/aviraj/microsoft-download-center-vhdx-format-specification",
+     "ms_date": "2012-04-30T00:00:00Z",
+     "updated_at": "2024-09-25T03:21:00Z",
+     "selfcheck": {
+      "tables": 0,
+      "table_rows": 0,
+      "lines": 14
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/checkpoint-vm",
+     "path": "powershell__module__hyper-v__checkpoint-vm.txt",
+     "sha256": "59d6108b1ffaaa02ab1767a99b37960fca53c0bd7fa9229674bd2b5ab220df4d",
+     "final_url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/checkpoint-vm?view=windowsserver2025-ps",
+     "ms_date": "2016-12-20T00:00:00Z",
+     "updated_at": "2025-05-14T22:44:00Z",
+     "selfcheck": {
+      "tables": 20,
+      "table_rows": 94,
+      "lines": 200
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/convert-vhd",
+     "path": "powershell__module__hyper-v__convert-vhd.txt",
+     "sha256": "a607fd7d7eb77b67724ba55cf71710e227c8c8e8216f1188ff6c55d6ac2fd624",
+     "final_url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/convert-vhd?view=windowsserver2025-ps",
+     "ms_date": "2016-12-20T00:00:00Z",
+     "updated_at": "2025-05-14T22:44:00Z",
+     "selfcheck": {
+      "tables": 26,
+      "table_rows": 121,
+      "lines": 242
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/dismount-vhd",
+     "path": "powershell__module__hyper-v__dismount-vhd.txt",
+     "sha256": "43954a4c8752471be4db3a4a18a3cb2b7b8894321fa86f424aa24025a354703c",
+     "final_url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/dismount-vhd?view=windowsserver2025-ps",
+     "ms_date": "2016-12-20T00:00:00Z",
+     "updated_at": "2025-05-14T22:44:00Z",
+     "selfcheck": {
+      "tables": 18,
+      "table_rows": 85,
+      "lines": 180
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/get-vhd",
+     "path": "powershell__module__hyper-v__get-vhd.txt",
+     "sha256": "68bae89fe23f91bd0502286780598e0a0c3d9ee7e77ce084a4ee141a5b9b92b1",
+     "final_url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/get-vhd?view=windowsserver2025-ps",
+     "ms_date": "2016-12-20T00:00:00Z",
+     "updated_at": "2025-05-14T22:44:00Z",
+     "selfcheck": {
+      "tables": 12,
+      "table_rows": 57,
+      "lines": 144
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/get-vhdset",
+     "path": "powershell__module__hyper-v__get-vhdset.txt",
+     "sha256": "f03cb91d255564a3ba9e1cedf93dd6d94fb84555b789634361c0397db1cfd8f3",
+     "final_url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/get-vhdset?view=windowsserver2025-ps",
+     "ms_date": "2016-12-20T00:00:00Z",
+     "updated_at": "2025-05-14T22:44:00Z",
+     "selfcheck": {
+      "tables": 10,
+      "table_rows": 46,
+      "lines": 112
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/merge-vhd",
+     "path": "powershell__module__hyper-v__merge-vhd.txt",
+     "sha256": "a616a8d19fb945b156e9ccbbfa2ec07a0b68a71f92ac65278efaa54ea9ad01c2",
+     "final_url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/merge-vhd?view=windowsserver2025-ps",
+     "ms_date": "2016-12-20T00:00:00Z",
+     "updated_at": "2025-05-14T22:44:00Z",
+     "selfcheck": {
+      "tables": 20,
+      "table_rows": 93,
+      "lines": 193
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/mount-vhd",
+     "path": "powershell__module__hyper-v__mount-vhd.txt",
+     "sha256": "a9a5d150124317ba0ed56492d7be6269fcc25b3c94b4f723eee3879f02855e3f",
+     "final_url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/mount-vhd?view=windowsserver2025-ps",
+     "ms_date": "2016-12-20T00:00:00Z",
+     "updated_at": "2025-05-14T22:44:00Z",
+     "selfcheck": {
+      "tables": 20,
+      "table_rows": 93,
+      "lines": 198
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vhd",
+     "path": "powershell__module__hyper-v__new-vhd.txt",
+     "sha256": "a8d0292f9e7ce3564b5782b22a4d885f939cc22579f5de76903c215b8efced90",
+     "final_url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vhd?view=windowsserver2025-ps",
+     "ms_date": "2016-12-20T00:00:00Z",
+     "updated_at": "2025-05-14T22:44:00Z",
+     "selfcheck": {
+      "tables": 38,
+      "table_rows": 179,
+      "lines": 350
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/optimize-vhd",
+     "path": "powershell__module__hyper-v__optimize-vhd.txt",
+     "sha256": "95e6f3ad833ff78653c3f3016543e450d764fa3caf350de3295944cf2cb68882",
+     "final_url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/optimize-vhd?view=windowsserver2025-ps",
+     "ms_date": "2016-12-20T00:00:00Z",
+     "updated_at": "2025-05-14T22:44:00Z",
+     "selfcheck": {
+      "tables": 18,
+      "table_rows": 85,
+      "lines": 188
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/optimize-vhdset",
+     "path": "powershell__module__hyper-v__optimize-vhdset.txt",
+     "sha256": "795da674ac475d647b898f9648df0756ec0a7440f83d4dcb945a0f18415879ec",
+     "final_url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/optimize-vhdset?view=windowsserver2025-ps",
+     "ms_date": "2016-12-20T00:00:00Z",
+     "updated_at": "2025-05-14T22:44:00Z",
+     "selfcheck": {
+      "tables": 16,
+      "table_rows": 75,
+      "lines": 161
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/remove-vhdsnapshot",
+     "path": "powershell__module__hyper-v__remove-vhdsnapshot.txt",
+     "sha256": "e5ff03da9ff070858ce22d001fda69ba885f389b7adfbf9865352ead481a0d36",
+     "final_url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/remove-vhdsnapshot?view=windowsserver2025-ps",
+     "ms_date": "2023-06-21T00:00:00Z",
+     "updated_at": "2025-05-14T22:44:00Z",
+     "selfcheck": {
+      "tables": 20,
+      "table_rows": 93,
+      "lines": 198
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/remove-vmsnapshot",
+     "path": "powershell__module__hyper-v__remove-vmsnapshot.txt",
+     "final_url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/remove-vmsnapshot?view=windowsserver2025-ps",
+     "sha256": "dc6461d85d5d77e3e3a5a9e439bf660a92e6951737371acc0f680f13b30df7bc",
+     "ms_date": "2016-12-20T00:00:00Z",
+     "updated_at": "2025-05-14T22:44:00Z",
+     "selfcheck": {
+      "tables": 24,
+      "table_rows": 112,
+      "lines": 240
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/resize-vhd",
+     "path": "powershell__module__hyper-v__resize-vhd.txt",
+     "sha256": "8092eaef44a92bcadd2a9a82ec8c4f7b31db5e420bbbc8f97e3b83101f299ba5",
+     "final_url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/resize-vhd?view=windowsserver2025-ps",
+     "ms_date": "2016-12-20T00:00:00Z",
+     "updated_at": "2025-05-14T22:44:00Z",
+     "selfcheck": {
+      "tables": 20,
+      "table_rows": 93,
+      "lines": 201
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vhd",
+     "path": "powershell__module__hyper-v__set-vhd.txt",
+     "sha256": "5ede4ae774fc678edc167bd2006ac9e987d0940092ec37421c14c6e6fd6e9a74",
+     "final_url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/set-vhd?view=windowsserver2025-ps",
+     "ms_date": "2016-12-20T00:00:00Z",
+     "updated_at": "2025-05-14T22:44:00Z",
+     "selfcheck": {
+      "tables": 26,
+      "table_rows": 121,
+      "lines": 252
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/test-vhd",
+     "path": "powershell__module__hyper-v__test-vhd.txt",
+     "sha256": "5119b409a89bc7f3b2bebca394dda8a386bfd20282469be0bd168fa9a5e20abe",
+     "final_url": "https://learn.microsoft.com/en-us/powershell/module/hyper-v/test-vhd?view=windowsserver2025-ps",
+     "ms_date": "2016-12-20T00:00:00Z",
+     "updated_at": "2025-05-14T22:44:00Z",
+     "selfcheck": {
+      "tables": 10,
+      "table_rows": 47,
+      "lines": 111
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/powershell/module/storage/dismount-diskimage",
+     "path": "powershell__module__storage__dismount-diskimage.txt",
+     "sha256": "ae4ffcbb6dcfc65750c94a0e4110811e4e38fdab4f1f4a6566ede6e3b253017a",
+     "final_url": "https://learn.microsoft.com/en-us/powershell/module/storage/dismount-diskimage?view=windowsserver2025-ps",
+     "ms_date": "2016-12-20T00:00:00Z",
+     "updated_at": "2025-05-14T22:44:00Z",
+     "selfcheck": {
+      "tables": 19,
+      "table_rows": 90,
+      "lines": 199
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/powershell/module/storage/mount-diskimage",
+     "path": "powershell__module__storage__mount-diskimage.txt",
+     "sha256": "658a98c080d813e81fe4aa101ddff443c36612aa0a9c92d7486f32a3aced06e5",
+     "final_url": "https://learn.microsoft.com/en-us/powershell/module/storage/mount-diskimage?view=windowsserver2025-ps",
+     "ms_date": "2016-12-20T00:00:00Z",
+     "updated_at": "2025-05-14T22:44:00Z",
+     "selfcheck": {
+      "tables": 22,
+      "table_rows": 104,
+      "lines": 223
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/powershell/module/storage/new-virtualdisk",
+     "path": "powershell__module__storage__new-virtualdisk.txt",
+     "sha256": "0ac2b704e24fea21eed8a6525ae385bcb0fdb6d664ae4bad9370798ee132dd1e",
+     "final_url": "https://learn.microsoft.com/en-us/powershell/module/storage/new-virtualdisk?view=windowsserver2025-ps",
+     "ms_date": "2016-12-20T00:00:00Z",
+     "updated_at": "2025-05-14T22:44:00Z",
+     "selfcheck": {
+      "tables": 62,
+      "table_rows": 288,
+      "lines": 613
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/hh831446(v=ws.11)",
+     "path": "previous-versions__windows__it-pro__windows-server-2012-r2-and-2012__hh831446_v_ws.11.txt",
+     "sha256": "7ec8b0524c4604cc9ca0fe7c9fc7fe4a440748b39485414a0bd41368301b5314",
+     "final_url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/hh831446(v=ws.11)",
+     "ms_date": "2016-10-25T00:00:00Z",
+     "updated_at": "2021-11-12T17:51:00Z",
+     "selfcheck": {
+      "tables": 0,
+      "table_rows": 0,
+      "lines": 32
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bcdboot-command-line-options-techref-di",
+     "path": "windows-hardware__manufacture__desktop__bcdboot-command-line-options-techref-di.txt",
+     "sha256": "c72df5a0cd4860477adc93f1c03c9569063fdef0a343e09e8ac181f715796ec9",
+     "final_url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bcdboot-command-line-options-techref-di?view=windows-11",
+     "ms_date": "2021-09-30T00:00:00Z",
+     "updated_at": "2026-03-23T17:05:00Z",
+     "selfcheck": {
+      "tables": 2,
+      "table_rows": 18,
+      "lines": 80
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/deploy-windows-on-a-vhd--native-boot",
+     "path": "windows-hardware__manufacture__desktop__deploy-windows-on-a-vhd--native-boot.txt",
+     "sha256": "cb2dfefff75605f7a7e83202e6145cb216c72d5ec6053a150d006f77e35e3d17",
+     "final_url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/deploy-windows-on-a-vhd--native-boot?view=windows-11",
+     "ms_date": "2021-09-29T00:00:00Z",
+     "updated_at": "2023-04-17T10:54:00Z",
+     "selfcheck": {
+      "tables": 0,
+      "table_rows": 0,
+      "lines": 65
+     }
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dism-image-management-command-line-options-s14",
+     "path": "windows-hardware__manufacture__desktop__dism-image-management-command-line-options-s14.txt",
+     "sha256": "16a32f94d4aff219fde42e650e897abddaabca617d8cc6864a5e722240a02f56",
+     "final_url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/dism-image-management-command-line-options-s14?view=windows-11",
+     "ms_date": "2021-08-24T00:00:00Z",
+     "updated_at": "2024-06-06T11:03:00Z",
+     "selfcheck": {
+      "tables": 16,
+      "table_rows": 77,
+      "lines": 299
+     }
+    }
+   ],
+   "writers": []
+  },
+  {
+   "name": "ms-dtyp",
+   "kind": "document",
+   "title": "[MS-DTYP]: Windows Data Types",
+   "url": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-dtyp/cca27429-5689-4a16-b2b4-9325d93e4ba2",
+   "revisions": [
+    {
+     "version": "42.0",
+     "date": "2024-11-19",
+     "format": "docx",
+     "download": "https://winprotocoldocs-bhdugrdyduf5h2e4.b02.azurefd.net/MS-DTYP/%5bMS-DTYP%5d-241119.docx",
+     "revision_class": "Major",
+     "sha256": "518a70cbf464a65e4f92f5e94f270e1be77238e2f1ef6a3561a8d1db26a449e9",
+     "paths": [
+      "ms-dtyp.txt"
+     ],
+     "note": "Published version on the learn.microsoft.com page at fetch time (Published Version table: 11/19/2024, revision 42.0, Major).",
+     "selfcheck": {
+      "tables": 80,
+      "table_rows": 798,
+      "pictures": 11,
+      "toc_entries": 199,
+      "numbered_headings_in_toc_depth": 199,
+      "headings_total": 199,
+      "pictures_without_text": [],
+      "revision_summary_rows": 53,
+      "revision_summary_last": "11/19/2024 | 42.0 | Major",
+      "picture_transcripts_used": [],
+      "transcripts_digest": "8de19d77d98005b480fc3dc495c9e437a02d2fb859edf4deb3693ca904e84b73"
+     }
+    }
+   ],
+   "paths": [
+    "ms-dtyp.txt"
+   ],
+   "writers": [],
+   "authority": {
+    "source": "ms-dtyp",
+    "title": "[MS-DTYP]: Windows Data Types, Microsoft Open Specifications (published revision 42.0, 2024-11-19)",
+    "reason": "[MS-VHDX] names GUIDs but does not lay out their stored bytes. [MS-DTYP] section 2.3.4 is Microsoft's normative definition of the GUID type and its packet (binary) representation, so it decides how a GUID is stored in the bytes of a VHDX structure. It defines a data type; it does not define the VHDX format."
+   }
+  },
+  {
+   "name": "rfc3720",
+   "kind": "document",
+   "format": "text",
+   "title": "RFC 3720: Internet Small Computer Systems Interface (iSCSI)",
+   "url": "https://www.rfc-editor.org/rfc/rfc3720",
+   "download": "https://www.rfc-editor.org/rfc/rfc3720.txt",
+   "version": "RFC 3720",
+   "date": "2004-04",
+   "title_check": "Internet Small Computer Systems Interface (iSCSI)",
+   "paths": [
+    "rfc3720.txt"
+   ],
+   "writers": [],
+   "authority": {
+    "source": "rfc3720",
+    "title": "RFC 3720 (iSCSI), section 12.1 CRC32C (Castagnoli), published revision RFC 3720",
+    "reason": "A definition source for the CRC-32C term only. [MS-VHDX] names its checksum CRC-32C and writes the polynomial as a hexadecimal code in two notations; RFC 3720 section 12.1 is a published definition of what the CRC-32C polynomial is. [MS-VHDX] remains the authority for the VHDX format; this source decides nothing about VHDX structures, only the meaning of the CRC-32C term."
+   }
+  }
+ ],
+ "writers": {
+  "name": "windows",
+  "kind": "observed",
+  "builds": [],
+  "writers": [
+   "vhdmp.sys (VHD parser)",
+   "Virtual Disk API (virtdisk.dll)",
+   "New-VHD",
+   "Resize-VHD",
+   "Convert-VHD",
+   "Optimize-VHD",
+   "Merge-VHD",
+   "Set-VHD",
+   "Checkpoint-VM / Remove-VMCheckpoint / Remove-VMSnapshot (Hyper-V checkpoints)",
+   "Msvm_ImageManagementService",
+   "diskpart: create vdisk",
+   "diskpart: expand vdisk",
+   "diskpart: compact vdisk",
+   "diskpart: merge vdisk",
+   "Disk Management (diskmgmt.msc) Create VHD / Attach VHD",
+   "Windows native boot VHDX deployment (DiskPart, Diskmgmt.msc, DISM, bcdboot)",
+   "Hyper-V Manager New Virtual Hard Disk wizard / Edit Disk wizard"
+  ],
+  "source": "per writer: .corpus-work/vhdx/sources/writers-cite/out.jsonl (merged into catalog with Phase 1 commit)"
+ },
+ "considered_not_sources": [
+  {
+   "name": "ms-rsvd",
+   "reason": "[MS-RSVD] 17.0 (2024-09-16) defines the Remote Shared Virtual Disk protocol and VHD Set (.vhds) files; it neither names VHDX nor cites [MS-VHDX] (searches in .corpus-work/vhdx/sources/src-spec). .vhds is a separate format, not a VHDX form."
+  }
+ ],
+ "picture_transcripts": {
+  "6d1802f3e503d4556d97153aac8ec56f563398c499b9101e16cf29181861b083": {
+   "image": "MS-VHDX_picte457e549-cfbb-4ab4-949b-2bd4e99267a6.png",
+   "text": "Chunk Ratio = (2^23 * LogicalSectorSize) / BlockSize",
+   "read_by": "image read visually by the fetch worker; the 8.0 DOCX holds this equation only as a picture"
+  },
+  "5649c8c0b7dfa098edeef127cba1f1a976c4ef95568e4ac09f74bbf9a2ac9d33": {
+   "image": "MS-VHDX_pict8ca58dc7-27ef-47d1-a870-94bd26d99b6e.png",
+   "text": "Payload Blocks Count = Ceil(VirtualDiskSize / BlockSize)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "b6dc4db1a17fa803e67e30708eab3f5e7ab084741fd1017427c95f51e83bbe41": {
+   "image": "MS-VHDX_pict93ac8610-82a6-4fc3-9519-107f79dfab0d.png",
+   "text": "Sector Bitmap Blocks Count = Ceil(Payload Blocks Count / Chunk Ratio)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "9298c75dc7e26d97a4200b281a5670185bca6380ee56eca37737aace9e874078": {
+   "image": "MS-VHDX_pictdba7ddc3-15c9-493b-aca6-b4f68d9e9014.png",
+   "text": "Total BAT Entries = Payload Blocks Count + Fl((Payload Blocks Count - 1) / Chunk Ratio)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "d4f0ef52576445d5fa5f07de00c8e135e533f67a8b0302f7d45327b1c514bc29": {
+   "image": "MS-VHDX_pict15901573-8899-45b3-bb1b-b0691c7f19f8.png",
+   "text": "Total BAT Entries = Sector Bitmap Blocks Count * (Chunk Ratio + 1)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "9585eb5f6fa3cd9d726c1c404cec179c7422667396e5739634b974c6118a5a10": {
+   "image": "equation picture in MS-VHDX revisions 1.0 to 4.0",
+   "text": "Chunk Ratio = (2^23 * LogicalSectorSize) / BlockSize",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "28bbd4f94984872d8ad4c90639ccf843e2becabd6c621e32be84c50a99e33ea0": {
+   "image": "equation picture in MS-VHDX revisions 1.0 to 4.0",
+   "text": "Data Blocks Count = Ceil(VirtualDiskSize / BlockSize)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "3592cfdd4f63b639867dd68e89026b2873aba967dc27d80a6945d4e0212a312a": {
+   "image": "equation picture in MS-VHDX revisions 1.0 to 4.0",
+   "text": "Sector Bitmap Blocks Count = Ceil(Data Blocks Count / Chunk Ratio)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "56b7a7db71ebaf86480df15016ee096c9ed3324509f881d6768692c888ece37f": {
+   "image": "equation picture in MS-VHDX revisions 1.0 to 4.0",
+   "text": "Total BAT Entries = Data Blocks Count + Fl((Data Blocks Count - 1) / Chunk Ratio)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "f336a7d4fdff1537d8206099fb1ec972944d909f1126121bf76c86eb09adf669": {
+   "image": "equation picture in MS-VHDX revisions 1.0 to 4.0",
+   "text": "Total BAT Entries = Sector Bitmap Blocks Count * (Chunk Ratio + 1)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "d95245af05bf7ec58fda768d035e8ce073c7bdf0cc6f79ee52559a38ec63f539": {
+   "image": "equation picture in MS-VHDX revisions 5.0 to 6.0",
+   "text": "Data Blocks Count = Ceil(VirtualDiskSize / BlockSize)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "0df66fb7a38e0f6b6dd14e8baa80c9d7f62b1091e92aeb39c4e6bfb875e772cd": {
+   "image": "equation picture in MS-VHDX revisions 5.0 to 6.0",
+   "text": "Sector Bitmap Blocks Count = Ceil(Data Blocks Count / Chunk Ratio)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "824b34980f831f97f4867139159059c7eaadc6618b5d75df6d6732ee5c5df11d": {
+   "image": "equation picture in MS-VHDX revisions 5.0 to 6.0",
+   "text": "Total BAT Entries = Data Blocks Count + Fl((Data Blocks Count - 1) / Chunk Ratio)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "0796eacae94619138aedafa85b90a01db494229987e99f90921041de48d8c33d": {
+   "image": "equation picture in MS-VHDX revisions 5.0 to 6.0",
+   "text": "Total BAT Entries = Sector Bitmap Blocks Count * (Chunk Ratio + 1)",
+   "read_by": "image read visually by the fetch worker"
+  }
+ }
+}

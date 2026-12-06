@@ -1,0 +1,417 @@
+kind	container	name	value_or_type	ref	how
+enum-member	OPEN_VIRTUAL_DISK_VERSION	OPEN_VIRTUAL_DISK_VERSION_UNSPECIFIED	0	virtdisk.h:80	parsed
+enum-member	OPEN_VIRTUAL_DISK_VERSION	OPEN_VIRTUAL_DISK_VERSION_1	1	virtdisk.h:81	parsed
+enum-member	OPEN_VIRTUAL_DISK_VERSION	OPEN_VIRTUAL_DISK_VERSION_2	2	virtdisk.h:82	parsed
+enum-member	OPEN_VIRTUAL_DISK_VERSION	OPEN_VIRTUAL_DISK_VERSION_3	3	virtdisk.h:83	parsed
+enum-member	VIRTUAL_DISK_ACCESS_MASK	VIRTUAL_DISK_ACCESS_NONE	0x00000000	virtdisk.h:128	parsed
+enum-member	VIRTUAL_DISK_ACCESS_MASK	VIRTUAL_DISK_ACCESS_ATTACH_RO	0x00010000	virtdisk.h:129	parsed
+enum-member	VIRTUAL_DISK_ACCESS_MASK	VIRTUAL_DISK_ACCESS_ATTACH_RW	0x00020000	virtdisk.h:130	parsed
+enum-member	VIRTUAL_DISK_ACCESS_MASK	VIRTUAL_DISK_ACCESS_DETACH	0x00040000	virtdisk.h:131	parsed
+enum-member	VIRTUAL_DISK_ACCESS_MASK	VIRTUAL_DISK_ACCESS_GET_INFO	0x00080000	virtdisk.h:132	parsed
+enum-member	VIRTUAL_DISK_ACCESS_MASK	VIRTUAL_DISK_ACCESS_CREATE	0x00100000	virtdisk.h:133	parsed
+enum-member	VIRTUAL_DISK_ACCESS_MASK	VIRTUAL_DISK_ACCESS_METAOPS	0x00200000	virtdisk.h:134	parsed
+enum-member	VIRTUAL_DISK_ACCESS_MASK	VIRTUAL_DISK_ACCESS_READ	0x000d0000	virtdisk.h:135	parsed
+enum-member	VIRTUAL_DISK_ACCESS_MASK	VIRTUAL_DISK_ACCESS_ALL	0x003f0000	virtdisk.h:136	parsed
+enum-member	VIRTUAL_DISK_ACCESS_MASK	VIRTUAL_DISK_ACCESS_WRITABLE	0x00320000	virtdisk.h:143	parsed
+enum-member	OPEN_VIRTUAL_DISK_FLAG	OPEN_VIRTUAL_DISK_FLAG_NONE	0x00000000	virtdisk.h:154	parsed
+enum-member	OPEN_VIRTUAL_DISK_FLAG	OPEN_VIRTUAL_DISK_FLAG_NO_PARENTS	0x00000001	virtdisk.h:158	parsed
+enum-member	OPEN_VIRTUAL_DISK_FLAG	OPEN_VIRTUAL_DISK_FLAG_BLANK_FILE	0x00000002	virtdisk.h:162	parsed
+enum-member	OPEN_VIRTUAL_DISK_FLAG	OPEN_VIRTUAL_DISK_FLAG_BOOT_DRIVE	0x00000004	virtdisk.h:166	parsed
+enum-member	OPEN_VIRTUAL_DISK_FLAG	OPEN_VIRTUAL_DISK_FLAG_CACHED_IO	0x00000008	virtdisk.h:169	parsed
+enum-member	OPEN_VIRTUAL_DISK_FLAG	OPEN_VIRTUAL_DISK_FLAG_CUSTOM_DIFF_CHAIN	0x00000010	virtdisk.h:174	parsed
+enum-member	OPEN_VIRTUAL_DISK_FLAG	OPEN_VIRTUAL_DISK_FLAG_PARENT_CACHED_IO	0x00000020	virtdisk.h:178	parsed
+enum-member	OPEN_VIRTUAL_DISK_FLAG	OPEN_VIRTUAL_DISK_FLAG_VHDSET_FILE_ONLY	0x00000040	virtdisk.h:181	parsed
+enum-member	OPEN_VIRTUAL_DISK_FLAG	OPEN_VIRTUAL_DISK_FLAG_IGNORE_RELATIVE_PARENT_LOCATOR	0x00000080	virtdisk.h:185	parsed
+enum-member	OPEN_VIRTUAL_DISK_FLAG	OPEN_VIRTUAL_DISK_FLAG_NO_WRITE_HARDENING	0x00000100	virtdisk.h:189	parsed
+enum-member	OPEN_VIRTUAL_DISK_FLAG	OPEN_VIRTUAL_DISK_FLAG_SUPPORT_COMPRESSED_VOLUMES	0x00000200	virtdisk.h:192	parsed
+enum-member	OPEN_VIRTUAL_DISK_FLAG	OPEN_VIRTUAL_DISK_FLAG_SUPPORT_SPARSE_FILES_ANY_FS	0x00000400	virtdisk.h:195	parsed
+enum-member	OPEN_VIRTUAL_DISK_FLAG	OPEN_VIRTUAL_DISK_FLAG_SUPPORT_ENCRYPTED_FILES	0x00000800	virtdisk.h:198	parsed
+enum-member	CREATE_VIRTUAL_DISK_VERSION	CREATE_VIRTUAL_DISK_VERSION_UNSPECIFIED	0	virtdisk.h:238	parsed
+enum-member	CREATE_VIRTUAL_DISK_VERSION	CREATE_VIRTUAL_DISK_VERSION_1	1	virtdisk.h:239	parsed
+enum-member	CREATE_VIRTUAL_DISK_VERSION	CREATE_VIRTUAL_DISK_VERSION_2	2	virtdisk.h:240	parsed
+enum-member	CREATE_VIRTUAL_DISK_VERSION	CREATE_VIRTUAL_DISK_VERSION_3	3	virtdisk.h:241	parsed
+enum-member	CREATE_VIRTUAL_DISK_VERSION	CREATE_VIRTUAL_DISK_VERSION_4	4	virtdisk.h:242	parsed
+enum-member	CREATE_VIRTUAL_DISK_FLAG	CREATE_VIRTUAL_DISK_FLAG_NONE	0x0	virtdisk.h:319	parsed
+enum-member	CREATE_VIRTUAL_DISK_FLAG	CREATE_VIRTUAL_DISK_FLAG_FULL_PHYSICAL_ALLOCATION	0x1	virtdisk.h:323	parsed
+enum-member	CREATE_VIRTUAL_DISK_FLAG	CREATE_VIRTUAL_DISK_FLAG_PREVENT_WRITES_TO_SOURCE_DISK	0x2	virtdisk.h:334	parsed
+enum-member	CREATE_VIRTUAL_DISK_FLAG	CREATE_VIRTUAL_DISK_FLAG_DO_NOT_COPY_METADATA_FROM_PARENT	0x4	virtdisk.h:339	parsed
+enum-member	CREATE_VIRTUAL_DISK_FLAG	CREATE_VIRTUAL_DISK_FLAG_CREATE_BACKING_STORAGE	0x8	virtdisk.h:342	parsed
+enum-member	CREATE_VIRTUAL_DISK_FLAG	CREATE_VIRTUAL_DISK_FLAG_USE_CHANGE_TRACKING_SOURCE_LIMIT	0x10	virtdisk.h:349	parsed
+enum-member	CREATE_VIRTUAL_DISK_FLAG	CREATE_VIRTUAL_DISK_FLAG_PRESERVE_PARENT_CHANGE_TRACKING_STATE	0x20	virtdisk.h:356	parsed
+enum-member	CREATE_VIRTUAL_DISK_FLAG	CREATE_VIRTUAL_DISK_FLAG_VHD_SET_USE_ORIGINAL_BACKING_STORAGE	0x40	virtdisk.h:363	parsed
+enum-member	CREATE_VIRTUAL_DISK_FLAG	CREATE_VIRTUAL_DISK_FLAG_SPARSE_FILE	0x80	virtdisk.h:369	parsed
+enum-member	CREATE_VIRTUAL_DISK_FLAG	CREATE_VIRTUAL_DISK_FLAG_PMEM_COMPATIBLE	0x100	virtdisk.h:374	parsed
+enum-member	CREATE_VIRTUAL_DISK_FLAG	CREATE_VIRTUAL_DISK_FLAG_SUPPORT_COMPRESSED_VOLUMES	0x200	virtdisk.h:379	parsed
+enum-member	CREATE_VIRTUAL_DISK_FLAG	CREATE_VIRTUAL_DISK_FLAG_SUPPORT_SPARSE_FILES_ANY_FS	0x400	virtdisk.h:386	parsed
+enum-member	ATTACH_VIRTUAL_DISK_VERSION	ATTACH_VIRTUAL_DISK_VERSION_UNSPECIFIED	0	virtdisk.h:420	parsed
+enum-member	ATTACH_VIRTUAL_DISK_VERSION	ATTACH_VIRTUAL_DISK_VERSION_1	1	virtdisk.h:421	parsed
+enum-member	ATTACH_VIRTUAL_DISK_VERSION	ATTACH_VIRTUAL_DISK_VERSION_2	2	virtdisk.h:422	parsed
+enum-member	ATTACH_VIRTUAL_DISK_FLAG	ATTACH_VIRTUAL_DISK_FLAG_NONE	0x00000000	virtdisk.h:451	parsed
+enum-member	ATTACH_VIRTUAL_DISK_FLAG	ATTACH_VIRTUAL_DISK_FLAG_READ_ONLY	0x00000001	virtdisk.h:454	parsed
+enum-member	ATTACH_VIRTUAL_DISK_FLAG	ATTACH_VIRTUAL_DISK_FLAG_NO_DRIVE_LETTER	0x00000002	virtdisk.h:458	parsed
+enum-member	ATTACH_VIRTUAL_DISK_FLAG	ATTACH_VIRTUAL_DISK_FLAG_PERMANENT_LIFETIME	0x00000004	virtdisk.h:463	parsed
+enum-member	ATTACH_VIRTUAL_DISK_FLAG	ATTACH_VIRTUAL_DISK_FLAG_NO_LOCAL_HOST	0x00000008	virtdisk.h:467	parsed
+enum-member	ATTACH_VIRTUAL_DISK_FLAG	ATTACH_VIRTUAL_DISK_FLAG_NO_SECURITY_DESCRIPTOR	0x00000010	virtdisk.h:471	parsed
+enum-member	ATTACH_VIRTUAL_DISK_FLAG	ATTACH_VIRTUAL_DISK_FLAG_BYPASS_DEFAULT_ENCRYPTION_POLICY	0x00000020	virtdisk.h:475	parsed
+enum-member	ATTACH_VIRTUAL_DISK_FLAG	ATTACH_VIRTUAL_DISK_FLAG_NON_PNP	0x00000040	virtdisk.h:478	parsed
+enum-member	ATTACH_VIRTUAL_DISK_FLAG	ATTACH_VIRTUAL_DISK_FLAG_RESTRICTED_RANGE	0x00000080	virtdisk.h:481	parsed
+enum-member	ATTACH_VIRTUAL_DISK_FLAG	ATTACH_VIRTUAL_DISK_FLAG_SINGLE_PARTITION	0x00000100	virtdisk.h:484	parsed
+enum-member	ATTACH_VIRTUAL_DISK_FLAG	ATTACH_VIRTUAL_DISK_FLAG_REGISTER_VOLUME	0x00000200	virtdisk.h:487	parsed
+enum-member	ATTACH_VIRTUAL_DISK_FLAG	ATTACH_VIRTUAL_DISK_FLAG_AT_BOOT	0x00000400	virtdisk.h:490	parsed
+enum-member	DETACH_VIRTUAL_DISK_FLAG	DETACH_VIRTUAL_DISK_FLAG_NONE	0x00000000	virtdisk.h:521	parsed
+enum-member	DEPENDENT_DISK_FLAG	DEPENDENT_DISK_FLAG_NONE	0x00000000	virtdisk.h:573	parsed
+enum-member	DEPENDENT_DISK_FLAG	DEPENDENT_DISK_FLAG_MULT_BACKING_FILES	0x00000001	virtdisk.h:578	parsed
+enum-member	DEPENDENT_DISK_FLAG	DEPENDENT_DISK_FLAG_FULLY_ALLOCATED	0x00000002	virtdisk.h:580	parsed
+enum-member	DEPENDENT_DISK_FLAG	DEPENDENT_DISK_FLAG_READ_ONLY	0x00000004	virtdisk.h:582	parsed
+enum-member	DEPENDENT_DISK_FLAG	DEPENDENT_DISK_FLAG_REMOTE	0x00000008	virtdisk.h:587	parsed
+enum-member	DEPENDENT_DISK_FLAG	DEPENDENT_DISK_FLAG_SYSTEM_VOLUME	0x00000010	virtdisk.h:592	parsed
+enum-member	DEPENDENT_DISK_FLAG	DEPENDENT_DISK_FLAG_SYSTEM_VOLUME_PARENT	0x00000020	virtdisk.h:597	parsed
+enum-member	DEPENDENT_DISK_FLAG	DEPENDENT_DISK_FLAG_REMOVABLE	0x00000040	virtdisk.h:599	parsed
+enum-member	DEPENDENT_DISK_FLAG	DEPENDENT_DISK_FLAG_NO_DRIVE_LETTER	0x00000080	virtdisk.h:605	parsed
+enum-member	DEPENDENT_DISK_FLAG	DEPENDENT_DISK_FLAG_PARENT	0x00000100	virtdisk.h:607	parsed
+enum-member	DEPENDENT_DISK_FLAG	DEPENDENT_DISK_FLAG_NO_HOST_DISK	0x00000200	virtdisk.h:613	parsed
+enum-member	DEPENDENT_DISK_FLAG	DEPENDENT_DISK_FLAG_PERMANENT_LIFETIME	0x00000400	virtdisk.h:619	parsed
+enum-member	DEPENDENT_DISK_FLAG	DEPENDENT_DISK_FLAG_SUPPORT_COMPRESSED_VOLUMES	0x00000800	virtdisk.h:625	parsed
+enum-member	DEPENDENT_DISK_FLAG	DEPENDENT_DISK_FLAG_ALWAYS_ALLOW_SPARSE	0x00001000	virtdisk.h:631	parsed
+enum-member	DEPENDENT_DISK_FLAG	DEPENDENT_DISK_FLAG_SUPPORT_ENCRYPTED_FILES	0x00002000	virtdisk.h:636	parsed
+enum-member	STORAGE_DEPENDENCY_INFO_VERSION	STORAGE_DEPENDENCY_INFO_VERSION_UNSPECIFIED	0	virtdisk.h:649	parsed
+enum-member	STORAGE_DEPENDENCY_INFO_VERSION	STORAGE_DEPENDENCY_INFO_VERSION_1	1	virtdisk.h:650	parsed
+enum-member	STORAGE_DEPENDENCY_INFO_VERSION	STORAGE_DEPENDENCY_INFO_VERSION_2	2	virtdisk.h:651	parsed
+enum-member	GET_STORAGE_DEPENDENCY_FLAG	GET_STORAGE_DEPENDENCY_FLAG_NONE	0x00000000	virtdisk.h:696	parsed
+enum-member	GET_STORAGE_DEPENDENCY_FLAG	GET_STORAGE_DEPENDENCY_FLAG_HOST_VOLUMES	0x00000001	virtdisk.h:701	parsed
+enum-member	GET_STORAGE_DEPENDENCY_FLAG	GET_STORAGE_DEPENDENCY_FLAG_DISK_HANDLE	0x00000002	virtdisk.h:704	parsed
+enum-member	GET_VIRTUAL_DISK_INFO_VERSION	GET_VIRTUAL_DISK_INFO_UNSPECIFIED	0	virtdisk.h:735	parsed
+enum-member	GET_VIRTUAL_DISK_INFO_VERSION	GET_VIRTUAL_DISK_INFO_SIZE	1	virtdisk.h:736	parsed
+enum-member	GET_VIRTUAL_DISK_INFO_VERSION	GET_VIRTUAL_DISK_INFO_IDENTIFIER	2	virtdisk.h:737	parsed
+enum-member	GET_VIRTUAL_DISK_INFO_VERSION	GET_VIRTUAL_DISK_INFO_PARENT_LOCATION	3	virtdisk.h:738	parsed
+enum-member	GET_VIRTUAL_DISK_INFO_VERSION	GET_VIRTUAL_DISK_INFO_PARENT_IDENTIFIER	4	virtdisk.h:739	parsed
+enum-member	GET_VIRTUAL_DISK_INFO_VERSION	GET_VIRTUAL_DISK_INFO_PARENT_TIMESTAMP	5	virtdisk.h:740	parsed
+enum-member	GET_VIRTUAL_DISK_INFO_VERSION	GET_VIRTUAL_DISK_INFO_VIRTUAL_STORAGE_TYPE	6	virtdisk.h:741	parsed
+enum-member	GET_VIRTUAL_DISK_INFO_VERSION	GET_VIRTUAL_DISK_INFO_PROVIDER_SUBTYPE	7	virtdisk.h:742	parsed
+enum-member	GET_VIRTUAL_DISK_INFO_VERSION	GET_VIRTUAL_DISK_INFO_IS_4K_ALIGNED	8	virtdisk.h:743	parsed
+enum-member	GET_VIRTUAL_DISK_INFO_VERSION	GET_VIRTUAL_DISK_INFO_PHYSICAL_DISK	9	virtdisk.h:744	parsed
+enum-member	GET_VIRTUAL_DISK_INFO_VERSION	GET_VIRTUAL_DISK_INFO_VHD_PHYSICAL_SECTOR_SIZE	10	virtdisk.h:745	parsed
+enum-member	GET_VIRTUAL_DISK_INFO_VERSION	GET_VIRTUAL_DISK_INFO_SMALLEST_SAFE_VIRTUAL_SIZE	11	virtdisk.h:746	parsed
+enum-member	GET_VIRTUAL_DISK_INFO_VERSION	GET_VIRTUAL_DISK_INFO_FRAGMENTATION	12	virtdisk.h:747	parsed
+enum-member	GET_VIRTUAL_DISK_INFO_VERSION	GET_VIRTUAL_DISK_INFO_IS_LOADED	13	virtdisk.h:748	parsed
+enum-member	GET_VIRTUAL_DISK_INFO_VERSION	GET_VIRTUAL_DISK_INFO_VIRTUAL_DISK_ID	14	virtdisk.h:749	parsed
+enum-member	GET_VIRTUAL_DISK_INFO_VERSION	GET_VIRTUAL_DISK_INFO_CHANGE_TRACKING_STATE	15	virtdisk.h:750	parsed
+enum-member	SET_VIRTUAL_DISK_INFO_VERSION	SET_VIRTUAL_DISK_INFO_UNSPECIFIED	0	virtdisk.h:837	parsed
+enum-member	SET_VIRTUAL_DISK_INFO_VERSION	SET_VIRTUAL_DISK_INFO_PARENT_PATH	1	virtdisk.h:838	parsed
+enum-member	SET_VIRTUAL_DISK_INFO_VERSION	SET_VIRTUAL_DISK_INFO_IDENTIFIER	2	virtdisk.h:839	parsed
+enum-member	SET_VIRTUAL_DISK_INFO_VERSION	SET_VIRTUAL_DISK_INFO_PARENT_PATH_WITH_DEPTH	3	virtdisk.h:840	parsed
+enum-member	SET_VIRTUAL_DISK_INFO_VERSION	SET_VIRTUAL_DISK_INFO_PHYSICAL_SECTOR_SIZE	4	virtdisk.h:841	parsed
+enum-member	SET_VIRTUAL_DISK_INFO_VERSION	SET_VIRTUAL_DISK_INFO_VIRTUAL_DISK_ID	5	virtdisk.h:842	parsed
+enum-member	SET_VIRTUAL_DISK_INFO_VERSION	SET_VIRTUAL_DISK_INFO_CHANGE_TRACKING_STATE	6	virtdisk.h:843	parsed
+enum-member	SET_VIRTUAL_DISK_INFO_VERSION	SET_VIRTUAL_DISK_INFO_PARENT_LOCATOR	7	virtdisk.h:844	parsed
+enum-member	COMPACT_VIRTUAL_DISK_VERSION	COMPACT_VIRTUAL_DISK_VERSION_UNSPECIFIED	0	virtdisk.h:959	parsed
+enum-member	COMPACT_VIRTUAL_DISK_VERSION	COMPACT_VIRTUAL_DISK_VERSION_1	1	virtdisk.h:960	parsed
+enum-member	COMPACT_VIRTUAL_DISK_FLAG	COMPACT_VIRTUAL_DISK_FLAG_NONE	0x00000000	virtdisk.h:983	parsed
+enum-member	COMPACT_VIRTUAL_DISK_FLAG	COMPACT_VIRTUAL_DISK_FLAG_NO_ZERO_SCAN	0x00000001	virtdisk.h:984	parsed
+enum-member	COMPACT_VIRTUAL_DISK_FLAG	COMPACT_VIRTUAL_DISK_FLAG_NO_BLOCK_MOVES	0x00000002	virtdisk.h:985	parsed
+enum-member	MERGE_VIRTUAL_DISK_VERSION	MERGE_VIRTUAL_DISK_VERSION_UNSPECIFIED	0	virtdisk.h:1011	parsed
+enum-member	MERGE_VIRTUAL_DISK_VERSION	MERGE_VIRTUAL_DISK_VERSION_1	1	virtdisk.h:1012	parsed
+enum-member	MERGE_VIRTUAL_DISK_VERSION	MERGE_VIRTUAL_DISK_VERSION_2	2	virtdisk.h:1013	parsed
+enum-member	MERGE_VIRTUAL_DISK_FLAG	MERGE_VIRTUAL_DISK_FLAG_NONE	0x00000000	virtdisk.h:1044	parsed
+enum-member	EXPAND_VIRTUAL_DISK_VERSION	EXPAND_VIRTUAL_DISK_VERSION_UNSPECIFIED	0	virtdisk.h:1070	parsed
+enum-member	EXPAND_VIRTUAL_DISK_VERSION	EXPAND_VIRTUAL_DISK_VERSION_1	1	virtdisk.h:1071	parsed
+enum-member	EXPAND_VIRTUAL_DISK_FLAG	EXPAND_VIRTUAL_DISK_FLAG_NONE	0x00000000	virtdisk.h:1094	parsed
+enum-member	EXPAND_VIRTUAL_DISK_FLAG	EXPAND_VIRTUAL_DISK_FLAG_NOTIFY_CHANGE	0x00000001	virtdisk.h:1095	parsed
+enum-member	RESIZE_VIRTUAL_DISK_VERSION	RESIZE_VIRTUAL_DISK_VERSION_UNSPECIFIED	0	virtdisk.h:1120	parsed
+enum-member	RESIZE_VIRTUAL_DISK_VERSION	RESIZE_VIRTUAL_DISK_VERSION_1	1	virtdisk.h:1121	parsed
+enum-member	RESIZE_VIRTUAL_DISK_FLAG	RESIZE_VIRTUAL_DISK_FLAG_NONE	0x0	virtdisk.h:1144	parsed
+enum-member	RESIZE_VIRTUAL_DISK_FLAG	RESIZE_VIRTUAL_DISK_FLAG_ALLOW_UNSAFE_VIRTUAL_SIZE	0x1	virtdisk.h:1149	parsed
+enum-member	RESIZE_VIRTUAL_DISK_FLAG	RESIZE_VIRTUAL_DISK_FLAG_RESIZE_TO_SMALLEST_SAFE_VIRTUAL_SIZE	0x2	virtdisk.h:1154	parsed
+enum-member	MIRROR_VIRTUAL_DISK_VERSION	MIRROR_VIRTUAL_DISK_VERSION_UNSPECIFIED	0	virtdisk.h:1182	parsed
+enum-member	MIRROR_VIRTUAL_DISK_VERSION	MIRROR_VIRTUAL_DISK_VERSION_1	1	virtdisk.h:1183	parsed
+enum-member	MIRROR_VIRTUAL_DISK_FLAG	MIRROR_VIRTUAL_DISK_FLAG_NONE	0x00000000	virtdisk.h:1206	parsed
+enum-member	MIRROR_VIRTUAL_DISK_FLAG	MIRROR_VIRTUAL_DISK_FLAG_EXISTING_FILE	0x00000001	virtdisk.h:1207	parsed
+enum-member	MIRROR_VIRTUAL_DISK_FLAG	MIRROR_VIRTUAL_DISK_FLAG_SKIP_MIRROR_ACTIVATION	0x00000002	virtdisk.h:1208	parsed
+enum-member	MIRROR_VIRTUAL_DISK_FLAG	MIRROR_VIRTUAL_DISK_FLAG_ENABLE_SMB_COMPRESSION	0x00000004	virtdisk.h:1209	parsed
+enum-member	MIRROR_VIRTUAL_DISK_FLAG	MIRROR_VIRTUAL_DISK_FLAG_IS_LIVE_MIGRATION	0x00000008	virtdisk.h:1210	parsed
+enum-member	QUERY_CHANGES_VIRTUAL_DISK_FLAG	QUERY_CHANGES_VIRTUAL_DISK_FLAG_NONE	0x00000000	virtdisk.h:1270	parsed
+enum-member	TAKE_SNAPSHOT_VHDSET_FLAG	TAKE_SNAPSHOT_VHDSET_FLAG_NONE	0x00000000	virtdisk.h:1280	parsed
+enum-member	TAKE_SNAPSHOT_VHDSET_FLAG	TAKE_SNAPSHOT_VHDSET_FLAG_WRITEABLE	0x00000001	virtdisk.h:1281	parsed
+enum-member	TAKE_SNAPSHOT_VHDSET_VERSION	TAKE_SNAPSHOT_VHDSET_VERSION_UNSPECIFIED	0	virtdisk.h:1291	parsed
+enum-member	TAKE_SNAPSHOT_VHDSET_VERSION	TAKE_SNAPSHOT_VHDSET_VERSION_1	1	virtdisk.h:1292	parsed
+enum-member	DELETE_SNAPSHOT_VHDSET_FLAG	DELETE_SNAPSHOT_VHDSET_FLAG_NONE	0x00000000	virtdisk.h:1311	parsed
+enum-member	DELETE_SNAPSHOT_VHDSET_FLAG	DELETE_SNAPSHOT_VHDSET_FLAG_PERSIST_RCT	0x00000001	virtdisk.h:1312	parsed
+enum-member	DELETE_SNAPSHOT_VHDSET_VERSION	DELETE_SNAPSHOT_VHDSET_VERSION_UNSPECIFIED	0	virtdisk.h:1322	parsed
+enum-member	DELETE_SNAPSHOT_VHDSET_VERSION	DELETE_SNAPSHOT_VHDSET_VERSION_1	1	virtdisk.h:1323	parsed
+enum-member	MODIFY_VHDSET_VERSION	MODIFY_VHDSET_UNSPECIFIED	0	virtdisk.h:1342	parsed
+enum-member	MODIFY_VHDSET_VERSION	MODIFY_VHDSET_SNAPSHOT_PATH	1	virtdisk.h:1343	parsed
+enum-member	MODIFY_VHDSET_VERSION	MODIFY_VHDSET_REMOVE_SNAPSHOT	2	virtdisk.h:1344	parsed
+enum-member	MODIFY_VHDSET_VERSION	MODIFY_VHDSET_DEFAULT_SNAPSHOT_PATH	3	virtdisk.h:1345	parsed
+enum-member	MODIFY_VHDSET_FLAG	MODIFY_VHDSET_FLAG_NONE	0x00000000	virtdisk.h:1351	parsed
+enum-member	MODIFY_VHDSET_FLAG	MODIFY_VHDSET_FLAG_WRITEABLE_SNAPSHOT	0x00000001	virtdisk.h:1352	parsed
+enum-member	APPLY_SNAPSHOT_VHDSET_FLAG	APPLY_SNAPSHOT_VHDSET_FLAG_NONE	0x00000000	virtdisk.h:1380	parsed
+enum-member	APPLY_SNAPSHOT_VHDSET_FLAG	APPLY_SNAPSHOT_VHDSET_FLAG_WRITEABLE	0x00000001	virtdisk.h:1381	parsed
+enum-member	APPLY_SNAPSHOT_VHDSET_VERSION	APPLY_SNAPSHOT_VHDSET_VERSION_UNSPECIFIED	0	virtdisk.h:1391	parsed
+enum-member	APPLY_SNAPSHOT_VHDSET_VERSION	APPLY_SNAPSHOT_VHDSET_VERSION_1	1	virtdisk.h:1392	parsed
+enum-member	RAW_SCSI_VIRTUAL_DISK_FLAG	RAW_SCSI_VIRTUAL_DISK_FLAG_NONE	0X00000000	virtdisk.h:1413	parsed
+enum-member	RAW_SCSI_VIRTUAL_DISK_VERSION	RAW_SCSI_VIRTUAL_DISK_VERSION_UNSPECIFIED	0	virtdisk.h:1423	parsed
+enum-member	RAW_SCSI_VIRTUAL_DISK_VERSION	RAW_SCSI_VIRTUAL_DISK_VERSION_1	1	virtdisk.h:1424	parsed
+enum-member	FORK_VIRTUAL_DISK_VERSION	FORK_VIRTUAL_DISK_VERSION_UNSPECIFIED	0	virtdisk.h:1543	parsed
+enum-member	FORK_VIRTUAL_DISK_VERSION	FORK_VIRTUAL_DISK_VERSION_1	1	virtdisk.h:1544	parsed
+enum-member	FORK_VIRTUAL_DISK_FLAG	FORK_VIRTUAL_DISK_FLAG_NONE	0x00000000	virtdisk.h:1567	parsed
+enum-member	FORK_VIRTUAL_DISK_FLAG	FORK_VIRTUAL_DISK_FLAG_EXISTING_FILE	0x00000001	virtdisk.h:1568	parsed
+enum-member	SURFACE_VIRTUAL_DISK_FLAG	SURFACE_VIRTUAL_DISK_FLAG_NONE	0x00000000	virtdisk.h:1632	text-only
+enum-member	SURFACE_VIRTUAL_DISK_FLAG	SURFACE_VIRTUAL_DISK_FLAG_READ_ONLY	0x00000001	virtdisk.h:1633	text-only
+enum-member	SURFACE_VIRTUAL_DISK_FLAG	SURFACE_VIRTUAL_DISK_FLAG_NO_DRIVE_LETTER	0x00000002	virtdisk.h:1634	text-only
+enum-member	SURFACE_VIRTUAL_DISK_FLAG	SURFACE_VIRTUAL_DISK_FLAG_PERMANENT_LIFETIME	0x00000004	virtdisk.h:1635	text-only
+enum-member	SURFACE_VIRTUAL_DISK_FLAG	SURFACE_VIRTUAL_DISK_FLAG_NO_LOCAL_HOST	0x00000008	virtdisk.h:1636	text-only
+enum-member	SURFACE_VIRTUAL_DISK_FLAG	SURFACE_VIRTUAL_DISK_FLAG_NO_SECURITY_DESCRIPTOR	0x00000010	virtdisk.h:1637	text-only
+enum-member	UNSURFACE_VIRTUAL_DISK_FLAG	UNSURFACE_VIRTUAL_DISK_FLAG_NONE	0x00000000	virtdisk.h:1642	text-only
+define	virtdisk.h	VIRT_DISK_API_DEF		virtdisk.h:24	parsed
+define	virtdisk.h	_VIRTUAL_STORAGE_TYPE_DEFINED		virtdisk.h:49	parsed
+define	DEFINE_GUID	VIRTUAL_STORAGE_TYPE_VENDOR_UNKNOWN	0x00000000, 0x0000, 0x0000, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00	virtdisk.h:58	text-only
+define	DEFINE_GUID	VIRTUAL_STORAGE_TYPE_VENDOR_MICROSOFT	0xec984aec, 0xa0f9, 0x47e9, 0x90, 0x1f, 0x71, 0x41, 0x5a, 0x66, 0x34, 0x5b	virtdisk.h:61	text-only
+define	virtdisk.h	VIRTUAL_STORAGE_TYPE_DEVICE_UNKNOWN	0	virtdisk.h:65	parsed
+define	virtdisk.h	VIRTUAL_STORAGE_TYPE_DEVICE_ISO	1	virtdisk.h:66	parsed
+define	virtdisk.h	VIRTUAL_STORAGE_TYPE_DEVICE_VHD	2	virtdisk.h:67	parsed
+define	virtdisk.h	VIRTUAL_STORAGE_TYPE_DEVICE_VHDX	3	virtdisk.h:68	parsed
+define	virtdisk.h	VIRTUAL_STORAGE_TYPE_DEVICE_VHDSET	4	virtdisk.h:69	parsed
+define	virtdisk.h	OPEN_VIRTUAL_DISK_RW_DEPTH_DEFAULT	1	virtdisk.h:74	parsed
+define	virtdisk.h	CREATE_VIRTUAL_DISK_PARAMETERS_DEFAULT_BLOCK_SIZE	0	virtdisk.h:230	parsed
+define	virtdisk.h	CREATE_VIRTUAL_DISK_PARAMETERS_DEFAULT_SECTOR_SIZE	0	virtdisk.h:233	parsed
+define	virtdisk.h	CREATE_VIRTUAL_DISK_FLAG_USE_RCT_SOURCE_LIMIT	CREATE_VIRTUAL_DISK_FLAG_USE_CHANGE_TRACKING_SOURCE_LIMIT	virtdisk.h:390	parsed
+define	virtdisk.h	GET_STORAGE_DEPENDENCY_FLAG_PARENTS	GET_STORAGE_DEPENDENCY_FLAG_HOST_VOLUMES	virtdisk.h:708	parsed
+define	virtdisk.h	VIRTUAL_DISK_MAXIMUM_CHANGE_TRACKING_ID_LENGTH	256	virtdisk.h:816	parsed
+define	virtdisk.h	MERGE_VIRTUAL_DISK_DEFAULT_MERGE_DEPTH	1	virtdisk.h:1020	parsed
+define	virtdisk.h	SurfaceVirtualDisk	AttachVirtualDisk	virtdisk.h:1600	parsed
+define	virtdisk.h	UnsurfaceVirtualDisk	DetachVirtualDisk	virtdisk.h:1601	parsed
+define	virtdisk.h	VIRTUAL_DISK_ACCESS_SURFACE_RO	VIRTUAL_DISK_ACCESS_ATTACH_RO	virtdisk.h:1602	parsed
+define	virtdisk.h	VIRTUAL_DISK_ACCESS_SURFACE_RW	VIRTUAL_DISK_ACCESS_ATTACH_RW	virtdisk.h:1603	parsed
+define	virtdisk.h	VIRTUAL_DISK_ACCESS_UNSURFACE	VIRTUAL_DISK_ACCESS_DETACH	virtdisk.h:1604	parsed
+define	virtdisk.h	SURFACE_VIRTUAL_DISK_VERSION_UNSPECIFIED	ATTACH_VIRTUAL_DISK_VERSION_UNSPECIFIED	virtdisk.h:1605	parsed
+define	virtdisk.h	SURFACE_VIRTUAL_DISK_VERSION_1	ATTACH_VIRTUAL_DISK_VERSION_1	virtdisk.h:1606	parsed
+define	virtdisk.h	SURFACE_VIRTUAL_DISK_VERSION	ATTACH_VIRTUAL_DISK_VERSION	virtdisk.h:1607	parsed
+define	virtdisk.h	_SURFACE_VIRTUAL_DISK_VERSION	_ATTACH_VIRTUAL_DISK_VERSION	virtdisk.h:1608	parsed
+define	virtdisk.h	SURFACE_VIRTUAL_DISK_PARAMETERS	ATTACH_VIRTUAL_DISK_PARAMETERS	virtdisk.h:1609	parsed
+define	virtdisk.h	PSURFACE_VIRTUAL_DISK_PARAMETERS	PATTACH_VIRTUAL_DISK_PARAMETERS	virtdisk.h:1610	parsed
+define	virtdisk.h	_SURFACE_VIRTUAL_DISK_PARAMETERS	_ATTACH_VIRTUAL_DISK_PARAMETERS	virtdisk.h:1611	parsed
+define	virtdisk.h	_SURFACE_VIRTUAL_DISK_FLAG	_ATTACH_VIRTUAL_DISK_FLAG	virtdisk.h:1615	parsed
+define	virtdisk.h	SURFACE_VIRTUAL_DISK_FLAG_NONE	ATTACH_VIRTUAL_DISK_FLAG_NONE	virtdisk.h:1616	parsed
+define	virtdisk.h	SURFACE_VIRTUAL_DISK_FLAG_READ_ONLY	ATTACH_VIRTUAL_DISK_FLAG_READ_ONLY	virtdisk.h:1617	parsed
+define	virtdisk.h	SURFACE_VIRTUAL_DISK_FLAG_NO_DRIVE_LETTER	ATTACH_VIRTUAL_DISK_FLAG_NO_DRIVE_LETTER	virtdisk.h:1618	parsed
+define	virtdisk.h	SURFACE_VIRTUAL_DISK_FLAG_PERMANENT_LIFETIME	ATTACH_VIRTUAL_DISK_FLAG_PERMANENT_LIFETIME	virtdisk.h:1619	parsed
+define	virtdisk.h	SURFACE_VIRTUAL_DISK_FLAG_NO_LOCAL_HOST	ATTACH_VIRTUAL_DISK_FLAG_NO_LOCAL_HOST	virtdisk.h:1620	parsed
+define	virtdisk.h	SURFACE_VIRTUAL_DISK_FLAG_NO_SECURITY_DESCRIPTOR	ATTACH_VIRTUAL_DISK_FLAG_NO_SECURITY_DESCRIPTOR	virtdisk.h:1621	parsed
+define	virtdisk.h	SURFACE_VIRTUAL_DISK_FLAG_BYPASS_DEFAULT_ENCRYPTION_POLICY	ATTACH_VIRTUAL_DISK_FLAG_BYPASS_DEFAULT_ENCRYPTION_POLICY	virtdisk.h:1622	parsed
+define	virtdisk.h	SURFACE_VIRTUAL_DISK_FLAG	ATTACH_VIRTUAL_DISK_FLAG	virtdisk.h:1623	parsed
+define	virtdisk.h	_UNSURFACE_VIRTUAL_DISK_FLAG	_DETACH_VIRTUAL_DISK_FLAG	virtdisk.h:1624	parsed
+define	virtdisk.h	UNSURFACE_VIRTUAL_DISK_FLAG_NONE	DETACH_VIRTUAL_DISK_FLAG_NONE	virtdisk.h:1625	parsed
+define	virtdisk.h	UNSURFACE_VIRTUAL_DISK_FLAG	DETACH_VIRTUAL_DISK_FLAG	virtdisk.h:1626	parsed
+struct-field	VIRTUAL_STORAGE_TYPE	DeviceId	ULONG	virtdisk.h:52	parsed
+struct-field	VIRTUAL_STORAGE_TYPE	VendorId	GUID	virtdisk.h:53	parsed
+struct-field	OPEN_VIRTUAL_DISK_PARAMETERS	Version	OPEN_VIRTUAL_DISK_VERSION	virtdisk.h:91	parsed
+struct-field	OPEN_VIRTUAL_DISK_PARAMETERS.(union).Version1	RWDepth	ULONG	virtdisk.h:97	parsed
+struct-field	OPEN_VIRTUAL_DISK_PARAMETERS.(union)	Version1	struct {...}	virtdisk.h:98	parsed
+struct-field	OPEN_VIRTUAL_DISK_PARAMETERS.(union).Version2	GetInfoOnly	BOOL	virtdisk.h:101	parsed
+struct-field	OPEN_VIRTUAL_DISK_PARAMETERS.(union).Version2	ReadOnly	BOOL	virtdisk.h:102	parsed
+struct-field	OPEN_VIRTUAL_DISK_PARAMETERS.(union).Version2	ResiliencyGuid	GUID	virtdisk.h:103	parsed
+struct-field	OPEN_VIRTUAL_DISK_PARAMETERS.(union)	Version2	struct {...}	virtdisk.h:104	parsed
+struct-field	OPEN_VIRTUAL_DISK_PARAMETERS.(union).Version3	GetInfoOnly	BOOL	virtdisk.h:107	parsed
+struct-field	OPEN_VIRTUAL_DISK_PARAMETERS.(union).Version3	ReadOnly	BOOL	virtdisk.h:108	parsed
+struct-field	OPEN_VIRTUAL_DISK_PARAMETERS.(union).Version3	ResiliencyGuid	GUID	virtdisk.h:109	parsed
+struct-field	OPEN_VIRTUAL_DISK_PARAMETERS.(union).Version3	SnapshotId	GUID	virtdisk.h:110	parsed
+struct-field	OPEN_VIRTUAL_DISK_PARAMETERS.(union)	Version3	struct {...}	virtdisk.h:111	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS	Version	CREATE_VIRTUAL_DISK_VERSION	virtdisk.h:248	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version1	UniqueId	GUID	virtdisk.h:254	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version1	MaximumSize	ULONGLONG	virtdisk.h:255	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version1	BlockSizeInBytes	ULONG	virtdisk.h:256	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version1	SectorSizeInBytes	ULONG	virtdisk.h:257	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version1	ParentPath	PCWSTR	virtdisk.h:258	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version1	SourcePath	PCWSTR	virtdisk.h:259	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union)	Version1	struct {...}	virtdisk.h:260	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version2	UniqueId	GUID	virtdisk.h:264	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version2	MaximumSize	ULONGLONG	virtdisk.h:265	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version2	BlockSizeInBytes	ULONG	virtdisk.h:266	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version2	SectorSizeInBytes	ULONG	virtdisk.h:267	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version2	PhysicalSectorSizeInBytes	ULONG	virtdisk.h:268	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version2	ParentPath	PCWSTR	virtdisk.h:269	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version2	SourcePath	PCWSTR	virtdisk.h:270	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version2	OpenFlags	OPEN_VIRTUAL_DISK_FLAG	virtdisk.h:271	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version2	ParentVirtualStorageType	VIRTUAL_STORAGE_TYPE	virtdisk.h:272	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version2	SourceVirtualStorageType	VIRTUAL_STORAGE_TYPE	virtdisk.h:273	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version2	ResiliencyGuid	GUID	virtdisk.h:274	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union)	Version2	struct {...}	virtdisk.h:275	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version3	UniqueId	GUID	virtdisk.h:279	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version3	MaximumSize	ULONGLONG	virtdisk.h:280	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version3	BlockSizeInBytes	ULONG	virtdisk.h:281	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version3	SectorSizeInBytes	ULONG	virtdisk.h:282	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version3	PhysicalSectorSizeInBytes	ULONG	virtdisk.h:283	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version3	ParentPath	PCWSTR	virtdisk.h:284	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version3	SourcePath	PCWSTR	virtdisk.h:285	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version3	OpenFlags	OPEN_VIRTUAL_DISK_FLAG	virtdisk.h:286	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version3	ParentVirtualStorageType	VIRTUAL_STORAGE_TYPE	virtdisk.h:287	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version3	SourceVirtualStorageType	VIRTUAL_STORAGE_TYPE	virtdisk.h:288	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version3	ResiliencyGuid	GUID	virtdisk.h:289	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version3	SourceLimitPath	PCWSTR	virtdisk.h:290	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version3	BackingStorageType	VIRTUAL_STORAGE_TYPE	virtdisk.h:291	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union)	Version3	struct {...}	virtdisk.h:292	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version4	UniqueId	GUID	virtdisk.h:296	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version4	MaximumSize	ULONGLONG	virtdisk.h:297	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version4	BlockSizeInBytes	ULONG	virtdisk.h:298	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version4	SectorSizeInBytes	ULONG	virtdisk.h:299	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version4	PhysicalSectorSizeInBytes	ULONG	virtdisk.h:300	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version4	ParentPath	PCWSTR	virtdisk.h:301	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version4	SourcePath	PCWSTR	virtdisk.h:302	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version4	OpenFlags	OPEN_VIRTUAL_DISK_FLAG	virtdisk.h:303	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version4	ParentVirtualStorageType	VIRTUAL_STORAGE_TYPE	virtdisk.h:304	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version4	SourceVirtualStorageType	VIRTUAL_STORAGE_TYPE	virtdisk.h:305	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version4	ResiliencyGuid	GUID	virtdisk.h:306	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version4	SourceLimitPath	PCWSTR	virtdisk.h:307	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version4	BackingStorageType	VIRTUAL_STORAGE_TYPE	virtdisk.h:308	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version4	PmemAddressAbstractionType	GUID	virtdisk.h:309	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union).Version4	DataAlignment	ULONGLONG	virtdisk.h:310	parsed
+struct-field	CREATE_VIRTUAL_DISK_PARAMETERS.(union)	Version4	struct {...}	virtdisk.h:311	parsed
+struct-field	ATTACH_VIRTUAL_DISK_PARAMETERS	Version	ATTACH_VIRTUAL_DISK_VERSION	virtdisk.h:429	parsed
+struct-field	ATTACH_VIRTUAL_DISK_PARAMETERS.(union).Version1	Reserved	ULONG	virtdisk.h:435	parsed
+struct-field	ATTACH_VIRTUAL_DISK_PARAMETERS.(union)	Version1	struct {...}	virtdisk.h:436	parsed
+struct-field	ATTACH_VIRTUAL_DISK_PARAMETERS.(union).Version2	RestrictedOffset	ULONGLONG	virtdisk.h:440	parsed
+struct-field	ATTACH_VIRTUAL_DISK_PARAMETERS.(union).Version2	RestrictedLength	ULONGLONG	virtdisk.h:441	parsed
+struct-field	ATTACH_VIRTUAL_DISK_PARAMETERS.(union)	Version2	struct {...}	virtdisk.h:442	parsed
+struct-field	STORAGE_DEPENDENCY_INFO_TYPE_1	DependencyTypeFlags	DEPENDENT_DISK_FLAG	virtdisk.h:659	parsed
+struct-field	STORAGE_DEPENDENCY_INFO_TYPE_1	ProviderSpecificFlags	ULONG	virtdisk.h:660	parsed
+struct-field	STORAGE_DEPENDENCY_INFO_TYPE_1	VirtualStorageType	VIRTUAL_STORAGE_TYPE	virtdisk.h:661	parsed
+struct-field	STORAGE_DEPENDENCY_INFO_TYPE_2	DependencyTypeFlags	DEPENDENT_DISK_FLAG	virtdisk.h:668	parsed
+struct-field	STORAGE_DEPENDENCY_INFO_TYPE_2	ProviderSpecificFlags	ULONG	virtdisk.h:669	parsed
+struct-field	STORAGE_DEPENDENCY_INFO_TYPE_2	VirtualStorageType	VIRTUAL_STORAGE_TYPE	virtdisk.h:670	parsed
+struct-field	STORAGE_DEPENDENCY_INFO_TYPE_2	AncestorLevel	ULONG	virtdisk.h:671	parsed
+struct-field	STORAGE_DEPENDENCY_INFO_TYPE_2	DependencyDeviceName	PWSTR	virtdisk.h:672	parsed
+struct-field	STORAGE_DEPENDENCY_INFO_TYPE_2	HostVolumeName	PWSTR	virtdisk.h:673	parsed
+struct-field	STORAGE_DEPENDENCY_INFO_TYPE_2	DependentVolumeName	PWSTR	virtdisk.h:674	parsed
+struct-field	STORAGE_DEPENDENCY_INFO_TYPE_2	DependentVolumeRelativePath	PWSTR	virtdisk.h:675	parsed
+struct-field	STORAGE_DEPENDENCY_INFO	Version	STORAGE_DEPENDENCY_INFO_VERSION	virtdisk.h:682	parsed
+struct-field	STORAGE_DEPENDENCY_INFO	NumberEntries	ULONG	virtdisk.h:683	parsed
+struct-field	STORAGE_DEPENDENCY_INFO.(union)	Version1Entries	STORAGE_DEPENDENCY_INFO_TYPE_1[]	virtdisk.h:686	parsed
+struct-field	STORAGE_DEPENDENCY_INFO.(union)	Version2Entries	STORAGE_DEPENDENCY_INFO_TYPE_2[]	virtdisk.h:687	parsed
+struct-field	GET_VIRTUAL_DISK_INFO	Version	GET_VIRTUAL_DISK_INFO_VERSION	virtdisk.h:758	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union).Size	VirtualSize	ULONGLONG	virtdisk.h:764	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union).Size	PhysicalSize	ULONGLONG	virtdisk.h:765	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union).Size	BlockSize	ULONG	virtdisk.h:766	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union).Size	SectorSize	ULONG	virtdisk.h:767	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union)	Size	struct {...}	virtdisk.h:768	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union)	Identifier	GUID	virtdisk.h:770	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union).ParentLocation	ParentResolved	BOOL	virtdisk.h:774	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union).ParentLocation	ParentLocationBuffer	WCHAR[1]	virtdisk.h:775	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union)	ParentLocation	struct {...}	virtdisk.h:776	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union)	ParentIdentifier	GUID	virtdisk.h:778	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union)	ParentTimestamp	ULONG	virtdisk.h:780	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union)	VirtualStorageType	VIRTUAL_STORAGE_TYPE	virtdisk.h:782	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union)	ProviderSubtype	ULONG	virtdisk.h:784	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union)	Is4kAligned	BOOL	virtdisk.h:786	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union)	IsLoaded	BOOL	virtdisk.h:788	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union).PhysicalDisk	LogicalSectorSize	ULONG	virtdisk.h:792	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union).PhysicalDisk	PhysicalSectorSize	ULONG	virtdisk.h:793	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union).PhysicalDisk	IsRemote	BOOL	virtdisk.h:794	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union)	PhysicalDisk	struct {...}	virtdisk.h:795	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union)	VhdPhysicalSectorSize	ULONG	virtdisk.h:797	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union)	SmallestSafeVirtualSize	ULONGLONG	virtdisk.h:799	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union)	FragmentationPercentage	ULONG	virtdisk.h:802	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union)	VirtualDiskId	GUID	virtdisk.h:805	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union).ChangeTrackingState	Enabled	BOOL	virtdisk.h:809	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union).ChangeTrackingState	NewerChanges	BOOL	virtdisk.h:810	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union).ChangeTrackingState	MostRecentId	WCHAR[1]	virtdisk.h:811	parsed
+struct-field	GET_VIRTUAL_DISK_INFO.(union)	ChangeTrackingState	struct {...}	virtdisk.h:812	parsed
+struct-field	SET_VIRTUAL_DISK_INFO	Version	SET_VIRTUAL_DISK_INFO_VERSION	virtdisk.h:852	parsed
+struct-field	SET_VIRTUAL_DISK_INFO.(union)	ParentFilePath	PCWSTR	virtdisk.h:856	parsed
+struct-field	SET_VIRTUAL_DISK_INFO.(union)	UniqueIdentifier	GUID	virtdisk.h:858	parsed
+struct-field	SET_VIRTUAL_DISK_INFO.(union).ParentPathWithDepthInfo	ChildDepth	ULONG	virtdisk.h:862	parsed
+struct-field	SET_VIRTUAL_DISK_INFO.(union).ParentPathWithDepthInfo	ParentFilePath	PCWSTR	virtdisk.h:863	parsed
+struct-field	SET_VIRTUAL_DISK_INFO.(union)	ParentPathWithDepthInfo	struct {...}	virtdisk.h:864	parsed
+struct-field	SET_VIRTUAL_DISK_INFO.(union)	VhdPhysicalSectorSize	ULONG	virtdisk.h:866	parsed
+struct-field	SET_VIRTUAL_DISK_INFO.(union)	VirtualDiskId	GUID	virtdisk.h:869	parsed
+struct-field	SET_VIRTUAL_DISK_INFO.(union)	ChangeTrackingEnabled	BOOL	virtdisk.h:871	parsed
+struct-field	SET_VIRTUAL_DISK_INFO.(union).ParentLocator	LinkageId	GUID	virtdisk.h:875	parsed
+struct-field	SET_VIRTUAL_DISK_INFO.(union).ParentLocator	ParentFilePath	PCWSTR	virtdisk.h:876	parsed
+struct-field	SET_VIRTUAL_DISK_INFO.(union)	ParentLocator	struct {...}	virtdisk.h:877	parsed
+struct-field	VIRTUAL_DISK_PROGRESS	OperationStatus	DWORD	virtdisk.h:937	parsed
+struct-field	VIRTUAL_DISK_PROGRESS	CurrentValue	ULONGLONG	virtdisk.h:938	parsed
+struct-field	VIRTUAL_DISK_PROGRESS	CompletionValue	ULONGLONG	virtdisk.h:939	parsed
+struct-field	COMPACT_VIRTUAL_DISK_PARAMETERS	Version	COMPACT_VIRTUAL_DISK_VERSION	virtdisk.h:968	parsed
+struct-field	COMPACT_VIRTUAL_DISK_PARAMETERS.(union).Version1	Reserved	ULONG	virtdisk.h:974	parsed
+struct-field	COMPACT_VIRTUAL_DISK_PARAMETERS.(union)	Version1	struct {...}	virtdisk.h:975	parsed
+struct-field	MERGE_VIRTUAL_DISK_PARAMETERS	Version	MERGE_VIRTUAL_DISK_VERSION	virtdisk.h:1024	parsed
+struct-field	MERGE_VIRTUAL_DISK_PARAMETERS.(union).Version1	MergeDepth	ULONG	virtdisk.h:1030	parsed
+struct-field	MERGE_VIRTUAL_DISK_PARAMETERS.(union)	Version1	struct {...}	virtdisk.h:1031	parsed
+struct-field	MERGE_VIRTUAL_DISK_PARAMETERS.(union).Version2	MergeSourceDepth	ULONG	virtdisk.h:1034	parsed
+struct-field	MERGE_VIRTUAL_DISK_PARAMETERS.(union).Version2	MergeTargetDepth	ULONG	virtdisk.h:1035	parsed
+struct-field	MERGE_VIRTUAL_DISK_PARAMETERS.(union)	Version2	struct {...}	virtdisk.h:1036	parsed
+struct-field	EXPAND_VIRTUAL_DISK_PARAMETERS	Version	EXPAND_VIRTUAL_DISK_VERSION	virtdisk.h:1079	parsed
+struct-field	EXPAND_VIRTUAL_DISK_PARAMETERS.(union).Version1	NewSize	ULONGLONG	virtdisk.h:1085	parsed
+struct-field	EXPAND_VIRTUAL_DISK_PARAMETERS.(union)	Version1	struct {...}	virtdisk.h:1086	parsed
+struct-field	RESIZE_VIRTUAL_DISK_PARAMETERS	Version	RESIZE_VIRTUAL_DISK_VERSION	virtdisk.h:1129	parsed
+struct-field	RESIZE_VIRTUAL_DISK_PARAMETERS.(union).Version1	NewSize	ULONGLONG	virtdisk.h:1135	parsed
+struct-field	RESIZE_VIRTUAL_DISK_PARAMETERS.(union)	Version1	struct {...}	virtdisk.h:1136	parsed
+struct-field	MIRROR_VIRTUAL_DISK_PARAMETERS	Version	MIRROR_VIRTUAL_DISK_VERSION	virtdisk.h:1191	parsed
+struct-field	MIRROR_VIRTUAL_DISK_PARAMETERS.(union).Version1	MirrorVirtualDiskPath	PCWSTR	virtdisk.h:1197	parsed
+struct-field	MIRROR_VIRTUAL_DISK_PARAMETERS.(union)	Version1	struct {...}	virtdisk.h:1198	parsed
+struct-field	QUERY_CHANGES_VIRTUAL_DISK_RANGE	ByteOffset	ULONG64	virtdisk.h:1262	parsed
+struct-field	QUERY_CHANGES_VIRTUAL_DISK_RANGE	ByteLength	ULONG64	virtdisk.h:1263	parsed
+struct-field	QUERY_CHANGES_VIRTUAL_DISK_RANGE	Reserved	ULONG64	virtdisk.h:1264	parsed
+struct-field	TAKE_SNAPSHOT_VHDSET_PARAMETERS	Version	TAKE_SNAPSHOT_VHDSET_VERSION	virtdisk.h:1298	parsed
+struct-field	TAKE_SNAPSHOT_VHDSET_PARAMETERS.(union).Version1	SnapshotId	GUID	virtdisk.h:1304	parsed
+struct-field	TAKE_SNAPSHOT_VHDSET_PARAMETERS.(union)	Version1	struct {...}	virtdisk.h:1305	parsed
+struct-field	DELETE_SNAPSHOT_VHDSET_PARAMETERS	Version	DELETE_SNAPSHOT_VHDSET_VERSION	virtdisk.h:1329	parsed
+struct-field	DELETE_SNAPSHOT_VHDSET_PARAMETERS.(union).Version1	SnapshotId	GUID	virtdisk.h:1335	parsed
+struct-field	DELETE_SNAPSHOT_VHDSET_PARAMETERS.(union)	Version1	struct {...}	virtdisk.h:1336	parsed
+struct-field	MODIFY_VHDSET_PARAMETERS	Version	MODIFY_VHDSET_VERSION	virtdisk.h:1362	parsed
+struct-field	MODIFY_VHDSET_PARAMETERS.(union).SnapshotPath	SnapshotId	GUID	virtdisk.h:1368	parsed
+struct-field	MODIFY_VHDSET_PARAMETERS.(union).SnapshotPath	SnapshotFilePath	PCWSTR	virtdisk.h:1369	parsed
+struct-field	MODIFY_VHDSET_PARAMETERS.(union)	SnapshotPath	struct {...}	virtdisk.h:1370	parsed
+struct-field	MODIFY_VHDSET_PARAMETERS.(union)	SnapshotId	GUID	virtdisk.h:1372	parsed
+struct-field	MODIFY_VHDSET_PARAMETERS.(union)	DefaultFilePath	PCWSTR	virtdisk.h:1374	parsed
+struct-field	APPLY_SNAPSHOT_VHDSET_PARAMETERS	Version	APPLY_SNAPSHOT_VHDSET_VERSION	virtdisk.h:1398	parsed
+struct-field	APPLY_SNAPSHOT_VHDSET_PARAMETERS.(union).Version1	SnapshotId	GUID	virtdisk.h:1404	parsed
+struct-field	APPLY_SNAPSHOT_VHDSET_PARAMETERS.(union).Version1	LeafSnapshotId	GUID	virtdisk.h:1405	parsed
+struct-field	APPLY_SNAPSHOT_VHDSET_PARAMETERS.(union)	Version1	struct {...}	virtdisk.h:1406	parsed
+struct-field	RAW_SCSI_VIRTUAL_DISK_PARAMETERS	Version	RAW_SCSI_VIRTUAL_DISK_VERSION	virtdisk.h:1430	parsed
+struct-field	RAW_SCSI_VIRTUAL_DISK_PARAMETERS.(union).Version1	RSVDHandle	BOOL	virtdisk.h:1436	parsed
+struct-field	RAW_SCSI_VIRTUAL_DISK_PARAMETERS.(union).Version1	DataIn	UCHAR	virtdisk.h:1437	parsed
+struct-field	RAW_SCSI_VIRTUAL_DISK_PARAMETERS.(union).Version1	CdbLength	UCHAR	virtdisk.h:1439	parsed
+struct-field	RAW_SCSI_VIRTUAL_DISK_PARAMETERS.(union).Version1	SenseInfoLength	UCHAR	virtdisk.h:1440	parsed
+struct-field	RAW_SCSI_VIRTUAL_DISK_PARAMETERS.(union).Version1	SrbFlags	ULONG	virtdisk.h:1441	parsed
+struct-field	RAW_SCSI_VIRTUAL_DISK_PARAMETERS.(union).Version1	DataTransferLength	ULONG	virtdisk.h:1442	parsed
+struct-field	RAW_SCSI_VIRTUAL_DISK_PARAMETERS.(union).Version1	DataBuffer	PVOID	virtdisk.h:1445	parsed
+struct-field	RAW_SCSI_VIRTUAL_DISK_PARAMETERS.(union).Version1	SenseInfo	UCHAR *	virtdisk.h:1448	parsed
+struct-field	RAW_SCSI_VIRTUAL_DISK_PARAMETERS.(union).Version1	Cdb	UCHAR *	virtdisk.h:1451	parsed
+struct-field	RAW_SCSI_VIRTUAL_DISK_PARAMETERS.(union)	Version1	struct {...}	virtdisk.h:1452	parsed
+struct-field	RAW_SCSI_VIRTUAL_DISK_RESPONSE	Version	RAW_SCSI_VIRTUAL_DISK_VERSION	virtdisk.h:1460	parsed
+struct-field	RAW_SCSI_VIRTUAL_DISK_RESPONSE.(union).Version1	ScsiStatus	UCHAR	virtdisk.h:1466	parsed
+struct-field	RAW_SCSI_VIRTUAL_DISK_RESPONSE.(union).Version1	SenseInfoLength	UCHAR	virtdisk.h:1467	parsed
+struct-field	RAW_SCSI_VIRTUAL_DISK_RESPONSE.(union).Version1	DataTransferLength	ULONG	virtdisk.h:1468	parsed
+struct-field	RAW_SCSI_VIRTUAL_DISK_RESPONSE.(union)	Version1	struct {...}	virtdisk.h:1469	parsed
+struct-field	FORK_VIRTUAL_DISK_PARAMETERS	Version	FORK_VIRTUAL_DISK_VERSION	virtdisk.h:1551	parsed
+struct-field	FORK_VIRTUAL_DISK_PARAMETERS.(union).Version1	ForkedVirtualDiskPath	PCWSTR	virtdisk.h:1557	parsed
+struct-field	FORK_VIRTUAL_DISK_PARAMETERS.(union)	Version1	struct {...}	virtdisk.h:1559	parsed
+function	virtdisk.h	OpenVirtualDisk	DWORD(PVIRTUAL_STORAGE_TYPE VirtualStorageType, PCWSTR Path, VIRTUAL_DISK_ACCESS_MASK VirtualDiskAccessMask, OPEN_VIRTUAL_DISK_FLAG Flags, POPEN_VIRTUAL_DISK_PARAMETERS Parameters, PHANDLE Handle)	virtdisk.h:210	parsed
+function	virtdisk.h	CreateVirtualDisk	DWORD(PVIRTUAL_STORAGE_TYPE VirtualStorageType, PCWSTR Path, VIRTUAL_DISK_ACCESS_MASK VirtualDiskAccessMask, PSECURITY_DESCRIPTOR SecurityDescriptor, CREATE_VIRTUAL_DISK_FLAG Flags, ULONG ProviderSpecificFlags, PCREATE_VIRTUAL_DISK_PARAMETERS Parameters, LPOVERLAPPED Overlapped, PHANDLE Handle)	virtdisk.h:399	parsed
+function	virtdisk.h	AttachVirtualDisk	DWORD(HANDLE VirtualDiskHandle, PSECURITY_DESCRIPTOR SecurityDescriptor, ATTACH_VIRTUAL_DISK_FLAG Flags, ULONG ProviderSpecificFlags, PATTACH_VIRTUAL_DISK_PARAMETERS Parameters, LPOVERLAPPED Overlapped)	virtdisk.h:501	parsed
+function	virtdisk.h	DetachVirtualDisk	DWORD(HANDLE VirtualDiskHandle, DETACH_VIRTUAL_DISK_FLAG Flags, ULONG ProviderSpecificFlags)	virtdisk.h:533	parsed
+function	virtdisk.h	GetVirtualDiskPhysicalPath	DWORD(HANDLE VirtualDiskHandle, PULONG DiskPathSizeInBytes, PWSTR DiskPath)	virtdisk.h:547	parsed
+function	virtdisk.h	GetAllAttachedVirtualDiskPhysicalPaths	DWORD(PULONG PathsBufferSizeInBytes, PWSTR PathsBuffer)	virtdisk.h:559	parsed
+function	virtdisk.h	GetStorageDependencyInformation	DWORD(HANDLE ObjectHandle, GET_STORAGE_DEPENDENCY_FLAG Flags, ULONG StorageDependencyInfoSize, PSTORAGE_DEPENDENCY_INFO StorageDependencyInfo, PULONG SizeUsed)	virtdisk.h:718	parsed
+function	virtdisk.h	GetVirtualDiskInformation	DWORD(HANDLE VirtualDiskHandle, PULONG VirtualDiskInfoSize, PGET_VIRTUAL_DISK_INFO VirtualDiskInfo, PULONG SizeUsed)	virtdisk.h:821	parsed
+function	virtdisk.h	SetVirtualDiskInformation	DWORD(HANDLE VirtualDiskHandle, PSET_VIRTUAL_DISK_INFO VirtualDiskInfo)	virtdisk.h:884	parsed
+function	virtdisk.h	EnumerateVirtualDiskMetadata	DWORD(HANDLE VirtualDiskHandle, PULONG NumberOfItems, GUID * Items)	virtdisk.h:894	parsed
+function	virtdisk.h	GetVirtualDiskMetadata	DWORD(HANDLE VirtualDiskHandle, const GUID * Item, PULONG MetaDataSize, PVOID MetaData)	virtdisk.h:903	parsed
+function	virtdisk.h	SetVirtualDiskMetadata	DWORD(HANDLE VirtualDiskHandle, const GUID * Item, ULONG MetaDataSize, const void * MetaData)	virtdisk.h:913	parsed
+function	virtdisk.h	DeleteVirtualDiskMetadata	DWORD(HANDLE VirtualDiskHandle, const GUID * Item)	virtdisk.h:923	parsed
+function	virtdisk.h	GetVirtualDiskOperationProgress	DWORD(HANDLE VirtualDiskHandle, LPOVERLAPPED Overlapped, PVIRTUAL_DISK_PROGRESS Progress)	virtdisk.h:944	parsed
+function	virtdisk.h	CompactVirtualDisk	DWORD(HANDLE VirtualDiskHandle, COMPACT_VIRTUAL_DISK_FLAG Flags, PCOMPACT_VIRTUAL_DISK_PARAMETERS Parameters, LPOVERLAPPED Overlapped)	virtdisk.h:995	parsed
+function	virtdisk.h	MergeVirtualDisk	DWORD(HANDLE VirtualDiskHandle, MERGE_VIRTUAL_DISK_FLAG Flags, PMERGE_VIRTUAL_DISK_PARAMETERS Parameters, LPOVERLAPPED Overlapped)	virtdisk.h:1054	parsed
+function	virtdisk.h	ExpandVirtualDisk	DWORD(HANDLE VirtualDiskHandle, EXPAND_VIRTUAL_DISK_FLAG Flags, PEXPAND_VIRTUAL_DISK_PARAMETERS Parameters, LPOVERLAPPED Overlapped)	virtdisk.h:1105	parsed
+function	virtdisk.h	ResizeVirtualDisk	DWORD(HANDLE VirtualDiskHandle, RESIZE_VIRTUAL_DISK_FLAG Flags, PRESIZE_VIRTUAL_DISK_PARAMETERS Parameters, LPOVERLAPPED Overlapped)	virtdisk.h:1166	parsed
+function	virtdisk.h	MirrorVirtualDisk	DWORD(HANDLE VirtualDiskHandle, MIRROR_VIRTUAL_DISK_FLAG Flags, PMIRROR_VIRTUAL_DISK_PARAMETERS Parameters, LPOVERLAPPED Overlapped)	virtdisk.h:1222	parsed
+function	virtdisk.h	BreakMirrorVirtualDisk	DWORD(HANDLE VirtualDiskHandle)	virtdisk.h:1240	parsed
+function	virtdisk.h	AddVirtualDiskParent	DWORD(HANDLE VirtualDiskHandle, PCWSTR ParentPath)	virtdisk.h:1254	parsed
+function	virtdisk.h	QueryChangesVirtualDisk	DWORD(HANDLE VirtualDiskHandle, PCWSTR ChangeTrackingId, ULONG64 ByteOffset, ULONG64 ByteLength, QUERY_CHANGES_VIRTUAL_DISK_FLAG Flags, PQUERY_CHANGES_VIRTUAL_DISK_RANGE Ranges, PULONG RangeCount, PULONG64 ProcessedLength)	virtdisk.h:1479	parsed
+function	virtdisk.h	TakeSnapshotVhdSet	DWORD(HANDLE VirtualDiskHandle, const PTAKE_SNAPSHOT_VHDSET_PARAMETERS Parameters, TAKE_SNAPSHOT_VHDSET_FLAG Flags)	virtdisk.h:1492	parsed
+function	virtdisk.h	DeleteSnapshotVhdSet	DWORD(HANDLE VirtualDiskHandle, const PDELETE_SNAPSHOT_VHDSET_PARAMETERS Parameters, DELETE_SNAPSHOT_VHDSET_FLAG Flags)	virtdisk.h:1500	parsed
+function	virtdisk.h	ModifyVhdSet	DWORD(HANDLE VirtualDiskHandle, const PMODIFY_VHDSET_PARAMETERS Parameters, MODIFY_VHDSET_FLAG Flags)	virtdisk.h:1508	parsed
+function	virtdisk.h	ApplySnapshotVhdSet	DWORD(HANDLE VirtualDiskHandle, const PAPPLY_SNAPSHOT_VHDSET_PARAMETERS Parameters, APPLY_SNAPSHOT_VHDSET_FLAG Flags)	virtdisk.h:1516	parsed
+function	virtdisk.h	RawSCSIVirtualDisk	DWORD(HANDLE VirtualDiskHandle, const PRAW_SCSI_VIRTUAL_DISK_PARAMETERS Parameters, RAW_SCSI_VIRTUAL_DISK_FLAG Flags, PRAW_SCSI_VIRTUAL_DISK_RESPONSE Response)	virtdisk.h:1524	parsed
+function	virtdisk.h	ForkVirtualDisk	DWORD(HANDLE VirtualDiskHandle, FORK_VIRTUAL_DISK_FLAG Flags, const FORK_VIRTUAL_DISK_PARAMETERS * Parameters, LPOVERLAPPED Overlapped)	virtdisk.h:1578	parsed
+function	virtdisk.h	CompleteForkVirtualDisk	DWORD(HANDLE VirtualDiskHandle)	virtdisk.h:1587	parsed

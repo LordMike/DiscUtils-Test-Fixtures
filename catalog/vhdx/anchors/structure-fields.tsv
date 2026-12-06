@@ -1,0 +1,89 @@
+structure	field	offset	unit	size	type	section	ref	how
+Header section	File Type Identifier	0	byte	65536	structure slot	2.2.1	ms-vhdx.txt:156	parsed
+Header section	Header 1	65536	byte	65536	structure slot	2.2.2	ms-vhdx.txt:169	parsed
+Header section	Header 2	131072	byte	65536	structure slot	2.2.2	ms-vhdx.txt:169	parsed
+Header section	Region Table 1	196608	byte	65536	structure slot	2.2.3	ms-vhdx.txt:216	parsed
+Header section	Region Table 2	262144	byte	65536	structure slot	2.2.3	ms-vhdx.txt:216	parsed
+File Type Identifier	Signature	0	byte	8	signature (UTF-8 string)	2.2.1	ms-vhdx.txt:163	computed
+File Type Identifier	Creator	8	byte	512	UTF-16 string	2.2.1	ms-vhdx.txt:164	computed
+Header	Signature	0	byte	4	signature (UTF-8 string)	2.2.2	ms-vhdx.txt:193	computed
+Header	Checksum	4	byte	4	CRC-32C (uint32)	2.2.2	ms-vhdx.txt:194	computed
+Header	SequenceNumber	8	byte	8	uint64	2.2.2	ms-vhdx.txt:195	computed
+Header	FileWriteGuid	16	byte	16	GUID	2.2.2	ms-vhdx.txt:196	computed
+Header	DataWriteGuid	32	byte	16	GUID	2.2.2	ms-vhdx.txt:197	computed
+Header	LogGuid	48	byte	16	GUID	2.2.2	ms-vhdx.txt:198	computed
+Header	LogVersion	64	byte	2	uint16	2.2.2	ms-vhdx.txt:199	computed
+Header	Version	66	byte	2	uint16	2.2.2	ms-vhdx.txt:200	computed
+Header	LogLength	68	byte	4	uint32	2.2.2	ms-vhdx.txt:201	computed
+Header	LogOffset	72	byte	8	uint64	2.2.2	ms-vhdx.txt:202	computed
+Header	Reserved	80	byte	4016	reserved	2.2.2	ms-vhdx.txt:203	computed
+Region Table Header	Signature	0	byte	4	signature (UTF-8 string)	2.2.3.1	ms-vhdx.txt:224	computed
+Region Table Header	Checksum	4	byte	4	CRC-32C (uint32)	2.2.3.1	ms-vhdx.txt:225	computed
+Region Table Header	EntryCount	8	byte	4	uint32	2.2.3.1	ms-vhdx.txt:226	computed
+Region Table Header	Reserved	12	byte	4	reserved	2.2.3.1	ms-vhdx.txt:227	computed
+Region Table Entry	Guid	0	byte	16	GUID	2.2.3.2	ms-vhdx.txt:239	computed
+Region Table Entry	FileOffset	16	byte	8	uint64	2.2.3.2	ms-vhdx.txt:240	computed
+Region Table Entry	Length	24	byte	4	uint32	2.2.3.2	ms-vhdx.txt:241	computed
+Region Table Entry	Required	28	byte	4	uint32	2.2.3.2	ms-vhdx.txt:242	computed
+Log Entry Header	Signature	0	byte	4	signature (UTF-8 string)	2.3.1.1	ms-vhdx.txt:288	computed
+Log Entry Header	Checksum	4	byte	4	CRC-32C (uint32)	2.3.1.1	ms-vhdx.txt:289	computed
+Log Entry Header	EntryLength	8	byte	4	uint32	2.3.1.1	ms-vhdx.txt:290	computed
+Log Entry Header	Tail	12	byte	4	uint32	2.3.1.1	ms-vhdx.txt:291	computed
+Log Entry Header	SequenceNumber	16	byte	8	uint64	2.3.1.1	ms-vhdx.txt:292	computed
+Log Entry Header	DescriptorCount	24	byte	4	uint32	2.3.1.1	ms-vhdx.txt:293	computed
+Log Entry Header	Reserved	28	byte	4	reserved	2.3.1.1	ms-vhdx.txt:294	computed
+Log Entry Header	LogGuid	32	byte	16	bytes	2.3.1.1	ms-vhdx.txt:295	computed
+Log Entry Header	FlushedFileOffset	48	byte	8	uint64	2.3.1.1	ms-vhdx.txt:296	computed
+Log Entry Header	LastFileOffset	56	byte	8	uint64	2.3.1.1	ms-vhdx.txt:297	computed
+Log descriptor sector (first)	Header	0	byte	64	Log Entry Header	2.3.1	ms-vhdx.txt:263	computed
+Log descriptor sector (first)	Descriptors (up to 126)	64	byte	4032	32-byte descriptors	2.3.1	ms-vhdx.txt:263	computed
+Log descriptor sector (subsequent)	Descriptors (up to 128)	0	byte	4096	32-byte descriptors	2.3.1	ms-vhdx.txt:263	computed
+Log Zero Descriptor	ZeroSignature	0	byte	4	signature (ASCII string)	2.3.1.2	ms-vhdx.txt:309	computed
+Log Zero Descriptor	Reserved	4	byte	4	reserved	2.3.1.2	ms-vhdx.txt:310	computed
+Log Zero Descriptor	ZeroLength	8	byte	8	uint64	2.3.1.2	ms-vhdx.txt:311	computed
+Log Zero Descriptor	FileOffset	16	byte	8	uint64	2.3.1.2	ms-vhdx.txt:312	computed
+Log Zero Descriptor	SequenceNumber	24	byte	8	uint64	2.3.1.2	ms-vhdx.txt:313	computed
+Log Data Descriptor	DataSignature	0	byte	4	signature (ASCII string)	2.3.1.3	ms-vhdx.txt:325	computed
+Log Data Descriptor	TrailingBytes	4	byte	4	uint32	2.3.1.3	ms-vhdx.txt:326	computed
+Log Data Descriptor	LeadingBytes	8	byte	8	uint64	2.3.1.3	ms-vhdx.txt:327	computed
+Log Data Descriptor	FileOffset	16	byte	8	uint64	2.3.1.3	ms-vhdx.txt:328	computed
+Log Data Descriptor	SequenceNumber	24	byte	8	uint64	2.3.1.3	ms-vhdx.txt:329	computed
+Log Data Sector	DataSignature	0	byte	4	signature (ASCII string)	2.3.1.4	ms-vhdx.txt:337	computed
+Log Data Sector	SequenceHigh	4	byte	4	uint32	2.3.1.4	ms-vhdx.txt:338	computed
+Log Data Sector	Data	8	byte	4084	bytes	2.3.1.4	ms-vhdx.txt:339	computed
+Log Data Sector	SequenceLow	4092	byte	4	uint32	2.3.1.4	ms-vhdx.txt:340	computed
+BAT Entry	State	0	bit	3	bit field	2.5.1	ms-vhdx.txt:382	computed
+BAT Entry	Reserved	3	bit	17	reserved	2.5.1	ms-vhdx.txt:383	computed
+BAT Entry	FileOffsetMB	20	bit	44	bit field	2.5.1	ms-vhdx.txt:384	computed
+Metadata Table Header	Signature	0	byte	8	signature (ASCII string)	2.6.1.1	ms-vhdx.txt:473	computed
+Metadata Table Header	Reserved	8	byte	2	reserved	2.6.1.1	ms-vhdx.txt:474	computed
+Metadata Table Header	EntryCount	10	byte	2	uint16	2.6.1.1	ms-vhdx.txt:475	computed
+Metadata Table Header	Reserved2	12	byte	20	reserved	2.6.1.1	ms-vhdx.txt:476	computed
+Metadata Table Entry	ItemID	0	byte	16	GUID	2.6.1.2	ms-vhdx.txt:488	computed
+Metadata Table Entry	Offset	16	byte	4	uint32	2.6.1.2	ms-vhdx.txt:489	computed
+Metadata Table Entry	Length	20	byte	4	uint32	2.6.1.2	ms-vhdx.txt:490	computed
+Metadata Table Entry	IsUser	192	bit	1	bit field	2.6.1.2	ms-vhdx.txt:491	computed
+Metadata Table Entry	IsVirtualDisk	193	bit	1	bit field	2.6.1.2	ms-vhdx.txt:492	computed
+Metadata Table Entry	IsRequired	194	bit	1	bit field	2.6.1.2	ms-vhdx.txt:493	computed
+Metadata Table Entry	Reserved	195	bit	29	reserved	2.6.1.2	ms-vhdx.txt:494	computed
+Metadata Table Entry	Reserved2	28	byte	4	reserved	2.6.1.2	ms-vhdx.txt:495	computed
+File Parameters	BlockSize	0	byte	4	uint32	2.6.2.1	ms-vhdx.txt:511	computed
+File Parameters	LeaveBlockAllocated	32	bit	1	bit field	2.6.2.1	ms-vhdx.txt:512	computed
+File Parameters	HasParent	33	bit	1	bit field	2.6.2.1	ms-vhdx.txt:513	computed
+File Parameters	Reserved	34	bit	30	reserved	2.6.2.1	ms-vhdx.txt:514	computed
+Virtual Disk Size	VirtualDiskSize	0	byte	8	uint64	2.6.2.2	ms-vhdx.txt:520	computed
+Virtual Disk ID	VirtualDiskId	0	byte	16	GUID	2.6.2.3	ms-vhdx.txt:528	computed
+Logical Sector Size	LogicalSectorSize	0	byte	4	uint32	2.6.2.4	ms-vhdx.txt:533	computed
+Physical Sector Size	PhysicalSectorSize	0	byte	4	uint32	2.6.2.5	ms-vhdx.txt:538	computed
+Parent Locator Header	LocatorType	0	byte	16	bytes	2.6.2.6.1	ms-vhdx.txt:552	computed
+Parent Locator Header	Reserved	16	byte	2	reserved	2.6.2.6.1	ms-vhdx.txt:553	computed
+Parent Locator Header	KeyValueCount	18	byte	2	uint16	2.6.2.6.1	ms-vhdx.txt:554	computed
+Parent Locator Entry	KeyOffset	0	byte	4	uint32	2.6.2.6.2	ms-vhdx.txt:561	computed
+Parent Locator Entry	ValueOffset	4	byte	4	uint32	2.6.2.6.2	ms-vhdx.txt:562	computed
+Parent Locator Entry	KeyLength	8	byte	2	uint16	2.6.2.6.2	ms-vhdx.txt:563	computed
+Parent Locator Entry	ValueLength	10	byte	2	uint16	2.6.2.6.2	ms-vhdx.txt:564	computed
+VHDX Parent Locator key-value list	parent_linkage	-	byte	variable	GUID (UTF-16LE string)	2.6.2.6.3	ms-vhdx.txt:571	text-only
+VHDX Parent Locator key-value list	parent_linkage2	-	byte	variable	GUID (UTF-16LE string)	2.6.2.6.3	ms-vhdx.txt:572	text-only
+VHDX Parent Locator key-value list	relative_path	-	byte	variable	Path (UTF-16LE string)	2.6.2.6.3	ms-vhdx.txt:573	text-only
+VHDX Parent Locator key-value list	volume_path	-	byte	variable	Path (UTF-16LE string)	2.6.2.6.3	ms-vhdx.txt:574	text-only
+VHDX Parent Locator key-value list	absolute_win32_path	-	byte	variable	Path (UTF-16LE string)	2.6.2.6.3	ms-vhdx.txt:575	text-only
