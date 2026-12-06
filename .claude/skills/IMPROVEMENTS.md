@@ -1261,3 +1261,60 @@ much of what it does with a broken volume is undocumented, so Phase 1 could neve
 driver or checker entry waiting on one has the action `unobserved`. Neither blocks Done. Phase 2 observes what it can on a recorded
 OS build; the rest is listed in the report. `lint-catalog.py` checks the `observe` shape and that `unobserved` has an entry. Applied
 in 9ff33cb.
+
+## SI-056: The 1% review rule cannot be met, and redos do not converge
+
+**Skill:** conventions section 0 ("Review rounds", steps 3 and 4), corpus-pipeline, `_shared/brief-template.md`, review packet tooling
+**Run:** ext4 Phase 1 attempt 2 and VHDX Phase 1 attempt 1, 6 December 2026
+
+**Observed.** Both runs measured the confirmed error rate per unit: settled reviewer-right verdicts over all verdicts.
+
+- **ext4.** The round-1 cases review found 436 confirmed errors in 13,250 claims (3.29%); 31 of 35 areas were above 1%, and so was
+  every invariant area (1.67% to 5.86%).
+  - Redos from the same brief left every area above 1% (state 2.93% to 1.70%, blockmap 4.40% to 1.13%, convert 2.26% to 1.49%), and
+    alloc got worse (2.53% to 7.90%).
+  - Redo analysis: the rate fell only because redo workers cited more lines. On non-citation claims it rose from 6.0% to 8.6%.
+  - Only 15 of 76 redo errors repeated a first-round error.
+  - 31% of confirmed errors came from rules the worker never had: reviewer rules, sweep items and user decisions made after the
+    brief was written.
+  - A pilot alloc redo had one shared rules file and four mechanical gates (`check-citations`, `lint-catalog`, `check_labels`,
+    `check_dates`). It gave 5.16% against 9.98%, and covered 32 records against 52.
+  - Record by record, a redo matched the old area on only 28% of claims, so it cannot verify the old work.
+  - Details: `.corpus-work/ext4/conundrum-review-rate.md` and `review/redo-analysis/report.md`.
+- **VHDX.** Round 3 briefs carried 17 lessons drawn from 558 settle decisions (`error-causes/lessons-r3.md`).
+
+  | Area | Round 1 | Round 2 | Round 3 |
+  |---|---|---|---|
+  | Invariants (layout, log, metadata, bat) | 2.3-11.9% | 1.4-10% | 0-2.2% |
+  | Cases (layout, bat, diff) | 25-35% | 9.7-19% | 1.8-2.6% |
+  | Cases (log, metadata, ops) | 8.5-30% | 4.5-20.6% | 5.3-6.2% |
+
+  - Nine areas ended above 1%.
+  - About 8 of the 40 round-3 case corrections were flip-flops: a claim round 2's settle had fixed, which round 3's independent
+    rewrite stated again and the reconcile let back in.
+  - Two Haiku reviewers wrote no verdicts at all, because their packets ran to 4,500 and 4,800 lines with source excerpts repeated.
+- **Both runs.** What remains is nearly all one class: a claim presented as documented, or as code-backed, when the cited line does
+  not say it. That covers form and effect text, scope that is too broad, and prerequisites that are not needed. Review plus settle
+  catches these, so the settled records are much better than the measured rate. But the rate the 1% rule judges is the worker's first
+  pass.
+
+**Why it matters.**
+- As written, the rule asks for redo after redo with no convergence. It also loses coverage, because each fresh worker splits the area
+  differently.
+- It weighs a missing second citation the same as a wrong rule.
+- It has no stopping point. Both runs stopped on a user decision instead: ext4 with "No more redos. Record the conundrum.", VHDX after
+  round 3.
+
+**Candidate directions (not decided):**
+1. Freeze settled claims, so a later round or a reconcile cannot reintroduce them.
+2. After round 1, run gates, a sweep by defect class and a re-review of changed claims only, instead of full redos. ext4 adopted this.
+3. Make the main class checkable by script: each claim names the phrase it rests on, and a check confirms the phrase is in the quoted
+   line.
+4. Judge the settled result, not the first pass: a second review sample of settled records, with errors graded by severity, a cap on
+   rounds, and "no open high-severity error" in place of "below 1%".
+5. Report errors per record and the non-citation rate alongside the overall rate.
+6. Keep one shared rules file for worker, reviewer and settler, and send rules settled mid-run to running workers as an addendum.
+7. Packets: one copy of each source excerpt, a size cap, retired records left out or shown with their reason and target, and verdicts
+   checked for shape as they are written.
+
+Decision pending.
