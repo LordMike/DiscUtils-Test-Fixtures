@@ -59,6 +59,9 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-050 | conventions section 0, brief template | A finished worker re-sends its report | applied (7f14343) |
 | SI-051 | conventions section 1, corpus-discover, corpus-version-survey, corpus-invariants, brief template | Closed-driver Phase 1 read the session's own machine as a source | applied (e2efa86) |
 | SI-052 | conventions section 0, brief template | A worker ran a program that needs elevation, prompting the user | applied (e2efa86) |
+| SI-053 | corpus-discover (step 1) | Phase 1 does not start by naming the authoritative source of the format | applied (9ff33cb) |
+| SI-054 | conventions section 1 (sources) | A specification's errata and revisions were treated as separate sources | applied (9ff33cb) |
+| SI-055 | conventions sections 3 and 5, corpus-invariants, lint | Closed-driver behaviour only observation can show would block Done | applied (9ff33cb) |
 
 ---
 
@@ -1221,3 +1224,40 @@ UAC prompt on the user's screen. The brief forbade creating disks but not elevat
 
 **Decision (user, 6 December 2026).** Accepted with SI-051. Workers run nothing that needs elevation or an interactive answer; such a
 step is reported, not attempted. Applied in e2efa86.
+
+## SI-053: Phase 1 does not start by naming the authoritative source of the format
+
+**Skill:** corpus-discover (step 1)
+**Run:** VHDX Phase 1 attempt 1; raised by the user, 6 December 2026
+
+**Observed.** Step 1 went straight to listing sources and paths. For VHDX the session gathered seventeen sources (the specification's
+revisions, errata, SDK headers, documentation repositories) without first saying which one decides the format.
+
+**Decision (user, 6 December 2026).** "The Phase 1 skill should lead with identifying the authoritative source of the format." Step 1
+now starts by naming it, as `authority` in `sources.json`: the driver's code for an open driver (documentation describes, code
+decides; a difference is a finding), the vendor specification for a closed one. Other sources support it. Applied in 9ff33cb.
+
+## SI-054: A specification's errata and revisions were treated as separate sources
+
+**Skill:** conventions section 1 ("Sources")
+**Run:** VHDX Phase 1 attempt 1
+
+**Observed.** The VHDX `sources.json` listed MS-VHDX ten times (once per revision), the errata page and the 2012 v1.0 download as
+separate entries.
+
+**Decision (user, 6 December 2026).** The errata are "the same as the source of the spec, just more (minor) revisions". One entry
+with a `revisions` list, each fetched to its own folder; cite the revision that states the claim; an erratum supersedes the text it
+corrects; the revision history dates changes for `since`. Applied in 9ff33cb.
+
+## SI-055: Closed-driver behaviour only observation can show would block Done
+
+**Skill:** conventions sections 3 and 5, corpus-discover, corpus-invariants, corpus-version-survey, brief template, `lint-catalog.py`
+**Run:** VHDX Phase 1 attempt 1
+
+**Observed.** After SI-051 a claim only observation could settle was `incomplete`, and `incomplete` blocks Done. For a closed driver
+much of what it does with a broken volume is undocumented, so Phase 1 could never finish.
+
+**Decision (user, 6 December 2026).** "On what Windows does... that's best effort." Such claims go in a new `observe` list, and a
+driver or checker entry waiting on one has the action `unobserved`. Neither blocks Done. Phase 2 observes what it can on a recorded
+OS build; the rest is listed in the report. `lint-catalog.py` checks the `observe` shape and that `unobserved` has an entry. Applied
+in 9ff33cb.
