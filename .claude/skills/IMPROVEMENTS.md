@@ -57,6 +57,8 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-048 | conventions section 0, corpus-pipeline | No budget pacing or orchestrator state file | applied (7f14343) |
 | SI-049 | corpus-discover (coverage), brief template | Worker coverage records are lost when a worker's context is compacted | applied (7f14343) |
 | SI-050 | conventions section 0, brief template | A finished worker re-sends its report | applied (7f14343) |
+| SI-051 | conventions section 1, corpus-discover, corpus-version-survey, corpus-invariants, brief template | Closed-driver Phase 1 read the session's own machine as a source | applied (e2efa86) |
+| SI-052 | conventions section 0, brief template | A worker ran a program that needs elevation, prompting the user | applied (e2efa86) |
 
 ---
 
@@ -1194,3 +1196,28 @@ new. Minor cost, but at 15 workers it could add up.
 
 **Proposed change.** Brief template: the worker ends after its final report and writes `DONE` in its unit folder. The orchestrator
 ignores repeat reports from a unit marked done. Accepted (user, 6 December 2026: "fix the generic stuff first"); applied in 7f14343.
+
+## SI-051: Closed-driver Phase 1 read the session's own machine as a source
+
+**Skill:** conventions section 1 ("Observations", "Sources"), corpus-discover, corpus-version-survey, corpus-invariants, brief template
+**Run:** VHDX Phase 1 attempt 1, 6 December 2026
+
+**Observed.** The writers worker took `Get-Help New-VHD` and diskpart usage from the session's own Windows as observations, and the
+skills allowed it: they described observations as "an official program run on a recorded OS build" without saying where. The host's
+build, installed features (the Hyper-V module), downloaded help and SDK headers are unrecorded and differ between contributors.
+
+**Decision (user, 6 December 2026).** "Can we somehow do analysis without relying on this windows's inner workings?" Yes: Phase 1
+reads published documents only, at a recorded version. Nothing on the session's machine is run, queried or read as evidence. Official
+programs are observed in a VM with a recorded OS build, from Phase 2 on; a claim only an observation could settle is `incomplete` and
+listed for Phase 2. Applied in e2efa86.
+
+## SI-052: A worker ran a program that needs elevation, prompting the user
+
+**Skill:** conventions section 0 (workers), brief template
+**Run:** VHDX Phase 1 attempt 1, 6 December 2026
+
+**Observed.** The writers worker ran `diskpart` to capture its usage text. diskpart always requires elevation, so each run raised a
+UAC prompt on the user's screen. The brief forbade creating disks but not elevated or interactive programs.
+
+**Decision (user, 6 December 2026).** Accepted with SI-051. Workers run nothing that needs elevation or an interactive answer; such a
+step is reported, not attempted. Applied in e2efa86.
