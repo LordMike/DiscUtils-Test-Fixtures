@@ -1,0 +1,318 @@
+item	group	value	ref	how	notes
+ACL_UNDEFINED_ID	ACL_ID	(-1)	linux:include/uapi/linux/posix_acl.h:21	text-only	evaluates to -1 (0xffffffff)
+ACL_UNDEFINED_ID	ACL_ID	(-1)	linux:include/uapi/linux/posix_acl_xattr.h:27	text-only	evaluates to -1 (0xffffffff)
+ACL_EXECUTE	ACL_PERM	(0x01)	linux:include/uapi/linux/posix_acl.h:38	text-only	#define
+ACL_READ	ACL_PERM	(0x04)	linux:include/uapi/linux/posix_acl.h:36	text-only	#define
+ACL_WRITE	ACL_PERM	(0x02)	linux:include/uapi/linux/posix_acl.h:37	text-only	#define
+ACL_GROUP	ACL_TAG	(0x08)	linux:include/uapi/linux/posix_acl.h:31	text-only	#define
+ACL_GROUP_OBJ	ACL_TAG	(0x04)	linux:include/uapi/linux/posix_acl.h:30	text-only	#define
+ACL_MASK	ACL_TAG	(0x10)	linux:include/uapi/linux/posix_acl.h:32	text-only	#define
+ACL_OTHER	ACL_TAG	(0x20)	linux:include/uapi/linux/posix_acl.h:33	text-only	#define
+ACL_USER	ACL_TAG	(0x02)	linux:include/uapi/linux/posix_acl.h:29	text-only	#define
+ACL_USER_OBJ	ACL_TAG	(0x01)	linux:include/uapi/linux/posix_acl.h:28	text-only	#define
+ACL_TYPE_ACCESS	ACL_TYPE	(0x8000)	linux:include/uapi/linux/posix_acl.h:24	text-only	#define
+ACL_TYPE_DEFAULT	ACL_TYPE	(0x4000)	linux:include/uapi/linux/posix_acl.h:25	text-only	#define
+FSCRYPT_ADD_KEY_FLAG_HW_WRAPPED	FSCRYPT_ADD_KEY_FLAG	0x00000001	linux:include/uapi/linux/fscrypt.h:130	text-only	#define
+FSCRYPT_CONTEXT_V1	FSCRYPT_CONTEXT_V	1	linux:fs/crypto/fscrypt_private.h:66	text-only	#define
+FSCRYPT_CONTEXT_V2	FSCRYPT_CONTEXT_V	2	linux:fs/crypto/fscrypt_private.h:67	text-only	#define
+FSCRYPT_FILE_NONCE_SIZE	FSCRYPT_CONTEXT_V	16	linux:fs/crypto/fscrypt_private.h:22	text-only	#define
+FSCRYPT_KEY_DESCRIPTOR_SIZE	FSCRYPT_KEY	8	linux:include/uapi/linux/fscrypt.h:41	text-only	#define
+FSCRYPT_KEY_DESC_PREFIX	FSCRYPT_KEY	"fscrypt:"	linux:include/uapi/linux/fscrypt.h:54	text-only	#define
+FSCRYPT_KEY_DESC_PREFIX_SIZE	FSCRYPT_KEY	8	linux:include/uapi/linux/fscrypt.h:55	text-only	#define
+FSCRYPT_KEY_IDENTIFIER_SIZE	FSCRYPT_KEY	16	linux:include/uapi/linux/fscrypt.h:67	text-only	#define
+FSCRYPT_KEY_REMOVAL_STATUS_FLAG_FILES_BUSY	FSCRYPT_KEY	0x00000001	linux:include/uapi/linux/fscrypt.h:139	text-only	#define
+FSCRYPT_KEY_REMOVAL_STATUS_FLAG_OTHER_USERS	FSCRYPT_KEY	0x00000002	linux:include/uapi/linux/fscrypt.h:140	text-only	#define
+FSCRYPT_KEY_SPEC_TYPE_DESCRIPTOR	FSCRYPT_KEY	1	linux:include/uapi/linux/fscrypt.h:92	text-only	#define
+FSCRYPT_KEY_SPEC_TYPE_IDENTIFIER	FSCRYPT_KEY	2	linux:include/uapi/linux/fscrypt.h:99	text-only	#define
+FSCRYPT_KEY_STATUS_ABSENT	FSCRYPT_KEY	1	linux:include/uapi/linux/fscrypt.h:152	text-only	#define
+FSCRYPT_KEY_STATUS_FLAG_ADDED_BY_SELF	FSCRYPT_KEY	0x00000001	linux:include/uapi/linux/fscrypt.h:156	text-only	#define
+FSCRYPT_KEY_STATUS_INCOMPLETELY_REMOVED	FSCRYPT_KEY	3	linux:include/uapi/linux/fscrypt.h:154	text-only	#define
+FSCRYPT_KEY_STATUS_PRESENT	FSCRYPT_KEY	2	linux:include/uapi/linux/fscrypt.h:153	text-only	#define
+FSCRYPT_MAX_KEY_SIZE	FSCRYPT_KEY	64	linux:include/uapi/linux/fscrypt.h:56	text-only	#define
+FSCRYPT_MODE_ADIANTUM	FSCRYPT_MODE	9	linux:include/uapi/linux/fscrypt.h:31	text-only	#define
+FSCRYPT_MODE_AES_128_CBC	FSCRYPT_MODE	5	linux:include/uapi/linux/fscrypt.h:27	text-only	#define
+FSCRYPT_MODE_AES_128_CTS	FSCRYPT_MODE	6	linux:include/uapi/linux/fscrypt.h:28	text-only	#define
+FSCRYPT_MODE_AES_256_CTS	FSCRYPT_MODE	4	linux:include/uapi/linux/fscrypt.h:26	text-only	#define
+FSCRYPT_MODE_AES_256_HCTR2	FSCRYPT_MODE	10	linux:include/uapi/linux/fscrypt.h:32	text-only	#define
+FSCRYPT_MODE_AES_256_XTS	FSCRYPT_MODE	1	linux:include/uapi/linux/fscrypt.h:25	text-only	#define
+FSCRYPT_MODE_SM4_CTS	FSCRYPT_MODE	8	linux:include/uapi/linux/fscrypt.h:30	text-only	#define
+FSCRYPT_MODE_SM4_XTS	FSCRYPT_MODE	7	linux:include/uapi/linux/fscrypt.h:29	text-only	#define
+FSCRYPT_POLICY_FLAGS_PAD_16	FSCRYPT_POLICY_FLAG	0x02	linux:include/uapi/linux/fscrypt.h:17	text-only	#define
+FSCRYPT_POLICY_FLAGS_PAD_32	FSCRYPT_POLICY_FLAG	0x03	linux:include/uapi/linux/fscrypt.h:18	text-only	#define
+FSCRYPT_POLICY_FLAGS_PAD_4	FSCRYPT_POLICY_FLAG	0x00	linux:include/uapi/linux/fscrypt.h:15	text-only	#define
+FSCRYPT_POLICY_FLAGS_PAD_8	FSCRYPT_POLICY_FLAG	0x01	linux:include/uapi/linux/fscrypt.h:16	text-only	#define
+FSCRYPT_POLICY_FLAGS_PAD_MASK	FSCRYPT_POLICY_FLAG	0x03	linux:include/uapi/linux/fscrypt.h:19	text-only	#define
+FSCRYPT_POLICY_FLAG_DIRECT_KEY	FSCRYPT_POLICY_FLAG	0x04	linux:include/uapi/linux/fscrypt.h:20	text-only	#define
+FSCRYPT_POLICY_FLAG_IV_INO_LBLK_32	FSCRYPT_POLICY_FLAG	0x10	linux:include/uapi/linux/fscrypt.h:22	text-only	#define
+FSCRYPT_POLICY_FLAG_IV_INO_LBLK_64	FSCRYPT_POLICY_FLAG	0x08	linux:include/uapi/linux/fscrypt.h:21	text-only	#define
+FSCRYPT_POLICY_V1	FSCRYPT_POLICY_V	0	linux:include/uapi/linux/fscrypt.h:40	text-only	#define
+FSCRYPT_POLICY_V2	FSCRYPT_POLICY_V	2	linux:include/uapi/linux/fscrypt.h:66	text-only	#define
+FS_ENCRYPTION_MODE_ADIANTUM	FS_ENCRYPTION_legacy	FSCRYPT_MODE_ADIANTUM	linux:include/uapi/linux/fscrypt.h:192	text-only	evaluates to 9 (0x9)
+FS_ENCRYPTION_MODE_AES_128_CBC	FS_ENCRYPTION_legacy	FSCRYPT_MODE_AES_128_CBC	linux:include/uapi/linux/fscrypt.h:190	text-only	evaluates to 5 (0x5)
+FS_ENCRYPTION_MODE_AES_128_CTS	FS_ENCRYPTION_legacy	FSCRYPT_MODE_AES_128_CTS	linux:include/uapi/linux/fscrypt.h:191	text-only	evaluates to 6 (0x6)
+FS_ENCRYPTION_MODE_AES_256_CBC	FS_ENCRYPTION_legacy	3	linux:include/uapi/linux/fscrypt.h:188	text-only	#define
+FS_ENCRYPTION_MODE_AES_256_CTS	FS_ENCRYPTION_legacy	FSCRYPT_MODE_AES_256_CTS	linux:include/uapi/linux/fscrypt.h:189	text-only	evaluates to 4 (0x4)
+FS_ENCRYPTION_MODE_AES_256_GCM	FS_ENCRYPTION_legacy	2	linux:include/uapi/linux/fscrypt.h:187	text-only	#define
+FS_ENCRYPTION_MODE_AES_256_XTS	FS_ENCRYPTION_legacy	FSCRYPT_MODE_AES_256_XTS	linux:include/uapi/linux/fscrypt.h:186	text-only	evaluates to 1 (0x1)
+FS_ENCRYPTION_MODE_INVALID	FS_ENCRYPTION_legacy	0	linux:include/uapi/linux/fscrypt.h:185	text-only	#define
+FS_KEY_DESCRIPTOR_SIZE	FS_ENCRYPTION_legacy	FSCRYPT_KEY_DESCRIPTOR_SIZE	linux:include/uapi/linux/fscrypt.h:177	text-only	evaluates to 8 (0x8)
+FS_KEY_DESC_PREFIX	FS_ENCRYPTION_legacy	FSCRYPT_KEY_DESC_PREFIX	linux:include/uapi/linux/fscrypt.h:193	text-only	#define
+FS_KEY_DESC_PREFIX_SIZE	FS_ENCRYPTION_legacy	FSCRYPT_KEY_DESC_PREFIX_SIZE	linux:include/uapi/linux/fscrypt.h:194	text-only	evaluates to 8 (0x8)
+FS_MAX_KEY_SIZE	FS_ENCRYPTION_legacy	FSCRYPT_MAX_KEY_SIZE	linux:include/uapi/linux/fscrypt.h:195	text-only	evaluates to 64 (0x40)
+FS_POLICY_FLAGS_PAD_16	FS_ENCRYPTION_legacy	FSCRYPT_POLICY_FLAGS_PAD_16	linux:include/uapi/linux/fscrypt.h:180	text-only	evaluates to 2 (0x2)
+FS_POLICY_FLAGS_PAD_32	FS_ENCRYPTION_legacy	FSCRYPT_POLICY_FLAGS_PAD_32	linux:include/uapi/linux/fscrypt.h:181	text-only	evaluates to 3 (0x3)
+FS_POLICY_FLAGS_PAD_4	FS_ENCRYPTION_legacy	FSCRYPT_POLICY_FLAGS_PAD_4	linux:include/uapi/linux/fscrypt.h:178	text-only	evaluates to 0 (0x0)
+FS_POLICY_FLAGS_PAD_8	FS_ENCRYPTION_legacy	FSCRYPT_POLICY_FLAGS_PAD_8	linux:include/uapi/linux/fscrypt.h:179	text-only	evaluates to 1 (0x1)
+FS_POLICY_FLAGS_PAD_MASK	FS_ENCRYPTION_legacy	FSCRYPT_POLICY_FLAGS_PAD_MASK	linux:include/uapi/linux/fscrypt.h:182	text-only	evaluates to 3 (0x3)
+FS_POLICY_FLAGS_VALID	FS_ENCRYPTION_legacy	0x07	linux:include/uapi/linux/fscrypt.h:184	text-only	#define
+FS_POLICY_FLAG_DIRECT_KEY	FS_ENCRYPTION_legacy	FSCRYPT_POLICY_FLAG_DIRECT_KEY	linux:include/uapi/linux/fscrypt.h:183	text-only	evaluates to 4 (0x4)
+FS_VERITY_HASH_ALG_SHA256	FS_VERITY_HASH_ALG	1	linux:include/uapi/linux/fsverity.h:16	text-only	#define
+FS_VERITY_HASH_ALG_SHA512	FS_VERITY_HASH_ALG	2	linux:include/uapi/linux/fsverity.h:17	text-only	#define
+POSIX_ACL_XATTR_VERSION	POSIX_ACL_XATTR	0x0002	linux:include/uapi/linux/posix_acl_xattr.h:24	text-only	#define
+UNICODE_AGE	UNICODE_AGE	(((unsigned int)(MAJ) << UNICODE_MAJ_SHIFT) | ((unsigned int)(MIN) << UNICODE_MIN_SHIFT) | ((unsigned int)(REV)))	linux:include/linux/unicode.h:14	text-only	function-like macro UNICODE_AGE(MAJ, MIN, REV)
+UNICODE_MAJ_SHIFT	UNICODE_AGE	16	linux:include/linux/unicode.h:11	text-only	#define
+UNICODE_MIN_SHIFT	UNICODE_AGE	8	linux:include/linux/unicode.h:12	text-only	#define
+UTF8_LATEST	UNICODE_AGE	UNICODE_AGE(12, 1, 0)	linux:include/linux/unicode.h:19	text-only	evaluates to 786688 (0xc0100); Unicode 12.1.0
+XATTR_POSIX_ACL_ACCESS	XATTR_POSIX_ACL	"posix_acl_access"	linux:include/uapi/linux/xattr.h:90	text-only	#define
+XATTR_POSIX_ACL_DEFAULT	XATTR_POSIX_ACL	"posix_acl_default"	linux:include/uapi/linux/xattr.h:92	text-only	#define
+XATTR_BTRFS_PREFIX	XATTR_PREFIX	"btrfs."	linux:include/uapi/linux/xattr.h:39	text-only	#define
+XATTR_HURD_PREFIX	XATTR_PREFIX	"gnu."	linux:include/uapi/linux/xattr.h:42	text-only	#define
+XATTR_MAC_OSX_PREFIX	XATTR_PREFIX	"osx."	linux:include/uapi/linux/xattr.h:36	text-only	#define
+XATTR_OS2_PREFIX	XATTR_PREFIX	"os2."	linux:include/uapi/linux/xattr.h:33	text-only	#define
+XATTR_SECURITY_PREFIX	XATTR_PREFIX	"security."	linux:include/uapi/linux/xattr.h:45	text-only	#define
+XATTR_SYSTEM_PREFIX	XATTR_PREFIX	"system."	linux:include/uapi/linux/xattr.h:48	text-only	#define
+XATTR_TRUSTED_PREFIX	XATTR_PREFIX	"trusted."	linux:include/uapi/linux/xattr.h:51	text-only	#define
+XATTR_USER_PREFIX	XATTR_PREFIX	"user."	linux:include/uapi/linux/xattr.h:54	text-only	#define
+ACL_UNDEFINED_ID	e2fsprogs:ACL_ID	((id_t)-1)	e2fsprogs:lib/ext2fs/ext4_acl.h:24	text-only	evaluates to -1 (0xffffffff)
+ACL_GROUP	e2fsprogs:ACL_TAG	(0x08)	e2fsprogs:lib/ext2fs/ext4_acl.h:13	text-only	#define
+ACL_GROUP_OBJ	e2fsprogs:ACL_TAG	(0x04)	e2fsprogs:lib/ext2fs/ext4_acl.h:12	text-only	#define
+ACL_MASK	e2fsprogs:ACL_TAG	(0x10)	e2fsprogs:lib/ext2fs/ext4_acl.h:14	text-only	#define
+ACL_OTHER	e2fsprogs:ACL_TAG	(0x20)	e2fsprogs:lib/ext2fs/ext4_acl.h:15	text-only	#define
+ACL_UNDEFINED_TAG	e2fsprogs:ACL_TAG	(0x00)	e2fsprogs:lib/ext2fs/ext4_acl.h:9	text-only	#define
+ACL_USER	e2fsprogs:ACL_TAG	(0x02)	e2fsprogs:lib/ext2fs/ext4_acl.h:11	text-only	#define
+ACL_USER_OBJ	e2fsprogs:ACL_TAG	(0x01)	e2fsprogs:lib/ext2fs/ext4_acl.h:10	text-only	#define
+ACL_TYPE_ACCESS	e2fsprogs:ACL_TYPE	(0x8000)	e2fsprogs:lib/ext2fs/ext4_acl.h:19	text-only	#define
+ACL_TYPE_DEFAULT	e2fsprogs:ACL_TYPE	(0x4000)	e2fsprogs:lib/ext2fs/ext4_acl.h:20	text-only	#define
+EXT4_ACL_VERSION	e2fsprogs:ACL_VERSION	0x0001	e2fsprogs:lib/ext2fs/ext4_acl.h:5	text-only	#define
+POSIX_ACL_XATTR_VERSION	e2fsprogs:ACL_VERSION	0x0002	e2fsprogs:lib/ext2fs/ext4_acl.h:43	text-only	#define
+EXT4_ENC_STRICT_MODE_FL	e2fsprogs:EXT4_ENC	(1 << 0)	e2fsprogs:lib/ext2fs/ext2_fs.h:1203	text-only	evaluates to 1 (0x1)
+EXT4_ENC_UTF8_12_1	e2fsprogs:EXT4_ENC	1	e2fsprogs:lib/ext2fs/ext2_fs.h:1201	text-only	#define
+EXT4_ENCRYPTION_MODE_AES_256_CBC	e2fsprogs:EXT4_ENCRYPTION_MODE	3	e2fsprogs:lib/ext2fs/ext2_fs.h:613	text-only	#define
+EXT4_ENCRYPTION_MODE_AES_256_CTS	e2fsprogs:EXT4_ENCRYPTION_MODE	4	e2fsprogs:lib/ext2fs/ext2_fs.h:614	text-only	#define
+EXT4_ENCRYPTION_MODE_AES_256_GCM	e2fsprogs:EXT4_ENCRYPTION_MODE	2	e2fsprogs:lib/ext2fs/ext2_fs.h:612	text-only	#define
+EXT4_ENCRYPTION_MODE_AES_256_XTS	e2fsprogs:EXT4_ENCRYPTION_MODE	1	e2fsprogs:lib/ext2fs/ext2_fs.h:611	text-only	#define
+EXT4_ENCRYPTION_MODE_INVALID	e2fsprogs:EXT4_ENCRYPTION_MODE	0	e2fsprogs:lib/ext2fs/ext2_fs.h:610	text-only	#define
+EXT4_AES_256_CBC_KEY_SIZE	e2fsprogs:EXT4_KEY_SIZE	32	e2fsprogs:lib/ext2fs/ext2_fs.h:618	text-only	#define
+EXT4_AES_256_CTS_KEY_SIZE	e2fsprogs:EXT4_KEY_SIZE	32	e2fsprogs:lib/ext2fs/ext2_fs.h:619	text-only	#define
+EXT4_AES_256_GCM_KEY_SIZE	e2fsprogs:EXT4_KEY_SIZE	32	e2fsprogs:lib/ext2fs/ext2_fs.h:617	text-only	#define
+EXT4_AES_256_XTS_KEY_SIZE	e2fsprogs:EXT4_KEY_SIZE	64	e2fsprogs:lib/ext2fs/ext2_fs.h:616	text-only	#define
+EXT4_CRYPTO_BLOCK_SIZE	e2fsprogs:EXT4_KEY_SIZE	16	e2fsprogs:lib/ext2fs/ext2_fs.h:623	text-only	#define
+EXT4_KEY_DESCRIPTOR_SIZE	e2fsprogs:EXT4_KEY_SIZE	8	e2fsprogs:lib/ext2fs/ext2_fs.h:622	text-only	#define
+EXT4_MAX_KEY_SIZE	e2fsprogs:EXT4_KEY_SIZE	64	e2fsprogs:lib/ext2fs/ext2_fs.h:620	text-only	#define
+EXT4_MAX_PASSPHRASE_SIZE	e2fsprogs:EXT4_PASSWORD	1024	e2fsprogs:lib/ext2fs/ext2_fs.h:626	text-only	#define
+EXT4_MAX_SALT_SIZE	e2fsprogs:EXT4_PASSWORD	256	e2fsprogs:lib/ext2fs/ext2_fs.h:627	text-only	#define
+EXT4_PBKDF2_ITERATIONS	e2fsprogs:EXT4_PASSWORD	0xFFFF	e2fsprogs:lib/ext2fs/ext2_fs.h:628	text-only	#define
+ext4_acl_entry.e_id	e2fsprogs:ext4_acl_entry	4	e2fsprogs:lib/ext2fs/ext4_acl.h:29	parsed	type __le32; size 4; value is the byte offset
+ext4_acl_entry.e_perm	e2fsprogs:ext4_acl_entry	2	e2fsprogs:lib/ext2fs/ext4_acl.h:28	parsed	type __le16; size 2; value is the byte offset
+ext4_acl_entry.e_tag	e2fsprogs:ext4_acl_entry	0	e2fsprogs:lib/ext2fs/ext4_acl.h:27	parsed	type __le16; size 2; value is the byte offset
+typedef ext4_acl_entry	e2fsprogs:ext4_acl_entry	8	e2fsprogs:lib/ext2fs/ext4_acl.h:30	parsed	sizeof in bytes; 3 fields
+ext4_acl_entry_short.e_perm	e2fsprogs:ext4_acl_entry_short	2	e2fsprogs:lib/ext2fs/ext4_acl.h:34	parsed	type __le16; size 2; value is the byte offset
+ext4_acl_entry_short.e_tag	e2fsprogs:ext4_acl_entry_short	0	e2fsprogs:lib/ext2fs/ext4_acl.h:33	parsed	type __le16; size 2; value is the byte offset
+typedef ext4_acl_entry_short	e2fsprogs:ext4_acl_entry_short	4	e2fsprogs:lib/ext2fs/ext4_acl.h:35	parsed	sizeof in bytes; 2 fields
+ext4_acl_header.a_version	e2fsprogs:ext4_acl_header	0	e2fsprogs:lib/ext2fs/ext4_acl.h:38	parsed	type __le32; size 4; value is the byte offset
+typedef ext4_acl_header	e2fsprogs:ext4_acl_header	4	e2fsprogs:lib/ext2fs/ext4_acl.h:39	parsed	sizeof in bytes; 1 fields
+utf8	e2fsprogs:ext4_encoding_map	1	e2fsprogs:lib/e2p/encoding.c:36	text-only	encoding_magic EXT4_ENC_UTF8_12_1; default_flags 0
+utf8-12.1	e2fsprogs:ext4_encoding_map	1	e2fsprogs:lib/e2p/encoding.c:31	text-only	encoding_magic EXT4_ENC_UTF8_12_1; default_flags 0
+ext4_encryption_key.mode	e2fsprogs:ext4_encryption_key	0	e2fsprogs:lib/ext2fs/ext2_fs.h:645	parsed	type __u32; size 4; value is the byte offset
+ext4_encryption_key.raw	e2fsprogs:ext4_encryption_key	4	e2fsprogs:lib/ext2fs/ext2_fs.h:646	parsed	type char[64]; size 64; value is the byte offset
+ext4_encryption_key.size	e2fsprogs:ext4_encryption_key	68	e2fsprogs:lib/ext2fs/ext2_fs.h:647	parsed	type __u32; size 4; value is the byte offset
+struct ext4_encryption_key	e2fsprogs:ext4_encryption_key	72	e2fsprogs:lib/ext2fs/ext2_fs.h:644	parsed	sizeof in bytes; 3 fields
+ext4_encryption_policy.contents_encryption_mode	e2fsprogs:ext4_encryption_policy	1	e2fsprogs:lib/ext2fs/ext2_fs.h:638	parsed	type char; size 1; value is the byte offset
+ext4_encryption_policy.filenames_encryption_mode	e2fsprogs:ext4_encryption_policy	2	e2fsprogs:lib/ext2fs/ext2_fs.h:639	parsed	type char; size 1; value is the byte offset
+ext4_encryption_policy.flags	e2fsprogs:ext4_encryption_policy	3	e2fsprogs:lib/ext2fs/ext2_fs.h:640	parsed	type char; size 1; value is the byte offset
+ext4_encryption_policy.master_key_descriptor	e2fsprogs:ext4_encryption_policy	4	e2fsprogs:lib/ext2fs/ext2_fs.h:641	parsed	type char[8]; size 8; value is the byte offset
+ext4_encryption_policy.version	e2fsprogs:ext4_encryption_policy	0	e2fsprogs:lib/ext2fs/ext2_fs.h:637	parsed	type char; size 1; value is the byte offset
+struct ext4_encryption_policy	e2fsprogs:ext4_encryption_policy	12	e2fsprogs:lib/ext2fs/ext2_fs.h:636	parsed	sizeof in bytes; 5 fields
+posix_acl_xattr_entry.e_id	e2fsprogs:posix_acl_xattr_entry	4	e2fsprogs:lib/ext2fs/ext4_acl.h:48	parsed	type __le32; size 4; value is the byte offset
+posix_acl_xattr_entry.e_perm	e2fsprogs:posix_acl_xattr_entry	2	e2fsprogs:lib/ext2fs/ext4_acl.h:47	parsed	type __le16; size 2; value is the byte offset
+posix_acl_xattr_entry.e_tag	e2fsprogs:posix_acl_xattr_entry	0	e2fsprogs:lib/ext2fs/ext4_acl.h:46	parsed	type __le16; size 2; value is the byte offset
+typedef posix_acl_xattr_entry	e2fsprogs:posix_acl_xattr_entry	8	e2fsprogs:lib/ext2fs/ext4_acl.h:49	parsed	sizeof in bytes; 3 fields
+posix_acl_xattr_header.a_entries	e2fsprogs:posix_acl_xattr_header	4	e2fsprogs:lib/ext2fs/ext4_acl.h:57	parsed	type posix_acl_xattr_entry[0]; size 0; value is the byte offset
+posix_acl_xattr_header.a_version	e2fsprogs:posix_acl_xattr_header	0	e2fsprogs:lib/ext2fs/ext4_acl.h:52	parsed	type __le32; size 4; value is the byte offset
+typedef posix_acl_xattr_header	e2fsprogs:posix_acl_xattr_header	4	e2fsprogs:lib/ext2fs/ext4_acl.h:61	parsed	sizeof in bytes; 2 fields
+qt_disk_dqdbheader.dqdh_entries	e2fsprogs:qt_disk_dqdbheader	8	e2fsprogs:lib/support/quotaio_tree.h:27	parsed	type __le16; size 2; value is the byte offset
+qt_disk_dqdbheader.dqdh_next_free	e2fsprogs:qt_disk_dqdbheader	0	e2fsprogs:lib/support/quotaio_tree.h:23	parsed	type __le32; size 4; value is the byte offset
+qt_disk_dqdbheader.dqdh_pad1	e2fsprogs:qt_disk_dqdbheader	10	e2fsprogs:lib/support/quotaio_tree.h:28	parsed	type __le16; size 2; value is the byte offset
+qt_disk_dqdbheader.dqdh_pad2	e2fsprogs:qt_disk_dqdbheader	12	e2fsprogs:lib/support/quotaio_tree.h:29	parsed	type __le32; size 4; value is the byte offset
+qt_disk_dqdbheader.dqdh_prev_free	e2fsprogs:qt_disk_dqdbheader	4	e2fsprogs:lib/support/quotaio_tree.h:25	parsed	type __le32; size 4; value is the byte offset
+struct qt_disk_dqdbheader	e2fsprogs:qt_disk_dqdbheader	16	e2fsprogs:lib/support/quotaio_tree.h:22	parsed	sizeof in bytes; 5 fields
+QT_BLKSIZE	e2fsprogs:quota_tree	(1 << QT_BLKSIZE_BITS)	e2fsprogs:lib/support/quotaio_tree.h:15	text-only	evaluates to 1024 (0x400)
+QT_BLKSIZE_BITS	e2fsprogs:quota_tree	10	e2fsprogs:lib/support/quotaio_tree.h:14	text-only	#define
+QT_TREEDEPTH	e2fsprogs:quota_tree	4	e2fsprogs:lib/support/quotaio_tree.h:13	text-only	#define
+QT_TREEOFF	e2fsprogs:quota_tree	1	e2fsprogs:lib/support/quotaio_tree.h:12	text-only	#define
+V2_DQF_MASK	e2fsprogs:quota_v2	0x0000	e2fsprogs:lib/support/quotaio_v2.h:25	text-only	#define
+V2_DQINFOOFF	e2fsprogs:quota_v2	sizeof(struct v2_disk_dqheader)	e2fsprogs:lib/support/quotaio_v2.h:14	text-only	#define
+V2_VERSION_R0	e2fsprogs:quota_v2	0	e2fsprogs:lib/support/quotaio_v2.h:17	text-only	#define
+V2_VERSION_R1	e2fsprogs:quota_v2	1	e2fsprogs:lib/support/quotaio_v2.h:16	text-only	#define
+INITQMAGICS[GRPQUOTA]	e2fsprogs:quotaio	0xd9c01927	e2fsprogs:lib/support/quotaio.h:75	text-only	entry of INITQMAGICS
+INITQMAGICS[PRJQUOTA]	e2fsprogs:quotaio	0xd9c03f14	e2fsprogs:lib/support/quotaio.h:76	text-only	entry of INITQMAGICS
+INITQMAGICS[USRQUOTA]	e2fsprogs:quotaio	0xd9c01f11	e2fsprogs:lib/support/quotaio.h:74	text-only	entry of INITQMAGICS
+QFMT_VFS_OLD	e2fsprogs:quotaio	1	e2fsprogs:lib/support/quotaio.h:85	text-only	#define
+QFMT_VFS_V0	e2fsprogs:quotaio	2	e2fsprogs:lib/support/quotaio.h:86	text-only	#define
+QFMT_VFS_V1	e2fsprogs:quotaio	4	e2fsprogs:lib/support/quotaio.h:87	text-only	#define
+QUOTABLOCK_BITS	e2fsprogs:quotaio	10	e2fsprogs:lib/support/quotaio.h:80	text-only	#define
+QUOTABLOCK_SIZE	e2fsprogs:quotaio	(1 << QUOTABLOCK_BITS)	e2fsprogs:lib/support/quotaio.h:81	text-only	evaluates to 1024 (0x400)
+struct v2_disk_dqheader	e2fsprogs:v2_disk_dqheader	8	e2fsprogs:lib/support/quotaio_v2.h:19	parsed	sizeof in bytes; 2 fields
+v2_disk_dqheader.dqh_magic	e2fsprogs:v2_disk_dqheader	0	e2fsprogs:lib/support/quotaio_v2.h:20	parsed	type __le32; size 4; value is the byte offset
+v2_disk_dqheader.dqh_version	e2fsprogs:v2_disk_dqheader	4	e2fsprogs:lib/support/quotaio_v2.h:21	parsed	type __le32; size 4; value is the byte offset
+struct v2_disk_dqinfo	e2fsprogs:v2_disk_dqinfo	24	e2fsprogs:lib/support/quotaio_v2.h:28	parsed	sizeof in bytes; 6 fields
+v2_disk_dqinfo.dqi_bgrace	e2fsprogs:v2_disk_dqinfo	0	e2fsprogs:lib/support/quotaio_v2.h:29	parsed	type __le32; size 4; value is the byte offset
+v2_disk_dqinfo.dqi_blocks	e2fsprogs:v2_disk_dqinfo	12	e2fsprogs:lib/support/quotaio_v2.h:34	parsed	type __le32; size 4; value is the byte offset
+v2_disk_dqinfo.dqi_flags	e2fsprogs:v2_disk_dqinfo	8	e2fsprogs:lib/support/quotaio_v2.h:33	parsed	type __le32; size 4; value is the byte offset
+v2_disk_dqinfo.dqi_free_blk	e2fsprogs:v2_disk_dqinfo	16	e2fsprogs:lib/support/quotaio_v2.h:35	parsed	type __le32; size 4; value is the byte offset
+v2_disk_dqinfo.dqi_free_entry	e2fsprogs:v2_disk_dqinfo	20	e2fsprogs:lib/support/quotaio_v2.h:36	parsed	type __le32; size 4; value is the byte offset
+v2_disk_dqinfo.dqi_igrace	e2fsprogs:v2_disk_dqinfo	4	e2fsprogs:lib/support/quotaio_v2.h:31	parsed	type __le32; size 4; value is the byte offset
+struct v2r0_disk_dqblk	e2fsprogs:v2r0_disk_dqblk	48	e2fsprogs:lib/support/quotaio_v2.h:40	parsed	sizeof in bytes; 9 fields
+v2r0_disk_dqblk.dqb_bhardlimit	e2fsprogs:v2r0_disk_dqblk	16	e2fsprogs:lib/support/quotaio_v2.h:45	parsed	type __le32; size 4; value is the byte offset
+v2r0_disk_dqblk.dqb_bsoftlimit	e2fsprogs:v2r0_disk_dqblk	20	e2fsprogs:lib/support/quotaio_v2.h:47	parsed	type __le32; size 4; value is the byte offset
+v2r0_disk_dqblk.dqb_btime	e2fsprogs:v2r0_disk_dqblk	32	e2fsprogs:lib/support/quotaio_v2.h:50	parsed	type __le64; size 8; value is the byte offset
+v2r0_disk_dqblk.dqb_curinodes	e2fsprogs:v2r0_disk_dqblk	12	e2fsprogs:lib/support/quotaio_v2.h:44	parsed	type __le32; size 4; value is the byte offset
+v2r0_disk_dqblk.dqb_curspace	e2fsprogs:v2r0_disk_dqblk	24	e2fsprogs:lib/support/quotaio_v2.h:49	parsed	type __le64; size 8; value is the byte offset
+v2r0_disk_dqblk.dqb_id	e2fsprogs:v2r0_disk_dqblk	0	e2fsprogs:lib/support/quotaio_v2.h:41	parsed	type __le32; size 4; value is the byte offset
+v2r0_disk_dqblk.dqb_ihardlimit	e2fsprogs:v2r0_disk_dqblk	4	e2fsprogs:lib/support/quotaio_v2.h:42	parsed	type __le32; size 4; value is the byte offset
+v2r0_disk_dqblk.dqb_isoftlimit	e2fsprogs:v2r0_disk_dqblk	8	e2fsprogs:lib/support/quotaio_v2.h:43	parsed	type __le32; size 4; value is the byte offset
+v2r0_disk_dqblk.dqb_itime	e2fsprogs:v2r0_disk_dqblk	40	e2fsprogs:lib/support/quotaio_v2.h:51	parsed	type __le64; size 8; value is the byte offset
+struct v2r1_disk_dqblk	e2fsprogs:v2r1_disk_dqblk	72	e2fsprogs:lib/support/quotaio_v2.h:54	parsed	sizeof in bytes; 10 fields
+v2r1_disk_dqblk.dqb_bhardlimit	e2fsprogs:v2r1_disk_dqblk	32	e2fsprogs:lib/support/quotaio_v2.h:60	parsed	type __le64; size 8; value is the byte offset
+v2r1_disk_dqblk.dqb_bsoftlimit	e2fsprogs:v2r1_disk_dqblk	40	e2fsprogs:lib/support/quotaio_v2.h:62	parsed	type __le64; size 8; value is the byte offset
+v2r1_disk_dqblk.dqb_btime	e2fsprogs:v2r1_disk_dqblk	56	e2fsprogs:lib/support/quotaio_v2.h:65	parsed	type __le64; size 8; value is the byte offset
+v2r1_disk_dqblk.dqb_curinodes	e2fsprogs:v2r1_disk_dqblk	24	e2fsprogs:lib/support/quotaio_v2.h:59	parsed	type __le64; size 8; value is the byte offset
+v2r1_disk_dqblk.dqb_curspace	e2fsprogs:v2r1_disk_dqblk	48	e2fsprogs:lib/support/quotaio_v2.h:64	parsed	type __le64; size 8; value is the byte offset
+v2r1_disk_dqblk.dqb_id	e2fsprogs:v2r1_disk_dqblk	0	e2fsprogs:lib/support/quotaio_v2.h:55	parsed	type __le32; size 4; value is the byte offset
+v2r1_disk_dqblk.dqb_ihardlimit	e2fsprogs:v2r1_disk_dqblk	8	e2fsprogs:lib/support/quotaio_v2.h:57	parsed	type __le64; size 8; value is the byte offset
+v2r1_disk_dqblk.dqb_isoftlimit	e2fsprogs:v2r1_disk_dqblk	16	e2fsprogs:lib/support/quotaio_v2.h:58	parsed	type __le64; size 8; value is the byte offset
+v2r1_disk_dqblk.dqb_itime	e2fsprogs:v2r1_disk_dqblk	64	e2fsprogs:lib/support/quotaio_v2.h:66	parsed	type __le64; size 8; value is the byte offset
+v2r1_disk_dqblk.dqb_pad	e2fsprogs:v2r1_disk_dqblk	4	e2fsprogs:lib/support/quotaio_v2.h:56	parsed	type __le32; size 4; value is the byte offset
+fscrypt_context.v1	fscrypt_context	0	linux:fs/crypto/fscrypt_private.h:101	parsed	type struct fscrypt_context_v1; size 28; value is the byte offset
+fscrypt_context.v2	fscrypt_context	0	linux:fs/crypto/fscrypt_private.h:102	parsed	type struct fscrypt_context_v2; size 40; value is the byte offset
+fscrypt_context.version	fscrypt_context	0	linux:fs/crypto/fscrypt_private.h:100	parsed	type u8; size 1; value is the byte offset
+union fscrypt_context	fscrypt_context	40	linux:fs/crypto/fscrypt_private.h:99	parsed	sizeof in bytes; 3 fields
+fscrypt_context_v1.contents_encryption_mode	fscrypt_context_v1	1	linux:fs/crypto/fscrypt_private.h:71	parsed	type u8; size 1; value is the byte offset
+fscrypt_context_v1.filenames_encryption_mode	fscrypt_context_v1	2	linux:fs/crypto/fscrypt_private.h:72	parsed	type u8; size 1; value is the byte offset
+fscrypt_context_v1.flags	fscrypt_context_v1	3	linux:fs/crypto/fscrypt_private.h:73	parsed	type u8; size 1; value is the byte offset
+fscrypt_context_v1.master_key_descriptor	fscrypt_context_v1	4	linux:fs/crypto/fscrypt_private.h:74	parsed	type u8[8]; size 8; value is the byte offset
+fscrypt_context_v1.nonce	fscrypt_context_v1	12	linux:fs/crypto/fscrypt_private.h:75	parsed	type u8[16]; size 16; value is the byte offset
+fscrypt_context_v1.version	fscrypt_context_v1	0	linux:fs/crypto/fscrypt_private.h:70	parsed	type u8; size 1; value is the byte offset
+struct fscrypt_context_v1	fscrypt_context_v1	28	linux:fs/crypto/fscrypt_private.h:69	parsed	sizeof in bytes; 6 fields
+fscrypt_context_v2.__reserved	fscrypt_context_v2	5	linux:fs/crypto/fscrypt_private.h:84	parsed	type u8[3]; size 3; value is the byte offset
+fscrypt_context_v2.contents_encryption_mode	fscrypt_context_v2	1	linux:fs/crypto/fscrypt_private.h:80	parsed	type u8; size 1; value is the byte offset
+fscrypt_context_v2.filenames_encryption_mode	fscrypt_context_v2	2	linux:fs/crypto/fscrypt_private.h:81	parsed	type u8; size 1; value is the byte offset
+fscrypt_context_v2.flags	fscrypt_context_v2	3	linux:fs/crypto/fscrypt_private.h:82	parsed	type u8; size 1; value is the byte offset
+fscrypt_context_v2.log2_data_unit_size	fscrypt_context_v2	4	linux:fs/crypto/fscrypt_private.h:83	parsed	type u8; size 1; value is the byte offset
+fscrypt_context_v2.master_key_identifier	fscrypt_context_v2	8	linux:fs/crypto/fscrypt_private.h:85	parsed	type u8[16]; size 16; value is the byte offset
+fscrypt_context_v2.nonce	fscrypt_context_v2	24	linux:fs/crypto/fscrypt_private.h:86	parsed	type u8[16]; size 16; value is the byte offset
+fscrypt_context_v2.version	fscrypt_context_v2	0	linux:fs/crypto/fscrypt_private.h:79	parsed	type u8; size 1; value is the byte offset
+struct fscrypt_context_v2	fscrypt_context_v2	40	linux:fs/crypto/fscrypt_private.h:78	parsed	sizeof in bytes; 8 fields
+fscrypt_policy_v1.contents_encryption_mode	fscrypt_policy_v1	1	linux:include/uapi/linux/fscrypt.h:44	parsed	type __u8; size 1; value is the byte offset
+fscrypt_policy_v1.filenames_encryption_mode	fscrypt_policy_v1	2	linux:include/uapi/linux/fscrypt.h:45	parsed	type __u8; size 1; value is the byte offset
+fscrypt_policy_v1.flags	fscrypt_policy_v1	3	linux:include/uapi/linux/fscrypt.h:46	parsed	type __u8; size 1; value is the byte offset
+fscrypt_policy_v1.master_key_descriptor	fscrypt_policy_v1	4	linux:include/uapi/linux/fscrypt.h:47	parsed	type __u8[8]; size 8; value is the byte offset
+fscrypt_policy_v1.version	fscrypt_policy_v1	0	linux:include/uapi/linux/fscrypt.h:43	parsed	type __u8; size 1; value is the byte offset
+struct fscrypt_policy_v1	fscrypt_policy_v1	12	linux:include/uapi/linux/fscrypt.h:42	parsed	sizeof in bytes; 5 fields
+fscrypt_policy_v2.__reserved	fscrypt_policy_v2	5	linux:include/uapi/linux/fscrypt.h:74	parsed	type __u8[3]; size 3; value is the byte offset
+fscrypt_policy_v2.contents_encryption_mode	fscrypt_policy_v2	1	linux:include/uapi/linux/fscrypt.h:70	parsed	type __u8; size 1; value is the byte offset
+fscrypt_policy_v2.filenames_encryption_mode	fscrypt_policy_v2	2	linux:include/uapi/linux/fscrypt.h:71	parsed	type __u8; size 1; value is the byte offset
+fscrypt_policy_v2.flags	fscrypt_policy_v2	3	linux:include/uapi/linux/fscrypt.h:72	parsed	type __u8; size 1; value is the byte offset
+fscrypt_policy_v2.log2_data_unit_size	fscrypt_policy_v2	4	linux:include/uapi/linux/fscrypt.h:73	parsed	type __u8; size 1; value is the byte offset
+fscrypt_policy_v2.master_key_identifier	fscrypt_policy_v2	8	linux:include/uapi/linux/fscrypt.h:75	parsed	type __u8[16]; size 16; value is the byte offset
+fscrypt_policy_v2.version	fscrypt_policy_v2	0	linux:include/uapi/linux/fscrypt.h:69	parsed	type __u8; size 1; value is the byte offset
+struct fscrypt_policy_v2	fscrypt_policy_v2	24	linux:include/uapi/linux/fscrypt.h:68	parsed	sizeof in bytes; 7 fields
+fsverity_descriptor.__reserved	fsverity_descriptor	112	linux:include/uapi/linux/fsverity.h:60	parsed	type __u8[144]; size 144; value is the byte offset
+fsverity_descriptor.data_size	fsverity_descriptor	8	linux:include/uapi/linux/fsverity.h:57	parsed	type __le64; size 8; value is the byte offset
+fsverity_descriptor.hash_algorithm	fsverity_descriptor	1	linux:include/uapi/linux/fsverity.h:49	parsed	type __u8; size 1; value is the byte offset
+fsverity_descriptor.log_blocksize	fsverity_descriptor	2	linux:include/uapi/linux/fsverity.h:50	parsed	type __u8; size 1; value is the byte offset
+fsverity_descriptor.root_hash	fsverity_descriptor	16	linux:include/uapi/linux/fsverity.h:58	parsed	type __u8[64]; size 64; value is the byte offset
+fsverity_descriptor.salt	fsverity_descriptor	80	linux:include/uapi/linux/fsverity.h:59	parsed	type __u8[32]; size 32; value is the byte offset
+fsverity_descriptor.salt_size	fsverity_descriptor	3	linux:include/uapi/linux/fsverity.h:51	parsed	type __u8; size 1; value is the byte offset
+fsverity_descriptor.sig_size	fsverity_descriptor	4	linux:include/uapi/linux/fsverity.h:53	parsed	type __le32; size 4; value is the byte offset
+fsverity_descriptor.signature	fsverity_descriptor	256	linux:include/uapi/linux/fsverity.h:62	parsed	type __u8[]; size 0; value is the byte offset
+fsverity_descriptor.version	fsverity_descriptor	0	linux:include/uapi/linux/fsverity.h:48	parsed	type __u8; size 1; value is the byte offset
+struct fsverity_descriptor	fsverity_descriptor	256	linux:include/uapi/linux/fsverity.h:47	parsed	sizeof in bytes; 10 fields
+posix_acl_xattr_entry.e_id	posix_acl_xattr_entry	4	linux:include/uapi/linux/posix_acl_xattr.h:32	parsed	type __le32; size 4; value is the byte offset
+posix_acl_xattr_entry.e_perm	posix_acl_xattr_entry	2	linux:include/uapi/linux/posix_acl_xattr.h:31	parsed	type __le16; size 2; value is the byte offset
+posix_acl_xattr_entry.e_tag	posix_acl_xattr_entry	0	linux:include/uapi/linux/posix_acl_xattr.h:30	parsed	type __le16; size 2; value is the byte offset
+struct posix_acl_xattr_entry	posix_acl_xattr_entry	8	linux:include/uapi/linux/posix_acl_xattr.h:29	parsed	sizeof in bytes; 3 fields
+posix_acl_xattr_header.a_version	posix_acl_xattr_header	0	linux:include/uapi/linux/posix_acl_xattr.h:36	parsed	type __le32; size 4; value is the byte offset
+struct posix_acl_xattr_header	posix_acl_xattr_header	4	linux:include/uapi/linux/posix_acl_xattr.h:35	parsed	sizeof in bytes; 1 fields
+qt_disk_dqdbheader.dqdh_entries	qt_disk_dqdbheader	8	linux:fs/quota/quota_tree.h:19	parsed	type __le16; size 2; value is the byte offset
+qt_disk_dqdbheader.dqdh_next_free	qt_disk_dqdbheader	0	linux:fs/quota/quota_tree.h:17	parsed	type __le32; size 4; value is the byte offset
+qt_disk_dqdbheader.dqdh_pad1	qt_disk_dqdbheader	10	linux:fs/quota/quota_tree.h:20	parsed	type __le16; size 2; value is the byte offset
+qt_disk_dqdbheader.dqdh_pad2	qt_disk_dqdbheader	12	linux:fs/quota/quota_tree.h:21	parsed	type __le32; size 4; value is the byte offset
+qt_disk_dqdbheader.dqdh_prev_free	qt_disk_dqdbheader	4	linux:fs/quota/quota_tree.h:18	parsed	type __le32; size 4; value is the byte offset
+struct qt_disk_dqdbheader	qt_disk_dqdbheader	16	linux:fs/quota/quota_tree.h:16	parsed	sizeof in bytes; 5 fields
+QT_TREEOFF	quota_tree	1	linux:fs/quota/quota_tree.h:24	text-only	#define
+V2_DQBLKSIZE_BITS	quota_v2	10	linux:fs/quota/quotaio_v2.h:74	text-only	#define
+V2_DQINFOOFF	quota_v2	sizeof(struct v2_disk_dqheader)	linux:fs/quota/quotaio_v2.h:73	text-only	#define
+V2_INITQMAGICS[GRPQUOTA]	quota_v2	0xd9c01927	linux:fs/quota/quotaio_v2.h:17	text-only	entry of V2_INITQMAGICS
+V2_INITQMAGICS[PRJQUOTA]	quota_v2	0xd9c03f14	linux:fs/quota/quotaio_v2.h:18	text-only	entry of V2_INITQMAGICS
+V2_INITQMAGICS[USRQUOTA]	quota_v2	0xd9c01f11	linux:fs/quota/quotaio_v2.h:16	text-only	entry of V2_INITQMAGICS
+V2_INITQVERSIONS[GRPQUOTA]	quota_v2	1	linux:fs/quota/quotaio_v2.h:23	text-only	entry of V2_INITQVERSIONS
+V2_INITQVERSIONS[PRJQUOTA]	quota_v2	1	linux:fs/quota/quotaio_v2.h:24	text-only	entry of V2_INITQVERSIONS
+V2_INITQVERSIONS[USRQUOTA]	quota_v2	1	linux:fs/quota/quotaio_v2.h:22	text-only	entry of V2_INITQVERSIONS
+UTF8_NFDI	utf8_normalization	0	linux:include/linux/unicode.h:47	parsed	enumerator of enum utf8_normalization
+UTF8_NFDICF	utf8_normalization	1	linux:include/linux/unicode.h:48	parsed	enumerator of enum utf8_normalization
+UTF8_NMAX	utf8_normalization	2	linux:include/linux/unicode.h:49	parsed	enumerator of enum utf8_normalization
+utf8agetab[0]	utf8agetab	0x0	linux:fs/unicode/utf8data.c_shipped:8	text-only	terminator of the version list
+utf8agetab[10]	utf8agetab	0x50100	linux:fs/unicode/utf8data.c_shipped:18	text-only	Unicode 5.1.0
+utf8agetab[11]	utf8agetab	0x50200	linux:fs/unicode/utf8data.c_shipped:19	text-only	Unicode 5.2.0
+utf8agetab[12]	utf8agetab	0x60000	linux:fs/unicode/utf8data.c_shipped:20	text-only	Unicode 6.0.0
+utf8agetab[13]	utf8agetab	0x60100	linux:fs/unicode/utf8data.c_shipped:21	text-only	Unicode 6.1.0
+utf8agetab[14]	utf8agetab	0x60200	linux:fs/unicode/utf8data.c_shipped:22	text-only	Unicode 6.2.0
+utf8agetab[15]	utf8agetab	0x60300	linux:fs/unicode/utf8data.c_shipped:23	text-only	Unicode 6.3.0
+utf8agetab[16]	utf8agetab	0x70000	linux:fs/unicode/utf8data.c_shipped:24	text-only	Unicode 7.0.0
+utf8agetab[17]	utf8agetab	0x80000	linux:fs/unicode/utf8data.c_shipped:25	text-only	Unicode 8.0.0
+utf8agetab[18]	utf8agetab	0x90000	linux:fs/unicode/utf8data.c_shipped:26	text-only	Unicode 9.0.0
+utf8agetab[19]	utf8agetab	0xa0000	linux:fs/unicode/utf8data.c_shipped:27	text-only	Unicode 10.0.0
+utf8agetab[1]	utf8agetab	0x10100	linux:fs/unicode/utf8data.c_shipped:9	text-only	Unicode 1.1.0
+utf8agetab[20]	utf8agetab	0xb0000	linux:fs/unicode/utf8data.c_shipped:28	text-only	Unicode 11.0.0
+utf8agetab[21]	utf8agetab	0xc0000	linux:fs/unicode/utf8data.c_shipped:29	text-only	Unicode 12.0.0
+utf8agetab[22]	utf8agetab	0xc0100	linux:fs/unicode/utf8data.c_shipped:30	text-only	Unicode 12.1.0
+utf8agetab[2]	utf8agetab	0x20000	linux:fs/unicode/utf8data.c_shipped:10	text-only	Unicode 2.0.0
+utf8agetab[3]	utf8agetab	0x20100	linux:fs/unicode/utf8data.c_shipped:11	text-only	Unicode 2.1.0
+utf8agetab[4]	utf8agetab	0x30000	linux:fs/unicode/utf8data.c_shipped:12	text-only	Unicode 3.0.0
+utf8agetab[5]	utf8agetab	0x30100	linux:fs/unicode/utf8data.c_shipped:13	text-only	Unicode 3.1.0
+utf8agetab[6]	utf8agetab	0x30200	linux:fs/unicode/utf8data.c_shipped:14	text-only	Unicode 3.2.0
+utf8agetab[7]	utf8agetab	0x40000	linux:fs/unicode/utf8data.c_shipped:15	text-only	Unicode 4.0.0
+utf8agetab[8]	utf8agetab	0x40100	linux:fs/unicode/utf8data.c_shipped:16	text-only	Unicode 4.1.0
+utf8agetab[9]	utf8agetab	0x50000	linux:fs/unicode/utf8data.c_shipped:17	text-only	Unicode 5.0.0
+struct v2_disk_dqheader	v2_disk_dqheader	8	linux:fs/quota/quotaio_v2.h:28	parsed	sizeof in bytes; 2 fields
+v2_disk_dqheader.dqh_magic	v2_disk_dqheader	0	linux:fs/quota/quotaio_v2.h:29	parsed	type __le32; size 4; value is the byte offset
+v2_disk_dqheader.dqh_version	v2_disk_dqheader	4	linux:fs/quota/quotaio_v2.h:30	parsed	type __le32; size 4; value is the byte offset
+struct v2_disk_dqinfo	v2_disk_dqinfo	24	linux:fs/quota/quotaio_v2.h:64	parsed	sizeof in bytes; 6 fields
+v2_disk_dqinfo.dqi_bgrace	v2_disk_dqinfo	0	linux:fs/quota/quotaio_v2.h:65	parsed	type __le32; size 4; value is the byte offset
+v2_disk_dqinfo.dqi_blocks	v2_disk_dqinfo	12	linux:fs/quota/quotaio_v2.h:68	parsed	type __le32; size 4; value is the byte offset
+v2_disk_dqinfo.dqi_flags	v2_disk_dqinfo	8	linux:fs/quota/quotaio_v2.h:67	parsed	type __le32; size 4; value is the byte offset
+v2_disk_dqinfo.dqi_free_blk	v2_disk_dqinfo	16	linux:fs/quota/quotaio_v2.h:69	parsed	type __le32; size 4; value is the byte offset
+v2_disk_dqinfo.dqi_free_entry	v2_disk_dqinfo	20	linux:fs/quota/quotaio_v2.h:70	parsed	type __le32; size 4; value is the byte offset
+v2_disk_dqinfo.dqi_igrace	v2_disk_dqinfo	4	linux:fs/quota/quotaio_v2.h:66	parsed	type __le32; size 4; value is the byte offset
+struct v2r0_disk_dqblk	v2r0_disk_dqblk	48	linux:fs/quota/quotaio_v2.h:38	parsed	sizeof in bytes; 9 fields
+v2r0_disk_dqblk.dqb_bhardlimit	v2r0_disk_dqblk	16	linux:fs/quota/quotaio_v2.h:43	parsed	type __le32; size 4; value is the byte offset
+v2r0_disk_dqblk.dqb_bsoftlimit	v2r0_disk_dqblk	20	linux:fs/quota/quotaio_v2.h:44	parsed	type __le32; size 4; value is the byte offset
+v2r0_disk_dqblk.dqb_btime	v2r0_disk_dqblk	32	linux:fs/quota/quotaio_v2.h:46	parsed	type __le64; size 8; value is the byte offset
+v2r0_disk_dqblk.dqb_curinodes	v2r0_disk_dqblk	12	linux:fs/quota/quotaio_v2.h:42	parsed	type __le32; size 4; value is the byte offset
+v2r0_disk_dqblk.dqb_curspace	v2r0_disk_dqblk	24	linux:fs/quota/quotaio_v2.h:45	parsed	type __le64; size 8; value is the byte offset
+v2r0_disk_dqblk.dqb_id	v2r0_disk_dqblk	0	linux:fs/quota/quotaio_v2.h:39	parsed	type __le32; size 4; value is the byte offset
+v2r0_disk_dqblk.dqb_ihardlimit	v2r0_disk_dqblk	4	linux:fs/quota/quotaio_v2.h:40	parsed	type __le32; size 4; value is the byte offset
+v2r0_disk_dqblk.dqb_isoftlimit	v2r0_disk_dqblk	8	linux:fs/quota/quotaio_v2.h:41	parsed	type __le32; size 4; value is the byte offset
+v2r0_disk_dqblk.dqb_itime	v2r0_disk_dqblk	40	linux:fs/quota/quotaio_v2.h:47	parsed	type __le64; size 8; value is the byte offset
+struct v2r1_disk_dqblk	v2r1_disk_dqblk	72	linux:fs/quota/quotaio_v2.h:50	parsed	sizeof in bytes; 10 fields
+v2r1_disk_dqblk.dqb_bhardlimit	v2r1_disk_dqblk	32	linux:fs/quota/quotaio_v2.h:56	parsed	type __le64; size 8; value is the byte offset
+v2r1_disk_dqblk.dqb_bsoftlimit	v2r1_disk_dqblk	40	linux:fs/quota/quotaio_v2.h:57	parsed	type __le64; size 8; value is the byte offset
+v2r1_disk_dqblk.dqb_btime	v2r1_disk_dqblk	56	linux:fs/quota/quotaio_v2.h:59	parsed	type __le64; size 8; value is the byte offset
+v2r1_disk_dqblk.dqb_curinodes	v2r1_disk_dqblk	24	linux:fs/quota/quotaio_v2.h:55	parsed	type __le64; size 8; value is the byte offset
+v2r1_disk_dqblk.dqb_curspace	v2r1_disk_dqblk	48	linux:fs/quota/quotaio_v2.h:58	parsed	type __le64; size 8; value is the byte offset
+v2r1_disk_dqblk.dqb_id	v2r1_disk_dqblk	0	linux:fs/quota/quotaio_v2.h:51	parsed	type __le32; size 4; value is the byte offset
+v2r1_disk_dqblk.dqb_ihardlimit	v2r1_disk_dqblk	8	linux:fs/quota/quotaio_v2.h:53	parsed	type __le64; size 8; value is the byte offset
+v2r1_disk_dqblk.dqb_isoftlimit	v2r1_disk_dqblk	16	linux:fs/quota/quotaio_v2.h:54	parsed	type __le64; size 8; value is the byte offset
+v2r1_disk_dqblk.dqb_itime	v2r1_disk_dqblk	64	linux:fs/quota/quotaio_v2.h:60	parsed	type __le64; size 8; value is the byte offset
+v2r1_disk_dqblk.dqb_pad	v2r1_disk_dqblk	4	linux:fs/quota/quotaio_v2.h:52	parsed	type __le32; size 4; value is the byte offset

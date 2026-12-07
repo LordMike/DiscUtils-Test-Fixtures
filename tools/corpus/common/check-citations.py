@@ -6,7 +6,8 @@ Usage:
 
 Needs Python 3.9 or later and git. Source trees are read from ${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<tag> (as fetched by
 tools/corpus/<fs>/fetch-sources.sh); a tag without its own checkout is read with `git show <tag>:<path>` from any checkout of the
-same source, which needs that checkout to have history (it may fetch missing blobs).
+same source, which needs that checkout to have history (it may fetch missing blobs). Each checkout is read through one long-running
+`git cat-file --batch` process instead of one git process per citation: on Windows starting a process can take seconds under load.
 
 Run it from the repository root. Sources are git trees at a tag, or documents kept as text files under <name>/<version>/; a
 citation of `catalog/<fs>/observations/...` is read from the repository.
@@ -49,6 +50,34 @@ def norm(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
+class Batch:
+    """One `git cat-file --batch` process per checkout, kept open for the whole run."""
+
+    def __init__(self, repo):
+        self.repo = repo
+        self.proc =subprocess.Popen(["git", "-C", str(repo), "cat-file", "--batch"], stdin=subprocess.PIPE,
+                                     stdout=subprocess.PIPE)
+
+    def get(self, spec):
+        """(bytes, type) of the object named by spec, or None when it does not exist."""
+        if any(c.isspace() for c in spec):
+            # The batch may cut a name at whitespace: read such a name with its own process.
+            run = subprocess.run(["git", "-C", str(self.repo), "cat-file", "-p", spec], capture_output=True)
+            kind = subprocess.run(["git", "-C", str(self.repo), "cat-file", "-t", spec], capture_output=True)
+            return (run.stdout, kind.stdout.strip()) if run.returncode == 0 and kind.returncode == 0 else None
+        self.proc.stdin.write(spec.encode("utf-8") + b"\n")
+        self.proc.stdin.flush()
+        header = self.proc.stdout.readline()
+        if not header:
+            raise RuntimeError(f"git cat-file --batch stopped while reading {spec}")
+        parts = header.split()
+        if len(parts) != 3 or parts[1] in (b"missing", b"ambiguous"):
+            return None
+        data = self.proc.stdout.read(int(parts[2]))
+        self.proc.stdout.read(1)
+        return data, parts[1]
+
+
 class Trees:
     def __init__(self, sources):
         self.root = corpus_root()
@@ -57,6 +86,19 @@ class Trees:
         self.names = sorted({cache_name(s) for s in sources if s.get("repo") or s.get("paths")})
         self.missing = [n for n in self.names if not (self.root / n).is_dir()]
         self.cache = {}
+        self.batches = {}
+
+    def batch(self, repo):
+        if repo not in self.batches:
+            self.batches[repo] = Batch(repo)
+        return self.batches[repo]
+
+    def has_commit(self, sha):
+        key = ("commit", sha)
+        if key not in self.cache:
+            self.cache[key] = any(self.batch(repo).get(f"{sha}^{{commit}}") is not None
+                                  for name in self.names for repo in self.checkouts(name))
+        return self.cache[key]
 
     def checkouts(self, name):
         base = self.root / name
@@ -74,9 +116,9 @@ class Trees:
             text = direct.read_text(encoding="utf-8", errors="replace")
         else:
             for repo in self.checkouts(name):
-                run = subprocess.run(["git", "-C", str(repo), "show", f"{tag}:{path}"], capture_output=True)
-                if run.returncode == 0:
-                    text = run.stdout.decode("utf-8", errors="replace")
+                got = self.batch(repo).get(f"{tag}:{path}")
+                if got is not None and got[1] == b"blob":
+                    text = got[0].decode("utf-8", errors="replace")
                     break
         self.cache[key] = text
         return text
@@ -116,10 +158,8 @@ def citations(value, path=""):
 
 
 def check_commit(trees, rid, where, sha):
-    for name in trees.names:
-        for repo in trees.checkouts(name):
-            if subprocess.run(["git", "-C", str(repo), "cat-file", "-e", f"{sha}^{{commit}}"], capture_output=True).returncode == 0:
-                return []
+    if trees.has_commit(sha):
+        return []
     return [f"{rid} {where}: commit {sha} not found in any source"]
 
 
@@ -175,13 +215,14 @@ def check_searched(trees, rid, index, entry):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    argv, sample = sys.argv[1:], 1
+    if "--searched-sample" in argv:
+        at = argv.index("--searched-sample")
+        sample = max(1, int(argv[at + 1]))
+        del argv[at:at + 2]
+    args = [a for a in argv if not a.startswith("--")]
     if len(args) != 2:
         sys.exit(__doc__)
-    sample = 1
-    if "--searched-sample" in sys.argv:
-        sample = max(1, int(sys.argv[sys.argv.index("--searched-sample") + 1]))
-        args = [a for a in args if a != str(sample)]
     catalog, sources_file = args[0], args[1]
     with open(sources_file, encoding="utf-8") as handle:
         sources = json.load(handle)

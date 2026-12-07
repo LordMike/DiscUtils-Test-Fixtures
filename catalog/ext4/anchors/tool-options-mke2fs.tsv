@@ -1,0 +1,180 @@
+item	group	value	ref	how	notes
+mke2fs.conf:auto_64-bit_support	conf-key	0	e2fsprogs:misc/mke2fs.c:2390	text-only	get_bool_from_profile; read as defaults.auto_64-bit_support and, per fs type, fs_types.<type>.auto_64-bit_support
+mke2fs.conf:base_features	conf-key	"sparse_super,large_file,filetype,resize_inode,dir_index"	e2fsprogs:misc/mke2fs.c:2247	text-only	get_string_from_profile; read as defaults.base_features and, per fs type, fs_types.<type>.base_features
+mke2fs.conf:blocksize	conf-key	4096	e2fsprogs:misc/mke2fs.c:2351	text-only	get_int_from_profile; read as defaults.blocksize and, per fs type, fs_types.<type>.blocksize
+mke2fs.conf:cluster_size	conf-key	blocksize*16	e2fsprogs:misc/mke2fs.c:2482	text-only	get_int_from_profile; read as defaults.cluster_size and, per fs type, fs_types.<type>.cluster_size
+mke2fs.conf:default_features	conf-key	""	e2fsprogs:misc/mke2fs.c:2268	text-only	get_string_from_profile; read as defaults.default_features and, per fs type, fs_types.<type>.default_features
+mke2fs.conf:default_mntopts	conf-key	"acl,user_xattr"	e2fsprogs:misc/mke2fs.c:2253	text-only	get_string_from_profile; read as defaults.default_mntopts and, per fs type, fs_types.<type>.default_mntopts
+mke2fs.conf:defaults.creator_os	conf-key	0	e2fsprogs:misc/mke2fs.c:2227	text-only	profile_get_string; direct profile lookup
+mke2fs.conf:defaults.fs_type	conf-key	"ext2"	e2fsprogs:misc/mke2fs.c:1466	text-only	profile_get_string; direct profile lookup
+mke2fs.conf:defaults.undo_dir	conf-key	"/var/lib/e2fsprogs"	e2fsprogs:misc/mke2fs.c:3003	text-only	profile_get_string; direct profile lookup
+mke2fs.conf:devices.*.fs_type	conf-key	0	e2fsprogs:misc/mke2fs.c:2221	text-only	profile_get_string; direct profile lookup; * stands for device_name
+mke2fs.conf:devices.*.usage_types	conf-key	0	e2fsprogs:misc/mke2fs.c:2224	text-only	profile_get_string; direct profile lookup; * stands for device_name
+mke2fs.conf:discard	conf-key	discard	e2fsprogs:misc/mke2fs.c:2626	text-only	get_bool_from_profile; read as defaults.discard and, per fs type, fs_types.<type>.discard
+mke2fs.conf:enable_periodic_fsck	conf-key	0	e2fsprogs:misc/mke2fs.c:3430	text-only	get_bool_from_profile; read as defaults.enable_periodic_fsck and, per fs type, fs_types.<type>.enable_periodic_fsck
+mke2fs.conf:encoding	conf-key	"utf8"	e2fsprogs:misc/mke2fs.c:2647	text-only	get_string_from_profile; read as defaults.encoding and, per fs type, fs_types.<type>.encoding
+mke2fs.conf:encoding_flags	conf-key	NULL	e2fsprogs:misc/mke2fs.c:2659	text-only	get_string_from_profile; read as defaults.encoding_flags and, per fs type, fs_types.<type>.encoding_flags
+mke2fs.conf:errors	conf-key	NULL	e2fsprogs:misc/mke2fs.c:3177	text-only	get_string_from_profile; read as defaults.errors and, per fs type, fs_types.<type>.errors
+mke2fs.conf:flex_bg_size	conf-key	16	e2fsprogs:misc/mke2fs.c:2804	text-only	get_uint_from_profile; read as defaults.flex_bg_size and, per fs type, fs_types.<type>.flex_bg_size
+mke2fs.conf:force_undo	conf-key	0	e2fsprogs:misc/mke2fs.c:2935	text-only	get_int_from_profile; read as defaults.force_undo and, per fs type, fs_types.<type>.force_undo
+mke2fs.conf:fs_types.*.features	conf-key	""	e2fsprogs:misc/mke2fs.c:2261	text-only	profile_get_string; direct profile lookup; * stands for *cpp
+mke2fs.conf:fs_types.*.options	conf-key	""	e2fsprogs:misc/mke2fs.c:2676	text-only	profile_get_string; direct profile lookup; * stands for *cpp
+mke2fs.conf:hash_alg	conf-key	"half_md4"	e2fsprogs:misc/mke2fs.c:3402	text-only	get_string_from_profile; read as defaults.hash_alg and, per fs type, fs_types.<type>.hash_alg
+mke2fs.conf:inode_ratio	conf-key	8192	e2fsprogs:misc/mke2fs.c:2504	text-only	get_int_from_profile; read as defaults.inode_ratio and, per fs type, fs_types.<type>.inode_ratio
+mke2fs.conf:inode_size	conf-key	0	e2fsprogs:misc/mke2fs.c:2734	text-only	get_int_from_profile; read as defaults.inode_size and, per fs type, fs_types.<type>.inode_size; also at lines 2802
+mke2fs.conf:journal_location	conf-key	""	e2fsprogs:misc/mke2fs.c:2633	text-only	get_string_from_profile; read as defaults.journal_location and, per fs type, fs_types.<type>.journal_location
+mke2fs.conf:lazy_itable_init	conf-key	lazy_itable_init	e2fsprogs:misc/mke2fs.c:2623	text-only	get_bool_from_profile; read as defaults.lazy_itable_init and, per fs type, fs_types.<type>.lazy_itable_init
+mke2fs.conf:lazy_journal_init	conf-key	0	e2fsprogs:misc/mke2fs.c:2627	text-only	get_bool_from_profile; read as defaults.lazy_journal_init and, per fs type, fs_types.<type>.lazy_journal_init
+mke2fs.conf:num_backup_sb	conf-key	2	e2fsprogs:misc/mke2fs.c:2578	text-only	get_int_from_profile; read as defaults.num_backup_sb and, per fs type, fs_types.<type>.num_backup_sb
+mke2fs.conf:options.old_bitmaps	conf-key	0	e2fsprogs:misc/mke2fs.c:3252	text-only	profile_get_boolean; direct profile lookup
+mke2fs.conf:options.proceed_delay	conf-key	0	e2fsprogs:misc/mke2fs.c:2147	text-only	profile_get_integer; direct profile lookup
+mke2fs.conf:options.sync_kludge	conf-key	0	e2fsprogs:misc/mke2fs.c:2141	text-only	profile_get_integer; direct profile lookup
+mke2fs.conf:packed_meta_blocks	conf-key	0	e2fsprogs:misc/mke2fs.c:2641	text-only	get_bool_from_profile; read as defaults.packed_meta_blocks and, per fs type, fs_types.<type>.packed_meta_blocks
+mke2fs.conf:reserved_ratio	conf-key	5.0	e2fsprogs:misc/mke2fs.c:2441	text-only	get_double_from_profile; read as defaults.reserved_ratio and, per fs type, fs_types.<type>.reserved_ratio
+mke2fs.conf:set_raid_stride	conf-key	"always"	e2fsprogs:misc/mke2fs.c:2538	text-only	get_string_from_profile; read as defaults.set_raid_stride and, per fs type, fs_types.<type>.set_raid_stride
+mke2fs.conf:set_raid_stripe	conf-key	"disk"	e2fsprogs:misc/mke2fs.c:2547	text-only	get_string_from_profile; read as defaults.set_raid_stripe and, per fs type, fs_types.<type>.set_raid_stripe
+mke2fs.conf:warn_y2038_dates	conf-key	1	e2fsprogs:misc/mke2fs.c:2849	text-only	get_bool_from_profile; read as defaults.warn_y2038_dates and, per fs type, fs_types.<type>.warn_y2038_dates
+mkfs.ext4:-o	creator-os	FreeBSD	e2fsprogs:lib/e2p/ostype.c:21	text-only	os_tab index 3; e2p_string2os compares with strcasecmp
+mkfs.ext4:-o	creator-os	Hurd	e2fsprogs:lib/e2p/ostype.c:19	text-only	os_tab index 1; e2p_string2os compares with strcasecmp
+mkfs.ext4:-o	creator-os	Linux	e2fsprogs:lib/e2p/ostype.c:18	text-only	os_tab index 0; e2p_string2os compares with strcasecmp
+mkfs.ext4:-o	creator-os	Lites	e2fsprogs:lib/e2p/ostype.c:22	text-only	os_tab index 4; e2p_string2os compares with strcasecmp
+mkfs.ext4:-o	creator-os	Masix	e2fsprogs:lib/e2p/ostype.c:20	text-only	os_tab index 2; e2p_string2os compares with strcasecmp
+env:E2FSPROGS_UNDO_DIR	env	E2FSPROGS_UNDO_DIR	e2fsprogs:misc/mke2fs.c:3001	text-only	getenv in mke2fs.c
+env:MKE2FS_CONFIG	env	MKE2FS_CONFIG	e2fsprogs:misc/mke2fs.c:1772	text-only	getenv in mke2fs.c
+env:MKE2FS_DEVICE_PHYS_SECTSIZE	env	MKE2FS_DEVICE_PHYS_SECTSIZE	e2fsprogs:misc/mke2fs.c:2342	text-only	getenv in mke2fs.c
+env:MKE2FS_DEVICE_SECTSIZE	env	MKE2FS_DEVICE_SECTSIZE	e2fsprogs:misc/mke2fs.c:2339	text-only	getenv in mke2fs.c
+env:MKE2FS_FIRST_META_BG	env	MKE2FS_FIRST_META_BG	e2fsprogs:misc/mke2fs.c:2478	text-only	getenv in mke2fs.c
+env:MKE2FS_SKIP_CHECK_MSG	env	MKE2FS_SKIP_CHECK_MSG	e2fsprogs:misc/mke2fs.c:3770	text-only	getenv in mke2fs.c
+env:MKE2FS_SYNC	env	MKE2FS_SYNC	e2fsprogs:misc/mke2fs.c:2143	text-only	getenv in mke2fs.c
+env:PATH	env	PATH	e2fsprogs:misc/mke2fs.c:1710	text-only	getenv in mke2fs.c
+env:TEST_IO_BLOCK	env	TEST_IO_BLOCK	e2fsprogs:misc/mke2fs.c:2099	text-only	getenv in mke2fs.c; also at lines 3233
+env:TEST_IO_FLAGS	env	TEST_IO_FLAGS	e2fsprogs:misc/mke2fs.c:2099	text-only	getenv in mke2fs.c; also at lines 3233
+mkfs.ext4:-E	extended-option	android_sparse	e2fsprogs:misc/mke2fs.c:1163	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	assume_storage_prezeroed	e2fsprogs:misc/mke2fs.c:1084	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	desc-size	e2fsprogs:misc/mke2fs.c:877	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	desc_size	e2fsprogs:misc/mke2fs.c:878	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	discard	e2fsprogs:misc/mke2fs.c:1137	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	encoding	e2fsprogs:misc/mke2fs.c:1165	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	encoding_flags	e2fsprogs:misc/mke2fs.c:1179	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	hash_seed	e2fsprogs:misc/mke2fs.c:908	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	lazy_itable_init	e2fsprogs:misc/mke2fs.c:1079	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	lazy_journal_init	e2fsprogs:misc/mke2fs.c:1089	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	mmp_update_interval	e2fsprogs:misc/mke2fs.c:934	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	no_copy_xattrs	e2fsprogs:misc/mke2fs.c:948	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	nodiscard	e2fsprogs:misc/mke2fs.c:1139	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	num_backup_sb	e2fsprogs:misc/mke2fs.c:951	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	offset	e2fsprogs:misc/mke2fs.c:921	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	orphan_file_size	e2fsprogs:misc/mke2fs.c:1185	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	packed_meta_blocks	e2fsprogs:misc/mke2fs.c:966	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	quotatype	e2fsprogs:misc/mke2fs.c:1141	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	resize	e2fsprogs:misc/mke2fs.c:1002	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	revision	e2fsprogs:misc/mke2fs.c:1059	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	root_owner	e2fsprogs:misc/mke2fs.c:1095	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	root_perms	e2fsprogs:misc/mke2fs.c:1118	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	root_selinux	e2fsprogs:misc/mke2fs.c:1122	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	stride	e2fsprogs:misc/mke2fs.c:973	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	stripe-width	e2fsprogs:misc/mke2fs.c:987	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	stripe_width	e2fsprogs:misc/mke2fs.c:988	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-E	extended-option	test_fs	e2fsprogs:misc/mke2fs.c:1077	text-only	tested by strcmp on token in parse_extended_opts
+mkfs.ext4:-O	feature:ok_features	64bit	e2fsprogs:lib/e2p/feature.c:103	text-only	class=incompat; mask=EXT4_FEATURE_INCOMPAT_64BIT (0x0080); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	bigalloc	e2fsprogs:lib/e2p/feature.c:72	text-only	class=ro_compat; mask=EXT4_FEATURE_RO_COMPAT_BIGALLOC (0x0200); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	casefold	e2fsprogs:lib/e2p/feature.c:121	text-only	class=incompat; mask=EXT4_FEATURE_INCOMPAT_CASEFOLD (0x20000); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	dir_index	e2fsprogs:lib/e2p/feature.c:39	text-only	class=compat; mask=EXT2_FEATURE_COMPAT_DIR_INDEX (0x0020); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	dir_nlink	e2fsprogs:lib/e2p/feature.c:66	text-only	class=ro_compat; mask=EXT4_FEATURE_RO_COMPAT_DIR_NLINK (0x0020); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	ea_inode	e2fsprogs:lib/e2p/feature.c:109	text-only	class=incompat; mask=EXT4_FEATURE_INCOMPAT_EA_INODE (0x0400); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	encrypt	e2fsprogs:lib/e2p/feature.c:119	text-only	class=incompat; mask=EXT4_FEATURE_INCOMPAT_ENCRYPT (0x10000); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	ext_attr	e2fsprogs:lib/e2p/feature.c:37	text-only	class=compat; mask=EXT2_FEATURE_COMPAT_EXT_ATTR (0x0008); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	extent	e2fsprogs:lib/e2p/feature.c:97	text-only	class=incompat; mask=EXT3_FEATURE_INCOMPAT_EXTENTS (0x0040); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	extents	e2fsprogs:lib/e2p/feature.c:99	text-only	class=incompat; mask=EXT3_FEATURE_INCOMPAT_EXTENTS (0x0040); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	extra_isize	e2fsprogs:lib/e2p/feature.c:68	text-only	class=ro_compat; mask=EXT4_FEATURE_RO_COMPAT_EXTRA_ISIZE (0x0040); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	fast_commit	e2fsprogs:lib/e2p/feature.c:49	text-only	class=compat; mask=EXT4_FEATURE_COMPAT_FAST_COMMIT (0x0400); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	filetype	e2fsprogs:lib/e2p/feature.c:91	text-only	class=incompat; mask=EXT2_FEATURE_INCOMPAT_FILETYPE (0x0002); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	flex_bg	e2fsprogs:lib/e2p/feature.c:107	text-only	class=incompat; mask=EXT4_FEATURE_INCOMPAT_FLEX_BG (0x0200); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	fname_encoding	e2fsprogs:lib/e2p/feature.c:123	text-only	class=incompat; mask=EXT4_FEATURE_INCOMPAT_CASEFOLD (0x20000); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	has_journal	e2fsprogs:lib/e2p/feature.c:33	text-only	class=compat; mask=EXT3_FEATURE_COMPAT_HAS_JOURNAL (0x0004); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	huge_file	e2fsprogs:lib/e2p/feature.c:60	text-only	class=ro_compat; mask=EXT4_FEATURE_RO_COMPAT_HUGE_FILE (0x0008); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	inline_data	e2fsprogs:lib/e2p/feature.c:117	text-only	class=incompat; mask=EXT4_FEATURE_INCOMPAT_INLINE_DATA (0x8000); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	journal_dev	e2fsprogs:lib/e2p/feature.c:95	text-only	class=incompat; mask=EXT3_FEATURE_INCOMPAT_JOURNAL_DEV (0x0008); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	large_dir	e2fsprogs:lib/e2p/feature.c:115	text-only	class=incompat; mask=EXT4_FEATURE_INCOMPAT_LARGEDIR (0x4000); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	large_file	e2fsprogs:lib/e2p/feature.c:58	text-only	class=ro_compat; mask=EXT2_FEATURE_RO_COMPAT_LARGE_FILE (0x0002); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	meta_bg	e2fsprogs:lib/e2p/feature.c:101	text-only	class=incompat; mask=EXT2_FEATURE_INCOMPAT_META_BG (0x0010); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	metadata_csum	e2fsprogs:lib/e2p/feature.c:74	text-only	class=ro_compat; mask=EXT4_FEATURE_RO_COMPAT_METADATA_CSUM (0x0400); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	metadata_csum_seed	e2fsprogs:lib/e2p/feature.c:113	text-only	class=incompat; mask=EXT4_FEATURE_INCOMPAT_CSUM_SEED (0x2000); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	mmp	e2fsprogs:lib/e2p/feature.c:105	text-only	class=incompat; mask=EXT4_FEATURE_INCOMPAT_MMP (0x0100); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	orphan_file	e2fsprogs:lib/e2p/feature.c:53	text-only	class=compat; mask=EXT4_FEATURE_COMPAT_ORPHAN_FILE (0x1000); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	project	e2fsprogs:lib/e2p/feature.c:80	text-only	class=ro_compat; mask=EXT4_FEATURE_RO_COMPAT_PROJECT (0x2000); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	quota	e2fsprogs:lib/e2p/feature.c:70	text-only	class=ro_compat; mask=EXT4_FEATURE_RO_COMPAT_QUOTA (0x0100); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	resize_inode	e2fsprogs:lib/e2p/feature.c:41	text-only	class=compat; mask=EXT2_FEATURE_COMPAT_RESIZE_INODE (0x0010); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	sparse_super	e2fsprogs:lib/e2p/feature.c:56	text-only	class=ro_compat; mask=EXT2_FEATURE_RO_COMPAT_SPARSE_SUPER (0x0001); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	sparse_super2	e2fsprogs:lib/e2p/feature.c:47	text-only	class=compat; mask=EXT4_FEATURE_COMPAT_SPARSE_SUPER2 (0x0200); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	stable_inodes	e2fsprogs:lib/e2p/feature.c:51	text-only	class=compat; mask=EXT4_FEATURE_COMPAT_STABLE_INODES (0x0800); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	uninit_bg	e2fsprogs:lib/e2p/feature.c:62	text-only	class=ro_compat; mask=EXT4_FEATURE_RO_COMPAT_GDT_CSUM (0x0010); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	uninit_groups	e2fsprogs:lib/e2p/feature.c:64	text-only	class=ro_compat; mask=EXT4_FEATURE_RO_COMPAT_GDT_CSUM (0x0010); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-O	feature:ok_features	verity	e2fsprogs:lib/e2p/feature.c:84	text-only	class=ro_compat; mask=EXT4_FEATURE_RO_COMPAT_VERITY (0x8000); accepted for set and clear: ok_features at misc/mke2fs.c:1264, no separate clear_ok_features (lib/e2p/feature.c e2p_edit_feature2 uses ok_array)
+mkfs.ext4:-T	mke2fs.conf	big	e2fsprogs:misc/mke2fs.conf.in:24	parsed	fs_types stanza used as usage type
+mkfs.ext4:-T	mke2fs.conf	floppy	e2fsprogs:misc/mke2fs.conf.in:20	parsed	fs_types stanza used as usage type
+mkfs.ext4:-T	mke2fs.conf	huge	e2fsprogs:misc/mke2fs.conf.in:27	parsed	fs_types stanza used as usage type
+mkfs.ext4:-T	mke2fs.conf	hurd	e2fsprogs:misc/mke2fs.conf.in:41	parsed	fs_types stanza used as usage type
+mkfs.ext4:-T	mke2fs.conf	largefile	e2fsprogs:misc/mke2fs.conf.in:33	parsed	fs_types stanza used as usage type
+mkfs.ext4:-T	mke2fs.conf	largefile4	e2fsprogs:misc/mke2fs.conf.in:37	parsed	fs_types stanza used as usage type
+mkfs.ext4:-T	mke2fs.conf	news	e2fsprogs:misc/mke2fs.conf.in:30	parsed	fs_types stanza used as usage type
+mkfs.ext4:-T	mke2fs.conf	small	e2fsprogs:misc/mke2fs.conf.in:16	parsed	fs_types stanza used as usage type
+mkfs.ext4:-t	mke2fs.conf	ext2	e2fsprogs:misc/mke2fs.c:1445	text-only	no fs_types stanza in mke2fs.conf.in; type named in mke2fs.c
+mkfs.ext4:-t	mke2fs.conf	ext3	e2fsprogs:misc/mke2fs.conf.in:10	parsed	fs_types stanza
+mkfs.ext4:-t	mke2fs.conf	ext4	e2fsprogs:misc/mke2fs.conf.in:13	parsed	fs_types stanza
+inode_ratio	mke2fs.conf.in:big	32768	e2fsprogs:misc/mke2fs.conf.in:25	parsed	
+base_features	mke2fs.conf.in:defaults	sparse_super,large_file,filetype,resize_inode,dir_index,ext_attr	e2fsprogs:misc/mke2fs.conf.in:2	parsed	
+blocksize	mke2fs.conf.in:defaults	4096	e2fsprogs:misc/mke2fs.conf.in:5	parsed	
+default_mntopts	mke2fs.conf.in:defaults	acl,user_xattr	e2fsprogs:misc/mke2fs.conf.in:3	parsed	
+enable_periodic_fsck	mke2fs.conf.in:defaults	0	e2fsprogs:misc/mke2fs.conf.in:4	parsed	
+inode_ratio	mke2fs.conf.in:defaults	16384	e2fsprogs:misc/mke2fs.conf.in:7	parsed	
+inode_size	mke2fs.conf.in:defaults	256	e2fsprogs:misc/mke2fs.conf.in:6	parsed	
+features	mke2fs.conf.in:ext3	has_journal	e2fsprogs:misc/mke2fs.conf.in:11	parsed	
+features	mke2fs.conf.in:ext4	has_journal,extent,huge_file,flex_bg,metadata_csum,metadata_csum_seed,64bit,dir_nlink,extra_isize,orphan_file	e2fsprogs:misc/mke2fs.conf.in:14	parsed	
+blocksize	mke2fs.conf.in:floppy	1024	e2fsprogs:misc/mke2fs.conf.in:21	parsed	
+inode_ratio	mke2fs.conf.in:floppy	8192	e2fsprogs:misc/mke2fs.conf.in:22	parsed	
+inode_ratio	mke2fs.conf.in:huge	65536	e2fsprogs:misc/mke2fs.conf.in:28	parsed	
+blocksize	mke2fs.conf.in:hurd	4096	e2fsprogs:misc/mke2fs.conf.in:42	parsed	
+inode_size	mke2fs.conf.in:hurd	128	e2fsprogs:misc/mke2fs.conf.in:43	parsed	
+warn_y2038_dates	mke2fs.conf.in:hurd	0	e2fsprogs:misc/mke2fs.conf.in:44	parsed	
+blocksize	mke2fs.conf.in:largefile	-1	e2fsprogs:misc/mke2fs.conf.in:35	parsed	
+inode_ratio	mke2fs.conf.in:largefile	1048576	e2fsprogs:misc/mke2fs.conf.in:34	parsed	
+blocksize	mke2fs.conf.in:largefile4	-1	e2fsprogs:misc/mke2fs.conf.in:39	parsed	
+inode_ratio	mke2fs.conf.in:largefile4	4194304	e2fsprogs:misc/mke2fs.conf.in:38	parsed	
+inode_ratio	mke2fs.conf.in:news	4096	e2fsprogs:misc/mke2fs.conf.in:31	parsed	
+blocksize	mke2fs.conf.in:small	1024	e2fsprogs:misc/mke2fs.conf.in:17	parsed	
+inode_ratio	mke2fs.conf.in:small	4096	e2fsprogs:misc/mke2fs.conf.in:18	parsed	
+mkfs.ext4:-C	option	arg	e2fsprogs:misc/mke2fs.c:1841	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-D	option	noarg	e2fsprogs:misc/mke2fs.c:1854	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-E	option	arg	e2fsprogs:misc/mke2fs.c:1861	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-F	option	noarg	e2fsprogs:misc/mke2fs.c:1878	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-G	option	arg	e2fsprogs:misc/mke2fs.c:1894	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-I	option	arg	e2fsprogs:misc/mke2fs.c:1925	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-J	option	arg	e2fsprogs:misc/mke2fs.c:1939	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-K	option	noarg	e2fsprogs:misc/mke2fs.c:1942	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-L	option	arg	e2fsprogs:misc/mke2fs.c:1960	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-M	option	arg	e2fsprogs:misc/mke2fs.c:1978	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-N	option	arg	e2fsprogs:misc/mke2fs.c:1984	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-O	option	arg	e2fsprogs:misc/mke2fs.c:1995	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-R	option	arg	e2fsprogs:misc/mke2fs.c:1857	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-S	option	noarg	e2fsprogs:misc/mke2fs.c:2040	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-T	option	arg	e2fsprogs:misc/mke2fs.c:2051	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-U	option	arg	e2fsprogs:misc/mke2fs.c:2059	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-V	option	noarg	e2fsprogs:misc/mke2fs.c:2065	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-b	option	arg	e2fsprogs:misc/mke2fs.c:1819	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-c	option	noarg	e2fsprogs:misc/mke2fs.c:1838	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-d	option	arg	e2fsprogs:misc/mke2fs.c:1851	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-e	option	arg	e2fsprogs:misc/mke2fs.c:1864	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-g	option	arg	e2fsprogs:misc/mke2fs.c:1881	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-i	option	arg	e2fsprogs:misc/mke2fs.c:1914	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-j	option	noarg	e2fsprogs:misc/mke2fs.c:1933	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-l	option	arg	e2fsprogs:misc/mke2fs.c:1950	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-m	option	arg	e2fsprogs:misc/mke2fs.c:1968	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-n	option	noarg	e2fsprogs:misc/mke2fs.c:1981	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-o	option	arg	e2fsprogs:misc/mke2fs.c:1992	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-q	option	noarg	e2fsprogs:misc/mke2fs.c:2011	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-r	option	arg	e2fsprogs:misc/mke2fs.c:2014	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-s	option	arg	e2fsprogs:misc/mke2fs.c:2035	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-t	option	arg	e2fsprogs:misc/mke2fs.c:2043	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-v	option	noarg	e2fsprogs:misc/mke2fs.c:2062	text-only	getopt string at misc/mke2fs.c:1816
+mkfs.ext4:-z	option	arg	e2fsprogs:misc/mke2fs.c:2069	text-only	getopt string at misc/mke2fs.c:1816

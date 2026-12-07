@@ -1,0 +1,152 @@
+item	group	value	ref	how	notes
+EXT2_FEATURE_COMPAT_DIR_INDEX	compat	0x0020	e2fsprogs:lib/ext2fs/ext2_fs.h:829	parsed	
+EXT2_FEATURE_COMPAT_DIR_PREALLOC	compat	0x0001	e2fsprogs:lib/ext2fs/ext2_fs.h:824	parsed	
+EXT2_FEATURE_COMPAT_EXCLUDE_BITMAP	compat	0x0100	e2fsprogs:lib/ext2fs/ext2_fs.h:832	parsed	
+EXT2_FEATURE_COMPAT_EXT_ATTR	compat	0x0008	e2fsprogs:lib/ext2fs/ext2_fs.h:827	parsed	
+EXT2_FEATURE_COMPAT_IMAGIC_INODES	compat	0x0002	e2fsprogs:lib/ext2fs/ext2_fs.h:825	parsed	
+EXT2_FEATURE_COMPAT_LAZY_BG	compat	0x0040	e2fsprogs:lib/ext2fs/ext2_fs.h:830	parsed	
+EXT2_FEATURE_COMPAT_RESIZE_INODE	compat	0x0010	e2fsprogs:lib/ext2fs/ext2_fs.h:828	parsed	
+EXT3_FEATURE_COMPAT_HAS_JOURNAL	compat	0x0004	e2fsprogs:lib/ext2fs/ext2_fs.h:826	parsed	
+EXT4_FEATURE_COMPAT_DIR_INDEX	compat	0x0020	linux:fs/ext4/ext4.h:2185	parsed	
+EXT4_FEATURE_COMPAT_DIR_PREALLOC	compat	0x0001	linux:fs/ext4/ext4.h:2180	parsed	
+EXT4_FEATURE_COMPAT_EXT_ATTR	compat	0x0008	linux:fs/ext4/ext4.h:2183	parsed	
+EXT4_FEATURE_COMPAT_FAST_COMMIT	compat	0x0400	e2fsprogs:lib/ext2fs/ext2_fs.h:834	parsed	
+EXT4_FEATURE_COMPAT_FAST_COMMIT	compat	0x0400	linux:fs/ext4/ext4.h:2194	parsed	
+EXT4_FEATURE_COMPAT_HAS_JOURNAL	compat	0x0004	linux:fs/ext4/ext4.h:2182	parsed	
+EXT4_FEATURE_COMPAT_IMAGIC_INODES	compat	0x0002	linux:fs/ext4/ext4.h:2181	parsed	
+EXT4_FEATURE_COMPAT_ORPHAN_FILE	compat	0x1000	e2fsprogs:lib/ext2fs/ext2_fs.h:836	parsed	
+EXT4_FEATURE_COMPAT_ORPHAN_FILE	compat	0x1000	linux:fs/ext4/ext4.h:2196	parsed	Orphan file exists
+EXT4_FEATURE_COMPAT_RESIZE_INODE	compat	0x0010	linux:fs/ext4/ext4.h:2184	parsed	
+EXT4_FEATURE_COMPAT_SPARSE_SUPER2	compat	0x0200	e2fsprogs:lib/ext2fs/ext2_fs.h:833	parsed	
+EXT4_FEATURE_COMPAT_SPARSE_SUPER2	compat	0x0200	linux:fs/ext4/ext4.h:2186	parsed	
+EXT4_FEATURE_COMPAT_STABLE_INODES	compat	0x0800	e2fsprogs:lib/ext2fs/ext2_fs.h:835	parsed	
+EXT4_FEATURE_COMPAT_STABLE_INODES	compat	0x0800	linux:fs/ext4/ext4.h:2195	parsed	
+journal_64bit	e2p-jrnl-name	JBD2_FEATURE_INCOMPAT_64BIT	e2fsprogs:lib/e2p/feature.c:134	parsed	class E2P_FEATURE_INCOMPAT
+journal_async_commit	e2p-jrnl-name	JBD2_FEATURE_INCOMPAT_ASYNC_COMMIT	e2fsprogs:lib/e2p/feature.c:136	parsed	class E2P_FEATURE_INCOMPAT
+journal_checksum	e2p-jrnl-name	JBD2_FEATURE_COMPAT_CHECKSUM	e2fsprogs:lib/e2p/feature.c:129	parsed	class E2P_FEATURE_COMPAT
+journal_checksum_v2	e2p-jrnl-name	JBD2_FEATURE_INCOMPAT_CSUM_V2	e2fsprogs:lib/e2p/feature.c:138	parsed	class E2P_FEATURE_INCOMPAT
+journal_checksum_v3	e2p-jrnl-name	JBD2_FEATURE_INCOMPAT_CSUM_V3	e2fsprogs:lib/e2p/feature.c:140	parsed	class E2P_FEATURE_INCOMPAT
+journal_incompat_revoke	e2p-jrnl-name	JBD2_FEATURE_INCOMPAT_REVOKE	e2fsprogs:lib/e2p/feature.c:132	parsed	class E2P_FEATURE_INCOMPAT
+64bit	e2p-name	EXT4_FEATURE_INCOMPAT_64BIT	e2fsprogs:lib/e2p/feature.c:103	parsed	class E2P_FEATURE_INCOMPAT
+bigalloc	e2p-name	EXT4_FEATURE_RO_COMPAT_BIGALLOC	e2fsprogs:lib/e2p/feature.c:72	parsed	class E2P_FEATURE_RO_INCOMPAT
+casefold	e2p-name	EXT4_FEATURE_INCOMPAT_CASEFOLD	e2fsprogs:lib/e2p/feature.c:121	parsed	class E2P_FEATURE_INCOMPAT
+compression	e2p-name	EXT2_FEATURE_INCOMPAT_COMPRESSION	e2fsprogs:lib/e2p/feature.c:89	parsed	class E2P_FEATURE_INCOMPAT
+dir_index	e2p-name	EXT2_FEATURE_COMPAT_DIR_INDEX	e2fsprogs:lib/e2p/feature.c:39	parsed	class E2P_FEATURE_COMPAT
+dir_nlink	e2p-name	EXT4_FEATURE_RO_COMPAT_DIR_NLINK	e2fsprogs:lib/e2p/feature.c:66	parsed	class E2P_FEATURE_RO_INCOMPAT
+dir_prealloc	e2p-name	EXT2_FEATURE_COMPAT_DIR_PREALLOC	e2fsprogs:lib/e2p/feature.c:31	parsed	class E2P_FEATURE_COMPAT
+dirdata	e2p-name	EXT4_FEATURE_INCOMPAT_DIRDATA	e2fsprogs:lib/e2p/feature.c:111	parsed	class E2P_FEATURE_INCOMPAT
+ea_inode	e2p-name	EXT4_FEATURE_INCOMPAT_EA_INODE	e2fsprogs:lib/e2p/feature.c:109	parsed	class E2P_FEATURE_INCOMPAT
+encrypt	e2p-name	EXT4_FEATURE_INCOMPAT_ENCRYPT	e2fsprogs:lib/e2p/feature.c:119	parsed	class E2P_FEATURE_INCOMPAT
+ext_attr	e2p-name	EXT2_FEATURE_COMPAT_EXT_ATTR	e2fsprogs:lib/e2p/feature.c:37	parsed	class E2P_FEATURE_COMPAT
+extent	e2p-name	EXT3_FEATURE_INCOMPAT_EXTENTS	e2fsprogs:lib/e2p/feature.c:97	parsed	class E2P_FEATURE_INCOMPAT
+extents	e2p-name	EXT3_FEATURE_INCOMPAT_EXTENTS	e2fsprogs:lib/e2p/feature.c:99	parsed	class E2P_FEATURE_INCOMPAT
+extra_isize	e2p-name	EXT4_FEATURE_RO_COMPAT_EXTRA_ISIZE	e2fsprogs:lib/e2p/feature.c:68	parsed	class E2P_FEATURE_RO_INCOMPAT
+fast_commit	e2p-name	EXT4_FEATURE_COMPAT_FAST_COMMIT	e2fsprogs:lib/e2p/feature.c:49	parsed	class E2P_FEATURE_COMPAT
+filetype	e2p-name	EXT2_FEATURE_INCOMPAT_FILETYPE	e2fsprogs:lib/e2p/feature.c:91	parsed	class E2P_FEATURE_INCOMPAT
+flex_bg	e2p-name	EXT4_FEATURE_INCOMPAT_FLEX_BG	e2fsprogs:lib/e2p/feature.c:107	parsed	class E2P_FEATURE_INCOMPAT
+fname_encoding	e2p-name	EXT4_FEATURE_INCOMPAT_CASEFOLD	e2fsprogs:lib/e2p/feature.c:123	parsed	class E2P_FEATURE_INCOMPAT
+has_journal	e2p-name	EXT3_FEATURE_COMPAT_HAS_JOURNAL	e2fsprogs:lib/e2p/feature.c:33	parsed	class E2P_FEATURE_COMPAT
+huge_file	e2p-name	EXT4_FEATURE_RO_COMPAT_HUGE_FILE	e2fsprogs:lib/e2p/feature.c:60	parsed	class E2P_FEATURE_RO_INCOMPAT
+imagic_inodes	e2p-name	EXT2_FEATURE_COMPAT_IMAGIC_INODES	e2fsprogs:lib/e2p/feature.c:35	parsed	class E2P_FEATURE_COMPAT
+inline_data	e2p-name	EXT4_FEATURE_INCOMPAT_INLINE_DATA	e2fsprogs:lib/e2p/feature.c:117	parsed	class E2P_FEATURE_INCOMPAT
+journal_dev	e2p-name	EXT3_FEATURE_INCOMPAT_JOURNAL_DEV	e2fsprogs:lib/e2p/feature.c:95	parsed	class E2P_FEATURE_INCOMPAT
+large_dir	e2p-name	EXT4_FEATURE_INCOMPAT_LARGEDIR	e2fsprogs:lib/e2p/feature.c:115	parsed	class E2P_FEATURE_INCOMPAT
+large_file	e2p-name	EXT2_FEATURE_RO_COMPAT_LARGE_FILE	e2fsprogs:lib/e2p/feature.c:58	parsed	class E2P_FEATURE_RO_INCOMPAT
+lazy_bg	e2p-name	EXT2_FEATURE_COMPAT_LAZY_BG	e2fsprogs:lib/e2p/feature.c:43	parsed	class E2P_FEATURE_COMPAT
+meta_bg	e2p-name	EXT2_FEATURE_INCOMPAT_META_BG	e2fsprogs:lib/e2p/feature.c:101	parsed	class E2P_FEATURE_INCOMPAT
+metadata_csum	e2p-name	EXT4_FEATURE_RO_COMPAT_METADATA_CSUM	e2fsprogs:lib/e2p/feature.c:74	parsed	class E2P_FEATURE_RO_INCOMPAT
+metadata_csum_seed	e2p-name	EXT4_FEATURE_INCOMPAT_CSUM_SEED	e2fsprogs:lib/e2p/feature.c:113	parsed	class E2P_FEATURE_INCOMPAT
+mmp	e2p-name	EXT4_FEATURE_INCOMPAT_MMP	e2fsprogs:lib/e2p/feature.c:105	parsed	class E2P_FEATURE_INCOMPAT
+needs_recovery	e2p-name	EXT3_FEATURE_INCOMPAT_RECOVER	e2fsprogs:lib/e2p/feature.c:93	parsed	class E2P_FEATURE_INCOMPAT
+orphan_file	e2p-name	EXT4_FEATURE_COMPAT_ORPHAN_FILE	e2fsprogs:lib/e2p/feature.c:53	parsed	class E2P_FEATURE_COMPAT
+orphan_present	e2p-name	EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT	e2fsprogs:lib/e2p/feature.c:86	parsed	class E2P_FEATURE_RO_INCOMPAT
+project	e2p-name	EXT4_FEATURE_RO_COMPAT_PROJECT	e2fsprogs:lib/e2p/feature.c:80	parsed	class E2P_FEATURE_RO_INCOMPAT
+quota	e2p-name	EXT4_FEATURE_RO_COMPAT_QUOTA	e2fsprogs:lib/e2p/feature.c:70	parsed	class E2P_FEATURE_RO_INCOMPAT
+read-only	e2p-name	EXT4_FEATURE_RO_COMPAT_READONLY	e2fsprogs:lib/e2p/feature.c:78	parsed	class E2P_FEATURE_RO_INCOMPAT
+replica	e2p-name	EXT4_FEATURE_RO_COMPAT_REPLICA	e2fsprogs:lib/e2p/feature.c:76	parsed	class E2P_FEATURE_RO_INCOMPAT
+resize_inode	e2p-name	EXT2_FEATURE_COMPAT_RESIZE_INODE	e2fsprogs:lib/e2p/feature.c:41	parsed	class E2P_FEATURE_COMPAT
+shared_blocks	e2p-name	EXT4_FEATURE_RO_COMPAT_SHARED_BLOCKS	e2fsprogs:lib/e2p/feature.c:82	parsed	class E2P_FEATURE_RO_INCOMPAT
+snapshot_bitmap	e2p-name	EXT2_FEATURE_COMPAT_EXCLUDE_BITMAP	e2fsprogs:lib/e2p/feature.c:45	parsed	class E2P_FEATURE_COMPAT
+sparse_super	e2p-name	EXT2_FEATURE_RO_COMPAT_SPARSE_SUPER	e2fsprogs:lib/e2p/feature.c:56	parsed	class E2P_FEATURE_RO_INCOMPAT
+sparse_super2	e2p-name	EXT4_FEATURE_COMPAT_SPARSE_SUPER2	e2fsprogs:lib/e2p/feature.c:47	parsed	class E2P_FEATURE_COMPAT
+stable_inodes	e2p-name	EXT4_FEATURE_COMPAT_STABLE_INODES	e2fsprogs:lib/e2p/feature.c:51	parsed	class E2P_FEATURE_COMPAT
+uninit_bg	e2p-name	EXT4_FEATURE_RO_COMPAT_GDT_CSUM	e2fsprogs:lib/e2p/feature.c:62	parsed	class E2P_FEATURE_RO_INCOMPAT
+uninit_groups	e2p-name	EXT4_FEATURE_RO_COMPAT_GDT_CSUM	e2fsprogs:lib/e2p/feature.c:64	parsed	class E2P_FEATURE_RO_INCOMPAT
+verity	e2p-name	EXT4_FEATURE_RO_COMPAT_VERITY	e2fsprogs:lib/e2p/feature.c:84	parsed	class E2P_FEATURE_RO_INCOMPAT
+EXT2_FEATURE_INCOMPAT_COMPRESSION	incompat	0x0001	e2fsprogs:lib/ext2fs/ext2_fs.h:861	parsed	
+EXT2_FEATURE_INCOMPAT_FILETYPE	incompat	0x0002	e2fsprogs:lib/ext2fs/ext2_fs.h:862	parsed	
+EXT2_FEATURE_INCOMPAT_META_BG	incompat	0x0010	e2fsprogs:lib/ext2fs/ext2_fs.h:865	parsed	
+EXT3_FEATURE_INCOMPAT_EXTENTS	incompat	0x0040	e2fsprogs:lib/ext2fs/ext2_fs.h:866	parsed	
+EXT3_FEATURE_INCOMPAT_JOURNAL_DEV	incompat	0x0008	e2fsprogs:lib/ext2fs/ext2_fs.h:864	parsed	Journal device
+EXT3_FEATURE_INCOMPAT_RECOVER	incompat	0x0004	e2fsprogs:lib/ext2fs/ext2_fs.h:863	parsed	Needs recovery
+EXT4_FEATURE_INCOMPAT_64BIT	incompat	0x0080	e2fsprogs:lib/ext2fs/ext2_fs.h:867	parsed	
+EXT4_FEATURE_INCOMPAT_64BIT	incompat	0x0080	linux:fs/ext4/ext4.h:2226	parsed	
+EXT4_FEATURE_INCOMPAT_CASEFOLD	incompat	0x20000	e2fsprogs:lib/ext2fs/ext2_fs.h:876	parsed	
+EXT4_FEATURE_INCOMPAT_CASEFOLD	incompat	0x20000	linux:fs/ext4/ext4.h:2235	parsed	
+EXT4_FEATURE_INCOMPAT_COMPRESSION	incompat	0x0001	linux:fs/ext4/ext4.h:2220	parsed	
+EXT4_FEATURE_INCOMPAT_CSUM_SEED	incompat	0x2000	e2fsprogs:lib/ext2fs/ext2_fs.h:872	parsed	
+EXT4_FEATURE_INCOMPAT_CSUM_SEED	incompat	0x2000	linux:fs/ext4/ext4.h:2231	parsed	
+EXT4_FEATURE_INCOMPAT_DIRDATA	incompat	0x1000	e2fsprogs:lib/ext2fs/ext2_fs.h:871	parsed	
+EXT4_FEATURE_INCOMPAT_DIRDATA	incompat	0x1000	linux:fs/ext4/ext4.h:2230	parsed	data in dirent
+EXT4_FEATURE_INCOMPAT_EA_INODE	incompat	0x0400	e2fsprogs:lib/ext2fs/ext2_fs.h:870	parsed	
+EXT4_FEATURE_INCOMPAT_EA_INODE	incompat	0x0400	linux:fs/ext4/ext4.h:2229	parsed	EA in inode
+EXT4_FEATURE_INCOMPAT_ENCRYPT	incompat	0x10000	e2fsprogs:lib/ext2fs/ext2_fs.h:875	parsed	
+EXT4_FEATURE_INCOMPAT_ENCRYPT	incompat	0x10000	linux:fs/ext4/ext4.h:2234	parsed	
+EXT4_FEATURE_INCOMPAT_EXTENTS	incompat	0x0040	linux:fs/ext4/ext4.h:2225	parsed	extents support
+EXT4_FEATURE_INCOMPAT_FILETYPE	incompat	0x0002	linux:fs/ext4/ext4.h:2221	parsed	
+EXT4_FEATURE_INCOMPAT_FLEX_BG	incompat	0x0200	e2fsprogs:lib/ext2fs/ext2_fs.h:869	parsed	
+EXT4_FEATURE_INCOMPAT_FLEX_BG	incompat	0x0200	linux:fs/ext4/ext4.h:2228	parsed	
+EXT4_FEATURE_INCOMPAT_INLINE_DATA	incompat	0x8000	e2fsprogs:lib/ext2fs/ext2_fs.h:874	parsed	data in inode
+EXT4_FEATURE_INCOMPAT_INLINE_DATA	incompat	0x8000	linux:fs/ext4/ext4.h:2233	parsed	data in inode
+EXT4_FEATURE_INCOMPAT_JOURNAL_DEV	incompat	0x0008	linux:fs/ext4/ext4.h:2223	parsed	Journal device
+EXT4_FEATURE_INCOMPAT_LARGEDIR	incompat	0x4000	e2fsprogs:lib/ext2fs/ext2_fs.h:873	parsed	>2GB or 3-lvl htree
+EXT4_FEATURE_INCOMPAT_LARGEDIR	incompat	0x4000	linux:fs/ext4/ext4.h:2232	parsed	>2GB or 3-lvl htree
+EXT4_FEATURE_INCOMPAT_META_BG	incompat	0x0010	linux:fs/ext4/ext4.h:2224	parsed	
+EXT4_FEATURE_INCOMPAT_MMP	incompat	0x0100	e2fsprogs:lib/ext2fs/ext2_fs.h:868	parsed	
+EXT4_FEATURE_INCOMPAT_MMP	incompat	0x0100	linux:fs/ext4/ext4.h:2227	parsed	
+EXT4_FEATURE_INCOMPAT_RECOVER	incompat	0x0004	linux:fs/ext4/ext4.h:2222	parsed	Needs recovery
+EXT2_LIB_FEATURE_COMPAT_SUPP	lib-supp-mask	EXT2_FEATURE_COMPAT_DIR_PREALLOC|EXT2_FEATURE_COMPAT_IMAGIC_INODES|EXT3_FEATURE_COMPAT_HAS_JOURNAL|EXT2_FEATURE_COMPAT_RESIZE_INODE|EXT2_FEATURE_COMPAT_DIR_INDEX|EXT2_FEATURE_COMPAT_EXT_ATTR|EXT4_FEATURE_COMPAT_SPARSE_SUPER2|EXT4_FEATURE_COMPAT_FAST_COMMIT|EXT4_FEATURE_COMPAT_STABLE_INODES|EXT4_FEATURE_COMPAT_ORPHAN_FILE	e2fsprogs:lib/ext2fs/ext2fs.h:705	parsed	class compat
+EXT2_LIB_FEATURE_INCOMPAT_SUPP	lib-supp-mask	EXT2_FEATURE_INCOMPAT_FILETYPE|EXT3_FEATURE_INCOMPAT_JOURNAL_DEV|EXT2_FEATURE_INCOMPAT_META_BG|EXT3_FEATURE_INCOMPAT_RECOVER|EXT3_FEATURE_INCOMPAT_EXTENTS|EXT4_FEATURE_INCOMPAT_FLEX_BG|EXT4_FEATURE_INCOMPAT_EA_INODE|EXT4_LIB_INCOMPAT_MMP|EXT4_FEATURE_INCOMPAT_64BIT|EXT4_FEATURE_INCOMPAT_INLINE_DATA|EXT4_FEATURE_INCOMPAT_ENCRYPT|EXT4_FEATURE_INCOMPAT_CASEFOLD|EXT4_FEATURE_INCOMPAT_CSUM_SEED|EXT4_FEATURE_INCOMPAT_LARGEDIR	e2fsprogs:lib/ext2fs/ext2fs.h:722	parsed	class incompat
+EXT2_LIB_FEATURE_RO_COMPAT_SUPP	lib-supp-mask	EXT2_FEATURE_RO_COMPAT_SPARSE_SUPER|EXT4_FEATURE_RO_COMPAT_HUGE_FILE|EXT2_FEATURE_RO_COMPAT_LARGE_FILE|EXT4_FEATURE_RO_COMPAT_DIR_NLINK|EXT4_FEATURE_RO_COMPAT_EXTRA_ISIZE|EXT4_FEATURE_RO_COMPAT_GDT_CSUM|EXT4_FEATURE_RO_COMPAT_BIGALLOC|EXT4_FEATURE_RO_COMPAT_QUOTA|EXT4_FEATURE_RO_COMPAT_METADATA_CSUM|EXT4_FEATURE_RO_COMPAT_READONLY|EXT4_FEATURE_RO_COMPAT_PROJECT|EXT4_FEATURE_RO_COMPAT_SHARED_BLOCKS|EXT4_FEATURE_RO_COMPAT_VERITY|EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT	e2fsprogs:lib/ext2fs/ext2fs.h:737	parsed	class ro_compat
+EXT2_FEATURE_RO_COMPAT_LARGE_FILE	ro_compat	0x0002	e2fsprogs:lib/ext2fs/ext2_fs.h:839	parsed	
+EXT2_FEATURE_RO_COMPAT_SPARSE_SUPER	ro_compat	0x0001	e2fsprogs:lib/ext2fs/ext2_fs.h:838	parsed	
+EXT4_FEATURE_RO_COMPAT_BIGALLOC	ro_compat	0x0200	e2fsprogs:lib/ext2fs/ext2_fs.h:847	parsed	
+EXT4_FEATURE_RO_COMPAT_BIGALLOC	ro_compat	0x0200	linux:fs/ext4/ext4.h:2206	parsed	
+EXT4_FEATURE_RO_COMPAT_BTREE_DIR	ro_compat	0x0004	linux:fs/ext4/ext4.h:2200	parsed	
+EXT4_FEATURE_RO_COMPAT_DIR_NLINK	ro_compat	0x0020	e2fsprogs:lib/ext2fs/ext2_fs.h:843	parsed	
+EXT4_FEATURE_RO_COMPAT_DIR_NLINK	ro_compat	0x0020	linux:fs/ext4/ext4.h:2203	parsed	
+EXT4_FEATURE_RO_COMPAT_EXTRA_ISIZE	ro_compat	0x0040	e2fsprogs:lib/ext2fs/ext2_fs.h:844	parsed	
+EXT4_FEATURE_RO_COMPAT_EXTRA_ISIZE	ro_compat	0x0040	linux:fs/ext4/ext4.h:2204	parsed	
+EXT4_FEATURE_RO_COMPAT_GDT_CSUM	ro_compat	0x0010	e2fsprogs:lib/ext2fs/ext2_fs.h:842	parsed	
+EXT4_FEATURE_RO_COMPAT_GDT_CSUM	ro_compat	0x0010	linux:fs/ext4/ext4.h:2202	parsed	
+EXT4_FEATURE_RO_COMPAT_HAS_SNAPSHOT	ro_compat	0x0080	e2fsprogs:lib/ext2fs/ext2_fs.h:845	parsed	
+EXT4_FEATURE_RO_COMPAT_HUGE_FILE	ro_compat	0x0008	e2fsprogs:lib/ext2fs/ext2_fs.h:841	parsed	
+EXT4_FEATURE_RO_COMPAT_HUGE_FILE	ro_compat	0x0008	linux:fs/ext4/ext4.h:2201	parsed	
+EXT4_FEATURE_RO_COMPAT_LARGE_FILE	ro_compat	0x0002	linux:fs/ext4/ext4.h:2199	parsed	
+EXT4_FEATURE_RO_COMPAT_METADATA_CSUM	ro_compat	0x0400	e2fsprogs:lib/ext2fs/ext2_fs.h:853	parsed	
+EXT4_FEATURE_RO_COMPAT_METADATA_CSUM	ro_compat	0x0400	linux:fs/ext4/ext4.h:2213	parsed	
+EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT	ro_compat	0x10000	e2fsprogs:lib/ext2fs/ext2_fs.h:859	parsed	
+EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT	ro_compat	0x10000	linux:fs/ext4/ext4.h:2217	parsed	
+EXT4_FEATURE_RO_COMPAT_PROJECT	ro_compat	0x2000	e2fsprogs:lib/ext2fs/ext2_fs.h:856	parsed	Project quota
+EXT4_FEATURE_RO_COMPAT_PROJECT	ro_compat	0x2000	linux:fs/ext4/ext4.h:2215	parsed	
+EXT4_FEATURE_RO_COMPAT_QUOTA	ro_compat	0x0100	e2fsprogs:lib/ext2fs/ext2_fs.h:846	parsed	
+EXT4_FEATURE_RO_COMPAT_QUOTA	ro_compat	0x0100	linux:fs/ext4/ext4.h:2205	parsed	
+EXT4_FEATURE_RO_COMPAT_READONLY	ro_compat	0x1000	e2fsprogs:lib/ext2fs/ext2_fs.h:855	parsed	
+EXT4_FEATURE_RO_COMPAT_READONLY	ro_compat	0x1000	linux:fs/ext4/ext4.h:2214	parsed	
+EXT4_FEATURE_RO_COMPAT_REPLICA	ro_compat	0x0800	e2fsprogs:lib/ext2fs/ext2_fs.h:854	parsed	
+EXT4_FEATURE_RO_COMPAT_SHARED_BLOCKS	ro_compat	0x4000	e2fsprogs:lib/ext2fs/ext2_fs.h:857	parsed	
+EXT4_FEATURE_RO_COMPAT_SPARSE_SUPER	ro_compat	0x0001	linux:fs/ext4/ext4.h:2198	parsed	
+EXT4_FEATURE_RO_COMPAT_VERITY	ro_compat	0x8000	e2fsprogs:lib/ext2fs/ext2_fs.h:858	parsed	
+EXT4_FEATURE_RO_COMPAT_VERITY	ro_compat	0x8000	linux:fs/ext4/ext4.h:2216	parsed	
+EXT2_FEATURE_COMPAT_SUPP	supp-mask	0	e2fsprogs:lib/ext2fs/ext2_fs.h:976	parsed	class compat
+EXT2_FEATURE_COMPAT_SUPP	supp-mask	EXT4_FEATURE_COMPAT_EXT_ATTR	linux:fs/ext4/ext4.h:2336	parsed	class compat
+EXT2_FEATURE_INCOMPAT_SUPP	supp-mask	EXT2_FEATURE_INCOMPAT_FILETYPE|EXT4_FEATURE_INCOMPAT_MMP|EXT4_FEATURE_INCOMPAT_LARGEDIR|EXT4_FEATURE_INCOMPAT_EA_INODE	e2fsprogs:lib/ext2fs/ext2_fs.h:977	parsed	class incompat
+EXT2_FEATURE_INCOMPAT_SUPP	supp-mask	EXT4_FEATURE_INCOMPAT_FILETYPE|EXT4_FEATURE_INCOMPAT_META_BG	linux:fs/ext4/ext4.h:2337	parsed	class incompat
+EXT2_FEATURE_RO_COMPAT_SUPP	supp-mask	EXT2_FEATURE_RO_COMPAT_SPARSE_SUPER|EXT2_FEATURE_RO_COMPAT_LARGE_FILE|EXT4_FEATURE_RO_COMPAT_DIR_NLINK|EXT2_FEATURE_RO_COMPAT_BTREE_DIR|EXT4_FEATURE_RO_COMPAT_VERITY	e2fsprogs:lib/ext2fs/ext2_fs.h:981	parsed	class ro_compat
+EXT2_FEATURE_RO_COMPAT_SUPP	supp-mask	EXT4_FEATURE_RO_COMPAT_SPARSE_SUPER|EXT4_FEATURE_RO_COMPAT_LARGE_FILE|EXT4_FEATURE_RO_COMPAT_BTREE_DIR	linux:fs/ext4/ext4.h:2339	parsed	class ro_compat
+EXT3_FEATURE_COMPAT_SUPP	supp-mask	EXT4_FEATURE_COMPAT_EXT_ATTR	linux:fs/ext4/ext4.h:2343	parsed	class compat
+EXT3_FEATURE_INCOMPAT_SUPP	supp-mask	EXT4_FEATURE_INCOMPAT_FILETYPE|EXT4_FEATURE_INCOMPAT_RECOVER|EXT4_FEATURE_INCOMPAT_META_BG	linux:fs/ext4/ext4.h:2344	parsed	class incompat
+EXT3_FEATURE_RO_COMPAT_SUPP	supp-mask	EXT4_FEATURE_RO_COMPAT_SPARSE_SUPER|EXT4_FEATURE_RO_COMPAT_LARGE_FILE|EXT4_FEATURE_RO_COMPAT_BTREE_DIR	linux:fs/ext4/ext4.h:2347	parsed	class ro_compat
+EXT4_FEATURE_COMPAT_SUPP	supp-mask	EXT4_FEATURE_COMPAT_EXT_ATTR|EXT4_FEATURE_COMPAT_ORPHAN_FILE	linux:fs/ext4/ext4.h:2351	parsed	class compat
+EXT4_FEATURE_INCOMPAT_SUPP	supp-mask	EXT4_FEATURE_INCOMPAT_FILETYPE|EXT4_FEATURE_INCOMPAT_RECOVER|EXT4_FEATURE_INCOMPAT_META_BG|EXT4_FEATURE_INCOMPAT_EXTENTS|EXT4_FEATURE_INCOMPAT_64BIT|EXT4_FEATURE_INCOMPAT_FLEX_BG|EXT4_FEATURE_INCOMPAT_EA_INODE|EXT4_FEATURE_INCOMPAT_MMP|EXT4_FEATURE_INCOMPAT_INLINE_DATA|EXT4_FEATURE_INCOMPAT_ENCRYPT|EXT4_FEATURE_INCOMPAT_CASEFOLD|EXT4_FEATURE_INCOMPAT_CSUM_SEED|EXT4_FEATURE_INCOMPAT_LARGEDIR	linux:fs/ext4/ext4.h:2353	parsed	class incompat
+EXT4_FEATURE_RO_COMPAT_SUPP	supp-mask	EXT4_FEATURE_RO_COMPAT_SPARSE_SUPER|EXT4_FEATURE_RO_COMPAT_LARGE_FILE|EXT4_FEATURE_RO_COMPAT_GDT_CSUM|EXT4_FEATURE_RO_COMPAT_DIR_NLINK|EXT4_FEATURE_RO_COMPAT_EXTRA_ISIZE|EXT4_FEATURE_RO_COMPAT_BTREE_DIR|EXT4_FEATURE_RO_COMPAT_HUGE_FILE|EXT4_FEATURE_RO_COMPAT_BIGALLOC|EXT4_FEATURE_RO_COMPAT_METADATA_CSUM|EXT4_FEATURE_RO_COMPAT_QUOTA|EXT4_FEATURE_RO_COMPAT_PROJECT|EXT4_FEATURE_RO_COMPAT_VERITY|EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT	linux:fs/ext4/ext4.h:2366	parsed	class ro_compat
