@@ -4,47 +4,30 @@ Shared by all `corpus-*` skills. `<fs>` is the lowercase format name (`ext4`, `b
 uppercase form in IDs.
 
 **What the corpus is.** A reader test plan for disk formats, not an encyclopedia. Phase 1 discovers the scenarios a reader can meet,
-with enough structure for Phase 2 to build each one. Phase 2 is the building part: it constructs every scenario with the official
-programs on a running system and observes what the official reader and checker do. That observation is where truth is established.
-So a wrong Phase 1 claim is cheap (Phase 2 builds it, observes, and corrects it), while a missed scenario is expensive (nothing
-downstream finds it). Spend Phase 1 effort on recall, not on proving claims.
+with enough structure for Phase 2 to build each one. Phase 2 builds every scenario with the official programs on a running system and
+observes what the official reader and checker do; that observation is where truth is established. So a wrong Phase 1 claim is cheap
+(Phase 2 builds it, observes, and corrects it), while a missed scenario is expensive (nothing downstream finds it). Spend Phase 1
+effort on recall, not on proving claims.
 
 **The goal of the case set: no image in the wild falls outside it.** Cases are designed so that, once all are covered, we can
 reasonably say we will not meet an image with a longer name, a casing, a directory format or any other variation we have never seen.
-Completeness is judged against the variation a reader can meet, structure by structure (`variation.tsv`, corpus-discover step 5), not
+Completeness is judged against the variation a reader can meet, object by object (`variation.tsv`, corpus-discover step 5), not
 against the sources read.
 **The goal has a limit.** Classes come from what the sources define or produce: the specification, the reference reader and writers,
 and known writers. A variant no source documents and no known writer produces is not hunted for, and nobody searches the wild for
 sample images. Such a variant is indistinguishable from corruption and may be treated as corruption: it is an invariant (the reader
 rejects or ignores it), not a case.
 
-## Contents
-
-0. Roles, units and the run: orchestrator, driver, workers, rules file, review
-1. Repository layout and sources
-2. IDs and format families
-3. The case record
-4. Script contracts (trigger, proof)
-5. Rules that keep agent work honest
-6. Fitting in with the existing dataset
-7. Default scope of Phase 1
-
 ## 0. Roles, units and the run
 
-Every `corpus-*` skill runs as an orchestrator with workers. The source material is large and the corpus is large; a single context
-that reads kernel source, debugs scripts and then merges hundreds of cases runs out of room exactly when the merge needs it.
+Every `corpus-*` skill runs as an orchestrator with workers: a single context that reads kernel source, debugs scripts and then
+merges hundreds of records runs out of room exactly when the merge needs it.
 
-**The orchestrator** is the session that loaded the skill. It:
-
-- reads the skill, these conventions and the run's rules file, and records decisions (scope, cut-off, budgets) in the repository
-- runs the pre-flight (corpus-discover step 0): scope, pilot, questions to the user, the frozen rules file, the run plan
-- splits the work into units, writes one brief per unit, and puts the units in `driver.py`'s queue
-- reads one table per step from `driver.py` plus the exceptions it reports (a failed gate, a stalled unit, a question)
-- asks the user the questions only a person decides, as soon as they are raised, and writes the report
-
-It does **not** read source, parse dumps, write or debug scripts, write triggers or proofs, build images, or run the queue in its own
-context (dispatch bookkeeping, locks, tallies, gate runs: `driver.py` does those). Reading a worker's summary, a driver table or a
-script's output is fine; reading the raw material a worker was given is not.
+**The orchestrator** is the session that loaded the skill. It runs the pre-flight (corpus-discover step 2c), writes one brief per
+unit, runs the queue (below), reads the driver's tables and the exceptions it reports, asks the user the questions only a person
+decides as soon as they are raised, and writes the report. It does **not** read source, parse dumps, write or debug scripts, write
+triggers or proofs, or build images: reading a worker's summary, a driver table or a script's output is fine; reading the raw
+material a worker was given is not. When something needs looking up in the source, it dispatches a worker.
 
 **The orchestrator never rules.** Scope comes from section 7 and the frozen rules file. A question they do not answer goes to the
 user; the records it touches carry it in `open` until the answer comes. The orchestrator does not settle it by choosing, not even
@@ -57,51 +40,63 @@ the brief names, and returns one summary of a few lines: what it wrote, counts, 
 - writes only inside its own folder, `.corpus-work/<fs>/<step>/<unit>/`, and never deletes or rewrites a file it did not create.
   Temporary files go in `<unit>/tmp/`, never in `$TEMP`, `/tmp` or another shared place;
 - runs nothing that needs elevation or an interactive answer (an administrator prompt, a `sudo` password, a confirmation dialog);
-- starts no background process that outlives the unit (a watcher loop, a detached check, a server); `driver.py` kills what is left
-  in the unit's process group at unit end and reports it;
-- appends to `log.md` as it works: each file and line range it reads, each command it runs. Its context may be compacted mid-unit,
-  and the coverage check trusts the log;
+- starts no background process that outlives the unit; `driver.py done` kills what is left of the processes the unit recorded;
+- appends to `log.md` as it works, in the format of the brief template ("Log as you go"); its context may be compacted mid-unit,
+  and `coverage.py` reads the log's `READ` lines;
 - runs the gates its brief names before `DONE`.
 
 **Working material is not committed.** It lives in `.corpus-work/<fs>/`, which is git-ignored:
 
 ```
+.corpus-work/<fs>/run-plan.json                   the run plan driver.py reads (below); never called plan.json
+.corpus-work/<fs>/STATE.md                        the orchestrator's state file
 .corpus-work/<fs>/briefs/<step>-<unit>.md         one brief per unit
-.corpus-work/<fs>/<step>/<unit>/out.jsonl         the unit's output, merged by script into the catalog files
-.corpus-work/<fs>/<step>/<unit>/log.md            the worker's notes, appended as it works
+.corpus-work/<fs>/<step>/<unit>/out.jsonl         the unit's output, merged into the catalog files by merge.py
+.corpus-work/<fs>/<step>/<unit>/log.md            the worker's log, appended as it works
 .corpus-work/<fs>/<step>/<unit>/tmp/              the worker's temporary files
 .corpus-work/<fs>/<step>/<unit>/DONE              written once the worker has sent its summary
-.corpus-work/<fs>/<step>/<unit>/fix-list.txt      fix units only: the record IDs (or ID and field) the unit may change
-.corpus-work/<fs>/<step>/review/<batch>.jsonl     review answers
-.corpus-work/<fs>/driver/                         driver.py's queue, locks, tallies and gate results
-.corpus-work/<fs>/STATE.md                        the orchestrator's state file
+.corpus-work/<fs>/<step>/<unit>/given.jsonl       settle and fix units: the records the unit was given (by the driver)
+.corpus-work/<fs>/<step>/<unit>/fix-list.txt      settle and fix units: the record IDs it may change (`+ID` for a new record)
+.corpus-work/<fs>/<step>/<unit>.review-<i>/       review batch i of the unit's output; its out.jsonl holds the answers
+.corpus-work/<fs>/<step>/<unit>.settle/           the settle of that output; <unit>.re-review/ its one re-review
+.corpus-work/<fs>/driver/                         driver.py's queue, locks and event log
 ```
 
 Text every brief repeats is in [brief-template.md](brief-template.md); copy it into each brief and add the unit's own part.
 
-### The driver
+### Running the queue
 
-`tools/corpus/common/driver.py` runs the queue, so the orchestrator's context holds decisions, not bookkeeping. It:
+`tools/corpus/common/driver.py` holds the queue, so the orchestrator's context holds decisions, not bookkeeping. The orchestrator
+writes `run-plan.json`, runs `driver.py init --plan .corpus-work/<fs>/run-plan.json` once and `driver.py add` per unit, then loops:
 
-- holds the queue (step, brief, model, dependencies) and dispatches the next unit as soon as a slot is free: no waves, no barriers;
-  an area's review starts when its production is done, its settle when its reviews are back;
-- takes a lock per unit folder: a folder with a writer refuses a second one, and a unit with `DONE` is never dispatched again;
-- runs the gates on each unit's output when it finishes, before review, and after each fix;
-- runs the gated items: each cross-area `ref:` placeholder and each scripted rules migration is a queue item like any unit;
-- keeps the tallies (units per model, review answers, scenarios added by review) and the budget per step;
-- sizes parallelism from measured tool latency: it times a fixed probe while workers run, adds workers while the time stays near its
-  idle value, and holds new dispatches when it grows;
-- prints one table per step (done, running, failed, budget used) and a short list of exceptions. That is what the orchestrator reads.
+1. `driver.py next`: the units ready to run, one JSON line each (unit, kind, folder, brief, model).
+2. Dispatch each as an Agent with its brief and its model, then `driver.py start <unit>`. The folder lock refuses a second writer, and
+   a unit with `DONE` never runs again.
+3. When the summary arrives: `driver.py done <unit>` (a re-review with disputes left adds `--disputes-file <file>`, below), or
+   `driver.py fail <unit> --reason <text>`. `done` reaps the unit's recorded processes, runs the step's gates and queues the next pass
+   of the pipeline. After a failed gate is fixed in the unit, `driver.py retry-gate <unit>` reruns the gates.
+4. `driver.py status`: one table per step (done, running, failed, budget used), open questions and exceptions, and a concurrency
+   suggestion from the units' wall time (start to done) as the driver measured it.
+
+**Unit kinds.** `produce` writes records and goes through the review pipeline; `settle` is queued by the driver when an output's
+reviews are back; `fix` changes the records on its list; `xref` is queued by the driver for the owning area of each `ref:`
+placeholder and writes `resolved.tsv` (`<placeholder><TAB><ID>`); `script` writes or runs a script (fetch, an extractor, an anchor
+map, an assembler such as `merge.py`) with no gates and no review. `done` of a settle or fix unit runs `check-fix-scope.py` against
+`given.jsonl`.
+
+**`run-plan.json`:** `concurrency`, and per step `units` and `hours` (its budget), `gates` (command lines; `{out}`, `{unit}`, `{fs}`,
+`{work}` are filled in) and `review_batches`.
+
+**What the driver does not do:** dispatch agents, read briefs or outputs, message workers, or decide anything. A failed gate, a
+failed unit or a question stops that output until the orchestrator acts.
 
 **Unit sizes.** Small units fit a small model's context, fail cheaply and hold few errors. Defaults: elaboration 10 to 15 records; a
-review batch about 20 records; a settle or decide unit one area or about 8 change points; a fix unit the records on its list. A unit
-that runs far past its siblings is split, not waited on.
+review batch about 20 records; a settle one area or about 8 change points; a fix unit the records on its list. A unit that runs far
+past its siblings is split, not waited on.
 
-**Merges are scripts, and they can be resumed.** A merge applies each operation once, by record ID, and on a rerun skips what is
-already in. It checks that a unit's output holds the number of records its log reports. Only one merge runs at a time (a lock file,
-`.corpus-work/<fs>/merge.lock`). It writes a temporary file beside the catalog file and replaces it, retrying for a few seconds: on
-Windows the replace fails while another process has the file open. A merge refuses to finish while a gated item for its records is
-open.
+**Merges are scripts.** `merge.py` merges finished units into the catalog files under a lock, once per record ID (a rerun skips what
+is already in), checks each unit's record count against its log, replaces the `ref:` placeholders the xref units resolved, and ends
+with `lint-catalog.py --fix-symmetric`. It refuses while an xref unit of the step is open.
 
 **Models.** The orchestrator is the one session on the large model (Opus) and never does unit work. Every dispatch names its model;
 a dispatch without one inherits Opus by accident.
@@ -111,7 +106,7 @@ a dispatch without one inherits Opus by accident.
 | Coordinating: pre-flight, briefs, the rules file, questions to the user, the report | Opus (the orchestrator only) |
 | Enumerating and elaborating scenarios; the variation step; settling; fix units | Sonnet |
 | Writing and debugging scripts: fetchers, extractors, triggers, proofs, walkers | Sonnet |
-| Review batches; coverage skims; anchor-map gap filling | Haiku |
+| Review batches; coverage skims; anchor-map gap filling; script units that only run a shipped tool | Haiku |
 
 Never dispatch an Opus worker; a unit that seems to need one is too large or too vague. A worker that ran short of room has its unit
 split and the rest rerun. Report units per model in each step's summary.
@@ -119,58 +114,53 @@ split and the rest rerun. Report units per model in each step's summary.
 ### The rules file
 
 One frozen, versioned rules file, `catalog/<fs>/rules.md`, is shared by every worker, reviewer and settler of the run. It starts from
-[rules-template.md](rules-template.md), filled in at pre-flight from the default scope (section 7), the pilot's format-specific
+[rules-template.md](rules-template.md), is filled in at pre-flight from the default scope (section 7), the pilot's format-specific
 exceptions and the user's answers, and is frozen as version 1 before production starts. Every brief names its version.
 
-After the freeze it changes only by a user decision: a new version, sent by `driver.py` to running workers as an addendum, with a
-scripted migration (a queue item) for finished records and a re-review of the records the migration changed. A reviewer or settler
-who finds a gap writes a question, not a ruling.
+After the freeze it changes only by a user decision: a new version, which the orchestrator sends to running workers as an addendum; a
+script unit migrates the finished records, and a fix unit re-reviews the records the migration changed. A reviewer or settler who
+finds a gap writes a question, not a ruling.
 
 ### State and budget
 
-`.corpus-work/<fs>/STATE.md` stays short: steps done, the user's decisions and open questions, the rules file version, the run plan
-with a budget per step (units or hours), known problems. Queue, running units and tallies are in `driver.py`'s files. A paused run
-resumes from both.
+`.corpus-work/<fs>/STATE.md` stays short: steps done, the user's decisions and open questions, the rules file version, known
+problems. The steps, budgets and gates are in `run-plan.json`; the queue is in the driver's files. A paused run resumes from all three.
 
-Reaching a step's budget ends the step: the driver starts nothing new in it, running units finish and merge, and the report says what
-is left. A usage budget the user sets (a stop line) works the same way across the run, with a margin for the running units. A budget
-comes from the user in the orchestrator's own session.
+Reaching a step's budget ends the step: the driver hands out nothing new in it, running units finish and merge, and the report says
+what is left. A usage budget the user sets (a stop line) works the same way across the run, with a margin for the running units. A
+budget comes from the user in the orchestrator's own session.
 
 ### Review rounds
 
 Review asks two questions of a step's output: **could a real image fall outside every class listed here** (a yes is a missing
-case), **and can each record be built** from what it says. It does
-not ask whether a cited line says exactly what the record says; Phase 2 finds that out by building and observing. Every step that
-writes records goes through a fixed pipeline with a fixed number of passes, so a step has an end:
+case), **and can each record be built** from what it says. It does not ask whether a pointed-to line says exactly what the record
+says; Phase 2 finds that out by building and observing. Every output goes through one fixed pipeline, so a step has an end:
 
 1. **Produce.** A worker writes its unit.
-2. **Gates, by script, before review:** `lint-catalog.py` (schema, vocabulary, links, duplicate IDs), `check-citations.py` (each
-   pointer names a file and line, or section, that exists), `find-dups.py` (duplicate candidates). A unit that fails a gate is fixed
-   before review.
-3. **One review (Haiku, batches of about 20 records).** The reviewer gets the records, the area's anchor slice and the pointed-to
-   source text and the structure's rows of `variation.tsv`, not the worker's notes. Per batch it answers: could a real image fall
-   outside every class listed (each yes is a missing case, with a pointer or the reasoning);
-   per record, `buildable`, or `not-buildable` with what is missing (an offset, an option, a base form), or `not-a-scenario` (an
-   operation, a duplicate, outside scope).
-4. **One settle (Sonnet).** Missing scenarios become stubs (elaborated like any other); `not-buildable` records are completed;
-   `not-a-scenario` records are retired or moved, or the reviewer is overruled, and the settler says which.
-5. **Gates again** on what the settle changed or added.
-6. **One re-review of the changed records only**, then one settle. Anything still disputed is not sent round again: the record notes
-   the dispute, `confidence` drops to `hypothesis`, and the question goes to the user.
+2. **Gates, by script:** the step's `gates`, normally `lint-catalog.py`, `check-citations.py` and `find-dups.py`. A unit that fails
+   a gate is fixed, then `driver.py retry-gate`.
+3. **One review** (Haiku, batches of about 20 records). `packets.py` builds each batch's packet: the records, the area's anchor
+   slice, the pointed-to source excerpts (one copy per excerpt, split beyond 1,500 lines) and the objects' rows of `variation.tsv`;
+   not the worker's log. Answers as in the rules file, section 8.
+4. **One settle** (Sonnet), as in the rules file, section 9.
+5. **Gates** on what the settle changed or added.
+6. **One re-review of the changed records**, and the output ends. There is no second settle.
 
-**Fix units, never redos.** No area or unit is redone from scratch: a redo brings as many new errors as it removes and splits the area
-differently. Every change after the first pass is a fix unit with an explicit list of record IDs in `fix-list.txt`;
-`check-fix-scope.py` compares the catalog before and after and fails on any change outside the list. A settle's fix list is the
-records it was given.
+**Disputes.** A disagreement still standing after the re-review is not sent round again. The re-review lists them in a file, one
+`ID<TAB>question` per line; the orchestrator passes it to `driver.py done <unit> --disputes-file <file>`, and the driver queues a fix
+unit whose only allowed change is an `open` entry of kind `dispute` on those records. `next` hands that unit out with its
+`set-open.py` command, which the orchestrator runs (the same script writes `open` entries of kind `user`), then `done`. `confidence`
+is left as it is.
 
-**What is reported.** Per step: records reviewed, scenarios the review added, records completed, retired, left disputed; and the
-stubs only one enumeration pass found (corpus-discover step 3), which measures recall. No rate is a gate.
+**Fix units, never redos.** No area or unit is redone from scratch: a redo brings as many new errors as it removes. Every change
+after the first pass is a fix unit with an explicit list of record IDs in `fix-list.txt`; `check-fix-scope.py` compares the records
+before and after and fails on any change outside the list.
 
-**Calibration happens between runs.** How well reviewers find missing scenarios and unbuildable records is measured by a few one-off
-tests used to improve the skills (a script removes known scenarios or offsets from a packet and counts what reviewers catch). The
-result goes in `IMPROVEMENTS.md`. A run does not seed errors or wait on a measured rate.
+**What is reported.** Per step: records reviewed, scenarios the review added, records completed, retired, left disputed; and
+`union.py`'s only-pass-1 and only-pass-2 counts (corpus-discover step 3), which measure recall. No rate is a gate.
 
-The orchestrator never settles anything by reading the source itself; it dispatches an agent to look.
+**Calibration happens between runs:** a few one-off tests (a script removes known scenarios or offsets from a packet and counts what
+reviewers catch) improve the skills, with the result in `IMPROVEMENTS.md`. A run does not seed errors or wait on a measured rate.
 
 ## 1. Repository layout and sources
 
@@ -178,14 +168,17 @@ The orchestrator never settles anything by reading the source itself; it dispatc
 catalog/<fs>/                 the committed result: structured files and one short report, text only
   sources.json                the sources read, the authority, the writers with their roles
   rules.md                    the run's frozen rules file, with its version history
-  writers.tsv                 writers table: each writer and option, its role, and its era (corpus-discover step 2b)
-  anchors/                    anchor lists extracted by script: one TSV per list
-  anchor-map.tsv              on-disk anchor key -> case IDs, or "not-relevant" + reason
-  variation.tsv               per structure: dimension of variation, class, case or invariant IDs (the completeness table)
-  cases.jsonl                 one scenario per line, sorted by ID
+  writers.tsv                 one row per writer, plus option rows where an era matters (section 3, "Writers")
+  anchors/on-disk/*.tsv       on-disk anchor lists, by script: structs, fields, flags, enums, spec layout rows
+  anchors/recipe/*.tsv        recipe anchor lists, by script: tool options, config keys, environment, mount options, ioctls
+  anchor-map.tsv              list, key, cases, not_relevant_reason: every on-disk anchor key to case IDs or a reason
+  variation.tsv               per object, dimension and class: the case or invariant IDs (the completeness table)
+  cases.jsonl                 one scenario per line
   invariants.jsonl            failure scenarios: one broken rule per line (corpus-invariants)
-  invariants/                 the lists invariants are mapped against (checker problem codes, driver check sites, spec MUST sentences)
+  invariants/*.tsv            the lists invariants are mapped against (checker problem codes, check sites, spec-rules.tsv)
+  invariant-map.tsv           the same map and columns for the invariant lists; `cases` holds invariant IDs
   writer-recipes.jsonl        operations and writer behaviour that is not an on-disk form, kept for Phase 2 (section 3)
+  dups-decided.tsv            a, b, decision: duplicate candidates find-dups.py proposed, as decided
   ledger-candidates.jsonl     version-dependent items seen during discovery, input to the version survey
   checkpoints.json            the cut-off and the releases read by the version survey
   ledger.jsonl                version ledger, one change per line
@@ -197,10 +190,12 @@ catalog/<fs>/                 the committed result: structured files and one sho
 tools/corpus/
   README.md                   setup on a fresh machine, and every tool with what it checks
   requirements.txt            Python packages for every kept script
-  common/                     format-independent tools: driver.py, lint-catalog.py, check-citations.py, check-fix-scope.py,
-                              find-dups.py, follow-includes.py, spec-anchors.py, build-writers-table.py, coverage.py,
-                              triage-uncovered.py, unmapped-anchors.py
-  <fs>/plugin.py              the format's plug-in for the common tools, or a JSON config
+  common/                     format-independent tools. Queue and assembly: driver.py, merge.py, union.py, packets.py,
+                              variation.py, set-open.py. Gates: lint-catalog.py, check-citations.py, check-fix-scope.py,
+                              find-dups.py. Recall: follow-includes.py, spec-anchors.py, coverage.py, triage-uncovered.py,
+                              unmapped-anchors.py. Versions: change-points.py, checkpoints.py
+  <fs>/plugin.py              optional: what the common tools need to know about the format's git trees (releases, include
+                              roots, block-I/O patterns); a spec-only format needs none
   <fs>/fetch-sources.sh       fetches every source into the cache below, records resolved commits
   <fs>/anchors/               the scripts that extract the anchor lists
   <fs>/invariants/            the scripts that extract the invariant lists
@@ -216,16 +211,16 @@ dataset/<fs>/
   <image>.physical.jsonl      physical manifest, from the offline dumper
   <image>.evidence.json       proof result per planned case
   manifest.json               the provider inventory the existing loader expects (see section 6)
-.corpus-work/<fs>/            git-ignored: briefs, worker outputs and logs, review rounds, driver files, scratch images and dumps
+.corpus-work/<fs>/            git-ignored: run plan, briefs, worker outputs and logs, review rounds, driver files, scratch images
 ```
 
-`catalog/<fs>/` holds only the files listed. Questions for the user are not committed: they are answered first, and the answers land
-in the records, in `rules.md` or in `report.md`.
+`catalog/<fs>/` holds only the files listed. Every `.jsonl` file there is sorted by ID. Questions for the user are not committed:
+they are answered first, and the answers land in the records, in `rules.md` or in `report.md`.
 
 **Which scripts are kept.** Fetch, extractors, the common tools and the plug-in are committed: a later run reruns them on a new
-release (extract, diff against `anchor-map.tsv`, and the difference is the features with no case yet). Merge, packet and lookup
-helpers tied to one run stay in `.corpus-work/`. A format-specific copy of a common tool is not kept: the difference goes into the
-plug-in. A change to a common tool is its own unit, tested on the formats already in the repository.
+release (extract, diff against `anchor-map.tsv`, and the difference is the features with no case yet). Helpers tied to one run stay in
+`.corpus-work/`. A format-specific copy of a common tool is not kept: the difference goes into the plug-in. A change to a common tool
+is its own unit, tested on the formats already in the repository.
 
 **Kept scripts run on another machine.** No machine paths: source trees come from `${CORPUS_SRC:-$HOME/.cache/corpus-src}`, repository
 paths are relative to the repository root, and both are arguments. Each script's header says how to run it and what it needs; every
@@ -233,29 +228,33 @@ Python package is in `tools/corpus/requirements.txt`. A script fails with a non-
 checks many records batches its git calls; it never starts one process per record.
 
 **Sources.** Every source is a set of text files at a version, kept outside the repository in
-`${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<version>/`. Three kinds:
+`${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<version>/`. Its `kind` is one of:
 
-- **A git tree at a tag** (an open-source driver and its tools). `<name>` is the last part of the repository URL (`linux`,
+- `git`: a git tree at a tag (an open-source driver and its tools). `<name>` is the last part of the repository URL (`linux`,
   `e2fsprogs`), `<version>` the tag. Fetched with history, so the era of a form can be found.
-- **A release archive** (a release older than the project's git history), unpacked as plain files.
-- **Documents at a published version** (specifications, vendor documentation, release notes), converted to plain text by the fetch
-  script. A specification's revisions and errata are one source with a `revisions` list.
+- `archive`: a release older than the project's git history, unpacked as plain files.
+- `document`: documents at a published version (specifications, vendor documentation, release notes), converted to plain text by
+  the fetch script. A specification's revisions and errata are one source with a `revisions` list.
+- `observed`: a closed driver's programs, `{"name": "windows", "kind": "observed", "builds": [], "writers": [...]}`; Phase 2 fills
+  `builds` with the OS builds it observes them on.
 
 **The authority.** `sources.json` names one `authority`, the source that decides what the format is when others disagree, with its
 class: `reference-implementation` (an open driver's code at its tag), `specification` (a vendor's published specification), or
 `reverse-engineered` (no vendor specification: DMG, registry hives, VDI; the best available description, such as a libyal document).
+Under a `reverse-engineered` authority a record is `confidence: sourced` only when two independent descriptions state it; otherwise
+it is `hypothesis`.
 
 ```json
-{"name": "linux", "kind": "git", "repo": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git", "tag": "v7.3",
- "commit": "<filled by fetch-sources.sh>", "paths": ["fs/ext4/", "fs/jbd2/", "include/linux/jbd2.h"],
- "writers": [{"writer": "ext4 driver", "role": "reference-writer", "paths": ["fs/ext4/"]},
-             {"writer": "ext4 driver", "role": "reference-reader", "paths": ["fs/ext4/"]},
-             {"writer": "ext3 driver", "role": "reference-writer", "paths": ["fs/ext3/"], "until": "v4.3"}]}
+{"authority": {"name": "linux", "class": "reference-implementation"},
+ "sources": [
+  {"name": "linux", "kind": "git", "repo": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git", "tag": "v7.3",
+   "commit": "<filled by fetch-sources.sh>", "paths": ["fs/ext4/", "fs/jbd2/", "include/linux/jbd2.h"],
+   "writers": [{"writer": "ext4 driver", "role": "reference-writer", "paths": ["fs/ext4/"]},
+               {"writer": "ext4 driver", "role": "reference-reader", "paths": ["fs/ext4/"]},
+               {"writer": "ext3 driver", "role": "reference-writer", "paths": ["fs/ext3/"], "until": "v4.3"}]}]}
 ```
 
-A path that exists only at older tags (a predecessor driver) carries its range (`until`) and is fetched at a tag where it exists. A
-closed driver's programs are listed in their own entry, `{"name": "windows", "kind": "observed", "builds": [], "writers": [...]}`;
-Phase 2 fills `builds` with the OS builds it observes them on.
+A path that exists only at older tags (a predecessor driver) carries its range (`until`) and is fetched at a tag where it exists.
 
 **Never the machine the session runs on.** Phase 1 reads published sources only. Nothing on the session's machine is run, queried
 or read as evidence (no vendor tool, cmdlet help, registry key or installed SDK header): its versions are unrecorded and running
@@ -270,13 +269,15 @@ official programs has side effects. Observing the official programs is Phase 2's
 - Ledger row: `<FS>-V-<NNN>`.
 - Writer recipe: `<FS>-R-<NNN>`.
 
-IDs are permanent. Never renumber, never reuse. A wrong or obsolete record gets `status: retired` and keeps its ID. Enumeration
-(corpus-discover step 3) allocates IDs; elaboration fills fixed-ID stubs and allocates none.
+Enumeration passes write provisional keys (`P1-<n>`, `P2-<n>`); `union.py` allocates the IDs (corpus-discover step 3), and
+elaboration allocates none. IDs may be renumbered until Phase 1 is done for the format (user: "Nothing is settled"). From then on
+they are permanent: never renumber, never reuse; a wrong or obsolete record gets `status: retired` and keeps its ID.
 
 **Format families.** One catalog per format. A family shares one catalog only when its members are really similar (FAT12, FAT16 and
 FAT32 are one catalog if their structures differ only in a few fields). A format keeps its own extensions (ISO 9660 with Joliet, Rock
 Ridge and El Torito) unless an extension is large enough to be a format of its own. There are no shared sub-catalogs: a format's
-payload is opaque blocks (section 7), and a codec is catalogued with the format that uses it.
+payload is opaque blocks (section 7). A codec is catalogued with the format that uses it; that is the orchestrator's call, which the
+user may overrule.
 
 ## 3. The case record
 
@@ -300,7 +301,7 @@ A record is structured where a script or Phase 2 consumes it, and prose everywhe
   "interacts_with": ["EXT4-SYMLINK-001", "EXT4-XATTR-002"],
   "supersedes": null,
   "superseded_by": null,
-  "pointers": ["fs/ext4/inode.c:154 ext4_inode_is_fast_symlink"],
+  "pointers": ["linux:fs/ext4/inode.c:154 ext4_inode_is_fast_symlink"],
   "notes": "A reader that decides fast-vs-slow from block count == 0 misreads this."
 }
 ```
@@ -311,9 +312,9 @@ A record is structured where a script or Phase 2 consumes it, and prose everywhe
 | `scenario` | One line: the on-disk form a reader meets. A case names an on-disk form; an operation is not a case (below) |
 | `status` | `hypothesis` (not yet built; every record leaves Phase 1 so, or as `reader-only`), `reader-only` (no writer produces it, or none creates it; built by a field edit), `proven`, `could-not-trigger`, `not-relevant`, `retired`. Phase 2 sets the others |
 | `confidence` | How the scenario is known: `observed` (seen on a running system; Phase 2 sets it), `sourced` (a pointed-to source states it), `hypothesis` (inferred: from structure, from a reader's needs, from analogy). All three are welcome in Phase 1; the label just has to be honest |
-| `build` | How Phase 2 builds it. `{"by": "writer", "writer", "options", "era", "how"}`: the writer as `writers.tsv` spells it, its options, its era (`latest`, or `older:<writer> <release or era>` when the latest no longer writes it), and the steps in prose. Or `{"by": "field-edit", "base": "<case ID or 'fresh image'>", "edits": [{"structure", "field", "offset", "size", "value"}], "how"}`. A field edit's offsets and sizes are exact and pointed to a layout table or struct: Phase 2 cannot guess them. When several writers or options reach the same form, `build` is a list of such recipes: a second option adds a recipe, not a case |
-| `requires` / `excludes` | Packed by script in Phase 2. Each entry is a format option `{"option": "<tool>:<option>", "value": "<value>"}` with the key from the tool-options anchor list, a mount option `{"mount": "<option>"}`, or a case of the same catalog `{"case": "<CASE-ID>"}`. Never free text, never another format's case |
-| `expected` | What the reference reader and checker do, in the fixed vocabulary, plus prose: `{"reader": "<action>", "checker": "<action>", "logical_effect": "<prose>"}`. Reader actions: `reads-as-valid`, `refuse-mount`, `mount-ro-only`, `error-on-access`, `remount-ro`, `warn-continue`, `uses-redundant-copy`, `refuses-attach`, `attaches-read-only`, `read-range-fails`, `not-detected`, `unobserved`. Checker actions: `no-change`, `fix-no-loss`, `fix-discards-data`, `report-only`, `abort`, `not-detected`, `unobserved`. This may be soft: Phase 2 observes it. Use `unobserved` when the sources do not say. Timestamps in `logical_effect` are raw, as stored |
+| `build` | How Phase 2 builds it. `{"by": "writer", "writer", "options", "era", "how"}`: the writer as `writers.tsv` spells it, its options (elements free: strings or objects, as the writer takes them), its era (`latest`, or `older:<writer> <release or era>` when the latest no longer writes it), and the steps in prose. Or `{"by": "field-edit", "base": "<case ID or 'fresh image'>", "edits": [{"structure", "field", "offset", "size", "value"}], "checksum": "recompute" or "leave-stale", "how"}`, with `checksum` when the edited structure has one. A field edit's offsets and sizes are exact and pointed to a layout table or struct: Phase 2 cannot guess them. When several writers or options reach the same form, `build` is a list of such recipes: a second option adds a recipe, not a case |
+| `requires` / `excludes` | Packed by script in Phase 2. Each entry is a format option `{"option": "<tool>:<option>", "value": "<value>"}` with the key from a list in `anchors/recipe/`, a mount option `{"mount": "<option>"}`, or a case of the same catalog `{"case": "<CASE-ID>"}`. Never free text, never another format's case |
+| `expected` | What the reference reader and checker do, in the fixed vocabulary, plus prose: `{"reader": "<action>", "checker": "<action>", "logical_effect": "<prose>"}`. Reader actions: `reads-as-valid`, `refuse-mount`, `mount-ro-only`, `error-on-access`, `remount-ro`, `warn-continue`, `uses-redundant-copy`, `refuses-attach`, `attaches-read-only`, `read-range-fails`, `not-detected`, `unobserved`. Checker actions: `no-change`, `fix-no-loss`, `fix-discards-data`, `report-only`, `abort`, `not-detected`, `unobserved`. Soft in Phase 1: use `unobserved` when the sources do not say. Phase 2 puts what it observed in `expected.observed` (an object); Phase 1 never writes it. Timestamps in `logical_effect` are raw, as stored |
 | `files` | Only when the image is more than one file: `[{"role": "image"}, {"role": "parent", "case": "VHDX-DIFF-001"}]`. Roles: `image`, `descriptor`, `extent`, `parent`, `log`, `journal`, or one the format names. Absent means one file, role `image` |
 | `device` | Only when where a structure sits depends on the device: `{"sector_size": 4096, "length": "<bytes, or 'grown by 1 MiB after creation'>"}` |
 | `reader_parameters` | Choices a reader makes that change the expected result: `{"oem_code_page": "cp437"}`, `{"prefer": "rock-ridge"}` |
@@ -321,18 +322,19 @@ A record is structured where a script or Phase 2 consumes it, and prose everywhe
 | `variants` | Volume-wide settings for which every listed value must appear in some image: `[{"setting": "directory hash signedness", "values": ["signed", "unsigned"]}]` |
 | `applies_to` | Kinds of object the case can sit on; do not create one case per kind |
 | `interacts_with` | Cases whose form or reading logic changes in combination (a shared field or space). Mirrored by script |
-| `supersedes` / `superseded_by` | A past form and the form that replaced it: the newer `supersedes` the older. Both get built. Mirrored by script |
-| `pointers` | Where the scenario comes from: `path:line symbol` inside a source of `sources.json`, a spec section (`MS-VHDX 2.2.2`), a commit, or an anchor key. A pointer is a lead for Phase 2 and the reviewer, not a proof; `check-citations.py` checks only that it exists. A `hypothesis` record may point at the structure it reasons from |
+| `supersedes` / `superseded_by` | One ID each: a past form and the form that replaced it; the newer `supersedes` the older. Both get built. Mirrored by script. A **past form** is a record with `superseded_by` set or a `build.era` starting `older:` |
+| `pointers` | Where the scenario comes from: a lead for Phase 2 and the reviewer, not a proof; `check-citations.py` checks only that it exists. Each is one word, then free text (the symbol): `[source:]path:line[-line][@tag]` (the source name from `sources.json` when the path is ambiguous; `@tag` for a past form at an older tag), a spec section `<source> <section-number>` (a numbered heading of that source's text), a commit, or an anchor key. Paths with spaces are not supported. Empty only for `confidence: hypothesis`, which may point at the structure it reasons from |
 | `retired_reason`, `moved_to` | For `retired`: `wrong`, `duplicate` (`moved_to` the case kept), `out-of-scope` (outside section 7 or `rules.md`; an operation moved to `writer-recipes.jsonl` names the recipe in `moved_to`), `moved-to-invariant`. Never for lack of a writer |
 | `notes` | Prose: rationale, history, the release that introduced it, what a reader gets wrong |
-| `open` | Only while something is unresolved: `[{"question": "<text>", "kind": "user" or "dispute", "unit": "<unit that raised it>"}]`. A question for the user, or a dispute still standing after the one re-review. Removed when answered; Phase 1 is not done while any record has one |
+| `open` | Only while something is unresolved: `[{"question": "<text>", "kind": "user" or "dispute", "unit": "<unit that raised it>"}]`, written by `set-open.py`. Removed when answered; Phase 1 is not done while any record has one |
 
-Phase 2 writes `trigger`, `proof`, `producible_by` and observed `expected` values into the same record; Phase 1 leaves them out.
-Everything a later phase needs is in the record, never only in a worker's reply or a message to the user.
+Phase 2 writes `trigger`, `proof`, `producible_by` and `expected.observed` into the same record. Everything a later phase needs is in
+the record, never only in a worker's reply or a message to the user.
 
-**Rigor follows what Phase 2 can catch.** A field edit's offset, size and checksum handling must be exact, and so must option keys
-in `requires` (Phase 2 runs them as written). The reader's and checker's behaviour, the era and the history may be approximate:
-Phase 2 observes them. A scenario must not be dropped for lack of a source: record it with `confidence: hypothesis`.
+**What the lint leaves open.** `lint-catalog.py` does not check `requires` option keys against the anchor lists, does not restrict
+`files` roles or the shape of `build.options` elements, and treats an invariant's `expected.reader[].path` as optional. A stub's
+anchor keys go in `anchors` (the lint also accepts `anchor_keys`). `variation.tsv` separates IDs with commas (the lint also accepts
+`;` and spaces).
 
 **A case names an on-disk form.** An operation (resize, compact, convert, mirror) or writer behaviour not visible on disk goes to
 `writer-recipes.jsonl` (`{"id": "<FS>-R-<NNN>", "what", "writer", "options", "pointers", "forms": ["<case IDs it produces>"]}`); the
@@ -347,23 +349,25 @@ forms it leaves on disk are cases.
 | `reference-writer` | The format's own driver and official tools, and predecessor drivers of the same format (ext3 up to v4.3 for ext4). For a format with no origin (MBR), the most widely used writer | its forms are cases; its era is what `build.era` names |
 | `common-writer` | A peer writer whose forms a reader will meet (another OS's driver, an independent formatter, the only writer of an extension) | its forms are cases; it never sets authority |
 | `reference-reader` | The reader whose behaviour decides where a form nobody writes goes: the format's own driver, or for a read-only format (SquashFS) the kernel reader | placement (below) |
+| `foreign-creator` | A tool outside the format's own that creates a form a reference writer then maintains (`quotacheck` creating quota files the kernel updates) | the starting file of a `reader-only` case |
 
 An open secondary implementation (a Linux driver of a Windows format, libyal) is a useful pointer, never the authority. A debugging
 tool's commands that build structures through its own library (debugfs `write`, `mkdir`, `journal_write`) are writers; its commands
 that set named fields or bytes are field edits, a build method. An environment variable or configuration file of a writer counts as
 an option of it. Outside open-source implementations the work is best effort: discover the cases, build the images, observe.
 
-**The writers table**, `catalog/<fs>/writers.tsv`, has one row per writer and option or path: `writer`, `option`, `role`, `era`
-(coarse: the first release or format version that has it, enough to choose a build environment), `pointer`. It is built by
-`build-writers-table.py` before discovery (corpus-discover step 2b) and is the spelling every record uses. Formats without release
-tags use the on-disk format version (`format-version:4.0`); software releases are not tracked for them.
+**The writers table**, `catalog/<fs>/writers.tsv`, is small and written by one worker (corpus-discover step 2b), no script. Columns
+`writer option role era pointer`: one row per writer (empty `option`), plus an option row only where a form needs an older writer or
+an option from a specific era. `era` is coarse: the first release or format version that has it, enough to choose a build
+environment; formats without release tags use the on-disk format version (`format-version:4.0`). Records spell writers as the table
+does; `lint-catalog.py` checks the header and that every writer a build recipe names is in it.
 
 ### Where a form goes
 
 | What the programs in scope do with the form | Where it goes |
 |---|---|
 | A reference or common writer produces it | a case, built by that writer (if the reference reader refuses it, that is also an invariant lead) |
-| Another tool creates it and a reference writer maintains it (the kernel updates quota files `quotacheck` created) | a case, `reader-only` for its creation, built from a starting file made by the foreign tool or a field edit |
+| A `foreign-creator` creates it and a reference writer maintains it | a case, `reader-only` for its creation, built from a starting file made by the foreign tool or a field edit |
 | No writer produces it; the reference reader or checker refuses or repairs it | an invariant (corpus-invariants) |
 | No writer produces it; the reference reader reads it as valid | a case, `reader-only`, built by a field edit |
 | Wrong, a duplicate, outside scope, or an operation | retired, with `retired_reason` and `moved_to` |
@@ -384,8 +388,7 @@ values on disk.
   a case's `build` ("produced by mke2fs -O metadata_csum") and may point at a meaning not yet listed; they do not get a case each and
   are not counted in anchor coverage. An option that only reaches a meaning another option already reaches adds a recipe to the
   existing case. An option with no on-disk effect (a runtime mount option, checker configuration, an environment variable that only
-  changes tool behaviour) is out of scope. When the sources do
-not say what the reference reader does, record a case with `expected.reader: unobserved`; Phase 2 decides by observing.
+  changes tool behaviour) is out of scope.
 
 ## 4. Script contracts
 
@@ -412,7 +415,7 @@ A proof must exit 0 on `subject` and 1 on `control`. A proof that passes on both
 ## 5. Rules that keep agent work honest
 
 - **Recall first.** A scenario a reader can meet is recorded even when no source states it outright: with `confidence: hypothesis`
-  and a note saying what it is inferred from. A missed scenario costs more than a wrong one.
+  and a note saying what it is inferred from.
 - **Label honestly.** `confidence` says how the scenario is known. Something remembered rather than read is `hypothesis`, never
   `sourced`. A pointer must exist (`check-citations.py`).
 - **Exact where Phase 2 runs it as written.** Field-edit offsets, sizes and checksum handling, option keys and values, and the files
@@ -422,14 +425,12 @@ A proof must exit 0 on `subject` and 1 on `control`. A proof that passes on both
 - **Scripts fail loudly.** Every script exits non-zero on anything it cannot do: a missing source file, a structure it cannot parse, a
   count that disagrees with its self-check. It never prints an empty result in place of an error. The one explicit absence is an
   extractor's "not present at <tag>" row for an input it declares as required only from a later tag.
-- **Anchor lists come from scripts.** Never retype a flag list from memory. Every anchor row carries the key `item|group|value` (empty
-  parts allowed) that the map and every check join on. Only on-disk anchor lists (structs, fields, flags, enums, spec layout rows)
-  must have every row mapped to a case or set aside with a reason; tool-option, mount-option, ioctl and configuration lists are recall
-  hints and build-recipe vocabulary (section 3, "Where cases come from").
-- **Completeness is measured by variation, not by sources.** Every structure has its dimensions of variation partitioned into classes
-  in `variation.tsv`, each class with a case or invariant. Source coverage (`coverage.py`, corpus-discover step 8) is a recall aid
-  that finds structures and meanings not yet listed; every file is triaged once, with set-aside reasons in `sources-skipped.tsv`, but
-  coverage is not the measure of completeness.
+- **Anchor lists come from scripts.** Never retype a flag list from memory. Every anchor row has a `key` column holding the full
+  `item|group|value` (empty parts allowed), and the maps and every check join on it. Only the lists in `anchors/on-disk/` must have
+  every key mapped to a case or set aside with a reason; the lists in `anchors/recipe/` are recall hints and build-recipe vocabulary.
+- **Source coverage is a recall aid, not the measure of completeness** (the variation table is: see the top of this file).
+  `coverage.py` (corpus-discover step 8) finds structures and meanings not yet listed; every file is triaged once, with set-aside
+  reasons in `sources-skipped.tsv`.
 - **Files outside the sources.** When a worker needs a file outside the `paths`, it names it in its summary; the orchestrator adds and
   fetches it. `follow-includes.py` finds most such files before discovery starts.
 - **Write recipes and assertions, never expected values** in manifests (Phase 4): manifest content comes only from oracle tools.
@@ -448,7 +449,7 @@ provider inventory `dataset/<provider>/manifest.json` that the DiscUtils test lo
 
 ## 7. Default scope of Phase 1
 
-Naming a format implies this scope. The pilot (corpus-discover step 0) only adds format-specific exceptions, each a user decision
+Naming a format implies this scope. The pilot (corpus-discover step 2c) only adds format-specific exceptions, each a user decision
 recorded in `rules.md`.
 
 1. **In:** every on-disk form a reader can meet in an image of the format, whoever wrote it: the reference driver and tools,
@@ -459,9 +460,8 @@ recorded in `rules.md`.
    its own structures only.
 4. **Out as cases:** writer behaviour a reader cannot observe on disk (allocation policy, ordering, timing) and operations (resize,
    compact, convert). They go to `writer-recipes.jsonl` for Phase 2.
-5. **Cases come from on-disk meaning** (section 3, "Where cases come from"): one case per value class a reader interprets
-   differently, a representative plus edges for plain data, a case per enum value only where the reader branches on it. Tool,
-   mount and configuration options are build recipes, not cases; options with no on-disk effect are out of scope.
+5. **Cases come from on-disk meaning** (section 3); tool, mount and configuration options are build recipes, and options with no
+   on-disk effect are out of scope.
 6. **Reserved or unused fields:** one invariant per field group (what the reference reader and checker do with non-zero bytes there),
    never a case per field or per value.
 7. **Time:** from the first release that could write the format to the pinned latest. That is the default cut-off; a later one is a

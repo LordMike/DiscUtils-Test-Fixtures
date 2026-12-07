@@ -45,13 +45,13 @@ Status values: `open` (not applied), `decided` (user decision recorded, not yet 
 | SI-036 | conventions section 0, corpus-pipeline | Model split not explicit: orchestrator model unnamed, dispatches could inherit Opus | applied (69f2da6) |
 | SI-037 | conventions, corpus-invariants, corpus-discover, corpus-version-survey, common scripts | Record shapes and checks assume an open-source Linux driver with git history | applied (0a147fd) |
 | SI-038 | conventions section 3, corpus-discover | debugfs's ordinary commands are not covered by the definition of a writer | applied (c6cb255) |
-| SI-039 | conventions section 3 | No rule for a form first written by an unofficial tool and then kept by the official driver | decided |
-| SI-040 | corpus-discover (step 1), conventions section 3 | The predecessor driver is a writer but not in the source paths | decided |
-| SI-041 | corpus-discover (step 1) | The source path list is found one missing header at a time | decided |
-| SI-042 | corpus-discover (step 2), corpus-version-survey (step 4) | Extractors that fail loudly at old tags have no way to say "did not exist then" | decided |
+| SI-039 | conventions section 3 | No rule for a form first written by an unofficial tool and then kept by the official driver | applied (db57f73 + fix round) |
+| SI-040 | corpus-discover (step 1), conventions section 3 | The predecessor driver is a writer but not in the source paths | applied (db57f73 + fix round) |
+| SI-041 | corpus-discover (step 1) | The source path list is found one missing header at a time | applied (db57f73 + fix round) |
+| SI-042 | corpus-discover (step 2), corpus-version-survey (step 4) | Extractors that fail loudly at old tags have no way to say "did not exist then" | applied (db57f73 + fix round) |
 | SI-043 | corpus-discover (step 2), check-citations | Anchor-list line numbers are not checked | superseded (SI-083) |
-| SI-044 | corpus-discover (step 3, merge) | No scheme for references between research areas | decided |
-| SI-045 | corpus-discover (step 5), scripts | The anchor-map key is too coarse | decided |
+| SI-044 | corpus-discover (step 3, merge) | No scheme for references between research areas | applied (db57f73 + fix round) |
+| SI-045 | corpus-discover (step 5), scripts | The anchor-map key is too coarse | applied (db57f73 + fix round) |
 | SI-046 | brief template, conventions section 0 | A worker deleted a file it did not create | applied (7f14343) |
 | SI-047 | conventions section 1, merge scripts | Merge scripts fail on Windows when the target file is open | applied (7f14343) |
 | SI-048 | conventions section 0, corpus-pipeline | No budget pacing or orchestrator state file | applied (7f14343) |
@@ -62,36 +62,36 @@ Status values: `open` (not applied), `decided` (user decision recorded, not yet 
 | SI-053 | corpus-discover (step 1) | Phase 1 does not start by naming the authoritative source of the format | applied (9ff33cb) |
 | SI-054 | conventions section 1 (sources) | A specification's errata and revisions were treated as separate sources | applied (9ff33cb) |
 | SI-055 | conventions sections 3 and 5, corpus-invariants, lint | Closed-driver behaviour only observation can show would block Done | applied (9ff33cb) |
-| SI-056 | conventions section 0, corpus-pipeline, brief template, review packets | The 1% review rule cannot be met, and redos do not converge | decided |
+| SI-056 | conventions section 0, corpus-pipeline, brief template, review packets | The 1% review rule cannot be met, and redos do not converge | applied (db57f73 + fix round) |
 | SI-057 | tools/corpus/common/check-citations.py, ext4 since_recheck.py, conventions section 1 (kept scripts) | The checks start one git process per citation | partly applied (f4a3946) |
-| SI-058 | conventions section 0 ("Review rounds"), corpus-pipeline | The catalog's correctness is never measured | decided |
+| SI-058 | conventions section 0 ("Review rounds"), corpus-pipeline | The catalog's correctness is never measured | applied (db57f73 + fix round) |
 | SI-059 | conventions section 3, corpus-discover (new step 2b), lint; tooling | Models write fields a script can derive | superseded (SI-083) |
-| SI-060 | corpus-pipeline, corpus-discover (new step 0), new _shared/rules-template.md | Scope rules are decided mid-run | decided |
-| SI-061 | corpus-discover (steps 3-5), corpus-invariants (step 2) | Enumeration and elaboration are one step | decided |
-| SI-062 | conventions section 3 ("Where a form goes", retirement), corpus-discover, corpus-invariants | The catalog transcribes the sources but does not ask what a reader gets wrong | decided |
+| SI-060 | corpus-pipeline, corpus-discover (new step 0), new _shared/rules-template.md | Scope rules are decided mid-run | applied (db57f73 + fix round) |
+| SI-061 | corpus-discover (steps 3-5), corpus-invariants (step 2) | Enumeration and elaboration are one step | applied (db57f73 + fix round) |
+| SI-062 | conventions section 3 ("Where a form goes", retirement), corpus-discover, corpus-invariants | The catalog transcribes the sources but does not ask what a reader gets wrong | applied (db57f73 + fix round) |
 | SI-063 | tools/corpus/common/check-citations.py | check-citations passes things it should not | superseded (SI-083) |
 | SI-064 | tools/corpus/common/lint-catalog.py | lint-catalog has vacuous and missing checks | superseded (SI-083) |
 | SI-065 | new tools/corpus/common/check-support.py, conventions section 3; SI-056 direction 3 | Nothing checks that the quote supports the claim | superseded (SI-083) |
-| SI-066 | tools/corpus/common/, conventions section 1 | The ext4 orchestrator's gates are not shared tools | decided |
+| SI-066 | tools/corpus/common/, conventions section 1 | The ext4 orchestrator's gates are not shared tools | applied (db57f73 + fix round) |
 | SI-067 | corpus-discover (step 2), corpus-invariants, corpus-version-survey | Spec-only formats have no mechanical anchors or dating | superseded (SI-083) |
-| SI-068 | conventions section 0, corpus-pipeline | The orchestrator runs the queue in its own context | decided |
-| SI-069 | conventions section 0, _shared/brief-template.md | Unit size and machine load are not managed | decided |
+| SI-068 | conventions section 0, corpus-pipeline | The orchestrator runs the queue in its own context | applied (db57f73 + fix round) |
+| SI-069 | conventions section 0, _shared/brief-template.md | Unit size and machine load are not managed | applied (db57f73 + fix round) |
 | SI-070 | conventions section 4 (trigger, proof, subject/control), corpus-describe sections 2-5, case applies_to | Phases 2-4 assume a mountable file tree | deferred |
-| SI-071 | conventions section 3 ("Writers", "Where a form goes"), corpus-discover step 1 | "One official driver" does not fit formats with peer writers or no origin | decided |
+| SI-071 | conventions section 3 ("Writers", "Where a form goes"), corpus-discover step 1 | "One official driver" does not fit formats with peer writers or no origin | applied (db57f73 + fix round) |
 | SI-072 | corpus-build section 2, DESIGN ("Deterministic file content") | Seeded random file content defeats compression, dedup and zero detection | deferred |
-| SI-073 | corpus-discover step 1, conventions (basis) | No authority class for reverse-engineered formats | decided |
+| SI-073 | corpus-discover step 1, conventions (basis) | No authority class for reverse-engineered formats | applied (db57f73 + fix round) |
 | SI-074 | _shared/environments.md, conventions section 4, corpus-describe section 3 | Oracles and environments exist only for Linux and Windows filesystems | deferred |
-| SI-075 | case requires, plan.json, dataset layout, corpus-describe | Layers, views and multi-file images cannot be expressed | decided |
+| SI-075 | case requires, plan.json, dataset layout, corpus-describe | Layers, views and multi-file images cannot be expressed | applied (db57f73 + fix round) |
 | SI-076 | conventions section 4, corpus-plan, corpus-build section 4 | Mastered and read-only formats have no trigger model | deferred |
-| SI-077 | conventions (since, written_by, version_signal), corpus-version-survey | Versions assume release tags or OS builds | decided |
-| SI-078 | corpus-invariants (actions, Done), lint-catalog.py action lists | The invariant vocabulary assumes mount plus fsck | decided |
-| SI-079 | plan.json format, corpus-describe volume record, DESIGN schema | Device and reader parameters are missing | decided |
-| SI-080 | conventions section 2 (IDs per <FS>), corpus-prove-case, review rounds | No rule for format families and shared sub-catalogs | decided |
-| SI-081 | corpus-discover (step 1 sources, coverage step), corpus-version-survey (step 5 brief) | The coverage and ledger steps spend work a rule could save | decided |
-| SI-082 | conventions section 0 ("Review rounds"), corpus-pipeline, all Phase 1 skills ("Done means") | Review, settle and fix loop on every new output, so the run has no end | decided |
-| SI-083 | DESIGN, corpus-pipeline (main skill), all Phase 1 skills, conventions, common tools | Phase 1 tries to prove every claim instead of discovering cases | decided |
-| SI-084 | conventions (anchor lists, where a form goes), corpus-discover (anchors, mapping, coverage), unmapped-anchors | Tool options are treated as a source of cases instead of build recipes | decided |
-| SI-085 | corpus-pipeline (main skill), conventions, corpus-discover (reader-driven step, Done means), review | No completeness criterion for the case set | decided |
+| SI-077 | conventions (since, written_by, version_signal), corpus-version-survey | Versions assume release tags or OS builds | applied (db57f73 + fix round) |
+| SI-078 | corpus-invariants (actions, Done), lint-catalog.py action lists | The invariant vocabulary assumes mount plus fsck | applied (db57f73 + fix round) |
+| SI-079 | plan.json format, corpus-describe volume record, DESIGN schema | Device and reader parameters are missing | applied (db57f73 + fix round) |
+| SI-080 | conventions section 2 (IDs per <FS>), corpus-prove-case, review rounds | No rule for format families and shared sub-catalogs | applied (db57f73 + fix round) |
+| SI-081 | corpus-discover (step 1 sources, coverage step), corpus-version-survey (step 5 brief) | The coverage and ledger steps spend work a rule could save | applied (db57f73 + fix round) |
+| SI-082 | conventions section 0 ("Review rounds"), corpus-pipeline, all Phase 1 skills ("Done means") | Review, settle and fix loop on every new output, so the run has no end | applied (db57f73 + fix round) |
+| SI-083 | DESIGN, corpus-pipeline (main skill), all Phase 1 skills, conventions, common tools | Phase 1 tries to prove every claim instead of discovering cases | applied (db57f73 + fix round) |
+| SI-084 | conventions (anchor lists, where a form goes), corpus-discover (anchors, mapping, coverage), unmapped-anchors | Tool options are treated as a source of cases instead of build recipes | applied (db57f73 + fix round) |
+| SI-085 | corpus-pipeline (main skill), conventions, corpus-discover (reader-driven step, Done means), review | No completeness criterion for the case set | applied (db57f73 + fix round) |
 
 ---
 

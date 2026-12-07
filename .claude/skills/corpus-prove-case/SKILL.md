@@ -15,8 +15,8 @@ Read [../_shared/conventions.md](../_shared/conventions.md) for the trigger and 
 
 ## Workers
 
-The loop below is one worker's job: **one worker per case**. Cases are independent, so run them in parallel, up to the limit in the
-conventions.
+The loop below is one worker's job: **one worker per case**. Cases are independent, so run them in parallel, up to the run plan's
+`concurrency`.
 
 Proving is the first half of Phase 2. It starts from the Phase 1 catalog and ends when
 `python tools/corpus/common/lint-catalog.py catalog/<fs>/cases.jsonl --proved` reports nothing: no case left in `hypothesis` or unbuilt `reader-only`, and
@@ -29,7 +29,8 @@ user to pick a single route; pick per case, closest to the pinned driver.
 When this skill is loaded to prove many cases, you are the orchestrator. Select the `hypothesis` cases, write one brief per case (the
 case record with its `build` recipe and pointers, the pinned versions, the environment to use, the attempt limit), starting from
 [../_shared/brief-template.md](../_shared/brief-template.md), and dispatch. Each worker writes its scripts, its evidence and
-`.corpus-work/<fs>/prove/<CASE-ID>/out.json` with the outcome; a script merges the outcomes into `cases.jsonl`. You do not write
+`.corpus-work/<fs>/prove/<CASE-ID>/out.json` with the outcome; a script unit runs `merge.py` to bring the outcomes into
+`cases.jsonl`. You do not write
 triggers or proofs, build scratch images or read dumps yourself.
 
 After each batch, run the review pipeline (conventions section 0): the reviewer gets the case record, the proof's output on
@@ -37,8 +38,8 @@ After each batch, run the review pipeline (conventions section 0): the reviewer 
 the review disputes goes to a fix unit for that case only; nothing is redone as a batch.
 
 A `reader-only` case (no official writer produces it, the official driver reads it as valid) is proved by building the nearest form
-an official writer does produce, making the field edit in its `build` (exact offsets from Phase 1) that turns it into the case, and showing that the official driver mounts
-and reads it without error. `producible_by` is `format-tools-only` with the edit named.
+an official writer does produce, making the field edit in its `build` (exact offsets from Phase 1) that turns it into the case, and
+showing that the official driver mounts and reads it without error. `producible_by` is `format-tools-only` with the edit named.
 
 A worker that is given one case runs the loop directly.
 
@@ -59,8 +60,8 @@ A worker that is given one case runs the loop directly.
    **If `control` passes:** the proof is too loose. Tighten it.
 7. **Stop** when `subject` exits 0 and `control` exits 1, or after five attempts.
 8. **Observe** the reference reader (mount or attach, read the subject, with the case's `reader_parameters` and `lookup` vectors) and
-   the checker in no-change mode on a copy. Record what they did in `expected` with the fixed vocabulary, and set `confidence:
-   observed`. Where it differs from Phase 1's `expected`, the observation wins; say so in `notes`.
+   the checker in no-change mode on a copy. Record what they did in `expected.observed` with the fixed vocabulary, and set
+   `confidence: observed`. Where it differs from Phase 1's `expected`, the observation wins; say so in `notes`.
 
 Keep each attempt's trigger, dump and proof output in `.corpus-work/<fs>/prove/<CASE-ID>/attempt-<n>/`. The committed result is the
 trigger, the proof and the case record; the attempts are working material.

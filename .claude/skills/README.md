@@ -17,16 +17,15 @@ Start with `corpus-pipeline`: it is the main skill. It holds the phases as desig
 | 6 | `corpus-describe` | 4 Describe | Manifests and the evidence report |
 | 7 | `corpus-consume` | 5 Consume | Parser-side tests, deviation list |
 
-**Phase 1 discovers, Phase 2 builds.** Phase 1 finds every scenario a reader can meet, with enough structure to build it; its goal is
-that no image in the wild falls outside the case set. Phase 2 is the building part: it constructs each scenario and observes the
-official programs on a running system, which is where the corpus's facts are established. A Phase 1 error is cheap; a missed scenario
-is expensive.
+**Phase 1 discovers, Phase 2 builds** and observes the official programs on a running system, which is where the corpus's facts are
+established. The goal of Phase 1 and its limit are at the top of [_shared/conventions.md](_shared/conventions.md).
 
 Shared reference material, read by several skills:
 
-- [_shared/conventions.md](_shared/conventions.md): roles, the driver and the review pipeline, repository layout, IDs, the case
-  record, script contracts, the default scope of Phase 1.
-- [_shared/rules-template.md](_shared/rules-template.md): the start of each run's frozen rules file.
+- [_shared/conventions.md](_shared/conventions.md): the goal, roles, running the queue and the review pipeline, repository layout,
+  IDs, the case record, script contracts, the default scope of Phase 1.
+- [_shared/rules-template.md](_shared/rules-template.md): the start of each run's frozen rules file, with the variation-table
+  method.
 - [_shared/brief-template.md](_shared/brief-template.md): the text every worker brief starts from.
 - [_shared/environments.md](_shared/environments.md): how to get an origin driver to run (WSL2, LKL, QEMU, Windows VMs).
 - [IMPROVEMENTS.md](IMPROVEMENTS.md): issues found while running the skills, and the decision on each.

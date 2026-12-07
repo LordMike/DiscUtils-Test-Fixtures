@@ -99,7 +99,7 @@ Solid arrows are the forward flow; dashed arrows are feedback. Phases 1 to 4 are
 
 | Phase | What it does | Artefact | Nature of the work |
 | --- | --- | --- | --- |
-| 1. Discover | Find every scenario a reader can meet, from the sources, with enough structure to build each one | Scenario catalog, one per format: cases with build recipes, a variation table per structure | Research-heavy, rerunnable; recall matters most |
+| 1. Discover | Find every scenario a reader can meet, from the sources, with enough structure to build each one | Scenario catalog, one per format: cases with build recipes, a variation table per object | Research-heavy, rerunnable; recall matters most |
 | 2. Construct and observe | **The building part.** Build each case on a scratch image with the official programs on a running system, prove it is on disk, observe what the official reader and checker do; then pack the built cases into as few images as possible | Cases proven and observed, image plan | Building is mechanical; the image count needs human judgement |
 | 3. Build images | Assemble the proven triggers into the planned images on the origin driver | Images plus build provenance | Mostly mechanical |
 | 4. Describe | Dump each image with independent oracles, and prove each case is really present | Manifests plus evidence report | Mostly mechanical |
@@ -125,7 +125,7 @@ Nothing in Phases 1 to 4 knows about DiscUtils. Their output is a general datase
 
 ## Phase 1: Discover
 
-Phase 1 produces the scenario catalog: a numbered list of every form a reader can meet on disk, each with a build recipe and pointers to where it comes from. It is a research step, designed to be rerun. Its goal is that no image in the wild falls outside the case set: when every case is covered, we can reasonably say we will not meet an image with a longer name, a casing, a directory format or any other variation we have never seen. Completeness is judged per structure, by listing its dimensions of variation (lengths and counts, encoding and casing, alternative representations, nesting, ordering, holes, layout-changing versions and feature combinations, redundant copies, damaged and interrupted states), partitioning each into classes and giving each class a case. The goal has a limit: classes come from what the specification, the reference reader and writers and known writers define or produce. A variant nothing documents and no known writer produces is not hunted for; it is treated as corruption.
+Phase 1 produces the scenario catalog: a numbered list of every form a reader can meet on disk, each with a build recipe and pointers to where it comes from. It is a research step, designed to be rerun. Its goal, that no image in the wild falls outside the case set, and the limit of that goal are stated once, at the top of `.claude/skills/_shared/conventions.md`. Completeness is judged per object a reader resolves (a directory, an inode, a log), by a fixed set of dimensions of variation, each partitioned into classes with a case or an invariant; the dimensions and the boundary rule are in `.claude/skills/_shared/rules-template.md` section 10.
 
 Cases come from on-disk meaning, not from what a tool can set: one case per value class a reader interprets differently, a representative plus edges for plain data, and a case per enum value only where the reader branches on it. Tool options, mount options and configuration are build recipes for those cases.
 
@@ -147,7 +147,7 @@ As an illustration, the extents feature would break down into cases such as:
 
 ### IDs are permanent
 
-A case ID is never renumbered and never reused. A case that turns out to be wrong or obsolete is retired with a status, and its ID stays reserved. Plans, recipes, manifests and deviation lists all reference these IDs, so stability matters more than tidiness.
+Once Phase 1 is done for a format, a case ID is never renumbered and never reused (until then the enumeration union may renumber). A case that turns out to be wrong or obsolete is retired with a status, and its ID stays reserved. Plans, recipes, manifests and deviation lists all reference these IDs, so stability matters more than tidiness.
 
 ### What each case records
 
@@ -161,7 +161,7 @@ A record is structured where a script or Phase 2 consumes it, and prose everywhe
 | Expected | What the reference reader and checker do, in a fixed vocabulary (reads as valid, refuses, uses a redundant copy, ...), and what a correct reader exposes; soft in Phase 1, observed in Phase 2 |
 | Files, device, reader parameters, lookup | The image's files by role, the device geometry, the reader's choices, and name-lookup vectors, where they matter |
 | Confidence | Observed (on a running system, Phase 2), sourced (a source states it), or hypothesis (inferred) |
-| Pointers | Where it comes from: file and line, spec section, commit, anchor key. Leads, not proofs |
+| Pointers | Where it comes from: file and line, spec section, commit, anchor key. Leads, not proofs; empty only for a hypothesis |
 | Status | Hypothesis, reader-only, proven, could not trigger, not relevant, or retired, with a reason |
 | Applies to, interacts with, supersedes | Placement, real interactions, and past and current forms |
 | Notes | Prose: rationale, history, what a reader gets wrong |
@@ -174,7 +174,7 @@ The requires and excludes fields are what make the image plan possible. Examples
 
 Research on its own gives no signal about what it missed. Three mechanisms give one:
 
-- **The variation table.** Per structure, the dimensions of variation partitioned into classes, each with a case. Review asks of it: could a real image fall outside every class listed here?
+- **The variation table.** Per object, every dimension of variation partitioned into classes, each with a case or an invariant. Review asks of it: could a real image fall outside every class listed here?
 - **Anchor lists.** On-disk lists extracted mechanically from the sources: feature flag bits, inode flags and file types, struct fields, enum values, extension points, and a specification's layout rows. Every item maps to a case or is marked "not relevant, because...". Tool options, mount options and ioctls are extracted too, but only as build-recipe vocabulary and recall hints; they are not mapped row by row.
 - **Two independent enumerations.** Each area is enumerated twice, sliced differently, and the two are unioned; the difference measures recall. Source coverage, every file triaged once, is a further recall aid.
 
@@ -780,7 +780,7 @@ Agents make confident mistakes, and an agent asked to confirm something tends to
 
 | Phase | Agents do | Checked by |
 | --- | --- | --- |
-| 1. Discover | Enumerate scenarios twice per area, partition each structure's variation, read the checkpoint releases for past forms | Variation table; scripted anchor mapping; review for missing and unbuildable scenarios; schema lint |
+| 1. Discover | Enumerate scenarios twice per area, partition each object's variation, read the checkpoint releases for past forms | Variation table; scripted anchor mapping; review for missing and unbuildable scenarios; schema lint |
 | 2. Construct and observe | Run the build loop per case; propose a packing from requires and excludes | The proof; constraint check by script; a human sets the budget |
 | 3. Build | Assemble proven triggers into image recipes; run them | Build record and image hash |
 | 4. Describe | Run the oracles; investigate oracle disagreements | Evidence report, hash before and after |

@@ -11,9 +11,8 @@ obey, so a reader can be tested on what happens when one is broken. It is part o
 Flipping any bit is a failure, which would make trillions of cases. Almost every flip breaks one of a few hundred rules, so the
 catalog counts rules, not bits: one record per rule. Random bit flips are left to fuzzing (`corpus-consume`).
 
-As in discovery, recall comes first. Phase 2 builds each break and observes what the reference reader and checker do; that settles
-the behaviour. What must be exact here is the break itself: the structure, field, offset, size and checksum handling, because Phase 2
-runs it as written.
+As in discovery, recall comes first, and Phase 2 settles the behaviour by building each break. What must be exact is the break
+itself: the structure, field, offset, size and checksum handling, because Phase 2 runs it as written.
 
 Read [../_shared/conventions.md](../_shared/conventions.md) first: roles and the review pipeline (section 0), the record and the action
 vocabulary (section 3), the scope (section 7). The rules file's section 7 applies to every record.
@@ -34,38 +33,41 @@ Write what the sources say, with a pointer to the check site or the document; `u
 
 ## Where the rules come from
 
-Anchor-style lists, extracted by script, so the catalog can be mapped for completeness:
+Lists extracted by script into `catalog/<fs>/invariants/*.tsv`, each row with a `key` column (`item|group|value`), so the catalog
+can be mapped for completeness:
 
 - **The checker's problem table.** For ext4, `e2fsck/problem.c`: every inconsistency e2fsck knows. Each code maps to an invariant or
   is set aside with a reason.
 - **The reader's own checks.** Every site that reports corruption (`ext4_error`, `-EFSCORRUPTED`, `-EFSBADCRC`) and every validation
   function. A closed driver's documented error codes and event messages take their place.
-- **Specification requirements.** For a specification, `spec-anchors.py` gives every MUST, SHOULD and MAY sentence and the layout
-  rows; each sentence about stored bytes maps to an invariant, and the layout rows give the break offsets.
+- **Specification requirements.** For a specification, `spec-anchors.py` writes the MUST, SHOULD and MAY sentences to
+  `invariants/spec-rules.tsv` (and the layout rows, which give the break offsets, to `anchors/on-disk/spec-layout.tsv`). A MUST or
+  SHALL sentence about stored bytes maps to an invariant; SHOULD and MAY are leads (rules file section 7).
 - **Checksums and redundant copies.** Every checksummed structure is an invariant ("checksum matches"); every duplicated structure
   (backup header, second region table, footer copy) gives "the copies agree" and "one copy is bad", where `uses-redundant-copy` is the
   usual action.
 - **Reserved or unused fields.** One invariant per field group: non-zero bytes there (conventions section 7).
 - **The checker's test suite.** For ext4, e2fsprogs `tests/`: mostly a damaged image plus the expected repair. Each test is an example
   of one or more invariants; point to it.
-- **Leads from discover.** Forms no writer produces that the reference reader or checker refuses or repairs, and the variation
-  pass's redundancy and range items.
+- **Leads from discover.** Forms no writer produces that the reference reader or checker refuses or repairs, and the `invariant`
+  and `out-of-limit` rows of `variation.tsv`.
 
-The extractors follow discover's rules (conventions section 5; corpus-discover step 2): narrow by text, parse with time limits, fail
-loudly, a self-check, the anchor key on every row.
+The extractors follow corpus-discover step 2.
 
 ## Workers
 
-| Step | Unit | Worker writes (under `.corpus-work/<fs>/invariants/`) | Model tier |
+| Step | Unit (kind) | Writes (worker output under `.corpus-work/<fs>/invariants/`) | Model |
 |---|---|---|---|
-| 1. Lists | one worker per source list above | its extractor (in `tools/corpus/<fs>/invariants/`), its TSV in `catalog/<fs>/invariants/` | mid |
-| 2. Enumerate | two passes per area: by list item and by structure | `enumerate-<pass>/<area>/out.jsonl` (stubs) | mid |
-| 3. Elaborate | one worker per 10-15 stubs | `elaborate/<unit>/out.jsonl` | mid |
-| 4. Map | one worker per list with unmapped items | `map-<list>/out.tsv` | small |
-| Review | per unit of steps 2 to 4: the fixed pipeline of conventions section 0. The reviewer asks which broken rules are missing and whether each break can be built as written | `review/<batch>.jsonl` | small, mid to settle |
+| 1. Lists | one script unit per source list above | its extractor (in `tools/corpus/<fs>/invariants/`), its TSV in `catalog/<fs>/invariants/` | Sonnet |
+| 2. Enumerate | two produce units per area: by list item and by structure | `enumerate-<pass>/<area>/out.jsonl` (stubs, provisional keys) | Sonnet |
+| 2. Union | script unit: `union.py`, then `find-dups.py --decisions`; one produce unit per area decides the pairs | IDs, `dups-decided.tsv` | Haiku / Sonnet |
+| 3. Elaborate | one produce unit per 10-15 stubs | `elaborate/<unit>/out.jsonl` | Sonnet |
+| 4. Map | script unit `unmapped-anchors.py --fs <fs> --lists-dir catalog/<fs>/invariants --map catalog/<fs>/invariant-map.tsv`; one produce unit per list with unmapped keys | `map-<list>/out.tsv` | Haiku |
+| Review | per produce unit: the pipeline of conventions section 0; script unit `packets.py` per batch. The reviewer asks which broken rules are missing and whether each break can be built as written | `<step>/<unit>.review-<i>/out.jsonl` | Haiku, Sonnet to settle |
+| Merge | script unit `merge.py`; `set-open.py` for disputes and user questions | `invariants.jsonl`, `invariant-map.tsv` | Haiku |
 
-Enumeration works as in corpus-discover step 3: a stub is the ID, the rule in one line, its list keys and one pointer; the two passes
-are unioned by script, `find-dups.py` proposes matches, and the stubs only one pass found measure recall. Use the same areas as
+Enumeration works as in corpus-discover step 3: a stub is a provisional key, the rule in one line, its list keys and one pointer;
+`union.py` matches the two passes, reports the stubs only one pass found (recall) and allocates the IDs. Use the same areas as
 discover. Every brief starts from [../_shared/brief-template.md](../_shared/brief-template.md).
 
 ## The record
@@ -101,12 +103,12 @@ in `notes`. `confidence` and `pointers` are as in conventions section 3.
 ## Done means
 
 - `lint-catalog.py catalog/<fs>/invariants.jsonl --done` reports nothing: schema and action vocabulary, links resolve, no duplicate
-  ID, every live invariant has a `rule`, a `break` with exact edits, and at least one `expected.reader` entry
+  ID, every live invariant has a `rule`, a `break` with exact edits, and at least one `expected.reader` entry; no `open` entry
 - `check-citations.py` finds every pointer, in `invariants.jsonl` and in every list in `catalog/<fs>/invariants/`
-- `unmapped-anchors.py` reports every item of every list from step 1 mapped to an invariant or set aside with a reason
-- `find-dups.py` reports no undecided pair
-- `driver.py` reports no open unit, and every fix unit passed `check-fix-scope.py`
-- every unit went through the review pipeline once; disputed records are noted and put to the user
+- `unmapped-anchors.py --fs <fs> --lists-dir catalog/<fs>/invariants --map catalog/<fs>/invariant-map.tsv` reports nothing:
+  every key of every list from step 1 maps to an invariant or a reason
+- `find-dups.py --decisions catalog/<fs>/dups-decided.tsv --done` exits 0
+- `driver.py status` shows no open unit, and every settle and fix unit passed `check-fix-scope.py`
 
 ## Report
 

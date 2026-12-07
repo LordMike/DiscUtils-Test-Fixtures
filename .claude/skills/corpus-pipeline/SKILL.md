@@ -22,58 +22,36 @@ the record and the default scope.
 | 4. Describe | `corpus-describe` | Dump each image with independent oracles and check every planned case is present | Manifests and evidence |
 | 5. Consume | `corpus-consume` | Run a parser against the images and compare with the manifests | Deviation list, snapshots |
 
-**The goal of Phase 1: no image in the wild falls outside the case set.** Cases are designed so that when we cover all of them, we
-can reasonably say we will not meet an image with a longer file name, a casing, a directory tree format or any other variation we
-have never seen. For every structure, Phase 1 lists its dimensions of variation (lengths and counts, encoding and casing, alternative
-representations, nesting, ordering, holes, layout-changing versions and feature combinations, redundant copies, damaged and
-interrupted states), partitions each into classes, and gives each class a case. That table, not the number of sources read, is the
-measure of completeness, and review asks of it: could a real image fall outside every class listed here? The goal has a limit:
-classes come from what the specification, the reference reader and writers and known writers define or produce. A variant nothing
-documents and no known writer produces is not hunted for, and nobody searches the wild for sample images; it may be treated as
-corruption, an invariant (the reader rejects or ignores it), not a case.
-
 **Phase 1 discovers; Phase 2 builds and establishes the truth.** Every fact the corpus finally asserts about a case (that the form
 exists, how to produce it, what the official reader and checker do with it) comes from Phase 2's observation on a running system,
-not from Phase 1's reading. So:
-
-- **A Phase 1 error is cheap.** Phase 2 builds the scenario, observes, and corrects the record.
-- **A missed Phase 1 scenario is expensive.** Nothing downstream finds it, until a parser fails on a real volume.
-
-Phase 1 therefore spends its effort on recall: two independent enumerations, a pass that asks what a reader must decide, coverage of
-every source file. It is exact only where Phase 2 runs the record as written: field-edit offsets and sizes, option keys, the files an
-image consists of. It does not prove claims from sources, verify quotes, or date every form to a release; review asks what scenario
-is missing and whether each record can be built.
-
-**Default scope of Phase 1** (conventions section 7): every on-disk form a reader can meet, whoever wrote it, with crash,
-interrupted and corrupt states and migrated volumes; cases come from on-disk meaning (structures, fields, flags and enum values a
-reader interprets), while tool options, mount options and configuration are build recipes, not cases; other formats that wrap or carry
-this one are out, and payload is opaque blocks; operations and invisible writer behaviour are writer recipes, not cases; reserved
-fields are one invariant per field group; time runs from the first release that could write the format to the pinned latest.
+not from Phase 1's reading. The goal of Phase 1 (no image in the wild falls outside the case set), its limit, and why it spends its
+effort on recall are at the top of [../_shared/conventions.md](../_shared/conventions.md); its default scope is conventions section 7.
 
 ## How every phase runs
 
-Every phase skill runs as an orchestrator with workers (conventions section 0). The session that loads it coordinates on Opus;
-`driver.py` runs the queue, locks, tallies and gates; Sonnet and Haiku workers do the reading, scripting and building, with the model
-named on every dispatch. Say so when you name the next skill, so the session starts in that mode.
+Every phase skill runs as an orchestrator with workers (conventions section 0). The session that loads it coordinates on Opus and
+runs the queue through `driver.py`; Sonnet and Haiku workers do the reading, scripting and building, with the model named on every
+dispatch. Say so when you name the next skill, so the session starts in that mode.
 
-Each step has a fixed pipeline per output (produce, gates, one review, one settle, gates, one re-review of the changed records), fix
-units with explicit record lists instead of redos, and a budget per step in the run plan. A run ends when its steps are done or their
-budgets are reached, with an honest report of what is left. Phase 1 starts with a pre-flight: the default scope, a short pilot for
-format-specific exceptions, every scope question to the user at once, then one frozen rules file.
+Each output goes through a fixed pipeline (produce, gates, one review, one settle, gates, one re-review of the changed records);
+later changes are fix units with explicit record lists, never redos; each step has a budget in `run-plan.json`. A run ends when its
+steps are done or their budgets are reached, with an honest report of what is left. Phase 1 has a pre-flight once the sources,
+anchors and writers are in: the default scope, a short pilot for format-specific exceptions, every scope question to the user at
+once, then one frozen rules file.
 
 ## Work out the state
 
 | Check | Where | Means |
 |---|---|---|
 | Sources and rules | `catalog/<fs>/sources.json`, `rules.md` | Phase 1 has started; pre-flight done when `rules.md` is frozen |
-| Variation table | `catalog/<fs>/variation.tsv` | Structures without a table, and classes without a case, are holes in the catalog |
+| Variation table | `catalog/<fs>/variation.tsv`, `variation.py` | Objects without their rows, and classes without a case, are holes in the catalog |
 | Anchor mapping | `catalog/<fs>/anchors/`, `anchor-map.tsv`, `unmapped-anchors.py` | Unmapped on-disk anchor keys are holes in the catalog |
 | Cases | `catalog/<fs>/cases.jsonl` | Count by `status` and by `confidence` |
 | Lint and pointers | `lint-catalog.py --done`, `check-citations.py` | Phase 1 is not done while either reports anything |
 | Coverage (recall aid) | `coverage.py` | Source files not yet triaged |
 | Invariants | `catalog/<fs>/invariants.jsonl` | Count, and invariant list items not mapped |
 | Version ledger | `catalog/<fs>/ledger.jsonl` | Change points without a row |
-| Run state | `.corpus-work/<fs>/STATE.md`, `driver.py` tables | A paused run: steps done, open units and gated items, open questions, budget used |
+| Run state | `.corpus-work/<fs>/STATE.md`, `run-plan.json`, `driver.py status` | A paused run: steps done, open units, open questions, budget used |
 | Built and observed | `cases.jsonl` `proven`, `could-not-trigger` | Phase 2 progress |
 | Image plan | `catalog/<fs>/plan.json`, `not-covered.md` | Every `proven` case is in an image or listed |
 | Images | `dataset/<fs>/*.build.json` | Phase 3; compare against the plan |
@@ -86,7 +64,7 @@ one number that matters. The headline figure is **cases proven in a built image 
 
 Take the first line that applies:
 
-1. No `sources.json`, no frozen `rules.md`, a structure without its variation table or a class without a case, unmapped on-disk
+1. No `sources.json`, no frozen `rules.md`, an object without its variation rows or a class without a case, unmapped on-disk
    anchor keys, source files not yet triaged, or an open discover unit: `corpus-discover`.
 2. No ledger, or change points without a row: `corpus-version-survey`. No `invariants.jsonl`, or unmapped invariant list items:
    `corpus-invariants`. The two can run at once.

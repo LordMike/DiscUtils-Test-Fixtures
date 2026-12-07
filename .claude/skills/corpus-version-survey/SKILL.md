@@ -18,17 +18,17 @@ and `catalog/<fs>/ledger.jsonl`. Read [../_shared/conventions.md](../_shared/con
 
 ## Workers
 
-You are the orchestrator: you record the cut-off, have the checkpoints computed by script, write briefs, queue units in `driver.py`,
-and report.
+You are the orchestrator: you record the cut-off, write briefs, run the queue (conventions section 0), and report.
 
-| Step | Unit | Worker writes (under `.corpus-work/<fs>/version/`) | Model tier |
+| Step | Unit (kind) | Writes (worker output under `.corpus-work/<fs>/version/`) | Model |
 |---|---|---|---|
 | 1. Cut-off | (orchestrator) | `catalog/<fs>/checkpoints.json` (`cutoff`) | - |
-| 2. Change points | one worker writes the script once, kept in `tools/corpus/common/` | `change-points/out.jsonl` | mid |
-| 3. Checkpoints | (script) | `catalog/<fs>/checkpoints.json` (`releases`) | - |
-| 4. Read checkpoints | one worker per checkpoint release | `<release>/out.jsonl` (past-form cases) | mid |
-| 5. Decide | one worker per about 8 change points | `decide-<batch>/out.jsonl` | mid |
-| Review | per unit of steps 4 and 5: the fixed pipeline of conventions section 0 | `<step>/review/<batch>.jsonl` | small, mid to settle |
+| 2. Change points | script unit `change-points.py` | `change-points/out.jsonl` | Haiku |
+| 3. Checkpoints | script unit `checkpoints.py` | `catalog/<fs>/checkpoints.json` (`releases`) | Haiku |
+| 4. Read checkpoints | one produce unit per checkpoint release | `<release>/out.jsonl` (past-form cases) | Sonnet |
+| 5. Decide | one produce unit per about 8 change points | `decide-<batch>/out.jsonl` | Sonnet |
+| Review | per produce unit: the pipeline of conventions section 0; script unit `packets.py` per batch | `<step>/<unit>.review-<i>/out.jsonl` | Haiku, Sonnet to settle |
+| Merge | script unit `merge.py`; `set-open.py` for disputes and user questions | `cases.jsonl`, `ledger.jsonl` | Haiku |
 
 Every brief starts from [../_shared/brief-template.md](../_shared/brief-template.md).
 
@@ -47,9 +47,9 @@ A form that predates it is out of scope.
 ## 2. Collect the change points
 
 A change point is a change in the on-disk form of something already in scope, so that an older release wrote it differently.
-Collect them by script from what discover recorded:
+`change-points.py` collects them from what discover recorded:
 
-- every past-form case (`superseded_by` set)
+- every past-form case (`superseded_by` set, or a `build.era` starting `older:`)
 - every line in `ledger-candidates.jsonl` that describes a changed form, meaning or default (not merely "introduced in")
 
 A feature that is merely new is **not** a change point: older releases did not write it at all, and its `build.era` already says
@@ -63,8 +63,8 @@ changed, the releases, the cases involved, and the range of releases that wrote 
 
 Each change point needs one release inside the range that wrote its older form. Choose the smallest set of releases that has one in
 every range (sort ranges by end; take each range's last release unless a chosen release already falls inside it), preferring
-long-term releases. Add the cut-off release. Compute it by script, write it to `checkpoints.json` with the change points each covers.
-If the list approaches one release per change point, new features have been counted as change points.
+long-term releases. Add the cut-off release. `checkpoints.py` computes it and writes it to `checkpoints.json` with the change points
+each covers. If the list approaches one release per change point, new features have been counted as change points.
 
 ## 4. Read each checkpoint for the identified changes
 
@@ -95,20 +95,19 @@ Option 2 is worth real effort: an option on current tools is far cheaper than an
 **The ledger schema is fixed**; every decide brief carries it, and `lint-catalog.py` checks it. One row per change point:
 
 ```json
-{"id": "EXT4-V-007", "change_key": "xattr entry hash: signedness of name bytes", "change": "<prose>", "at": ["v6.2"],
- "cases": ["EXT4-XATTR-010", "EXT4-XATTR-031"], "recorded_as": "older-driver",
- "past_form_writable_by_latest": "no", "past_form_readable_by_latest": "yes",
- "migration": "none", "driver_needed": "v6.1", "pointers": ["<path:line or commit>"], "notes": ""}
+{"id": "EXT4-V-007", "change_key": "xattr entry hash: signedness of name bytes", "cases": ["EXT4-XATTR-010", "EXT4-XATTR-031"],
+ "recorded_as": "older-driver", "driver_needed": "v6.1", "migration": "none",
+ "pointers": ["<source:path:line@tag, or a commit>"], "notes": "changed at v6.2; <what changed, in prose>"}
 ```
 
 | Field | Values |
 |---|---|
 | `recorded_as` | `none` (question 1), `latest-tools-option` (question 2, tool option), `latest-driver` (question 2, driver option), `older-driver` (questions 3 and 4) |
-| `past_form_writable_by_latest`, `past_form_readable_by_latest` | `yes`, `no`, `not-applicable` |
-| `migration` | `none`, `on-mount`, `on-first-write`, or `explicit: <command>` |
 | `driver_needed` | `latest`, `none`, or the release (era) of the older writer |
+| `migration` | `none`, `on-mount`, `on-first-write`, or `explicit: <command>` |
 
-No other fields and no other values; anything else goes in `notes`. A row closed at question 1 has `recorded_as: "none"`,
+No other fields and no other values; anything else goes in `notes`. Whether the latest writer can write or read the past form is
+Phase 2's observation, not a ledger field. A row closed at question 1 has `recorded_as: "none"`,
 `driver_needed: "none"`, and says in `notes` why the bytes are the same.
 
 A change can give rise to more than the past form. Add each that applies as a case: the **past form**; a **mixed volume** (created by
@@ -119,8 +118,7 @@ the old writer, then written by the new); a **migrated volume** (keep before and
 - every change point has exactly one ledger row, and every live past-form case is named in one (a script checks both)
 - `lint-catalog.py --done` reports nothing on `cases.jsonl` and `ledger.jsonl` (ledger schema and vocabulary above)
 - `check-citations.py` finds every pointer in the new cases and ledger rows
-- `driver.py` reports no open unit, and every fix unit passed `check-fix-scope.py`
-- every unit went through the review pipeline once; disputed rows are noted and put to the user
+- `driver.py status` shows no open unit, every settle and fix unit passed `check-fix-scope.py`, and no record has an `open` entry
 
 ## Report
 
