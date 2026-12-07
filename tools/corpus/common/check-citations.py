@@ -1,28 +1,29 @@
 #!/usr/bin/env python3
-"""Check every citation in a catalog file against the source trees, and rerun recorded negative searches.
+"""Check that every pointer of a catalog file exists in the pinned sources (existence only, no quote or claim checking).
 
 Usage:
-    python tools/corpus/common/check-citations.py catalog/<fs>/cases.jsonl catalog/<fs>/sources.json [--searched-sample N]
+    python tools/corpus/common/check-citations.py FILE_OR_DIR... [--sources catalog/<fs>/sources.json] [--src-root DIR]
+    e.g. catalog/<fs>/cases.jsonl catalog/<fs>/invariants.jsonl catalog/<fs>/anchors catalog/<fs>/invariants
 
-Needs Python 3.9 or later and git. Source trees are read from ${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<tag> (as fetched by
-tools/corpus/<fs>/fetch-sources.sh); a tag without its own checkout is read with `git show <tag>:<path>` from any checkout of the
-same source, which needs that checkout to have history (it may fetch missing blobs). Each checkout is read through one long-running
-`git cat-file --batch` process instead of one git process per citation: on Windows starting a process can take seconds under load.
+Needs Python 3.8 or later and git. FILE is a .jsonl catalog file (the `pointers` list of each record: cases, invariants,
+writer-recipes, ledger) or a .tsv list (the `ref` column of an anchor or invariant list, the `pointer` column of writers.tsv); a
+folder stands for its .jsonl and .tsv files. --sources defaults to sources.json in the first file's folder or its parent.
+Source trees are read from ${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<tag>/ (as fetched by tools/corpus/<fs>/fetch-sources.sh);
+a tag with no folder of its own is read from any checkout of the same source with `git cat-file`. Each checkout is read through one
+long-running `git cat-file --batch` process, never one git process per pointer. Run from the repository root.
 
-Run it from the repository root. Sources are git trees at a tag, or documents kept as text files under <name>/<version>/; a
-citation of `catalog/<fs>/observations/...` is read from the repository.
-
-For each citation ({"ref": "<path>:<line> ...", "at": "<tag or version>", "quote": "..."}) anywhere in a record, including the
-`source` lists inside `driver` and `checker` entries, it checks that:
-  - the file exists at that version in exactly one of the sources in sources.json (or in the repository, for observations);
-  - the ref names a line;
-  - the quote occurs within 5 lines of it (whitespace is normalised).
-A citation whose ref is a commit ("1da177e4c3f4 ...") is checked for existence in a source's history instead.
-For each `searched` entry ({"pattern", "tree", "at", "paths", "result": "no match"}) it reruns `git grep -E` (or a regular
-expression search of a document's text files) and checks that it still finds nothing. With --searched-sample N only every Nth entry is rerun.
-
-Exits 1 when anything is reported; it never treats a file it could not read as a pass.
+A pointer is its first word, then free text (the symbol). Recognised:
+  [<source>:]<path>:<line>[-<line>][@<tag>]   the file exists at the tag and the line (range) is within it. <source> is a name from
+                                               sources.json (needed when the path exists in several); the tag is the source's pinned
+                                               `tag` (or `version`) unless @<tag> names another, e.g. a past form at an older tag.
+                                               Documents: <source>:<file>:<line> works the same.
+  <source> <section>                           a spec section (`MS-VHDX 2.2.2`): a numbered heading of that source's text files
+  catalog/...:<line>                           a file of the repository (a committed observation)
+  <hex commit>, `commit <hex>`, <a|b|c> keys   a commit or an anchor key (`item|group|value`): accepted, not checked
+Exits 1 when any pointer fails to resolve, 2 on unreadable input or a missing source checkout; it never counts a file it could not
+read as a pass.
 """
+import argparse
 import json
 import os
 import re
@@ -30,41 +31,36 @@ import subprocess
 import sys
 from pathlib import Path
 
-WINDOW = 5
-REF = re.compile(r"^\s*([^\s:]+)(?::(\d+))?")
-COMMIT = re.compile(r"^(?:commit\s+)?([0-9a-f]{7,40})(?:\s|$)")
+LOC = re.compile(r"^(?:([^\s:/]+):)?([^\s:]+):(\d+)(?:-(\d+))?(?:@(\S+))?$")
+COMMIT = re.compile(r"^[0-9a-f]{7,40}$")
+SECTION = re.compile(r"^\d+(?:\.\d+)*\.?$")
+HEADING = re.compile(r"^\s*(\d+(?:\.\d+)*)\.?\s+[A-Za-z(\[]")
 
 
-def corpus_root():
-    return Path(os.environ.get("CORPUS_SRC") or Path.home() / ".cache" / "corpus-src")
+def count_lines(data):
+    return data.count(b"\n") + (0 if not data or data.endswith(b"\n") else 1)
 
 
 def cache_name(source):
-    """Cache folder of a source: the repo's last path part for a git tree, else the source's name."""
     if source.get("repo"):
-        return source["repo"].rstrip("/").rsplit("/", 1)[-1].removesuffix(".git")
+        return re.sub(r"\.git$", "", source["repo"].rstrip("/").rsplit("/", 1)[-1])
     return source["name"].lower()
 
 
-def norm(text):
-    return re.sub(r"\s+", " ", text).strip()
+def pinned(source):
+    revs = source.get("revisions") or []
+    last = revs[-1].get("version") if revs and isinstance(revs[-1], dict) else None
+    return source.get("tag") or source.get("version") or last
 
 
 class Batch:
     """One `git cat-file --batch` process per checkout, kept open for the whole run."""
 
     def __init__(self, repo):
-        self.repo = repo
-        self.proc =subprocess.Popen(["git", "-C", str(repo), "cat-file", "--batch"], stdin=subprocess.PIPE,
-                                     stdout=subprocess.PIPE)
+        self.proc = subprocess.Popen(["git", "-C", str(repo), "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
 
     def get(self, spec):
-        """(bytes, type) of the object named by spec, or None when it does not exist."""
-        if any(c.isspace() for c in spec):
-            # The batch may cut a name at whitespace: read such a name with its own process.
-            run = subprocess.run(["git", "-C", str(self.repo), "cat-file", "-p", spec], capture_output=True)
-            kind = subprocess.run(["git", "-C", str(self.repo), "cat-file", "-t", spec], capture_output=True)
-            return (run.stdout, kind.stdout.strip()) if run.returncode == 0 and kind.returncode == 0 else None
+        """(type, bytes) of the object named by spec, or None when it does not exist."""
         self.proc.stdin.write(spec.encode("utf-8") + b"\n")
         self.proc.stdin.flush()
         header = self.proc.stdout.readline()
@@ -75,179 +71,241 @@ class Batch:
             return None
         data = self.proc.stdout.read(int(parts[2]))
         self.proc.stdout.read(1)
-        return data, parts[1]
+        return parts[1], data
+
+    def close(self):
+        self.proc.stdin.close()
+        self.proc.wait()
 
 
 class Trees:
-    def __init__(self, sources):
-        self.root = corpus_root()
-        # The cache folder of a source is the last part of its repo URL without ".git" (linux, e2fsprogs), as fetch-sources.sh
-        # writes it. Sources that share a repo (the kernel and its documentation) share one folder.
-        self.names = sorted({cache_name(s) for s in sources if s.get("repo") or s.get("paths")})
-        self.missing = [n for n in self.names if not (self.root / n).is_dir()]
-        self.cache = {}
-        self.batches = {}
+    def __init__(self, sources, root, repo_root):
+        self.root, self.repo_root = Path(root), Path(repo_root)
+        self.sources = [s for s in sources if isinstance(s, dict) and s.get("name") and s.get("kind") != "observed"]
+        self.missing = sorted({cache_name(s) for s in self.sources if not (self.root / cache_name(s)).is_dir()})
+        self.batches, self.cache = {}, {}
+
+    def close(self):
+        for batch in self.batches.values():
+            batch.close()
+
+    def checkouts(self, name):
+        base = self.root / name
+        return [d for d in sorted(base.iterdir()) if (d / ".git").exists()] if base.is_dir() else []
 
     def batch(self, repo):
         if repo not in self.batches:
             self.batches[repo] = Batch(repo)
         return self.batches[repo]
 
-    def has_commit(self, sha):
-        key = ("commit", sha)
+    def lines(self, source, tag, path):
+        """Number of lines of `path` at `tag` of the source: None when absent."""
+        name = cache_name(source)
+        key = (name, tag, path)
         if key not in self.cache:
-            self.cache[key] = any(self.batch(repo).get(f"{sha}^{{commit}}") is not None
-                                  for name in self.names for repo in self.checkouts(name))
+            result = None
+            direct = self.root / name / tag / path
+            if direct.is_file():
+                result = count_lines(direct.read_bytes())
+            else:
+                for repo in self.checkouts(name):
+                    got = self.batch(repo).get(f"{tag}:{path}")
+                    if got and got[0] == b"blob":
+                        result = count_lines(got[1])
+                        break
+            self.cache[key] = result
         return self.cache[key]
 
-    def checkouts(self, name):
-        base = self.root / name
-        if not base.is_dir():
-            return []
-        return [d for d in sorted(base.iterdir()) if (d / ".git").exists()]
+    def has_tag(self, source, tag):
+        name = cache_name(source)
+        key = (name, tag, None)
+        if key not in self.cache:
+            self.cache[key] = (self.root / name / tag).is_dir() or any(
+                self.batch(repo).get(f"{tag}^{{commit}}") is not None for repo in self.checkouts(name))
+        return self.cache[key]
 
-    def read(self, name, tag, path):
-        key = (name, tag, path)
-        if key in self.cache:
-            return self.cache[key]
-        text = None
-        direct = self.root / name / tag / path
-        if direct.is_file():
-            text = direct.read_text(encoding="utf-8", errors="replace")
-        else:
-            for repo in self.checkouts(name):
-                got = self.batch(repo).get(f"{tag}:{path}")
-                if got is not None and got[1] == b"blob":
-                    text = got[0].decode("utf-8", errors="replace")
-                    break
-        self.cache[key] = text
-        return text
+    def sections(self, source):
+        """Numbers of the numbered headings in a document source's text files."""
+        key = (source["name"], "sections")
+        if key not in self.cache:
+            base = self.root / cache_name(source) / str(pinned(source))
+            paths = source.get("paths") or (source["revisions"][-1].get("paths") if source.get("revisions") else None)
+            files = [base / p for p in paths] if paths else sorted(base.rglob("*.txt"))
+            found = set()
+            for f in files:
+                if f.is_file():
+                    for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
+                        m = HEADING.match(line)
+                        if m:
+                            found.add(m.group(1))
+            self.cache[key] = found if base.is_dir() else None
+        return self.cache[key]
 
-    def grep(self, name, tag, pattern, paths):
-        folder = self.root / name / tag
-        if folder.is_dir() and not (folder / ".git").exists():
-            # A document source: plain text files, searched directly.
-            regex, hits = re.compile(pattern), []
-            for rel in paths:
-                target = folder / rel
-                files = [target] if target.is_file() else sorted(p for p in target.rglob("*") if p.is_file())
-                if not files:
-                    return None, f"{target} does not exist"
-                for path in files:
-                    for number, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-                        if regex.search(line):
-                            hits.append(f"{path.relative_to(folder)}:{number}:{line}")
-            return bool(hits), chr(10).join(hits)
-        for repo in self.checkouts(name):
-            run = subprocess.run(["git", "-C", str(repo), "grep", "-n", "-E", pattern, tag, "--", *paths], capture_output=True)
-            if run.returncode in (0, 1):
-                return run.returncode == 0, run.stdout.decode("utf-8", errors="replace")
-        return None, f"no checkout of {name} has tag {tag}"
+    def by_name(self, name):
+        return [s for s in self.sources if name.lower() in (s["name"].lower(), cache_name(s).lower())]
 
 
-def citations(value, path=""):
-    if isinstance(value, dict):
-        if "ref" in value and "at" in value:
-            yield path, value
-        for key, item in value.items():
-            if key != "searched":
-                yield from citations(item, f"{path}.{key}" if path else key)
-    elif isinstance(value, list):
-        for index, item in enumerate(value):
-            yield from citations(item, f"{path}[{index}]")
-
-
-def check_commit(trees, rid, where, sha):
-    if trees.has_commit(sha):
+def check(trees, pointer, counts):
+    """List of problems (strings) for one pointer."""
+    text = pointer.strip()
+    if not text:
+        return ["empty pointer"]
+    if text.startswith("commit "):
+        text = text[7:].strip()
+    word = text.split(None, 1)[0]
+    if COMMIT.match(word):
+        counts["commit"] += 1
         return []
-    return [f"{rid} {where}: commit {sha} not found in any source"]
-
-
-def check_citation(trees, rid, where, cite):
-    ref = str(cite.get("ref", "")).strip()
-    sha = COMMIT.match(ref)
-    if sha:
-        return check_commit(trees, rid, where, sha.group(1))
-    match = REF.match(ref)
-    if not match:
-        return [f"{rid} {where}: ref has no file path"]
-    path, line = match.group(1), match.group(2)
+    if "|" in word:
+        counts["anchor key"] += 1
+        return []
+    for source in sorted(trees.sources, key=lambda s: -len(s["name"])):
+        name = source["name"]
+        if text.lower().startswith(name.lower() + " "):
+            rest = text[len(name):].split(None, 1)[0]
+            if SECTION.match(rest):
+                counts["section"] += 1
+                found = trees.sections(source)
+                if found is None:
+                    return [f"no text of {name} {pinned(source)} under {trees.root}"]
+                if rest.rstrip(".") not in found:
+                    return [f"section {rest} is not a numbered heading of {name} {pinned(source)}"]
+                return []
+    m = LOC.match(word)
+    if not m:
+        hint = " (a file pointer needs :line)" if re.search(r"[./]", word) and ":" not in word else ""
+        return [f"not a recognised pointer{hint}: {word[:60]}"]
+    prefix, path, first, last, at = m.group(1), m.group(2), int(m.group(3)), m.group(4), m.group(5)
+    last = int(last) if last else first
+    counts["file"] += 1
+    if first < 1:
+        return ["line numbers start at 1"]
+    if last < first:
+        return [f"line range {first}-{last} runs backwards"]
     if path.startswith("catalog/"):
-        # A committed observation (closed drivers): read from the repository, `at` is the OS build it was recorded on.
-        local = Path(path)
-        found = [("repository", local.read_text(encoding="utf-8", errors="replace"))] if local.is_file() else []
-        if not found:
-            return [f"{rid} {where}: {path} not found in the repository"]
+        local = trees.repo_root / path
+        total = count_lines(local.read_bytes()) if local.is_file() else None
+        where = "the repository"
     else:
-        found = [(name, trees.read(name, cite["at"], path)) for name in trees.names]
-    found = [(name, text) for name, text in found if text is not None]
-    if not found:
-        return [f"{rid} {where}: {path} not found at {cite['at']} in any source"]
-    if len(found) > 1:
-        return [f"{rid} {where}: {path} at {cite['at']} exists in several sources ({', '.join(n for n, _ in found)})"]
-    if not line:
-        return [f"{rid} {where}: ref names no line ({cite['ref'][:80]})"]
-    quote = norm(cite.get("quote") or "")
-    if not quote:
-        return [f"{rid} {where}: no quote"]
-    lines = found[0][1].splitlines()
-    at = int(line) - 1
-    window = norm(" ".join(lines[max(0, at - WINDOW):at + WINDOW + 1]))
-    if quote in window:
-        return []
-    if quote in norm(" ".join(lines)):
-        return [f"{rid} {where}: quote is in {path} but not near line {line}"]
-    return [f"{rid} {where}: quote not in {path} at {cite['at']}: {quote[:80]}"]
-
-
-def check_searched(trees, rid, index, entry):
-    needed = ("pattern", "tree", "at", "paths", "result")
-    if not all(entry.get(k) for k in needed):
-        return [f"{rid} searched[{index}]: needs {', '.join(needed)}"]
-    paths = entry["paths"] if isinstance(entry["paths"], list) else [entry["paths"]]
-    hit, output = trees.grep(entry["tree"], entry["at"], entry["pattern"], paths)
-    if hit is None:
-        return [f"{rid} searched[{index}]: could not run: {output}"]
-    if hit:
-        first = output.splitlines()[0][:120]
-        return [f"{rid} searched[{index}]: '{entry['pattern']}' now matches at {entry['at']}: {first}"]
+        candidates = trees.by_name(prefix) if prefix else trees.sources
+        if prefix and not candidates:
+            return [f"unknown source {prefix!r} (sources: {', '.join(s['name'] for s in trees.sources)})"]
+        hits, seen, tags = [], set(), []
+        for s in candidates:
+            tag = at or pinned(s)
+            if not tag or (cache_name(s), tag) in seen:
+                continue
+            seen.add((cache_name(s), tag))
+            n = trees.lines(s, str(tag), path)
+            tags.append((s, str(tag)))
+            if n is not None:
+                hits.append((s["name"], tag, n))
+        if len(hits) > 1:
+            return [f"{path} exists in several sources ({', '.join(h[0] for h in hits)}): prefix the pointer with a source name"]
+        if not hits:
+            if at and not any(trees.has_tag(s, at) for s, _ in tags):
+                return [f"tag {at} not found in any checkout of {', '.join(sorted({cache_name(s) for s, _ in tags}))}"]
+            return [f"{path} not found at {', '.join(sorted({t for _, t in tags})) or 'any tag'} in "
+                    f"{prefix or 'any source'}"]
+        where, total = f"{hits[0][0]} {hits[0][1]}", hits[0][2]
+    if total is None:
+        return [f"{path} not found in {where}"]
+    if last > total:
+        return [f"line {last} is beyond the end of {path} ({total} lines) at {where}"]
     return []
 
 
+def collect(paths):
+    files = []
+    for p in paths:
+        p = Path(p)
+        if p.is_dir():
+            files += sorted(list(p.glob("*.jsonl")) + list(p.glob("*.tsv")))
+        elif p.is_file():
+            files.append(p)
+        else:
+            die(f"{p}: not found")
+    return files
+
+
+def pointers_of(path, problems):
+    """Yield (line, id, where, pointer) for every pointer of a file; bad lines are reported, not fatal."""
+    text = path.read_text(encoding="utf-8-sig")
+    if path.suffix == ".tsv":
+        rows = [(n, l.rstrip("\r").split("\t")) for n, l in enumerate(text.split("\n"), 1) if l.strip()]
+        header = rows[0][1] if rows else []
+        col = next((header.index(c) for c in ("ref", "pointer") if c in header), None)
+        if col is None:
+            problems.append(f"{path.name}:1: no ref or pointer column in the header")
+            return
+        for n, cells in rows[1:]:
+            yield n, cells[0] if cells else "?", f"{header[col]}", cells[col] if len(cells) > col else ""
+        return
+    for n, raw in enumerate(text.split("\n"), 1):
+        if not raw.strip():
+            continue
+        try:
+            rec = json.loads(raw)
+        except json.JSONDecodeError as error:
+            problems.append(f"{path.name}:{n}: not JSON ({error})")
+            continue
+        if not isinstance(rec, dict):
+            problems.append(f"{path.name}:{n}: not a JSON object (got {type(rec).__name__})")
+            continue
+        rid = rec.get("id", "?")
+        pointers = rec.get("pointers")
+        if pointers is None:
+            continue
+        if not isinstance(pointers, list):
+            problems.append(f"{path.name}:{n} {rid}: pointers must be a list")
+            continue
+        for i, pointer in enumerate(pointers):
+            yield n, rid, f"pointers[{i}]", pointer if isinstance(pointer, str) else json.dumps(pointer)
+
+
+def die(message):
+    print(message, file=sys.stderr)
+    sys.exit(2)
+
+
 def main():
-    argv, sample = sys.argv[1:], 1
-    if "--searched-sample" in argv:
-        at = argv.index("--searched-sample")
-        sample = max(1, int(argv[at + 1]))
-        del argv[at:at + 2]
-    args = [a for a in argv if not a.startswith("--")]
-    if len(args) != 2:
-        sys.exit(__doc__)
-    catalog, sources_file = args[0], args[1]
-    with open(sources_file, encoding="utf-8") as handle:
-        sources = json.load(handle)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("files", nargs="+")
+    ap.add_argument("--sources")
+    ap.add_argument("--src-root", default=os.environ.get("CORPUS_SRC") or str(Path.home() / ".cache" / "corpus-src"))
+    ap.add_argument("--repo-root", default=".")
+    a = ap.parse_args()
+    files = collect(a.files)
+    if not files:
+        die("no .jsonl or .tsv file to check")
+    sources_file = Path(a.sources) if a.sources else next(
+        (c for c in (files[0].parent / "sources.json", files[0].parent.parent / "sources.json") if c.is_file()), None)
+    if not sources_file or not sources_file.is_file():
+        die("sources.json not found; pass --sources")
+    try:
+        sources = json.loads(sources_file.read_text(encoding="utf-8-sig"))
+    except json.JSONDecodeError as error:
+        die(f"{sources_file}: not JSON ({error})")
     sources = sources.get("sources", sources) if isinstance(sources, dict) else sources
-    trees = Trees(sources)
+    if not isinstance(sources, list):
+        die(f"{sources_file}: expected a list of sources")
+    trees = Trees(sources, a.src_root, a.repo_root)
     if trees.missing:
-        sys.exit(f"no checkout under {trees.root} for: {', '.join(trees.missing)}; run fetch-sources.sh or set CORPUS_SRC")
-    problems, cites, searches, seen_searched = [], 0, 0, 0
-    with open(catalog, encoding="utf-8") as handle:
-        for number, line in enumerate(handle, 1):
-            if not line.strip():
-                continue
-            record = json.loads(line)
-            rid = record.get("id", f"line {number}")
-            for where, cite in citations(record):
-                cites += 1
-                problems.extend(check_citation(trees, rid, where, cite))
-            for index, entry in enumerate(record.get("searched") or []):
-                seen_searched += 1
-                if seen_searched % sample == 0:
-                    searches += 1
-                    problems.extend(check_searched(trees, rid, index, entry))
-    for problem in problems:
-        print(problem)
-    print(f"{cites} citation(s), {searches} search(es) rerun, {len(problems)} problem(s)", file=sys.stderr)
+        die(f"no checkout under {trees.root} for: {', '.join(trees.missing)}; run fetch-sources.sh or set CORPUS_SRC")
+    problems, total = [], 0
+    counts = {"file": 0, "section": 0, "commit": 0, "anchor key": 0}
+    try:
+        for path in files:
+            for line, rid, where, pointer in pointers_of(path, problems):
+                total += 1
+                for msg in check(trees, pointer, counts):
+                    problems.append(f"{path.name}:{line} {rid}: {where} '{pointer[:70]}': {msg}")
+    finally:
+        trees.close()
+    for p in problems:
+        print(p)
+    print(f"{total} pointer(s): {counts['file']} file, {counts['section']} section, {counts['commit']} commit and "
+          f"{counts['anchor key']} anchor key (the last two not checked); {len(problems)} problem(s)", file=sys.stderr)
     sys.exit(1 if problems else 0)
 
 

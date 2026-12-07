@@ -1,0 +1,3 @@
+structure	dimension	class	ids
+dx_countlimit	count	zero	T-DIR-001
+dx_countlimit	count	typical	T-DIR-002,T-INV-DIR-001

@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Tests for lint-catalog.py: the good catalog in good/ passes; each mutation below must trigger exactly its rule.
+Run: python tools/corpus/common/tests/lint/test_lint.py   (stdlib only; exit 1 on a failed expectation)"""
+import json, shutil, subprocess, sys, tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+TOOL = HERE.parent.parent / "lint-catalog.py"
+
+
+def run(folder, name, *flags):
+    p = subprocess.run([sys.executable, "-I", str(TOOL), str(folder / name), *flags], capture_output=True, text=True)
+    rules = sorted({line.rsplit("[", 1)[1].rstrip("]") for line in p.stdout.splitlines() if line.endswith("]")})
+    return p.returncode, rules, p.stdout + p.stderr
+
+
+def mutate_jsonl(text, fn):
+    recs = [json.loads(l) for l in text.splitlines() if l.strip()]
+    out = fn(recs)
+    return "\n".join(l if isinstance(l, str) else json.dumps(l) for l in out) + "\n"
+
+
+def case(i, **kw):
+    def f(recs):
+        recs[i].update(kw)
+        for k in [k for k, v in kw.items() if v == "<del>"]:
+            del recs[i][k]
+        return recs
+    return f
+
+
+def build_edit(**kw):
+    def f(recs):
+        recs[3]["build"]["edits"][0].update(kw)
+        return recs
+    return f
+
+
+def text_edit(old, new):
+    return lambda t: t.replace(old, new)
+
+
+# (file, transform on text or records, flags, expected rules)
+CASES = [
+    ("cases.jsonl", case(0, status="done"), [], ["vocab"]),
+    ("cases.jsonl", case(0, confidence="sure"), [], ["vocab"]),
+    ("cases.jsonl", case(0, basis="specified"), [], ["field-unknown"]),
+    ("cases.jsonl", case(0, since="v2.6"), [], ["field-unknown"]),
+    ("cases.jsonl", case(0, scenario="A directory that may be empty"), [], ["hedge"]),
+    ("cases.jsonl", case(0, scenario="Name `may` is quoted"), [], []),
+    ("cases.jsonl", case(0, feature="T-OTHER"), [], ["id"]),
+    ("cases.jsonl", case(0, expected={"reader": "mounts"}), [], ["vocab"]),
+    ("cases.jsonl", case(0, expected={"reader": "reads-as-valid", "checker": "repair"}), [], ["vocab"]),
+    ("cases.jsonl", case(0, expected={"reader": "reads-as-valid", "reads": 1}), [], ["field-unknown"]),
+    ("cases.jsonl", case(0, build={"by": "magic"}), [], ["vocab"]),
+    ("cases.jsonl", case(0, build={"by": "writer", "writer": "nobody", "options": [], "era": "latest", "how": "x"}), [], ["writer"]),
+    ("cases.jsonl", case(0, build={"by": "writer", "writer": "mke2fs", "options": [], "era": "oldest", "how": "x"}), [], ["build"]),
+    ("cases.jsonl", case(0, build={"by": "writer", "writer": "mke2fs", "options": [], "era": "older:nobody v1", "how": "x"}), [], ["writer"]),
+    ("cases.jsonl", case(0, build={"by": "writer", "writer": "mke2fs", "options": [], "era": "latest"}), [], ["build"]),
+    ("cases.jsonl", case(0, requires=[{"option": "mke2fs", "value": "x"}]), [], ["requires"]),
+    ("cases.jsonl", case(0, requires=[{"free": "text"}]), [], ["requires"]),
+    ("cases.jsonl", case(0, requires=[{"case": "T-DIR-999"}]), [], ["link-missing"]),
+    ("cases.jsonl", case(0, requires=[{"case": "OTHER-DIR-001"}]), [], ["link-format"]),
+    ("cases.jsonl", case(0, requires=[{"case": "T-INV-DIR-001"}]), [], ["link-kind"]),
+    ("cases.jsonl", case(0, requires=[{"case": "T-DIR-003"}]), [], ["link-retired"]),
+    ("cases.jsonl", case(0, requires=[{"case": "ref:dir/xattr"}]), [], []),
+    ("cases.jsonl", case(0, requires=[{"case": "ref:dir/xattr"}]), ["--done"], ["placeholder"]),
+    ("cases.jsonl", case(0, files=[{"role": "parent", "case": "T-NOPE-001"}]), [], ["link-missing"]),
+    ("cases.jsonl", case(0, device={"sector_size": "4096"}), [], ["device"]),
+    ("cases.jsonl", case(0, lookup=[{"name": "a"}]), [], ["lookup"]),
+    ("cases.jsonl", case(0, variants=[{"setting": "s", "values": []}]), [], ["variants"]),
+    ("cases.jsonl", case(0, open=[{"question": "q", "kind": "user", "unit": "u1"}]), [], []),
+    ("cases.jsonl", case(0, open=[{"question": "q", "kind": "user", "unit": "u1"}]), ["--done"], ["open-entry"]),
+    ("cases.jsonl", case(0, open=[{"question": "q", "kind": "maybe"}]), [], ["open"]),
+    ("cases.jsonl", case(2, retired_reason="gone"), [], ["retired"]),
+    ("cases.jsonl", case(2, moved_to="<del>"), [], ["retired"]),
+    ("cases.jsonl", case(0, retired_reason="wrong"), [], ["retired"]),
+    ("cases.jsonl", case(0, confidence="sourced", pointers=[]), ["--done"], ["pointer-missing"]),
+    ("cases.jsonl", case(0, area="<del>"), ["--done"], ["field-missing"]),
+    ("cases.jsonl", case(0, area="<del>"), [], []),
+    ("cases.jsonl", case(1, interacts_with=["T-DIR-001", "T-DIR-001"]), [], ["link-dup"]),
+    ("cases.jsonl", case(1, interacts_with=["T-DIR-002"]), [], ["link-self", "symmetric"]),
+    ("cases.jsonl", case(1, interacts_with=["T-OPS-001"]), [], ["symmetric"]),
+    ("cases.jsonl", case(1, supersedes=None), [], ["supersedes"]),
+    ("cases.jsonl", case(3, status="proven"), ["--proved"], ["proved"]),
+    ("cases.jsonl", case(1, status="hypothesis"), ["--proved"], ["proved"]),
+    ("cases.jsonl", build_edit(offset="0x10"), [], ["field-edit-int"]),
+    ("cases.jsonl", build_edit(size=2.5), [], ["field-edit-int"]),
+    ("cases.jsonl", build_edit(size=0), [], ["field-edit-int"]),
+    ("cases.jsonl", build_edit(extra=1), [], ["field-unknown"]),
+    ("cases.jsonl", build_edit(structure=""), [], ["field-edit"]),
+    ("cases.jsonl", lambda recs: recs + [recs[0]], [], ["id-dup", "sort"]),
+    ("cases.jsonl", lambda recs: [recs[1], recs[0]] + recs[2:], [], ["sort"]),
+    ("cases.jsonl", lambda recs: recs + ["not json", "[1, 2]"], [], ["json"]),
+    ("invariants.jsonl", case(0, rule=1), [], ["field-type"]),
+    ("invariants.jsonl", case(0, expected={"reader": [{"action": "mounts"}]}), [], ["vocab"]),
+    ("invariants.jsonl", case(0, expected={"reader": [{"path": "boot", "action": "unobserved"}]}), [], ["vocab"]),
+    ("invariants.jsonl", case(0, expected={"reader": [{"action": "unobserved"}], "checker": [{"action": "abort"}]}), [], ["expected"]),
+    ("invariants.jsonl", case(0, expected={"reader": []}), ["--done"], ["expected"]),
+    ("invariants.jsonl", case(0, **{"class": "strict"}), [], ["field-unknown"]),
+    ("invariants.jsonl", lambda recs: (recs[0]["break"]["edits"][0].update(offset="4"), recs)[1], [], ["field-edit-int"]),
+    ("invariants.jsonl", lambda recs: (recs[0]["break"].update(also_breaks=["T-INV-DIR-009"]), recs)[1], [], ["link-missing"]),
+    ("invariants.jsonl", lambda recs: (recs[0]["break"].update(base="T-NOPE-001"), recs)[1], [], ["link-missing"]),
+    ("invariants.jsonl", case(0, applies_to_cases=["T-DIR-003"]), [], ["link-retired"]),
+    ("invariants.jsonl", case(0, open=[{"question": "q", "kind": "dispute", "unit": "u"}]), ["--done"], ["open-entry"]),
+    ("writer-recipes.jsonl", case(0, forms=["T-DIR-777"]), [], ["link-missing"]),
+    ("writer-recipes.jsonl", case(0, writer="nobody"), [], ["writer"]),
+    ("ledger.jsonl", case(0, recorded_as="maybe"), [], ["vocab"]),
+    ("ledger.jsonl", case(0, migration="soon"), [], ["vocab"]),
+    ("ledger.jsonl", case(0, extra="x"), [], ["field-unknown"]),
+    ("ledger.jsonl", case(0, cases=["T-DIR-404"]), [], ["link-missing"]),
+    ("ledger.jsonl", case(0, notes="<del>"), [], ["field-missing"]),
+    ("ledger.jsonl", case(0, recorded_as="none"), [], ["ledger"]),
+    ("ledger.jsonl", lambda recs: recs + [dict(recs[0], id="T-V-002")], [], ["ledger"]),
+    ("ledger.jsonl", case(0, cases=["T-DIR-001"]), ["--done"], ["ledger"]),
+    ("writers.tsv", text_edit("reference-writer\tv2.6.28", "boss\tv2.6.28"), [], ["vocab"]),
+    ("writers.tsv", lambda t: t + "mke2fs\t-O\treference-writer\tv1\tp\n", [], ["id-dup"]),
+    ("writers.tsv", lambda t: t.replace("role", "kind"), [], ["tsv-header"]),
+    ("variation.tsv", lambda t: t + "dx_countlimit\tcount\tmax\tT-DIR-404\n", [], ["link-missing"]),
+    ("variation.tsv", lambda t: t + "dx_countlimit\tcount\tmax\t\n", [], ["variation"]),
+    ("variation.tsv", lambda t: t + "dx_countlimit\tcount\tmax\tT-DIR-003\n", [], ["link-retired"]),
+    ("variation.tsv", lambda t: t + "x\ty\n", [], ["tsv-row"]),
+    ("variation.tsv", lambda t: t.replace("dx_countlimit", "other_struct"), ["--done"], ["variation"]),
+    ("variation.tsv", lambda t: t.replace("dx_countlimit", "other_struct"), [], []),
+    ("anchor-map.tsv", lambda t: t + "enums\tZ\tT-DIR-404\t\n", [], ["link-missing"]),
+    ("anchor-map.tsv", lambda t: t.replace("runtime only", ""), [], ["anchor-map"]),
+    ("sources.json", lambda t: t.replace('"git"', '"svn"'), [], ["vocab"]),
+    ("sources.json", lambda t: t.replace('"reference-writer"', '"writer"'), [], ["vocab"]),
+    ("sources.json", lambda t: t.replace('"name": "linux", "class"', '"name": "bsd", "class"'), [], ["sources"]),
+    ("sources.json", lambda t: t.replace(', "commit": "abc"', ""), ["--done"], ["sources"]),
+    ("sources.json", lambda t: t.replace(', "commit": "abc"', ""), [], []),
+]
+
+
+def main():
+    failures = 0
+    ok_code, ok_rules, out = run(HERE / "good", "cases.jsonl", "--done")
+    for name in ("cases.jsonl", "invariants.jsonl", "writer-recipes.jsonl", "ledger.jsonl", "writers.tsv", "variation.tsv",
+                 "anchor-map.tsv", "sources.json"):
+        code, rules, out = run(HERE / "good", name, "--done")
+        if code != 0:
+            failures += 1
+            print(f"FAIL good/{name} --done reported: {out}")
+    for n, (name, fn, flags, expect) in enumerate(CASES):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "c"
+            shutil.copytree(HERE / "good", folder)
+            path = folder / name
+            text = path.read_text(encoding="utf-8")
+            path.write_text(mutate_jsonl(text, fn) if name.endswith(".jsonl") else fn(text), encoding="utf-8")
+            code, rules, out = run(folder, name, *flags)
+            if rules != sorted(expect) or (code == 0) != (not expect):
+                failures += 1
+                print(f"FAIL #{n} {name} {flags}: expected {expect}, got {rules} (exit {code})\n{out}")
+    # --fix-symmetric
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp) / "c"
+        shutil.copytree(HERE / "good", folder)
+        path = folder / "cases.jsonl"
+        recs = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines()]
+        recs[1]["interacts_with"] = ["T-DIR-001", "T-OPS-001"]
+        recs[0]["superseded_by"] = None
+        path.write_text("\n".join(json.dumps(r) for r in recs) + "\n", encoding="utf-8")
+        before = run(folder, "cases.jsonl")
+        fixed = run(folder, "cases.jsonl", "--fix-symmetric")
+        after = run(folder, "cases.jsonl")
+        got = {r["id"]: r for r in map(json.loads, path.read_text(encoding="utf-8").splitlines())}
+        if not (before[0] == 1 and fixed[0] == 0 and after[0] == 0 and "T-DIR-002" in got["T-OPS-001"]["interacts_with"]
+                and got["T-DIR-001"]["superseded_by"] == "T-DIR-002"):
+            failures += 1
+            print("FAIL --fix-symmetric", before, fixed, after)
+    print(f"{len(CASES) + 10} checks, {failures} failure(s)")
+    sys.exit(1 if failures else 0)
+
+
+if __name__ == "__main__":
+    main()
