@@ -62,6 +62,32 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-053 | corpus-discover (step 1) | Phase 1 does not start by naming the authoritative source of the format | applied (9ff33cb) |
 | SI-054 | conventions section 1 (sources) | A specification's errata and revisions were treated as separate sources | applied (9ff33cb) |
 | SI-055 | conventions sections 3 and 5, corpus-invariants, lint | Closed-driver behaviour only observation can show would block Done | applied (9ff33cb) |
+| SI-056 | conventions section 0, corpus-pipeline, brief template, review packets | The 1% review rule cannot be met, and redos do not converge | open |
+| SI-057 | tools/corpus/common/check-citations.py, ext4 since_recheck.py, conventions section 1 (kept scripts) | The checks start one git process per citation | partly applied (f4a3946) |
+| SI-058 | conventions section 0 ("Review rounds"), corpus-pipeline | The catalog's correctness is never measured | open |
+| SI-059 | conventions section 3, corpus-discover (new step 2b), lint; tooling | Models write fields a script can derive | open |
+| SI-060 | corpus-pipeline, corpus-discover (new step 0), new _shared/rules-template.md | Scope rules are decided mid-run | open |
+| SI-061 | corpus-discover (steps 3-5), corpus-invariants (step 2) | Enumeration and elaboration are one step | open |
+| SI-062 | conventions section 3 ("Where a form goes", retirement), corpus-discover, corpus-invariants | The catalog transcribes the sources but does not ask what a reader gets wrong | open |
+| SI-063 | tools/corpus/common/check-citations.py | check-citations passes things it should not | open |
+| SI-064 | tools/corpus/common/lint-catalog.py | lint-catalog has vacuous and missing checks | open |
+| SI-065 | new tools/corpus/common/check-support.py, conventions section 3; SI-056 direction 3 | Nothing checks that the quote supports the claim | open |
+| SI-066 | tools/corpus/common/, conventions section 1 | The ext4 orchestrator's gates are not shared tools | open |
+| SI-067 | corpus-discover (step 2), corpus-invariants, corpus-version-survey | Spec-only formats have no mechanical anchors or dating | open |
+| SI-068 | conventions section 0, corpus-pipeline | The orchestrator runs the queue in its own context | open |
+| SI-069 | conventions section 0, _shared/brief-template.md | Unit size and machine load are not managed | open |
+| SI-070 | conventions section 4 (trigger, proof, subject/control), corpus-describe sections 2-5, case applies_to | Phases 2-4 assume a mountable file tree | open |
+| SI-071 | conventions section 3 ("Writers", "Where a form goes"), corpus-discover step 1 | "One official driver" does not fit formats with peer writers or no origin | open |
+| SI-072 | corpus-build section 2, DESIGN ("Deterministic file content") | Seeded random file content defeats compression, dedup and zero detection | open |
+| SI-073 | corpus-discover step 1, conventions (basis) | No authority class for reverse-engineered formats | open |
+| SI-074 | _shared/environments.md, conventions section 4, corpus-describe section 3 | Oracles and environments exist only for Linux and Windows filesystems | open |
+| SI-075 | case requires, plan.json, dataset layout, corpus-describe | Layers, views and multi-file images cannot be expressed | open |
+| SI-076 | conventions section 4, corpus-plan, corpus-build section 4 | Mastered and read-only formats have no trigger model | open |
+| SI-077 | conventions (since, written_by, version_signal), corpus-version-survey | Versions assume release tags or OS builds | open |
+| SI-078 | corpus-invariants (actions, Done), lint-catalog.py action lists | The invariant vocabulary assumes mount plus fsck | open |
+| SI-079 | plan.json format, corpus-describe volume record, DESIGN schema | Device and reader parameters are missing | open |
+| SI-080 | conventions section 2 (IDs per <FS>), corpus-prove-case, review rounds | No rule for format families and shared sub-catalogs | open |
+| SI-081 | corpus-discover (step 1 sources, coverage step), corpus-version-survey (step 5 brief) | The coverage and ledger steps spend work a rule could save | open |
 
 ---
 
@@ -1318,3 +1344,356 @@ in 9ff33cb.
    checked for shape as they are written.
 
 Decision pending.
+
+## SI-057: The checks start one git process per citation
+
+**Skill:** `tools/corpus/common/check-citations.py`, ext4 `since_recheck.py`, conventions section 1 (kept scripts)
+**Run:** ext4 Phase 1 attempt 2, 7 December 2026
+
+**Observed.** The citation check on the ext4 cases ran for about 3 hours before the orchestrator stopped it. It started `git show` or
+`git cat-file -e` once per citation (about 6,000). Under the load of the run, starting any process on this Windows machine took 1-6 s
+(`git --version` 1.1-3.9 s; idle it takes 0.04 s). `since_recheck.py` also ran `git describe --contains` once per commit (3-15 s each).
+Worker tool calls slowed from a median of about 1 s to 30-100 s over the run, so Sonnet units took 2-5 hours instead of 30-60 minutes.
+A global PreToolUse hook that started four processes per tool call, and five orphaned watcher loops from the watching session, added to
+the load.
+
+**Change.** `check-citations.py` reads each checkout through one long-running `git cat-file --batch` (same output on a sample and on a
+deliberately broken copy, 21 s to 0.9 s idle); `--searched-sample` fixed. `since_recheck.py` uses one `cat-file --batch-check` per
+checkout and one bulk `git name-rev --peel-tag --name-only --tags` (7x faster; one false mismatch from describe's date cutoff gone).
+Rule for kept scripts: never one process per record; batch git; cache file text.
+
+Applied to check-citations.py (f4a3946). since_recheck.py changed in the ext4 tree, not yet in the skills (see SI-066).
+
+## SI-058: The catalog's correctness is never measured
+
+**Skill:** conventions section 0 ("Review rounds"), corpus-pipeline; extends SI-056
+**Source:** Fable method review of both runs, 7 December 2026
+
+**Observed.** The 2-6% rates are first-pass errors as seen by Haiku reviewers whose own miss rate is unknown. Evidence that it is
+material: sweeps found 297 further field fixes in ext4, many beside defects reviewers had marked `agrees`; 11% of reviewer disagreements
+were overruled; 141 verdicts were `cannot tell`.
+
+**Proposed change.** Replace the 1% rule and whole-unit redos with a measured residual:
+- seed known errors per packet by script (wrong release, flag class, widened scope, swapped action, drawn from the measured cause table);
+  the catch rate per field class is reviewer recall, and decides Haiku or Sonnet per class;
+- a blind re-derivation audit of the settled catalog: a Sonnet auditor gets the stub question and the source only, answers in the
+  structured field, and a script compares; stratified by field class, graded S1 (test wrong) / S2 (build metadata) / S3 (cosmetic);
+- acceptance: no open S1 and a 95% upper bound of at most 1% on S1 (about 300 sampled claims with none found); S2 and S3 reported.
+Agrees with SI-056 directions 1, 2, 4-7. Decision pending.
+
+## SI-059: Models write fields a script can derive
+
+**Skill:** conventions section 3, corpus-discover (new step 2b), lint; tooling
+**Source:** Fable method and tooling reviews
+
+**Observed.** About 60% of the 563 classified ext4 errors are in fields a script can compute or check from a table: `since` and
+`written_by` dates (171), `version_signal` (42, ruled on three times mid-run), citation labels (116). Writer names: 280 distinct
+strings in ext4, 34 in VHDX ("New-VHD" and "Hyper-V PowerShell New-VHD").
+
+**Proposed change.** Build a writers table (program or option to first release, by pickaxe; for spec-only formats to first documented
+revision) as discover step 2b, before research, reviewed in full by Sonnet, committed as `catalog/<fs>/writers.tsv`. Workers record
+the writer and option with a citation; a script derives `since`, `written_by.from`, `version_signal` and labels, and checks writer
+names against `sources.json`. Settle first which rule holds: `since == written_by[0].from` (since_recheck) or the earliest `from`
+(check_dates); 99 ext4 cases differ. Decision pending.
+
+## SI-060: Scope rules are decided mid-run
+
+**Skill:** corpus-pipeline, corpus-discover (new step 0), new `_shared/rules-template.md`; extends SI-056 direction 6
+**Source:** Fable method review; ext4 and VHDX runs
+
+**Observed.** Writer definition (SI-038, SI-039, SI-040), reserved fields, `since` for reader-only forms and partial checks, default
+options in `requires`, container formats, `version_signal` and the migrated-volume rule were all settled while work ran, then
+re-applied across finished areas (5% of ext4 cost). 31% of confirmed errors came from rules the worker never had. Two scope questions
+were still open at the end of ext4 (SB-360/361 reserved fields, container formats).
+
+**Proposed change.** A pre-flight pilot: run two areas end to end (one structural, one tool-heavy), harvest rules and gates, ask the
+user every scope question at once, then freeze one versioned rules file for worker, reviewer and settler. Seed the template from VHDX
+`lessons-r3.md` (mostly format-generic). Later changes are scripted migrations with re-review of changed claims only; the orchestrator
+makes no rulings mid-run. Decision pending.
+
+## SI-061: Enumeration and elaboration are one step
+
+**Skill:** corpus-discover (steps 3-5), corpus-invariants (step 2); relates to SI-044, SI-045
+**Source:** Fable method review
+
+**Observed.** One worker both finds the forms and fills every field. Nothing measures recall (what was never listed); a redo matched the
+old area on only 28% of claims, so a second derivation could not be compared; 257-293 `ref:` placeholders had to be mapped.
+
+**Proposed change.** Enumeration produces stubs (ID, one-line form, anchor keys, one key citation), done twice independently with
+different slicing (by anchor list and by source file) and unioned by script: the difference measures recall. Elaboration fills
+fixed-ID stubs in units of 10-15 records and runs the gates before `DONE`. Anchor key `item|group|value` fixed before work (SI-045).
+About +10% production cost. Decision pending.
+
+## SI-062: The catalog transcribes the sources but does not ask what a reader gets wrong
+
+**Skill:** conventions section 3 ("Where a form goes", retirement), corpus-discover, corpus-invariants
+**Source:** Fable VHDX audit, 7 December 2026
+
+**Observed.** VHDX is accurate field by field (no wrong byte-level claim found), but incomplete as a reader test plan. The rule "record
+only forms a cited sentence names or a documented writer produces" removed or never created the cases where readers fail: dirty log on
+a read-only open or in a parent of a chain; a log entry split across the ring end; one bad region table copy; multi-level chain
+resolution (middle disk not present or partial, child larger than parent, mixed block sizes, 4K sectors); `parent_linkage2`;
+malformed locator and metadata tables; truncated files; VirtualDiskSize extremes; non-zero reserved slack; chain cycles; nearly all
+cross-feature combinations. Estimate: 40-50 cases and 10-12 invariants missing. Retirements for "no documented writer" lost reader
+coverage (LOG-024, LOG-032, PLOC-006/011/013). About 30 of 218 cases are operation or observation placeholders with no on-disk form
+(MIRROR-001..004, TYPE-005/006/007, STATE-005, COMPACT-004/005, RESIZE-005/006, CONVERT-005); about 8 duplicate pairs.
+
+**Proposed change.** Add a reader-driven step after research: per structure, list what a reader must decide (each field's range,
+each redundancy, each chain or replay path, each pair of interacting features) and make a case or invariant for each, built by a
+field edit when no writer produces it (status `reader-only`). Retire a form only when no reader could meet it, never for lack of a
+writer. Cases must name an on-disk form; operations and observations go to a writer-recipe list. Decision pending.
+
+## SI-063: check-citations passes things it should not
+
+**Skill:** `tools/corpus/common/check-citations.py`
+**Source:** Fable tooling review
+
+**Observed.**
+- A negative search whose pathspec matches no file passes: `git grep` exits 1, read as "no match". A typo in `paths` passes forever.
+- When `<name>/<tag>/` is a checkout, the file on disk is read, not the blob at the tag; a moved or edited checkout verifies against
+  the wrong text.
+- Window ±5 lines with substring match and no minimum quote length: 584 of 8,328 ext4 quotes are under 20 characters (`-Fixed`,
+  `not_equiv = 1;`). In one-paragraph-per-line documents ±5 lines spans 11 paragraphs.
+- The `result` field is never read; prose after "no match" goes unchecked. Range refs (`path:10-20`) read as line 10.
+- Commit citations: only existence is checked, not `at` or the quote. `at` is not checked against `sources.json`.
+- Two regex dialects (ERE for git, Python `re` for documents), both case-sensitive.
+
+**Proposed change.** `git ls-tree` each search path first; always read the blob; window 0 for documents and a minimum length or
+uniqueness rule for quotes; exact `result`; ranges; commit `at` = first release and quote in message or diff; `at` must be a known
+tag or revision. Decision pending.
+
+## SI-064: lint-catalog has vacuous and missing checks
+
+**Skill:** `tools/corpus/common/lint-catalog.py`
+**Source:** Fable tooling review
+
+**Observed.**
+- The version-citation check passes any `at` (`VERSIONED` matches `v7.3`, `8.0`, section numbers): 1,018 of 1,018 ext4 and 313 of 313
+  VHDX passed.
+- `'[^']*'` pairs apostrophes, hiding text between two possessives from the hedge scan (VHDX-INV-META-010 hides "may"); "largest
+  possible" fires as a hedge.
+- No cross-record checks: duplicate IDs, sort order (ext4 `cases.jsonl` is not sorted), links to missing or retired records,
+  `supersedes`/`superseded_by` reciprocity (2 broken in ext4), `moved_to` as an ID (4 VHDX free text), `interacts_with` symmetry
+  (1,608 ext4 and 576 VHDX one-way). A non-object JSON line crashes it.
+- No format check on `since`/`from` (VHDX has free-text `since`), `requires` options not checked against the tool-options anchors,
+  `startswith(PRODUCIBLE)` accepts any suffix, ledger schema unknown (`recorded_as` vocabulary drifted between decide units).
+- Effect words are not checked against action classes: all 359 VHDX actions are `unobserved`, yet 32 invariants say repair and 20 say
+  refuse.
+
+**Proposed change.** Fix the version-citation rule (a commit ref, or a citation whose `at` equals the `since` release); quote-aware
+hedge scan; a file-level pass for IDs, order and links (auto-mirror symmetric links); enums for `since`, `basis`, `version_signal`,
+`recorded_as`; ledger schema; effect-word vs action leads. Decision pending.
+
+## SI-065: Nothing checks that the quote supports the claim
+
+**Skill:** new `tools/corpus/common/check-support.py`, conventions section 3; SI-056 direction 3
+**Source:** Fable tooling and method reviews
+
+**Observed.** The largest error class in both runs is a claim the cited line does not say. A probe: hard tokens (numbers, hex,
+UPPER_SNAKE, snake_case, CamelCase) in `name`, `logical_effect`, `rule` and `break.how` absent from every quote and ref symbol of the
+record: VHDX cases 52 of 521, VHDX invariants 9 of 183, ext4 807 of 2,392 (486 records).
+
+**Proposed change.** A lexical gate: every hard token in a claim appears in its quote window or is listed in a `derived` field. Claims
+that are only "the cited line says X" go to scripts, not reviewers (about 45% of the 13,250 ext4 reviewed claims). Reviewer packets
+are prebuilt with one copy of each excerpt and a size cap so reviewers need no tool calls. Decision pending.
+
+## SI-066: The ext4 orchestrator's gates are not shared tools
+
+**Skill:** `tools/corpus/common/`, conventions section 1
+**Source:** Fable tooling review; ext4 run
+
+**Observed.** ext4 wrote its own `check_dates.py` + `gitrel.py`, `check_labels.py`, `find_dups` (in merge_cases.py),
+`build_writers_table.py` (uncommitted), `since_recheck.py`, `coverage.py`, `unmapped_anchors.py`. They are generic apart from
+docstrings and hard-coded bits (`"linux"` as the unprefixed tree, the block-I/O regex, an e2fsprogs directory heuristic).
+`since_recheck.py` never recomputes `since` by pickaxe, though conventions section 0 step 1 says it does.
+
+**Proposed change.** Move them to `common/` behind small per-format plug-ins (language scanner for labels: C, rst/markdown, numbered
+spec text; a per-format writers table and regex rules for dates). Add a duplicate-candidate tool (name ratio and identical cited-line
+sets: ext4 3 groups, VHDX 6 + 10) and a commit check. Decision pending.
+
+## SI-067: Spec-only formats have no mechanical anchors or dating
+
+**Skill:** corpus-discover (step 2), corpus-invariants, corpus-version-survey; extends SI-053, SI-054
+**Source:** Fable method and tooling reviews
+
+**Observed.** For VHDX, invariants came from model reading; 20 settle decisions were rules that added a clause, 43 break offsets were
+wrong, 47 `basis` values. `since` is dated by product name, not by revision: of 2,212 [MS-VHDX] quotes, 249 first appear in revisions
+2.0-8.0, on 108 records whose `since` still says "Windows 8" (probe: 0.06 s for 12 revisions).
+
+**Proposed change.** Extract every MUST/SHOULD/MAY sentence and every layout-table row by script as the anchor list; `rule` is the
+sentence verbatim; `break` offsets computed from the table row; prose no line states goes to `observe`. Date each quote by the earliest
+revision whose text contains it (fuzzy match to separate rewording); `since` from a closed per-revision product list; flag errata that
+touch a cited line; a web snapshot cannot be the only support for `since`. Decision pending.
+
+## SI-068: The orchestrator runs the queue in its own context
+
+**Skill:** conventions section 0, corpus-pipeline; extends SI-048
+**Source:** Fable method review; ext4 run
+
+**Observed.** ext4 `STATE.md` reached about 150 KB, mostly one line per review batch (188 batches). The orchestrator reached 85%
+context, misread an ID range as free (7 collisions warned by message), and twice dispatched a second writer into a folder already in
+use (ledger settle on resume). A reserved-fields question was held for hours without being asked.
+
+**Proposed change.** A driver script owns the queue, per-unit locks, tallies and gate runs; the orchestrator reads one table per step
+plus exceptions and spends its context on pre-flight, the rules file and the audit. A unit folder refuses a second writer. Questions
+are asked when raised. Decision pending.
+
+## SI-069: Unit size and machine load are not managed
+
+**Skill:** conventions section 0, `_shared/brief-template.md`
+**Run:** ext4 Phase 1 attempt 2, last stretch (6-7 December 2026)
+
+**Observed.**
+- Settle and decide units covered 4-5 areas or about 17 change points each and ran 2-5 hours (inv-settle-e 318 min, version-decide
+  CP 1-17 235 min); the step waited on the slowest.
+- Parallelism was fixed at about 15 regardless of tool-call latency, which grew with load (see SI-057); more workers made each slower.
+- A worker's background check ran 3 hours with four leftover processes; watcher loops outlived their monitors.
+- A third of active time ran with fewer than 5 workers, because the next step waited on a barrier (whole review round before any settle).
+
+**Proposed change.** One area or about 8 change points per settle/decide unit; pipeline by area (settle an area as soon as its reviews
+are back); size parallelism to measured tool latency; workers start no background process that outlives the unit, and the
+orchestrator clears leftovers at unit end. Decision pending.
+
+## SI-070: Phases 2-4 assume a mountable file tree
+
+**Skill:** conventions section 4 (trigger, proof, `subject`/`control`), corpus-describe sections 2-5, case `applies_to`
+**Source:** Fable skills review
+
+**Observed / expected.** For VHD, VHDX, VMDK, VDI, DMG, MBR, GPT, APM, registry hives and WIM there is no `$MNT` to write a subject
+into. The logical content of a container is a virtual block map, of a partition table an entry list, of a hive a key/value/security
+tree.
+
+**Proposed change.** A `kind` per format in `sources.json` (filesystem, container, partition table, archive, database), each with its
+own trigger/proof contract and logical-manifest core. Decision pending.
+
+## SI-071: "One official driver" does not fit formats with peer writers or no origin
+
+**Skill:** conventions section 3 ("Writers", "Where a form goes"), corpus-discover step 1; extends SI-039, SI-053
+**Source:** Fable skills review
+
+**Expected.** Rock Ridge is written only by mkisofs/xorriso; MBR has no origin; SquashFS's kernel only reads. For FAT, exFAT, HFS+, UDF
+and NTFS the open Linux driver would become the authority and its version would set `since`.
+
+**Proposed change.** `writers` becomes a ranked set with roles (reference writer, common writer, reference reader); "Where a form goes"
+keys on the reference reader; an open secondary implementation is citable as observed, never as authority or for `since`. Decision
+pending.
+
+## SI-072: Seeded random file content defeats compression, dedup and zero detection
+
+**Skill:** corpus-build section 2, DESIGN ("Deterministic file content")
+**Source:** Fable skills review
+
+**Expected.** NTFS compression, Btrfs, SquashFS, WIM, DMG chunk types, HFS+ decmpfs, VMDK streamOptimized and zero blocks in
+VHDX/VMDK/VDI: writers store incompressible data raw, so every such proof ends `could-not-trigger`.
+
+**Proposed change.** Declared content classes (zeros, short-period, target-ratio compressible, incompressible, duplicate-of(file)),
+recorded in the manifest. Decision pending.
+
+## SI-073: No authority class for reverse-engineered formats
+
+**Skill:** corpus-discover step 1, conventions (`basis`); extends SI-053, SI-055
+**Source:** Fable skills review
+
+**Expected.** DMG/UDIF, registry hives, HFS+ compression, VDI, VMDK seSparse, WIM LZMS/ESD have no vendor specification. A libyal
+document would be named authority and every case marked `specified`.
+
+**Proposed change.** A third authority class `reverse-engineered` with its own `basis` value; such cases need two independent sources
+or a Phase 2 observation, and `observe` is mandatory. Decision pending.
+
+## SI-074: Oracles and environments exist only for Linux and Windows filesystems
+
+**Skill:** `_shared/environments.md`, conventions section 4, corpus-describe section 3; relates to SI-052
+**Source:** Fable skills review
+
+**Expected.** HFS+, DMG, APM need macOS; VHDX/VHD the Hyper-V role; VMDK/VDI vendor products; hives a Windows kernel; WIM DISM. VHDX,
+VMDK, VDI and hives have no official offline dumper, so a proof worker would write its own parser or use qemu-img/libyal (a third
+guess as oracle). `Mount-VHD`, `diskpart`, `sudo mount` clash with the no-elevation rule.
+
+**Proposed change.** An oracle registry per format (tool, pedigree, code shared with the reader under test) and a "sole or third-party
+oracle" evidence grade; environment rows for macOS, Hyper-V, VMware, VirtualBox, DISM and media emulation; a pre-elevated build host
+that workers call. Decision pending.
+
+## SI-075: Layers, views and multi-file images cannot be expressed
+
+**Skill:** case `requires`, plan.json, dataset layout, corpus-describe
+**Source:** Fable skills review
+
+**Expected.** Stacks (GPT in VHDX in a differencing chain; DMG holding APM holding HFS+; hybrid ISO); views (ISO primary, Joliet, Rock
+Ridge, UDF bridge, El Torito; WIM indexes; Btrfs subvolumes; multisession); file sets (VMDK descriptor and extents; VHD/VHDX/VDI parents
+with build-machine paths in the locator; split WIM; hive plus `.LOG1/.LOG2`; external journals).
+
+**Proposed change.** An image is `files[]` with roles; manifests get named `views` (generalising as-is/replayed); cross-catalog
+`requires: {"format", "case"}`; a `stack` entry in the plan. Decision pending.
+
+## SI-076: Mastered and read-only formats have no trigger model
+
+**Skill:** conventions section 4, corpus-plan, corpus-build section 4
+**Source:** Fable skills review
+
+**Expected.** ISO, UDF, SquashFS, WIM and DMG are built from a staging tree plus tool options; nearly every case is image-wide; the
+staging host filesystem limits what can be staged (case collisions, xattrs, device nodes); multisession, VAT and unfinalised UDF need
+ordered runs on emulated media.
+
+**Proposed change.** A staging-style trigger (`$STAGE`, an option fragment, ordered steps, pseudo-file definitions) and a
+media-emulation environment. Decision pending.
+
+## SI-077: Versions assume release tags or OS builds
+
+**Skill:** conventions (`since`, `written_by`, `version_signal`), corpus-version-survey; extends SI-037
+**Source:** Fable skills review
+
+**Expected.** UDF revisions 1.02-2.60, Rock Ridge/SUSP, SquashFS 1.x-4.0 (old ones only from old tools, some big-endian), VMDK across
+vendors, hive versions 1.3/1.5/1.6, WIM, DMG: `since` has no dated source, stays `incomplete` and blocks Done.
+
+**Proposed change.** `since` may be a specification revision, or `undated` with a `searched` entry; cut-offs by revision;
+`version_signal` extended (signature variant, descriptor key, "required" bits). Decision pending.
+
+## SI-078: The invariant vocabulary assumes mount plus fsck
+
+**Skill:** corpus-invariants (actions, Done), `lint-catalog.py` action lists
+**Source:** Fable skills review
+
+**Expected.** ISO, SquashFS, VHD, VMDK, VDI, GPT, MBR, DMG and hives have no checker, so "at least one checker entry" is unreachable.
+The commonest real behaviour, falling back to a redundant copy (GPT backup header, VHD footer copy, VHDX dual headers, FAT copies, UDF
+anchors, hive logs), has no action.
+
+**Proposed change.** Add `uses-redundant-copy` and attach/read-range actions; checker optional with a `searched` "none exists"; for
+specifications, shall/must sentences as the invariant anchors (SI-067). Decision pending.
+
+## SI-079: Device and reader parameters are missing
+
+**Skill:** plan.json `format`, corpus-describe volume record, DESIGN schema
+**Source:** Fable skills review
+
+**Expected.** Sector size (512, 4Kn, 2048) and device length decide where GPT backups and UDF anchors sit, and a raw image carries
+neither ("grown after creation" is a common state). A FAT short name decodes by a reader-chosen OEM code page; Joliet-versus-Rock-Ridge
+preference is a reader choice; case folding (NTFS `$UpCase`, exFAT upcase, HFS+ decomposition) is lookup behaviour, not a listing;
+ISO, FAT and UDF timestamps are structured local time; ISO both-endian fields can disagree.
+
+**Proposed change.** A `device` record, `reader_parameters`, lookup test vectors ("name X opens object Y, name Z does not"), structured
+raw timestamps. Decision pending.
+
+## SI-080: No rule for format families and shared sub-catalogs
+
+**Skill:** conventions section 2 (IDs per `<FS>`), corpus-prove-case, review rounds
+**Source:** Fable skills review
+
+**Expected.** Whether ext2/3/4, FAT12/16/32, or ISO plus its extensions are one catalog or several is undefined. Shared material
+(compression codecs, partition tables inside containers) would be rediscovered per format. One VM boot per case on Windows or macOS
+is unaffordable.
+
+**Proposed change.** A family rule; shared sub-catalogs (codecs, partition tables) referenced across formats; proving batched per
+format configuration on VM hosts. Decision pending.
+
+## SI-081: The coverage and ledger steps spend work a rule could save
+
+**Skill:** corpus-discover (step 1 sources, coverage step), corpus-version-survey (step 5 brief)
+**Run:** ext4 Phase 1 attempt 2, last stretch
+
+**Observed.** Coverage found 1,820 uncovered files, 1,393 of them e2fsprogs `tests/`; triage kept 12 entries; 6 of 11 Sonnet reading
+groups (2-4 h each) found no new case; about 11% of the last stretch's cost for about 17 cases. The four version-decide units each
+chose their own `recorded_as` words and extra fields; a 3.4-hour assemble unit normalised them.
+
+**Proposed change.** Skip rules (test data, build glue, translations) decided in step 1 when sources are fetched, written to
+`sources-skipped.tsv` by script; the decide brief carries the exact ledger schema and vocabulary, checked by lint (SI-064). Decision
+pending.
