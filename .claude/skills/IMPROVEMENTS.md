@@ -3,7 +3,7 @@
 Issues found while running the `corpus-*` skills for real, and the change each one suggests. One entry per issue; newest last.
 Entries are observations from watching sessions. The status column says whether a change has reached the skills.
 
-Status values: `open` (not applied), `partly applied`, `applied` (skill changed, commit noted), `rejected` (with reason).
+Status values: `open` (not applied), `decided` (user decision recorded, not yet applied), `deferred` (decided to wait), `partly applied`, `applied` (skill changed, commit noted), `rejected` (with reason).
 
 | ID | Skill | Issue | Status |
 |---|---|---|---|
@@ -45,13 +45,13 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-036 | conventions section 0, corpus-pipeline | Model split not explicit: orchestrator model unnamed, dispatches could inherit Opus | applied (69f2da6) |
 | SI-037 | conventions, corpus-invariants, corpus-discover, corpus-version-survey, common scripts | Record shapes and checks assume an open-source Linux driver with git history | applied (0a147fd) |
 | SI-038 | conventions section 3, corpus-discover | debugfs's ordinary commands are not covered by the definition of a writer | applied (c6cb255) |
-| SI-039 | conventions section 3 | No rule for a form first written by an unofficial tool and then kept by the official driver | open |
-| SI-040 | corpus-discover (step 1), conventions section 3 | The predecessor driver is a writer but not in the source paths | open |
-| SI-041 | corpus-discover (step 1) | The source path list is found one missing header at a time | open |
-| SI-042 | corpus-discover (step 2), corpus-version-survey (step 4) | Extractors that fail loudly at old tags have no way to say "did not exist then" | open |
-| SI-043 | corpus-discover (step 2), check-citations | Anchor-list line numbers are not checked | open |
-| SI-044 | corpus-discover (step 3, merge) | No scheme for references between research areas | open |
-| SI-045 | corpus-discover (step 5), scripts | The anchor-map key is too coarse | open |
+| SI-039 | conventions section 3 | No rule for a form first written by an unofficial tool and then kept by the official driver | decided |
+| SI-040 | corpus-discover (step 1), conventions section 3 | The predecessor driver is a writer but not in the source paths | decided |
+| SI-041 | corpus-discover (step 1) | The source path list is found one missing header at a time | decided |
+| SI-042 | corpus-discover (step 2), corpus-version-survey (step 4) | Extractors that fail loudly at old tags have no way to say "did not exist then" | decided |
+| SI-043 | corpus-discover (step 2), check-citations | Anchor-list line numbers are not checked | decided |
+| SI-044 | corpus-discover (step 3, merge) | No scheme for references between research areas | decided |
+| SI-045 | corpus-discover (step 5), scripts | The anchor-map key is too coarse | decided |
 | SI-046 | brief template, conventions section 0 | A worker deleted a file it did not create | applied (7f14343) |
 | SI-047 | conventions section 1, merge scripts | Merge scripts fail on Windows when the target file is open | applied (7f14343) |
 | SI-048 | conventions section 0, corpus-pipeline | No budget pacing or orchestrator state file | applied (7f14343) |
@@ -62,33 +62,33 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-053 | corpus-discover (step 1) | Phase 1 does not start by naming the authoritative source of the format | applied (9ff33cb) |
 | SI-054 | conventions section 1 (sources) | A specification's errata and revisions were treated as separate sources | applied (9ff33cb) |
 | SI-055 | conventions sections 3 and 5, corpus-invariants, lint | Closed-driver behaviour only observation can show would block Done | applied (9ff33cb) |
-| SI-056 | conventions section 0, corpus-pipeline, brief template, review packets | The 1% review rule cannot be met, and redos do not converge | open |
+| SI-056 | conventions section 0, corpus-pipeline, brief template, review packets | The 1% review rule cannot be met, and redos do not converge | decided |
 | SI-057 | tools/corpus/common/check-citations.py, ext4 since_recheck.py, conventions section 1 (kept scripts) | The checks start one git process per citation | partly applied (f4a3946) |
-| SI-058 | conventions section 0 ("Review rounds"), corpus-pipeline | The catalog's correctness is never measured | open |
-| SI-059 | conventions section 3, corpus-discover (new step 2b), lint; tooling | Models write fields a script can derive | open |
-| SI-060 | corpus-pipeline, corpus-discover (new step 0), new _shared/rules-template.md | Scope rules are decided mid-run | open |
-| SI-061 | corpus-discover (steps 3-5), corpus-invariants (step 2) | Enumeration and elaboration are one step | open |
-| SI-062 | conventions section 3 ("Where a form goes", retirement), corpus-discover, corpus-invariants | The catalog transcribes the sources but does not ask what a reader gets wrong | open |
-| SI-063 | tools/corpus/common/check-citations.py | check-citations passes things it should not | open |
-| SI-064 | tools/corpus/common/lint-catalog.py | lint-catalog has vacuous and missing checks | open |
-| SI-065 | new tools/corpus/common/check-support.py, conventions section 3; SI-056 direction 3 | Nothing checks that the quote supports the claim | open |
-| SI-066 | tools/corpus/common/, conventions section 1 | The ext4 orchestrator's gates are not shared tools | open |
-| SI-067 | corpus-discover (step 2), corpus-invariants, corpus-version-survey | Spec-only formats have no mechanical anchors or dating | open |
-| SI-068 | conventions section 0, corpus-pipeline | The orchestrator runs the queue in its own context | open |
-| SI-069 | conventions section 0, _shared/brief-template.md | Unit size and machine load are not managed | open |
-| SI-070 | conventions section 4 (trigger, proof, subject/control), corpus-describe sections 2-5, case applies_to | Phases 2-4 assume a mountable file tree | open |
-| SI-071 | conventions section 3 ("Writers", "Where a form goes"), corpus-discover step 1 | "One official driver" does not fit formats with peer writers or no origin | open |
-| SI-072 | corpus-build section 2, DESIGN ("Deterministic file content") | Seeded random file content defeats compression, dedup and zero detection | open |
-| SI-073 | corpus-discover step 1, conventions (basis) | No authority class for reverse-engineered formats | open |
-| SI-074 | _shared/environments.md, conventions section 4, corpus-describe section 3 | Oracles and environments exist only for Linux and Windows filesystems | open |
-| SI-075 | case requires, plan.json, dataset layout, corpus-describe | Layers, views and multi-file images cannot be expressed | open |
-| SI-076 | conventions section 4, corpus-plan, corpus-build section 4 | Mastered and read-only formats have no trigger model | open |
-| SI-077 | conventions (since, written_by, version_signal), corpus-version-survey | Versions assume release tags or OS builds | open |
-| SI-078 | corpus-invariants (actions, Done), lint-catalog.py action lists | The invariant vocabulary assumes mount plus fsck | open |
-| SI-079 | plan.json format, corpus-describe volume record, DESIGN schema | Device and reader parameters are missing | open |
-| SI-080 | conventions section 2 (IDs per <FS>), corpus-prove-case, review rounds | No rule for format families and shared sub-catalogs | open |
-| SI-081 | corpus-discover (step 1 sources, coverage step), corpus-version-survey (step 5 brief) | The coverage and ledger steps spend work a rule could save | open |
-| SI-082 | conventions section 0 ("Review rounds"), corpus-pipeline, all Phase 1 skills ("Done means") | Review, settle and fix loop on every new output, so the run has no end | open |
+| SI-058 | conventions section 0 ("Review rounds"), corpus-pipeline | The catalog's correctness is never measured | decided |
+| SI-059 | conventions section 3, corpus-discover (new step 2b), lint; tooling | Models write fields a script can derive | decided |
+| SI-060 | corpus-pipeline, corpus-discover (new step 0), new _shared/rules-template.md | Scope rules are decided mid-run | decided |
+| SI-061 | corpus-discover (steps 3-5), corpus-invariants (step 2) | Enumeration and elaboration are one step | decided |
+| SI-062 | conventions section 3 ("Where a form goes", retirement), corpus-discover, corpus-invariants | The catalog transcribes the sources but does not ask what a reader gets wrong | decided |
+| SI-063 | tools/corpus/common/check-citations.py | check-citations passes things it should not | decided |
+| SI-064 | tools/corpus/common/lint-catalog.py | lint-catalog has vacuous and missing checks | decided |
+| SI-065 | new tools/corpus/common/check-support.py, conventions section 3; SI-056 direction 3 | Nothing checks that the quote supports the claim | decided |
+| SI-066 | tools/corpus/common/, conventions section 1 | The ext4 orchestrator's gates are not shared tools | decided |
+| SI-067 | corpus-discover (step 2), corpus-invariants, corpus-version-survey | Spec-only formats have no mechanical anchors or dating | decided |
+| SI-068 | conventions section 0, corpus-pipeline | The orchestrator runs the queue in its own context | decided |
+| SI-069 | conventions section 0, _shared/brief-template.md | Unit size and machine load are not managed | decided |
+| SI-070 | conventions section 4 (trigger, proof, subject/control), corpus-describe sections 2-5, case applies_to | Phases 2-4 assume a mountable file tree | deferred |
+| SI-071 | conventions section 3 ("Writers", "Where a form goes"), corpus-discover step 1 | "One official driver" does not fit formats with peer writers or no origin | decided |
+| SI-072 | corpus-build section 2, DESIGN ("Deterministic file content") | Seeded random file content defeats compression, dedup and zero detection | deferred |
+| SI-073 | corpus-discover step 1, conventions (basis) | No authority class for reverse-engineered formats | decided |
+| SI-074 | _shared/environments.md, conventions section 4, corpus-describe section 3 | Oracles and environments exist only for Linux and Windows filesystems | deferred |
+| SI-075 | case requires, plan.json, dataset layout, corpus-describe | Layers, views and multi-file images cannot be expressed | decided |
+| SI-076 | conventions section 4, corpus-plan, corpus-build section 4 | Mastered and read-only formats have no trigger model | deferred |
+| SI-077 | conventions (since, written_by, version_signal), corpus-version-survey | Versions assume release tags or OS builds | decided |
+| SI-078 | corpus-invariants (actions, Done), lint-catalog.py action lists | The invariant vocabulary assumes mount plus fsck | decided |
+| SI-079 | plan.json format, corpus-describe volume record, DESIGN schema | Device and reader parameters are missing | decided |
+| SI-080 | conventions section 2 (IDs per <FS>), corpus-prove-case, review rounds | No rule for format families and shared sub-catalogs | decided |
+| SI-081 | corpus-discover (step 1 sources, coverage step), corpus-version-survey (step 5 brief) | The coverage and ledger steps spend work a rule could save | decided |
+| SI-082 | conventions section 0 ("Review rounds"), corpus-pipeline, all Phase 1 skills ("Done means") | Review, settle and fix loop on every new output, so the run has no end | decided |
 
 ---
 
@@ -1089,7 +1089,7 @@ maintains it". The orchestrator put it on the review list instead of deciding.
 
 **Proposed change.** Add a row: when the official driver writes the form only after another program created it, the case is
 `reader-only` for its creation, with `written_by` ranges for the driver's updates; Phase 2 creates the starting file with the
-foreign tool or by a field edit and records which. Decision pending.
+foreign tool or by a field edit and records which. **Decision (user, 7-8 December 2026):** as proposed.
 
 ## SI-040: The predecessor driver is a writer but not in the source paths
 
@@ -1102,7 +1102,7 @@ coverage check do not see those files.
 
 **Proposed change.** Step 1: each writer named in "Writers" brings its source paths, with the tag range in which they exist
 (`fs/ext3/` until v4.3, `fs/ext2/` if ext2 counts). Paths that exist only at older tags are fetched at the checkpoint tags.
-Decision pending.
+**Decision (user, 7-8 December 2026):** as proposed; coverage of a predecessor writer's source is limited to the files that write on-disk structures.
 
 ## SI-041: The source path list is found one missing header at a time
 
@@ -1116,7 +1116,7 @@ a follow-up dispatch; the ioctls list first ran with a fallback and had to be re
 
 **Proposed change.** Step 1: after the paths are fetched, a script follows `#include`s from the driver's own files one level
 (project headers only, not libc) and lists the headers not yet in the paths; the orchestrator adds them before research starts.
-Same for call targets the extractors already know (ioctl dispatch, VFS helpers). Decision pending.
+Same for call targets the extractors already know (ioctl dispatch, VFS helpers). **Decision (user, 7-8 December 2026):** as proposed.
 
 ## SI-042: Extractors that fail loudly at old tags have no way to say "did not exist then"
 
@@ -1130,7 +1130,7 @@ list, `misc/mke2fs.conf.in`; others parse a different table (`problem.c` pass ra
 
 **Proposed change.** Extractors declare, per input file or table, the tag from which it is required. Before that tag a missing input
 yields an explicit "not present at <tag>" row backed by a `searched` entry (the file list at that tag), not a failure and not a
-silent ABSENT. A different table at an old tag still fails until the extractor handles it. Decision pending.
+silent ABSENT. A different table at an old tag still fails until the extractor handles it. **Decision (user, 7-8 December 2026):** as proposed.
 
 ## SI-043: Anchor-list line numbers are not checked
 
@@ -1141,7 +1141,7 @@ silent ABSENT. A different table at an old tag still fails until the extractor h
 while citing. The anchor-map ref columns were also off by one column. The extractor's self-check compares counts, not refs.
 
 **Proposed change.** Every anchor and invariant list has a `ref` and a symbol on each row, and `check-citations.py` (or a list mode
-of it) checks that the symbol is on the cited line. Run it as part of each extractor's done check. Decision pending.
+of it) checks that the symbol is on the cited line. Run it as part of each extractor's done check. **Decision (user, 7-8 December 2026):** as proposed: rows carry ref and symbol; a list mode of check-citations verifies the symbol is on the cited line, as part of each extractor's done check. (Rejected alternative: drop line numbers and resolve from the symbol.)
 
 ## SI-044: No scheme for references between research areas
 
@@ -1154,7 +1154,7 @@ area's wording. Resolving them took a Haiku mapping step before anything could m
 
 **Proposed change.** Before research, a short script-built list of shared topics with an owner area and a reserved ID each (from the
 anchor lists, which already name the items). Workers reference the reserved ID; a reference to anything not on the list is reported
-as a new shared topic. Decision pending.
+as a new shared topic. **Decision (user, 7-8 December 2026):** counterproposal: no reserved IDs. Each `ref:` placeholder becomes a gated queue item for the owning area; the merge refuses to finish while any is open. The driver script (SI-068) runs them as units.
 
 ## SI-045: The anchor-map key is too coarse
 
@@ -1166,7 +1166,7 @@ several areas map the same key, produced merge conflicts, and gave 1,273 and the
 noise. The session switched to an `item|group|value` key mid-run.
 
 **Proposed change.** Conventions: the anchor key is `item|group|value` (empty parts allowed) for every list; extractors emit it as a
-column and the map and checks join on it. Decision pending.
+column and the map and checks join on it. **Decision (user, 7-8 December 2026):** as proposed: one `item|group|value` key for every list.
 
 ## SI-046: A worker deleted a file it did not create
 
@@ -1344,7 +1344,7 @@ in 9ff33cb.
 7. Packets: one copy of each source excerpt, a size cap, retired records left out or shown with their reason and target, and verdicts
    checked for shape as they are written.
 
-Decision pending.
+**Decision (user, 7-8 December 2026):** never redo a whole area. User: "If we went at a lower detail and said 'fix these 4 cases only', then we can have at most 4 new errors." A fix unit gets an explicit list of records (or claims); a script rejects any change outside the list; only changed claims are re-reviewed. Also adopted: direction 1 (freeze settled claims), 3 (claim names its phrase, checked by script; see SI-065), 5 (per-record and non-citation rates), 6 (one shared rules file, addenda to running workers), 7 (packet size and one copy per excerpt). Direction 4 replaced by SI-058 and SI-082.
 
 ## SI-057: The checks start one git process per citation
 
@@ -1380,7 +1380,7 @@ were overruled; 141 verdicts were `cannot tell`.
 - a blind re-derivation audit of the settled catalog: a Sonnet auditor gets the stub question and the source only, answers in the
   structured field, and a script compares; stratified by field class, graded S1 (test wrong) / S2 (build metadata) / S3 (cosmetic);
 - acceptance: no open S1 and a 95% upper bound of at most 1% on S1 (about 300 sampled claims with none found); S2 and S3 reported.
-Agrees with SI-056 directions 1, 2, 4-7. Decision pending.
+Agrees with SI-056 directions 1, 2, 4-7. **Decision (user, 7-8 December 2026):** seeded errors are a few one-off calibration tests used to improve the skills (what reviewers catch, per field class, decides models and packet design), not a gate inside every run. No per-run blind audit with a statistical bar; quality per run is bounded by SI-082's fixed passes and limits.
 
 ## SI-059: Models write fields a script can derive
 
@@ -1395,7 +1395,7 @@ strings in ext4, 34 in VHDX ("New-VHD" and "Hyper-V PowerShell New-VHD").
 revision) as discover step 2b, before research, reviewed in full by Sonnet, committed as `catalog/<fs>/writers.tsv`. Workers record
 the writer and option with a citation; a script derives `since`, `written_by.from`, `version_signal` and labels, and checks writer
 names against `sources.json`. Settle first which rule holds: `since == written_by[0].from` (since_recheck) or the earliest `from`
-(check_dates); 99 ext4 cases differ. Decision pending.
+(check_dates); 99 ext4 cases differ. **Decision (user, 7-8 December 2026):** as proposed. Rule settled: `since` = the earliest `from` across all writer ranges, and `written_by` ranges are sorted by `from`, so since_recheck and check_dates agree.
 
 ## SI-060: Scope rules are decided mid-run
 
@@ -1410,7 +1410,7 @@ were still open at the end of ext4 (SB-360/361 reserved fields, container format
 **Proposed change.** A pre-flight pilot: run two areas end to end (one structural, one tool-heavy), harvest rules and gates, ask the
 user every scope question at once, then freeze one versioned rules file for worker, reviewer and settler. Seed the template from VHDX
 `lessons-r3.md` (mostly format-generic). Later changes are scripted migrations with re-review of changed claims only; the orchestrator
-makes no rulings mid-run. Decision pending.
+makes no rulings mid-run. **Decision (user, 7-8 December 2026):** user asked for a sharper scope so that naming a format implies it. Adopted a default scope in conventions plus a short pilot for format-specific exceptions, then one frozen, versioned rules file for worker, reviewer and settler; later changes by scripted migration with re-review of changed claims only; the orchestrator never rules. Default scope of Phase 1 for <format>: (1) IN: every on-disk form a reader can meet in an image, whoever wrote it (official driver and tools, predecessor drivers of the same format, peer writers) and crash, interrupted-operation and corrupt states; (2) IN: volumes migrated or converted from an older version of the same format; (3) OUT: any other format that wraps or carries it (qcow2, e2image, Android sparse, a container holding a filesystem), each its own run; a format's payload is opaque blocks (see SI-075); (4) OUT as cases: writer behaviour a reader cannot observe (allocation policy, ordering, timing), kept in a writer-recipe list for Phase 2; (5) reserved or unused fields: one invariant per field group, never a case per value; (6) time: from the first release that could write the format to the pinned latest; (7) anything else is a question for the user, record `incomplete` until answered. This answers the two open ext4 questions: container formats out; SB-360/361 become one invariant.
 
 ## SI-061: Enumeration and elaboration are one step
 
@@ -1423,7 +1423,7 @@ old area on only 28% of claims, so a second derivation could not be compared; 25
 **Proposed change.** Enumeration produces stubs (ID, one-line form, anchor keys, one key citation), done twice independently with
 different slicing (by anchor list and by source file) and unioned by script: the difference measures recall. Elaboration fills
 fixed-ID stubs in units of 10-15 records and runs the gates before `DONE`. Anchor key `item|group|value` fixed before work (SI-045).
-About +10% production cost. Decision pending.
+About +10% production cost. **Decision (user, 7-8 December 2026):** as proposed: enumerate stubs twice with different slicing, union by script (the difference measures recall); elaborate fixed-ID stubs in units of 10-15 records with gates before DONE.
 
 ## SI-062: The catalog transcribes the sources but does not ask what a reader gets wrong
 
@@ -1442,7 +1442,7 @@ coverage (LOG-024, LOG-032, PLOC-006/011/013). About 30 of 218 cases are operati
 **Proposed change.** Add a reader-driven step after research: per structure, list what a reader must decide (each field's range,
 each redundancy, each chain or replay path, each pair of interacting features) and make a case or invariant for each, built by a
 field edit when no writer produces it (status `reader-only`). Retire a form only when no reader could meet it, never for lack of a
-writer. Cases must name an on-disk form; operations and observations go to a writer-recipe list. Decision pending.
+writer. Cases must name an on-disk form; operations and observations go to a writer-recipe list. **Decision (user, 7-8 December 2026):** as proposed.
 
 ## SI-063: check-citations passes things it should not
 
@@ -1461,7 +1461,7 @@ writer. Cases must name an on-disk form; operations and observations go to a wri
 
 **Proposed change.** `git ls-tree` each search path first; always read the blob; window 0 for documents and a minimum length or
 uniqueness rule for quotes; exact `result`; ranges; commit `at` = first release and quote in message or diff; `at` must be a known
-tag or revision. Decision pending.
+tag or revision. **Decision (user, 7-8 December 2026):** as proposed (all fixes).
 
 ## SI-064: lint-catalog has vacuous and missing checks
 
@@ -1483,7 +1483,7 @@ tag or revision. Decision pending.
 
 **Proposed change.** Fix the version-citation rule (a commit ref, or a citation whose `at` equals the `since` release); quote-aware
 hedge scan; a file-level pass for IDs, order and links (auto-mirror symmetric links); enums for `since`, `basis`, `version_signal`,
-`recorded_as`; ledger schema; effect-word vs action leads. Decision pending.
+`recorded_as`; ledger schema; effect-word vs action leads. **Decision (user, 7-8 December 2026):** as proposed; symmetric links are mirrored automatically.
 
 ## SI-065: Nothing checks that the quote supports the claim
 
@@ -1496,7 +1496,7 @@ record: VHDX cases 52 of 521, VHDX invariants 9 of 183, ext4 807 of 2,392 (486 r
 
 **Proposed change.** A lexical gate: every hard token in a claim appears in its quote window or is listed in a `derived` field. Claims
 that are only "the cited line says X" go to scripts, not reviewers (about 45% of the 13,250 ext4 reviewed claims). Reviewer packets
-are prebuilt with one copy of each excerpt and a size cap so reviewers need no tool calls. Decision pending.
+are prebuilt with one copy of each excerpt and a size cap so reviewers need no tool calls. **Decision (user, 7-8 December 2026):** as proposed: blocking gate.
 
 ## SI-066: The ext4 orchestrator's gates are not shared tools
 
@@ -1510,7 +1510,7 @@ docstrings and hard-coded bits (`"linux"` as the unprefixed tree, the block-I/O 
 
 **Proposed change.** Move them to `common/` behind small per-format plug-ins (language scanner for labels: C, rst/markdown, numbered
 spec text; a per-format writers table and regex rules for dates). Add a duplicate-candidate tool (name ratio and identical cited-line
-sets: ext4 3 groups, VHDX 6 + 10) and a commit check. Decision pending.
+sets: ext4 3 groups, VHDX 6 + 10) and a commit check. **Decision (user, 7-8 December 2026):** as proposed. User: include it even though most of it serves open-source drivers.
 
 ## SI-067: Spec-only formats have no mechanical anchors or dating
 
@@ -1524,7 +1524,7 @@ wrong, 47 `basis` values. `since` is dated by product name, not by revision: of 
 **Proposed change.** Extract every MUST/SHOULD/MAY sentence and every layout-table row by script as the anchor list; `rule` is the
 sentence verbatim; `break` offsets computed from the table row; prose no line states goes to `observe`. Date each quote by the earliest
 revision whose text contains it (fuzzy match to separate rewording); `since` from a closed per-revision product list; flag errata that
-touch a cited line; a web snapshot cannot be the only support for `since`. Decision pending.
+touch a cited line; a web snapshot cannot be the only support for `since`. **Decision (user, 7-8 December 2026):** as proposed.
 
 ## SI-068: The orchestrator runs the queue in its own context
 
@@ -1537,7 +1537,7 @@ use (ledger settle on resume). A reserved-fields question was held for hours wit
 
 **Proposed change.** A driver script owns the queue, per-unit locks, tallies and gate runs; the orchestrator reads one table per step
 plus exceptions and spends its context on pre-flight, the rules file and the audit. A unit folder refuses a second writer. Questions
-are asked when raised. Decision pending.
+are asked when raised. **Decision (user, 7-8 December 2026):** as proposed. User note: the driver and small units set a natural limit on speed, and may also carry SI-044's gated cross-reference items and SI-060's scope migrations.
 
 ## SI-069: Unit size and machine load are not managed
 
@@ -1553,7 +1553,7 @@ are asked when raised. Decision pending.
 
 **Proposed change.** One area or about 8 change points per settle/decide unit; pipeline by area (settle an area as soon as its reviews
 are back); size parallelism to measured tool latency; workers start no background process that outlives the unit, and the
-orchestrator clears leftovers at unit end. Decision pending.
+orchestrator clears leftovers at unit end. **Decision (user, 7-8 December 2026):** as proposed.
 
 ## SI-070: Phases 2-4 assume a mountable file tree
 
@@ -1565,7 +1565,7 @@ into. The logical content of a container is a virtual block map, of a partition 
 tree.
 
 **Proposed change.** A `kind` per format in `sources.json` (filesystem, container, partition table, archive, database), each with its
-own trigger/proof contract and logical-manifest core. Decision pending.
+own trigger/proof contract and logical-manifest core. **Decision (user, 7-8 December 2026):** Phase 2 concern. User: Phase 2 will always require mounting (Linux capabilities, Windows with admin, or a Windows VM with disks mounted from outside); "we'll find a way". Priority now: Phase 1 scenarios and cases as close to perfect as possible.
 
 ## SI-071: "One official driver" does not fit formats with peer writers or no origin
 
@@ -1576,8 +1576,7 @@ own trigger/proof contract and logical-manifest core. Decision pending.
 and NTFS the open Linux driver would become the authority and its version would set `since`.
 
 **Proposed change.** `writers` becomes a ranked set with roles (reference writer, common writer, reference reader); "Where a form goes"
-keys on the reference reader; an open secondary implementation is citable as observed, never as authority or for `since`. Decision
-pending.
+keys on the reference reader; an open secondary implementation is citable as observed, never as authority or for `since`. **Decision (user, 7-8 December 2026):** as proposed. User: outside open-source implementations it is best effort: discover the cases, create the images, observe the behaviour.
 
 ## SI-072: Seeded random file content defeats compression, dedup and zero detection
 
@@ -1588,7 +1587,7 @@ pending.
 VHDX/VMDK/VDI: writers store incompressible data raw, so every such proof ends `could-not-trigger`.
 
 **Proposed change.** Declared content classes (zeros, short-period, target-ratio compressible, incompressible, duplicate-of(file)),
-recorded in the manifest. Decision pending.
+recorded in the manifest. **Decision (user, 7-8 December 2026):** with SI-070 (Phase 2 build).
 
 ## SI-073: No authority class for reverse-engineered formats
 
@@ -1599,7 +1598,7 @@ recorded in the manifest. Decision pending.
 document would be named authority and every case marked `specified`.
 
 **Proposed change.** A third authority class `reverse-engineered` with its own `basis` value; such cases need two independent sources
-or a Phase 2 observation, and `observe` is mandatory. Decision pending.
+or a Phase 2 observation, and `observe` is mandatory. **Decision (user, 7-8 December 2026):** as proposed. User: everything in Phase 2 is backed by an observation on a running system.
 
 ## SI-074: Oracles and environments exist only for Linux and Windows filesystems
 
@@ -1612,7 +1611,7 @@ guess as oracle). `Mount-VHD`, `diskpart`, `sudo mount` clash with the no-elevat
 
 **Proposed change.** An oracle registry per format (tool, pedigree, code shared with the reader under test) and a "sole or third-party
 oracle" evidence grade; environment rows for macOS, Hyper-V, VMware, VirtualBox, DISM and media emulation; a pre-elevated build host
-that workers call. Decision pending.
+that workers call. **Decision (user, 7-8 December 2026):** with SI-070 (Phase 2 environments and oracles).
 
 ## SI-075: Layers, views and multi-file images cannot be expressed
 
@@ -1624,7 +1623,7 @@ Ridge, UDF bridge, El Torito; WIM indexes; Btrfs subvolumes; multisession); file
 with build-machine paths in the locator; split WIM; hive plus `.LOG1/.LOG2`; external journals).
 
 **Proposed change.** An image is `files[]` with roles; manifests get named `views` (generalising as-is/replayed); cross-catalog
-`requires: {"format", "case"}`; a `stack` entry in the plan. Decision pending.
+`requires: {"format", "case"}`; a `stack` entry in the plan. **Decision (user, 7-8 December 2026):** partly. Adopted: an image is `files[]` with roles (descriptor, extent, parent, log); containers live in filesystems. Rejected: cross-format stacks and cross-catalog `requires`. User: "restrict our formats to not say anything about their contents. It's opaque blocks. Ext4 may hold a file, which itself is a vhdx. We don't care for our samples." Views within one format (ISO primary, Joliet, Rock Ridge) stay in that format's catalog.
 
 ## SI-076: Mastered and read-only formats have no trigger model
 
@@ -1636,7 +1635,7 @@ staging host filesystem limits what can be staged (case collisions, xattrs, devi
 ordered runs on emulated media.
 
 **Proposed change.** A staging-style trigger (`$STAGE`, an option fragment, ordered steps, pseudo-file definitions) and a
-media-emulation environment. Decision pending.
+media-emulation environment. **Decision (user, 7-8 December 2026):** with SI-070 (Phase 2 trigger model).
 
 ## SI-077: Versions assume release tags or OS builds
 
@@ -1647,7 +1646,7 @@ media-emulation environment. Decision pending.
 vendors, hive versions 1.3/1.5/1.6, WIM, DMG: `since` has no dated source, stays `incomplete` and blocks Done.
 
 **Proposed change.** `since` may be a specification revision, or `undated` with a `searched` entry; cut-offs by revision;
-`version_signal` extended (signature variant, descriptor key, "required" bits). Decision pending.
+`version_signal` extended (signature variant, descriptor key, "required" bits). **Decision (user, 7-8 December 2026):** counterproposal: for formats without release tags, `since` is the format version number written on disk (hive 1.5, SquashFS 4.0, VMDK version 3); software releases are not tracked for them. User: "Our main focus is the disk formats, not a complete encyclopedia on formats."
 
 ## SI-078: The invariant vocabulary assumes mount plus fsck
 
@@ -1659,7 +1658,7 @@ The commonest real behaviour, falling back to a redundant copy (GPT backup heade
 anchors, hive logs), has no action.
 
 **Proposed change.** Add `uses-redundant-copy` and attach/read-range actions; checker optional with a `searched` "none exists"; for
-specifications, shall/must sentences as the invariant anchors (SI-067). Decision pending.
+specifications, shall/must sentences as the invariant anchors (SI-067). **Decision (user, 7-8 December 2026):** as proposed: add `uses-redundant-copy` (and attach/read-range actions); a checker entry is optional when a `searched` entry shows none exists.
 
 ## SI-079: Device and reader parameters are missing
 
@@ -1672,7 +1671,7 @@ preference is a reader choice; case folding (NTFS `$UpCase`, exFAT upcase, HFS+ 
 ISO, FAT and UDF timestamps are structured local time; ISO both-endian fields can disagree.
 
 **Proposed change.** A `device` record, `reader_parameters`, lookup test vectors ("name X opens object Y, name Z does not"), structured
-raw timestamps. Decision pending.
+raw timestamps. **Decision (user, 7-8 December 2026):** as proposed (all four are Phase 1 fields).
 
 ## SI-080: No rule for format families and shared sub-catalogs
 
@@ -1684,7 +1683,7 @@ raw timestamps. Decision pending.
 is unaffordable.
 
 **Proposed change.** A family rule; shared sub-catalogs (codecs, partition tables) referenced across formats; proving batched per
-format configuration on VM hosts. Decision pending.
+format configuration on VM hosts. **Decision (user, 7-8 December 2026):** one catalog per family only when the members are really similar (FAT12/16/32 one catalog if so); ISO keeps its extensions in the ISO catalog unless an extension is large enough to be a format of its own. No shared sub-catalogs: payload is opaque (SI-075). Compression codecs stay with the format that uses them (orchestrator's inference, not stated by the user).
 
 ## SI-081: The coverage and ledger steps spend work a rule could save
 
@@ -1696,8 +1695,7 @@ groups (2-4 h each) found no new case; about 11% of the last stretch's cost for 
 chose their own `recorded_as` words and extra fields; a 3.4-hour assemble unit normalised them.
 
 **Proposed change.** Skip rules (test data, build glue, translations) decided in step 1 when sources are fetched, written to
-`sources-skipped.tsv` by script; the decide brief carries the exact ledger schema and vocabulary, checked by lint (SI-064). Decision
-pending.
+`sources-skipped.tsv` by script; the decide brief carries the exact ledger schema and vocabulary, checked by lint (SI-064). **Decision (user, 7-8 December 2026):** no rule-based skipping. Uncovered files are triaged cheaply, by a Haiku skim or a grep/script for structure and field names, and Sonnet reads only the flagged files. The decide brief carries the exact ledger schema and vocabulary, checked by lint.
 
 ## SI-082: Review, settle and fix loop on every new output, so the run has no end
 
@@ -1730,4 +1728,4 @@ that cannot say "done" cannot be scheduled across dozens of formats.
   class and re-audit, at most once.
 - A run budget in the plan (units or hours per step); reaching it ends the step with an honest report of what is left.
 
-Decision pending.
+**Decision (user, 7-8 December 2026):** as proposed: fixed passes, one re-review of changed claims then `incomplete` to the user, gates before review, a budget per step. User: "we definitely need limits. Hopefully we can improve the skills so much that we don't hit them."
