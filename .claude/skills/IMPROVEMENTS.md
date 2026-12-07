@@ -88,6 +88,7 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-079 | plan.json format, corpus-describe volume record, DESIGN schema | Device and reader parameters are missing | open |
 | SI-080 | conventions section 2 (IDs per <FS>), corpus-prove-case, review rounds | No rule for format families and shared sub-catalogs | open |
 | SI-081 | corpus-discover (step 1 sources, coverage step), corpus-version-survey (step 5 brief) | The coverage and ledger steps spend work a rule could save | open |
+| SI-082 | conventions section 0 ("Review rounds"), corpus-pipeline, all Phase 1 skills ("Done means") | Review, settle and fix loop on every new output, so the run has no end | open |
 
 ---
 
@@ -1697,3 +1698,36 @@ chose their own `recorded_as` words and extra fields; a 3.4-hour assemble unit n
 **Proposed change.** Skip rules (test data, build glue, translations) decided in step 1 when sources are fetched, written to
 `sources-skipped.tsv` by script; the decide brief carries the exact ledger schema and vocabulary, checked by lint (SI-064). Decision
 pending.
+
+## SI-082: Review, settle and fix loop on every new output, so the run has no end
+
+**Skill:** conventions section 0 ("Review rounds"), corpus-pipeline, "Done means" in corpus-discover, corpus-invariants and
+corpus-version-survey; relates to SI-056, SI-058
+**Run:** ext4 Phase 1 attempt 2, 5-7 December 2026
+
+**Observed.** Every output that changes records is reviewed, the review's disagreements are settled, the settle changes records and
+sometimes adds new ones, and those go to review again. Nothing says when the chain stops.
+- 696 worker units so far: 152 production, 403 review, 71 re-review, 31 settle, 9 redo, 30 fix/gate/apply.
+- After the main areas were done, the last two days were almost all follow-on rounds: invariant re-reviews, settle-a..e, interactions
+  review and settle, coverage review and settle, ledger review, settle, review of the settle's new cases, settle-2, final-cases review,
+  and then since fixes in 8 slices.
+- A settle often adds records (ledger settle: 8 new cases, 74 changed rows), and the reviewers of those records then disagree with the
+  settle itself (ALLOC-990 and FILESIZE-990 to be retired; the migrated-case ruling undid part of it), which needs a further settle.
+- New gates find new defect classes late: the since recheck, run on the full catalog once it was fast enough, reported about 410
+  dating errors in 301 records already reviewed and settled, starting another fix and review round.
+- The run ended because the user set a deadline, not because a stopping rule was met.
+
+**Why it matters.** Cost and wall clock are open-ended, and each round adds new first-pass records that need their own round. A run
+that cannot say "done" cannot be scheduled across dozens of formats.
+
+**Proposed change.**
+- A fixed pipeline per output with a fixed number of passes: produce, gates, one review, one settle, gates. Records a settle creates or
+  rewrites get gates and a re-review of the changed claims only, once; what is still disputed after that is marked `incomplete` with
+  the dispute, not sent round again.
+- All mechanical gates (dates, labels, links, support, citations) run on every unit before review, not at the end, so late defect
+  classes are found early (SI-059, SI-063 to SI-066).
+- Stopping rule from the measured residual (SI-058): when the audit sample meets the bar, the step is done; otherwise fix by defect
+  class and re-audit, at most once.
+- A run budget in the plan (units or hours per step); reaching it ends the step with an honest report of what is left.
+
+Decision pending.
