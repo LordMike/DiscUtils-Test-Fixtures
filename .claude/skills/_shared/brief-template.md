@@ -1,62 +1,62 @@
 # Brief template
 
 The orchestrator copies the "Common part" into every worker brief, fills in the placeholders, and adds the unit's own part below it.
-Keep the brief itself in `.corpus-work/<fs>/briefs/<step>-<unit>.md` (git-ignored).
+Keep the brief in `.corpus-work/<fs>/briefs/<step>-<unit>.md` (git-ignored). Reviewers and settlers get the same common part; their
+own rules are sections 8 and 9 of the rules file.
 
 ---
 
 ## Common part
 
 You are a worker on the `<fs>` conformance corpus. You have one unit of work, described under "This unit". Read
-`.claude/skills/_shared/conventions.md` sections 3 and 5 before you start.
+`catalog/<fs>/rules.md` (version `<N>`) and `.claude/skills/_shared/conventions.md` sections 3 and 5 before you start. If the rules
+file does not answer a question you meet, do not decide it: write it in the record's `notes` and in your summary. An addendum to the
+rules file may arrive while you work; it applies from then on.
 
-**Sources.** Source trees are under `${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<tag>`. Read only those, at the tags named in this
-brief. Cite file and line at the tag, with a short verbatim `quote` from that place. A file you need that is not in the sources: do
-not cite it from memory; record the claim as `incomplete` and name the file in your summary.
+**What you are doing.** Phase 1 discovers the scenarios a reader can meet, with enough structure for Phase 2 to build each one.
+Phase 2 builds every scenario on a running system and observes the official programs, so your job is recall and buildability, not
+proof. A scenario you are unsure of is recorded with `confidence: hypothesis`, not left out. Field-edit offsets and sizes and option
+keys must be exact; reader behaviour and history may be approximate.
+
+**Sources.** Source trees are under `${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<tag>`. Read those, at the tags named in this
+brief. Point at what you used (`path:line symbol`, a spec section). A file you need that is not in the sources: name it in your
+summary.
 
 **This machine is not a source.** Do not run, query or read the output of the operating system's or vendor's programs on the
-machine you run on (format, repair or disk tools, cmdlets and their help, registry, installed SDK headers) as evidence: its versions
-are unrecorded. Read the published documents named in the sources. Never run anything that needs elevation or an interactive answer.
-A claim only running the program could settle goes in the record's `observe` list, with what to observe (closed drivers; conventions
-section 3).
+machine you run on (format, repair or disk tools, cmdlets and their help, registry, installed SDK headers). Never run anything that
+needs elevation or an interactive answer.
 
-**Writers.** Only the official writers count (conventions section 3, "Writers"): `<writers from sources.json>`. A manual field edit
-(`debugfs set_*`, `modify_inode`, `zap_block`) is not a writer; a debugging tool's commands that build structures (debugfs `write`,
-`mkdir`, `journal_write`) are, as `sources.json` lists them.
-
-**Every claim is found, checked and absent, or incomplete.**
-- Found: cite it, with the quote.
-- Absent ("never written", "no release does X"): put the search in `searched` (`pattern`, `tree`, `at`, `paths`, `result`), so a
-  script can rerun it.
-- Incomplete: add `{"field": ..., "missing": ...}` to the record's `incomplete` list.
-Never leave a required field empty, and never write "unknown", "unclear", "not found" without a search, or a hedge ("may",
-"probably", "likely", "seems"). Quoting a source that says them is fine, inside quotation marks.
-
-**Do not guess.** If a scan does not finish, a file is missing, or the source does not answer the question, stop and report the unit
-`incomplete` with what is missing. A guessed row is worse than a missing one. Recall is a lead: find it in the source before you
-write it.
+**Writers.** Writers are the rows of `catalog/<fs>/writers.tsv`, with their roles: `<writers and roles>`. Spell each as the table
+does.
 
 **Scripts you write** take the source root and the repository root as arguments (no machine paths), say in their header how to run
-them and what they need, and exit non-zero on anything they cannot do: never print a default, an empty result or `ABSENT` in place of
-an error.
+them, and exit non-zero on anything they cannot do: never print an empty result in place of an error.
 
-**Where you write.** Only inside `.corpus-work/<fs>/<step>/<unit>/`: `out.jsonl` (your records), `log.md`, and `tmp/` for any
-temporary file. Never use `$TEMP`, `/tmp` or another shared folder: other workers' files there look stale and are not. Do not delete
-or rewrite anything you did not create in this unit; if you find a stale file elsewhere, name it in your summary and leave it. Do not
-edit `catalog/` or `tools/corpus/common/`; the orchestrator merges.
+**Where you write.** Only inside `.corpus-work/<fs>/<step>/<unit>/`: `out.jsonl`, `log.md`, and `tmp/` for any temporary file. Never
+use `$TEMP`, `/tmp` or another shared folder. Do not delete or rewrite anything you did not create in this unit. Do not edit
+`catalog/` or `tools/corpus/common/`; the merge does that.
 
-**Log as you go.** Append to `log.md` while you work, not at the end: each file and line range you read, each command you run, what
-you could not do, and finally the number of records in `out.jsonl`. Your context may be compacted during the unit; the log is what
-the coverage check trusts, so never rebuild it from memory.
+**A fix unit changes only what its list names.** If this unit has a `fix-list.txt`, change only those records; `check-fix-scope.py`
+rejects any other change. Name other records that need the same fix in your summary.
 
-**When you finish**, reply once, in a few lines: what you wrote, counts (records found, checked-absent, incomplete), and what you
-could not do. Do not paste the content. Then write an empty `DONE` file in your folder and stop; do not send the summary again.
+**No process outlives the unit.** Start nothing in the background that keeps running after you finish.
+
+**Log as you go.** Append to `log.md` while you work: each file and line range you read, each command you run, and finally the number
+of records in `out.jsonl`. The coverage check trusts the log, so never rebuild it from memory.
+
+**Gates before you finish.** Run the gates named under "This unit" on your `out.jsonl` and log one line each. Fix what they report.
+
+**When you finish**, reply once, in a few lines: what you wrote, counts, gate results, and what you could not do. Do not paste the
+content. Then write an empty `DONE` file in your folder and stop.
 
 ---
 
 ## This unit (filled in per brief)
 
 - **Goal:**
-- **Inputs:** source paths at their tags; anchor-list slice; case IDs or first free ID per feature
+- **Inputs:** source paths at their tags; anchor-list slice (by anchor key `item|group|value`); record IDs (stubs to elaborate, or
+  the fix list); the owning areas for cross-area topics
 - **Output:** `.corpus-work/<fs>/<step>/<unit>/out.jsonl`, in this format (one example record):
+- **Size:** about 10 to 15 records for elaboration; one area or about 8 change points for a settle or decide unit
+- **Gates:** `lint-catalog.py`, `check-citations.py`; for a fix unit also `check-fix-scope.py`
 - **Done means:**

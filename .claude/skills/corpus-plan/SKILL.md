@@ -73,6 +73,8 @@ propose a number with the trade-off (what the next image would buy) and ask. Do 
       "kind": "kitchen-sink",
       "driver": "latest",
       "format": {"tool": "mkfs.ext4", "options": ["-b", "4096", "-I", "256", "-O", "..."]},
+      "device": {"sector_size": 512, "length": 268435456},
+      "files": [{"role": "image", "name": "ext4-kitchen-4k.img"}],
       "state": "clean",
       "data": "full",
       "cases": ["EXT4-EXTENTS-001", "EXT4-EXTENTS-002"],
@@ -81,6 +83,10 @@ propose a number with the trade-off (what the next image would buy) and ask. Do 
   ]
 }
 ```
+
+`device` and `files` come from the cases' `device` and `files` fields (conventions section 3): cases that need a different sector
+size or device length, or a different set of files (a parent, an extent, an external journal), go to an image that has them. An image
+of several files lists each with its role. A file's payload is opaque blocks: an image never requires a case of another format.
 
 Image names are stable and unique within `dataset/<fs>/`. Once an image has been published, a rebuilt version gets a new name.
 

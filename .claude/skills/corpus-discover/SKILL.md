@@ -1,307 +1,283 @@
 ---
 name: corpus-discover
-description: Phase 1 of the filesystem conformance corpus - research a filesystem and write its feature catalog of numbered, cited test cases. Use this when asked to find, list or enumerate the features, on-disk structures or test cases of a filesystem (ext4, Btrfs, XFS, NTFS, ...), to start a catalog for a new filesystem, to extend a catalog with missed features, or to rerun discovery against a newer driver version. Also use it when asked "what should we test for <filesystem>?".
+description: Phase 1 of the disk format conformance corpus - discover the scenarios a reader of a filesystem or disk format can meet, and write them as a catalog of numbered cases with enough structure for Phase 2 to build each one. Use this when asked to find, list or enumerate the features, on-disk structures, scenarios or test cases of a format (ext4, Btrfs, XFS, NTFS, VHDX, ...), to start a catalog for a new format, to extend a catalog with missed scenarios, or to rerun discovery against a newer driver version. Also use it when asked "what should we test for <format>?".
 ---
 
-# Discover: build the feature catalog
+# Discover: find every scenario a reader can meet
 
-Produce `catalog/<fs>/cases.jsonl`: every form the filesystem can take on disk that a reader might have to handle, each as a numbered
-case with a citation. Cases come from what the filesystem can do. Do not look at any parser's code to decide what is worth listing;
-a case exists because the filesystem has it, whether or not anything reads it today.
+Produce `catalog/<fs>/cases.jsonl`: every form the format can take on disk that a reader might meet and have to handle, each as a
+numbered case that says how to build it. The catalog is a reader test plan, not an encyclopedia. Do not look at any parser's code to
+decide what is worth listing; a case exists because the format has it.
 
-Read [../_shared/conventions.md](../_shared/conventions.md) first: it defines the layout, the IDs, the case record and, in section 0,
-the orchestrator and worker roles this skill is written for.
+**The goal: no image in the wild falls outside the case set.** When all cases are covered, we can reasonably say we will not meet an
+image with a longer file name, a casing, a directory format or any other variation we have never seen. Completeness is measured by
+`catalog/<fs>/variation.tsv` (step 5): every structure's dimensions of variation, partitioned into classes, each class with a case.
+The goal has a limit: classes come from what the specification, the reference reader and writers and known writers define or
+produce. A variant no source documents and no known writer produces is not hunted for, and no one searches the wild for sample
+images; it is indistinguishable from corruption and is recorded, if at all, as an invariant (the reader rejects or ignores it).
 
-Phase 1 (this skill and `corpus-version-survey`) ends with a document nobody has to doubt: the complete scenario list, every claim
-in it cited from a source that was actually read, none from memory, and no source skipped. Cases leave Phase 1 in status
-`hypothesis`, meaning cited and not yet produced on disk. Producing them is Phase 2 (`corpus-prove-case`), so a record here says what
-the source says and makes no forecast about whether the driver will cooperate.
+This is discovery. Phase 2 (`corpus-prove-case`) builds every case on a running system and observes the official reader and checker;
+that is where truth is established. So a wrong claim here is cheap and a missed scenario is expensive. Spend the effort on recall:
+two independent enumerations, the variation table, and source coverage as a recall aid. Spend exactness only
+where Phase 2 runs the record as written: field-edit offsets and sizes, option keys, the files an image consists of.
+
+Read [../_shared/conventions.md](../_shared/conventions.md) first: roles and the review pipeline (section 0), layout, the record
+(section 3), and the default scope (section 7).
 
 ## Workers
 
-You are the orchestrator. Every step below is either yours or a set of worker units; the step says which. You decide the pins, write
-briefs, dispatch, merge by script and report. You do not read the driver source yourself.
+You are the orchestrator. You choose the sources, write briefs, put units in `driver.py`'s queue, read its tables and exceptions,
+and report. You do not read the source yourself, and you make no rulings: a question the rules file does not answer goes to the user.
 
 | Step | Unit | Worker writes (under `.corpus-work/<fs>/`) | Model tier |
 |---|---|---|---|
+| 0. Pre-flight | (orchestrator), then the pilot: two areas through steps 3-5 | `catalog/<fs>/rules.md`, run plan in `STATE.md` | - / mid |
 | 1. Sources | (orchestrator) | `catalog/<fs>/sources.json` | - |
-| 1. Fetch | one worker: fetch every source | `tools/corpus/<fs>/fetch-sources.sh`, a local cache | mid |
-| 2. Anchors | one worker per anchor list | its extractor script (in `tools/corpus/<fs>/anchors/`), its TSV, a self-check result | mid |
-| 3. Research | one worker per feature area | `research/<area>/out.jsonl` (case records) | mid |
-| 4. Interactions | one worker per shared resource found in the anchors | `interactions/<resource>/out.jsonl` | mid |
-| 5. Map | one worker per anchor list with unmapped items | `map/<list>/out.tsv` | small |
-| 6a. Coverage triage | one worker per directory of uncited files with no anchor hits | `coverage/triage-<dir>/out.tsv` | small |
-| 6a. Coverage reading | one worker per reading group of about 10,000 lines | `coverage/<group>/out.jsonl` (new cases), skips | mid |
-| Review | after steps 3, 4, 5 and 6a: conventions section 0, "Review rounds" | `<step>/review/<batch>.jsonl` | small, mid to settle |
+| 1. Fetch | one worker: fetch every source, then `follow-includes.py` | `tools/corpus/<fs>/fetch-sources.sh`, the cache, headers to add | mid |
+| 2. Anchors | one worker per anchor list | extractor in `tools/corpus/<fs>/anchors/`, its TSV, a self-check | mid |
+| 2b. Writers table | `build-writers-table.py`, then one check worker | `catalog/<fs>/writers.tsv` | script / mid |
+| 3. Enumerate | two passes per area, sliced differently | `enumerate-<pass>/<area>/out.jsonl` (stubs) | mid |
+| 4. Elaborate | one worker per 10-15 stubs | `elaborate/<unit>/out.jsonl` | mid |
+| 5. Variation | one worker per structure or structure group | `reader/<structure>/out.jsonl`, its rows of `variation.tsv` | mid |
+| 6. Interactions | one worker per shared resource | `interactions/<resource>/out.jsonl` | mid |
+| 7. Map | one worker per anchor list with unmapped keys | `map/<list>/out.tsv` | small |
+| 8. Coverage | script triage, skim per directory, one reading worker per flagged group | `coverage/...` | script, small / mid |
+| Review | per unit of steps 3 to 8: the fixed pipeline of conventions section 0 | `<step>/review/<batch>.jsonl` | small, mid to settle |
 
-Every brief starts from [../_shared/brief-template.md](../_shared/brief-template.md), filled in with the sources, the cache path and
-the official writers from `sources.json`.
+Every brief starts from [../_shared/brief-template.md](../_shared/brief-template.md).
 
-## 1. Identify the authoritative source, choose the sources (orchestrator), then fetch them (worker)
+## 0. Pre-flight: scope, pilot, frozen rules (orchestrator)
 
-**Start with the authoritative source of the format**: the one source that decides what the format is when others disagree. For a
-format with an open driver it is the driver's own code at its tag: documentation describes, the code decides, and where they differ
-the difference is itself a finding (a case, or a question for the user). For a closed driver it is the vendor's published
-specification, with its revisions. Name it, and why, as `authority` in `sources.json` before choosing anything else. Every other
-source supports it: documentation explains it, the format tools' code or documentation says what the official writers produce, and
-release notes date it. A record that rests only on a supporting source says so in `basis`.
+1. **Scope.** The default scope is conventions section 7: naming the format implies it. Write `catalog/<fs>/rules.md` from
+   [../_shared/rules-template.md](../_shared/rules-template.md). Decide the format family (conventions section 2).
+2. **Run plan.** Record in `STATE.md` the steps, the areas and a budget per step, in units or hours; give it to `driver.py`.
+3. **Pilot.** After steps 1, 2 and 2b, run two areas through steps 3 to 5 with the review pipeline: one structural area (the
+   superblock or header) and one tool-heavy area (format options, a debugging tool's commands). Collect every scope question the format
+   raises (a wrapper format, a peer writer, a reserved field group, a migration path) and the rules the template lacks.
+4. **Ask every scope question at once.** Write each answer into `rules.md`, marked (user, date).
+5. **Freeze `rules.md` as version 1**, then dispatch the other areas. The pilot's records are migrated to version 1 by script.
 
-Write `catalog/<fs>/sources.json` (format in conventions section 1): the driver source at an exact tag, the format tools at an exact
-version, the format documentation at an exact commit or date, and for each source its official writers (conventions section 3,
-"Writers"). Every citation later points into these. On a rerun, keep the old file's content as `previous` and add the new versions,
-so the difference between the two is the work to do.
+## 1. Authority, sources and writers (orchestrator), then fetch (worker)
 
-**Work off now; do not ask which version to use.** The sources are the newest non-rc mainline release tag of the driver, the newest
-upstream release of the format tools, and the documentation at the driver's tag. Stable and distribution branches are out of scope.
-Older versions are not a choice made here: they come in through `since`, past forms (step 3) and `corpus-version-survey`, which
-reads older releases for the specific changes found. Fetch the driver with history (`--filter=blob:none`, no `--depth`), because
-`since` is found from it. Record in `sources.json` where each history starts (`history_from`); if the cut-off may be older
-than that, the release archives in between are fetched as sources too.
+**Name the authority** and its class (conventions section 1): an open driver's code at its tag, a vendor specification with its
+revisions, or a reverse-engineered description. **Name the writers and readers with their roles** (conventions section 3, "Writers"):
+reference writers including predecessor drivers of the same format, common writers whose forms a reader will meet, and the reference
+reader. Write `catalog/<fs>/sources.json` with each source at an exact version, each writer's role and its source paths, and the
+authority. On a rerun, keep the old content as `previous`.
 
-**Paths.** Each entry lists the source paths that matter: the driver's own directory, the journal or log code it uses, the headers
-that define its on-disk structures and ioctls (including `uapi` headers), shared code it calls for encryption, verity or name
-folding, the generic code it calls for directories, names, ownership, extended attributes and quota, the format documentation and
-release notes, and the format tools' structure header and format, tune and check programs. For ext4 on Linux: `fs/ext4/`,
-`fs/jbd2/`, `include/linux/jbd2.h`, `include/linux/fs.h`, `include/uapi/linux/fs.h`, `include/uapi/linux/ext4.h`,
-`include/uapi/linux/fscrypt.h`, `include/uapi/linux/fsverity.h`, `fs/crypto/`, `fs/verity/`, `fs/unicode/`, `fs/quota/`,
-`fs/xattr.c`, `fs/posix_acl.c`, `fs/readdir.c`, `fs/namei.c`, `fs/inode.c`, `kernel/user.c`, `kernel/user_namespace.c`,
-`Documentation/filesystems/ext4/`; e2fsprogs `lib/ext2fs/`, `lib/e2p/`, `lib/support/`, `misc/`, `e2fsck/`, `debugfs/`,
-`resize/`, `doc/`. Err on the side of too many: one missing header makes an anchor list silently short, and triage (step 6a) keeps
-the cost of extra files low. A file a worker needs later is added the same way (conventions section 5, "Citations name files inside
-the sources"), never cited from outside.
+**Work off now.** The newest non-rc mainline tag of the driver, the newest release of the tools, the documentation at the driver's
+tag. Older versions come in through past forms (step 4) and `corpus-version-survey`. Fetch with history (`--filter=blob:none`).
 
-**A closed driver** (NTFS and ReFS on Windows) has no source to fetch. Its sources are the published specifications and vendor
-documentation, each fetched at a recorded version and converted to text (conventions section 1, "Sources"). In Phase 1 these
-documents are the only sources: the official programs' behaviour on the session's own machine is not a source (conventions section 1,
-"Never the machine the session runs on"), and observations on a recorded OS build in a VM come in Phase 2. What the closed driver
-does beyond what its documents say is best effort: a claim only an observation could settle goes in the record's `observe` list
-(conventions section 3), not in `incomplete`, and does not block Done. The writers are the Windows driver and
-Windows' own format and repair tools, as their documentation lists them. Everything else in this skill holds; where it says "the
-source", read "the documents".
+**Paths.** The driver's own directory, its journal or log code, the headers that define its on-disk structures and ioctls (including
+`uapi`), shared code it calls (encryption, verity, name folding, xattrs, quota), the format documentation and release notes, and the
+tools' structure header and format, tune, check and debug programs. For ext4: `fs/ext4/`, `fs/jbd2/`, the ext4, jbd2, fscrypt and
+fsverity headers, `fs/crypto/`, `fs/verity/`, `fs/unicode/`, `fs/quota/`, `Documentation/filesystems/ext4/`; e2fsprogs `lib/`,
+`misc/`, `e2fsck/`, `debugfs/`, `resize/`, `contrib/android/`, `doc/`. Each writer brings its paths: a predecessor driver's code
+(`fs/ext3/`, `until: v4.3`) is fetched at a tag where it exists, and only its files that write on-disk structures need coverage.
 
-Then dispatch one worker to write `tools/corpus/<fs>/fetch-sources.sh`. The script reads `sources.json`, fetches each source into a
-cache outside the repository (`${CORPUS_SRC:-$HOME/.cache/corpus-src}/<repo>/<tag>`, where `<repo>` is the last part of the repository
-URL: `linux`, `e2fsprogs`) with `git clone --branch <tag> --filter=blob:none --sparse` followed by
-`git sparse-checkout set --no-cone <paths>` (cone mode rejects single files), writes the commit each tag resolved to back into
-`sources.json`, and fails if any listed path is missing. It also fetches an older tag on request (`fetch-sources.sh --tag v3.16`), for
-the version survey. Every later script and brief refers to the cache path, never to a session's temporary folder.
+**A closed driver** (NTFS, ReFS, VHDX on Windows) has only documents: specifications and vendor documentation at recorded revisions.
+Nothing on the session's machine is a source. What the documents do not say about the reader is `unobserved`; Phase 2 observes it.
+
+**Fetch.** One worker writes `tools/corpus/<fs>/fetch-sources.sh`: it reads `sources.json`, fetches each source into
+`${CORPUS_SRC:-$HOME/.cache/corpus-src}/<repo>/<tag>` (`git clone --branch <tag> --filter=blob:none --sparse`, then
+`git sparse-checkout set --no-cone <paths>`), writes the resolved commit back, fails if a path is missing, and fetches an older tag
+on request (`--tag v3.16`). The same worker then runs `follow-includes.py`, which follows `#include`s one level from the driver's own
+files (project headers only) and the call targets the extractors know, and lists files not yet in the paths. Add them before step 2.
 
 ## 2. Extract the anchor lists by script (workers, one per list)
 
-Research alone cannot tell you what it missed. Anchor lists can: they are enumerable from the source, so every item either maps to a
-case or is consciously set aside.
+Research alone cannot tell you what it missed. Anchor lists can. Extract by script, one TSV per list into `catalog/<fs>/anchors/`.
 
-Write small scripts in `tools/corpus/<fs>/anchors/` that extract, from the pinned source, one TSV per list into
-`catalog/<fs>/anchors/`:
+**On-disk lists are the case sources**, and every row maps to a case or is set aside with a reason (step 7):
 
-- feature flag bits (compatible, read-only compatible, incompatible), with each flag's class
-- inode or file-record flags, and file types
-- fields of every on-disk struct
-- format-time options and mount options
-- ioctls or control codes that change on-disk state
-- extended attribute namespaces, attribute types, stream types: whatever the filesystem's own extension points are
+- fields of every on-disk struct; feature flag bits with their class; inode or file-record flags and file types; enum values; the
+  format's extension points (xattr namespaces, attribute and stream types)
+- for a specification: `spec-anchors.py` extracts every MUST, SHOULD and MAY sentence and every layout-table row (field, offset,
+  size). The sentences seed invariants; the layout rows are the struct-field list and the source of field-edit offsets.
 
-Extract by script even when the list is short. Retyping from memory is how an item gets skipped without anyone noticing.
+**Recipe lists are hints, not case sources:** format-time and tune options, debugging-tool commands, mount options, ioctls,
+configuration keys and environment variables. They give `build` its vocabulary (option keys for `requires`) and may point at a meaning
+no on-disk list shows yet. They are not mapped row by row and not counted in coverage. An option with no on-disk effect is out of
+scope.
 
-Give each list to its own worker. The brief names the list, the source files it comes from, the script and TSV to write, and asks the
-worker to take the source root as an argument (no absolute paths in the script). You check each worker's result by its line count and
-its self-check, not by reading the TSV against the headers.
+Every row carries the anchor key `item|group|value` (empty parts allowed: `mkfs.ext4|-O|bigalloc`, `feature-flags|incompat|EXTENTS`)
+and a pointer (`path:line`). The map, the merges and every check join on the key.
 
-An anchor list is only useful if it is complete, because an item the extractor drops never shows up as unmapped. So every extractor:
+Every extractor narrows by text first and parses only the files that matter, with time limits; uses a real parser for struct fields
+(libclang, clang's AST dump, pycparser), not regular expressions; exits non-zero when an expected input or table is missing or a parse
+fails, so a short list cannot pass as complete; has a self-check that counts the items a second way; and takes `--at-tag` so the
+version survey can rerun it. It declares, per input file or table, the tag from which that input is required: before it, a missing
+input gives one "not present at <tag>" row instead of a failure. Struct offsets and sizes must be exact: field edits use them.
 
-- **narrows first, parses second.** A plain text pass (grep for the list's symbol pattern: a flag prefix, `_csum`, `struct ext4_`)
-  picks the few files to parse; only those go through the C parser, one file at a time, with a time limit per file and in total
-  (named in the brief). Headers that define the structs are parsed on their own. A whole-tree parse with full includes does not
-  finish in a worker's time.
-- uses a real C parser for struct fields (clang's AST dump or libclang, or pycparser on preprocessed headers), not regular
-  expressions, which trip on unions, typedefs, arrays, several declarators on one line and `#ifdef` blocks
-- records per row how it was found (`parsed`, or `text-only` where the parser was not needed), so the self-check can count both
-- exits non-zero when any expected input file, struct, enum or table is not found, or a parse fails or times out, so a short list
-  cannot pass as a complete one; the worker shows this by running it once against a wrong source root and recording the exit code.
-  It never writes `ABSENT` or an empty list in place of an error: "absent" is a claim, and only a successful parse that did not
-  find the item may make it.
-- has a self-check that counts the same items a second, independent way (for structs: `pahole` on a BTF-enabled build, or the field
-  tables in the format documentation; for flags: a plain count of the `#define` lines with the flag prefix) and fails on a mismatch
-- takes the tag as an argument (`--at-tag`) and works at older releases too, because the version survey reruns it there. Where the
-  source structure changed between releases (mount options in a `tokens[]` table before the kernel's `fs_parser`), the extractor
-  handles both forms, or fails at the older tag; it does not report the items as absent.
+## 2b. Build the writers table (script, then one check worker)
 
-A worker whose extractor cannot finish reports the list `incomplete` with what is missing, and writes no rows it did not extract
-(conventions section 5).
+`build-writers-table.py` builds `catalog/<fs>/writers.tsv`: one row per writer and option or path, its role, its coarse era (first
+release or format version that has it) and a pointer. One worker checks the table against the sources and fixes rows it can point
+to. Records spell writers as the table does; `lint-catalog.py` checks it.
 
-For a closed driver the anchor lists come from the same kind of enumerable material, extracted by script: the specification's tables
-(attribute types, flags, structure layouts) from the document's text, and the vendor tools' documented lists (the published
-command references for `fsutil` and `format` options, `chkdsk` messages), never the tools' output on the session's machine. The
-self-check counts the items a second way, for example the table rows against the document's own index, or two documents that list
-the same thing.
+## 3. Enumerate stubs, twice (workers)
 
-## 3. Research cases, one feature area at a time (workers, one per area)
+Finding scenarios and filling records are separate steps, so that recall can be measured.
 
-For each area (file data layout, directories, names, links, attributes, timestamps, journal or log, allocation, quotas, encryption,
-compression, snapshots, ...), read the documentation and the driver source and write cases.
+**A stub** is the case ID, the one-line scenario, its anchor keys and one pointer. Nothing else.
 
-**Number cases, not features.** "Extents" is a feature. The cases are its distinct on-disk forms: stored in the inode, tree depth 1,
-depth 2 or more, an unwritten extent, an extent past block 2^32. Ask of each feature: in how many different ways can this look on
-disk, and where are the thresholds at which the driver switches from one to the next? Each form and each side of each threshold is
-a case.
+**Two passes, sliced differently.** Pass A takes each area by on-disk anchor list (its structs, fields, flags, enums); pass B by source file (the
+files the area's code and documents live in). Neither sees the other's output. A script unions them by anchor key and pointer;
+`find-dups.py` proposes matches the key does not settle, and one Sonnet unit per area decides them. The stubs only one pass found
+measure recall: report their count per area.
 
-Feature areas are independent: dispatch one worker per area, in parallel. The brief for an area gives the source paths that matter for
-it, its slice of the anchor lists, the first free case number for each feature in it, and its output folder
-`.corpus-work/<fs>/research/<area>/`. Allocating number ranges in the brief keeps two workers from taking the same ID. Every source
-file goes to some area's brief, so that together the briefs cover all of `sources.json`; each worker lists the files it read in its
-`log.md`.
+**Number cases, not features, and not options.** "Extents" is a feature. Its cases are its distinct on-disk forms: in the inode,
+tree depth 1, depth 2 or more, an unwritten extent, an extent past block 2^32. Ask of each feature: in how many ways can this look on
+disk, and where are the thresholds at which the reader's interpretation changes? Each such form and each side of each threshold is a
+stub. Cases come from on-disk meaning (conventions section 3, "Where cases come from"): one per value class a reader interprets
+differently (layout, size, which fields are valid, which algorithm applies); plain data (counts, timestamps, UUIDs, labels) gets one
+representative case, its edges coming from step 5; an enum gets a case per value only where the reader branches on it, otherwise a
+representative and an unknown-value invariant. A tool or mount option is never a stub of its own: it is a recipe for a case, and an
+option that reaches a meaning already listed adds a recipe to that case.
 
-**Topics between areas.** Some topics touch several areas (a hash's signedness: directories and xattrs; revision 0: superblock and
-inodes; inline data with encryption). Before dispatching, list these topics in every research brief with the one area that owns each. A
-worker that meets a topic owned elsewhere does not write a case for it. When a case needs to point at a case in another area
-(`interacts_with`, `requires`), it writes a placeholder `ref:<area>:<short topic>`, never a guessed ID.
+**A case names an on-disk form.** An operation (resize, compact, convert) or invisible writer behaviour goes to
+`writer-recipes.jsonl`; the forms it leaves on disk are stubs.
 
-When the workers are done, merge their files into `cases.jsonl` with a script. It checks for duplicate IDs, invalid records and
-missing citations, resolves each `ref:` placeholder against the owning area's cases and fails on any it cannot resolve, and reports
-pairs of cases from different areas with near-identical titles or the same anchor items. Those pairs go to a worker to settle; the
-script deletes nothing. Do not merge by reading the files into your own context.
+**Areas and IDs.** Areas (data layout, directories, names, links, attributes, timestamps, journal or log, allocation, quotas,
+encryption, compression, snapshots, ...) are independent units. Each brief gives the area's paths, its anchor slice, the first free
+case number per feature, and its output folder. Together the briefs cover all of `sources.json`. IDs are fixed at the union.
 
-Also cover what the anchor lists do not catch:
+**References between areas.** A worker that meets a topic another area owns does not write a stub for it. Where a record points at a
+case in another area (`interacts_with`, `requires`), it writes `ref:<area>/<short description>`, never a guessed ID. Each placeholder
+becomes a gated item in `driver.py` for the owning area, which resolves it to an ID or adds the stub. The merge refuses to finish
+while any is open.
 
-- **Names:** maximum length, bytes that are not valid in the usual encoding, names differing only in case, reserved or special names,
-  alternate name forms.
-- **Timestamps:** below and above each representable limit, sub-second precision.
-- **Numeric limits:** largest IDs, link counts, sizes, depths.
-- **Sparse layout:** hole at the start, in the middle, at the end; a file that is entirely a hole.
-- **States:** unclean journal, orphans, error flags, interrupted operations.
+## 4. Elaborate the stubs (workers, 10 to 15 records each)
 
-For each case fill in the record. `trigger` and `proof` may be a sentence at this stage; they become scripts in `corpus-prove-case`.
-Mark `basis` honestly: `specified` only if the format documentation says it; otherwise `observed`.
+Each unit fills the record fields of conventions section 3 for 10 to 15 fixed-ID stubs of one area. It adds no IDs: a scenario it
+finds without a stub goes in its summary as a lead and becomes a stub by the same route as a cross-area reference.
 
-Every claim in a record is found (cited, with a quote), checked and absent (with the search in `searched`), or incomplete (in the
-record's `incomplete` list) (conventions section 5). When a worker meets a question it cannot settle from the source, it records it
-as incomplete and says so in its summary; you dispatch a follow-up unit for it (read further in the source, its history or the
-documentation). Write this into the research brief, with two examples of the difference: "Probably becomes an htree directory" is a
-guess; "Becomes an htree directory when the entries no longer fit one block (`ext4_add_entry`, namei.c)" is a statement. Name
-identifiers in backticks (`EXT4_FT_UNKNOWN`) so they are not read as hedges, and say "optional" for a check a reader is allowed but
-not required to make.
+What matters most:
 
-**Which forms become cases.** A form an official writer produces is a case. A form no official writer produces goes by what the
-official driver does with it (conventions section 3, "Where a form goes"): it reads it as valid, so the case has status
-`reader-only`; or it refuses or repairs it, so it is an invariant, written as a lead for `corpus-invariants`. Out-of-tree writers
-(other operating systems' drivers, forks) and manual field edits do not make a form a case.
+- **`build`.** How Phase 2 makes it: the writer and options and the era, or the field edit with exact offsets from the anchors. A
+  form no writer produces is still a case (`reader-only`, built by a field edit) or an invariant: conventions section 3, "Where a
+  form goes".
+- **`requires` / `excludes`** with option keys from the anchors; `variants` for volume-wide settings; `files`, `device`,
+  `reader_parameters` and `lookup` where they apply.
+- **`expected`**: what the sources say the reference reader and checker do, or `unobserved`.
+- **Past forms.** When code or documents say "in the past we did X" (a compatibility branch, a legacy flag, a fallback for old
+  volumes), record the past form and the current form, linked by `supersedes` / `superseded_by`, the past one with an older era.
+- **Version-dependent items** (a changed default, a removed option, a migration) go as a line to `ledger-candidates.jsonl` for the
+  version survey.
+- **`confidence`** honestly: `sourced` or `hypothesis`. A scenario without a source is still recorded.
 
-Some things in the record are easy to leave for later, and must not be:
+Also look for what anchor lists do not catch: names (maximum length, invalid bytes, names differing only in case, reserved names,
+alternate name forms with `lookup` vectors); timestamps at and beyond each limit, sub-second precision; numeric limits (largest IDs,
+link counts, sizes, depths); sparse layout (holes at start, middle, end, all hole); states (unclean journal, orphans, error flags,
+interrupted operations).
 
-- **Variants.** When a case is about a volume-wide setting and a reader has to handle each of its values (a hash's signedness, a
-  checksum type, a block size), list the values in `variants`. That is what makes Phase 2 build one image per value; a remark in the
-  worker's summary does not.
-- **Since and written_by, on every case.** `since` is the first release of an official writer that produces the form; the release
-  that only defines or reads it goes in `notes`. So a feature the kernel defined in v3.6 but no tool wrote before e2fsprogs v1.43 has
-  `since: "e2fsprogs v1.43"`. `written_by` lists the ranges in which an official writer produces it, each with the writer; the first
-  range's `from` equals `since`. With source history, the worker finds both by script: the first commit that makes the writer produce
-  the form (`git log -S'<SYMBOL>' --reverse`, which follows content across renamed files) and the first release containing that
-  commit (`git describe --contains`). A symbol already in the first commit of the history falls under conventions section 1,
-  "History has a start". A claim the worker remembers but cannot find is recorded as incomplete and goes to
-  `ledger-candidates.jsonl` as `unverified` until a follow-up worker settles it. Put this rule in the research brief.
-- **Past forms.** When today's code says "in the past we did X" (a compatibility branch, a legacy flag, a fallback for old
-  volumes, a comment about older kernels or tools), the worker records two cases: the past form X and the current form, linked by
-  `supersedes` / `superseded_by`. Both get tested. Where the past form's last writer is not yet established, its last
-  `written_by` range is recorded as incomplete; `corpus-version-survey` completes it.
-- **Everything version-dependent.** Whenever the source shows that something depends on version (a flag with an introducing
-  release, a compatibility path that reads an older form, a migration, a deprecated or removed option, a changed default), the
-  worker appends a line to `ledger-candidates.jsonl`: the case ID if there is one, what differs, the evidence, and `verified` or
-  `unverified`. The version survey starts from this file, so nothing seen here has to be found twice.
+## 5. Partition each structure's variation (workers, one per structure)
 
-## 4. Handle overlap without multiplying cases (research workers, then one worker per shared resource)
+This step is the completeness criterion. Transcribing the sources misses the forms where readers fail, so after elaboration one unit
+per structure (or small group) asks: what can vary in this structure across the images a reader will meet? It lists the dimensions of
+variation, partitions each into classes, and gives each class a case or an invariant, writing its rows of `catalog/<fs>/variation.tsv`
+(`structure`, `dimension`, `class`, `ids`; a class with no case yet gets a new stub). Dimensions to check for every structure:
 
-A feature that applies to several kinds of object (an extended attribute on a file, a directory, a symlink) is still one set of cases.
-Record the kinds in `applies_to`. The plan places it on each kind once; that is not Discover's concern.
+- **lengths and counts:** 0, 1, typical, the format's maximum, and where a value spills into another block or a different
+  representation (a name too long for the inline slot, a directory that outgrows one block, an attribute that leaves the inode);
+- **character set, encoding, casing and normalisation:** invalid bytes, names differing only in case or in normalisation form, code
+  pages, with `lookup` vectors where matching is the point;
+- **alternative representations of the same data:** linear, hashed and inline directories; direct, indirect and extent mapping;
+  resident and non-resident attributes;
+- **nesting and depth:** tree depth 1, 2 and the maximum; chains of parents (a middle file missing or partial, a child larger than its
+  parent, mixed block sizes, a cycle);
+- **ordering:** sorted and unsorted entries, out-of-order log records, entries split across a ring end;
+- **holes, sparse and unwritten regions:** at the start, middle and end, all hole, unwritten extents;
+- **field values:** for each value class a reader interprets differently, a case; for plain data, the edges (minimum, maximum,
+  out-of-range, non-zero reserved slack); for an enum, the values the reader branches on and an unknown value;
+- **versions and feature combinations that change the layout:** each layout-changing feature on and off, each pair that shares a
+  field or space;
+- **redundant copies, damaged and interrupted states:** two copies that disagree, one bad copy, a checksum that fails on one copy, a
+  dirty log on a read-only open or in a parent of a chain, an interrupted operation;
+- **device and reader parameters:** sector size (512, 4096, 2048), a device grown after creation, a truncated file, a view
+  preference the result depends on.
 
-Create a separate interaction case only when combining two features changes the on-disk form or the logic needed to read it. The test
-is whether they share a resource: a field, a fixed-size area, a pointer. Two mechanical places to look:
+Classes come from what the sources define or produce (the limit above): a class the specification or the reference reader defines
+is in, even when no writer produces it; a variant nothing documents and no known writer produces is treated as corruption, an
+invariant at most. Each class becomes a case or an invariant lead by "Where a form goes", built by a field edit when no writer
+produces it. Retire a form
+only when no reader could meet it. The new stubs are elaborated as in step 4. Review of this step asks the completeness question
+directly: could a real image fall outside every class listed here?
 
-- struct fields that more than one feature reads or writes (the anchor lists show these)
-- places where one feature's driver code branches on file type or on another feature's flag
+## 6. Interactions (one worker per shared resource)
 
-Record such a case with `interacts_with` naming both parents.
+A feature that applies to several kinds of object is one set of cases with `applies_to`. A separate interaction case exists only when
+combining two features changes the on-disk form or the logic to read it: they share a field, a fixed-size area or a pointer. From the
+struct-field anchors, find the fields more than one area touches, and give each such shared resource to one worker.
 
-Research workers record the interactions they meet within their own area. Interactions between areas need a separate pass: from the
-struct-field anchor list, find the fields more than one area touches, and dispatch one worker per such shared resource to write its
-interaction cases.
+## 7. Map every anchor key (workers per list)
 
-## 5. Map every anchor item (workers per list, orchestrator runs the check)
+`catalog/<fs>/anchor-map.tsv` maps each key of the on-disk anchor lists (structs, fields, flags, enums, spec layout rows) to case IDs,
+or to `not-relevant` with a reason. Many keys share a case: a field of plain data maps to its representative case, an enum value the
+reader does not branch on to the representative. `unmapped-anchors.py` reports the keys left. For each list with unmapped keys, one
+worker maps each key or writes the missing stub. Repeat until the report is empty. Recipe lists (options, ioctls, configuration) are
+not mapped.
 
-`catalog/<fs>/anchor-map.tsv` has one row per anchor item, giving the case IDs it maps to, or `not-relevant` with a reason ("flag
-defined but never implemented", "in-memory only"). Research workers fill most of it as they write cases. Then run a script that reports
-unmapped items. For each anchor list with unmapped items, dispatch one worker with those items and the cases already written; it maps
-each item or writes the missing case. Repeat until the report is empty. The catalog is not complete while it is not.
+## 8. Source coverage: a recall aid
 
-## 6a. Source coverage: triage, then read what matters (script, small workers, then reading workers)
+Source coverage is not the measure of completeness (step 5 is); it finds structures and meanings the other steps missed. Every file
+under the `paths` is triaged once, and nothing is skipped by a rule fixed in advance:
 
-Every file under the pinned `paths` must be read or set aside with a reason (conventions section 5). Most files outside the
-driver's core cannot change the catalog, so sort them before anyone reads them in full:
+1. `coverage.py` lists every file under `paths`, marked read (a worker's log says so) or pointed to.
+2. `triage-uncovered.py` greps each uncovered file for the names of structures, fields, flags and enum values from the on-disk
+   anchors, and for block I/O calls. Flagged files go to reading.
+3. A small-tier worker per directory skims the unflagged files by name and first lines, and sets aside those that cannot affect the
+   on-disk format (build glue, translations, man pages, test harness code, in-memory-only code). A checker's test suite (e2fsprogs
+   `tests/`) is set aside with the reason "read by corpus-invariants". Anything unsure goes to reading. Set-aside rows go to
+   `sources-skipped.tsv`.
+4. A mid-tier worker per reading group of about 10,000 lines reads the flagged files and adds stubs, elaborated as in step 4, and
+   adds any structure or dimension it finds to step 5.
 
-1. **List by script.** Every file under `paths`, marked `cited` if a case cites it. Citations that name a directory, or a file
-   outside `paths`, are reported: fix the citation, or add the path.
-2. **Pre-sort by script.** For each uncited file, count its uses of anchor symbols (any struct, flag, constant or ioctl in the
-   anchor lists) and of block I/O calls. Files with hits go to reading. Files with none go to step 3.
-3. **Triage (small tier, one worker per directory).** The worker looks at the files with no hits, by name and a quick skim, and sets
-   aside those that cannot affect the on-disk format: build glue, translations, man pages, test harness code and test expectations,
-   in-memory-only code. The checker's test suite (e2fsprogs `tests/`) is set aside here as a whole with the reason "read by
-   corpus-invariants": its damaged images are failure cases. A test that describes a form the driver writes is picked up there and
-   passed back as a feature-case lead. A whole directory may be set aside with one reason. Anything it is not sure about goes to reading. It writes
-   `.corpus-work/<fs>/coverage/triage-<dir>/out.tsv`; a script appends the set-aside rows to `sources-skipped.tsv`.
-4. **Read (mid tier).** The remaining files go to reading groups of about 10,000 lines each, one worker per group. Each worker reads
-   its files in full and either adds cases (with the same rules as step 3) or sets a file aside with a specific reason.
+## Review
 
-## 6. Review every record (conventions section 0, "Review rounds")
-
-After each of steps 3, 4, 5 and 6a, run a review round on the records that step wrote: the mechanical checks
-(`check-citations.py`, the `since` recheck), then fresh Haiku reviewers who get only the records and the cited source text, then a
-Sonnet settler for each disagreement, then fix or redo by the 1% rule. This catches the case that sounds right but misreads the code,
-which the round-2 checks of the first ext4 run found in every area.
-
-A citation that does not support the specific claim counts as a disagreement, not as "unconfirmed". This is where version claims are
-settled: the settler finds a citation that names the version, or records the claim as incomplete and moves it to
-`ledger-candidates.jsonl` as `unverified`. None of this is left for a later phase.
+Every unit of steps 3 to 8 goes through the fixed pipeline of conventions section 0, "Review rounds": produce, gates, one review that
+asks what scenario is missing and whether each record can be built, one settle, gates, one re-review of the changed records, then
+anything still disputed is noted, marked `hypothesis` and put to the user. Later changes are fix units with lists checked by
+`check-fix-scope.py`; no area is redone. Settle each area as soon as its reviews are back.
 
 ## Done means
 
-Phase 1 is finished when all of these hold, each checked by script:
+The completeness criterion comes first: every structure has its rows in `variation.tsv`, every class there names a case or
+invariant, and the review of each structure answered "no" to "could a real image fall outside every class listed here?" (or its
+yes became a case). The rest is checked by script:
 
-- `python tools/corpus/common/lint-catalog.py catalog/<fs>/cases.jsonl --done` reports nothing: no hedged wording or soft verdicts,
-  no "unknown" values, no case without a citation and quote, without `since` or without `written_by`, no negative claim without
-  `searched`, no `incomplete` entry left
-- `python tools/corpus/common/check-citations.py catalog/<fs>/cases.jsonl catalog/<fs>/sources.json` reports nothing
-- every file under the `paths` in `sources.json` was read by a worker (its log says so) or is in `sources-skipped.tsv` with a reason,
-  and every citation names a file inside `paths` (step 6a)
-- the unmapped-anchor report is empty
-- every review round is finished: every disagreement settled in the record, every unit above 1% redone and reconciled
-- every case whose subject is a volume-wide setting with several values has `variants`
-- `catalog/<fs>/` holds only the files listed in conventions section 1
-- the kept scripts (fetch, extractors, checks) run from a fresh shell with only `CORPUS_SRC` set and the setup in
-  `tools/corpus/README.md`, and contain no machine paths
-- nothing that a later phase needs exists only in a reply: worker summaries and your own notes to the user have been turned into
-  fields, `notes`, `ledger-candidates.jsonl` or `report.md`
+- `lint-catalog.py catalog/<fs>/cases.jsonl --done` reports nothing: schema and vocabulary, every link resolves and is mirrored, no
+  duplicate ID, writer names from `writers.tsv`, every live case has a `build` and an `expected.reader`
+- `check-citations.py` finds every pointer in `cases.jsonl` and every anchor TSV
+- no record in `cases.jsonl` or `invariants.jsonl` has an `open` entry (`lint-catalog.py --done` counts them)
+- `find-dups.py` reports no undecided pair
+- `lint-catalog.py` finds every ID in `variation.tsv` in `cases.jsonl` or `invariants.jsonl`, and every structure of the struct-field
+  anchors in `variation.tsv`
+- `coverage.py` reports every file under `paths` triaged: read, or in `sources-skipped.tsv` with a reason (a recall aid)
+- `unmapped-anchors.py` reports nothing
+- `driver.py` reports no open unit and no open gated item, and every fix unit passed `check-fix-scope.py`
+- every unit went through the review pipeline once; every disputed record is noted and its question put to the user
+- `rules.md` is frozen and every record was written under its current version
+- `catalog/<fs>/` holds only the files listed in conventions section 1; kept scripts run from a fresh shell with only `CORPUS_SRC` set
+- nothing a later phase needs exists only in a reply
 
-If the report you are about to write contains "pass to phase 2" or "the next phase will check", that item belongs in the catalog
-instead.
+A step that reached its budget first is not done: the report says so, with what is left.
 
 ## Rerunning
 
-On a newer driver version, or to pick up what was missed:
-
-1. Update `sources.json`; run `fetch-sources.sh` and the existing anchor scripts, and diff the lists against `anchor-map.tsv`.
-2. Dispatch workers (briefs from the template) only for anchor items now unmapped, and one worker per changed area of the driver's
-   own source directory since the previous release.
-3. Append new cases with new IDs. Never rewrite or renumber existing ones; retire them if they are wrong.
+1. Update `sources.json`; run `fetch-sources.sh`, `follow-includes.py` and the anchor scripts, and diff the lists against
+   `anchor-map.tsv` by key. Rebuild `writers.tsv` and check the changed rows.
+2. Enumerate stubs for the unmapped keys and for the areas whose source changed; elaborate and review them as above.
+3. Append new cases with new IDs. Never renumber; retire what is wrong.
 
 ## Report
 
-Write `catalog/<fs>/report.md`, short, with only what the structured files do not hold:
+`catalog/<fs>/report.md`, short:
 
-- **Summary:** cases by status, anchor items mapped and not-relevant, and the counts from every review round (claims checked,
-  agreed, corrected, redone).
-- **Rules and decisions applied** during the run, each with its reason: anything the skills left open that the run had to settle,
-  documentation and code that disagree and which was followed, records folded, split or retired as a group.
-- **Notes for Phase 2:** build hosts, configure flags, kernel configuration, images to keep before a migrating mount.
+- **Summary:** cases by status and confidence, structures and classes in `variation.tsv`, anchor keys mapped and not-relevant, stubs
+  only one enumeration pass found (recall), scenarios the variation step, coverage and the reviews added, records left disputed.
+- **Decisions applied:** the `rules.md` version and its changes.
+- **Budget:** per step, budget and use; any step that hit it, and what is left.
+- **Notes for Phase 2:** build environments and older writers needed, images to keep before a migrating mount, the writer recipes.
 
-No lists that repeat the structured files. Questions for the user go to the user in your message, not into the repository: anchor
-items set aside as not-relevant, cases retired, and any decision only a person makes. Their answers land in the records or in the
-report's decisions.
+Questions for the user go to the user as soon as they arise, not into the repository.

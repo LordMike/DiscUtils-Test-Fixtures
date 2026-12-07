@@ -3,7 +3,7 @@
 Issues found while running the `corpus-*` skills for real, and the change each one suggests. One entry per issue; newest last.
 Entries are observations from watching sessions. The status column says whether a change has reached the skills.
 
-Status values: `open` (not applied), `decided` (user decision recorded, not yet applied), `deferred` (decided to wait), `partly applied`, `applied` (skill changed, commit noted), `rejected` (with reason).
+Status values: `open` (not applied), `decided` (user decision recorded, not yet applied), `deferred` (decided to wait), `superseded` (a later decision replaced it), `partly applied`, `applied` (skill changed, commit noted), `rejected` (with reason).
 
 | ID | Skill | Issue | Status |
 |---|---|---|---|
@@ -49,7 +49,7 @@ Status values: `open` (not applied), `decided` (user decision recorded, not yet 
 | SI-040 | corpus-discover (step 1), conventions section 3 | The predecessor driver is a writer but not in the source paths | decided |
 | SI-041 | corpus-discover (step 1) | The source path list is found one missing header at a time | decided |
 | SI-042 | corpus-discover (step 2), corpus-version-survey (step 4) | Extractors that fail loudly at old tags have no way to say "did not exist then" | decided |
-| SI-043 | corpus-discover (step 2), check-citations | Anchor-list line numbers are not checked | decided |
+| SI-043 | corpus-discover (step 2), check-citations | Anchor-list line numbers are not checked | superseded (SI-083) |
 | SI-044 | corpus-discover (step 3, merge) | No scheme for references between research areas | decided |
 | SI-045 | corpus-discover (step 5), scripts | The anchor-map key is too coarse | decided |
 | SI-046 | brief template, conventions section 0 | A worker deleted a file it did not create | applied (7f14343) |
@@ -65,15 +65,15 @@ Status values: `open` (not applied), `decided` (user decision recorded, not yet 
 | SI-056 | conventions section 0, corpus-pipeline, brief template, review packets | The 1% review rule cannot be met, and redos do not converge | decided |
 | SI-057 | tools/corpus/common/check-citations.py, ext4 since_recheck.py, conventions section 1 (kept scripts) | The checks start one git process per citation | partly applied (f4a3946) |
 | SI-058 | conventions section 0 ("Review rounds"), corpus-pipeline | The catalog's correctness is never measured | decided |
-| SI-059 | conventions section 3, corpus-discover (new step 2b), lint; tooling | Models write fields a script can derive | decided |
+| SI-059 | conventions section 3, corpus-discover (new step 2b), lint; tooling | Models write fields a script can derive | superseded (SI-083) |
 | SI-060 | corpus-pipeline, corpus-discover (new step 0), new _shared/rules-template.md | Scope rules are decided mid-run | decided |
 | SI-061 | corpus-discover (steps 3-5), corpus-invariants (step 2) | Enumeration and elaboration are one step | decided |
 | SI-062 | conventions section 3 ("Where a form goes", retirement), corpus-discover, corpus-invariants | The catalog transcribes the sources but does not ask what a reader gets wrong | decided |
-| SI-063 | tools/corpus/common/check-citations.py | check-citations passes things it should not | decided |
-| SI-064 | tools/corpus/common/lint-catalog.py | lint-catalog has vacuous and missing checks | decided |
-| SI-065 | new tools/corpus/common/check-support.py, conventions section 3; SI-056 direction 3 | Nothing checks that the quote supports the claim | decided |
+| SI-063 | tools/corpus/common/check-citations.py | check-citations passes things it should not | superseded (SI-083) |
+| SI-064 | tools/corpus/common/lint-catalog.py | lint-catalog has vacuous and missing checks | superseded (SI-083) |
+| SI-065 | new tools/corpus/common/check-support.py, conventions section 3; SI-056 direction 3 | Nothing checks that the quote supports the claim | superseded (SI-083) |
 | SI-066 | tools/corpus/common/, conventions section 1 | The ext4 orchestrator's gates are not shared tools | decided |
-| SI-067 | corpus-discover (step 2), corpus-invariants, corpus-version-survey | Spec-only formats have no mechanical anchors or dating | decided |
+| SI-067 | corpus-discover (step 2), corpus-invariants, corpus-version-survey | Spec-only formats have no mechanical anchors or dating | superseded (SI-083) |
 | SI-068 | conventions section 0, corpus-pipeline | The orchestrator runs the queue in its own context | decided |
 | SI-069 | conventions section 0, _shared/brief-template.md | Unit size and machine load are not managed | decided |
 | SI-070 | conventions section 4 (trigger, proof, subject/control), corpus-describe sections 2-5, case applies_to | Phases 2-4 assume a mountable file tree | deferred |
@@ -89,6 +89,9 @@ Status values: `open` (not applied), `decided` (user decision recorded, not yet 
 | SI-080 | conventions section 2 (IDs per <FS>), corpus-prove-case, review rounds | No rule for format families and shared sub-catalogs | decided |
 | SI-081 | corpus-discover (step 1 sources, coverage step), corpus-version-survey (step 5 brief) | The coverage and ledger steps spend work a rule could save | decided |
 | SI-082 | conventions section 0 ("Review rounds"), corpus-pipeline, all Phase 1 skills ("Done means") | Review, settle and fix loop on every new output, so the run has no end | decided |
+| SI-083 | DESIGN, corpus-pipeline (main skill), all Phase 1 skills, conventions, common tools | Phase 1 tries to prove every claim instead of discovering cases | decided |
+| SI-084 | conventions (anchor lists, where a form goes), corpus-discover (anchors, mapping, coverage), unmapped-anchors | Tool options are treated as a source of cases instead of build recipes | decided |
+| SI-085 | corpus-pipeline (main skill), conventions, corpus-discover (reader-driven step, Done means), review | No completeness criterion for the case set | decided |
 
 ---
 
@@ -1729,3 +1732,85 @@ that cannot say "done" cannot be scheduled across dozens of formats.
 - A run budget in the plan (units or hours per step); reaching it ends the step with an honest report of what is left.
 
 **Decision (user, 7-8 December 2026):** as proposed: fixed passes, one re-review of changed claims then `incomplete` to the user, gates before review, a budget per step. User: "we definitely need limits. Hopefully we can improve the skills so much that we don't hit them."
+
+## SI-083: Phase 1 tries to prove every claim instead of discovering cases
+
+**Skill:** DESIGN, corpus-pipeline (main skill), corpus-discover, corpus-invariants, corpus-version-survey, conventions, common tools;
+supersedes parts of SI-043, SI-059, SI-063, SI-064, SI-065, SI-067
+**Source:** user, after the SI decisions round, 8 December 2026
+
+**Observed.** Attempt 2 cost 2.4x attempt 1, mostly on rigor: a verified quote for every claim, release dating for every claim, and
+review, settle and fix rounds on whether a cited line says exactly X. Cases rose only about 20% (847 to 1,039), and the Fable reviews
+found the remaining problems are mainly missing scenarios (ext4 15-25 cases, VHDX 40-50), not wrong ones. The tools decided in this
+round (strict citations, support gate, derived dates, revision dating) would add more of the same. The user: the project's scope
+ballooned because it was unclear whether Phase 1 describes the formats in their entirety, with machine-checkable claims, or
+something softer and more prose-like.
+
+**Why it matters.** Every Phase 2 result is backed by an observation on a running system (SI-073 decision). So a wrong Phase 1 claim
+is cheap (Phase 2 builds, observes and corrects it) while a missing scenario is expensive (nothing downstream finds it).
+
+**Decision (user, 8 December 2026):** "Let's refocus so we're more on the discovery side of the formats in phase 1, and recall that
+phase 2 is the construction part." A main skill holds the phases as designed and states that Phase 2 is the building part.
+- Phase 1 is discovery: recall of scenarios (what a reader can meet), with enough structure for Phase 2 to build each one.
+- Structured where a script or Phase 2 consumes it (ID, area, one-line scenario, build recipe: writer and options or field edit with
+  offsets, requires/excludes, device, files with roles, expected reader result in the fixed vocabulary, confidence); prose elsewhere
+  (rationale, history, notes). Citations are pointers (file and line or section), not verified quotes.
+- Rigor in proportion to whether Phase 2 can catch the error: byte layouts used for field edits stay exact; reader and checker
+  behaviour can be soft (Phase 2 observes it); `since` is coarse ("needs an old writer" and which), not an exact release per claim.
+- Review asks "what scenario is missing, and can this be built", not "is this claim exactly supported".
+- Effect on this round's decisions: SI-043, SI-059 (derived fields beyond a coarse writer era), SI-063, SI-064 (beyond a light schema
+  lint and the link/duplicate checks), SI-065 and SI-067 (revision dating) are superseded and not applied. SI-067's spec anchor
+  extraction stays as a recall aid. Recall, scope, limits, driver and record-shape decisions stand.
+
+## SI-084: Tool options are treated as a source of cases instead of build recipes
+
+**Skill:** conventions (anchor lists, "Where a form goes"), corpus-discover (anchor lists, mapping, coverage), `unmapped-anchors.py`
+**Run:** ext4 Phase 1 attempt 2; user, 8 December 2026
+
+**Observed.** ext4's anchor lists hold 612 tool-option rows (mke2fs 179; tune2fs 124, debugfs 99, e2fsck.conf 58, e2fsck 43,
+environment variables 32, fuse2fs 25, resize2fs 17 and others), 233 mount options and 157 ioctls, and the rule was that every anchor
+row maps to a case or is dispositioned. All 2,479 anchor-map rows were mapped; the tool-option rows alone point at about 586
+distinct cases, and 157 cases exist only because of a tool, mount or ioctl row (debugfs 89, tune2fs 50). `item|group|value` keys on
+option lists produced the 1,273 then 2,150 near-duplicate pairs (SI-045), and Fable counted 70-90 writer-policy cases. The user:
+"Surely there aren't 600 named fields in ext4 we need to test because some tool is capable of setting it. We test the fields because
+we know that specific values hold specific meanings - we don't need to test exhaustively if we can parse e.g. each value in an enum."
+
+**Decision (user, 8 December 2026):** cases come from on-disk meaning, not from what a tool can set.
+- Case sources are the structures, fields, flags and enum values a reader parses. Tool options, configuration keys, environment
+  variables, mount options and ioctls are build recipes and recall hints: they fill a case's build recipe ("produced by mke2fs -O
+  metadata_csum") and may point at a meaning not yet listed, but they do not need a case each and are not counted in coverage.
+- A field gets one case per value class that changes how a reader interprets the structure (layout, size, which other fields are
+  valid, which algorithm applies). Values that are plain data (counts, timestamps, UUIDs, labels) are parsed by the same code: one
+  representative case, plus the reader-driven edges (minimum, maximum, unknown or reserved value) from SI-062.
+- An enum gets one case per value only where the reader must branch on the value; otherwise a representative value and an invariant
+  for unknown values.
+- Options with no on-disk effect (runtime mount options, checker configuration, environment variables that only change tool
+  behaviour) are out of scope; options that only reach a meaning another option already reaches add a second recipe to the existing
+  case, not a case.
+
+## SI-085: No completeness criterion for the case set
+
+**Skill:** corpus-pipeline (main skill), conventions, corpus-discover (reader-driven step, "Done means"), review packets
+**Source:** user, 8 December 2026
+
+**Observed.** Phase 1's "Done means" checks that listed anchors are mapped and records are well formed. Nothing states what the case
+set as a whole must achieve, so completeness was judged by coverage of sources (every file read, every anchor mapped), which rewarded
+tool-option cases (SI-084) and still missed reader scenarios (SI-062).
+
+**Decision (user, 8 December 2026):** "Cases should be designed so that when we cover all of them, we can reasonably say that we
+won't encounter an image out there which has e.g. a longer length file name we've never encountered before, or some weird casing, or
+some directory tree format we've never seen before and so on."
+- The goal of the case set is that every image met in the wild falls into a class some case covers. Completeness is judged against
+  the variation a reader can meet, not against the sources read.
+- For each structure, list its dimensions of variation and partition each into classes, each with a case: lengths and counts
+  (0, 1, typical, the format's maximum, and where a value spills into another block or a different representation); character
+  set, encoding, casing and normalisation; alternative representations of the same data (e.g. linear, hashed and inline
+  directories; direct, indirect and extent mapping); nesting and depth; ordering; holes, sparse and unwritten regions; versions and
+  feature combinations that change the layout; redundant copies and damaged or interrupted states.
+- Review asks: "could a real image fall outside every class listed here?" A yes is a missing case.
+- The limit (user, same day): "We don't need to scan the Internet for a disk image with just that byte more .. it is allowed to say
+  that we don't support some undocumented format because it's indistinguishable from corruption." Classes come from what the
+  sources (specification, reference reader and writers, known writers) define or produce. A variant no source documents and no known
+  writer produces is not hunted for; a reader may treat it as corruption, and the catalog records that stance as an invariant (the
+  reader rejects or ignores it) rather than as a case. No searching for sample images in the wild.
+

@@ -87,8 +87,8 @@ The work is a pipeline of five phases. Each phase produces one artefact, and the
 ```mermaid
 flowchart LR
     V([New driver version]) -. rerun, append cases .-> P1
-    P1["1 Discover<br/>Feature catalog, failure cases, version ledger"] --> P2["2 Prove and plan<br/>Proven cases, image plan + not-covered list"]
-    P2 --> P3["3 Build<br/>Images + build record"]
+    P1["1 Discover<br/>Scenario catalog, failure scenarios, version ledger"] --> P2["2 Construct and observe<br/>Cases built and observed, image plan + not-covered list"]
+    P2 --> P3["3 Build images<br/>Images + build record"]
     P3 --> P4["4 Describe<br/>Manifests + evidence report"]
     P4 --> P5["5 Consume<br/>Deviation list + snapshots"]
     P4 -. case not proven: fix the recipe .-> P3
@@ -99,11 +99,13 @@ Solid arrows are the forward flow; dashed arrows are feedback. Phases 1 to 4 are
 
 | Phase | What it does | Artefact | Nature of the work |
 | --- | --- | --- | --- |
-| 1. Discover | Research the filesystem and list every feature, case and state, from the sources alone | Feature catalog, one per filesystem: definite, every claim cited | Research-heavy, rerunnable |
-| 2. Prove and plan | Produce each case on a scratch image with the origin driver, then pack the proven cases into as few images as possible | Proven cases, image plan | Proving is mechanical; the image count needs human judgement |
-| 3. Build | Run recipes against the origin driver | Images plus build provenance | Mostly mechanical |
+| 1. Discover | Find every scenario a reader can meet, from the sources, with enough structure to build each one | Scenario catalog, one per format: cases with build recipes, a variation table per structure | Research-heavy, rerunnable; recall matters most |
+| 2. Construct and observe | **The building part.** Build each case on a scratch image with the official programs on a running system, prove it is on disk, observe what the official reader and checker do; then pack the built cases into as few images as possible | Cases proven and observed, image plan | Building is mechanical; the image count needs human judgement |
+| 3. Build images | Assemble the proven triggers into the planned images on the origin driver | Images plus build provenance | Mostly mechanical |
 | 4. Describe | Dump each image with independent oracles, and prove each case is really present | Manifests plus evidence report | Mostly mechanical |
 | 5. Consume | Run a parser against the images and compare with the manifests | Deviation list and snapshots | Per parser; DiscUtils first |
+
+**Phase 1 discovers; Phase 2 builds and establishes the truth.** Every fact the corpus finally asserts about a case comes from Phase 2's observation on a running system. A Phase 1 error is therefore cheap (Phase 2 builds the case, observes and corrects it), and a missed scenario is expensive (nothing downstream finds it). Phase 1 spends its effort on recall, and is exact only where Phase 2 runs a record as written: field-edit offsets and sizes, option keys, the files an image consists of.
 
 Phase 2 exists because discovering features and building images are different problems. Deciding which cases share an image is a design step of its own, and it is where the "as few images as possible" principle is enforced.
 
@@ -123,7 +125,9 @@ Nothing in Phases 1 to 4 knows about DiscUtils. Their output is a general datase
 
 ## Phase 1: Discover
 
-Phase 1 produces the feature catalog: a numbered, cited list of everything the filesystem can do that a reader might have to handle. It is a research step, and it is designed to be rerun.
+Phase 1 produces the scenario catalog: a numbered list of every form a reader can meet on disk, each with a build recipe and pointers to where it comes from. It is a research step, designed to be rerun. Its goal is that no image in the wild falls outside the case set: when every case is covered, we can reasonably say we will not meet an image with a longer name, a casing, a directory format or any other variation we have never seen. Completeness is judged per structure, by listing its dimensions of variation (lengths and counts, encoding and casing, alternative representations, nesting, ordering, holes, layout-changing versions and feature combinations, redundant copies, damaged and interrupted states), partitioning each into classes and giving each class a case. The goal has a limit: classes come from what the specification, the reference reader and writers and known writers define or produce. A variant nothing documents and no known writer produces is not hunted for; it is treated as corruption.
+
+Cases come from on-disk meaning, not from what a tool can set: one case per value class a reader interprets differently, a representative plus edges for plain data, and a case per enum value only where the reader branches on it. Tool options, mount options and configuration are build recipes for those cases.
 
 ### Number cases, not features
 
@@ -147,40 +151,32 @@ A case ID is never renumbered and never reused. A case that turns out to be wron
 
 ### What each case records
 
+A record is structured where a script or Phase 2 consumes it, and prose everywhere else. The full schema is in `.claude/skills/_shared/conventions.md` section 3.
+
 | Field | Content |
 | --- | --- |
-| ID and name | Permanent ID, short descriptive name |
-| Source | Citation: documentation section, driver source file, struct field or flag |
-| Basis | Specified (in the format documentation) or observed (seen in driver behaviour only) |
-| Since | First release of an official writer (the driver or the filesystem's own tools) that produces it; mainline and upstream release tags only |
-| Version signal | How it is recorded on disk: version number, flag and compatibility class, per-structure version, or not recorded |
-| Written by | The ranges of releases in which an official writer produces it, each naming the writer, and the option needed if the latest still can |
-| Trigger | How to make the origin driver produce it |
-| Proof | The assertion on the physical manifest that shows it is present in an image |
-| Logical effect | What a correct reader should expose because of it |
-| Requires | Other cases or format options it depends on |
-| Excludes | Cases or format options it cannot coexist with |
-| Applies to | The kinds of object the case can sit on: file, directory, symlink, device node and so on |
-| Interacts with | Other cases whose on-disk form or reading logic changes when combined with this one |
-| Status | Hypothesis, reader-only (no official writer produces it, the official driver reads it as valid), proven, could not trigger, not relevant, or retired (wrong, duplicate, out of scope, or moved to an invariant), with a reason |
-| Incomplete | What could not be established yet. Empty at the end of every phase |
+| ID, area, scenario | Permanent ID, the owning discovery area, one line naming the on-disk form |
+| Build | How Phase 2 makes it: a writer with its options and era (latest, or which older writer), or a field edit with exact offsets on a named base form |
+| Requires, excludes | Format options and other cases it depends on or cannot coexist with |
+| Expected | What the reference reader and checker do, in a fixed vocabulary (reads as valid, refuses, uses a redundant copy, ...), and what a correct reader exposes; soft in Phase 1, observed in Phase 2 |
+| Files, device, reader parameters, lookup | The image's files by role, the device geometry, the reader's choices, and name-lookup vectors, where they matter |
+| Confidence | Observed (on a running system, Phase 2), sourced (a source states it), or hypothesis (inferred) |
+| Pointers | Where it comes from: file and line, spec section, commit, anchor key. Leads, not proofs |
+| Status | Hypothesis, reader-only, proven, could not trigger, not relevant, or retired, with a reason |
+| Applies to, interacts with, supersedes | Placement, real interactions, and past and current forms |
+| Notes | Prose: rationale, history, what a reader gets wrong |
 
-A case is not finished until it has both a trigger and a proof. A case that cannot be triggered cannot be built. A case that cannot be proven cannot be counted as covered.
+Phase 2 adds the trigger, the proof and the observed behaviour. A case is not finished until it has both a trigger and a proof: a case that cannot be triggered cannot be built, and one that cannot be proven cannot be counted as covered.
 
-The requires and excludes fields are what make Phase 2 possible. Examples: `bigalloc` excludes certain block sizes, and `inline_data` requires a minimum inode size.
+The requires and excludes fields are what make the image plan possible. Examples: `bigalloc` excludes certain block sizes, and `inline_data` requires a minimum inode size.
 
 ### Completeness check
 
-Research on its own gives no signal about what it missed. The catalog is therefore anchored to lists that can be extracted mechanically from the driver source:
+Research on its own gives no signal about what it missed. Three mechanisms give one:
 
-- feature flag bits: compatible, incompatible and read-only compatible
-- inode flags and file types
-- on-disk struct fields
-- format-time options (mkfs) and mount options
-- ioctls
-- extended attribute namespaces
-
-Every item on those lists must map to at least one case, or be explicitly marked "not relevant, because...". An unmapped bit or field is a hole in the catalog. This turns "did we think of everything?" into a check that can fail.
+- **The variation table.** Per structure, the dimensions of variation partitioned into classes, each with a case. Review asks of it: could a real image fall outside every class listed here?
+- **Anchor lists.** On-disk lists extracted mechanically from the sources: feature flag bits, inode flags and file types, struct fields, enum values, extension points, and a specification's layout rows. Every item maps to a case or is marked "not relevant, because...". Tool options, mount options and ioctls are extracted too, but only as build-recipe vocabulary and recall hints; they are not mapped row by row.
+- **Two independent enumerations.** Each area is enumerated twice, sliced differently, and the two are unioned; the difference measures recall. Source coverage, every file triaged once, is a further recall aid.
 
 ### Rerunning
 
@@ -335,7 +331,7 @@ flips would give trillions of cases; almost every flip breaks one of a few hundr
 programs do when it is broken. The official driver's action (the Linux kernel for ext4, Windows for NTFS) is recorded per path
 (read, write, mount) as one of: refuse the mount, mount read-only only, fail on access to the object, switch to read-only, log and
 carry on, or not detect it; and with the mount option or setting it depends on. The checker's action is recorded as fix without loss, fix that discards data, report only, abort, or not
-detect it. Each is cited at the check site.
+detect it; for formats that keep redundant copies, the reader may also fall back to a copy. Phase 1 points at the check site where it can; Phase 2 observes the behaviour.
 
 The corpus records behaviour, not a reader policy. Whether a reader stops or carries on depends on what it is for: a recovery tool
 reads as much as it can, a driver that aims to behave like the official one refuses where it refuses. A consumer derives its own
@@ -347,9 +343,9 @@ point; the origin-built corpus itself never does it. Random bit flips stay with 
 
 Discovery works off "now", the newest driver, and nobody is asked which version to pin. Versions enter in three ways:
 
-1. **Every case records when it was introduced** (`since`, e.g. "introduced in v3.8"), found mechanically where source history exists: the first commit containing the defining symbol, which follows content across renamed files, and the first release containing it.
+1. **Every case records which writer, and roughly which era, builds it** (the latest, or an older writer when the latest no longer writes the form). The era is coarse: enough to choose a build environment, not an exact release per claim.
 2. **Past forms seen in today's code.** Where the current driver says "in the past we did X" (a compatibility branch, a legacy flag, a fallback for old volumes), both X and the current form become cases.
-3. **Checkpoints.** A person sets a cut-off, balancing effort against the likelihood of meeting volumes that old; effort counts both discovering old forms and implementing readers for them. The version-survey step reads `since` and the past forms, derives the releases at which something changed, and reads only those releases, for only those changes, to describe the past forms. Their anchor lists are also diffed against today's.
+3. **Checkpoints.** The cut-off defaults to the first release that could write the format; a person may set a later one. The version-survey step reads the past forms and the version-dependent items found during discovery, derives the releases at which something changed, and reads only those releases, for only those changes, to describe the past forms. Their anchor lists are also diffed against today's.
 
 The first ext4 run showed why: research on a single pinned release immediately met version-dependent forms (the xattr hash changed meaning in Linux 6.2), and had no place to put them.
 
@@ -358,35 +354,40 @@ scope, and back-ports are not traced: the corpus tests forms, not which build wr
 
 ### Writers, and where a form goes (decided after the first ext4 run)
 
-Only the official writers count: the filesystem's own driver and its own user-space tools (for ext4, the kernel driver, with the old
-ext3 driver up to its removal, and e2fsprogs, debugfs included). Many other programs can write a filesystem, DiscUtils among them;
-the goal is images the official driver reads and understands. A debugging tool's commands that build structures (debugfs creating
-files or writing journal transactions) are writers; a manual field edit is not. So `since` is the first release of an official
-writer that produces the form, not the release that first defined it.
+Writers have roles: reference writers (the format's own driver and tools, and predecessor drivers of the same format, such as ext3 for
+ext4), common writers (peer writers whose forms a reader will meet), and the reference reader (whose behaviour decides where a form
+nobody writes goes). A debugging tool's commands that build structures are writers; a manual field edit is a build method. DiscUtils
+is never a writer of the corpus.
 
-A form no official writer produces goes by what the official driver does with it: if the driver or checker refuses or repairs it, it
-is an invariant; if the driver reads it as valid, it stays a case with status `reader-only`, built in Phase 2 by a field edit.
-Retirement is only for records that are wrong, duplicates, or entirely older than the cut-off. Whether `reader-only` cases are worth
-their cost is to be reviewed after the first Phase 2 run.
+A form no writer produces goes by what the reference reader does with it: if the reader or checker refuses or repairs it, it is an
+invariant; if the reader reads it as valid, it stays a case with status `reader-only`, built in Phase 2 by a field edit. A form is
+retired only when no reader could meet it, never for lack of a writer.
 
-### Every claim checked, every gap loud (decided after the first ext4 run)
+Scope by default: every on-disk form a reader can meet, whoever wrote it, with crash, interrupted and corrupt states and migrated
+volumes; formats that wrap or carry this one are separate runs, and a format's payload is opaque blocks; operations and invisible writer
+behaviour are writer recipes for Phase 2, not cases; reserved fields are one invariant per field group.
 
-The catalog is too large for anyone to check by hand: the first ext4 run produced about 850 cases, 400 invariants and 100 ledger rows,
-each with citations into two source trees and a dozen releases. So the skills are built to catch mistakes and to make every gap
-visible, rather than to trust any one agent:
+### Recall over proof (decided after the second ext4 run and the VHDX run)
 
-- **Three outcomes per claim.** Found (a citation with a short quote), checked and absent (with a search anyone can rerun), or
-  incomplete (with what is missing). There is no fourth state: no empty fields, "unknown", "unclear" or guesses. Workers stop and
-  report instead of guessing, and scripts exit with an error instead of printing a default or "absent". A phase does not end while
-  anything is incomplete.
-- **Review rounds.** After every step that writes records, scripts check every citation and rerun the recorded searches. Then fresh
-  small-model agents, given only the record and the cited source, say whether the source supports each claim. A mid-tier agent settles
-  disagreements. Up to 1% confirmed errors in a worker's output are fixed in place; above that, a fresh worker redoes the unit
-  independently and the two versions are reconciled claim by claim, which also measures how reliable the step is.
-- **Proving is the final arbiter.** Phase 1 is hypotheses with citations; Phase 2 produces every case with the official driver and
-  observes it.
+The second ext4 run cost 2.4 times the first, mostly on proving every claim from the sources (a verified quote per claim, a release per
+claim, review rounds on whether a line says exactly X), while the cases grew only about 20% and the remaining problems were mainly
+missing scenarios. So Phase 1 now spends its effort on recall and leaves truth to Phase 2:
 
-## Phase 2: Plan
+- **Confidence, not proof.** A record says how its scenario is known (sourced, or a hypothesis) and points to where it came from. A
+  scenario is recorded even without a source. Exactness is kept where Phase 2 runs the record as written: field-edit offsets and
+  sizes, option keys, the files of an image.
+- **Review asks what is missing and whether each record can be built.** A fixed pipeline per output: scripts check schema, links and
+  that pointers exist; one small-model review; one settle; one re-review of what changed. Anything still disputed goes to a person.
+  There are no whole-area redos: every later change is a fix unit with an explicit list of records, checked by script.
+- **A frozen scope.** A default scope implied by naming the format, a short pilot for exceptions, every scope question asked at once,
+  then one frozen rules file. A budget per step ends a step that runs long, with an honest report.
+- **Building is the final arbiter.** Phase 2 produces every case with the official programs and observes them.
+
+## Phase 2: Construct and observe, then plan
+
+Phase 2 is the building part. Each case is built on a scratch image with the official programs on a running system (the build loop
+under "Building cases with agents"), proven on disk, and the official reader and checker are observed on it. Their observed behaviour
+replaces whatever Phase 1 expected. Then the built cases are packed into images.
 
 Phase 2 turns the catalog into an image plan: a table of which image covers which case IDs. It is a packing problem, constrained by the requires and excludes fields from Phase 1.
 
@@ -436,7 +437,7 @@ Two caveats, both recorded in the plan and the manifest. First, file data reads 
 - **The not-covered list.** Cases deliberately left out, each with a reason: cannot be triggered by official means, needs hardware we do not have, not worth an image of its own.
 - **The image count.** This is the point where a human decides how many images are acceptable. The trade-off between coverage and suite complexity is made here, explicitly, and not left to emerge from the build.
 
-## Phase 3: Build
+## Phase 3: Build images
 
 Phase 3 runs a recipe against the origin driver and produces an image plus a record of how it was made. The recipe is generated from the image plan, and each step is tagged with the case IDs it is meant to produce.
 
@@ -762,7 +763,7 @@ Agents make confident mistakes, and an agent asked to confirm something tends to
 
 - **Agents write recipes and assertions. They never write expected values.** Manifest content comes only from the oracles, which are deterministic tools.
 - **Whether a case is covered is decided by the proof, mechanically.** No agent's statement that a feature is present counts.
-- **A case is checked by a second agent that is given the cited source, not the first agent's conclusion.** It is asked what the source says, and the two answers are compared.
+- **Discovery is reviewed for what is missing.** A second agent, given the sources and the variation table, is asked whether a real image could fall outside every class listed, and whether each case can be built as written.
 - **The proof itself is tested.** It must fail on an image that lacks the case, as well as pass on one that has it. A proof that passes everywhere proves nothing.
 - **The completeness anchors are extracted by script.** Flag lists and struct fields come from the source by a tool, so an agent cannot overlook one unnoticed.
 - **Build environments are disposable.** Each build starts from a clean VM or LKL instance, so one run cannot contaminate another.
@@ -771,7 +772,7 @@ Agents make confident mistakes, and an agent asked to confirm something tends to
 
 - the image budget in Phase 2
 - review of everything marked "not relevant" or "could not trigger"
-- how far back each filesystem's version history is in scope
+- scope exceptions to the default, and a later cut-off than the first release of the format
 - which view of dirty and old-version images the parser is held to
 - confirming triage results before a difference is filed as a parser bug
 
@@ -779,21 +780,22 @@ Agents make confident mistakes, and an agent asked to confirm something tends to
 
 | Phase | Agents do | Checked by |
 | --- | --- | --- |
-| 1. Discover | Research cases per anchor list on the newest driver; read the checkpoint releases for past forms | Scripted anchor mapping; second-agent source check; catalog lint |
-| 2. Prove and plan | Run the build loop per case; propose a packing from requires and excludes | The proof; constraint check by script; a human sets the budget |
+| 1. Discover | Enumerate scenarios twice per area, partition each structure's variation, read the checkpoint releases for past forms | Variation table; scripted anchor mapping; review for missing and unbuildable scenarios; schema lint |
+| 2. Construct and observe | Run the build loop per case; propose a packing from requires and excludes | The proof; constraint check by script; a human sets the budget |
 | 3. Build | Assemble proven triggers into image recipes; run them | Build record and image hash |
 | 4. Describe | Run the oracles; investigate oracle disagreements | Evidence report, hash before and after |
 | 5. Consume | Write the dumper and tests; triage differences | Manifest comparison; a human confirms bugs |
 
 ## Turning the phases into skills
 
-The skills live in this repository under `.claude/skills/`. See [.claude/skills/README.md](.claude/skills/README.md) for the list and the order to run them in.
+The skills live in this repository under `.claude/skills/`. The main skill, `corpus-pipeline`, holds the phases as designed and names the next skill; see [.claude/skills/README.md](.claude/skills/README.md) for the list and the order to run them in.
 
 The intent is for each phase to become a repeatable skill, parameterised by filesystem, so the pipeline can be run for ext4, then Btrfs, then NTFS with the same steps.
 
 | Skill | Input | Output | Notes |
 | --- | --- | --- | --- |
-| Discover | Filesystem name, pinned source versions, existing catalog if any | New or extended catalog | The only research-heavy skill. A rerun appends |
+| Discover | Format name, pinned source versions, existing catalog if any | New or extended scenario catalog | The only research-heavy skill. A rerun appends |
+| Construct and observe | Catalog | Cases built, proven and observed | The building part; where truth is established |
 | Plan | Catalog | Image plan and not-covered list | Stops for a human decision on image count |
 | Build | Image plan | Images and build records | Needs a VM with the origin driver |
 | Describe | Images, catalog | Manifests and evidence report | Fails the build when a case is not proven |

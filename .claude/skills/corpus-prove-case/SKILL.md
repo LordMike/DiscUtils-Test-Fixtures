@@ -1,12 +1,14 @@
 ---
 name: corpus-prove-case
-description: Take one filesystem test case from hypothesis to proven by writing its trigger and its proof and running them against the real driver on a scratch image. Use this whenever a catalog case needs a trigger script, a proof assertion, or verification that a feature really appears on disk in the intended form - for example "prove EXT4-EXTENTS-003", "make the driver produce an htree directory", "check that this file is actually stored inline", or when cases in the catalog are still in status hypothesis.
+description: Phase 2, the building part of the conformance corpus - take one case from hypothesis to proven by building it with the official programs on a scratch image, writing its trigger and proof, and observing what the official reader and checker do with it. Use this whenever a catalog case needs a trigger script, a proof assertion, or verification that a feature really appears on disk in the intended form - for example "prove EXT4-EXTENTS-003", "make the driver produce an htree directory", "check that this file is actually stored inline", or when cases in the catalog are still in status hypothesis.
 ---
 
 # Prove one case
 
-A case in the catalog is a claim: the driver can produce this structure, and here is how to recognise it. This skill tests the claim
-on a real image. It is where most surprises turn up, because drivers have thresholds and defaults that documentation does not mention.
+A case in the catalog is a discovered scenario with a build recipe. This skill is the building part of the corpus (Phase 2): it
+builds the scenario on a running system, proves it is on disk, and observes what the reference reader and checker do. That
+observation is where the corpus's facts are established; Phase 1's reading is a lead. It is where most surprises turn up, because
+drivers have thresholds and defaults that documentation does not mention.
 
 Read [../_shared/conventions.md](../_shared/conventions.md) for the trigger and proof contracts and the orchestrator and worker roles
 (section 0), and [../_shared/environments.md](../_shared/environments.md) for how to run the driver.
@@ -17,7 +19,7 @@ The loop below is one worker's job: **one worker per case**. Cases are independe
 conventions.
 
 Proving is the first half of Phase 2. It starts from the Phase 1 catalog and ends when
-`python tools/corpus/common/lint-catalog.py catalog/<fs>/cases.jsonl --proved` reports nothing: no case left in `hypothesis`, and
+`python tools/corpus/common/lint-catalog.py catalog/<fs>/cases.jsonl --proved` reports nothing: no case left in `hypothesis` or unbuilt `reader-only`, and
 every proven or untriggerable case has `producible_by`.
 
 Before the first case, dispatch one worker to set up the environment as [environments.md](../_shared/environments.md) describes:
@@ -25,36 +27,40 @@ the pinned format tools and the driver hosts closest to the pinned version, as s
 user to pick a single route; pick per case, closest to the pinned driver.
 
 When this skill is loaded to prove many cases, you are the orchestrator. Select the `hypothesis` cases, write one brief per case (the
-case record, its citation, the pinned versions, the environment to use, the attempt limit), starting from
+case record with its `build` recipe and pointers, the pinned versions, the environment to use, the attempt limit), starting from
 [../_shared/brief-template.md](../_shared/brief-template.md), and dispatch. Each worker writes its scripts, its evidence and
 `.corpus-work/<fs>/prove/<CASE-ID>/out.json` with the outcome; a script merges the outcomes into `cases.jsonl`. You do not write
 triggers or proofs, build scratch images or read dumps yourself.
 
-After each batch, run a review round (conventions section 0): the reviewer gets the case record, the proof's output on `subject` and
-`control`, and the dumps, and says whether they show the claimed form. Above 1% confirmed errors in a worker's cases, a fresh worker
-redoes them.
+After each batch, run the review pipeline (conventions section 0): the reviewer gets the case record, the proof's output on
+`subject` and `control`, the dumps and the observed reader and checker results, and says whether they show the claimed form. A case
+the review disputes goes to a fix unit for that case only; nothing is redone as a batch.
 
 A `reader-only` case (no official writer produces it, the official driver reads it as valid) is proved by building the nearest form
-an official writer does produce, making the one field edit that turns it into the case, and showing that the official driver mounts
+an official writer does produce, making the field edit in its `build` (exact offsets from Phase 1) that turns it into the case, and showing that the official driver mounts
 and reads it without error. `producible_by` is `format-tools-only` with the edit named.
 
 A worker that is given one case runs the loop directly.
 
 ## The loop
 
-1. **Read the case** and open its cited source. Understand what on-disk form is being claimed, and what the nearest form without it
+1. **Read the case**: its `build` recipe, `requires`, `files`, `device`, and its pointers. Understand what on-disk form is being claimed, and what the nearest form without it
    looks like.
 2. **Write the trigger**, `tools/corpus/<fs>/triggers/<CASE-ID>.sh`. It creates `subject` (has the case) and, wherever meaningful,
    `control` (the nearest object that does not).
 3. **Write the proof**, `tools/corpus/<fs>/proofs/<CASE-ID>.sh`. Base it on the offline dumper's output for the structure in question,
    not on side effects. "The directory has 5,000 entries" is not proof of an htree; the dumper saying the index flag is set and
    printing the tree is.
-4. **Build a scratch image**: fresh, small, formatted with the options in the case's `requires`. Mount, run the trigger, unmount.
+4. **Build a scratch image**: fresh, small, formatted with the options in the case's `requires`, on the device geometry in `device`
+   and with the files in `files`. Mount, run the trigger, unmount.
 5. **Run the proof** on `subject` and on `control`.
 6. **If `subject` fails:** dump the object and read what the driver actually did. Adjust the trigger (cross the threshold further,
    change the order of operations, add a sync, change a format option) and return to step 4 with a new scratch image.
    **If `control` passes:** the proof is too loose. Tighten it.
 7. **Stop** when `subject` exits 0 and `control` exits 1, or after five attempts.
+8. **Observe** the reference reader (mount or attach, read the subject, with the case's `reader_parameters` and `lookup` vectors) and
+   the checker in no-change mode on a copy. Record what they did in `expected` with the fixed vocabulary, and set `confidence:
+   observed`. Where it differs from Phase 1's `expected`, the observation wins; say so in `notes`.
 
 Keep each attempt's trigger, dump and proof output in `.corpus-work/<fs>/prove/<CASE-ID>/attempt-<n>/`. The committed result is the
 trigger, the proof and the case record; the attempts are working material.

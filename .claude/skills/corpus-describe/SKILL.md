@@ -51,13 +51,17 @@ points.
 Schema rules (one JSON object per line, one line per object, sorted by the raw bytes of the path):
 
 - **Names are bytes.** Store the raw name (hex or base64) beside a display form. Names are not always valid text.
-- **Timestamps are raw integers** in the filesystem's own unit, with the unit stated once in the volume record.
+- **Timestamps are raw, as stored**: integers in the format's own unit, with the unit stated once in the volume record, or the
+  structured local-time fields for formats that store them so (ISO 9660, FAT, UDF), and both halves of a both-endian field.
 - **Hardlinks are link sets**: objects sharing an inode or file record carry the same link-set ID.
 - **Content** is seed, length and hole map, plus a SHA-256.
 - **"Absent" and "not captured" are different values.** A field the walker asked for and did not find is absent. A field the walker
   never asked for is not captured. This lets the schema grow without old manifests becoming false claims.
 - **A common core plus a `<fs>.*` namespace** for what only that filesystem has.
-- **A volume record** first: label, UUID, feature flags, block size, counts, state.
+- **A volume record** first: label, UUID, feature flags, block size, counts, state, the device geometry (sector size, length) and
+  the image's files with their roles.
+- **Lookup results** for the cases with `lookup` vectors: per name, the object it opened or that it was absent, as the reference
+  reader resolved it, with the `reader_parameters` used.
 
 ## 3. Physical manifest: the offline dumper
 
