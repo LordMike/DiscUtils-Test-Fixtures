@@ -2,20 +2,24 @@
 """Extract the anchor list `constants` (every named constant value in MS-VHDX section 2) from the document text.
 
 Usage:
-    python tools/corpus/vhdx/anchors/constants.py [--src DIR] [--at-version VER] [--repo-root DIR] [--out FILE]
+    PYTHONUTF8=1 python tools/corpus/vhdx/anchors/constants.py --version 8.0 [--src DIR] [--repo-root DIR] [--out FILE]
         --src         source cache (default: $CORPUS_SRC, else $HOME/.cache/corpus-src); reads <src>/ms-vhdx/<ver>/ms-vhdx.txt
-        --at-version  MS-VHDX revision directory (default: the newest revision of the ms-vhdx source in catalog/vhdx/sources.json)
+        --version     MS-VHDX revision directory (aliases --at-version, --at-tag; default: the newest revision of the ms-vhdx
+                      source in catalog/vhdx/sources.json)
         --repo-root   repository root holding catalog/vhdx/sources.json (default: the git checkout this script is in)
-        --out         TSV to write (default: <repo-root>/catalog/vhdx/anchors/constants.tsv)
+        --out         TSV to write (default: <repo-root>/catalog/vhdx/anchors/on-disk/constants.tsv)
         --survey      for other revisions: a bit-layout mismatch or a failed self-check is reported on stderr, the TSV is
                       still written, and the exit status is 3 (never 0) so the deviation is visible. Without it any such
                       problem is exit 1 and nothing is written. Missing sections, tables or patterns are exit 1 in both modes.
 Needs Python 3.9+, standard library only. Reads no file other than the document text and sources.json.
 
-Output TSV columns: kind, name, value, structure_or_context, section, ref, how
+Output TSV columns: item, group, value, key, ref, how, notes   (key = item|group|value)
+    item = the constant's name, group = <kind>/<structure_or_context>, value = the value, notes = section <n>
+    Rows of kinds field-size, type-width, flag and bitfield are not written: spec-layout.tsv (spec-anchors.py) lists every field
+    with its offset and size, and the same meaning must not sit in two on-disk lists.
     how = parsed    the item comes from a table cell or from a structured field-definition line ("Name (N bytes): ...")
     how = text-only the item is read out of running prose by a regular expression
-    ref = ms-vhdx.txt:<line>
+    ref = ms-vhdx:ms-vhdx.txt:<line>@<version> (the revision read; the pinned version of sources.json is the errata)
 Rows come from the text: nothing is typed in here except the patterns that find them. A pattern that finds nothing is an error.
 
 Exit status: 0 on success; 3 only with --survey and deviations; 1 on any missing section/table/pattern or any failed self-check (the TSV is then not written).
@@ -101,6 +105,8 @@ PROSE = [
     ("prefix", "absolute_win32_path required prefix", "2.6.2.6.3", r'This path MUST begin with "(\\\\\?\\)"', [1]),
 ]
 
+DUPLICATED_KINDS = ("field-size", "type-width", "flag", "bitfield")  # in spec-layout.tsv
+
 # Generic patterns applied to each field-definition line ("Name (N bytes): text" / "A - Name (N bit): text").
 GENERIC = [
     ("required-value", r"\bMUST (?:be|contain) (?:set to )?(0|1|zero)\b(?!x)", "required value"),
@@ -147,7 +153,7 @@ def default_repo_root():
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--src", default=os.environ.get("CORPUS_SRC") or os.path.join(os.path.expanduser("~"), ".cache", "corpus-src"))
-    ap.add_argument("--at-version", default=None)
+    ap.add_argument("--version", "--at-version", "--at-tag", dest="at_version", default=None)
     ap.add_argument("--repo-root", default=None)
     ap.add_argument("--out", default=None)
     ap.add_argument("--survey", action="store_true")
@@ -431,24 +437,30 @@ def main():
         sys.exit(1)
 
     # ---- write -------------------------------------------------------------------------------------------------------------
-    out = a.out or os.path.join(repo, "catalog", "vhdx", "anchors", "constants.tsv")
+    out = a.out or os.path.join(repo, "catalog", "vhdx", "anchors", "on-disk", "constants.tsv")
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="\n") as f:
-        f.write("kind\tname\tvalue\tstructure_or_context\tsection\tref\thow\n")
+        f.write("item\tgroup\tvalue\tkey\tref\thow\tnotes\n")
+        written = 0
         for r in rows:
-            cells = [r["kind"], r["name"], r["value"], r["ctx"], r["section"], "ms-vhdx.txt:%d" % r["ln"], r["how"]]
+            if r["kind"] in DUPLICATED_KINDS:
+                continue
+            group = r["kind"] + "/" + r["ctx"]
+            cells = [r["name"], group, r["value"], "%s|%s|%s" % (r["name"], group, r["value"]), "ms-vhdx:ms-vhdx.txt:%d@%s" % (r["ln"], ver),
+                     r["how"], "section " + r["section"]]
             if any(("\t" in c or "\n" in c) for c in cells):
                 die("tab or newline inside a cell: %r" % (cells,))
             f.write("\t".join(cells) + "\n")
+            written += 1
     sys.stderr.write("constants.py: version %s: %d rows -> %s; self-check pass (guid tokens %d, hex tokens %d, quoted %d, quantities %d, field lines %d)\n"
-                     % (ver, len(rows), out, guid_tokens, hex_tokens, quoted_tokens, qty_tokens, len(field_lines)))
+                     % (ver, written, out, guid_tokens, hex_tokens, quoted_tokens, qty_tokens, len(field_lines)))
     if deviations:
         sys.stderr.write("constants.py: --survey: %d deviations from the 8.0 form:\n" % len(deviations))
         for d in deviations[:60]:
             sys.stderr.write("  " + d + "\n")
-        print(len(rows))
+        print(written)
         sys.exit(3)
-    print(len(rows))
+    print(written)
 
 
 if __name__ == "__main__":

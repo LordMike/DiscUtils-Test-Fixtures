@@ -3,15 +3,20 @@
 
 Extracts, from virtdisk.h of the NuGet package Microsoft.Windows.SDK.CPP (sources.json entry
 `windows-sdk-virtdisk`), every enum member, every #define, every struct/union field and every function
-declaration, and writes catalog/vhdx/anchors/virtdisk-api.tsv.  Also writes virtdisk-api-docs.tsv: the
+declaration, and writes catalog/vhdx/anchors/recipe/virtdisk-api.tsv.  Also writes virtdisk-api-docs.tsv: the
 virtdisk doc pages of the `sdk-api` source (functions, enums, structs) against the header.
 
 Needs:   Python 3.9+, the `libclang` pip package (tools/corpus/requirements.txt), the source cache.
-Run:     python tools/corpus/vhdx/anchors/virtdisk_api.py [--src DIR] [--repo DIR] [--at-version VER] [--out-dir DIR]
+Run:     PYTHONUTF8=1 python tools/corpus/vhdx/anchors/virtdisk_api.py [--src DIR] [--repo DIR] [--version VER] [--out-dir DIR]
          --src         source root, default $CORPUS_SRC or ~/.cache/corpus-src
          --repo        repository root, default: the checkout this script is in
-         --at-version  NuGet package version of the header, default: the `windows-sdk-virtdisk` version in sources.json
-         --out-dir     where the two TSV files go, default <repo>/catalog/vhdx/anchors
+         --version     (aliases --at-version, --at-tag) NuGet package version of the header, default: the `windows-sdk-virtdisk` version in sources.json
+         --out-dir     where the two TSV files go, default <repo>/catalog/vhdx/anchors/recipe
+Columns: item, group, value, key, ref, how, notes (key = item|group|value; ref = windows-sdk-virtdisk:virtdisk.h:<line>, or
+         sdk-api:<page>:1 for a doc page the header does not declare).
+         virtdisk-api.tsv:      item = name, group = <kind> <container>, value = value or type
+         virtdisk-api-docs.tsv: item = name, group = doc kind, value = header_declares (yes/no); notes = doc page
+         Both are recipe lists (build vocabulary), never mapped.
 Exit:    0 only when the self-check passes; 2 for a missing input or tool; 3 for a parse problem; 4 when a self-check
          count disagrees.  Nothing is written on failure.
 
@@ -45,6 +50,7 @@ except ImportError:
 SRC_NAME = "windows-sdk-virtdisk"
 DOC_NAME = "sdk-api"
 HDR = "virtdisk.h"
+OUT_COLS = ["item", "group", "value", "key", "ref", "how", "notes"]
 
 STUB_WINAPIFAMILY = r"""
 #define WINAPI_FAMILY_PARTITION(x) 1
@@ -546,20 +552,23 @@ def run(args):
     if args.out_dir:
         outdir = Path(args.out_dir)
     else:
-        outdir = repo / "catalog" / "vhdx" / "anchors"
+        outdir = repo / "catalog" / "vhdx" / "anchors" / "recipe"
     outdir.mkdir(parents=True, exist_ok=True)
     order = {"enum-member": 0, "define": 1, "struct-field": 2, "function": 3}
     rows.sort(key=lambda r: (order[r[0]], r[4], r[1], r[2]))
     with open(outdir / "virtdisk-api.tsv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
-        w.writerow(["kind", "container", "name", "value_or_type", "ref", "how"])
+        w.writerow(OUT_COLS)
         for r in rows:
-            w.writerow([r[0], r[1], r[2], r[3], f"{HDR}:{r[4]}", r[5]])
+            item, group, value = r[2], f"{r[0]} {r[1]}", r[3]
+            w.writerow([item, group, value, f"{item}|{group}|{value}", f"{SRC_NAME}:{HDR}:{r[4]}", r[5], ""])
     with open(outdir / "virtdisk-api-docs.tsv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
-        w.writerow(["doc_kind", "name", "header_declares", "header_ref", "doc_page", "how"])
+        w.writerow(OUT_COLS)
         for r in drows:
-            w.writerow(list(r))
+            item, group, value = r[1], r[0], r[2]
+            ref = f"{SRC_NAME}:{r[3]}" if r[3] else f"{DOC_NAME}:{r[4]}:1"
+            w.writerow([item, group, value, f"{item}|{group}|{value}", ref, r[5], f"doc page: {r[4] or 'none'}"])
 
     hdr_no_doc = [r for r in drows if r[4] == ""]
     doc_no_hdr = [r for r in drows if r[2] == "no"]
@@ -575,7 +584,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--src", default=default_src())
     ap.add_argument("--repo", default=str(Path(__file__).resolve().parents[4]))
-    ap.add_argument("--at-version", default=None)
+    ap.add_argument("--version", "--at-version", "--at-tag", dest="at_version", default=None)
     ap.add_argument("--out-dir", default=None)
     a = ap.parse_args()
     try:

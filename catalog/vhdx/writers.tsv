@@ -1,0 +1,5 @@
+writer	option	role	era	pointer
+Windows virtual disk stack		reference-writer	Windows 8	ms-vhdx:ms-vhdx.txt:588@8.0 Appendix A: Product Behavior
+Windows virtual disk stack	(reader)	reference-reader	Windows 8	ms-vhdx:ms-vhdx.txt:588@8.0 Appendix A: Product Behavior
+Windows virtual disk stack	SectorSizeInBytes=4096	reference-writer	Windows 8	sdk-api:sdk-api-src/content/virtdisk/ns-virtdisk-create_virtual_disk_parameters.md:270 Version2.SectorSizeInBytes
+Windows virtual disk stack	DataAlignment	reference-writer	Windows 10 version 1709	win32:desktop-src/HyperV_v2/msvm-virtualharddisksettingdata.md:107 DataAlignment

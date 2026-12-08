@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
-"""Anchor list `structure-fields`: every on-disk structure of MS-VHDX section 2, one row per field.
+"""Anchor list `structure-extra` (on-disk): what the spec-layout list (spec-anchors.py) cannot give about the MS-VHDX structures.
 
-Run:   python tools/corpus/vhdx/anchors/structure_fields.py [--src DIR] [--at-version VER] [--out FILE]
+Run:   PYTHONUTF8=1 python tools/corpus/vhdx/anchors/structure_fields.py --version 8.0 [--src DIR] [--repo-root DIR] [--out FILE]
 Needs: Python 3.8+, the MS-VHDX text at <src>/ms-vhdx/<ver>/ms-vhdx.txt (src default: $CORPUS_SRC or ~/.cache/corpus-src;
-       ver default: newest revision of the ms-vhdx source in catalog/vhdx/sources.json; out default: catalog/vhdx/anchors/structure-fields.tsv).
+       ver default: newest revision of the ms-vhdx source in catalog/vhdx/sources.json; --version aliases --at-version, --at-tag;
+       repo root default: the checkout this script is in; out default: <repo-root>/catalog/vhdx/anchors/on-disk/structure-extra.tsv)
+       and <repo-root>/catalog/vhdx/anchors/on-disk/spec-layout.tsv (run spec-anchors.py first).
 Exit:  0 = TSV written and self-check passed; non-zero = a section/table is missing or a check failed (nothing is written).
+Output columns: item, group, value, key, ref, how, notes (key = item|group|value; group = "<section> <structure>"; value = `<offset>:<size>`
+in bytes, `b<bit offset>:<bits>` for bit fields, offsets from the start of the structure; `-:variable` for the parent locator keys).
+Only rows spec-layout.tsv does not hold with the same section, field, offset and size are written: the five header-section slots, the
+log descriptor sectors, the parent locator key names, and the bit fields and the Reserved2 field after them in the Metadata Table Entry
+and File Parameters (spec-layout counts such a bit field from bit 0 of its own word and puts the field after it at the end of the byte fields above it, so
+those rows have the wrong offset there: the flags word is at byte 24 and Reserved2 at byte 28 of the entry, the flags at byte 4). Every field is extracted and self-checked first; the filter is applied at the end.
 
 Extraction: for each structure, the field list is read from the field-description lines under its bit-layout table
 ("Name (N bytes):" / "A - Name (N bits):"), in document order; offsets are computed by summing sizes (how=computed).
@@ -41,6 +49,9 @@ STRUCTS = [
     ("Parent Locator Header", "Parent Locator Header", (r"20-byte header", 20)),
     ("Parent Locator Entry", "Parent Locator Entry", (r"12-byte entries", 12)),
 ]
+# structure name used above -> the heading title spec-layout.tsv uses as group
+SECTION_TITLE = {"Header": "Headers", "Region Table Entry": "Region Table Entry", "Log Entry Header": "Entry Header",
+                 "Log Zero Descriptor": "Zero Descriptor", "Log Data Descriptor": "Data Descriptor", "Log Data Sector": "Data Sector"}
 # Diagram rendering quirks of the document text: extra tokens in a table's diagram cells that are not fields.
 QUIRKS = {"Metadata Table Header": {"FileOffsetMB"}, "Virtual Disk Size": {"B"}, "Virtual Disk ID": {"B"}}
 # Diagram size check is not possible (cells garbled); the prose size is checked instead.
@@ -247,11 +258,14 @@ def default_version():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default=os.environ.get("CORPUS_SRC") or str(Path.home() / ".cache/corpus-src"))
-    ap.add_argument("--at-version", default=None)
+    ap.add_argument("--version", "--at-version", "--at-tag", dest="at_version", default=None)
+    ap.add_argument("--repo-root", default=str(REPO))
     ap.add_argument("--keep-going", action="store_true",
                     help="on a failed check, still write the rows found and exit 3 (for comparing revisions; never for catalog)")
-    ap.add_argument("--out", default=str(REPO / "catalog/vhdx/anchors/structure-fields.tsv"))
+    ap.add_argument("--out", default=None)
     a = ap.parse_args()
+    repo = Path(a.repo_root)
+    a.out = a.out or str(repo / "catalog/vhdx/anchors/on-disk/structure-extra.tsv")
     problems = []
     try:
         ver = a.at_version or default_version()
@@ -276,12 +290,38 @@ def main():
     except (Fail, OSError, StopIteration, ValueError) as e:
         print(f"FAIL: {e}", file=sys.stderr)
         return 2
-    cols = ["structure", "field", "offset", "unit", "size", "type", "section", "ref", "how"]
+    layout = repo / "catalog/vhdx/anchors/on-disk/spec-layout.tsv"
+    if not layout.is_file():
+        print(f"FAIL: {layout} missing (run spec-anchors.py first)", file=sys.stderr)
+        return 2
+    held = set()
+    for ln in layout.read_text(encoding="utf-8").split("\n")[1:]:
+        c = ln.split("\t")
+        if len(c) >= 3:
+            held.add((c[1].split()[0], re.sub(r"^[A-D] - ", "", c[0]), c[2]))
+    out_rows, dropped = [], 0
+    for r in rows:
+        grp = f"{r['section']} {SECTION_TITLE.get(r['structure'], r['structure'])}"
+        val = f"b{r['offset']}:{r['size']}" if r["unit"] == "bit" else f"{r['offset']}:{r['size']}"
+        notes = f"type: {r['type']}"
+        if (r["section"], r["field"], val) in held:
+            dropped += 1
+            continue
+        if any(h[0] == r["section"] and h[1] == r["field"] for h in held):
+            notes += "; spec-layout.tsv holds this field at another offset (it counts a bit field from bit 0 of its own word and puts the field after it at the end of the sizes above it); this offset is from the start of the structure"
+        key = f"{r['field']}|{grp}|{val}"
+        out_rows.append([r["field"], grp, val, key, "ms-vhdx:" + r["ref"] + "@" + ver, r["how"], notes])
+    for c in out_rows:
+        need(not any("\t" in x or "\n" in x for x in c), f"tab in cell {c}")
+    need(len({c[3] for c in out_rows}) == len(out_rows), "duplicate keys in the written rows")
+    cols = ["item", "group", "value", "key", "ref", "how", "notes"]
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         f.write("\t".join(cols) + "\n")
-        for r in rows:
-            f.write("\t".join(str(r[c]) for c in cols) + "\n")
+        for r in out_rows:
+            f.write("\t".join(r) + "\n")
+    rows = out_rows
+    report.append(f"{dropped} rows left out: spec-layout.tsv holds them with the same section, field, offset and size")
     print("\n".join(report))
     for pr in problems:
         print("CHECK FAILED: " + pr, file=sys.stderr)

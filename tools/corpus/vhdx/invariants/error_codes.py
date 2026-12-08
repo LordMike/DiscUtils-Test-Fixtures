@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Anchor lists for VHDX: documented error codes and documented checker outcomes.
 
-Run:   python tools/corpus/vhdx/invariants/error_codes.py SRC_ROOT REPO_ROOT
+Run:   PYTHONUTF8=1 python tools/corpus/vhdx/invariants/error_codes.py SRC_ROOT REPO_ROOT
 Needs: Python 3.8+. SRC_ROOT holds the fetched trees named in catalog/vhdx/sources.json, each at
        SRC_ROOT/<name>/<tag-or-version>/ (sdk-api, win32, windowsserverdocs, learn-snapshots,
        windows-sdk-virtdisk). The tag is read from REPO_ROOT/catalog/vhdx/sources.json.
-Writes REPO_ROOT/catalog/vhdx/invariants/error-codes.tsv      (code name meaning ref at quote)
-       REPO_ROOT/catalog/vhdx/invariants/checker-outcomes.tsv (tool outcome meaning ref at quote)
+Writes REPO_ROOT/catalog/vhdx/invariants/error-codes.tsv      (item group value key ref how notes)
+       REPO_ROOT/catalog/vhdx/invariants/checker-outcomes.tsv (item group value key ref how notes)
+  error-codes:      item = error name, group = the documentation page (file stem), value = the code as the page gives it
+  checker-outcomes: item = outcome, group = tool, value = empty
+  key = item|group|value; ref = <source>:<path>:<line>; how = text; notes = meaning; quote; commit or version read
 Each row is located by a verbatim quote that must occur on exactly one line of the named file; the
 line number is computed, not typed. Exits non-zero (2) if a file is missing, a quote is absent or
 ambiguous, or the self-check disagrees. Self-check (a second way): (1) the Msvm return-value
@@ -157,9 +160,23 @@ def write(path, header, data):
                     die("tab or newline in a field: %r" % c)
             f.write("\t".join(r) + "\n")
 
+def newrow(item, group, value, ref, meaning, quote, at):
+    tn, rest = ref.split("/", 1)
+    return (item, group, value, "%s|%s|%s" % (item, group, value), tn + ":" + rest, "text",
+            "%s; quote: %s; at %s" % (meaning, quote, at))
+
+def stem(ref):
+    return ref.rsplit(":", 1)[0].rsplit("/", 1)[-1].rsplit(".", 1)[0]
+
 OUT = os.path.join(REPO, "catalog", "vhdx", "invariants")
-write(os.path.join(OUT, "error-codes.tsv"), ["code", "name", "meaning", "ref", "at", "quote"], rows)
-write(os.path.join(OUT, "checker-outcomes.tsv"), ["tool", "outcome", "meaning", "ref", "at", "quote"], crow)
+COLS = ["item", "group", "value", "key", "ref", "how", "notes"]
+out_rows = [newrow(r[1], stem(r[3]), r[0], r[3], r[2], r[5], r[4]) for r in rows]
+out_crow = [newrow(r[1], r[0], "", r[3], r[2], r[5], r[4]) for r in crow]
+for lst in (out_rows, out_crow):
+    if len({r[3] for r in lst}) != len(lst):
+        die("duplicate keys in a list")
+write(os.path.join(OUT, "error-codes.tsv"), COLS, out_rows)
+write(os.path.join(OUT, "checker-outcomes.tsv"), COLS, out_crow)
 
 # --- self-check
 # (1) count by regex over the raw page text
@@ -193,11 +210,12 @@ for fn in ("error-codes.tsv", "checker-outcomes.tsv"):
     assert tl[-1] == ""
     for l in tl[1:-1]:
         c = l.split("\t")
-        if len(c) != 6 or not all(c):
+        if len(c) != 7 or not (c[0] and c[1] and c[3] and c[4] and c[5] and c[6]):
             die("self-check: bad row in %s: %r" % (fn, l))
-        tn, rest = c[3].split("/", 1)
+        tn, rest = c[4].split(":", 1)
         rel, ln = rest.rsplit(":", 1)
-        if c[5] not in lines_of(os.path.join(tree(tn)[0], rel))[int(ln) - 1]:
-            die("self-check: quote not at ref in %s: %r" % (fn, c[3]))
+        q = c[6].split("; quote: ", 1)[1].rsplit("; at ", 1)[0]
+        if q not in lines_of(os.path.join(tree(tn)[0], rel))[int(ln) - 1]:
+            die("self-check: quote not at ref in %s: %r" % (fn, c[4]))
 print("error-codes.tsv: %d rows; checker-outcomes.tsv: %d rows; ERROR_* tokens seen: %d (ignored with reason: %d)"
       % (len(rows), len(crow), len(seen), len([t for t in seen if t in IGNORED])))

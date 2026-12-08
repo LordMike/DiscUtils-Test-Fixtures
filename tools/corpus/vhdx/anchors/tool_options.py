@@ -3,24 +3,27 @@
 creates or changes a VHDX, extracted from the fetched documentation (never retyped).
 
 Run (from any shell; needs Python 3.8+, no packages):
-    python tools/corpus/vhdx/anchors/tool_options.py [--src DIR] [--repo DIR] [--at-version V] [--out FILE]
+    PYTHONUTF8=1 python tools/corpus/vhdx/anchors/tool_options.py [--src DIR] [--repo DIR] [--version V] [--out FILE]
 
   --src         source cache root (default: $CORPUS_SRC or ~/.cache/corpus-src). Needs the folders
                 learn-snapshots/<version>, win32/<commit>, windowsserverdocs/<commit>, as named in
                 catalog/vhdx/sources.json.
   --repo        repository root (default: two levels above tools/corpus/vhdx/anchors... found by
                 walking up from this script until catalog/vhdx/sources.json exists).
-  --at-version  version of the learn-snapshots document set (default: the version in sources.json).
+  --version     (aliases --at-version, --at-tag) version of the learn-snapshots document set (default: the version in sources.json).
                 The documents here are pinned once (git commits and one dated snapshot set); they do
                 not follow the MS-VHDX revisions, so any other value exits non-zero (4).
-  --out         TSV to write (default: <repo>/catalog/vhdx/anchors/tool-options.tsv).
+  --out         TSV to write (default: <repo>/catalog/vhdx/anchors/recipe/tool-options.tsv).
 
-Output: a TSV with a header row; one row per option. Columns:
-  tool, command_or_method, option, value_type_or_values, default_if_stated, ref, how,
-  source_kind, parameter_sets, doc_text
+Output: a TSV with a header row; one row per option. Columns: item, group, value, key, ref, how, notes
+  item         the option
+  group        `<tool> <command_or_method>`
+  value        value_type_or_values
+  key          item|group|value
   how          `parsed` (from a syntax block, parameter table or MOF member) or `text-only` (regex on prose)
-  ref          <file>:<line>; file is a learn-snapshots file name, or a path inside the git tree
-  source_kind  learn-snapshot@<version> or git:<source>@<commit>
+  ref          <source>:<file>:<line>; source is learn-snapshots, win32 or windowsserverdocs (from sources.json)
+  notes        default, source version, parameter sets and the page's own words, as `name: text` parts
+This is a recipe list (anchors/recipe/): build vocabulary, never mapped.
 No quoting is used; tabs and newlines inside cells are replaced by spaces.
 
 Exit codes: 0 ok; 2 self-check failed; 3 an expected file/section/table is missing or unparsable;
@@ -34,6 +37,9 @@ import sys
 
 COLS = ["tool", "command_or_method", "option", "value_type_or_values", "default_if_stated",
         "ref", "how", "source_kind", "parameter_sets", "doc_text"]
+
+
+OUT_COLS = ["item", "group", "value", "key", "ref", "how", "notes"]
 
 
 class Fail(Exception):
@@ -697,7 +703,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--src", default=os.environ.get("CORPUS_SRC") or os.path.join(os.path.expanduser("~"), ".cache", "corpus-src"))
     ap.add_argument("--repo", default=None)
-    ap.add_argument("--at-version", default=None)
+    ap.add_argument("--version", "--at-version", "--at-tag", dest="at_version", default=None)
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     try:
@@ -782,12 +788,17 @@ def main():
         if checks:
             sys.stderr.write("SELF-CHECK FAILED:\n  " + "\n  ".join(checks) + "\n")
             return 2
-        out = a.out or os.path.join(repo, "catalog", "vhdx", "anchors", "tool-options.tsv")
+        out = a.out or os.path.join(repo, "catalog", "vhdx", "anchors", "recipe", "tool-options.tsv")
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         with open(out, "w", encoding="utf-8", newline="\n") as f:
-            f.write("\t".join(COLS) + "\n")
+            f.write("\t".join(OUT_COLS) + "\n")
             for r in ROWS:
-                f.write("\t".join(clean(r[c]) for c in COLS) + "\n")
+                item, group, value = clean(r["option"]), clean(r["tool"] + " " + r["command_or_method"]), clean(r["value_type_or_values"])
+                srcname = r["source_kind"].split(":", 1)[1].split("@")[0] if r["source_kind"].startswith("git:") else "learn-snapshots"
+                notes = "; ".join("%s: %s" % (n, clean(r[c])) for n, c in (("default", "default_if_stated"), ("from", "source_kind"),
+                                  ("parameter sets", "parameter_sets"), ("doc", "doc_text")) if clean(r[c]))
+                f.write("\t".join([item, group, value, "%s|%s|%s" % (item, group, value), "%s:%s" % (srcname, clean(r["ref"])),
+                                   clean(r["how"]), notes]) + "\n")
         sys.stdout.write("rows=%d out=%s\n" % (len(ROWS), out))
         sys.stdout.write("cmdlet options: %s\n" % json.dumps(counts, sort_keys=True))
         sys.stdout.write("wmi methods listed=%d parsed=%d unfetched=%s\n" % (n_methods, n_fetched, json.dumps(unfetched)))
