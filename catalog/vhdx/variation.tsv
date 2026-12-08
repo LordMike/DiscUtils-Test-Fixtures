@@ -248,9 +248,8 @@ log	damage-interrupted	typical: clean file, LogGuid zero, nothing to replay	case
 log	damage-interrupted	zero descriptor FileOffset not a multiple of 4 KB	invariant	ms-vhdx 2.3.1.2 FileOffset	VHDX-INV-LOG-015
 log	damage-interrupted	zero descriptor Reserved nonzero	invariant	ms-vhdx 2.3.1.2 Reserved	VHDX-INV-LOG-013
 log	damage-interrupted	zero descriptor signature not 'zero'	invariant	ms-vhdx 2.3.1.2 ZeroSignature	VHDX-INV-LOG-012
-metadata	members	File Parameters, Virtual Disk Size, Virtual Disk ID, Logical Sector Size, Physical Sector Size	n/a	anchors spec-layout 2.6.2.1-2.6.2.5; Parent Locator Header and Entry (2.6.2.6.x) belong to object parent locator and chain	
-metadata	members	Metadata Table Header, Metadata Table Entry	n/a	anchors spec-layout 2.6.1.1, 2.6.1.2	
-metadata	members	user metadata items (payload of entries with IsUser set; opaque to the format)	n/a	ms-vhdx 2.6.1.2 IsUser	
+metadata	members	2.6.1.1 Metadata Table Header, 2.6.1.2 Metadata Table Entry	n/a	struct anchors (spec-layout.tsv, structure-extra.tsv)	
+metadata	members	2.6.2.1 File Parameters, 2.6.2.2 Virtual Disk Size, 2.6.2.3 Virtual Disk ID, 2.6.2.4 Logical Sector Size, 2.6.2.5 Physical Sector Size	n/a	struct anchors (spec-layout.tsv); user metadata item contents are opaque to the format	
 metadata	length-count	1024 entries with IsUser set, the stated maximum	case	ms-vhdx 2.6.1.2 IsUser	VHDX-USERMETA-004
 metadata	length-count	1025 or more entries with IsUser set	out-of-limit	ms-vhdx 2.6.1.2 IsUser	VHDX-INV-META-010
 metadata	length-count	BlockSize a power of two strictly between the bounds (2, 4, 8, 16, 32, 64, 128 MB as variants; 32 MB is the usual Windows size)	case	ms-vhdx 2.6.2.1; New-VHD Example 4	VHDX-PARAM-005
@@ -330,9 +329,7 @@ metadata	damage-interrupted	interrupted creation: table written, items not (ever
 metadata	damage-interrupted	pending log entry updating the metadata region	case	ms-vhdx 2.3	VHDX-LOG-027
 metadata	damage-interrupted	two entries with the same ItemID and IsUser (duplicate item in the table)	invariant	ms-vhdx 2.6.1.2 ItemID (ItemID and IsUser pair MUST be unique)	VHDX-INV-META-004
 metadata	damage-interrupted	typical: undamaged table and items	case	ms-vhdx 2.6	VHDX-META-001
-parent locator and chain	members	Parent Locator Header (LocatorType, Reserved, KeyValueCount), Parent Locator Entry (KeyOffset, ValueOffset, KeyLength, ValueLength)	n/a	struct anchors spec-layout.tsv, ms-vhdx 2.6.2.6.1, 2.6.2.6.2	
-parent locator and chain	members	VHDX Parent Locator key-value list (parent_linkage, parent_linkage2, relative_path, volume_path, absolute_win32_path), UTF-16LE key and value strings	n/a	struct anchors spec-layout.tsv and structure-extra.tsv, ms-vhdx 2.6.2.6.3	
-parent locator and chain	members	chain of files a reader resolves: File Parameters HasParent, header DataWriteGuid (the link target), Virtual Disk ID, Virtual Disk Size and sector sizes compared across child and parent	n/a	ms-vhdx 1.3, 2.2.2, 2.6.2.1, 2.6.2.6.3	
+parent locator and chain	members	2.6.2.6.1 Parent Locator Header, 2.6.2.6.2 Parent Locator Entry, 2.6.2.6.3 VHDX Parent Locator key-value list	n/a	struct anchors; the chain a reader resolves is File Parameters HasParent plus the header DataWriteGuid link (structs of the metadata and header objects)	
 parent locator and chain	length-count	KeyValueCount 0: header only, no entries, HasParent set	invariant	ms-vhdx 2.6.2.6.3 (parent_linkage MUST be present)	VHDX-INV-DIFF-006
 parent locator and chain	length-count	KeyValueCount larger than the entry table that fits the item (far side of the metadata item maximum of 1 MB)	out-of-limit	ms-vhdx 2.6.2.6.1, 2.6.1.2 Length at most 1 MB	VHDX-INV-DIFF-015,VHDX-INV-META-008
 parent locator and chain	length-count	all five defined keys: parent_linkage2 beside parent_linkage and the three paths	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-034
@@ -425,8 +422,7 @@ parent locator and chain	damage-interrupted	no path key (relative_path, volume_p
 parent locator and chain	damage-interrupted	parent_linkage differs from the parent DataWriteGuid (parent changed by a merge or a write)	invariant	ms-vhdx 2.6.2.6.3	VHDX-INV-DIFF-009
 parent locator and chain	damage-interrupted	typical: undamaged chain, every link resolves and matches	case	ms-vhdx 1.3	VHDX-DIFF-001
 parent locator and chain	damage-interrupted	volume_path in a form other than the volume GUID path	invariant	ms-vhdx 2.6.2.6.3	VHDX-INV-DIFF-011
-region table	members	Region Table 1 (192 KB), Region Table 2 (256 KB): the two 64 KB table copies (2.2.3)	n/a	anchors structure-extra, constants First/Second region table offset	
-region table	members	Region Table Header (2.2.3.1), Region Table Entry (2.2.3.2)	n/a	anchors spec-layout 2.2.3.1, 2.2.3.2	
+region table	members	2.2.3 Header section, 2.2.3.1 Region Table Header, 2.2.3.2 Region Table Entry	n/a	struct anchors: Region Table 1 (192 KB) and Region Table 2 (256 KB), their header and entries	
 region table	length-count	BAT or metadata Length above what its contents need (free tail in the region)	case	ms-vhdx 2.2.3.2 Length	VHDX-REGION-011
 region table	length-count	EntryCount 0 (no entries) or entries present but the BAT or the metadata entry is missing (includes EntryCount 1)	invariant	qemu:block/vhdx.c vhdx_open_region_tables bat_rt_found; ms-vhdx 2.2.3.1, 2.2.3.2	VHDX-INV-LAYOUT-100
 region table	length-count	EntryCount 2047, the stated maximum (entries fill the 64 KB table)	case	ms-vhdx 2.2.3.1 EntryCount	VHDX-REGION-004
@@ -475,8 +471,7 @@ region table	damage-interrupted	a region overlaps the log	invariant	ms-vhdx 2.2.
 region table	damage-interrupted	interrupted table update leaving copy 1 new and copy 2 old	case	ms-vhdx 2.2.3 (updates through the log); the operation is a recipe lead	VHDX-REGION-015
 region table	damage-interrupted	regions overlap each other or the header section	invariant	ms-vhdx 2.2.3.2	VHDX-INV-LAYOUT-020
 region table	damage-interrupted	typical: undamaged	case	ms-vhdx 2.2.3	VHDX-REGION-001
-sector bitmap	members	sector bitmap BAT entry states SB_BLOCK_NOT_PRESENT, SB_BLOCK_PRESENT (2.5.1.2 reading of the 64-bit BAT entry, struct owned by object BAT)	n/a	constants.tsv SB_BLOCK_NOT_PRESENT, SB_BLOCK_PRESENT, Sector bitmap BAT entry state reserved values	
-sector bitmap	members	sector bitmap block (2.4: 1 MB, one bit per logical sector, 2^23 sectors per block)	n/a	no struct anchor: constants.tsv Sector bitmap block size and Sectors described by one sector bitmap block (text-only)	
+sector bitmap	members	2.4 Sector Bitmap Block	n/a	struct anchors (structure-extra.tsv); its BAT entries (2.5.1.2 states) belong to the BAT object struct 2.5.1 BAT Entry	
 sector bitmap	length-count	VirtualDiskSize above 64 TB (more sector bitmap blocks than the maximum)	out-of-limit	ms-vhdx 2.6.2.2; qemu:block/vhdx.c -EFBIG (metadata object)	VHDX-INV-META-018
 sector bitmap	length-count	VirtualDiskSize an exact multiple of the chunk size: last chunk fully covered, last BAT entry a sector bitmap entry	case	ms-vhdx 2.5 Total BAT Entries (BAT object)	VHDX-BAT-008
 sector bitmap	length-count	bitmap block at the first 1 MB slot after the last region of the region table	case	ms-vhdx 2.5.1 FileOffsetMB (block after the header section, overlapping nothing)	VHDX-SBM-025

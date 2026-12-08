@@ -223,3 +223,5 @@ structure-extra	parent_linkage2|2.6.2.6.3 VHDX Parent Locator key-value list|-:v
 structure-extra	parent_linkage|2.6.2.6.3 VHDX Parent Locator key-value list|-:variable	VHDX-DIFF-001,VHDX-PLOC-010	
 structure-extra	relative_path|2.6.2.6.3 VHDX Parent Locator key-value list|-:variable	VHDX-PLOC-002,VHDX-PLOC-003,VHDX-PLOC-004,VHDX-PLOC-005,VHDX-PLOC-008,VHDX-PLOC-015,VHDX-PLOC-016	
 structure-extra	volume_path|2.6.2.6.3 VHDX Parent Locator key-value list|-:variable	VHDX-PLOC-002,VHDX-PLOC-003,VHDX-PLOC-004,VHDX-PLOC-005,VHDX-PLOC-014,VHDX-PLOC-015,VHDX-PLOC-017	
+structure-extra	Sector Bitmap Block|2.4 Sector Bitmap Block|0:1048576	VHDX-SBM-003,VHDX-SBM-008,VHDX-SBM-010,VHDX-SBM-012,VHDX-SBM-014,VHDX-SBM-024	
+structure-extra	Sector bits (one per logical sector, bit 0 of byte 0 first)|2.4 Sector Bitmap Block|b0:8388608	VHDX-SBM-004,VHDX-SBM-005,VHDX-SBM-006,VHDX-SBM-015,VHDX-SBM-018,VHDX-SBM-028	

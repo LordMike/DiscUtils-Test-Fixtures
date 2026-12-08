@@ -446,9 +446,7 @@
     }
    ],
    "paths": [
-    "vhdx-format-spec-v1.00.txt",
-    "ms-vhdx.txt",
-    "ms-winerrata-vhdx.txt"
+    "ms-vhdx.txt"
    ],
    "writers": [],
    "version": "8.0"

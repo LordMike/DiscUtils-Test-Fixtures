@@ -20,3 +20,5 @@ parent_linkage2	2.6.2.6.3 VHDX Parent Locator key-value list	-:variable	parent_l
 relative_path	2.6.2.6.3 VHDX Parent Locator key-value list	-:variable	relative_path|2.6.2.6.3 VHDX Parent Locator key-value list|-:variable	ms-vhdx:ms-vhdx.txt:573@8.0	text-only	type: Path (UTF-16LE string)
 volume_path	2.6.2.6.3 VHDX Parent Locator key-value list	-:variable	volume_path|2.6.2.6.3 VHDX Parent Locator key-value list|-:variable	ms-vhdx:ms-vhdx.txt:574@8.0	text-only	type: Path (UTF-16LE string)
 absolute_win32_path	2.6.2.6.3 VHDX Parent Locator key-value list	-:variable	absolute_win32_path|2.6.2.6.3 VHDX Parent Locator key-value list|-:variable	ms-vhdx:ms-vhdx.txt:575@8.0	text-only	type: Path (UTF-16LE string)
+Sector Bitmap Block	2.4 Sector Bitmap Block	0:1048576	Sector Bitmap Block|2.4 Sector Bitmap Block|0:1048576	ms-vhdx:ms-vhdx.txt:361@8.0	parsed	type: block (1 MB)
+Sector bits (one per logical sector, bit 0 of byte 0 first)	2.4 Sector Bitmap Block	b0:8388608	Sector bits (one per logical sector, bit 0 of byte 0 first)|2.4 Sector Bitmap Block|b0:8388608	ms-vhdx:ms-vhdx.txt:362@8.0	computed	type: bit field; 1 = sector in this file, 0 = from parent; 2^23 bits = 1 MB

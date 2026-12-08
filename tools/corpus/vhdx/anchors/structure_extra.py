@@ -225,6 +225,23 @@ def descriptor_sector(lines, rows_out, report):
     report.append("Log descriptor sectors: 64 + 126*32 = 4096, 128*32 = 4096")
 
 
+def sector_bitmap(lines, rows_out, report):
+    sec = HEAD.match(lines[find_heading(lines, "Blocks")].rstrip()).group(1)
+    i = find_line(lines, r"^Sector bitmap blocks are always 1 MB in size")
+    j = find_line(lines, r"^Each sector bitmap block contains a bit for each logical sector in the file")
+    need("Bit 0 (that is, bit 0 of byte 0) is the entry for the first virtual sector" in lines[j], "bit order sentence changed")
+    k = find_line(lines, r"^The number of sectors that can be described in each sector bitmap block is 223")
+    f = find_line(lines, r"Chunk Ratio = \(2\^23 \* LogicalSectorSize\) / BlockSize")
+    mb, bits = 1024 * 1024, 2 ** 23
+    need(bits // 8 == mb, "2^23 bits are not 1 MB")
+    rows_out.append(dict(structure="Sector Bitmap Block", field="Sector Bitmap Block", offset=0, unit="byte", size=mb,
+                         type="block (1 MB)", section=sec, ref=f"{FILE}:{i + 1}", how="parsed"))
+    rows_out.append(dict(structure="Sector Bitmap Block", field="Sector bits (one per logical sector, bit 0 of byte 0 first)", offset=0,
+                         unit="bit", size=bits, type="bit field; 1 = sector in this file, 0 = from parent; 2^23 bits = 1 MB",
+                         section=sec, ref=f"{FILE}:{j + 1}", how="computed"))
+    report.append(f"Sector Bitmap Block: 1 MB (line {i + 1}), 2^23 bits = {bits // 8} bytes (lines {k + 1}, {f + 1})")
+
+
 def parent_keys(lines, rows_out, report):
     h = find_heading(lines, "VHDX Parent Locator")
     sec = HEAD.match(lines[h].rstrip()).group(1)
@@ -277,6 +294,7 @@ def main():
             if sname == "Log Entry Header":
                 steps.append(lambda: descriptor_sector(lines, rows, report))
         steps.append(lambda: parent_keys(lines, rows, report))
+        steps.append(lambda: sector_bitmap(lines, rows, report))
         for st in steps:
             try:
                 st()

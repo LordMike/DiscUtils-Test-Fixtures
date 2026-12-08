@@ -66,14 +66,14 @@ spec-rules	2.2.3.2#3|2.2.3.2 Region Table Entry|MUST	VHDX-INV-LAYOUT-018
 spec-rules	2.2.3.2#4|2.2.3.2 Region Table Entry|MUST	VHDX-INV-LAYOUT-019	
 spec-rules	2.2.3.2#5|2.2.3.2 Region Table Entry|MAY	not-relevant	permission (MAY set the space after the last entry to zero), not a rule; nonzero is VHDX-REGION-005
 spec-rules	2.3#1|2.3 Log|MUST	not-relevant	describes what the log holds (definition); no rule on stored bytes
-spec-rules	2.3#2|2.3 Log|MUST	VHDX-INV-LOG-025,VHDX-INV-LOG-026	
+spec-rules	2.3#2|2.3 Log|MUST	not-relevant	rule on program behaviour (what the log is used for); retired invariants LOG-025 and LOG-026 moved to recipes VHDX-R-015 and VHDX-R-016
 spec-rules	2.3.1#1|2.3.1 Log Entry|MUST	VHDX-INV-LOG-022	
 spec-rules	2.3.1.1#10|2.3.1.1 Entry Header|SHOULD	not-relevant	SHOULD on the value a writer chooses; no MUST on stored bytes
 spec-rules	2.3.1.1#1|2.3.1.1 Entry Header|MUST	VHDX-INV-LOG-001	
 spec-rules	2.3.1.1#2|2.3.1.1 Entry Header|MUST	VHDX-INV-LOG-003,VHDX-INV-LOG-004	
 spec-rules	2.3.1.1#4|2.3.1.1 Entry Header|MUST	VHDX-INV-LOG-007	
 spec-rules	2.3.1.1#5|2.3.1.1 Entry Header|MUST NOT	VHDX-INV-LOG-008	
-spec-rules	2.3.1.1#6|2.3.1.1 Entry Header|MUST	VHDX-INV-LOG-031	
+spec-rules	2.3.1.1#6|2.3.1.1 Entry Header|MUST	not-relevant	rule on a writer step (file size at the time of the entry); retired invariant LOG-031 moved to recipe VHDX-R-017
 spec-rules	2.3.1.1#7|2.3.1.1 Entry Header|MUST	not-relevant	rule on a writer step before shrinking a file; no rule on stored bytes
 spec-rules	2.3.1.1#8|2.3.1.1 Entry Header|SHOULD	not-relevant	SHOULD on the value a writer chooses; no MUST on stored bytes
 spec-rules	2.3.1.1#9|2.3.1.1 Entry Header|MUST	VHDX-INV-LOG-009,VHDX-INV-LOG-010	
@@ -150,3 +150,10 @@ spec-rules	2.6.2.6.3#5|2.6.2.6.3 VHDX Parent Locator|MUST NOT	VHDX-INV-DIFF-011
 spec-rules	2.6.2.6.3#6|2.6.2.6.3 VHDX Parent Locator|MUST	VHDX-INV-DIFF-012	
 spec-rules	5#1|5 Appendix A: Product Behavior|SHOULD	not-relevant	generic statement that SHOULD and SHOULD NOT prescriptions are product behaviour; it names no structure and states no rule on stored bytes
 spec-rules	5#2|5 Appendix A: Product Behavior|MAY	not-relevant	generic statement about the term MAY; it names no structure and states no rule on stored bytes
+spec-rules	2.2.2#13|2.2.2 Headers|MUST	VHDX-INV-LOG-027	
+spec-rules	2.3.1.1#3|2.3.1.1 Entry Header|MUST	VHDX-INV-LOG-004	
+spec-rules	2.3.1.1#11|2.3.1.1 Entry Header|MUST	VHDX-INV-LOG-010	
+spec-rules	2.3.1.2#5|2.3.1.2 Zero Descriptor|MUST	VHDX-INV-LOG-015	
+spec-rules	2.6.2.6.2#3|2.6.2.6.2 Parent Locator Entry|MUST	VHDX-INV-DIFF-002	
+spec-rules	2.6.2.6.2#4|2.6.2.6.2 Parent Locator Entry|MUST	VHDX-INV-DIFF-002	
+spec-rules	2.5.1.1#4|2.5.1.1 Payload BAT Entry States|MUST	not-relevant	a transition-time option for a writer (option 3 of the UNMAPPED state); same sentence as 2.5.1.1#2, which cannot be told from option 1 in stored bytes, so no stored state violates it
