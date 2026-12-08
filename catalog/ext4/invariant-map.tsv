@@ -132,7 +132,7 @@ check-sites	fs/ext4/namei.c:ext4_get_first_dir_block#2|-EFSCORRUPTED|*retval = -
 check-sites	fs/ext4/namei.c:ext4_get_first_dir_block#4|-EFSCORRUPTED|*retval = -EFSCORRUPTED;	EXT4-INV-DIR-008	
 check-sites	fs/ext4/namei.c:ext4_get_parent#2|-EFSCORRUPTED|return ERR_PTR(-EFSCORRUPTED);	EXT4-INV-DIR-009,EXT4-INV-DIR-004	
 check-sites	fs/ext4/namei.c:ext4_lookup#2|-EFSCORRUPTED|return ERR_PTR(-EFSCORRUPTED);	EXT4-INV-DIR-004	
-check-sites	fs/ext4/namei.c:ext4_lookup#4|-EFSCORRUPTED|return ERR_PTR(-EFSCORRUPTED);	not-relevant	missing: see leads.jsonl #1
+check-sites	fs/ext4/namei.c:ext4_lookup#4|-EFSCORRUPTED|return ERR_PTR(-EFSCORRUPTED);	not-relevant	case-side: EXT4-LINK-6004 (debugfs link builds it)
 check-sites	fs/ext4/namei.c:ext4_lookup#6|-EFSCORRUPTED|return ERR_PTR(-EFSCORRUPTED);	EXT4-INV-LINKS-009	
 check-sites	fs/ext4/namei.c:ext4_rename#2|-EFSCORRUPTED|return -EFSCORRUPTED;	EXT4-INV-LINKS-009	
 check-sites	fs/ext4/namei.c:ext4_rename_dir_prepare#1|-EFSCORRUPTED|return -EFSCORRUPTED;	EXT4-INV-LINKS-015,EXT4-INV-DIR-009	
@@ -171,7 +171,7 @@ check-sites	fs/ext4/xattr.c:ext4_xattr_block_set#2|-EFSCORRUPTED|if (error == -E
 check-sites	fs/ext4/xattr.c:ext4_xattr_inode_get#2|-EFSCORRUPTED|err = -EFSCORRUPTED;	EXT4-INV-XATTR-010	
 check-sites	fs/ext4/xattr.c:ext4_xattr_inode_iget#2|-EFSCORRUPTED|return -EFSCORRUPTED;	EXT4-INV-XATTR-009	
 check-sites	fs/ext4/xattr.c:ext4_xattr_inode_iget#5|-EFSCORRUPTED|return -EFSCORRUPTED;	EXT4-INV-XATTR-015	
-check-sites	fs/ext4/xattr.c:ext4_xattr_inode_read#1|-EFSCORRUPTED|ret = -EFSCORRUPTED;	not-relevant	missing: see leads.jsonl #2
+check-sites	fs/ext4/xattr.c:ext4_xattr_inode_read#1|-EFSCORRUPTED|ret = -EFSCORRUPTED;	not-relevant	case-side: EXT4-XATTR-020 (debugfs punch on the EA inode builds it)
 check-sites	fs/ext4/xattr.c:ext4_xattr_inode_update_ref#2|-EFSCORRUPTED|ret = -EFSCORRUPTED;	EXT4-INV-XATTR-015,EXT4-INV-XATTR-016	
 check-sites	fs/ext4/xattr.c:ext4_xattr_inode_verify_hashes#1|-EFSCORRUPTED|return -EFSCORRUPTED;	EXT4-INV-XATTR-018	
 check-sites	fs/ext4/xattr.c:ext4_xattr_inode_verify_hashes#2|-EFSCORRUPTED|return -EFSCORRUPTED;	EXT4-INV-XATTR-017	
@@ -427,7 +427,7 @@ check-sites	fs/ext4/move_extent.c:mext_check_validity#3|ext4_msg(KERN_ERR)|ext4_
 check-sites	fs/ext4/move_extent.c:mext_check_validity#4|ext4_msg(KERN_ERR)|ext4_msg(sb, KERN_ERR,	not-relevant	not a volume form: EXT4_IOC_MOVE_EXT ioctl refusal
 check-sites	fs/ext4/move_extent.c:mext_check_validity#5|ext4_msg(KERN_ERR)|ext4_msg(sb, KERN_ERR,	not-relevant	not a volume form: EXT4_IOC_MOVE_EXT ioctl refusal
 check-sites	fs/ext4/orphan.c:ext4_init_orphan_info#1|ext4_msg(KERN_ERR)|ext4_msg(sb, KERN_ERR, "get orphan inode failed");	EXT4-INV-STATE-006,EXT4-INV-STATE-008,EXT4-INV-INODES-007	
-check-sites	fs/ext4/orphan.c:ext4_init_orphan_info#2|ext4_msg(KERN_ERR)|ext4_msg(sb, KERN_ERR, "orphan file too big: %llu",	not-relevant	missing: see leads.jsonl #1
+check-sites	fs/ext4/orphan.c:ext4_init_orphan_info#2|ext4_msg(KERN_ERR)|ext4_msg(sb, KERN_ERR, "orphan file too big: %llu",	not-relevant	case-side: EXT4-ORPHAN-017 (mke2fs -E orphan_file_size builds it)
 check-sites	fs/ext4/orphan.c:ext4_orphan_cleanup#1|ext4_msg(KERN_ERR)|ext4_msg(sb, KERN_ERR, "write access "	not-relevant	not a volume form: read-only block device (mount environment)
 check-sites	fs/ext4/orphan.c:ext4_orphan_cleanup#2|ext4_msg(KERN_ERR)|ext4_msg(sb, KERN_ERR,	EXT4-INV-QUOTA-001,EXT4-INV-QUOTA-003,EXT4-INV-QUOTA-006,EXT4-INV-QUOTA-007	
 check-sites	fs/ext4/orphan.c:ext4_orphan_cleanup#3|ext4_msg(KERN_ERR)|ext4_msg(sb, KERN_ERR,	not-relevant	not a volume form: journaled quota file named by a mount option (usrjquota=)
@@ -468,8 +468,8 @@ check-sites	fs/ext4/super.c:ext4_check_descriptors#6|ext4_msg(KERN_ERR)|ext4_msg
 check-sites	fs/ext4/super.c:ext4_check_descriptors#7|ext4_msg(KERN_ERR)|ext4_msg(sb, KERN_ERR, "ext4_check_descriptors: "	EXT4-INV-LAYOUT-020,EXT4-INV-ALLOC-011	
 check-sites	fs/ext4/super.c:ext4_check_descriptors#8|ext4_msg(KERN_ERR)|ext4_msg(sb, KERN_ERR, "ext4_check_descriptors: "	EXT4-INV-LAYOUT-020,EXT4-INV-ALLOC-011	
 check-sites	fs/ext4/super.c:ext4_check_descriptors#9|ext4_msg(KERN_ERR)|ext4_msg(sb, KERN_ERR, "ext4_check_descriptors: "	EXT4-INV-LAYOUT-019	
-check-sites	fs/ext4/super.c:ext4_check_feature_compatibility#1|ext4_msg(KERN_ERR)|ext4_msg(sb, KERN_ERR,	not-relevant	missing: see leads.jsonl #2
-check-sites	fs/ext4/super.c:ext4_check_feature_compatibility#2|ext4_msg(KERN_ERR)|ext4_msg(sb, KERN_ERR,	not-relevant	missing: see leads.jsonl #2
+check-sites	fs/ext4/super.c:ext4_check_feature_compatibility#1|ext4_msg(KERN_ERR)|ext4_msg(sb, KERN_ERR,	not-relevant	case-side: EXT4-SB-6200 (mke2fs -o hurd -O 64bit / tune2fs -O ea_inode)
+check-sites	fs/ext4/super.c:ext4_check_feature_compatibility#2|ext4_msg(KERN_ERR)|ext4_msg(sb, KERN_ERR,	not-relevant	case-side: EXT4-SB-6200 (mke2fs -o hurd -O 64bit / tune2fs -O ea_inode)
 check-sites	fs/ext4/super.c:ext4_check_feature_compatibility#3|ext4_msg(KERN_ERR)|ext4_msg(sb, KERN_ERR, "couldn't mount as ext2 due "	not-relevant	not a volume form: file system type argument of the mount (ext2 alias)
 check-sites	fs/ext4/super.c:ext4_check_feature_compatibility#4|ext4_msg(KERN_ERR)|ext4_msg(sb, KERN_ERR, "couldn't mount as ext3 due "	not-relevant	not a volume form: file system type argument of the mount (ext3 alias)
 check-sites	fs/ext4/super.c:ext4_check_feature_compatibility#5|ext4_msg(KERN_ERR)|ext4_msg(sb, KERN_ERR, "unsupported blocksize for DAX\n");	not-relevant	not a volume form: mount option (dax) and device property
@@ -1145,13 +1145,13 @@ e2fsprogs-tests	f_uninit_inode_past_unused|f_|expect.1,expect.2,image.gz,name	EX
 e2fsprogs-tests	f_uninit_last_uninit|f_|expect.1,expect.2,name,script	EXT4-INV-LAYOUT-024	
 e2fsprogs-tests	f_uninit_restart_fsck|f_|expect.1,expect.2,image.gz,name	EXT4-INV-LAYOUT-027,EXT4-INV-ALLOC-024,EXT4-INV-DIR-014	
 e2fsprogs-tests	f_uninit_set_inode_not_set|f_|expect.1,expect.2,image.gz,name	EXT4-INV-LAYOUT-025,EXT4-INV-LAYOUT-028	
-e2fsprogs-tests	f_unshare_blocks_no_space|f_|expect.1,expect.2,image.gz,name,script	not-relevant	missing: see leads.jsonl #2
-e2fsprogs-tests	f_unshare_blocks_ok|f_|expect.1,expect.2,image.gz,name,script	not-relevant	missing: see leads.jsonl #2
+e2fsprogs-tests	f_unshare_blocks_no_space|f_|expect.1,expect.2,image.gz,name,script	not-relevant	case-side: EXT4-ALLOC-930 (debugfs copies a block map)
+e2fsprogs-tests	f_unshare_blocks_ok|f_|expect.1,expect.2,image.gz,name,script	not-relevant	case-side: EXT4-ALLOC-930 (debugfs copies a block map)
 e2fsprogs-tests	f_unsorted_EAs|f_|expect.1,expect.2,image.gz,name	EXT4-INV-HTREE-018	
 e2fsprogs-tests	f_unused_itable|f_|expect.1,expect.2,image.gz,name	EXT4-INV-LAYOUT-027,EXT4-INV-ALLOC-024	
 e2fsprogs-tests	f_valid_ea_in_inode|f_|expect.1,image.gz,name,script	not-relevant	case-side: EXT4-XATTR-020
 e2fsprogs-tests	f_verity|f_|expect.1,image.gz,mkimage.sh,name,script	not-relevant	case-side: EXT4-VERITY-002
-e2fsprogs-tests	f_write_ea_no_extra_isize|f_|expect.1,expect.2,image.gz,name	not-relevant	missing: see leads.jsonl #1
+e2fsprogs-tests	f_write_ea_no_extra_isize|f_|expect.1,expect.2,image.gz,name	not-relevant	case-side: EXT4-INLINE-050 (debugfs/fuse2fs leave the flag without system.data)
 e2fsprogs-tests	f_write_ea_toobig_extra_isize|f_|expect.1,expect.2,image.gz,name	EXT4-INV-INODES-001	
 e2fsprogs-tests	f_write_ea_toosmall_extra_isize|f_|expect.1,expect.2,image.gz,name	EXT4-INV-INODES-001	
 e2fsprogs-tests	f_yes|f_|expect,script	EXT4-INV-ALLOC-003,EXT4-INV-ALLOC-015,EXT4-INV-ALLOC-016,EXT4-INV-EXTENTS-010,EXT4-INV-INODES-012,EXT4-INV-INODES-026,EXT4-INV-STATE-001,EXT4-INV-XATTR-023	
@@ -1431,7 +1431,7 @@ problem-codes	PR_1_BAD_PRIMARY_BLOCK_PROMPT|pass1|0x010018	EXT4-INV-LAYOUT-035
 problem-codes	PR_1_BAD_PRIMARY_GROUP_DESCRIPTOR|pass1|0x01001A	EXT4-INV-LAYOUT-035	
 problem-codes	PR_1_BAD_PRIMARY_SUPERBLOCK|pass1|0x010019	EXT4-INV-LAYOUT-035	
 problem-codes	PR_1_BAD_SUPERBLOCK|pass1|0x01001B	EXT4-INV-LAYOUT-035	
-problem-codes	PR_1_BBINODE_BAD_METABLOCK|pass1|0x010015	not-relevant	missing: see leads.jsonl #1
+problem-codes	PR_1_BBINODE_BAD_METABLOCK|pass1|0x010015	EXT4-INV-INODES-5001	
 problem-codes	PR_1_BBINODE_BAD_METABLOCK_PROMPT|pass1|0x010016	not-relevant	not a volume form: advisory prompt text printed after PR_1_BBINODE_BAD_METABLOCK
 problem-codes	PR_1_BB_BAD_BLOCK|pass1|0x01000A	EXT4-INV-LAYOUT-035	
 problem-codes	PR_1_BB_CONFLICT|pass1|0x010007	EXT4-INV-ALLOC-011,EXT4-INV-LAYOUT-020,EXT4-INV-LAYOUT-021	
@@ -1591,7 +1591,7 @@ problem-codes	PR_2_BAD_INODE_DOT|pass2|0x020001	EXT4-INV-DIR-006
 problem-codes	PR_2_BAD_MODE|pass2|0x020012	EXT4-INV-INODES-021	
 problem-codes	PR_2_BAD_NAME|pass2|0x020008	EXT4-INV-DIR-012	
 problem-codes	PR_2_BAD_SOCKET|pass2|0x020026	EXT4-INV-INODES-018,EXT4-INV-INODES-022	
-problem-codes	PR_2_BB_INODE|pass2|0x020005	not-relevant	missing: see leads.jsonl #1
+problem-codes	PR_2_BB_INODE|pass2|0x020005	EXT4-INV-INODES-5002	
 problem-codes	PR_2_BLOCKS_HI_ZERO|pass2|0x020044	not-relevant	case-side: EXT4-INODE-858
 problem-codes	PR_2_CLEAR_FILETYPE|pass2|0x020029	not-relevant	case-side: EXT4-CONVERT-944
 problem-codes	PR_2_DBLIST_ITERATE|pass2|0x02001F	not-relevant	not a volume form: e2fsck's own directory block list iteration error
@@ -1626,7 +1626,7 @@ problem-codes	PR_2_HTREE_HASH_ORDER|pass2|0x02003F	EXT4-INV-HTREE-013
 problem-codes	PR_2_HTREE_MAX_HASH|pass2|0x020037	EXT4-INV-HTREE-014	
 problem-codes	PR_2_HTREE_MIN_HASH|pass2|0x020036	EXT4-INV-HTREE-014	
 problem-codes	PR_2_HTREE_NODE_CSUM_INVALID|pass2|0x02004A	EXT4-INV-CSUM-012,EXT4-INV-HTREE-011	
-problem-codes	PR_2_HTREE_NOTREF|pass2|0x020034	not-relevant	missing: see leads.jsonl #2
+problem-codes	PR_2_HTREE_NOTREF|pass2|0x020034	not-relevant	case-side: EXT4-HTREE-2301 (an interrupted do_split leaves it)
 problem-codes	PR_2_HTREE_ROOT_CSUM_INVALID|pass2|0x020049	EXT4-INV-CSUM-012,EXT4-INV-HTREE-011	
 problem-codes	PR_2_INCONSISTENT_ENCRYPTION_POLICY|pass2|0x020052	EXT4-INV-CRYPT-009	
 problem-codes	PR_2_INOREF_BG_INO_UNINIT|pass2|0x020046	EXT4-INV-LAYOUT-027	
