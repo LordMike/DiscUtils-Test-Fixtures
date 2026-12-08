@@ -92,6 +92,10 @@ Status values: `open` (not applied), `decided` (user decision recorded, not yet 
 | SI-083 | DESIGN, corpus-pipeline (main skill), all Phase 1 skills, conventions, common tools | Phase 1 tries to prove every claim instead of discovering cases | applied (db57f73 + fix round) |
 | SI-084 | conventions (anchor lists, where a form goes), corpus-discover (anchors, mapping, coverage), unmapped-anchors | Tool options are treated as a source of cases instead of build recipes | applied (db57f73 + fix round) |
 | SI-085 | corpus-pipeline (main skill), conventions, corpus-discover (reader-driven step, Done means), review | No completeness criterion for the case set | applied (db57f73 + fix round) |
+| SI-086 | conventions section 3 ("How to read the table when the programs disagree"), rules-template section 3 | Placement is ambiguous when reader and checker disagree | applied (2026-12-08) |
+| SI-087 | corpus-discover and corpus-invariants ("Done means"), find-dups.py | Duplicates across areas are never decided | open |
+| SI-088 | tools/corpus/common/variation.py | variation.py reads unit folders as objects and checks work rows, not the catalog | open |
+| SI-089 | corpus-pipeline, driver.py, brief-template | Orchestrators hand-edit driver state, settle disputes in extra rounds, and cannot write report.md as subagents | open |
 
 ---
 
@@ -1814,3 +1818,50 @@ some directory tree format we've never seen before and so on."
   writer produces is not hunted for; a reader may treat it as corruption, and the catalog records that stance as an invariant (the
   reader rejects or ignores it) rather than as a case. No searching for sample images in the wild.
 
+
+## SI-086: Placement is ambiguous when reader and checker disagree
+
+**Skill:** conventions section 3, rules-template section 3
+**Source:** ext4 amendment, six open questions answered by the user, 8 December 2026
+
+**Observed.** The "Where a form goes" table has one row for "reader or checker refuses" and one for "reader reads as valid". When the
+kernel mounts a form e2fsck aborts on, both rows apply. The ext4 run asked six questions of this kind.
+
+**Decision (user, 8 December 2026):** checker refusal of a form no writer produces makes an invariant ("We should probably consider
+it an invariant so we can proceed"); a form that can only fail below the format is an invariant by transitivity; a form reader and
+checker both tolerate is a case and the reader tolerates it ("we should do what the kernel does"); a host API limit is not a refusal
+("We definitely follow the kernel here"). Stay strict: this places existing forms, it does not open new ones. Written into
+conventions section 3 and both rules.md files (version 2).
+
+## SI-087: Duplicates across areas are never decided
+
+**Skill:** corpus-discover and corpus-invariants ("Done means"), find-dups.py
+**Source:** observer check of both amendment runs, 8 December 2026
+
+**Observed.** "Done means" runs `find-dups.py --done` per area. With `--all-areas`, ext4 has 80 case and 11 invariant pairs, VHDX 65
+and 43, undecided on both signals. Fable's ext4 duplicates were mostly cross-area.
+
+**Proposal.** Done requires every `--all-areas` pair on both signals decided; text-only cross-area pairs stay a hint.
+
+## SI-088: variation.py checks work rows, not the catalog
+
+**Skill:** tools/corpus/common/variation.py
+**Source:** observer check of the VHDX run, 8 December 2026
+
+**Observed.** `variation.py --done` globs every folder under `.corpus-work/<fs>/variation/`, including `<object>.settle` and
+`<object>.review-1`, and fails on stale rows; the installed `catalog/<fs>/variation.tsv` is only checked by lint.
+
+**Proposal.** Read only `<object>/` folders, or check `catalog/<fs>/variation.tsv` with `--done`.
+
+## SI-089: Orchestrator mechanics
+
+**Skill:** corpus-pipeline, driver.py, brief-template
+**Source:** both amendment orchestrators, 8 December 2026
+
+**Observed.** The driver has no command to reset a unit or add gates, so `state.json` was edited by hand; `merge.py` exits 1 on lint
+warnings but still writes; ext4 settled most disputes in extra fix rounds instead of handing them to the user; a subagent
+orchestrator may not write `report.md` (the harness refuses .md reports from subagents); workers read other units' logs and left a
+repo-level `tmp/`.
+
+**Proposal.** Add `driver.py reset` and `add-gate`; make `merge.py` all-or-nothing; the orchestrator returns the report text and
+the parent writes it; briefs forbid other units' folders.
