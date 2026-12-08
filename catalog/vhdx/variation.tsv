@@ -21,7 +21,7 @@ BAT	encoding-case	FileOffsetMB at the smallest value of an allocated block, 1 (t
 BAT	encoding-case	FileOffsetMB of 4096 or more (block at 4 GiB or beyond)	case	ms-vhdx 2.5.1 (44-bit field, 1 MB units)	VHDX-BAT-012
 BAT	encoding-case	FileOffsetMB so large that offset plus BlockSize overflows 63 bits or lies past the end of the file	invariant	qemu:block/vhdx.c:935 BAT entry offset overflow	VHDX-INV-BAT-015
 BAT	encoding-case	FileOffsetMB zero or below the end of the header section on an allocated state	invariant	ms-vhdx 2.5.1 must reside after the header section	VHDX-INV-BAT-003
-BAT	encoding-case	Reserved bits 3-19 nonzero	invariant	ms-vhdx 2.5.1 Reserved MUST be 0	VHDX-INV-BAT-001
+BAT	encoding-case	Reserved bits 3-19 nonzero	case	ms-vhdx 2.5.1 Reserved MUST be 0; v1.00 line 127 Reserved not validated (rules v2 section 3)	VHDX-BAT-071
 BAT	encoding-case	last allocated block ends exactly at the end of the file (FileOffsetMB * 1 MB + BlockSize equals the file length): valid side of the lies-inside-the-file rule	case	qemu:block/vhdx.c:949 vhdx_check_bat_entries; ms-vhdx 2.5.1	VHDX-BAT-070
 BAT	encoding-case	payload state 0 NOT_PRESENT	case	ms-vhdx 2.5.1.1	VHDX-BLOCK-004
 BAT	encoding-case	payload state 1 UNDEFINED, FileOffsetMB nonzero (points at the earlier contents)	case	ms-vhdx 2.5.1.1	VHDX-BLOCK-013
@@ -110,8 +110,8 @@ file identifier and headers	ordering	only valid header has SequenceNumber 0 (cur
 file identifier and headers	ordering	typical: writer order, log first at 1 MB, then BAT, then metadata; first structure directly after the header section	case	qemu:block/vhdx.c:1861 vhdx_create_new_region_table; ms-vhdx 2.1	VHDX-LAYOUT-002
 file identifier and headers	holes-sparse	file cut inside the log region while LogGuid is zero (the unwritten tail is a log nothing reads at open)	invariant	none: treated as corruption (file cut short, Addendum 1); ms-vhdx 2.2.2 LogOffset, LogLength; qemu:block/vhdx-log.c:792 vhdx_parse_log	VHDX-INV-LOG-040
 file identifier and headers	holes-sparse	free 1 MB-aligned space between structures	case	ms-vhdx 2.1 (free space intermixed)	VHDX-LAYOUT-003
-file identifier and headers	holes-sparse	nonzero bytes in the reserved space of the file type identifier after Creator (520 to 65535)	invariant	none: treated as corruption; ms-vhdx 2.2.1 (the space is reserved, no zero or ignore wording)	VHDX-INV-LAYOUT-031
-file identifier and headers	holes-sparse	nonzero bytes in the slack of the header section outside the items' structures (68-128 KB, 132-192 KB, 320 KB-1 MB)	invariant	none: treated as corruption; ms-vhdx 2.2.2 (the space after the 4 KB header is reserved), 2.2	VHDX-INV-LAYOUT-032
+file identifier and headers	holes-sparse	nonzero bytes in the reserved space of the file type identifier after Creator (520 to 65535)	case	ms-vhdx 2.2.1 (the space is reserved); v1.00 lines 127 and 181 reserved space not validated (rules v2 section 3)	VHDX-IDENT-006
+file identifier and headers	holes-sparse	nonzero bytes in the slack of the header section outside the items' structures (68-128 KB, 132-192 KB, 320 KB-1 MB)	case	ms-vhdx 2.2.2 (the space after the 4 KB header is reserved), 2.2; v1.00 lines 127 and 209 reserved space not validated (rules v2 section 3)	VHDX-LAYOUT-006
 file identifier and headers	holes-sparse	nonzero header Reserved bytes (80-4095) with a valid checksum	case	ms-vhdx 2.2.2 Reserved MUST be set to 0 and ignored (ignored on read: rules v2 section 3)	VHDX-HEADER-011
 file identifier and headers	holes-sparse	typical: slack zero (identifier after Creator, header after byte 4096, header-section gaps)	case	ms-vhdx 2.2.1, 2.2.2 (reserved space); qemu leaves the slack zero	VHDX-LAYOUT-001
 file identifier and headers	holes-sparse	unused space after the last structure (file longer than needed)	case	ms-vhdx 2.1	VHDX-LAYOUT-008
@@ -236,7 +236,7 @@ log	damage-interrupted	dirty log in the parent of a differencing child	case	ms-v
 log	damage-interrupted	dirty log: valid sequence to replay at open	case	ms-vhdx 2.3.3	VHDX-LOG-003
 log	damage-interrupted	entry Checksum does not match	invariant	ms-vhdx 2.3.1.1 Checksum	VHDX-INV-LOG-002
 log	damage-interrupted	entry Signature not 'loge'	invariant	ms-vhdx 2.3.1.1 Signature	VHDX-INV-LOG-001
-log	damage-interrupted	entry header Reserved nonzero	invariant	ms-vhdx 2.3.1.1 Reserved	VHDX-INV-LOG-007
+log	damage-interrupted	entry header Reserved nonzero	case	ms-vhdx 2.3.1.1 Reserved; v1.00 line 127 Reserved not validated (rules v2 section 3)	VHDX-LOG-123
 log	damage-interrupted	file truncated inside the log region (LogOffset+LogLength beyond the end)	invariant	ms-vhdx 2.2.2 LogOffset	VHDX-INV-LOG-040
 log	damage-interrupted	file truncated to less than the head entry's FlushedFileOffset	invariant	ms-vhdx 2.3.3	VHDX-INV-LOG-011
 log	damage-interrupted	log region overlaps another structure	invariant	ms-vhdx 2.2.2 LogOffset	VHDX-INV-LOG-029
@@ -244,7 +244,7 @@ log	damage-interrupted	nonzero bytes in the unused descriptor slots of a descrip
 log	damage-interrupted	replay interrupted: some descriptors applied, LogGuid still nonzero	case	qemu:block/vhdx-log.c:495 vhdx_log_flush	VHDX-LOG-078
 log	damage-interrupted	typical: clean file, LogGuid zero, nothing to replay	case	ms-vhdx 2.2.2 LogGuid	VHDX-LOG-001
 log	damage-interrupted	zero descriptor FileOffset not a multiple of 4 KB	invariant	ms-vhdx 2.3.1.2 FileOffset	VHDX-INV-LOG-015
-log	damage-interrupted	zero descriptor Reserved nonzero	invariant	ms-vhdx 2.3.1.2 Reserved	VHDX-INV-LOG-013
+log	damage-interrupted	zero descriptor Reserved nonzero	case	ms-vhdx 2.3.1.2 Reserved; v1.00 line 127 Reserved not validated (rules v2 section 3)	VHDX-LOG-124
 log	damage-interrupted	zero descriptor signature not 'zero'	invariant	ms-vhdx 2.3.1.2 ZeroSignature	VHDX-INV-LOG-012
 metadata	members	2.6.1.1 Metadata Table Header, 2.6.1.2 Metadata Table Entry	n/a	struct anchors (spec-layout.tsv, structure-extra.tsv)	
 metadata	members	2.6.2.1 File Parameters, 2.6.2.2 Virtual Disk Size, 2.6.2.3 Virtual Disk ID, 2.6.2.4 Logical Sector Size, 2.6.2.5 Physical Sector Size	n/a	struct anchors (spec-layout.tsv); user metadata item contents are opaque to the format	
@@ -314,12 +314,12 @@ metadata	version-feature	typical: dynamic, non-differencing (HasParent 0, LeaveB
 metadata	version-feature	unknown item, IsRequired clear (reader ignores it)	case	ms-vhdx 2.6.1.2 IsRequired	VHDX-META-008
 metadata	version-feature	unknown item, IsRequired set (reader MUST fail to load)	invariant	ms-vhdx 2.6.1.2 IsRequired; qemu:block/vhdx.c vhdx_parse_metadata	VHDX-INV-META-045
 metadata	redundancy	n/a	n/a	one metadata table and one item set: no copy exists inside this object (copies are the two headers and region tables); HasParent against the Parent Locator entry is version-feature; child against parent sector size is the parent locator and chain object (VHDX-INV-META-021)	
-metadata	damage-interrupted	File Parameters Reserved bits non-zero	invariant	ms-vhdx 2.6.2.1	VHDX-INV-META-015
+metadata	damage-interrupted	File Parameters Reserved bits non-zero	case	ms-vhdx 2.6.2.1; v1.00 line 127 Reserved not validated (rules v2 section 3)	VHDX-PARAM-029
 metadata	damage-interrupted	LogicalSectorSize not 512 or 4096	invariant	ms-vhdx 2.6.2.4	VHDX-INV-META-019
 metadata	damage-interrupted	PhysicalSectorSize not 512 or 4096	invariant	ms-vhdx 2.6.2.5	VHDX-INV-META-020
 metadata	damage-interrupted	a required known item missing from the table (each of the five)	invariant	ms-vhdx 2.6.2; qemu:block/vhdx.c vhdx_parse_metadata	VHDX-INV-META-048
-metadata	damage-interrupted	entry Reserved bits or Reserved2 non-zero	invariant	ms-vhdx 2.6.1.2	VHDX-INV-META-011
-metadata	damage-interrupted	header Reserved or Reserved2 non-zero	invariant	ms-vhdx 2.6.1.1	VHDX-INV-META-002
+metadata	damage-interrupted	entry Reserved bits or Reserved2 non-zero	case	ms-vhdx 2.6.1.2; v1.00 line 127 Reserved not validated (rules v2 section 3)	VHDX-META-039
+metadata	damage-interrupted	header Reserved or Reserved2 non-zero	case	ms-vhdx 2.6.1.1; v1.00 line 127 Reserved not validated (rules v2 section 3)	VHDX-META-038
 metadata	damage-interrupted	header Signature not 'metadata'	invariant	ms-vhdx 2.6.1.1	VHDX-INV-META-001
 metadata	damage-interrupted	interrupted creation: table written, items not (every item reads as zeros: BlockSize 0, sector sizes 0)	invariant	ms-vhdx 2.6.2.1 BlockSize (items read as zeros give BlockSize 0 and sector sizes 0); qemu:block/vhdx.c vhdx_create_new_metadata	VHDX-INV-META-013
 metadata	damage-interrupted	pending log entry updating the metadata region	case	ms-vhdx 2.3	VHDX-LOG-027
@@ -410,7 +410,7 @@ parent locator and chain	redundancy	relative_path and absolute_win32_path name t
 parent locator and chain	redundancy	typical: parent_linkage equals the parent DataWriteGuid; or parent FileWriteGuid changed by a read-write open, DataWriteGuid unchanged: the link stays valid (the form on disk is the typical child; the open is a recipe lead)	case	ms-vhdx 2.6.2.6.3	VHDX-DIFF-001
 parent locator and chain	damage-interrupted	KeyOffset or ValueOffset outside the item (or a string extent past its end)	invariant	ms-vhdx 2.6.2.6.2	VHDX-INV-DIFF-003
 parent locator and chain	damage-interrupted	KeyOffset, ValueOffset, KeyLength or ValueLength zero	invariant	ms-vhdx 2.6.2.6.2	VHDX-INV-DIFF-002
-parent locator and chain	damage-interrupted	Reserved of the locator header not 0	invariant	ms-vhdx 2.6.2.6.1	VHDX-INV-DIFF-001
+parent locator and chain	damage-interrupted	Reserved of the locator header not 0	case	ms-vhdx 2.6.2.6.1; v1.00 line 127 Reserved not validated (rules v2 section 3)	VHDX-PLOC-041
 parent locator and chain	damage-interrupted	absolute_win32_path without the \\?\ prefix	invariant	ms-vhdx 2.6.2.6.3	VHDX-INV-DIFF-012
 parent locator and chain	damage-interrupted	duplicate keys	invariant	ms-vhdx 2.6.2.6.2	VHDX-INV-DIFF-005
 parent locator and chain	damage-interrupted	no parent_linkage entry (also parent_linkage2 alone)	invariant	ms-vhdx 2.6.2.6.3	VHDX-INV-DIFF-006

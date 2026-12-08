@@ -75,17 +75,17 @@ constants	Physical Sector Size|metadata-item-flags/Known Items table: flag bits 
 constants	PhysicalSectorSize|allowed-values/Physical Sector Size (section 2.6.2.5); field PhysicalSectorSize allowed values|512 or 4,096	VHDX-PARAM-011	
 constants	Region table checksum coverage|size/Region Table Header (section 2.2.3.1)|64 KB	VHDX-REGION-001,VHDX-REGION-005	
 constants	Required|trigger-value/Region Table Entry (section 2.2.3.2); field Required trigger value|1	VHDX-REGION-001,VHDX-REGION-003,VHDX-REGION-008	
-constants	Reserved2|required-value/Metadata Table Entry (section 2.6.1.2); field Reserved2 required value|0	VHDX-META-001	
-constants	Reserved2|required-value/Metadata Table Header (section 2.6.1.1); field Reserved2 required value|0	VHDX-META-001	
-constants	Reserved|required-value/BAT Entry (section 2.5.1); field Reserved required value|0	VHDX-BAT-001,VHDX-PLOC-001	
-constants	Reserved|required-value/Entry Header (section 2.3.1.1); field Reserved required value|0	VHDX-LOG-003,VHDX-PLOC-001	
-constants	Reserved|required-value/File Parameters (section 2.6.2.1); field Reserved required value|0	VHDX-META-001,VHDX-PARAM-001,VHDX-PLOC-001	
+constants	Reserved2|required-value/Metadata Table Entry (section 2.6.1.2); field Reserved2 required value|0	VHDX-META-001,VHDX-META-039	
+constants	Reserved2|required-value/Metadata Table Header (section 2.6.1.1); field Reserved2 required value|0	VHDX-META-001,VHDX-META-038	
+constants	Reserved|required-value/BAT Entry (section 2.5.1); field Reserved required value|0	VHDX-BAT-001,VHDX-BAT-071,VHDX-PLOC-001	
+constants	Reserved|required-value/Entry Header (section 2.3.1.1); field Reserved required value|0	VHDX-LOG-003,VHDX-LOG-123,VHDX-PLOC-001	
+constants	Reserved|required-value/File Parameters (section 2.6.2.1); field Reserved required value|0	VHDX-META-001,VHDX-PARAM-001,VHDX-PARAM-029,VHDX-PLOC-001	
 constants	Reserved|required-value/Headers (section 2.2.2); field Reserved required value|0	VHDX-HEADER-011,VHDX-PLOC-001	
-constants	Reserved|required-value/Metadata Table Entry (section 2.6.1.2); field Reserved required value|0	VHDX-META-001,VHDX-PARAM-001,VHDX-PLOC-001	
-constants	Reserved|required-value/Metadata Table Header (section 2.6.1.1); field Reserved required value|0	VHDX-META-001,VHDX-PARAM-001,VHDX-PLOC-001	
-constants	Reserved|required-value/Parent Locator Header (section 2.6.2.6.1); field Reserved required value|0	VHDX-PLOC-001	
+constants	Reserved|required-value/Metadata Table Entry (section 2.6.1.2); field Reserved required value|0	VHDX-META-001,VHDX-META-039,VHDX-PARAM-001,VHDX-PLOC-001	
+constants	Reserved|required-value/Metadata Table Header (section 2.6.1.1); field Reserved required value|0	VHDX-META-001,VHDX-META-038,VHDX-PARAM-001,VHDX-PLOC-001	
+constants	Reserved|required-value/Parent Locator Header (section 2.6.2.6.1); field Reserved required value|0	VHDX-PLOC-001,VHDX-PLOC-041	
 constants	Reserved|required-value/Region Table Header (section 2.2.3.1); field Reserved required value|0	VHDX-PLOC-001,VHDX-REGION-006	
-constants	Reserved|required-value/Zero Descriptor (section 2.3.1.2); field Reserved required value|0	VHDX-LOG-010,VHDX-PLOC-001	
+constants	Reserved|required-value/Zero Descriptor (section 2.3.1.2); field Reserved required value|0	VHDX-LOG-010,VHDX-LOG-124,VHDX-PLOC-001	
 constants	SB_BLOCK_NOT_PRESENT|state/Sector bitmap BAT entry state; Fixed=Valid; Dynamic=Valid; Differencing=Valid|0	VHDX-SBM-001,VHDX-SBM-002	
 constants	SB_BLOCK_PRESENT|state/Sector bitmap BAT entry state; Fixed=Not Valid; Dynamic=Not Valid; Differencing=Valid|6	VHDX-SBM-003,VHDX-SBM-009	
 constants	Second header offset|offset/Headers (section 2.2.2)|128 KB	VHDX-HEADER-001,VHDX-HEADER-002,VHDX-LAYOUT-001	
@@ -171,17 +171,17 @@ spec-layout	LogicalSectorSize|2.6.2.4 Logical Sector Size|0:4	VHDX-PARAM-010,VHD
 spec-layout	Offset|2.6.1.2 Metadata Table Entry|16:4	VHDX-META-004,VHDX-META-006,VHDX-META-009,VHDX-USERMETA-005	
 spec-layout	PhysicalSectorSize|2.6.2.5 Physical Sector Size|0:4	VHDX-PARAM-011	
 spec-layout	Required|2.2.3.2 Region Table Entry|28:4	VHDX-REGION-001,VHDX-REGION-003,VHDX-REGION-008	
-spec-layout	Reserved2|2.6.1.1 Metadata Table Header|12:20	VHDX-META-001	
-spec-layout	Reserved2|2.6.1.2 Metadata Table Entry|24:4	VHDX-META-001	
+spec-layout	Reserved2|2.6.1.1 Metadata Table Header|12:20	VHDX-META-001,VHDX-META-038	
+spec-layout	Reserved2|2.6.1.2 Metadata Table Entry|24:4	VHDX-META-001,VHDX-META-039	
 spec-layout	Reserved|2.2.2 Headers|80:4016	VHDX-HEADER-011,VHDX-PLOC-001	
 spec-layout	Reserved|2.2.3.1 Region Table Header|12:4	VHDX-PLOC-001,VHDX-REGION-006	
-spec-layout	Reserved|2.3.1.1 Entry Header|28:4	VHDX-LOG-003,VHDX-PLOC-001	
-spec-layout	Reserved|2.3.1.2 Zero Descriptor|4:4	VHDX-LOG-010,VHDX-PLOC-001	
-spec-layout	Reserved|2.5.1 BAT Entry|b3:17	VHDX-BAT-001	
-spec-layout	Reserved|2.6.1.1 Metadata Table Header|8:2	VHDX-META-001,VHDX-PARAM-001,VHDX-PLOC-001	
-spec-layout	Reserved|2.6.1.2 Metadata Table Entry|b3:29	VHDX-META-001,VHDX-PARAM-001	
-spec-layout	Reserved|2.6.2.1 File Parameters|b2:30	VHDX-META-001,VHDX-PARAM-001	
-spec-layout	Reserved|2.6.2.6.1 Parent Locator Header|16:2	VHDX-PLOC-001	
+spec-layout	Reserved|2.3.1.1 Entry Header|28:4	VHDX-LOG-003,VHDX-LOG-123,VHDX-PLOC-001	
+spec-layout	Reserved|2.3.1.2 Zero Descriptor|4:4	VHDX-LOG-010,VHDX-LOG-124,VHDX-PLOC-001	
+spec-layout	Reserved|2.5.1 BAT Entry|b3:17	VHDX-BAT-001,VHDX-BAT-071	
+spec-layout	Reserved|2.6.1.1 Metadata Table Header|8:2	VHDX-META-001,VHDX-META-038,VHDX-PARAM-001,VHDX-PLOC-001	
+spec-layout	Reserved|2.6.1.2 Metadata Table Entry|b3:29	VHDX-META-001,VHDX-META-039,VHDX-PARAM-001	
+spec-layout	Reserved|2.6.2.1 File Parameters|b2:30	VHDX-META-001,VHDX-PARAM-001,VHDX-PARAM-029	
+spec-layout	Reserved|2.6.2.6.1 Parent Locator Header|16:2	VHDX-PLOC-001,VHDX-PLOC-041	
 spec-layout	SequenceHigh|2.3.1.4 Data Sector|4:4	VHDX-LOG-011,VHDX-LOG-018	
 spec-layout	SequenceLow|2.3.1.4 Data Sector|4092:4	VHDX-LOG-011,VHDX-LOG-018	
 spec-layout	SequenceNumber|2.2.2 Headers|8:8	VHDX-HEADER-001,VHDX-HEADER-002,VHDX-HEADER-003,VHDX-HEADER-004,VHDX-HEADER-014,VHDX-HEADER-006,VHDX-HEADER-007	
@@ -215,9 +215,9 @@ structure-extra	IsVirtualDisk|2.6.1.2 Metadata Table Entry|b193:1	VHDX-META-001,
 structure-extra	LeaveBlockAllocated|2.6.2.1 File Parameters|b32:1	VHDX-PARAM-001,VHDX-PARAM-002,VHDX-PARAM-004	
 structure-extra	Region Table 1|2.2.3 Header section|196608:65536	VHDX-LAYOUT-001,VHDX-REGION-001	
 structure-extra	Region Table 2|2.2.3 Header section|262144:65536	VHDX-LAYOUT-001,VHDX-REGION-001	
-structure-extra	Reserved2|2.6.1.2 Metadata Table Entry|28:4	VHDX-META-001	
-structure-extra	Reserved|2.6.1.2 Metadata Table Entry|b195:29	VHDX-META-001,VHDX-PARAM-001	
-structure-extra	Reserved|2.6.2.1 File Parameters|b34:30	VHDX-META-001,VHDX-PARAM-001	
+structure-extra	Reserved2|2.6.1.2 Metadata Table Entry|28:4	VHDX-META-001,VHDX-META-039	
+structure-extra	Reserved|2.6.1.2 Metadata Table Entry|b195:29	VHDX-META-001,VHDX-META-039,VHDX-PARAM-001	
+structure-extra	Reserved|2.6.2.1 File Parameters|b34:30	VHDX-META-001,VHDX-PARAM-001,VHDX-PARAM-029	
 structure-extra	absolute_win32_path|2.6.2.6.3 VHDX Parent Locator key-value list|-:variable	VHDX-PLOC-002,VHDX-PLOC-003,VHDX-PLOC-004,VHDX-PLOC-005,VHDX-PLOC-009,VHDX-PLOC-016,VHDX-PLOC-017	
 structure-extra	parent_linkage2|2.6.2.6.3 VHDX Parent Locator key-value list|-:variable	VHDX-PLOC-010	
 structure-extra	parent_linkage|2.6.2.6.3 VHDX Parent Locator key-value list|-:variable	VHDX-DIFF-001,VHDX-PLOC-010	
