@@ -92,8 +92,7 @@ file identifier and headers	length-count	log region ends exactly at the end of t
 file identifier and headers	length-count	smallest dynamic file: ends exactly at the end of the metadata region, no payload block	case	ms-vhdx 2.1; qemu:block/vhdx.c:1738 data_file_offset	VHDX-LAYOUT-009
 file identifier and headers	length-count	typical: header section of 1 MB (five 64 KB items), log of 1 MB at 1 MB, file ends at the last structure on a 1 MB boundary	case	ms-vhdx 2.1, 2.2; qemu:block/vhdx.c:1549 vhdx_create_new_headers	VHDX-LAYOUT-001,VHDX-LOG-031
 file identifier and headers	encoding-case	Creator bytes that are not valid UTF-16 (unpaired surrogate, odd-length garbage)	case	ms-vhdx 2.2.1 Creator (MUST NOT influence behaviour)	VHDX-IDENT-005
-file identifier and headers	encoding-case	FileWriteGuid and DataWriteGuid both all-zero (a generated unique GUID is required)	invariant	none: treated as corruption; ms-vhdx 2.2.2 FileWriteGuid, DataWriteGuid	VHDX-INV-LAYOUT-034
-file identifier and headers	encoding-case	FileWriteGuid and DataWriteGuid degenerate: all-zero GUID, or the two equal	case	ms-vhdx 2.2.2 (no stated relation between the two GUIDs)	VHDX-HEADER-019
+file identifier and headers	encoding-case	FileWriteGuid or DataWriteGuid all-zero, or the two equal (generated GUIDs are required)	invariant	none: treated as corruption; ms-vhdx 2.2.2 FileWriteGuid, DataWriteGuid	VHDX-INV-LAYOUT-034
 file identifier and headers	encoding-case	file type identifier Signature other than vhdxfile (any byte, including a case change)	invariant	ms-vhdx 2.2.1 Signature MUST be 0x7668647866696C65	VHDX-INV-LAYOUT-001
 file identifier and headers	encoding-case	header Signature other than head (any byte, including a case change)	invariant	ms-vhdx 2.2.2 Signature MUST be 0x68656164	VHDX-INV-LAYOUT-002
 file identifier and headers	encoding-case	typical: Signatures are the UTF-8 text vhdxfile and head; Creator is well-formed UTF-16LE	case	ms-vhdx 2.2.1, 2.2.2	VHDX-IDENT-001

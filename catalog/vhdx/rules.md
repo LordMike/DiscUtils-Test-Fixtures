@@ -5,6 +5,8 @@
 - 2, 2026-12-08: Addendum 1 folded in as part of the frozen rules; placement when programs disagree (user answers to the ext4
   open questions, conventions section 3, "How to read the table when the programs disagree"). Migration: re-place every record the
   new reading moves; reserved field groups split into case or invariant per group by the spec's read rule.
+- 2, round F (2026-12-08): edit-value notation of section 4 made unambiguous (JSON integers, `bytes ..` in file order, `fill 0xNN`);
+  every live record converted. No placement rule changed.
 
 A rule marked (user, date) is a user decision and is not reopened by a worker, reviewer or settler.
 
@@ -108,9 +110,11 @@ Format-specific exceptions (from the pilot, each answered by the user):
   builder passes it explicitly). (user, ext4 run) A probe value or a size that only makes the form fit a small image goes in
   `build.how`, labelled as a choice.
 - Option keys come from the lists in `anchors/recipe/`. Never free text in `requires` or `excludes`.
-- **Edit values** (from the pilot): an integer is written little-endian in `size` bytes (the spec's byte order); a byte string is
-  `0x` followed by hex bytes in file order; a fill is `fill 0xNN` over `size` bytes; a GUID is its text form, stored in the
-  [MS-DTYP] GUID byte order. Write the literal for the named base (compute it from the base's stated layout); a value that only the
+- **Edit values** (from the pilot; notation fixed in round F after the review found `0x` values read both ways): an integer is a
+  JSON number, written little-endian in `size` bytes (the spec's byte order); a byte string is the text `bytes` followed by hex
+  byte pairs in file order, separated by spaces (`bytes 6C 6F 67 65` is the ASCII signature `loge`); a fill is `fill 0xNN` over
+  `size` bytes; a GUID is its text form, stored in the [MS-DTYP] GUID byte order. No edit value starts with `0x`; an operation on
+  the stored value (`stored byte 4 XOR 0x01`) is text. Write the literal for the named base (compute it from the base's stated layout); a value that only the
   built base can give (an allocated block's offset) may be an expression of named fields of the base, stated in `how`. Structures
   with no checksum (BAT, metadata items, parent locator, sector bitmap, file identifier) leave `checksum` out and say so in `how`.
 - A form that needs a feature another tool sets first names that tool in `build.how`.
