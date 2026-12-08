@@ -5,7 +5,7 @@ constants	BAT|guid/Region table entry Guid of a known region (binary form)|2DC27
 constants	BlockSize|maximum/File Parameters (section 2.6.2.1); field BlockSize maximum|256 MB	VHDX-PARAM-001,VHDX-PARAM-005	
 constants	BlockSize|minimum/File Parameters (section 2.6.2.1); field BlockSize minimum|1 MB	VHDX-PARAM-001,VHDX-PARAM-005	
 constants	BlockSize|power-of/File Parameters (section 2.6.2.1); field BlockSize power of|2	VHDX-PARAM-001,VHDX-PARAM-005	
-constants	CRC-32C Castagnoli polynomial|crc-polynomial/Structures (section 2)|0x1EDC6F41	VHDX-HEADER-001,VHDX-HEADER-002,VHDX-HEADER-003,VHDX-HEADER-004,VHDX-HEADER-010,VHDX-HEADER-011,VHDX-LOG-003,VHDX-LOG-006,VHDX-LOG-008,VHDX-LOG-009,VHDX-REGION-001,VHDX-REGION-002,VHDX-REGION-003,VHDX-REGION-004,VHDX-REGION-005,VHDX-REGION-006,VHDX-REGION-007,VHDX-REGION-008	
+constants	CRC-32C Castagnoli polynomial|crc-polynomial/Structures (section 2)|0x1EDC6F41	VHDX-HEADER-001,VHDX-HEADER-002,VHDX-HEADER-003,VHDX-HEADER-004,VHDX-HEADER-010,VHDX-INV-LAYOUT-030,VHDX-LOG-003,VHDX-LOG-006,VHDX-LOG-008,VHDX-LOG-009,VHDX-REGION-001,VHDX-REGION-002,VHDX-REGION-003,VHDX-REGION-004,VHDX-REGION-005,VHDX-REGION-006,VHDX-REGION-007,VHDX-REGION-008	
 constants	Data descriptor update size|size/Log Entry (section 2.3.1)|4 KB	VHDX-LOG-011	
 constants	Data sector bytes held in descriptor (leading)|range/Data Sector (section 2.3.1.4)|0 through 7	VHDX-LOG-011	
 constants	Data sector bytes held in descriptor (trailing)|range/Data Sector (section 2.3.1.4)|4,092 through 4,096	VHDX-LOG-011	
@@ -29,7 +29,7 @@ constants	First header offset|offset/Headers (section 2.2.2)|64 KB	VHDX-HEADER-0
 constants	First region table offset|offset/Region Table (section 2.2.3)|192 KB	VHDX-LAYOUT-001,VHDX-REGION-001	
 constants	FlushedFileOffset|multiple-of/Entry Header (section 2.3.1.1); field FlushedFileOffset multiple of|1 MB	VHDX-LOG-030	
 constants	Header alignment|alignment/Headers (section 2.2.2)|64 KB	VHDX-HEADER-001,VHDX-HEADER-002,VHDX-LAYOUT-001	
-constants	Header checksum coverage|size/Headers (section 2.2.2)|4 KB	VHDX-HEADER-001,VHDX-HEADER-002,VHDX-HEADER-011,VHDX-LAYOUT-001	
+constants	Header checksum coverage|size/Headers (section 2.2.2)|4 KB	VHDX-HEADER-001,VHDX-HEADER-002,VHDX-INV-LAYOUT-030,VHDX-LAYOUT-001	
 constants	Header section item count|count/Header Section (section 2.2)|five	VHDX-LAYOUT-001	
 constants	Header section item size|size/Header Section (section 2.2)|64 KB	VHDX-LAYOUT-001	
 constants	Header section size|size/Header Section (section 2.2)|1 MB	VHDX-LAYOUT-001	
@@ -43,12 +43,12 @@ constants	Length|multiple-of/Region Table Entry (section 2.2.3.2); field Length 
 constants	Log entry CRC width|size/Log Entry (section 2.3.1)|32 bit	VHDX-LOG-003,VHDX-LOG-004,VHDX-LOG-008	
 constants	Log entry minimum alignment|alignment/Log (section 2.3)|4 KB	VHDX-LOG-003,VHDX-LOG-017	
 constants	Log entry sector size|size/Log Entry (section 2.3.1)|4 KB	VHDX-LOG-003,VHDX-LOG-009,VHDX-LOG-017	
-constants	LogLength|multiple-of/Headers (section 2.2.2); field LogLength multiple of|1 MB	VHDX-HEADER-016	
-constants	LogOffset|multiple-of/Headers (section 2.2.2); field LogOffset multiple of|1 MB	VHDX-HEADER-016	
+constants	LogLength|multiple-of/Headers (section 2.2.2); field LogLength multiple of|1 MB	VHDX-LOG-031	
+constants	LogOffset|multiple-of/Headers (section 2.2.2); field LogOffset multiple of|1 MB	VHDX-LOG-031	
 constants	LogVersion|required-value/Headers (section 2.2.2); field LogVersion required value|zero	VHDX-HEADER-001,VHDX-HEADER-002,VHDX-HEADER-010,VHDX-HEADER-015	
 constants	Logical Sector Size|guid/Metadata table entry ItemID of a known metadata item|8141BF1D-A96F-4709-BA47-F233A8FAAB5F	VHDX-META-001,VHDX-PARAM-010	
 constants	Logical Sector Size|metadata-item-flags/Known Items table: flag bits of the item's metadata table entry|IsUser=False; IsVirtualDisk=True; IsRequired=True	VHDX-META-001,VHDX-PARAM-010	
-constants	LogicalSectorSize|allowed-values/Logical Sector Size (section 2.6.2.4); field LogicalSectorSize allowed values|512 or 4,096	VHDX-PARAM-010,VHDX-PARAM-012,VHDX-PARAM-013	
+constants	LogicalSectorSize|allowed-values/Logical Sector Size (section 2.6.2.4); field LogicalSectorSize allowed values|512 or 4,096	VHDX-PARAM-010,VHDX-PARAM-011	
 constants	Metadata entries with IsUser set (max)|limit/Metadata Table Entry (section 2.6.1.2)|1,024	VHDX-USERMETA-004	
 constants	Metadata region IsRequired|region-flag/Known Regions table, IsRequired column|True	VHDX-REGION-001	
 constants	Metadata region|guid/Region table entry Guid of a known region (binary form)|8B7CA206-4790-4B9A-B8FE-575F050F886E	VHDX-REGION-001	
@@ -56,9 +56,9 @@ constants	Metadata table entry size|size/Metadata Table (section 2.6.1)|32 byte	
 constants	Metadata table header size|size/Metadata Table (section 2.6.1)|32 byte	VHDX-META-001	
 constants	Metadata table size|size/Metadata Region (section 2.6)|64 KB	VHDX-META-001,VHDX-META-004,VHDX-META-007	
 constants	Offset|minimum/Metadata Table Entry (section 2.6.1.2); field Offset minimum|64 KB	VHDX-META-001,VHDX-META-004,VHDX-META-006,VHDX-META-009	
-constants	PAYLOAD_BLOCK_FULLY_PRESENT|state/Payload BAT entry state; Fixed=Valid; Dynamic=Valid; Differencing=Valid|6	VHDX-BLOCK-006,VHDX-BLOCK-007,VHDX-BLOCK-008	
-constants	PAYLOAD_BLOCK_NOT_PRESENT|state/Payload BAT entry state; Fixed=Valid<6>; Dynamic=Valid; Differencing=Valid|0	VHDX-BLOCK-004,VHDX-BLOCK-005,VHDX-BLOCK-018	
-constants	PAYLOAD_BLOCK_PARTIALLY_PRESENT|state/Payload BAT entry state; Fixed=Not Valid; Dynamic=Not Valid; Differencing=Valid|7	VHDX-BLOCK-009,VHDX-SBM-004,VHDX-SBM-011	
+constants	PAYLOAD_BLOCK_FULLY_PRESENT|state/Payload BAT entry state; Fixed=Valid; Dynamic=Valid; Differencing=Valid|6	VHDX-BLOCK-006,VHDX-BLOCK-007,VHDX-DIFF-007	
+constants	PAYLOAD_BLOCK_NOT_PRESENT|state/Payload BAT entry state; Fixed=Valid<6>; Dynamic=Valid; Differencing=Valid|0	VHDX-BLOCK-004,VHDX-DIFF-005,VHDX-BLOCK-018	
+constants	PAYLOAD_BLOCK_PARTIALLY_PRESENT|state/Payload BAT entry state; Fixed=Not Valid; Dynamic=Not Valid; Differencing=Valid|7	VHDX-DIFF-006,VHDX-SBM-004,VHDX-SBM-011	
 constants	PAYLOAD_BLOCK_UNDEFINED|state/Payload BAT entry state; Fixed=Valid<7>; Dynamic=Valid; Differencing=Valid|1	VHDX-BLOCK-012,VHDX-BLOCK-013,VHDX-BLOCK-014,VHDX-BLOCK-019	
 constants	PAYLOAD_BLOCK_UNMAPPED|state/Payload BAT entry state; Fixed=Valid<9>; Dynamic=Valid; Differencing=Valid|3	VHDX-BLOCK-015,VHDX-BLOCK-016,VHDX-BLOCK-017,VHDX-BLOCK-021	
 constants	PAYLOAD_BLOCK_ZERO|state/Payload BAT entry state; Fixed=Valid<8>; Dynamic=Valid; Differencing=Valid|2	VHDX-BLOCK-010,VHDX-BLOCK-011,VHDX-BLOCK-020	
@@ -72,7 +72,7 @@ constants	Parent path keys, at least one|presence/VHDX Parent Locator (section 2
 constants	Payload BAT entry state reserved values|reserved-values/Payload BAT Entry States (section 2.5.1.1)|4 and 5	not-relevant	invariant lead (Payload BAT entry state values 4 and 5 are reserved)
 constants	Physical Sector Size|guid/Metadata table entry ItemID of a known metadata item|CDA348C7-445D-4471-9CC9-E9885251C556	VHDX-META-001,VHDX-PARAM-011	
 constants	Physical Sector Size|metadata-item-flags/Known Items table: flag bits of the item's metadata table entry|IsUser=False; IsVirtualDisk=True; IsRequired=True	VHDX-META-001,VHDX-PARAM-011	
-constants	PhysicalSectorSize|allowed-values/Physical Sector Size (section 2.6.2.5); field PhysicalSectorSize allowed values|512 or 4,096	VHDX-PARAM-011,VHDX-PARAM-012,VHDX-PARAM-013	
+constants	PhysicalSectorSize|allowed-values/Physical Sector Size (section 2.6.2.5); field PhysicalSectorSize allowed values|512 or 4,096	VHDX-PARAM-011	
 constants	Region table checksum coverage|size/Region Table Header (section 2.2.3.1)|64 KB	VHDX-REGION-001,VHDX-REGION-005	
 constants	Required|trigger-value/Region Table Entry (section 2.2.3.2); field Required trigger value|1	VHDX-REGION-001,VHDX-REGION-003,VHDX-REGION-008	
 constants	Reserved2|required-value/Metadata Table Entry (section 2.6.1.2); field Reserved2 required value|0	VHDX-META-001	
@@ -80,7 +80,7 @@ constants	Reserved2|required-value/Metadata Table Header (section 2.6.1.1); fiel
 constants	Reserved|required-value/BAT Entry (section 2.5.1); field Reserved required value|0	VHDX-BAT-001,VHDX-PLOC-001	
 constants	Reserved|required-value/Entry Header (section 2.3.1.1); field Reserved required value|0	VHDX-LOG-003,VHDX-PLOC-001	
 constants	Reserved|required-value/File Parameters (section 2.6.2.1); field Reserved required value|0	VHDX-META-001,VHDX-PARAM-001,VHDX-PLOC-001	
-constants	Reserved|required-value/Headers (section 2.2.2); field Reserved required value|0	VHDX-HEADER-011,VHDX-PLOC-001	
+constants	Reserved|required-value/Headers (section 2.2.2); field Reserved required value|0	VHDX-INV-LAYOUT-030,VHDX-PLOC-001	
 constants	Reserved|required-value/Metadata Table Entry (section 2.6.1.2); field Reserved required value|0	VHDX-META-001,VHDX-PARAM-001,VHDX-PLOC-001	
 constants	Reserved|required-value/Metadata Table Header (section 2.6.1.1); field Reserved required value|0	VHDX-META-001,VHDX-PARAM-001,VHDX-PLOC-001	
 constants	Reserved|required-value/Parent Locator Header (section 2.6.2.6.1); field Reserved required value|0	VHDX-PLOC-001	
@@ -129,12 +129,12 @@ constants	volume_path|parent-locator-key/VHDX parent locator key; Type=Path (low
 constants	zero|signature/Zero Descriptor (section 2.3.1.2); field ZeroSignature (4 bytes)|0x6F72657A	VHDX-LOG-010	
 spec-layout	A - IsUser|2.6.1.2 Metadata Table Entry|b0:1	VHDX-META-001,VHDX-USERMETA-001,VHDX-USERMETA-004,VHDX-USERMETA-007	
 spec-layout	A - LeaveBlockAllocated|2.6.2.1 File Parameters|b0:1	VHDX-PARAM-001,VHDX-PARAM-002,VHDX-PARAM-004	
-spec-layout	A - State|2.5.1 BAT Entry|b0:3	VHDX-BAT-001,VHDX-BLOCK-004,VHDX-BLOCK-006,VHDX-BLOCK-009,VHDX-BLOCK-005,VHDX-BLOCK-007,VHDX-BLOCK-008,VHDX-BLOCK-010,VHDX-BLOCK-012,VHDX-BLOCK-013,VHDX-BLOCK-015,VHDX-BLOCK-016,VHDX-BLOCK-018,VHDX-BLOCK-019,VHDX-BLOCK-020,VHDX-BLOCK-021,VHDX-SBM-001,VHDX-SBM-002,VHDX-SBM-003	
+spec-layout	A - State|2.5.1 BAT Entry|b0:3	VHDX-BAT-001,VHDX-BLOCK-004,VHDX-BLOCK-006,VHDX-DIFF-006,VHDX-DIFF-005,VHDX-BLOCK-007,VHDX-DIFF-007,VHDX-BLOCK-010,VHDX-BLOCK-012,VHDX-BLOCK-013,VHDX-BLOCK-015,VHDX-BLOCK-016,VHDX-BLOCK-018,VHDX-BLOCK-019,VHDX-BLOCK-020,VHDX-BLOCK-021,VHDX-SBM-001,VHDX-SBM-002,VHDX-SBM-003	
 spec-layout	B - HasParent|2.6.2.1 File Parameters|b1:1	VHDX-PARAM-001,VHDX-PARAM-003,VHDX-PARAM-004	
 spec-layout	B - IsVirtualDisk|2.6.1.2 Metadata Table Entry|b1:1	VHDX-META-001,VHDX-META-003,VHDX-USERMETA-008,VHDX-USERMETA-009,VHDX-META-002	
 spec-layout	BlockSize|2.6.2.1 File Parameters|0:4	VHDX-PARAM-001,VHDX-PARAM-005	
 spec-layout	C - IsRequired|2.6.1.2 Metadata Table Entry|b2:1	VHDX-META-001,VHDX-META-008	
-spec-layout	Checksum|2.2.2 Headers|4:4	VHDX-HEADER-001,VHDX-HEADER-002,VHDX-HEADER-003,VHDX-HEADER-004,VHDX-HEADER-011	
+spec-layout	Checksum|2.2.2 Headers|4:4	VHDX-HEADER-001,VHDX-HEADER-002,VHDX-HEADER-003,VHDX-HEADER-004,VHDX-INV-LAYOUT-030	
 spec-layout	Checksum|2.2.3.1 Region Table Header|4:4	VHDX-REGION-001,VHDX-REGION-005	
 spec-layout	Checksum|2.3.1.1 Entry Header|4:4	VHDX-LOG-003,VHDX-LOG-004,VHDX-LOG-008	
 spec-layout	Creator|2.2.1 File Type Identifier|8:512	VHDX-IDENT-001,VHDX-IDENT-002,VHDX-IDENT-003,VHDX-IDENT-004	
@@ -162,18 +162,18 @@ spec-layout	LeadingBytes|2.3.1.3 Data Descriptor|8:8	VHDX-LOG-011
 spec-layout	Length|2.2.3.2 Region Table Entry|24:4	VHDX-REGION-001,VHDX-LAYOUT-003	
 spec-layout	Length|2.6.1.2 Metadata Table Entry|20:4	VHDX-USERMETA-005,VHDX-USERMETA-006,VHDX-USERMETA-002	
 spec-layout	LocatorType|2.6.2.6.1 Parent Locator Header|0:16	VHDX-PLOC-001	
-spec-layout	LogGuid|2.2.2 Headers|48:16	VHDX-HEADER-001,VHDX-HEADER-008,VHDX-HEADER-009,VHDX-HEADER-014,VHDX-HEADER-005,VHDX-HEADER-010	
+spec-layout	LogGuid|2.2.2 Headers|48:16	VHDX-HEADER-001,VHDX-LOG-001,VHDX-HEADER-009,VHDX-HEADER-014,VHDX-HEADER-005,VHDX-HEADER-010	
 spec-layout	LogGuid|2.3.1.1 Entry Header|32:16	VHDX-LOG-003,VHDX-LOG-006	
-spec-layout	LogLength|2.2.2 Headers|68:4	VHDX-HEADER-001,VHDX-HEADER-016,VHDX-HEADER-005	
-spec-layout	LogOffset|2.2.2 Headers|72:8	VHDX-HEADER-001,VHDX-HEADER-016,VHDX-HEADER-005,VHDX-LAYOUT-004	
+spec-layout	LogLength|2.2.2 Headers|68:4	VHDX-HEADER-001,VHDX-LOG-031,VHDX-HEADER-005	
+spec-layout	LogOffset|2.2.2 Headers|72:8	VHDX-HEADER-001,VHDX-LOG-031,VHDX-HEADER-005,VHDX-LAYOUT-004	
 spec-layout	LogVersion|2.2.2 Headers|64:2	VHDX-HEADER-001,VHDX-HEADER-002,VHDX-HEADER-010,VHDX-HEADER-015	
-spec-layout	LogicalSectorSize|2.6.2.4 Logical Sector Size|0:4	VHDX-PARAM-010,VHDX-PARAM-012,VHDX-PARAM-013	
+spec-layout	LogicalSectorSize|2.6.2.4 Logical Sector Size|0:4	VHDX-PARAM-010,VHDX-PARAM-011	
 spec-layout	Offset|2.6.1.2 Metadata Table Entry|16:4	VHDX-META-004,VHDX-META-006,VHDX-META-009,VHDX-USERMETA-005	
-spec-layout	PhysicalSectorSize|2.6.2.5 Physical Sector Size|0:4	VHDX-PARAM-011,VHDX-PARAM-012,VHDX-PARAM-013	
+spec-layout	PhysicalSectorSize|2.6.2.5 Physical Sector Size|0:4	VHDX-PARAM-011	
 spec-layout	Required|2.2.3.2 Region Table Entry|28:4	VHDX-REGION-001,VHDX-REGION-003,VHDX-REGION-008	
 spec-layout	Reserved2|2.6.1.1 Metadata Table Header|12:20	VHDX-META-001	
 spec-layout	Reserved2|2.6.1.2 Metadata Table Entry|24:4	VHDX-META-001	
-spec-layout	Reserved|2.2.2 Headers|80:4016	VHDX-HEADER-011,VHDX-PLOC-001	
+spec-layout	Reserved|2.2.2 Headers|80:4016	VHDX-INV-LAYOUT-030,VHDX-PLOC-001	
 spec-layout	Reserved|2.2.3.1 Region Table Header|12:4	VHDX-PLOC-001,VHDX-REGION-006	
 spec-layout	Reserved|2.3.1.1 Entry Header|28:4	VHDX-LOG-003,VHDX-PLOC-001	
 spec-layout	Reserved|2.3.1.2 Zero Descriptor|4:4	VHDX-LOG-010,VHDX-PLOC-001	
@@ -198,8 +198,8 @@ spec-layout	TrailingBytes|2.3.1.3 Data Descriptor|4:4	VHDX-LOG-011
 spec-layout	ValueLength|2.6.2.6.2 Parent Locator Entry|10:2	VHDX-PLOC-001,VHDX-PLOC-012,VHDX-PLOC-010	
 spec-layout	ValueOffset|2.6.2.6.2 Parent Locator Entry|4:4	VHDX-PLOC-001,VHDX-PLOC-012	
 spec-layout	Version|2.2.2 Headers|66:2	VHDX-HEADER-001,VHDX-HEADER-002,VHDX-HEADER-015	
-spec-layout	VirtualDiskId|2.6.2.3 Virtual Disk ID|0:16	VHDX-PARAM-008,VHDX-PARAM-009	
-spec-layout	VirtualDiskSize|2.6.2.2 Virtual Disk Size|0:8	VHDX-PARAM-006,VHDX-PARAM-007	
+spec-layout	VirtualDiskId|2.6.2.3 Virtual Disk ID|0:16	VHDX-PARAM-008	
+spec-layout	VirtualDiskSize|2.6.2.2 Virtual Disk Size|0:8	VHDX-PARAM-006,VHDX-BAT-009	
 spec-layout	ZeroLength|2.3.1.2 Zero Descriptor|8:8	VHDX-LOG-010,VHDX-LOG-022	
 spec-layout	ZeroSignature|2.3.1.2 Zero Descriptor|0:4	VHDX-LOG-010	
 structure-extra	Descriptors (up to 126)|2.3.1 Log descriptor sector (first)|64:4032	VHDX-LOG-012,VHDX-LOG-013,VHDX-LOG-014	
