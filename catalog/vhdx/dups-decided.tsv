@@ -4722,4 +4722,4 @@ VHDX-LOG-028	VHDX-SBM-007	keep-apart: a log entry that updates a bitmap block vs
 VHDX-DIFF-019	VHDX-SBM-007	keep-apart: child block size differs from the parent vs a shared bitmap block; shared pointers are spec sections (round F)
 VHDX-DIFF-006	VHDX-LOG-028	keep-apart: PARTIALLY_PRESENT child block vs a log entry updating a bitmap block (round F)
 VHDX-BAT-006	VHDX-DIFF-019	keep-apart: differencing BAT of one partial chunk vs child block size differing from the parent (round F)
-VHDX-BAT-007	VHDX-DIFF-019	keep-apart: differencing BAT with padding vs child block size differing from the parent (round F)
+VHDX-BAT-007	VHDX-DIFF-019	keep-apart: differencing BAT with padding vs child block size differing from the parent (round F)VHDX-BAT-035	VHDX-BLOCK-002	keep-apart: file ending inside the last block vs a block offset not aligned to the block size; text overlap only (round F)
