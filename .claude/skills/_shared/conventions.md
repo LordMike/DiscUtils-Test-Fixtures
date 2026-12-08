@@ -352,8 +352,9 @@ forms it leaves on disk are cases.
 | `foreign-creator` | A tool outside the format's own that creates a form a reference writer then maintains (`quotacheck` creating quota files the kernel updates) | the starting file of a `reader-only` case |
 
 An open secondary implementation (a Linux driver of a Windows format, libyal) is a useful pointer, never the authority. A debugging
-tool's commands that build structures through its own library (debugfs `write`, `mkdir`, `journal_write`) are writers; its commands
-that set named fields or bytes are field edits, a build method. An environment variable or configuration file of a writer counts as
+tool (debugfs, xfs_db, a format's repair shell) is never a writer, whichever command is used: it is a build method, like a field
+edit (user, 2026-12-08: "Maybe debugfs is a horrible writer"). A form only a debugging tool makes counts as "no writer produces it"
+and is placed by the table below. An environment variable or configuration file of a writer counts as
 an option of it. Outside open-source implementations the work is best effort: discover the cases, build the images, observe.
 
 **The writers table**, `catalog/<fs>/writers.tsv`, is small and written by one worker (corpus-discover step 2b), no script. Columns
