@@ -329,7 +329,7 @@ metadata	damage-interrupted	interrupted creation: table written, items not (ever
 metadata	damage-interrupted	pending log entry updating the metadata region	case	ms-vhdx 2.3	VHDX-LOG-027
 metadata	damage-interrupted	two entries with the same ItemID and IsUser (duplicate item in the table)	invariant	ms-vhdx 2.6.1.2 ItemID (ItemID and IsUser pair MUST be unique)	VHDX-INV-META-004
 metadata	damage-interrupted	typical: undamaged table and items	case	ms-vhdx 2.6	VHDX-META-001
-parent locator and chain	members	2.6.2.6.1 Parent Locator Header, 2.6.2.6.2 Parent Locator Entry, 2.6.2.6.3 VHDX Parent Locator key-value list	n/a	struct anchors; the chain a reader resolves is File Parameters HasParent plus the header DataWriteGuid link (structs of the metadata and header objects)	
+parent locator and chain	members	2.6.2.6.1 Parent Locator Header, 2.6.2.6.2 Parent Locator Entry	n/a	struct anchors; the chain a reader resolves is File Parameters HasParent plus the header DataWriteGuid link (structs of the metadata and header objects)	
 parent locator and chain	length-count	KeyValueCount 0: header only, no entries, HasParent set	invariant	ms-vhdx 2.6.2.6.3 (parent_linkage MUST be present)	VHDX-INV-DIFF-006
 parent locator and chain	length-count	KeyValueCount larger than the entry table that fits the item (far side of the metadata item maximum of 1 MB)	out-of-limit	ms-vhdx 2.6.2.6.1, 2.6.1.2 Length at most 1 MB	VHDX-INV-DIFF-015,VHDX-INV-META-008
 parent locator and chain	length-count	all five defined keys: parent_linkage2 beside parent_linkage and the three paths	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-034
