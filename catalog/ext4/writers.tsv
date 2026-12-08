@@ -6,7 +6,6 @@ mke2fs		reference-writer	E2FSPROGS-0_5B	e2fsprogs:misc/mke2fs.c:3204 main
 tune2fs		reference-writer	E2FSPROGS-0_5B	e2fsprogs:misc/tune2fs.c:3177 tune2fs_main
 e2fsck		reference-writer	E2FSPROGS-0_5B	e2fsprogs:e2fsck/unix.c:1400 main
 resize2fs		reference-writer	E2FSPROGS-1_11	e2fsprogs:resize/main.c:247 main
-debugfs		reference-writer	E2FSPROGS-0_5B	e2fsprogs:debugfs/debugfs.c:2533 main
 e2fsdroid		reference-writer	v1.44.0	e2fsprogs:contrib/android/e2fsdroid.c:203 main
 fuse2fs		reference-writer	v1.43	e2fsprogs:misc/fuse2fs.c:4680 main
 e4defrag		reference-writer	v1.42	e2fsprogs:misc/e4defrag.c:1671 main

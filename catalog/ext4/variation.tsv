@@ -32,7 +32,8 @@ allocation	representation	bigalloc volume with s_blocks_count not a multiple of 
 allocation	representation	bigalloc: bitmaps and tables of several groups share one cluster (flex_bg), or the superblock area shares a cluster with a bitmap	case	lib/ext2fs/bitmaps.c ext2fs_allocate_subcluster_bitmap	EXT4-BG-922, EXT4-BIGALLOC-928
 allocation	representation	bigalloc: one bit per cluster, any cluster size from the block size (ratio 1) up to below the maximum (default 16 blocks)	case	mke2fs -O bigalloc	EXT4-ALLOC-002, EXT4-BIGALLOC-001, EXT4-BIGALLOC-005, EXT4-BIGALLOC-921
 allocation	representation	bitmap location above 2^32 through the hi words of the descriptor (64bit)	case	fs/ext4/ext4.h ext4_block_bitmap	EXT4-BG-1028
-allocation	representation	flex_bg inode table straddling the end of a group (bitmap host group clipped at its end)	case	fs/ext4/balloc.c ext4_num_overhead_clusters	EXT4-BG-1001, EXT4-ALLOC-1021
+allocation	representation	flex_bg inode table straddling the end of a group (bitmap host group clipped at its end)	case	fs/ext4/balloc.c ext4_num_overhead_clusters	EXT4-BG-1001
+allocation	representation	BLOCK_UNINIT group that hosts the tail of another group's flex_bg inode table (e2fsck clears BLOCK_UNINIT)	invariant	e2fsprogs:e2fsck/pass5.c PR_5_BLOCK_UNINIT	EXT4-INV-ALLOC-8020
 allocation	representation	flex_bg together with meta_bg	case	mke2fs -O flex_bg,meta_bg	EXT4-BG-992
 allocation	representation	flex_bg: bitmaps and tables of a flex group packed at the start of its first group	case	lib/ext2fs/alloc_tables.c flexbg_offset	EXT4-BG-008
 allocation	representation	inode bitmap block stored on disk, bit n is inode n+1 of the group	case	mke2fs	EXT4-ALLOC-011
@@ -74,8 +75,8 @@ allocation	version-feature	s_overhead_clusters above the volume's block count: i
 allocation	version-feature	s_overhead_clusters stored by mke2fs from v1.46.0, or left stale after an online resize	case	misc/mke2fs.c main	EXT4-GEOM-010
 allocation	version-feature	s_overhead_clusters zero (older mke2fs, resize2fs)	case	resize/resize2fs.c adjust_fs_info	EXT4-ALLOC-023
 allocation	version-feature	typical: current mke2fs ext4 (flex_bg, group checksums): BLOCK_UNINIT only on groups with no metadata, never on the last group (descriptor checksum crc16 with uninit_bg, crc32c with metadata_csum: same layout)	case	lib/ext2fs/initialize.c ext2fs_initialize	EXT4-BG-016, EXT4-ALLOC-006
-allocation	redundancy	a block is owned by exactly one inode or piece of metadata	case	e2fsck/pass1b.c	EXT4-ALLOC-930
-allocation	redundancy	a block owned by two inodes (shared block map; reader-only: only debugfs produces it)	case	debugfs copy_inode	EXT4-ALLOC-930
+allocation	redundancy	a block is owned by exactly one inode or piece of metadata	invariant	e2fsck/pass1b.c	EXT4-INV-ALLOC-8040
+allocation	redundancy	a block owned by two inodes (shared block map; reader-only: only debugfs produces it)	invariant	debugfs copy_inode	EXT4-INV-ALLOC-8040
 allocation	redundancy	a metadata or inode-owned cluster has its bit set, a set bit is owned	invariant	e2fsck/pass5.c check_block_bitmaps	EXT4-INV-ALLOC-002, EXT4-INV-ALLOC-003, EXT4-INV-ALLOC-004, EXT4-INV-MMP-007
 allocation	redundancy	an inode in use has its bit set, a set bit is an inode in use	invariant	e2fsck/pass5.c check_inode_bitmaps	EXT4-INV-ALLOC-007, EXT4-INV-ALLOC-008
 allocation	redundancy	block bitmap bit clear for a block an inode owns (reader-only: only debugfs produces it)	invariant	debugfs freeb	EXT4-INV-ALLOC-002
@@ -145,7 +146,7 @@ directory	length-count	typical: entries fit one block	case	ext4 driver	EXT4-DIR-
 directory	length-count	used entry whose rec_len exceeds its name size (slack inside the record)	case	fs/ext4/namei.c ext4_insert_dentry	EXT4-DIR-017
 directory	encoding-case	255-byte name whose folded form exceeds 255 bytes	case	fs/ext4/namei.c:1380 ext4_fname_setup_ci_filename	EXT4-CASEFOLD-024
 directory	encoding-case	casefold flag on a non-directory, or on a volume without the casefold feature	invariant	e2fsck/pass1.c	EXT4-INV-HTREE-020, EXT4-INV-HTREE-021
-directory	encoding-case	casefold flag set on a directory that already holds entries	case	fs/ext4/ioctl.c:633 ioctl requires empty directory	EXT4-CASEFOLD-019
+directory	encoding-case	casefold flag set on a directory that already holds entries	invariant	fs/ext4/ioctl.c:633 ioctl requires empty directory	EXT4-INV-DIR-8040
 directory	encoding-case	casefold flag set while the directory is empty (EXT4_CASEFOLD_FL)	case	fs/ext4/namei.c ext4_match	EXT4-CASEFOLD-004
 directory	encoding-case	casefolded htree in a volume created before hashes were folded (leaf hashed over raw names)	case	fs/ext4/namei.c ext4_lookup (casefold fallback)	EXT4-CASEFOLD-035
 directory	encoding-case	casefolded htree: dx hashes over the folded name	case	fs/ext4/namei.c ext4fs_dirhash	EXT4-CASEFOLD-005
@@ -170,8 +171,8 @@ directory	representation	root directory without a lost+found entry (lost+found r
 directory	representation	root directory: '..' names itself	case	ext4 driver	EXT4-DIR-026
 directory	representation	typical: linear blocks of ext4_dir_entry_2	case	ext4 driver	EXT4-DIR-002
 directory	representation	volume with inline_data whose directories are block directories (root, lost+found)	case	fs/ext4/inline.c ext4_try_add_inline_entry	EXT4-INLINE-018
-directory	nesting-depth	directory named by more than one entry, or by an entry inside itself	case	e2fsck/pass2.c check_dir_block	EXT4-LINK-6002, EXT4-LINK-6004, EXT4-LINK-6005
-directory	nesting-depth	directory reachable through one parent chain, no loop	case	e2fsck/pass3.c check_directory	EXT4-LINK-6001
+directory	nesting-depth	directory named by more than one entry, or by an entry inside itself	invariant	e2fsck/pass2.c check_dir_block	EXT4-INV-LINKS-8121,EXT4-INV-LINKS-8140
+directory	nesting-depth	directory reachable through one parent chain, no loop	invariant	e2fsck/pass3.c check_directory	EXT4-INV-LINKS-8121
 directory	nesting-depth	htree, one index level (indirect_levels 0)	case	fs/ext4/namei.c dx_probe	EXT4-HTREE-002
 directory	nesting-depth	htree, three levels (indirect_levels 2, large_dir)	case	mke2fs -O large_dir	EXT4-HTREE-006
 directory	nesting-depth	htree, two levels (indirect_levels 1, the maximum without large_dir)	case	fs/ext4/namei.c ext4_dir_htree_level	EXT4-HTREE-004
@@ -191,11 +192,11 @@ directory	ordering	inline directory with a deleted entry	case	fs/ext4/inline.c e
 directory	ordering	name hashing outside the range of its leaf	invariant	e2fsck/pass2.c:725	EXT4-INV-HTREE-014
 directory	ordering	past form: deleted entry left in the slack of the previous entry, bytes intact	case	e2fsprogs lib/ext2fs/unlink.c	EXT4-DIR-013
 directory	ordering	past form: deleted first entry, inode 0, name and type left in place	case	e2fsprogs lib/ext2fs/unlink.c	EXT4-DIR-015
-directory	ordering	two live entries with the same name	case	e2fsck/pass2.c check_dir_block	EXT4-DIR-6014
+directory	ordering	two live entries with the same name	invariant	e2fsck/pass2.c check_dir_block	EXT4-INV-DIR-8040
 directory	ordering	typical: creation order, deleted entries absorbed into rec_len	case	ext4 driver	EXT4-DIR-002
 directory	holes-sparse	a block whose only entry is unused (inode 0, rec_len the block)	case	fs/ext4/namei.c ext4_generic_delete_entry	EXT4-DIR-012
-directory	holes-sparse	a hole inside the directory's block mapping	case	fs/ext4/dir.c:187 ext4_readdir	EXT4-DIR-6000
-directory	holes-sparse	block 0 unmapped, or no data block	case	fs/ext4/namei.c ext4_read_dirblock	EXT4-DIR-6030, EXT4-DIR-6031
+directory	holes-sparse	a hole inside the directory's block mapping	invariant	fs/ext4/dir.c:187 ext4_readdir	EXT4-INV-DIR-8060
+directory	holes-sparse	block 0 unmapped, or no data block	invariant	fs/ext4/namei.c ext4_read_dirblock	EXT4-INV-DIR-8060
 directory	holes-sparse	dx_entry naming a hole or a block past i_size	invariant	fs/ext4/namei.c dx_probe	EXT4-INV-HTREE-012
 directory	holes-sparse	leaf block not named by any dx_entry	invariant	e2fsck/pass2.c:224 update_parents	EXT4-INV-HTREE-015
 directory	holes-sparse	mapped block at or beyond i_size, or i_size not a block multiple	invariant	fs/ext4/dir.c ext4_readdir	EXT4-INV-INODES-025
@@ -216,7 +217,7 @@ directory	version-feature	metadata_csum inline directory: no tail, covered by th
 directory	version-feature	metadata_csum: 12-byte dirent tail in each leaf	case	mke2fs -O metadata_csum	EXT4-DIR-011
 directory	version-feature	metadata_csum: dx_tail in each index block, limit one slot lower	case	mke2fs -O metadata_csum	EXT4-CSUM-017
 directory	version-feature	name of 257 to 511 bytes: name_len holds the length modulo 256	case	e2fsprogs lib/ext2fs/dirblock.c	EXT4-DIR-701
-directory	version-feature	past form: name of 256 to 511 bytes, type byte ORed with the name length high byte	case	e2fsprogs lib/ext2fs/dirblock.c	EXT4-DIR-650
+directory	version-feature	past form: name of 256 to 511 bytes, type byte ORed with the name length high byte	invariant	e2fsprogs lib/ext2fs/dirblock.c	EXT4-INV-DIR-014
 directory	version-feature	past form: neither signedness flag set in s_flags	invariant	e2fsprogs lib/ext2fs/initialize.c	EXT4-INV-HTREE-018
 directory	version-feature	past form: such a node written by e2fsck -D with the plain limit	case	e2fsck -D	EXT4-HTREE-941
 directory	version-feature	s_hash_seed all zero: built-in default seed	case	fs/ext4/hash.c ext4fs_dirhash	EXT4-HTREE-018
@@ -226,12 +227,12 @@ directory	redundancy	'.' entry does not name the directory itself	invariant	fs/e
 directory	redundancy	'..' names a directory other than the one holding the entry for this directory	invariant	e2fsck/pass3.c fix_dotdot	EXT4-INV-DIR-009
 directory	redundancy	directory i_links_count differs from 2 plus its subdirectories	invariant	e2fsck/pass4.c	EXT4-INV-LINKS-010
 directory	redundancy	directory i_links_count differs from 2 plus its subdirectories (as a case)	case	e2fsck/pass4.c	EXT4-LINK-6007
-directory	redundancy	entries outnumber the inode's i_links_count (debugfs link)	case	debugfs link	EXT4-LINK-980
+directory	redundancy	entries outnumber the inode's i_links_count (debugfs link)	invariant	debugfs link	EXT4-INV-LINKS-8141
 directory	redundancy	entry names an unused inode, or an in-use inode has no entry	invariant	e2fsck/pass2.c process_bad_inode	EXT4-INV-LINKS-009
-directory	redundancy	entry names an unused inode, or an in-use inode has no entry (as a case)	case	e2fsck/pass2.c process_bad_inode	EXT4-INODE-940
+directory	redundancy	entry names an unused inode, or an in-use inode has no entry (as a case)	invariant	e2fsck/pass2.c process_bad_inode	EXT4-INV-LINKS-8082
 directory	redundancy	inline directory size differs from 60 plus the system.data value	invariant	fs/ext4/inline.c ext4_get_inline_size	EXT4-INV-INLINE-007
 directory	redundancy	inline directory size differs from 60 plus the system.data value (as a case)	case	fs/ext4/inline.c ext4_get_inline_size	EXT4-INLINE-6009
-directory	redundancy	link count differs from the entries that name the inode	case	e2fsck/pass4.c	EXT4-LINK-6006
+directory	redundancy	link count differs from the entries that name the inode	invariant	e2fsck/pass4.c	EXT4-INV-LINKS-8141
 directory	redundancy	type byte differs from the named inode's type	invariant	e2fsck/pass2.c check_filetype	EXT4-INV-DIR-014
 directory	redundancy	type byte non-zero on a volume without filetype	case	e2fsck/pass2.c check_filetype	EXT4-CONVERT-944
 directory	redundancy	typical: entries agree with the inodes they name	case	ext4 driver	EXT4-DIR-002
@@ -481,7 +482,7 @@ file mapping	length-count	migrated file with one contiguous run of 65536 blocks 
 file mapping	length-count	non-root extent block filled to eh_max (leaf or index)	case	ext4 driver	EXT4-EXTENTS-011
 file mapping	length-count	non-root extent block partly filled (eh_entries below eh_max)	case	ext4 driver	EXT4-EXTENTS-012
 file mapping	length-count	past form: extent covering logical block 0xFFFFFFFF	case	linux:fs/ext4/super.c:3485 ext4_max_size (past form, era older:linux v2.6.39)	EXT4-EXTENTS-030
-file mapping	length-count	past form: full non-root extent block split in two half-filled blocks when an extent is appended (libext2fs before v1.42.12)	case	e2fsprogs:lib/ext2fs/extent.c:906 extent_node_split (past form, era older:e2fsprogs v1.42.9)	EXT4-EXTENTS-650
+file mapping	length-count	past form: full non-root extent block split in two half-filled blocks when an extent is appended (libext2fs before v1.42.12)	case	e2fsprogs:lib/ext2fs/extent.c:906 extent_node_split (past form, era older:e2fsprogs v1.42.9)	EXT4-EXTENTS-012
 file mapping	length-count	past form: inline limit 156 bytes (256-byte inode, i_extra_isize 28) before the system.data compaction, 160 afterwards	case	e2fsprogs:lib/ext2fs/inline_data.c:92 ext2fs_inline_data_size (past form)	EXT4-INLINE-004
 file mapping	length-count	past form: slow symlink whose target is exactly one block long, no room for the NUL (superseded by EXT4-SYMLINK-006)	case	linux:fs/ext4/namei.c:3377 ext4_symlink (past form)	EXT4-SYMLINK-317
 file mapping	length-count	preallocated run longer than 32767 blocks stored as several unwritten extents	case	linux:fs/ext4/ext4_extents.h:150 EXT_UNWRITTEN_MAX_LEN	EXT4-EXTENTS-021
@@ -548,7 +549,7 @@ file mapping	holes-sparse	extent file with a hole at the end (i_size beyond the 
 file mapping	holes-sparse	extent file with a hole at the start (first ee_block above 0)	case	ext4 driver	EXT4-SPARSE-008
 file mapping	holes-sparse	extent file with a hole in the middle (gap between two extents)	case	ext4 driver	EXT4-SPARSE-009
 file mapping	holes-sparse	hole between two leaf blocks (gap inside the first leaf's index range)	case	linux:fs/ext4/extents.c:1634 ext4_ext_next_allocated_block	EXT4-SPARSE-031
-file mapping	holes-sparse	initialized block mapped past i_size (extent tree or block map)	case	e2fsprogs:e2fsck/pass1.c:3655 check_blocks bad_size 3	EXT4-EXTENTS-930
+file mapping	holes-sparse	initialized block mapped past i_size (extent tree or block map)	invariant	e2fsprogs:e2fsck/pass1.c:3655 check_blocks bad_size 3	EXT4-INV-EXTENTS-8080
 file mapping	holes-sparse	typical: every logical block below i_size mapped	case	ext4 driver	EXT4-EXTENTS-002
 file mapping	holes-sparse	unwritten extent entirely past i_size	case	linux:fs/ext4/ext4_extents.h:200 ext4_ext_is_unwritten	EXT4-EXTENTS-022
 file mapping	holes-sparse	unwritten extent inside i_size (ee_len above 0x8000)	case	linux:fs/ext4/ext4_extents.h:200 ext4_ext_is_unwritten	EXT4-EXTENTS-019
@@ -573,7 +574,7 @@ file mapping	redundancy	i_blocks counts the tree or indirect blocks as well as t
 file mapping	redundancy	i_blocks differs from the blocks the inode maps	invariant	e2fsprogs:e2fsck/pass1.c:3467 check_blocks PR_1_BAD_I_BLOCKS	EXT4-INV-INODES-026
 file mapping	redundancy	i_size differs from the mapped blocks beyond the allowed slack	invariant	e2fsprogs:e2fsck/pass1.c:3467 check_blocks	EXT4-INV-INODES-025
 file mapping	redundancy	inline file whose i_size exceeds the 60 bytes plus the system.data value (or is below the stored bytes)	case	linux:fs/ext4/inline.c:523 ext4_read_inline_folio	EXT4-INLINE-4000
-file mapping	redundancy	two inodes name the same data blocks (one inode overwritten by a copy of another)	case	e2fsprogs:e2fsck/pass1b.c:369 pass1b	EXT4-ALLOC-930
+file mapping	redundancy	two inodes name the same data blocks (one inode overwritten by a copy of another)	invariant	e2fsprogs:e2fsck/pass1b.c:369 pass1b	EXT4-INV-ALLOC-8040
 file mapping	redundancy	typical: i_size, i_blocks and the mapping agree	case	ext4 driver	EXT4-EXTENTS-002
 file mapping	damage-interrupted	eh_magic not 0xF30A	invariant	linux:fs/ext4/extents.c:455 __ext4_ext_check	EXT4-INV-EXTENTS-001
 file mapping	damage-interrupted	eh_max zero	invariant	linux:fs/ext4/extents.c:471 __ext4_ext_check invalid eh_max	EXT4-INV-EXTENTS-004
@@ -596,8 +597,8 @@ file mapping	damage-interrupted	leaf extent start or length outside the volume (
 file mapping	damage-interrupted	typical: undamaged	case	ext4 driver	EXT4-EXTENTS-002
 file name	length-count	1 byte	case	ext4 driver	EXT4-NAME-001
 file name	length-count	255 bytes (EXT4_NAME_LEN)	case	linux:fs/ext4/ext4.h:2498 EXT4_NAME_LEN	EXT4-NAME-002
-file name	length-count	256 bytes, or any multiple of 256, written by current debugfs: name_len wraps to 0 while rec_len covers the whole name	case	e2fsprogs:lib/ext2fs/link.c:254 link_proc, e2fsprogs:lib/ext2fs/ext2fs.h:2333 ext2fs_dirent_set_name_len	EXT4-NAME-2350
-file name	length-count	256 to 511 bytes written by e2fsprogs 1.41 to 1.42 (type byte ORed with 1)	case	debugfs (past form, era older:debugfs v1.42.13)	EXT4-DIR-650
+file name	length-count	256 bytes, or any multiple of 256, written by current debugfs: name_len wraps to 0 while rec_len covers the whole name	invariant	e2fsprogs:lib/ext2fs/link.c:254 link_proc, e2fsprogs:lib/ext2fs/ext2fs.h:2333 ext2fs_dirent_set_name_len	EXT4-INV-DIR-011
+file name	length-count	256 to 511 bytes written by e2fsprogs 1.41 to 1.42 (type byte ORed with 1)	invariant	debugfs (past form, era older:debugfs v1.42.13)	EXT4-INV-DIR-014
 file name	length-count	257 bytes or more that fit the block, not a multiple of 256, written by current debugfs: name_len holds the length modulo 256 (512 and above wrap the same way, so they are variants of this class)	case	debugfs	EXT4-DIR-701
 file name	length-count	casefolded directory: 255-byte name whose folded form exceeds 255 bytes	case	linux:fs/ext4/namei.c:1380 ext4_fname_setup_ci_filename	EXT4-CASEFOLD-024
 file name	length-count	dx hash input block boundary: names one byte short of, at and one past a full input block (tea 16 bytes, half_md4 32 bytes as variants)	case	linux:fs/ext4/hash.c:136 str2hashbuf_signed	EXT4-HTREE-016
@@ -665,11 +666,11 @@ file name	version-feature	filetype off: ext4_dir_entry with a 16-bit name_len	ca
 file name	version-feature	policy flag DIRECT_KEY (Adiantum): filename key is the master key	case	linux:fs/crypto/keysetup.c:368 fscrypt_setup_v2_file_key	EXT4-CRYPT-026, EXT4-CRYPT-027
 file name	version-feature	typical: filetype on, casefold off, encrypt off	case	mke2fs	EXT4-NAME-004, EXT4-DIR-002
 file name	redundancy	leaf name hashes below the dx_entry that leads to its block	invariant	linux:fs/ext4/namei.c ext4_dx_find_entry	EXT4-INV-HTREE-014
-file name	redundancy	link added without counting it: entries outnumber i_links_count	case	debugfs	EXT4-LINK-980
+file name	redundancy	link added without counting it: entries outnumber i_links_count	invariant	debugfs	EXT4-INV-LINKS-8141
 file name	redundancy	several names for one inode (hard links)	case	ext4 driver	EXT4-LINK-001
 file name	redundancy	stored dirent hash agrees with the hash of the name (encrypted casefolded)	case	linux:fs/ext4/namei.c:1433 ext4_match	EXT4-CASEFOLD-012
 file name	redundancy	two live entries equal under casefolding in a casefolded directory	case	none: treated as corruption	EXT4-CASEFOLD-008
-file name	redundancy	two live entries with the same name	case	none: treated as corruption	EXT4-DIR-6014
+file name	redundancy	two live entries with the same name	invariant	none: treated as corruption	EXT4-INV-DIR-8040
 file name	redundancy	typical: one copy of the name in one entry	case	ext4 driver	EXT4-NAME-004
 file name	damage-interrupted	'.' entry damaged: wrong name_len, inode or padding byte	invariant	linux:fs/ext4/namei.c:2971 ext4_init_new_dir	EXT4-INV-DIR-006, EXT4-INV-DIR-007
 file name	damage-interrupted	'..' entry damaged: wrong name_len or zero inode	invariant	linux:fs/ext4/namei.c:2971 ext4_init_new_dir	EXT4-INV-DIR-008
@@ -778,7 +779,7 @@ inode	holes-sparse	file that is entirely a hole: i_size nonzero, nothing mapped	
 inode	holes-sparse	file with a hole at the end: i_size beyond the last mapped block (block-mapped and extent-mapped as variants)	case	ext4 driver	EXT4-SPARSE-003, EXT4-SPARSE-010
 inode	holes-sparse	group with INODE_ZEROED set: the inode table is known to be zero-filled	case	ext4 driver	EXT4-ALLOC-1049
 inode	holes-sparse	group with bg_itable_unused above zero: the last inodes of the table are above the high-water mark	case	mke2fs	EXT4-ALLOC-014, EXT4-ALLOC-015
-inode	holes-sparse	initialized block mapped past i_size: the file keeps its size while its mapping extends beyond the last byte	case	ext4 driver	EXT4-EXTENTS-930
+inode	holes-sparse	initialized block mapped past i_size: the file keeps its size while its mapping extends beyond the last byte	invariant	ext4 driver	EXT4-INV-EXTENTS-8080
 inode	holes-sparse	inode bitmap bit set for a record that is all zero and that no directory entry names (group free inode count lowered to match): the allocation object holds it too	invariant	debugfs	EXT4-INV-ALLOC-008
 inode	holes-sparse	never-used inode slot: all bytes zero, bitmap bit clear	case	linux:fs/ext4/inode.c:5450 __ext4_iget (link count 0 and mode 0: stale inode)	EXT4-INODE-1068
 inode	holes-sparse	typical: i_size agrees with the mapped blocks, every inode slot in use or cleanly free	case	ext4 driver	EXT4-INODE-002
@@ -818,14 +819,14 @@ inode	damage-interrupted	inode checksum mismatch on a metadata_csum volume	invar
 inode	damage-interrupted	inode freed by debugfs rm or rmdir: bitmap bits cleared, dtime set, mapping and size left	case	e2fsprogs:debugfs/debugfs.c:1862 kill_file_by_inode	EXT4-INODE-701
 inode	damage-interrupted	inode freed by e2fsck: flags 0, link count 0, dtime set, mapping left in place	case	e2fsprogs:e2fsck/pass2.c:1882 deallocate_inode	EXT4-INODE-3151
 inode	damage-interrupted	inode freed by the ext4 driver: link count 0, dtime set, size 0, mapping emptied	case	linux:fs/ext4/inode.c:169 ext4_evict_inode	EXT4-INODE-1069
-inode	damage-interrupted	inode in use with link count 1 or more that no directory entry names (unattached inode)	case	debugfs	EXT4-INODE-940
+inode	damage-interrupted	inode in use with link count 1 or more that no directory entry names (unattached inode)	invariant	debugfs	EXT4-INV-LINKS-8082
 inode	damage-interrupted	inode number outside the root and s_first_ino to s_inodes_count range, or a quota or orphan-file inode reached as an ordinary file	out-of-limit	linux:fs/ext4/inode.c:5334 __ext4_iget (illegal inode #)	EXT4-INV-DIR-004
 inode	damage-interrupted	inode table block of garbage: more than half of its inodes fail their checksum or have an implausible mapping	invariant	e2fsprogs:e2fsck/pass1.c:1473 e2fsck_pass1 (EXT2_ET_INODE_IS_GARBAGE)	EXT4-INV-INODES-033
 inode	damage-interrupted	inode zeroed by debugfs clri: first 128 bytes zero, the extra area kept	invariant	e2fsprogs:debugfs/debugfs.c:1128 do_clri	EXT4-INV-LINKS-009
 inode	damage-interrupted	link count of a non-directory disagrees with the directory entries: an entry naming an inode with link count 0, or a count that is not the number of entries	invariant	e2fsprogs:e2fsck/pass4.c:29 disconnect_inode	EXT4-INV-LINKS-009
-inode	damage-interrupted	link count of a non-directory disagrees with the directory entries: an entry naming an inode with link count 0, or a count that is not the number of entries (as a case)	case	e2fsprogs:e2fsck/pass4.c:29 disconnect_inode	EXT4-LINK-6006
+inode	damage-interrupted	link count of a non-directory disagrees with the directory entries: an entry naming an inode with link count 0, or a count that is not the number of entries (as a case)	invariant	e2fsprogs:e2fsck/pass4.c:29 disconnect_inode	EXT4-INV-LINKS-8141
 inode	damage-interrupted	migration to extents interrupted: temporary inode allocated, or i_block swapped before the old indirect blocks are released	case	ext4 driver	EXT4-EXTENTS-983, EXT4-CONVERT-919
-inode	damage-interrupted	non-directory inode with more directory entries than i_links_count (left by debugfs link)	case	debugfs	EXT4-LINK-980
+inode	damage-interrupted	non-directory inode with more directory entries than i_links_count (left by debugfs link)	invariant	debugfs	EXT4-INV-LINKS-8141
 inode	damage-interrupted	root inode not an allocated directory, or root and journal inodes with link count 0	invariant	linux:fs/ext4/inode.c:5456 __ext4_iget (special inode unallocated)	EXT4-INV-INODES-006, EXT4-INV-INODES-007
 inode	damage-interrupted	s_first_ino below 11, s_min_extra_isize or s_want_extra_isize above s_inode_size minus 128	invariant	linux:fs/ext4/ext4.h:323 EXT4_GOOD_OLD_FIRST_INO	EXT4-INV-INODES-004, EXT4-INV-SUPERBLOCK-009
 inode	damage-interrupted	timestamp with epoch bits 1 1 and a negative seconds value, read by e2fsck as a mis-encoded pre-1970 date while the clock is before 2242 (the same bytes are the valid 2310 to 2378 date of EXT4-TIME-008)	case	e2fsprogs:e2fsck/pass1.c:620 check_inode_extra_space	EXT4-TIME-020
@@ -939,7 +940,7 @@ journal	version-feature	unknown compat bit set (reader accepts)	case	linux:fs/jb
 journal	version-feature	unknown incompat bit set	invariant	linux:fs/jbd2/journal.c jbd2_journal_check_used_features	EXT4-INV-JOURNAL-007
 journal	version-feature	version 1 superblock (blocktype 3, no feature words, no user list)	case	ext3 driver	EXT4-JOURNAL-011
 journal	version-feature	version 1 superblock carrying version 2 fields	invariant	linux:fs/jbd2/journal.c journal_load_superblock	EXT4-INV-JOURNAL-013
-journal	version-feature	version 1 superblock with the revoke bit set in s_feature_incompat	case	debugfs	EXT4-JOURNAL-756
+journal	version-feature	version 1 superblock with the revoke bit set in s_feature_incompat	invariant	debugfs	EXT4-INV-JOURNAL-013
 journal	version-feature	version 2 superblock (blocktype 4)	case	ext4 driver	EXT4-JOURNAL-012
 journal	version-feature	version 2 superblock with no incompat bits (no revoke)	case	linux:fs/jbd2/journal.c journal_load_superblock	EXT4-JOURNAL-012
 journal	redundancy	both journal inode and journal device named	invariant	linux:fs/ext4/super.c ext4_load_journal	EXT4-INV-JOURNAL-019
@@ -1064,7 +1065,7 @@ orphan	ordering	same inode in two places (list and file, or two slots)	invariant
 orphan	ordering	typical: list newest first, each i_dtime names the next older inode	case	fs/ext4/orphan.c ext4_orphan_add	EXT4-ORPHAN-002
 orphan	holes-sparse	every slot empty: feature set, zero entries, valid tails	case	fs/ext4/orphan.c ext4_orphan_file_empty	EXT4-ORPHAN-945
 orphan	holes-sparse	free slots between used slots in a block	case	fs/ext4/orphan.c ext4_orphan_file_del	EXT4-ORPHAN-2250
-orphan	holes-sparse	hole inside the orphan file's block mapping	case	fs/ext4/orphan.c ext4_init_orphan_info	EXT4-ORPHAN-6202
+orphan	holes-sparse	hole inside the orphan file's block mapping	invariant	fs/ext4/orphan.c ext4_init_orphan_info	EXT4-INV-STATE-8160
 orphan	holes-sparse	orphan file block mapped as an unwritten extent	case	fs/ext4/orphan.c ext4_init_orphan_info	EXT4-ORPHAN-6153
 orphan	holes-sparse	orphan_present set while every entry is zero	case	fs/ext4/orphan.c ext4_orphan_file_empty	EXT4-ORPHAN-019
 orphan	holes-sparse	typical: orphan file fully allocated (every block mapped and written, none sparse)	case	ext4 driver	EXT4-ORPHAN-2504
@@ -1133,8 +1134,8 @@ quota	ordering	free-entry list through two or more data blocks (head, middle wit
 quota	ordering	free-entry or free-block list that loops back on itself	invariant	none: treated as corruption	EXT4-INV-QUOTA-4000
 quota	ordering	partly filled data block at the head of the free-entry list	case	fs/quota/quota_tree.c put_free_dqentry	EXT4-QUOTA-027
 quota	ordering	typical: data blocks appended in insertion order, entries placed by id index path, free-entry list empty	case	fs/quota/quota_tree.c qtree_write_dquot	EXT4-QUOTA-022
-quota	holes-sparse	hole in the quota file block map below dqi_blocks, in the middle or at the last block: reads as zeroes (reader-only: only debugfs punch produces it; a hole at block 0 is the header-magic class of version-feature, EXT4-INV-QUOTA-006)	case	fs/ext4/super.c ext4_quota_read	EXT4-QUOTA-686
-quota	holes-sparse	quota file block mapped as an unwritten extent (reader-only)	case	fs/ext4/super.c ext4_quota_read	EXT4-QUOTA-4000
+quota	holes-sparse	hole in the quota file block map below dqi_blocks, in the middle or at the last block: reads as zeroes (reader-only: only debugfs punch produces it; a hole at block 0 is the header-magic class of version-feature, EXT4-INV-QUOTA-006)	invariant	fs/ext4/super.c ext4_quota_read	EXT4-INV-QUOTA-8160
+quota	holes-sparse	quota file block mapped as an unwritten extent (reader-only)	invariant	fs/ext4/super.c ext4_quota_read	EXT4-INV-QUOTA-8160
 quota	holes-sparse	typical: quota file fully mapped, no holes below dqi_blocks	case	mke2fs -O quota	EXT4-QUOTA-001
 quota	version-feature	header magic not the magic of the quota type (including the zero header a hole at block 0 reads as)	invariant	fs/quota/quota_v2.c v2_check_quota_file	EXT4-INV-QUOTA-006
 quota	version-feature	header version above 1	invariant	fs/quota/quota_v2.c v2_check_quota_file	EXT4-INV-QUOTA-007
@@ -1489,7 +1490,7 @@ verity	damage-interrupted	FS_IOC_ENABLE_VERITY interrupted: inode on the orphan 
 verity	damage-interrupted	a data or tree block that does not hash to the root hash	invariant	linux:fs/verity/verify.c verify_data_block	EXT4-INV-VERITY-006
 verity	damage-interrupted	data blocks past EOF in the spanning page not zero (tree block size below page size)	invariant	linux:fs/verity/verify.c	EXT4-INV-VERITY-007
 verity	damage-interrupted	descriptor field invalid (version, reserved bytes, salt_size, sig_size, hash_algorithm, log_blocksize)	invariant	linux:fs/verity/open.c:279 validate_fsverity_descriptor	EXT4-INV-VERITY-003, EXT4-INV-VERITY-004
-verity	damage-interrupted	initialized blocks past i_size on a file without the Verity flag	case	e2fsprogs:e2fsck/pass1.c:3654 check_blocks	EXT4-EXTENTS-930
+verity	damage-interrupted	initialized blocks past i_size on a file without the Verity flag	invariant	e2fsprogs:e2fsck/pass1.c:3654 check_blocks	EXT4-INV-EXTENTS-8080
 verity	damage-interrupted	size trailer or last extent unusable: descriptor not found	invariant	linux:fs/ext4/verity.c:300 ext4_get_verity_descriptor_location	EXT4-INV-VERITY-002
 verity	damage-interrupted	typical: undamaged	case	ext4 driver	EXT4-VERITY-002
 xattr set	members	e2fsprogs:ext2_acl_header, e2fsprogs:ext2_acl_entry	n/a	struct anchors	
