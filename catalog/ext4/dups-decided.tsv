@@ -1,0 +1,745 @@
+a	b	decision
+EXT4-DIR-6015	EXT4-INV-DIR-2003	keep-apart: writer-built entry whose rec_len debugfs link cut (case) vs hand-edited rec_len below the floor (invariant, which excludes the case)
+EXT4-INV-INODES-004	EXT4-INV-SUPERBLOCK-007	duplicate: keep EXT4-INV-INODES-004
+EXT4-INV-CRYPT-013	EXT4-INV-JOURNAL-021	duplicate: keep EXT4-INV-JOURNAL-021
+EXT4-INV-DIR-009	EXT4-INV-LINKS-015	duplicate: keep EXT4-INV-DIR-009
+EXT4-DIR-701	EXT4-INV-DIR-001	keep-apart: valid 257+ byte name entry with rec_len sized for it (case) vs rec_len below 12/8+name (invariant)
+EXT4-INV-SUPERBLOCK-4000	EXT4-SB-073	keep-apart: s_first_ino above s_inodes_count (invariant) vs valid s_first_ino above 11 (case)
+EXT4-INV-DIR-026	EXT4-INV-INODES-023	duplicate: keep EXT4-INV-DIR-026
+EXT4-HURD-6201	EXT4-SB-6200	keep-apart: Hurd volume with filetype feature set vs Hurd volume with 64bit or ea_inode
+EXT4-EXTENTS-6062	EXT4-INV-EXTENTS-003	keep-apart: real depth-6 tree built by debugfs (case) vs eh_depth claiming more levels than the tree has (invariant excludes the case)
+EXT4-INODE-856	EXT4-XATTR-1027	keep-apart: i_extra_isize leaving under 8 bytes vs exactly 8 bytes (valid empty region)
+EXT4-BIGALLOC-921	EXT4-INV-LAYOUT-004	keep-apart: bigalloc cluster equal to block (boundary form) vs cluster smaller than block or non-bigalloc mismatch (violation)
+EXT4-HTREE-969	EXT4-INV-HTREE-006	keep-apart: unused_flags bits 1-7 set, bit 0 clear (ignored) vs bit 0 set (INCOMPAT)
+EXT4-INV-JOURNAL-028	EXT4-JOURNAL-966	placement: EXT4-JOURNAL-966 vs EXT4-INV-JOURNAL-028
+EXT4-INV-MMP-4000	EXT4-MMP-016	keep-apart: non-zero pad and tail bytes (invariant) vs valid MMP structure in a block above 1024 bytes (case)
+EXT4-DIR-6016	EXT4-INV-DIR-2350	keep-apart: volume without SB_ENC_NO_COMPAT_FALLBACK_FL tolerates a wrong stored hash (case) vs volume with the flag requires the hash (invariant)
+EXT4-CASEFOLD-3600	EXT4-INV-DIR-2003	keep-apart: valid 16-byte-name entry with rec_len 32 (case) vs rec_len short of the hash (invariant)
+EXT4-BG-003	EXT4-INV-CONVERT-002	keep-apart: sparse_super2 backup group layout as written (case) vs bitmap marking of backups matching the backup setting (invariant)
+EXT4-CSUM-009	EXT4-INV-CSUM-005	keep-apart: seed derived from UUID with s_checksum_seed unused (case) vs every checksum keyed with the selected seed (invariant)
+EXT4-CASEFOLD-3600	EXT4-DIR-6015	keep-apart: rec_len 32 holding the hash vs rec_len 24 cut by debugfs link
+EXT4-INODE-856	EXT4-XATTR-6057	keep-apart: XATTR-6057 plants the xattr magic at inode offset 252 (reader-only, byte edit); INODE-856 is the same i_extra_isize without the magic (set_inode_field edit)
+EXT4-INV-ALLOC-011	EXT4-INV-LAYOUT-021	duplicate: keep EXT4-INV-ALLOC-011
+EXT4-INV-LAYOUT-005	EXT4-INV-SUPERBLOCK-006	duplicate: keep EXT4-INV-LAYOUT-005
+EXT4-INV-CSUM-016	EXT4-INV-MMP-003	duplicate: keep EXT4-INV-MMP-003
+EXT4-EXTENTS-005	EXT4-SPARSE-007	keep-apart: different form (EXTENTS: "Depth-1 tree with several leaf blocks (root index holds two" vs SPARSE: "Block-mapped file with a zero entry in a double-indirect blo")
+EXT4-EXTENTS-007	EXT4-SPARSE-007	keep-apart: different form (EXTENTS: "Depth-2 tree: root index over index blocks over leaf blocks" vs SPARSE: "Block-mapped file with a zero entry in a double-indirect blo")
+EXT4-EXTENTS-012	EXT4-SPARSE-007	keep-apart: different form (EXTENTS: "Non-root extent block partly filled (eh_entries below eh_max" vs SPARSE: "Block-mapped file with a zero entry in a double-indirect blo")
+EXT4-EXTENTS-006	EXT4-SPARSE-007	keep-apart: different form (EXTENTS: "Depth-1 tree with the root index full (four index entries, e" vs SPARSE: "Block-mapped file with a zero entry in a double-indirect blo")
+EXT4-EXTENTS-004	EXT4-SPARSE-007	keep-apart: different form (EXTENTS: "Depth-1 tree: root index with one entry pointing to one leaf" vs SPARSE: "Block-mapped file with a zero entry in a double-indirect blo")
+EXT4-EXTENTS-013	EXT4-SPARSE-007	keep-apart: different form (EXTENTS: "Non-root extent block without a checksum tail (no metadata_c" vs SPARSE: "Block-mapped file with a zero entry in a double-indirect blo")
+EXT4-EXTENTS-011	EXT4-SPARSE-007	keep-apart: different form (EXTENTS: "Non-root extent block filled to eh_max (full leaf or index b" vs SPARSE: "Block-mapped file with a zero entry in a double-indirect blo")
+EXT4-EXTENTS-012	EXT4-SPARSE-006	keep-apart: different form (EXTENTS: "Non-root extent block partly filled (eh_entries below eh_max" vs SPARSE: "Block-mapped file whose single-indirect range is a hole: i_b")
+EXT4-EXTENTS-013	EXT4-SPARSE-006	keep-apart: different form (EXTENTS: "Non-root extent block without a checksum tail (no metadata_c" vs SPARSE: "Block-mapped file whose single-indirect range is a hole: i_b")
+EXT4-EXTENTS-006	EXT4-SPARSE-006	keep-apart: different form (EXTENTS: "Depth-1 tree with the root index full (four index entries, e" vs SPARSE: "Block-mapped file whose single-indirect range is a hole: i_b")
+EXT4-EXTENTS-011	EXT4-SPARSE-006	keep-apart: different form (EXTENTS: "Non-root extent block filled to eh_max (full leaf or index b" vs SPARSE: "Block-mapped file whose single-indirect range is a hole: i_b")
+EXT4-EXTENTS-007	EXT4-SPARSE-006	keep-apart: different form (EXTENTS: "Depth-2 tree: root index over index blocks over leaf blocks" vs SPARSE: "Block-mapped file whose single-indirect range is a hole: i_b")
+EXT4-EXTENTS-005	EXT4-SPARSE-006	keep-apart: different form (EXTENTS: "Depth-1 tree with several leaf blocks (root index holds two" vs SPARSE: "Block-mapped file whose single-indirect range is a hole: i_b")
+EXT4-EXTENTS-004	EXT4-SPARSE-006	keep-apart: different form (EXTENTS: "Depth-1 tree: root index with one entry pointing to one leaf" vs SPARSE: "Block-mapped file whose single-indirect range is a hole: i_b")
+EXT4-INV-ALLOC-011	EXT4-INV-LAYOUT-020	duplicate: keep EXT4-INV-ALLOC-011
+EXT4-EXTENTS-004	EXT4-SPARSE-011	keep-apart: different form (EXTENTS: "Depth-1 tree: root index with one entry pointing to one leaf" vs SPARSE: "Extent-mapped file that is entirely a hole: extent header wi")
+EXT4-EXTENTS-007	EXT4-SPARSE-011	keep-apart: different form (EXTENTS: "Depth-2 tree: root index over index blocks over leaf blocks" vs SPARSE: "Extent-mapped file that is entirely a hole: extent header wi")
+EXT4-EXTENTS-006	EXT4-SPARSE-011	keep-apart: different form (EXTENTS: "Depth-1 tree with the root index full (four index entries, e" vs SPARSE: "Extent-mapped file that is entirely a hole: extent header wi")
+EXT4-EXTENTS-005	EXT4-SPARSE-011	keep-apart: different form (EXTENTS: "Depth-1 tree with several leaf blocks (root index holds two" vs SPARSE: "Extent-mapped file that is entirely a hole: extent header wi")
+EXT4-INV-BLOCKMAP-001	EXT4-INV-INODES-016	keep-apart: block pointer range vs EXTENTS_FL missing on an inode with an extent header
+EXT4-HURD-951	EXT4-INV-OWNER-004	keep-apart: Hurd huge_file i_blocks_high in osd2 (case) vs non-zero h_i_frag/h_i_fsize without huge_file (invariant)
+EXT4-EXTENTS-003	EXT4-SPARSE-011	keep-apart: different form (EXTENTS: "Depth-0 root in the inode full: four extents (eh_entries equ" vs SPARSE: "Extent-mapped file that is entirely a hole: extent header wi")
+EXT4-INV-ALLOC-021	EXT4-INV-LAYOUT-027	keep-apart: group 0 flagged INODE_UNINIT vs a named inode in an INODE_UNINIT group
+EXT4-INV-ALLOC-023	EXT4-INV-LAYOUT-022	duplicate: keep EXT4-INV-LAYOUT-022
+EXT4-BLOCKMAP-006	EXT4-SPARSE-006	keep-apart: different form (BLOCKMAP: "Block-mapped file whose first triple-indirect-mapped block i" vs SPARSE: "Block-mapped file whose single-indirect range is a hole: i_b")
+EXT4-BLOCKMAP-006	EXT4-FILESIZE-002	keep-apart: different form (BLOCKMAP: "Block-mapped file whose first triple-indirect-mapped block i" vs FILESIZE: "Largest block-mapped file on a volume without huge_file: lim")
+EXT4-BLOCKMAP-006	EXT4-SPARSE-007	keep-apart: different form (BLOCKMAP: "Block-mapped file whose first triple-indirect-mapped block i" vs SPARSE: "Block-mapped file with a zero entry in a double-indirect blo")
+EXT4-BLOCKMAP-005	EXT4-SPARSE-006	keep-apart: different form (BLOCKMAP: "Block-mapped file filling the double-indirect range exactly:" vs SPARSE: "Block-mapped file whose single-indirect range is a hole: i_b")
+EXT4-BLOCKMAP-007	EXT4-SPARSE-007	keep-apart: different form (BLOCKMAP: "Block-mapped file whose last mapped block is the final point" vs SPARSE: "Block-mapped file with a zero entry in a double-indirect blo")
+EXT4-BLOCKMAP-005	EXT4-SPARSE-007	keep-apart: different form (BLOCKMAP: "Block-mapped file filling the double-indirect range exactly:" vs SPARSE: "Block-mapped file with a zero entry in a double-indirect blo")
+EXT4-BLOCKMAP-006	EXT4-FILESIZE-001	keep-apart: different form (BLOCKMAP: "Block-mapped file whose first triple-indirect-mapped block i" vs FILESIZE: "Largest block-mapped file on a volume with huge_file: limite")
+EXT4-BLOCKMAP-007	EXT4-SPARSE-006	keep-apart: different form (BLOCKMAP: "Block-mapped file whose last mapped block is the final point" vs SPARSE: "Block-mapped file whose single-indirect range is a hole: i_b")
+EXT4-BLOCKMAP-007	EXT4-FILESIZE-001	keep-apart: different form (BLOCKMAP: "Block-mapped file whose last mapped block is the final point" vs FILESIZE: "Largest block-mapped file on a volume with huge_file: limite")
+EXT4-BLOCKMAP-006	EXT4-FILESIZE-004	keep-apart: different form (BLOCKMAP: "Block-mapped file whose first triple-indirect-mapped block i" vs FILESIZE: "Largest extent-mapped file on a volume without huge_file: li")
+EXT4-EXTENTS-004	EXT4-SPARSE-005	keep-apart: different form (EXTENTS: "Depth-1 tree: root index with one entry pointing to one leaf" vs SPARSE: "Block-mapped file with a zero entry inside an allocated indi")
+EXT4-BLOCKMAP-007	EXT4-EXTENTS-005	keep-apart: different form (BLOCKMAP: "Block-mapped file whose last mapped block is the final point" vs EXTENTS: "Depth-1 tree with several leaf blocks (root index holds two")
+EXT4-EXTENTS-004	EXT4-SPARSE-003	keep-apart: different form (EXTENTS: "Depth-1 tree: root index with one entry pointing to one leaf" vs SPARSE: "Block-mapped file with a hole at the end: i_size beyond the")
+EXT4-BLOCKMAP-007	EXT4-EXTENTS-011	keep-apart: different form (BLOCKMAP: "Block-mapped file whose last mapped block is the final point" vs EXTENTS: "Non-root extent block filled to eh_max (full leaf or index b")
+EXT4-BLOCKMAP-005	EXT4-FILESIZE-002	keep-apart: different form (BLOCKMAP: "Block-mapped file filling the double-indirect range exactly:" vs FILESIZE: "Largest block-mapped file on a volume without huge_file: lim")
+EXT4-EXTENTS-026	EXT4-SPARSE-005	keep-apart: different form (EXTENTS: "Depth-1 tree whose only leaf holds four or fewer extents (no" vs SPARSE: "Block-mapped file with a zero entry inside an allocated indi")
+EXT4-BLOCKMAP-005	EXT4-FILESIZE-001	keep-apart: different form (BLOCKMAP: "Block-mapped file filling the double-indirect range exactly:" vs FILESIZE: "Largest block-mapped file on a volume with huge_file: limite")
+EXT4-BLOCKMAP-007	EXT4-EXTENTS-006	keep-apart: different form (BLOCKMAP: "Block-mapped file whose last mapped block is the final point" vs EXTENTS: "Depth-1 tree with the root index full (four index entries, e")
+EXT4-BLOCKMAP-007	EXT4-FILESIZE-004	keep-apart: different form (BLOCKMAP: "Block-mapped file whose last mapped block is the final point" vs FILESIZE: "Largest extent-mapped file on a volume without huge_file: li")
+EXT4-EXTENTS-003	EXT4-SPARSE-002	keep-apart: different form (EXTENTS: "Depth-0 root in the inode full: four extents (eh_entries equ" vs SPARSE: "Block-mapped file with a hole in the middle of the direct ra")
+EXT4-EXTENTS-006	EXT4-SPARSE-005	keep-apart: different form (EXTENTS: "Depth-1 tree with the root index full (four index entries, e" vs SPARSE: "Block-mapped file with a zero entry inside an allocated indi")
+EXT4-EXTENTS-004	EXT4-SPARSE-001	keep-apart: different form (EXTENTS: "Depth-1 tree: root index with one entry pointing to one leaf" vs SPARSE: "Block-mapped file with a hole at the start: direct pointers")
+EXT4-EXTENTS-013	EXT4-SPARSE-002	keep-apart: different form (EXTENTS: "Non-root extent block without a checksum tail (no metadata_c" vs SPARSE: "Block-mapped file with a hole in the middle of the direct ra")
+EXT4-BLOCKMAP-007	EXT4-FILESIZE-002	keep-apart: different form (BLOCKMAP: "Block-mapped file whose last mapped block is the final point" vs FILESIZE: "Largest block-mapped file on a volume without huge_file: lim")
+EXT4-BLOCKMAP-006	EXT4-EXTENTS-007	keep-apart: different form (BLOCKMAP: "Block-mapped file whose first triple-indirect-mapped block i" vs EXTENTS: "Depth-2 tree: root index over index blocks over leaf blocks")
+EXT4-BLOCKMAP-006	EXT4-FILESIZE-003	keep-apart: different form (BLOCKMAP: "Block-mapped file whose first triple-indirect-mapped block i" vs FILESIZE: "Largest extent-mapped file on a volume with huge_file: (2^32")
+EXT4-EXTENTS-005	EXT4-SPARSE-001	keep-apart: different form (EXTENTS: "Depth-1 tree with several leaf blocks (root index holds two" vs SPARSE: "Block-mapped file with a hole at the start: direct pointers")
+EXT4-EXTENTS-011	EXT4-SPARSE-001	keep-apart: different form (EXTENTS: "Non-root extent block filled to eh_max (full leaf or index b" vs SPARSE: "Block-mapped file with a hole at the start: direct pointers")
+EXT4-BLOCKMAP-006	EXT4-EXTENTS-012	keep-apart: different form (BLOCKMAP: "Block-mapped file whose first triple-indirect-mapped block i" vs EXTENTS: "Non-root extent block partly filled (eh_entries below eh_max")
+EXT4-EXTENTS-026	EXT4-SPARSE-004	keep-apart: different form (EXTENTS: "Depth-1 tree whose only leaf holds four or fewer extents (no" vs SPARSE: "Block-mapped file that is entirely a hole: i_size non-zero,")
+EXT4-BLOCKMAP-005	EXT4-EXTENTS-007	keep-apart: different form (BLOCKMAP: "Block-mapped file filling the double-indirect range exactly:" vs EXTENTS: "Depth-2 tree: root index over index blocks over leaf blocks")
+EXT4-BLOCKMAP-007	EXT4-FILESIZE-003	keep-apart: different form (BLOCKMAP: "Block-mapped file whose last mapped block is the final point" vs FILESIZE: "Largest extent-mapped file on a volume with huge_file: (2^32")
+EXT4-EXTENTS-026	EXT4-SPARSE-002	keep-apart: different form (EXTENTS: "Depth-1 tree whose only leaf holds four or fewer extents (no" vs SPARSE: "Block-mapped file with a hole in the middle of the direct ra")
+EXT4-INV-DIR-004	EXT4-INV-INODES-005	duplicate: keep EXT4-INV-DIR-004
+EXT4-EXTENTS-012	EXT4-SPARSE-004	keep-apart: different form (EXTENTS: "Non-root extent block partly filled (eh_entries below eh_max" vs SPARSE: "Block-mapped file that is entirely a hole: i_size non-zero,")
+EXT4-BLOCKMAP-007	EXT4-EXTENTS-013	keep-apart: different form (BLOCKMAP: "Block-mapped file whose last mapped block is the final point" vs EXTENTS: "Non-root extent block without a checksum tail (no metadata_c")
+EXT4-EXTENTS-012	EXT4-SPARSE-001	keep-apart: different form (EXTENTS: "Non-root extent block partly filled (eh_entries below eh_max" vs SPARSE: "Block-mapped file with a hole at the start: direct pointers")
+EXT4-BLOCKMAP-006	EXT4-EXTENTS-005	keep-apart: different form (BLOCKMAP: "Block-mapped file whose first triple-indirect-mapped block i" vs EXTENTS: "Depth-1 tree with several leaf blocks (root index holds two")
+EXT4-BLOCKMAP-006	EXT4-EXTENTS-011	keep-apart: different form (BLOCKMAP: "Block-mapped file whose first triple-indirect-mapped block i" vs EXTENTS: "Non-root extent block filled to eh_max (full leaf or index b")
+EXT4-BLOCKMAP-007	EXT4-EXTENTS-012	keep-apart: different form (BLOCKMAP: "Block-mapped file whose last mapped block is the final point" vs EXTENTS: "Non-root extent block partly filled (eh_entries below eh_max")
+EXT4-EXTENTS-013	EXT4-SPARSE-001	keep-apart: different form (EXTENTS: "Non-root extent block without a checksum tail (no metadata_c" vs SPARSE: "Block-mapped file with a hole at the start: direct pointers")
+EXT4-EXTENTS-005	EXT4-SPARSE-002	keep-apart: different form (EXTENTS: "Depth-1 tree with several leaf blocks (root index holds two" vs SPARSE: "Block-mapped file with a hole in the middle of the direct ra")
+EXT4-EXTENTS-011	EXT4-SPARSE-002	keep-apart: different form (EXTENTS: "Non-root extent block filled to eh_max (full leaf or index b" vs SPARSE: "Block-mapped file with a hole in the middle of the direct ra")
+EXT4-BLOCKMAP-005	EXT4-EXTENTS-012	keep-apart: different form (BLOCKMAP: "Block-mapped file filling the double-indirect range exactly:" vs EXTENTS: "Non-root extent block partly filled (eh_entries below eh_max")
+EXT4-BLOCKMAP-007	EXT4-EXTENTS-007	keep-apart: different form (BLOCKMAP: "Block-mapped file whose last mapped block is the final point" vs EXTENTS: "Depth-2 tree: root index over index blocks over leaf blocks")
+EXT4-EXTENTS-007	EXT4-SPARSE-003	keep-apart: different form (EXTENTS: "Depth-2 tree: root index over index blocks over leaf blocks" vs SPARSE: "Block-mapped file with a hole at the end: i_size beyond the")
+EXT4-EXTENTS-011	EXT4-SPARSE-004	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-003	EXT4-SPARSE-001	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-012	EXT4-SPARSE-002	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-005	EXT4-SPARSE-005	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-016	EXT4-SPARSE-003	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-016	EXT4-SPARSE-005	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-BLOCKMAP-006	EXT4-EXTENTS-013	keep-apart: different structure and field (block-map range, extent-tree shape, file-size limit or extent-block checksum)
+EXT4-BLOCKMAP-005	EXT4-FILESIZE-004	keep-apart: different structure and field (block-map range, extent-tree shape, file-size limit or extent-block checksum)
+EXT4-BLOCKMAP-005	EXT4-EXTENTS-013	keep-apart: different structure and field (block-map range, extent-tree shape, file-size limit or extent-block checksum)
+EXT4-BLOCKMAP-005	EXT4-FILESIZE-003	keep-apart: different structure and field (block-map range, extent-tree shape, file-size limit or extent-block checksum)
+EXT4-BLOCKMAP-005	EXT4-EXTENTS-011	keep-apart: different structure and field (block-map range, extent-tree shape, file-size limit or extent-block checksum)
+EXT4-EXTENTS-004	EXT4-SPARSE-002	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-025	EXT4-SPARSE-003	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-004	EXT4-SPARSE-004	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-BLOCKMAP-005	EXT4-EXTENTS-006	keep-apart: different structure and field (block-map range, extent-tree shape, file-size limit or extent-block checksum)
+EXT4-EXTENTS-005	EXT4-SPARSE-003	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-006	EXT4-SPARSE-004	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-003	EXT4-SPARSE-005	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-016	EXT4-SPARSE-004	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-026	EXT4-SPARSE-003	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-025	EXT4-SPARSE-005	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-006	EXT4-SPARSE-001	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-005	EXT4-SPARSE-004	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-003	EXT4-SPARSE-003	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-016	EXT4-SPARSE-001	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-026	EXT4-SPARSE-001	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-013	EXT4-SPARSE-004	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-010	EXT4-SPARSE-003	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-BLOCKMAP-005	EXT4-EXTENTS-004	keep-apart: different structure and field (block-map range, extent-tree shape, file-size limit or extent-block checksum)
+EXT4-EXTENTS-010	EXT4-SPARSE-005	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-006	EXT4-SPARSE-002	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-012	EXT4-SPARSE-005	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-003	EXT4-SPARSE-004	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-009	EXT4-SPARSE-002	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-013	EXT4-SPARSE-005	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-011	EXT4-SPARSE-005	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-007	EXT4-SPARSE-004	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-007	EXT4-SPARSE-005	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-016	EXT4-SPARSE-002	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-006	EXT4-SPARSE-003	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-BLOCKMAP-007	EXT4-EXTENTS-004	keep-apart: different structure and field (block-map range, extent-tree shape, file-size limit or extent-block checksum)
+EXT4-EXTENTS-010	EXT4-SPARSE-001	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-010	EXT4-SPARSE-004	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-BLOCKMAP-006	EXT4-EXTENTS-004	keep-apart: different structure and field (block-map range, extent-tree shape, file-size limit or extent-block checksum)
+EXT4-BLOCKMAP-005	EXT4-EXTENTS-005	keep-apart: different structure and field (block-map range, extent-tree shape, file-size limit or extent-block checksum)
+EXT4-BLOCKMAP-006	EXT4-EXTENTS-006	keep-apart: different structure and field (block-map range, extent-tree shape, file-size limit or extent-block checksum)
+EXT4-EXTENTS-009	EXT4-SPARSE-004	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-007	EXT4-SPARSE-001	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-010	EXT4-SPARSE-002	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-009	EXT4-SPARSE-003	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-012	EXT4-SPARSE-003	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-013	EXT4-SPARSE-003	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-009	EXT4-SPARSE-001	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-011	EXT4-SPARSE-003	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-007	EXT4-SPARSE-002	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-INV-CSUM-012	EXT4-INV-HTREE-011	duplicate: keep EXT4-INV-HTREE-011
+EXT4-EXTENTS-009	EXT4-SPARSE-005	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-025	EXT4-SPARSE-004	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-025	EXT4-SPARSE-002	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-EXTENTS-025	EXT4-SPARSE-001	keep-apart: block-mapped hole layout (i_block pointers) versus an extent-tree shape or block-mapped range limit; different structure
+EXT4-INV-ALLOC-012	EXT4-INV-BLOCKMAP-002	keep-apart: ALLOC-012 covers every mapped block incl. data and extent-tree blocks and the write path; BLOCKMAP-002 is the indirect-block subset with its own edit and also_breaks
+EXT4-BIGALLOC-924	EXT4-INV-LAYOUT-005	keep-apart: case builds the valid maximum (cluster log 18) with mke2fs; invariant is the refused out-of-limit values (block log 7, cluster log 19)
+EXT4-EXTENTS-003	EXT4-SPARSE-009	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-026	EXT4-SPARSE-008	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-016	EXT4-SPARSE-008	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-003	EXT4-SPARSE-008	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-005	EXT4-SPARSE-008	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-026	EXT4-SPARSE-011	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-005	EXT4-SPARSE-010	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-005	EXT4-SPARSE-009	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-012	EXT4-SPARSE-008	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-026	EXT4-SPARSE-009	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-003	EXT4-SPARSE-010	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-004	EXT4-SPARSE-010	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-006	EXT4-SPARSE-008	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-026	EXT4-SPARSE-010	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-012	EXT4-SPARSE-011	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-013	EXT4-SPARSE-011	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-025	EXT4-SPARSE-008	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-016	EXT4-SPARSE-010	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-011	EXT4-SPARSE-008	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-004	EXT4-SPARSE-008	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-011	EXT4-SPARSE-011	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-013	EXT4-SPARSE-008	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-007	EXT4-SPARSE-008	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-006	EXT4-SPARSE-009	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-016	EXT4-SPARSE-009	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-006	EXT4-SPARSE-010	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-016	EXT4-SPARSE-011	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-007	EXT4-SPARSE-009	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-025	EXT4-SPARSE-011	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-007	EXT4-SPARSE-010	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-025	EXT4-SPARSE-009	keep-apart: extent-mapped hole (ee_block gap, i_size or empty header) versus extent-tree depth, fill or block-placement form; different field
+EXT4-EXTENTS-025	EXT4-SPARSE-010	keep-apart: extent tree shape (depth, node fill or checksum tail) vs the position of the hole in the file mapping
+EXT4-EXTENTS-004	EXT4-SPARSE-009	keep-apart: extent tree shape (depth, node fill or checksum tail) vs the position of the hole in the file mapping
+EXT4-EXTENTS-009	EXT4-SPARSE-009	keep-apart: extent tree shape (depth, node fill or checksum tail) vs the position of the hole in the file mapping
+EXT4-EXTENTS-009	EXT4-SPARSE-010	keep-apart: extent tree shape (depth, node fill or checksum tail) vs the position of the hole in the file mapping
+EXT4-EXTENTS-010	EXT4-SPARSE-009	keep-apart: extent tree shape (depth, node fill or checksum tail) vs the position of the hole in the file mapping
+EXT4-EXTENTS-010	EXT4-SPARSE-010	keep-apart: extent tree shape (depth, node fill or checksum tail) vs the position of the hole in the file mapping
+EXT4-EXTENTS-012	EXT4-SPARSE-009	keep-apart: extent tree shape (depth, node fill or checksum tail) vs the position of the hole in the file mapping
+EXT4-EXTENTS-009	EXT4-SPARSE-008	keep-apart: extent tree shape (depth, node fill or checksum tail) vs the position of the hole in the file mapping
+EXT4-EXTENTS-013	EXT4-SPARSE-009	keep-apart: extent tree shape (depth, node fill or checksum tail) vs the position of the hole in the file mapping
+EXT4-EXTENTS-009	EXT4-SPARSE-011	keep-apart: extent tree shape (depth, node fill or checksum tail) vs the position of the hole in the file mapping
+EXT4-EXTENTS-012	EXT4-SPARSE-010	keep-apart: extent tree shape (depth, node fill or checksum tail) vs the position of the hole in the file mapping
+EXT4-EXTENTS-011	EXT4-SPARSE-009	keep-apart: extent tree shape (depth, node fill or checksum tail) vs the position of the hole in the file mapping
+EXT4-EXTENTS-010	EXT4-SPARSE-008	keep-apart: extent tree shape (depth, node fill or checksum tail) vs the position of the hole in the file mapping
+EXT4-EXTENTS-013	EXT4-SPARSE-010	keep-apart: extent tree shape (depth, node fill or checksum tail) vs the position of the hole in the file mapping
+EXT4-EXTENTS-011	EXT4-SPARSE-010	keep-apart: extent tree shape (depth, node fill or checksum tail) vs the position of the hole in the file mapping
+EXT4-EXTENTS-010	EXT4-SPARSE-011	keep-apart: extent tree shape (depth, node fill or checksum tail) vs the position of the hole in the file mapping
+EXT4-FC-2150	EXT4-INV-FASTCOMMIT-001	keep-apart: case is the torn TAIL (fc_crc mismatch); the invariant is fc_tid and excludes the CRC state itself
+EXT4-HTREE-940	EXT4-INV-HTREE-009	keep-apart: case is the encrypted-casefolded dx_node limit one below plain; the invariant explicitly leaves that layout to the cases
+EXT4-INV-ALLOC-020	EXT4-INV-LAYOUT-028	keep-apart: group 0 flagged BLOCK_UNINIT (flag on a group that must not carry it) vs a flagged group that holds data blocks
+EXT4-INV-CONVERT-006	EXT4-INV-LAYOUT-033	keep-apart: size limit blocksize/4 vs non-zero count without the resize_inode feature
+EXT4-BIGALLOC-005	EXT4-INV-LAYOUT-005	keep-apart: valid bigalloc cluster size case vs the log-size upper bounds of s_log_block_size/s_log_cluster_size
+EXT4-INV-ALLOC-007	EXT4-INV-STATE-002	keep-apart: inode bitmap bit of reserved/linked/orphan inodes (alloc, free and orphan paths) vs the orphan-cleanup bit only; separate breaks and reader entries
+EXT4-INV-MMP-001	EXT4-MMP-838	keep-apart: s_mmp_block at or above the block count (refused) vs the case with s_mmp_block 0 left by e2fsck repair
+EXT4-INV-FASTCOMMIT-001	EXT4-INV-JOURNAL-033	keep-apart: fast-commit TAIL fc_tid vs revoke block checksum tail
+EXT4-INV-JOURNAL-2000	EXT4-JOURNAL-6157	keep-apart: s_nr_users above 49 (refused) vs the case a writer produces at count 49
+EXT4-DIR-6032	EXT4-INV-INODES-025	keep-apart: directory with unmapped last block and i_size covering it (writer-built hole) vs i_size smaller than the mapped blocks
+EXT4-INV-EXTENTS-003	EXT4-JOURNAL-2404	keep-apart: eh_depth above 5 not backed by levels vs the real depth-5 journal inode tree (outside the rule)
+EXT4-ALLOC-019	EXT4-GEOM-4000	keep-apart: descriptor high halves on 64-byte descriptors vs blocks per group at the mke2fs cap
+EXT4-CRYPT-016	EXT4-INV-CRYPT-004	keep-apart: valid v2 non-typical mode pair vs mode pairs a policy version disallows
+EXT4-INODE-034	EXT4-INV-INODES-5000	keep-apart: named obsolete i_flags bits vs i_flags bits no code gives a meaning
+EXT4-CASEFOLD-003	EXT4-INV-HTREE-802	keep-apart: no-compat-fallback encoding flag set (valid) vs encoding flag bits outside the two defined
+EXT4-BG-989	EXT4-INV-LAYOUT-014	keep-apart: s_first_meta_bg equal to descriptor block count (edge, valid) vs the at-most bound
+EXT4-INODE-003	EXT4-TIME-650	keep-apart: i_extra_isize 28 inode layout vs i_crtime zero in a large inode (timestamp field)
+EXT4-HTREE-010	EXT4-SB-1145	keep-apart: root hash_version in dx_root_info and signedness vs superblock s_def_hash_version field
+EXT4-INODE-852	EXT4-TIME-861	keep-apart: partial extra-timestamp words by i_extra_isize vs i_ctime_extra nanosecond overflow
+EXT4-INV-JOURNAL-035	EXT4-JOURNAL-1040	keep-apart: csum v2/v3 commit checksum rule vs v1 bad commit checksum without ASYNC_COMMIT; separate field edit and base
+EXT4-HTREE-010	EXT4-SB-3101	keep-apart: root hash_version selection vs superblock s_def_hash_version 3 to 5
+EXT4-DIR-6015	EXT4-INV-DIR-001	keep-apart: encrypted casefolded entry whose rec_len lacks the hash room (writer path) vs the generic rec_len bounds
+EXT4-INV-FASTCOMMIT-003	EXT4-INV-JOURNAL-038	keep-apart: fast-commit HEAD fc_features vs revoke block r_count
+EXT4-INV-FASTCOMMIT-005	EXT4-INV-JOURNAL-038	keep-apart: fast-commit tag values vs revoke block r_count
+EXT4-CSUM-018	EXT4-INV-DIR-020	keep-apart: tune2fs-made leaf without room for the tail (case) vs the tail-format rule, which names it as its exception
+EXT4-FC-046	EXT4-INV-FASTCOMMIT-001	keep-apart: case shows the writer-built valid fast commit; the invariant breaks fc_tid
+EXT4-INODE-851	EXT4-INV-INODES-3250	keep-apart: i_extra_isize 4 layout vs reserved/unused inode bytes
+EXT4-EXTENTS-010	EXT4-INV-EXTENTS-003	keep-apart: real depth-5 tree vs eh_depth above 5; the invariant excludes the depth-5 tree
+EXT4-EXTENTS-009	EXT4-INV-EXTENTS-003	keep-apart: real depth-4 tree vs eh_depth above 5 without a backing tree
+EXT4-INV-SUPERBLOCK-009	EXT4-SB-077	keep-apart: invariant bounds on s_min/s_want_extra_isize vs the debugfs-edited valid value 20
+EXT4-BG-003	EXT4-RESIZE-920	keep-apart: sparse_super2 backup groups alone vs with resize_inode (reserved GDT blocks and inode 7 entries)
+EXT4-GEOM-3050	EXT4-INV-LAYOUT-007	keep-apart: s_inodes_per_group at its maximum (edge case) vs the lower and upper bounds as a rule
+EXT4-INV-CONVERT-006	EXT4-INV-LAYOUT-010	duplicate: keep EXT4-INV-LAYOUT-010
+EXT4-INV-JOURNAL-2003	EXT4-JOURNAL-6155	placement: EXT4-JOURNAL-6155 vs EXT4-INV-JOURNAL-2003
+EXT4-INV-HTREE-019	EXT4-SB-3101	keep-apart: refusal of s_def_hash_version 6 and above vs the accepted 3 to 5 numbers (different values and reader outcome)
+EXT4-INV-SUPERBLOCK-009	EXT4-SB-074	keep-apart: invariant bounds vs mke2fs-written value 32 (valid form)
+EXT4-FC-087	EXT4-INV-JOURNAL-004	keep-apart: journal at exactly 1024 blocks (edge case) vs the at-least-1024 rule
+EXT4-INV-XATTR-022	EXT4-XATTR-6066	keep-apart: h_refcount below the real references vs above them
+EXT4-INV-JOURNAL-036	EXT4-JOURNAL-017	keep-apart: v1 commit crc32 rule vs the writer-built v1 checksum journal
+EXT4-INV-JOURNAL-035	EXT4-JOURNAL-1037	keep-apart: whole-block crc32c rule vs the torn commit block whose header-only checksum is accepted
+EXT4-INODE-857	EXT4-QUOTA-019	keep-apart: i_projid set without the project feature vs quota charging of inodes lacking i_projid
+EXT4-INV-INODES-004	EXT4-SB-073	keep-apart: s_first_ino below 11 (refused) vs above 11 (read as valid)
+EXT4-CONVERT-013	EXT4-INV-HTREE-001	keep-apart: tune2fs -O ^dir_index without metadata_csum leaves INDEX_FL vs the metadata_csum volume rule with its driver refusal
+EXT4-HTREE-021	EXT4-INV-HTREE-003	keep-apart: info_length above 8 without metadata_csum (read as valid) vs reserved_zero non-zero or info_length below 8
+EXT4-INV-SUPERBLOCK-007	EXT4-SB-073	keep-apart: s_first_ino below 11 (refused) vs above 11 (read as valid)
+EXT4-INV-HTREE-019	EXT4-SB-1145	keep-apart: refusal of s_def_hash_version 6 and above vs the accepted 0 to 2 values
+EXT4-CONVERT-944	EXT4-DIR-943	keep-apart: filetype feature cleared with entries keeping file_type vs entries with file_type 0 on a filetype volume
+EXT4-HURD-6230	EXT4-SB-6200	keep-apart: huge_file/metadata_csum/casefold set on a Hurd volume vs 64bit/ea_inode on one
+EXT4-ORPHAN-019	EXT4-STATE-004	keep-apart: orphan_present with an empty orphan file vs a read-write mounted volume written as clean
+EXT4-INV-LAYOUT-007	EXT4-INV-SUPERBLOCK-010	keep-apart: s_inodes_per_group bounds vs reserved block count at most half the blocks
+EXT4-INV-JOURNAL-2000	EXT4-JOURNAL-1081	keep-apart: s_nr_users above 49 vs the 48-user shared journal (valid)
+EXT4-HURD-004	EXT4-XATTR-970	keep-apart: Hurd osd1 and i_file_acl_high left untouched vs an xattr block at 2^32 or above
+EXT4-ALLOC-3801	EXT4-INV-LAYOUT-3800	keep-apart: s_blocks_per_group at 8 (smallest accepted, reader-only case) vs the below-8 and zero refusal
+EXT4-BLOCKMAP-001	EXT4-CSUM-015	keep-apart: block-mapped direct pointers vs extent tree block checksum tail
+EXT4-CRYPT-030	EXT4-INV-CRYPT-007	keep-apart: v2 policy with 512-byte data units (valid) vs the allowed log2_data_unit_size range
+EXT4-SB-013	EXT4-STATE-001	duplicate: keep EXT4-STATE-001
+EXT4-CSUM-020	EXT4-INV-MMP-003	keep-apart: writer-built valid MMP checksum vs the rule on a mismatched mmp_checksum
+EXT4-INV-JOURNAL-035	EXT4-JOURNAL-039	keep-apart: csum v2/v3 commit checksum rule vs async-commit torn last commit left by a crash
+EXT4-INV-JOURNAL-2000	EXT4-JOURNAL-010	keep-apart: s_nr_users above 49 vs the two-user shared journal
+EXT4-BG-006	EXT4-BIGALLOC-920	keep-apart: meta_bg with s_first_meta_bg above zero vs bigalloc 1 KiB layout with the classic descriptor table
+EXT4-CSUM-015	EXT4-FILESIZE-009	keep-apart: extent block checksum tail vs file sizes of one block and one block plus a byte
+EXT4-DIR-6032	EXT4-INV-INODES-006	keep-apart: directory with end hole vs inode 2 not an allocated directory with size and blocks
+EXT4-EXTENTS-934	EXT4-INV-EXTENTS-004	keep-apart: root eh_max 2 or 3 (valid) vs eh_max zero or above node capacity
+EXT4-ALLOC-019	EXT4-GEOM-003	keep-apart: descriptor high halves vs blocks per group of 8 times block size
+EXT4-SB-017	EXT4-STATE-001	keep-apart: FC_REPLAY with ERROR_FS state during replay vs the clean journaled volume state
+EXT4-SB-1139	EXT4-STATE-003	keep-apart: s_max_mnt_count zero vs s_state without VALID_FS
+EXT4-HURD-951	EXT4-TIME-021	keep-apart: Hurd i_blocks_high in osd2 vs unclamped 128-byte inode timestamp
+EXT4-CONVERT-945	EXT4-STATE-003	keep-apart: sparse_super set on an existing volume vs s_state without VALID_FS
+EXT4-INV-STATE-002	EXT4-SB-021	keep-apart: orphan inode bitmap bit vs s_errors 0
+EXT4-SB-6206	EXT4-STATE-001	keep-apart: undefined s_state bits vs the clean journaled volume state
+EXT4-GEOM-4000	EXT4-INV-LAYOUT-001	keep-apart: blocks per group at the mke2fs cap (valid) vs the 8 x block size upper bound
+EXT4-INV-JOURNAL-036	EXT4-JOURNAL-1040	keep-apart: v1 commit crc32 rule vs the case with a bad commit checksum and the recovery stop without ASYNC_COMMIT
+EXT4-GEOM-3800	EXT4-INV-LAYOUT-001	keep-apart: s_blocks_per_group above the cap and up to 8 x block size (read as valid) vs the beyond-8x refusal
+EXT4-CSUM-020	EXT4-INV-MMP-4000	keep-apart: MMP checksum vs unused MMP bytes being zero
+EXT4-INV-STATE-001	EXT4-SB-021	keep-apart: s_last_orphan and i_dtime chain pointers vs s_errors 0
+EXT4-INV-STATE-003	EXT4-SB-018	keep-apart: orphan member type and link count vs s_errors 1
+EXT4-INV-STATE-017	EXT4-SB-018	keep-apart: orphan inode blocks marked in use vs s_errors 1
+EXT4-INV-EXTENTS-019	EXT4-INV-INODES-016	keep-apart: EXTENTS_FL only on extent volumes vs valid extent root in i_block of file or directory
+EXT4-ALLOC-4142	EXT4-INV-LAYOUT-001	keep-apart: case is the accepted low edge 16..255 blocks per group; invariant is the upper bound 8 x block size
+EXT4-INV-STATE-017	EXT4-SB-021	keep-apart: orphan inode block bitmap rule vs s_errors 0 value
+EXT4-INV-STATE-001	EXT4-SB-018	keep-apart: orphan chain pointer range vs s_errors 1 value
+EXT4-GEOM-003	EXT4-INV-LAYOUT-001	keep-apart: case is the mke2fs default and cap that mke2fs writes; invariant is the refused upper bound
+EXT4-INV-INLINE-007	EXT4-INV-INODES-025	keep-apart: inline directory i_size rule vs block directory i_size granularity rule
+EXT4-INV-STATE-003	EXT4-SB-021	keep-apart: orphan member type rule vs s_errors 0 value
+EXT4-DIR-701	EXT4-NAME-3600	keep-apart: current form 257+ bytes name_len nonzero vs past form 256 bytes name_len 0 with type byte ORed
+EXT4-INV-STATE-002	EXT4-SB-018	keep-apart: orphan inode bitmap bit rule vs s_errors 1 value
+EXT4-ALLOC-019	EXT4-GEOM-3800	keep-apart: descriptor high halves on 64-byte descriptors vs s_blocks_per_group above cap
+EXT4-HTREE-941	EXT4-INV-HTREE-009	keep-apart: case is the e2fsck -D written node of encrypted casefolded dir (the form the rule excludes); invariant is the limit rule for all other nodes
+EXT4-ALLOC-019	EXT4-INV-LAYOUT-3800	keep-apart: descriptor high halves vs minimum blocks per group
+EXT4-EXTENTS-6062	EXT4-JOURNAL-2404	keep-apart: depth 6 tree over limit vs journal inode at depth 5
+EXT4-INV-FASTCOMMIT-2003	EXT4-INV-INODES-007	keep-apart: fast commit CREAT target in use vs special inodes nonzero link count
+EXT4-BLOCKMAP-002	EXT4-SPARSE-006	keep-apart: i_block[12] in use vs i_block[12] zero (hole)
+EXT4-CSUM-008	EXT4-INV-CSUM-001	keep-apart: case is the writer-built valid superblock checksum form; invariant states the refused/repaired mismatch
+EXT4-INV-JOURNAL-008	EXT4-JOURNAL-995	keep-apart: unknown ro_compat bit (refused) vs unknown compat bit (ignored)
+EXT4-INV-CONVERT-006	EXT4-RESIZE-003	keep-apart: reserved GDT upper limit vs no resize_inode with zero reserved blocks
+EXT4-EXTENTS-967	EXT4-INV-EXTENTS-014	keep-apart: case is the accepted equal ei_block form with a leading hole; invariant is the rule whose mismatch is refused
+EXT4-INV-CONVERT-006	EXT4-RESIZE-925	keep-apart: invariant is the refused side above block size / 4; case is the accepted maximum value itself
+EXT4-INV-LAYOUT-010	EXT4-RESIZE-925	keep-apart: invariant is the refused side above block size / 4; case is the accepted maximum value itself
+EXT4-INV-JOURNAL-016	EXT4-JOURNAL-041	keep-apart: s_head range rule vs writer-built clean journal with s_head recorded
+EXT4-INV-JOURNAL-020	EXT4-JOURNAL-1062	keep-apart: case is the mke2fs -S writer-built state with inode 8 not created; invariant states the rule it breaks (writer-built violation is a case plus invariant lead)
+EXT4-INV-DIR-012	EXT4-INV-FASTCOMMIT-2002	keep-apart: directory entry name bytes vs fast commit tag name bytes
+EXT4-DIR-701	EXT4-NAME-2350	keep-apart: name_len holds length modulo 256 nonzero (257 up) vs name_len wraps to 0 (exactly 256)
+EXT4-CONVERT-316	EXT4-JOURNAL-003	keep-apart: s_jnl_blocks kept after journal removal vs s_jnl_blocks of a live journal
+EXT4-ALLOC-009	EXT4-BG-016	keep-apart: BLOCK_UNINIT cleared on flex_bg host group vs BLOCK_UNINIT set on metadata-free groups
+EXT4-CONVERT-918	EXT4-EXTENTS-983	duplicate: keep EXT4-EXTENTS-983
+EXT4-CONVERT-918	EXT4-EXTENTS-3252	keep-apart: empty extent root vs depth-1 tree with a leaf block
+EXT4-SB-1139	EXT4-STATE-664	keep-apart: s_max_mnt_count 0 vs s_mnt_count 0xFFFF
+EXT4-INV-STATE-2003	EXT4-ORPHAN-933	keep-apart: orphan file slots zero without orphan_present vs no orphans via s_last_orphan and orphan file empty (writer-built clean state)
+EXT4-BG-3002	EXT4-GEOM-007	keep-apart: s_desc_size 1024 vs 64bit descriptor of 64 bytes
+EXT4-CSUM-019	EXT4-INV-XATTR-003	keep-apart: case is the writer-built valid xattr block checksum form; invariant states the refused mismatch
+EXT4-INV-DIR-008	EXT4-INV-INLINE-006	keep-apart: block directory '..' second entry vs inline directory parent number in i_block
+EXT4-INV-JOURNAL-007	EXT4-JOURNAL-995	keep-apart: unknown incompat bit (refused) vs unknown compat bit (ignored)
+EXT4-BIGALLOC-005	EXT4-INV-LAYOUT-004	keep-apart: accepted non-default cluster sizes vs cluster/block size relation rule
+EXT4-INV-INLINE-007	EXT4-INV-INODES-006	keep-apart: inline directory size vs root inode nonzero size and blocks
+EXT4-INV-JOURNAL-004	EXT4-JOURNAL-051	keep-apart: invariant is the refused side below 1024 blocks; case is the accepted minimum journal of exactly 1024
+EXT4-CONVERT-316	EXT4-JOURNAL-1058	keep-apart: past form keeps s_jnl_blocks after removal (tune2fs to v1.42.13) vs current form s_jnl_blocks zeroed with backup type 1
+EXT4-HTREE-010	EXT4-INV-HTREE-018	keep-apart: root hash_version values vs s_flags signed/unsigned hash flag
+EXT4-GEOM-046	EXT4-SB-074	keep-apart: extra_isize fields nonzero while feature clear vs the default 32 written with the feature
+EXT4-INV-XATTR-002	EXT4-XATTR-1089	keep-apart: h_blocks field vs journal-less crash state with stale xattr block
+EXT4-INV-JOURNAL-021	EXT4-JOURNAL-1062	keep-apart: journal inode type and encrypt flag vs mke2fs -S state with inode 8 not created
+EXT4-INV-LINKS-010	EXT4-LINK-6006	keep-apart: directory link count rule vs regular file link count above its entries
+EXT4-INV-MMP-001	EXT4-MMP-3050	keep-apart: invariant is the refused side at or above block count; case is the accepted last block
+EXT4-INV-QUOTA-009	EXT4-QUOTA-707	keep-apart: dqi_blocks above file size (refused) vs file longer than dqi_blocks (accepted crash state)
+EXT4-INV-XATTR-4001	EXT4-XATTR-3850	keep-apart: invariant is the refused side above 1<<24; case is the accepted exact 1<<24 edge
+EXT4-INV-LAYOUT-010	EXT4-INV-SUPERBLOCK-010	keep-apart: reserved GDT blocks limit vs reserved block count at most half of blocks
+EXT4-EXTENTS-001	EXT4-FILESIZE-008	keep-apart: empty extent root header in i_block vs empty file of any mapping (block-mapped zero i_block included)
+EXT4-INV-QUOTA-009	EXT4-QUOTA-4260	keep-apart: invariant is the rule and refused side; case is the accepted exact 2 GiB edge
+EXT4-INV-VERITY-004	EXT4-VERITY-011	keep-apart: descriptor validity rule vs accepted large Merkle block sizes
+EXT4-INV-XATTR-4001	EXT4-XATTR-4205	keep-apart: invariant is the refused side above 1<<24; case is accepted sizes 65537 up to 1<<24
+EXT4-BIGALLOC-924	EXT4-INV-SUPERBLOCK-006	keep-apart: bigalloc cluster 256 MiB accepted edge vs s_log_block_size limit
+EXT4-INV-XATTR-001	EXT4-XATTR-1089	keep-apart: h_magic value vs journal-less crash state with stale xattr block
+EXT4-JOURNAL-045	EXT4-SB-920	keep-apart: journal log wrapping vs backup superblock newer than primary
+EXT4-INV-MMP-003	EXT4-MMP-4004	keep-apart: mmp_checksum correct on metadata_csum volume vs mmp_checksum zero without metadata_csum
+EXT4-SB-037	EXT4-STATE-003	keep-apart: s_mnt_count nonzero vs s_state without VALID_FS
+EXT4-INV-QUOTA-001	EXT4-QUOTA-004	keep-apart: quota inode number range rule vs ordinary project quota inode number form
+EXT4-JOURNAL-042	EXT4-SB-920	keep-apart: uncheckpointed committed transaction vs backup superblock newer than primary
+EXT4-INV-MMP-4000	EXT4-MMP-4004	keep-apart: MMP pad bytes zero vs mmp_checksum zero without metadata_csum
+EXT4-EXTENTS-007	EXT4-JOURNAL-2404	keep-apart: depth-2 tree vs journal inode at depth 5
+EXT4-INV-STATE-003	EXT4-VERITY-011	keep-apart: orphan member type rule vs verity Merkle block size
+EXT4-INV-DIR-004	EXT4-LINK-6004	keep-apart: entry inode number range rule vs directory holding an entry that names itself (a valid number)
+EXT4-ALLOC-4142	EXT4-INV-LAYOUT-3800	keep-apart: case is the 16..255 reader-only form; invariant is the minimum 8 and the refused values below it
+EXT4-INV-JOURNAL-3300	EXT4-SPECIAL-005	keep-apart: s_journal_inum not 8 rule vs reserved inodes used and zeroed
+EXT4-GEOM-046	EXT4-INV-SUPERBLOCK-009	keep-apart: fields ignored with feature clear vs value range rule on volumes with large inodes
+EXT4-BG-6208	EXT4-SB-1055	keep-apart: unsorted s_backup_bgs entries with sparse_super2 vs s_backup_bgs nonzero with sparse_super2 clear
+EXT4-INV-OWNER-004	EXT4-TIME-021	keep-apart: Hurd fragment fields vs 128-byte inode timestamp past form
+EXT4-ALLOC-3801	EXT4-INV-LAYOUT-001	keep-apart: case is the accepted low value 8; invariant is the upper bound
+EXT4-INV-JOURNAL-036	EXT4-JOURNAL-039	keep-apart: checksum v1 commit block rule vs async-commit last commit block failing after crash
+EXT4-INV-INLINE-007	EXT4-INV-INODES-024	keep-apart: inline directory size vs i_size range rule
+EXT4-INV-STATE-001	EXT4-VERITY-011	keep-apart: orphan chain pointer range vs verity Merkle block size
+EXT4-INODE-008	EXT4-INV-LAYOUT-5000	keep-apart: case is the accepted largest inodes per group value; invariant is the refused side above the cap
+EXT4-INV-SUPERBLOCK-3600	EXT4-STATE-003	keep-apart: backup superblock agreement rule vs s_state without VALID_FS
+EXT4-INV-XATTR-018	EXT4-XATTR-951	keep-apart: EA inode value hash rule vs 128-byte inode with hash of 0x80000000 or more in i_atime
+EXT4-BG-984	EXT4-INV-LAYOUT-006	keep-apart: padding bytes of descriptors over 64 bytes vs s_desc_size values rule
+EXT4-DIR-650	EXT4-NAME-3600	keep-apart: 257..511 bytes name_len nonzero (DIR-650 text still says 256, pending its inv-fixes start at 257) vs exactly 256 bytes name_len 0
+EXT4-BG-3002	EXT4-INV-LAYOUT-006	keep-apart: case is the accepted maximum descriptor size 1024; invariant is the size rule
+EXT4-ALLOC-4142	EXT4-GEOM-3800	keep-apart: blocks per group below minimum vs above the mke2fs cap
+EXT4-INV-STATE-002	EXT4-VERITY-011	keep-apart: orphan inode bitmap bit vs verity Merkle block size
+EXT4-INV-STATE-017	EXT4-VERITY-011	keep-apart: orphan inode blocks in use vs verity Merkle block size
+EXT4-INV-CRYPT-013	EXT4-INV-INODES-007	keep-apart: journal inode has no encrypt flag vs special inodes have nonzero link count
+EXT4-INV-SUPERBLOCK-3500	EXT4-SB-986	keep-apart: reserved bytes group excludes s_prealloc_dir_blocks (offset 205), which e2fsck reads as directory slack and so is its own case
+EXT4-CSUM-005	EXT4-INV-ALLOC-001	keep-apart: case is the 16-bit-only bitmap checksum form on 32-byte descriptors; invariant is the rule and its mismatch
+EXT4-HTREE-6051	EXT4-INV-HTREE-3200	keep-apart: case is the driver-written dt_reserved 0xDE00000C; invariant covers the values no writer leaves
+EXT4-EXTENTS-934	EXT4-INV-EXTENTS-5000	keep-apart: eh_max 2 or 3 in the inode root is within the rule; invariant covers eh_max below the allowed floor or above capacity
+EXT4-INV-VERITY-004	EXT4-VERITY-4240	keep-apart: descriptor validity rule vs deepest accepted Merkle tree of 7 levels
+EXT4-EXTENTS-010	EXT4-JOURNAL-2404	keep-apart: depth-5 tree of an ordinary file vs journal inode at depth 5
+EXT4-EXTENTS-009	EXT4-JOURNAL-2404	keep-apart: depth-4 tree vs journal inode at depth 5
+EXT4-EXTENTS-007	EXT4-INV-EXTENTS-003	keep-apart: depth-2 tree vs root eh_depth above 5 over a shallower tree
+EXT4-JOURNAL-009	EXT4-SB-902	keep-apart: external journal use vs s_journal_dev device number encoding
+EXT4-ALLOC-1093	EXT4-INV-ALLOC-015	keep-apart: case is the torn-commit mismatch with direction and inode-side variants; invariant is the equality rule (writer-built violation is a case plus invariant lead)
+EXT4-INV-DIR-008	EXT4-NAME-011	keep-apart: case is the writer-built '..' form with slack in rec_len; invariant is the refused/repaired rule
+EXT4-CSUM-020	EXT4-INV-CSUM-016	keep-apart: case is the writer-built valid MMP checksum; invariant breaks mmp_checksum
+EXT4-INV-INODES-034	EXT4-TIME-016	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-ALLOC-1029	EXT4-GEOM-3050	duplicate: keep EXT4-GEOM-3050
+EXT4-INV-DIR-006	EXT4-NAME-010	keep-apart: case is the writer-built valid . entry; invariant breaks it
+EXT4-INV-INODES-011	EXT4-SPECIAL-001	keep-apart: invariant breaks i_block[0] of inode 1 to the inode table block; the case is the empty bad blocks list
+EXT4-INV-MMP-007	EXT4-MMP-4001	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-FC-087	EXT4-JOURNAL-051	keep-apart: FC-087 is a 1024-block regular area beside a fast-commit area (s_num_fc_blks), JOURNAL-051 a plain 1024-block journal
+EXT4-GEOM-3050	EXT4-INODE-008	duplicate: keep EXT4-GEOM-3050
+EXT4-INV-BLOCKMAP-004	EXT4-INV-LAYOUT-016	keep-apart: different rules (different fields or structures)
+EXT4-CASEFOLD-004	EXT4-INLINE-016	keep-apart: INLINE-016 is an inline_data directory (casefold flag on inline entries); CASEFOLD-004 an empty block directory
+EXT4-INV-INODES-010	EXT4-SPECIAL-001	keep-apart: invariant breaks i_block[0] of inode 1 to an out-of-range block; the case is the empty bad blocks list
+EXT4-ALLOC-014	EXT4-INV-ALLOC-024	keep-apart: case is bg_itable_unused above zero (valid); invariant is a directory entry pointing into the unused tail
+EXT4-INV-LAYOUT-031	EXT4-RESIZE-951	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-INV-QUOTA-005	EXT4-QUOTA-016	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-INV-SUPERBLOCK-001	EXT4-SB-001	keep-apart: case is the valid magic; invariant breaks s_magic
+EXT4-INV-SUPERBLOCK-013	EXT4-SB-061	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-ALLOC-1029	EXT4-INODE-008	duplicate: keep EXT4-GEOM-3050 (same form as both; folds into it through the two lines above)
+EXT4-GEOM-095	EXT4-SB-901	keep-apart: different field, value or structure
+EXT4-INV-SUPERBLOCK-011	EXT4-SB-042	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-ALLOC-015	EXT4-INV-ALLOC-024	keep-apart: case is bg_itable_unused zero (valid); invariant is a directory entry pointing into the unused tail
+EXT4-ALLOC-1029	EXT4-INV-LAYOUT-007	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-ALLOC-3801	EXT4-INV-LAYOUT-002	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-SB-033	EXT4-STATE-664	keep-apart: different field, value or structure
+EXT4-SB-038	EXT4-STATE-664	keep-apart: different field, value or structure
+EXT4-EXTENTS-030	EXT4-INV-EXTENTS-009	keep-apart: case is the old-kernel fallocate form that mapped block 0xFFFFFFFF; invariant is the rule that no extent wraps (hand-edit break)
+EXT4-CONVERT-020	EXT4-STATE-003	keep-apart: different field, value or structure
+EXT4-GEOM-087	EXT4-INV-LAYOUT-009	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-INV-LAYOUT-031	EXT4-RESIZE-004	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-BG-997	EXT4-INV-LAYOUT-005	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-INODE-002	EXT4-SB-076	keep-apart: different field, value or structure
+EXT4-GEOM-3050	EXT4-INV-LAYOUT-5000	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-SB-085	EXT4-STATE-670	keep-apart: different field, value or structure
+EXT4-ALLOC-1093	EXT4-INV-ALLOC-004	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-BIGALLOC-921	EXT4-EXTENTS-031	keep-apart: different field, value or structure
+EXT4-SB-081	EXT4-STATE-006	keep-apart: different field, value or structure
+EXT4-INV-VERITY-001	EXT4-VERITY-6081	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-FC-3704	EXT4-INV-FASTCOMMIT-003	keep-apart: case is a v2 journal with an empty fast commit area; invariant is HEAD fc_features
+EXT4-SB-6206	EXT4-STATE-005	keep-apart: different field, value or structure
+EXT4-BG-3002	EXT4-SB-804	keep-apart: different field, value or structure
+EXT4-GEOM-046	EXT4-SB-076	keep-apart: different field, value or structure
+EXT4-FC-2006	EXT4-SB-017	keep-apart: different field, value or structure
+EXT4-INV-EXTENTS-015	EXT4-VERITY-6081	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-ALLOC-4142	EXT4-INV-LAYOUT-002	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-INV-VERITY-002	EXT4-VERITY-6081	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-INV-JOURNAL-035	EXT4-JOURNAL-1042	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-BG-6208	EXT4-RESIZE-920	keep-apart: different field, value or structure
+EXT4-INV-XATTR-002	EXT4-XATTR-4001	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-FC-2007	EXT4-JOURNAL-002	keep-apart: different field, value or structure
+EXT4-CSUM-007	EXT4-INV-CSUM-002	keep-apart: case is s_checksum_type 1 as written; invariant is any other value
+EXT4-INV-DIR-021	EXT4-INV-EXTENTS-016	keep-apart: different rules (different fields or structures)
+EXT4-INV-CRYPT-013	EXT4-JOURNAL-2200	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-EXTENTS-6106	EXT4-INV-EXTENTS-018	keep-apart: case is an extent that starts inside the limit and ends past it; invariant is an extent that starts beyond it (the invariant names this case)
+EXT4-INV-VERITY-005	EXT4-VERITY-6081	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-INV-XATTR-010	EXT4-XATTR-3850	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-ALLOC-017	EXT4-INV-STATE-002	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-SB-6206	EXT4-STATE-003	keep-apart: different field, value or structure
+EXT4-INODE-855	EXT4-XATTR-4200	keep-apart: different field, value or structure
+EXT4-BG-997	EXT4-INV-LAYOUT-006	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-ALLOC-009	EXT4-BG-010	keep-apart: different field, value or structure
+EXT4-ALLOC-019	EXT4-BIGALLOC-003	keep-apart: different field, value or structure
+EXT4-DIR-6080	EXT4-INV-DIR-2003	keep-apart: case is the debugfs-link short rec_len the invariant explicitly excludes; invariant is the hand-cut rec_len
+EXT4-DIR-014	EXT4-INLINE-013	keep-apart: different field, value or structure
+EXT4-SB-042	EXT4-STATE-003	keep-apart: different field, value or structure
+EXT4-GEOM-001	EXT4-SB-075	keep-apart: different field, value or structure
+EXT4-ALLOC-3800	EXT4-BG-014	keep-apart: different field, value or structure
+EXT4-FC-3704	EXT4-INV-FASTCOMMIT-005	keep-apart: case is a v2 journal with an empty fast commit area; invariant is tag values
+EXT4-INV-QUOTA-001	EXT4-QUOTA-001	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-INV-VERITY-003	EXT4-VERITY-6081	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-ALLOC-6204	EXT4-GEOM-010	keep-apart: different field, value or structure
+EXT4-CONVERT-916	EXT4-EXTENTS-017	keep-apart: different field, value or structure
+EXT4-INV-VERITY-004	EXT4-VERITY-6081	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-ALLOC-3801	EXT4-GEOM-3800	keep-apart: blocks per group 8 (minimum) vs above the 65528 cap
+EXT4-ALLOC-007	EXT4-BG-009	keep-apart: different field, value or structure
+EXT4-INODE-856	EXT4-XATTR-4200	keep-apart: different field, value or structure
+EXT4-ORPHAN-983	EXT4-QUOTA-006	keep-apart: different field, value or structure
+EXT4-ALLOC-019	EXT4-BIGALLOC-940	keep-apart: different field, value or structure
+EXT4-INV-VERITY-004	EXT4-VERITY-006	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-INV-STATE-2003	EXT4-ORPHAN-945	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-INV-VERITY-4000	EXT4-VERITY-4240	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-INODE-950	EXT4-QUOTA-3500	keep-apart: different field, value or structure
+EXT4-FC-045	EXT4-JOURNAL-002	keep-apart: different field, value or structure
+EXT4-BG-6208	EXT4-INV-CONVERT-002	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-CASEFOLD-2000	EXT4-INV-DIR-2003	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-ALLOC-4142	EXT4-GEOM-4000	keep-apart: different field, value or structure
+EXT4-CASEFOLD-2002	EXT4-INV-DIR-2350	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-CSUM-010	EXT4-INV-CSUM-005	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-INV-VERITY-004	EXT4-VERITY-046	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-FC-3704	EXT4-INV-FASTCOMMIT-004	keep-apart: case is a v2 journal with an empty fast commit area; invariant is tag lengths
+EXT4-BIGALLOC-940	EXT4-GEOM-4000	keep-apart: different field, value or structure
+EXT4-FC-3704	EXT4-INV-FASTCOMMIT-001	keep-apart: case is a v2 journal with an empty fast commit area; invariant is the TAIL fc_tid
+EXT4-INV-VERITY-004	EXT4-VERITY-3450	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-CRYPT-012	EXT4-INV-CRYPT-004	keep-apart: case is a writer-built or reader-only form; invariant states a different rule or a break on another field/value
+EXT4-INV-CRYPT-014	EXT4-INV-SUPERBLOCK-3500	keep-apart: different rules (different fields or structures)
+EXT4-INODE-004	EXT4-INV-INODES-3250	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-ACL-012	EXT4-INV-XATTR-026	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-BIGALLOC-003	EXT4-GEOM-4000	keep-apart: different cases: different feature, structure or value
+EXT4-INV-CONVERT-006	EXT4-INV-SUPERBLOCK-006	keep-apart: different fields: s_reserved_gdt_blocks vs s_log_block_size
+EXT4-BG-3001	EXT4-GEOM-087	duplicate: keep EXT4-GEOM-087
+EXT4-JOURNAL-004	EXT4-ORPHAN-941	keep-apart: different cases: different feature, structure or value
+EXT4-BIGALLOC-920	EXT4-GEOM-001	keep-apart: different cases: different feature, structure or value
+EXT4-INV-LAYOUT-034	EXT4-RESIZE-003	keep-apart: no-resize_inode case builds the form; invariant covers inode 7 pointers
+EXT4-INV-SUPERBLOCK-010	EXT4-SB-067	keep-apart: case is the boundary-valid half-count value; invariant states the limit and its break
+EXT4-INV-VERITY-005	EXT4-VERITY-039	keep-apart: case is the maximum-size valid descriptor; invariant breaks it with 16385
+EXT4-INV-JOURNAL-038	EXT4-JOURNAL-033	keep-apart: revoke r_count bound vs revoke block with checksum tail form
+EXT4-CASEFOLD-004	EXT4-INV-HTREE-020	keep-apart: case is the valid casefold directory; invariant is the non-directory break
+EXT4-ALLOC-004	EXT4-INV-ALLOC-005	keep-apart: case is the valid padded bitmap; invariant is the cleared-padding break
+EXT4-BG-997	EXT4-INV-LAYOUT-030	keep-apart: case is the valid maximum 31; invariant breaks it with 32
+EXT4-CSUM-008	EXT4-INV-CSUM-019	keep-apart: backup superblock checksum vs primary superblock checksum
+EXT4-INV-HTREE-011	EXT4-INV-XATTR-003	keep-apart: different invariants: different field and rule
+EXT4-CSUM-009	EXT4-XATTR-4204	keep-apart: different cases: different feature, structure or value
+EXT4-INV-XATTR-017	EXT4-XATTR-016	keep-apart: case is the unsigned-hash form of a valid entry; invariant is the folded-hash rule
+EXT4-INV-CONVERT-006	EXT4-INV-LAYOUT-007	keep-apart: different fields: s_reserved_gdt_blocks vs s_inodes_per_group
+EXT4-FC-113	EXT4-JOURNAL-045	keep-apart: different cases: different feature, structure or value
+EXT4-INV-INODES-5001	EXT4-SPECIAL-001	keep-apart: bad blocks inode indirect block rule vs inode 1 with no bad blocks
+EXT4-INV-EXTENTS-019	EXT4-INV-HTREE-021	keep-apart: different invariants: different field and rule
+EXT4-INV-LAYOUT-031	EXT4-RESIZE-001	keep-apart: case is the valid resize inode; invariant is the layout rule broken by i_block[13]
+EXT4-CASEFOLD-3600	EXT4-NAME-001	keep-apart: different cases: different feature, structure or value
+EXT4-INV-XATTR-018	EXT4-XATTR-4204	keep-apart: metadata_csum seed vs volume without metadata_csum (different seed)
+EXT4-INV-INODES-5002	EXT4-SPECIAL-001	keep-apart: inode table block listed bad vs inode 1 with no bad blocks
+EXT4-FC-2001	EXT4-INV-FASTCOMMIT-2002	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-CASEFOLD-3600	EXT4-DIR-6080	keep-apart: valid 16-byte floor entry with hash room vs entry whose rec_len lacks the hash
+EXT4-ALLOC-3400	EXT4-INODE-008	keep-apart: different cases: different feature, structure or value
+EXT4-GEOM-006	EXT4-INV-LAYOUT-006	keep-apart: case is the valid 32-byte descriptor; invariant is the s_desc_size rule
+EXT4-INV-CSUM-005	EXT4-INV-DIR-021	keep-apart: different invariants: different field and rule
+EXT4-DIR-6080	EXT4-NAME-001	keep-apart: different cases: different feature, structure or value
+EXT4-INV-MMP-001	EXT4-MMP-802	keep-apart: s_mmp_block vs s_mmp_update_interval
+EXT4-DIR-6015	EXT4-NAME-001	keep-apart: different cases: different feature, structure or value
+EXT4-INV-MMP-001	EXT4-MMP-801	keep-apart: s_mmp_block vs s_mmp_update_interval
+EXT4-CASEFOLD-002	EXT4-INV-DIR-2350	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-EXTENTS-009	EXT4-INV-EXTENTS-002	keep-apart: depth-4 tree case vs eh_depth rule broken in a leaf
+EXT4-EXTENTS-004	EXT4-JOURNAL-2404	keep-apart: different cases: different feature, structure or value
+EXT4-EXTENTS-013	EXT4-INV-EXTENTS-016	keep-apart: tail present with metadata_csum vs tail absent without it
+EXT4-FC-024	EXT4-INV-FASTCOMMIT-004	keep-apart: tag-length rule vs a DEL_RANGE hole tag
+EXT4-INV-CSUM-005	EXT4-ORPHAN-010	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-INV-DIR-2003	EXT4-NAME-001	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-BG-002	EXT4-INV-CONVERT-002	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-CSUM-008	EXT4-INV-CSUM-005	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-FC-012	EXT4-INV-FASTCOMMIT-001	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-CRYPT-015	EXT4-INV-CRYPT-004	keep-apart: case is the valid v2 mode pair; invariant is the pair rule and break
+EXT4-CSUM-019	EXT4-INV-CSUM-005	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-CASEFOLD-012	EXT4-INV-DIR-2350	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-ALLOC-016	EXT4-INV-ALLOC-015	keep-apart: case is the cluster-unit counting form; invariant is the count-equals-bitmap rule
+EXT4-INV-SUPERBLOCK-013	EXT4-SB-062	keep-apart: case is the writer-built valid string; invariant is the unterminated 64-byte break
+EXT4-GEOM-006	EXT4-JOURNAL-025	keep-apart: different cases: different feature, structure or value
+EXT4-QUOTA-009	EXT4-XATTR-026	keep-apart: different cases: different feature, structure or value
+EXT4-BIGALLOC-001	EXT4-INV-LAYOUT-004	keep-apart: case is the valid 16x cluster; invariant is the cluster-size rule and its break
+EXT4-INV-HTREE-021	EXT4-INV-STATE-014	keep-apart: different invariants: different field and rule
+EXT4-EXTENTS-651	EXT4-JOURNAL-650	keep-apart: different cases: different feature, structure or value
+EXT4-INV-STATE-002	EXT4-ORPHAN-933	keep-apart: bitmap bit of orphans vs empty orphan list
+EXT4-ALLOC-016	EXT4-INV-ALLOC-4001	keep-apart: cluster-unit counting vs count above group clusters
+EXT4-ORPHAN-008	EXT4-XATTR-026	keep-apart: different cases: different feature, structure or value
+EXT4-INODE-857	EXT4-INV-INODES-029	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-INV-INODES-007	EXT4-INV-QUOTA-003	keep-apart: different invariants: different field and rule
+EXT4-BG-009	EXT4-GEOM-128	keep-apart: different cases: different feature, structure or value
+EXT4-CASEFOLD-005	EXT4-INLINE-016	keep-apart: different cases: different feature, structure or value
+EXT4-DIR-011	EXT4-JOURNAL-033	keep-apart: different cases: different feature, structure or value
+EXT4-INV-LINKS-005	EXT4-SYMLINK-001	keep-apart: case is the valid fast symlink; invariant is the EXTENTS_FL break
+EXT4-INV-DIR-006	EXT4-NAME-011	keep-apart: .' entry rule vs '..' entry case
+EXT4-MMP-011	EXT4-SB-019	keep-apart: different cases: different feature, structure or value
+EXT4-MMP-010	EXT4-SB-019	keep-apart: different cases: different feature, structure or value
+EXT4-ORPHAN-008	EXT4-QUOTA-009	keep-apart: different cases: different feature, structure or value
+EXT4-INV-STATE-003	EXT4-ORPHAN-003	keep-apart: case is the valid truncate-in-progress orphan; invariant is the type break
+EXT4-CONVERT-018	EXT4-INV-LAYOUT-030	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-BIGALLOC-003	EXT4-FILESIZE-694	keep-apart: different cases: different feature, structure or value
+EXT4-INV-INODES-029	EXT4-ORPHAN-931	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-CSUM-008	EXT4-INV-JOURNAL-011	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-CSUM-008	EXT4-INV-JOURNAL-012	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-INV-STATE-006	EXT4-ORPHAN-945	keep-apart: case is the valid orphan file; invariant is the regular-file rule broken by i_mode
+EXT4-CONVERT-018	EXT4-QUOTA-001	keep-apart: different cases: different feature, structure or value
+EXT4-INV-VERITY-006	EXT4-VERITY-004	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-ALLOC-1019	EXT4-BG-005	keep-apart: different cases: different feature, structure or value
+EXT4-INV-LINKS-010	EXT4-LINK-004	keep-apart: case is the valid 2-plus-subdirs form; invariant states the rule and its break
+EXT4-BG-001	EXT4-CONVERT-945	keep-apart: different cases: different feature, structure or value
+EXT4-INV-XATTR-003	EXT4-XATTR-4001	keep-apart: h_checksum with metadata_csum vs block without metadata_csum
+EXT4-BG-017	EXT4-CONVERT-015	keep-apart: different cases: different feature, structure or value
+EXT4-INV-STATE-009	EXT4-ORPHAN-015	keep-apart: case is the one-block valid size; invariant is the non-multiple size break
+EXT4-INLINE-015	EXT4-INV-DIR-021	keep-apart: leaf tail checksum vs inline directory with no tail
+EXT4-INV-DIR-026	EXT4-NAME-010	keep-apart: directory file type rule vs '.' entry form
+EXT4-BIGALLOC-928	EXT4-INV-LAYOUT-035	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-INV-LINKS-015	EXT4-LINK-6005	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-BG-009	EXT4-CONVERT-018	keep-apart: different cases: different feature, structure or value
+EXT4-INV-LINKS-015	EXT4-LINK-6004	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-BG-009	EXT4-INV-LAYOUT-019	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-CASEFOLD-2000	EXT4-FC-038	keep-apart: different cases: different feature, structure or value
+EXT4-HTREE-2000	EXT4-INV-LINKS-015	keep-apart: different field or value; the case builds another form than the rule states
+EXT4-INLINE-4000	EXT4-INV-INLINE-007	keep-apart: inline directory size vs inline regular file size
+EXT4-INV-LAYOUT-015	EXT4-JOURNAL-6150	keep-apart: 64bit needs extents vs v1 journal superblock with 64bit journal flag
+EXT4-DIR-6014	EXT4-INV-LINKS-015	keep-apart: dirent name duplicates vs '..' target rule
+EXT4-INLINE-6009	EXT4-INV-INLINE-007	keep-apart: inline dir size not multiple of 4 (debugfs ea_set, PR_2_BAD_INLINE_DIR_SIZE) vs i_size equals inline size rule (PR_1_BAD_I_SIZE)
+EXT4-INV-EXTENTS-015	EXT4-VERITY-021	keep-apart: extent end within parent index coverage vs interrupted verity enable
+EXT4-INV-JOURNAL-033	EXT4-JOURNAL-033	keep-apart: checksum mismatch of revoke tail (invariant) vs valid revoke tail form (case)
+EXT4-INV-XATTR-4000	EXT4-XATTR-018	keep-apart: xattr name bytes rule vs EA inode value placement
+EXT4-BIGALLOC-6207	EXT4-INV-INODES-029	keep-apart: bigalloc without 64bit geometry vs i_file_acl_high zero rule
+EXT4-CSUM-008	EXT4-INV-JOURNAL-026	keep-apart: fs superblock checksum vs external journal device superblock checksum
+EXT4-INV-DIR-012	EXT4-NAME-2000	keep-apart: no '/' or NUL in plain names vs encrypted ciphertext name may hold them
+EXT4-INV-BLOCKMAP-004	EXT4-ORPHAN-008	keep-apart: bigalloc requires extents vs orphan file inode block-mapped
+EXT4-INV-JOURNAL-007	EXT4-JOURNAL-756	keep-apart: journal sb v2 incompat bits vs v1 sb with revoke bit
+EXT4-CONVERT-946	EXT4-RESIZE-001	keep-apart: resize_inode cleared by tune2fs vs resize_inode mapping reserved GDT
+EXT4-INV-JOURNAL-031	EXT4-JOURNAL-046	keep-apart: transactions in log without needs_recovery vs needs_recovery with empty log
+EXT4-CASEFOLD-2000	EXT4-FC-037	keep-apart: casefold encrypted 255-byte dirent vs fast-commit TLV with 1-byte name
+EXT4-ORPHAN-6202	EXT4-SPARSE-003	keep-apart: orphan file hole before end vs block-mapped file hole at end
+EXT4-CASEFOLD-007	EXT4-NAME-006	keep-apart: invalid UTF-8 in casefold dir vs invalid UTF-8 name in plain dir
+EXT4-INV-XATTR-017	EXT4-XATTR-017	keep-apart: EA inode e_hash rule vs past signed-byte hash form
+EXT4-CASEFOLD-024	EXT4-NAME-002	keep-apart: casefold 255-byte folded-overflow vs 255-byte name length edge
+EXT4-CASEFOLD-024	EXT4-FC-038	keep-apart: casefold 255-byte entry vs fast-commit TLV 255-byte name
+EXT4-DIR-003	EXT4-INV-INODES-020	keep-apart: dirent file_type values vs special inode i_size 0
+EXT4-DIR-2303	EXT4-XATTR-026	keep-apart: directory growth interrupted without journal vs EA inode on block-mapped volume
+EXT4-EXTENTS-930	EXT4-SPARSE-003	keep-apart: initialized block past i_size vs hole at end of block-mapped file
+EXT4-ALLOC-1019	EXT4-BG-920	keep-apart: BLOCK_UNINIT meta_bg group vs meta_bg descriptor block in group without backup
+EXT4-INV-CONVERT-006	EXT4-INV-DIR-002	keep-apart: s_reserved_gdt_blocks bound vs dirent rec_len within block
+EXT4-INV-ALLOC-012	EXT4-INV-LAYOUT-020	keep-apart: inode-mapped blocks avoid metadata vs bitmaps/table avoid sb/GDT
+EXT4-ALLOC-002	EXT4-MMP-4001	keep-apart: bigalloc block bitmap per cluster vs MMP block cluster allocation
+EXT4-NAME-006	EXT4-SB-4000	keep-apart: non-UTF-8 name bytes vs non-ASCII volume name/last_mounted
+EXT4-EXTENTS-930	EXT4-SPARSE-010	keep-apart: initialized block past i_size vs extent-mapped hole at end
+EXT4-DIR-701	EXT4-INV-LINKS-015	keep-apart: dirent name 257+ bytes vs '..' target rule
+EXT4-DIR-2000	EXT4-INLINE-004	keep-apart: inline dir at max system.data size vs inline regular file max size
+EXT4-GEOM-001	EXT4-INV-LAYOUT-011	keep-apart: 1 KiB first_data_block valid geometry vs first_data_block rule (writer-built half vs refused half)
+EXT4-BIGALLOC-928	EXT4-INV-LAYOUT-020	keep-apart: bigalloc shared first cluster of metadata vs metadata overlap rule
+EXT4-CONVERT-020	EXT4-ORPHAN-021	keep-apart: journal removed (inode 8 zeroed) vs orphan_file feature without journal
+EXT4-CASEFOLD-024	EXT4-FC-037	keep-apart: casefold 255-byte entry vs fast-commit TLV 1-byte name
+EXT4-DIR-026	EXT4-INV-DIR-026	keep-apart: root '..' self-reference vs special-inode-looks-like-directory rule
+EXT4-GEOM-001	EXT4-MMP-4000	keep-apart: 1 KiB block geometry vs MMP block on 1 KiB volume
+EXT4-JOURNAL-1058	EXT4-ORPHAN-021	keep-apart: tune2fs journal removal vs orphan_file feature without journal
+EXT4-INV-CRYPT-013	EXT4-INV-JOURNAL-029	keep-apart: journal inode has no ENCRYPT_FL vs no has_journal means s_journal_inum 0
+EXT4-INV-LINKS-015	EXT4-LINK-6017	keep-apart: '..' target rule vs file with more than 65535 links
+EXT4-ACL-011	EXT4-INV-INLINE-004	keep-apart: ACL in EA inode vs system.data never in EA inode
+EXT4-ALLOC-1019	EXT4-GEOM-087	keep-apart: BLOCK_UNINIT meta_bg group vs single-group volume
+EXT4-INV-INLINE-004	EXT4-XATTR-018	keep-apart: system.data not in EA inode vs EA inode value in xattr block
+EXT4-GEOM-095	EXT4-INV-INODES-029	keep-apart: 32-bit max block count vs i_file_acl_high zero rule
+EXT4-INV-JOURNAL-036	EXT4-JOURNAL-751	keep-apart: journal commit h_chksum v1 rule vs revoke-after-data transaction layout
+EXT4-DIR-6032	EXT4-SPARSE-003	keep-apart: directory hole at end vs block-mapped file hole at end
+EXT4-FC-2000	EXT4-NAME-005	keep-apart: CREAT tag non-UTF-8 name vs multibyte UTF-8 name
+EXT4-INV-DIR-007	EXT4-NAME-2000	keep-apart: '.'/'..' byte after name vs encrypted ciphertext name bytes
+EXT4-INV-CRYPT-013	EXT4-INV-JOURNAL-019	keep-apart: journal inode ENCRYPT_FL vs journal inum/dev both named
+EXT4-CONVERT-944	EXT4-INV-INODES-029	keep-apart: filetype cleared with file_type bytes vs i_file_acl_high zero rule
+EXT4-INV-XATTR-008	EXT4-SB-072	keep-apart: e_value_inum validity vs s_first_ino 11
+EXT4-BIGALLOC-6207	EXT4-GEOM-006	keep-apart: bigalloc without 64bit vs 32-byte descriptors without 64bit
+EXT4-BLOCKMAP-004	EXT4-JOURNAL-2000	keep-apart: double-indirect file mapping vs journal inode reaching double indirect
+EXT4-BLOCKMAP-006	EXT4-JOURNAL-2403	keep-apart: triple-indirect file mapping vs journal inode reaching triple indirect
+EXT4-INV-XATTR-002	EXT4-XATTR-1004	keep-apart: h_blocks of xattr block vs 64 KiB-block e_value_offs edge
+EXT4-CASEFOLD-024	EXT4-NAME-001	keep-apart: casefold 255-byte entry vs 1-byte name
+EXT4-CRYPT-992	EXT4-INV-CRYPT-013	keep-apart: encryption context on non-encrypted inode vs journal inode ENCRYPT_FL
+EXT4-DIR-2000	EXT4-INLINE-011	keep-apart: max inline dir vs inline dir with entries in i_block region
+EXT4-CONVERT-918	EXT4-ORPHAN-007	keep-apart: interrupted migration temp inode vs orphan file inode extent-mapped
+EXT4-INV-JOURNAL-033	EXT4-JOURNAL-032	keep-apart: revoke checksum tail rule vs 8-byte revoke records
+EXT4-BLOCKMAP-004	EXT4-JOURNAL-2403	keep-apart: double-indirect file vs journal reaching triple indirect
+EXT4-DIR-2000	EXT4-XATTR-018	keep-apart: max inline dir vs EA inode value in xattr block
+EXT4-INV-INODES-029	EXT4-INV-OWNER-004	keep-apart: i_file_acl_high rule vs Hurd fragment fields rule
+EXT4-DIR-650	EXT4-FC-037	keep-apart: 256-511 byte name past form vs fast-commit TLV 1-byte name
+EXT4-INV-INODES-5002	EXT4-INV-LINKS-015	keep-apart: bad-block-list inode table rule vs '..' target rule
+EXT4-DIR-650	EXT4-FC-038	keep-apart: 256-511 byte name past form vs fast-commit TLV 255-byte name
+EXT4-INV-CONVERT-006	EXT4-INV-LAYOUT-5000	keep-apart: s_reserved_gdt_blocks bound vs s_inodes_per_group bound
+EXT4-DIR-003	EXT4-FC-032	keep-apart: dirent file_type values vs fast-commit CREAT tag for special inode
+EXT4-INV-JOURNAL-038	EXT4-JOURNAL-031	keep-apart: revoke r_count bound vs 4-byte revoke records
+EXT4-ORPHAN-2504	EXT4-SPARSE-003	keep-apart: fully allocated orphan file vs file hole at end
+EXT4-CONVERT-956	EXT4-JOURNAL-046	keep-apart: has_journal cleared with -f -f vs needs_recovery with empty log
+EXT4-CONVERT-945	EXT4-RESIZE-004	keep-apart: sparse_super set on existing volume vs reserved GDT repeated in backups
+EXT4-INV-XATTR-021	EXT4-XATTR-007	keep-apart: xattr entry e_hash rule vs name/value 4-byte padding
+EXT4-INV-XATTR-001	EXT4-XATTR-1004	keep-apart: xattr block h_magic vs 64 KiB-block e_value_offs edge
+EXT4-ALLOC-004	EXT4-INV-ALLOC-004	keep-apart: block bitmap padding bits set vs flex_bg-less own-metadata bits
+EXT4-INODE-6059	EXT4-INV-INLINE-002	keep-apart: inline_data with 128-byte inodes vs EXT4_INLINE_DATA_FL requires feature
+EXT4-INV-CONVERT-006	EXT4-INV-EXTENTS-004	keep-apart: s_reserved_gdt_blocks bound vs eh_max bound
+EXT4-ACL-011	EXT4-INV-XATTR-018	keep-apart: ACL in EA inode vs EA inode hash in i_atime
+EXT4-DIR-2000	EXT4-INLINE-012	keep-apart: max inline dir vs inline dir with entries in system.data region
+EXT4-BIGALLOC-928	EXT4-RESIZE-001	keep-apart: bigalloc shared first cluster vs resize_inode mapping reserved GDT
+EXT4-DIR-003	EXT4-XATTR-018	keep-apart: dirent file_type values vs EA inode value in xattr block
+EXT4-INV-XATTR-021	EXT4-XATTR-018	keep-apart: xattr e_hash rule vs EA inode value in xattr block
+EXT4-INV-JOURNAL-036	EXT4-JOURNAL-037	keep-apart: commit h_chksum v1 rule vs revoke+commit-only transaction
+EXT4-BG-991	EXT4-GEOM-004	keep-apart: meta_bg partial last metablock group vs last block group short
+EXT4-INV-ALLOC-015	EXT4-INV-LAYOUT-020	keep-apart: free block count rule vs metadata overlap rule
+EXT4-CONVERT-918	EXT4-INV-INODES-006	keep-apart: interrupted migration temp inode vs inode 2 directory size rule
+EXT4-INLINE-4001	EXT4-XATTR-026	keep-apart: interrupted inline conversion vs EA inode on block-mapped volume
+EXT4-ACL-011	EXT4-INV-XATTR-021	keep-apart: ACL in EA inode vs xattr e_hash same-block rule
+EXT4-BLOCKMAP-002	EXT4-JOURNAL-2403	keep-apart: first indirect-mapped file block vs journal reaching triple indirect
+EXT4-INV-CRYPT-013	EXT4-INV-JOURNAL-005	keep-apart: journal inode ENCRYPT_FL vs journal s_maxlen bound
+EXT4-INLINE-4001	EXT4-ORPHAN-008	keep-apart: interrupted inline conversion vs orphan file inode block-mapped
+EXT4-INV-EXTENTS-019	EXT4-JOURNAL-014	keep-apart: EXTENTS_FL requires feature vs journal revoke feature bit
+EXT4-DIR-2000	EXT4-INV-DIR-007	keep-apart: max inline dir vs '.'/'..' byte after name
+EXT4-INV-JOURNAL-032	EXT4-JOURNAL-033	keep-apart: descriptor block checksum rule vs revoke block checksum tail form
+EXT4-INV-JOURNAL-033	EXT4-JOURNAL-031	keep-apart: different structure and field: With checksum version 2 or 3 every revoke blo vs Revoke block with 4-byte records
+EXT4-DIR-650	EXT4-NAME-001	keep-apart: different structure and field: Past form: directory entry of a name of 256 t vs Entry whose name is 1 byte long
+EXT4-INV-ALLOC-001	EXT4-JOURNAL-025	keep-apart: different structure and field: On a metadata_csum volume the crc32c of the f vs Descriptor tags of 16 bytes without the 64bit
+EXT4-INV-LINKS-001	EXT4-SYMLINK-001	keep-apart: case is the writer-built fast symlink form; invariant is the i_size rule across all symlink kinds
+EXT4-INV-ALLOC-001	EXT4-JOURNAL-026	keep-apart: different structure and field: On a metadata_csum volume the crc32c of the f vs Descriptor tags of 16 bytes with the 64bit fe
+EXT4-EXTENTS-944	EXT4-ORPHAN-010	keep-apart: extent block checksum tail vs orphan block tail
+EXT4-INV-JOURNAL-023	EXT4-JOURNAL-003	keep-apart: case is the mke2fs-written copy; invariant is the rule e2fsck repairs when the copy differs
+EXT4-BLOCKMAP-002	EXT4-JOURNAL-2000	keep-apart: different structure and field: Block-mapped file whose first indirect-mapped vs Block-mapped journal inode 8 whose journal bl
+EXT4-BG-650	EXT4-RESIZE-004	keep-apart: different structure and field: Past form: BLOCK_UNINIT set on every group ex vs Reserved GDT blocks repeated after the descri
+EXT4-INV-INODES-016	EXT4-JOURNAL-014	keep-apart: different structure and field: On a volume with the extents feature, a regul vs Journal with the revoke feature (`JBD2_FEATUR
+EXT4-GEOM-001	EXT4-SB-1049	keep-apart: different structure and field: Block size 1 KiB: s_first_data_block is 1 and vs Backup superblock at offset 0 of its block (t
+EXT4-INV-XATTR-005	EXT4-XATTR-018	keep-apart: value size/offset bounds of in-block values vs a value stored in an EA inode
+EXT4-INV-JOURNAL-036	EXT4-JOURNAL-757	keep-apart: different structure and field: With checksum version 1 (`JBD2_FEATURE_COMPAT vs Transaction made of a commit block only (no d
+EXT4-INV-LAYOUT-028	EXT4-RESIZE-001	keep-apart: different structure and field: A group marked BLOCK_UNINIT has no data, dire vs resize_inode: inode 7 maps the reserved GDT b
+EXT4-INV-INODES-016	EXT4-INV-LAYOUT-015	keep-apart: i_block extent header on extents volume vs 64bit implies extents
+EXT4-INV-INODES-016	EXT4-INV-LAYOUT-016	keep-apart: different structure and field: On a volume with the extents feature, a regul vs A volume with the bigalloc feature also has t
+EXT4-CRYPT-6056	EXT4-GEOM-001	keep-apart: different structure and field: Volume with the encrypt feature and a block s vs Block size 1 KiB: s_first_data_block is 1 and
+EXT4-INV-LINKS-001	EXT4-ORPHAN-005	keep-apart: i_size rule vs orphan-list symlink without target (named exception of the rule)
+EXT4-CRYPT-6056	EXT4-INV-CRYPT-014	keep-apart: different structure and field: Volume with the encrypt feature and a block s vs s_encryption_level is 0 on a volume with the
+EXT4-INV-INODES-014	EXT4-SB-073	keep-apart: different structure and field: EXT2_IMAGIC_FL (0x2000) is set only on a volu vs s_first_ino above 11 on a revision 1 volume
+EXT4-INV-DIR-021	EXT4-ORPHAN-010	keep-apart: directory leaf tail checksum vs orphan block tail
+EXT4-INV-XATTR-004	EXT4-XATTR-018	keep-apart: different structure and field: Each xattr entry (16-byte header plus the e_n vs Attribute value in an EA inode, entry in the
+EXT4-FC-6158	EXT4-NAME-001	keep-apart: different structure and field: UNLINK fast-commit tag whose parent directory vs Entry whose name is 1 byte long
+EXT4-INV-CONVERT-006	EXT4-INV-VERITY-002	keep-apart: different structure and field: s_reserved_gdt_blocks is at most block size / vs The last extent of a verity inode (a regular
+EXT4-INV-JOURNAL-3300	EXT4-JOURNAL-014	keep-apart: different structure and field: With the has_journal feature set and s_journa vs Journal with the revoke feature (`JBD2_FEATUR
+EXT4-CSUM-004	EXT4-INV-CSUM-007	keep-apart: inode checksum vs group descriptor checksum
+EXT4-DIR-6080	EXT4-FC-037	keep-apart: different structure and field: Entry in a hashed (htree) encrypted and casef vs Directory entry TLV with a 1-byte name
+EXT4-DIR-6080	EXT4-FC-038	keep-apart: different structure and field: Entry in a hashed (htree) encrypted and casef vs Directory entry TLV with a 255-byte name
+EXT4-DIR-2000	EXT4-XATTR-950	keep-apart: different structure and field: Inline directory whose system.data value is a vs Shared xattr block whose entry names an EA in
+EXT4-INV-EXTENTS-015	EXT4-SPARSE-003	keep-apart: extent end vs parent index coverage vs block-mapped hole at end
+EXT4-INV-JOURNAL-002	EXT4-JOURNAL-2400	keep-apart: journal s_blocksize equals fs block size vs default journal size
+EXT4-INODE-042	EXT4-INV-HTREE-002	keep-apart: different structure and field: Directory with EXT4_PROJINHERIT_FL (0x2000000 vs EXT4_INDEX_FL is set only on a directory inod
+EXT4-INODE-042	EXT4-INV-HTREE-020	keep-apart: different structure and field: Directory with EXT4_PROJINHERIT_FL (0x2000000 vs EXT4_CASEFOLD_FL is set only on a directory i
+EXT4-INV-DIR-020	EXT4-NAME-010	keep-apart: different structure and field: On a metadata_csum volume every directory lea vs The '.' entry: first entry of block 0, inode
+EXT4-GEOM-006	EXT4-INV-ALLOC-001	keep-apart: different structure and field: Group descriptors of 32 bytes without the 64b vs On a metadata_csum volume the crc32c of the f
+EXT4-INV-EXTENTS-015	EXT4-SPARSE-010	keep-apart: extent end vs parent index coverage vs i_size beyond the last extent (hole at end)
+EXT4-INV-QUOTA-005	EXT4-QUOTA-017	keep-apart: case is the writer's project-inode omission; invariant is the usage-equals-inodes rule (cites the case as an allowed count)
+EXT4-BG-001	EXT4-INV-CONVERT-002	keep-apart: case is the sparse_super backup layout mke2fs writes; invariant is bitmaps disagreeing with the backup setting
+EXT4-INV-DIR-020	EXT4-NAME-011	keep-apart: different structure and field: On a metadata_csum volume every directory lea vs The '..' entry: second entry of block 0, inod
+EXT4-INV-QUOTA-005	EXT4-QUOTA-018	keep-apart: case is the writer's orphan-inode omission; invariant is the usage-equals-inodes rule (cites the case as an allowed count)
+EXT4-INLINE-015	EXT4-INV-DIR-020	keep-apart: leaf block dirent tail rule vs inline directory with no tail
+EXT4-INV-CSUM-005	EXT4-ORPHAN-008	keep-apart: different structure and field: On a metadata_csum volume every checksum of t vs Orphan file inode: block-mapped (volume witho
+EXT4-INV-EXTENTS-016	EXT4-ORPHAN-010	keep-apart: extent block checksum tail vs orphan block tail
+EXT4-EXTENTS-022	EXT4-INV-EXTENTS-015	keep-apart: different structure and field: Unwritten extent entirely past i_size vs A leaf extent ends at or before the last logi
+EXT4-INLINE-012	EXT4-INV-INLINE-009	keep-apart: case is the valid system.data-region form; invariant is entries escaping their region
+EXT4-EXTENTS-009	EXT4-JOURNAL-978	keep-apart: different structure and field: Depth-4 tree vs Internal journal inode fragmented into more e
+EXT4-INV-ALLOC-001	EXT4-JOURNAL-022	keep-apart: different structure and field: On a metadata_csum volume the crc32c of the f vs Descriptor tags of 12 bytes (64bit, no checks
+EXT4-INV-ALLOC-001	EXT4-JOURNAL-021	keep-apart: different structure and field: On a metadata_csum volume the crc32c of the f vs Descriptor tags of 8 bytes (no 64bit, no chec
+EXT4-EXTENTS-002	EXT4-JOURNAL-2404	keep-apart: different structure and field: Depth-0 root in the inode holding a single ex vs Journal inode 8 whose extent tree has the max
+EXT4-DIR-2000	EXT4-NAME-011	keep-apart: different structure and field: Inline directory whose system.data value is a vs The '..' entry: second entry of block 0, inod
+EXT4-INODE-001	EXT4-INV-INODES-3250	keep-apart: different structure and field: Inode record of 128 bytes without extra field vs The reserved and unused bytes of an inode rec
+EXT4-EXTENTS-001	EXT4-INLINE-4001	keep-apart: different structure and field: Empty in-inode extent root (EXTENTS_FL set, z vs Inline file conversion to an extent-mapped fi
+EXT4-INV-CONVERT-006	EXT4-INV-EXTENTS-5000	keep-apart: different structure and field: s_reserved_gdt_blocks is at most block size / vs eh_max of an extent node is at most two entri
+EXT4-INV-EXTENTS-007	EXT4-JOURNAL-2404	keep-apart: different structure and field: A leaf block below the root holds at least on vs Journal inode 8 whose extent tree has the max
+EXT4-INV-STATE-009	EXT4-ORPHAN-2500	keep-apart: orphan file size multiple of block size vs default size tiers
+EXT4-CSUM-019	EXT4-INV-EXTENTS-016	keep-apart: different structure and field: Extended attribute block checksum: h_checksum vs With metadata_csum, every extent block below
+EXT4-BLOCKMAP-001	EXT4-INV-BLOCKMAP-005	keep-apart: different structure and field: Block-mapped file of 12 blocks or fewer: dire vs A block-mapped regular file or directory owns
+EXT4-GEOM-001	EXT4-JOURNAL-2400	keep-apart: different structure and field: Block size 1 KiB: s_first_data_block is 1 and vs Internal journal of the writer's default size
+EXT4-INV-CRYPT-006	EXT4-INV-LAYOUT-3501	keep-apart: different structure and field: The reserved bytes of a v2 context are zero vs The reserved and unused bytes of every group
+EXT4-FC-038	EXT4-NAME-2002	keep-apart: different structure and field: Directory entry TLV with a 255-byte name vs Encrypted directory entry whose ciphertext na
+EXT4-INV-XATTR-006	EXT4-XATTR-6058	keep-apart: values of one region overlapping vs same name in inode area and block
+EXT4-GEOM-001	EXT4-VERITY-3450	keep-apart: different structure and field: Block size 1 KiB: s_first_data_block is 1 and vs Verity file whose Merkle tree has more than 1
+EXT4-INV-CRYPT-006	EXT4-INV-INODES-3250	keep-apart: different structure and field: The reserved bytes of a v2 context are zero vs The reserved and unused bytes of an inode rec
+EXT4-ALLOC-1019	EXT4-INV-LAYOUT-024	keep-apart: last group never BLOCK_UNINIT vs BLOCK_UNINIT group metadata on meta_bg
+EXT4-FC-024	EXT4-INV-FASTCOMMIT-2001	keep-apart: fc_ino range rule vs DEL_RANGE tag for a hole
+EXT4-INV-EXTENTS-019	EXT4-SB-073	keep-apart: different structure and field: EXT4_EXTENTS_FL is set only on a volume with vs s_first_ino above 11 on a revision 1 volume
+EXT4-CSUM-004	EXT4-INV-ALLOC-001	keep-apart: block bitmap checksum vs group descriptor checksum
+EXT4-INV-CRYPT-002	EXT4-INV-XATTR-026	keep-apart: different structure and field: The encryption context xattr has version byte vs A posix_acl_access or posix_acl_default xattr
+EXT4-GEOM-001	EXT4-INV-LAYOUT-001	keep-apart: different structure and field: Block size 1 KiB: s_first_data_block is 1 and vs s_blocks_per_group (without bigalloc) and s_c
+EXT4-INV-INODES-016	EXT4-SB-073	keep-apart: different structure and field: On a volume with the extents feature, a regul vs s_first_ino above 11 on a revision 1 volume
+EXT4-INV-DIR-007	EXT4-INV-XATTR-004	keep-apart: different structure and field: The byte after the name of the '.' and '..' e vs Each xattr entry (16-byte header plus the e_n
+EXT4-INV-CONVERT-006	EXT4-INV-VERITY-004	keep-apart: different structure and field: s_reserved_gdt_blocks is at most block size / vs The descriptor's hash_algorithm is a known al
+EXT4-INV-STATE-009	EXT4-ORPHAN-2501	keep-apart: orphan file size multiple of block size vs past default size tiers
+EXT4-INV-DIR-001	EXT4-NAME-004	keep-apart: different structure and field: An entry's rec_len is at least 12, a multiple vs Directory entry padding at the 4-byte boundar
+EXT4-CSUM-019	EXT4-INV-HTREE-011	keep-apart: dx_tail checksum vs xattr block checksum
+EXT4-INV-INODES-029	EXT4-INV-SUPERBLOCK-3500	keep-apart: different structure and field: i_file_acl_high is zero on a volume without t vs The reserved and unused superblock bytes are
+EXT4-FC-018	EXT4-INV-FASTCOMMIT-004	keep-apart: tag length validity rule vs zero-length PAD tag form
+EXT4-GEOM-001	EXT4-VERITY-046	keep-apart: different structure and field: Block size 1 KiB: s_first_data_block is 1 and vs Verity file whose Merkle tree has the largest
+EXT4-INV-DIR-010	EXT4-SPARSE-031	keep-apart: different structure and field: No entry after the first two is named '.' or vs Hole between two leaf blocks: the last extent
+EXT4-INV-CRYPT-006	EXT4-INV-SUPERBLOCK-3500	keep-apart: different structure and field: The reserved bytes of a v2 context are zero vs The reserved and unused superblock bytes are
+EXT4-INV-CONVERT-006	EXT4-INV-VERITY-4000	keep-apart: different structure and field: s_reserved_gdt_blocks is at most block size / vs A verity file whose Merkle tree block size di
+EXT4-CSUM-007	EXT4-INV-CSUM-005	keep-apart: checksum seed keying rule vs s_checksum_type value
+EXT4-ORPHAN-933	EXT4-XATTR-3301	keep-apart: different structure and field: No orphans: s_last_orphan is 0 and no orphan vs EA inode recorded in the orphan file after it
+EXT4-INLINE-011	EXT4-INV-INLINE-009	keep-apart: case is the valid i_block-region form; invariant is entries escaping their region
+EXT4-INV-CONVERT-006	EXT4-INV-QUOTA-009	keep-apart: different structure and field: s_reserved_gdt_blocks is at most block size / vs In the quota file info block, dqi_blocks time
+EXT4-FC-037	EXT4-NAME-2002	keep-apart: different structure and field: Directory entry TLV with a 1-byte name vs Encrypted directory entry whose ciphertext na
+EXT4-INV-JOURNAL-021	EXT4-JOURNAL-2200	keep-apart: encrypt flag on the journal inode (invariant) vs unusable journal inode with valid s_jnl_blocks backup (case) (orchestrator)
+EXT4-ALLOC-3400	EXT4-GEOM-3050	keep-apart: s_inodes_per_group at its minimum vs at its maximum (orchestrator)
+EXT4-INV-LAYOUT-005	EXT4-INV-SUPERBLOCK-008	keep-apart: block/cluster size limit vs inode size rule; shared pointers only (orchestrator)
+EXT4-INV-CSUM-013	EXT4-INV-HTREE-009	keep-apart: dx_tail reservation on metadata_csum volumes vs the limit value itself; one edit may break both (also_breaks) (orchestrator)
+EXT4-INV-ALLOC-021	EXT4-INV-LAYOUT-022	keep-apart: INODE_UNINIT on group 0 vs descriptor checksum (orchestrator)
+EXT4-INV-LAYOUT-010	EXT4-RESIZE-003	keep-apart: upper bound of s_reserved_gdt_blocks (invariant) vs no resize_inode with the count 0 (case) (orchestrator)
+EXT4-INV-JOURNAL-028	EXT4-SB-902	keep-apart: the writer-stored s_journal_dev (case) vs a stale value with no mount option (invariant) (orchestrator)
