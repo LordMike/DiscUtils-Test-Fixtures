@@ -978,7 +978,7 @@ journal	damage-interrupted	journal superblock s_first zero or outside the journa
 journal	damage-interrupted	replay overwrites the on-disk superblock from the log	case	ext4 driver	EXT4-JOURNAL-1024
 journal	damage-interrupted	revoke block tail checksum mismatch	invariant	linux:fs/jbd2/recovery.c scan_revoke_records	EXT4-INV-JOURNAL-033
 journal	damage-interrupted	super-only mke2fs: has_journal and s_journal_inum 8, inode 8 not created	case	mke2fs -S	EXT4-JOURNAL-1062
-journal	damage-interrupted	tag t_blocknr beyond the end of the filesystem	case	none: treated as corruption	EXT4-JOURNAL-6155
+journal	damage-interrupted	tag t_blocknr beyond the end of the filesystem	invariant	none: treated as corruption	EXT4-INV-JOURNAL-2003
 journal	damage-interrupted	typical: clean journal after use, nothing to replay	case	ext4 driver	EXT4-JOURNAL-041
 mmp	members	e2fsprogs:mmp_struct	n/a	struct anchors: the e2fsprogs spellings (lib/ext2fs, e2p headers) of the same on-disk structs	
 mmp	members	mmp_struct	n/a	struct anchors	

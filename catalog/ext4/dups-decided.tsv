@@ -234,7 +234,7 @@ EXT4-INV-SUPERBLOCK-009	EXT4-SB-077	keep-apart: invariant bounds on s_min/s_want
 EXT4-BG-003	EXT4-RESIZE-920	keep-apart: sparse_super2 backup groups alone vs with resize_inode (reserved GDT blocks and inode 7 entries)
 EXT4-GEOM-3050	EXT4-INV-LAYOUT-007	keep-apart: s_inodes_per_group at its maximum (edge case) vs the lower and upper bounds as a rule
 EXT4-INV-CONVERT-006	EXT4-INV-LAYOUT-010	duplicate: keep EXT4-INV-LAYOUT-010
-EXT4-INV-JOURNAL-2003	EXT4-JOURNAL-6155	placement: EXT4-JOURNAL-6155 vs EXT4-INV-JOURNAL-2003
+EXT4-INV-JOURNAL-2003	EXT4-JOURNAL-6155	merged into EXT4-INV-JOURNAL-2003 (rules.md v2, user 2026-12-08: invariant by transitivity; the case is retired into it)
 EXT4-INV-HTREE-019	EXT4-SB-3101	keep-apart: refusal of s_def_hash_version 6 and above vs the accepted 3 to 5 numbers (different values and reader outcome)
 EXT4-INV-SUPERBLOCK-009	EXT4-SB-074	keep-apart: invariant bounds vs mke2fs-written value 32 (valid form)
 EXT4-FC-087	EXT4-INV-JOURNAL-004	keep-apart: journal at exactly 1024 blocks (edge case) vs the at-least-1024 rule
