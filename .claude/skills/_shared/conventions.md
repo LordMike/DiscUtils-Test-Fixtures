@@ -374,6 +374,24 @@ does; `lint-catalog.py` checks the header and that every writer a build recipe n
 
 Retire a form only when no reader could meet it. "No writer produces it" is never a reason: decide by the table.
 
+How to read the table when the programs disagree (user, 2026-12-08, ext4 questions):
+
+- **The checker decides against the reader.** No writer produces the form, the reference reader accepts it, the checker refuses or
+  repairs it: an invariant. The reader's leniency is a fact in `notes`, not a behaviour to test.
+- **Failure further down the stack counts.** No writer produces the form and nothing in the format's own code checks it, but it can
+  only fail below the format (a write past the end of the device): an invariant, by transitivity. Do not fetch more sources to prove
+  the lower layer fails.
+- **Tolerated by both means tolerated.** The reference reader and the checker both accept the form (a reserved bit both ignore, a
+  field of another OS's layout, a size at the format's own limit): a case. The expected result is that the reader accepts it, as the
+  reference reader does.
+- **A limit of the host's API is not a refusal.** A system-call or library limit (a getxattr buffer cap) that stops a caller from
+  reading a value the reference reader accepts on disk is not the reader refusing the form.
+- **Reserved field groups follow the same split.** One record per field group, never per bit or value: a case where reader and
+  checker ignore non-zero bytes, an invariant where either refuses or repairs them.
+- **Spec-only formats.** The spec's words stand in for the programs: "must be ignored" on read is tolerated (a case); "must be" with
+  no read rule, and no writer that produces anything else, is an invariant.
+- Stay strict: these readings place a form that is already in the catalog. They are not a reason to enumerate new forms.
+
 ### Where cases come from: on-disk meaning
 
 Cases come from what a reader parses, not from what a tool can set. The case sources are the structures, fields, flags and enum
