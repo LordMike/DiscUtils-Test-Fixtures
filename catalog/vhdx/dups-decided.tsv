@@ -4718,3 +4718,8 @@ VHDX-HEADER-011	VHDX-LOG-123	keep-apart: reserved-group tolerance case vs a diff
 VHDX-LOG-123	VHDX-LOG-124	keep-apart: different reserved groups of different structures; shared pointers are common spec lines only (v1.00 Reserved definition, era line, entry checksum line) (r4 reserved decision)
 VHDX-BLOCK-020	VHDX-PARAM-020	keep-apart: one qemu-img fixed file shows both, but they are classes of different objects (BAT entry state vs File Parameters flag against the BAT); shared pointers are qemu create lines (round F)
 VHDX-BLOCK-010	VHDX-PARAM-020	keep-apart: dynamic ZERO entry state vs the LeaveBlockAllocated flag on an unallocated BAT; shared pointers are qemu create lines (round F)
+VHDX-LOG-028	VHDX-SBM-007	keep-apart: a log entry that updates a bitmap block vs a bitmap block shared by blocks in different states; shared pointers are ms-vhdx 2.4 and 2.5 sections (round F, after pointer trimming)
+VHDX-DIFF-019	VHDX-SBM-007	keep-apart: child block size differs from the parent vs a shared bitmap block; shared pointers are spec sections (round F)
+VHDX-DIFF-006	VHDX-LOG-028	keep-apart: PARTIALLY_PRESENT child block vs a log entry updating a bitmap block (round F)
+VHDX-BAT-006	VHDX-DIFF-019	keep-apart: differencing BAT of one partial chunk vs child block size differing from the parent (round F)
+VHDX-BAT-007	VHDX-DIFF-019	keep-apart: differencing BAT with padding vs child block size differing from the parent (round F)
