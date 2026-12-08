@@ -96,6 +96,7 @@ Status values: `open` (not applied), `decided` (user decision recorded, not yet 
 | SI-087 | corpus-discover and corpus-invariants ("Done means"), find-dups.py | Duplicates across areas are never decided | open |
 | SI-088 | tools/corpus/common/variation.py | variation.py reads unit folders as objects and checks work rows, not the catalog | open |
 | SI-089 | corpus-pipeline, driver.py, brief-template | Orchestrators hand-edit driver state, settle disputes in extra rounds, and cannot write report.md as subagents | open |
+| SI-090 | corpus-pipeline (Phase 2 idea) | No objective measure of Phase 1 completeness | deferred (idea, noted in corpus-pipeline) |
 
 ---
 
@@ -1865,3 +1866,19 @@ repo-level `tmp/`.
 
 **Proposal.** Add `driver.py reset` and `add-gate`; make `merge.py` all-or-nothing; the orchestrator returns the report text and
 the parent writes it; briefs forbid other units' folders.
+## SI-090: No objective measure of Phase 1 completeness
+
+**Skill:** corpus-pipeline (Phase 2, as an idea only)
+**Source:** user, 8 December 2026
+
+**Observed.** Completeness of the case set is judged by reviewers ("could a real image fall outside these classes?") and by two
+enumeration passes that disagreed widely. Nothing measures it.
+
+**Idea.** Where the reference reader or checker is open source (ext4: e2fsck, debugfs with gcov; the kernel driver with gcov or KCOV
+in a VM), run the built images through instrumented code and triage every uncovered branch in the on-disk parsing code: missing
+case, invariant (corruption path, no image), write or runtime only, dead code. Stop when every such branch is triaged, not covered.
+Coverage is a referee, not the generator: it cannot see value boundaries that run the same lines, expected results, forms the
+reference reader never meets, or closed-source formats.
+
+**Decision (user, 8 December 2026):** "Make it an undefined bit of phase 2. More of an idea we might need to act on. We'll always have
+to do what we can since the absolute best would be a spec like VHDX which was correct." Noted in corpus-pipeline as an idea, not a step.
