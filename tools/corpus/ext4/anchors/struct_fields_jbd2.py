@@ -6,9 +6,14 @@ copy of the same structs; e2fsck/jfs_user.h defines no on-disk items and is chec
 
 Run (needs the venv with libclang, https://pypi.org/project/libclang/):
     ~/.venvs/corpus/Scripts/python tools/corpus/ext4/anchors/struct_fields_jbd2.py \
-        [--src-root DIR] [--linux-tag v7.3] [--e2fsprogs-tag v1.47.4] \
-        --out catalog/ext4/anchors/struct-fields-jbd2.tsv
---src-root defaults to $CORPUS_SRC, else ~/.cache/corpus-src. A file is read from
+        [--src-root DIR] [--linux-tag v7.3] [--e2fsprogs-tag v1.47.4] [--at-tag TAG | NAME=TAG,NAME=TAG] \
+        --out struct-fields-jbd2.tsv
+--src-root defaults to $CORPUS_SRC, else ~/.cache/corpus-src. --at-tag reruns at another release (a bare TAG
+applies to each source that has it; NAME is linux or e2fsprogs); refs then carry @TAG. An input declared in
+REQUIRED_FROM and missing before its tag gives one "not present at <tag>" row; from its tag on, or when not
+declared, a missing input exits non-zero. Columns: item group value key ref how notes (key = item|group|value,
+unique; groups of e2fsprogs rows start with "e2fsprogs:"). Struct field value is OFFSET:SIZE in bytes; fields of the
+block tags whose presence depends on journal features say so in notes. A file is read from
 <src-root>/<name>/<tag>/<path>; if absent there, from `git show <tag>:<path>` in any git
 checkout under <src-root>/<name>/.
 
@@ -61,10 +66,26 @@ NO_ONDISK_PATH = ("e2fsprogs", "e2fsck/jfs_user.h")
 EXPECTED_STRUCTS = ["journal_header_t", "journal_block_tag3_t", "journal_block_tag_t",
                     "jbd2_journal_block_tail", "jbd2_journal_revoke_header_t",
                     "commit_header", "journal_superblock_t"]
-# Items that did not exist yet at the oldest supported releases: absent is skipped with a line on stderr.
-LATE_STRUCTS = {"journal_block_tag3_t", "jbd2_journal_block_tail"}
-LATE_MACROS = {"JBD2_CRC32C_CHKSUM", "JBD2_FEATURE_INCOMPAT_CSUM_V2", "JBD2_FEATURE_INCOMPAT_CSUM_V3",
-               "JBD2_FEATURE_INCOMPAT_FAST_COMMIT"}
+# Items that did not exist yet at the oldest supported releases, with the release from which each exists (checked with git
+# against the tags of both repositories): before it the item gets one "not present at <tag>" row; from it on, a failure.
+REQUIRED_FROM = {
+    ("linux", "journal_block_tag3_t"): "v3.17", ("linux", "jbd2_journal_block_tail"): "v3.5",
+    ("linux", "JBD2_CRC32C_CHKSUM"): "v3.5", ("linux", "JBD2_FEATURE_INCOMPAT_CSUM_V2"): "v3.5",
+    ("linux", "JBD2_FEATURE_INCOMPAT_CSUM_V3"): "v3.17", ("linux", "JBD2_FEATURE_INCOMPAT_FAST_COMMIT"): "v5.10",
+    ("e2fsprogs", "journal_block_tag3_t"): "v1.43", ("e2fsprogs", "jbd2_journal_block_tail"): "v1.43",
+    ("e2fsprogs", "JBD2_CRC32C_CHKSUM"): "v1.43", ("e2fsprogs", "JBD2_FEATURE_INCOMPAT_CSUM_V2"): "v1.43",
+    ("e2fsprogs", "JBD2_FEATURE_INCOMPAT_CSUM_V3"): "v1.43", ("e2fsprogs", "JBD2_FEATURE_INCOMPAT_FAST_COMMIT"): "v1.46.0",
+    ("linux", "Documentation/filesystems/ext4/journal.rst"): "v4.20",
+}
+# Feature-dependent block tag fields (include/linux/jbd2.h comment above journal_block_tag3_s; journal_tag_bytes in fs/jbd2/journal.c)
+TAG_NOTES = {
+    "journal_block_tag_t": "tag used without INCOMPAT_CSUM_V3; its length is journal_tag_bytes(): 12, +2 with CSUM_V2, -4 without INCOMPAT_64BIT",
+    "journal_block_tag3_t": "tag used with INCOMPAT_CSUM_V3; its length is always 16 (journal_tag_bytes())",
+}
+TAG_FIELD_NOTES = {
+    "journal_block_tag_t.t_blocknr_high": "present only with INCOMPAT_64BIT (the tag is 4 bytes shorter without it)",
+    "journal_block_tag3_t.t_blocknr_high": "meaningful only with INCOMPAT_64BIT",
+}
 # struct names of the e2fsprogs copy before v1.44 (without the jbd2_ prefix)
 STRUCT_ALIAS = {"jbd2_journal_revoke_header_t": "journal_revoke_header_t",
                 "jbd2_journal_block_tail": "journal_block_tail"}
@@ -143,6 +164,10 @@ class Missing(Exception):
     pass
 
 
+class Fail(Exception):
+    pass
+
+
 def read_source_opt(root, name, tag, path):
     """read_source, but None when the file does not exist at the tag."""
     try:
@@ -157,22 +182,18 @@ def read_source(root, name, tag, path, missing=False):
     if os.path.isfile(p):
         with open(p, encoding="utf-8", newline="") as f:
             return f.read().replace("\r\n", "\n")
-    base = os.path.join(root, name)
-    if not os.path.isdir(base):
-        die("source root has no directory for %s: %s" % (name, base))
-    tried = []
-    for d in sorted(os.listdir(base)):
-        dd = os.path.join(base, d)
-        if os.path.exists(os.path.join(dd, ".git")):
-            tried.append(dd)
-            r = subprocess.run(["git", "-C", dd, "show", "%s:%s" % (tag, path)],
-                               capture_output=True)
-            if r.returncode == 0:
-                return r.stdout.decode("utf-8").replace("\r\n", "\n")
+    g = find_checkout(root, name, tag)
+    if g is None:
+        die("%s:%s at %s: no tree, and no git checkout of %s under %s has the tag" % (name, path, tag, name, root))
+    r = subprocess.run(["git", "-C", g, "show", "%s:%s" % (tag, path)], capture_output=True)
+    if r.returncode == 0:
+        return r.stdout.decode("utf-8").replace(chr(13) + chr(10), chr(10))
+    err = r.stderr.decode("utf-8", "replace").strip()
+    if not ("does not exist in" in err or "exists on disk, but not in" in err):
+        die("git show %s:%s failed in %s: %s" % (tag, path, g, err))
     if missing:
         raise Missing(path)
-    die("%s:%s at %s not in the tree and not in any git checkout (%d tried)" %
-        (name, path, tag, len(tried)))
+    die("%s:%s is not at %s (tree and git checkout %s)" % (name, path, tag, g))
 
 
 def timed(fn, what):
@@ -372,12 +393,111 @@ def doc_check(src, structs, doc, sizes, problems):
     return matched
 
 
+# ---------------------------------------------------------------- tags, list file (same block in the six on-disk anchor extractors)
+PINNED = {"linux": "v7.3", "e2fsprogs": "v1.47.4"}
+LIST_HEADER = ["item", "group", "value", "key", "ref", "how", "notes"]
+
+
+def tag_key(tag):
+    """Sort key of a release tag (v2.6.28, v5.2, v1.47.4): its first four numbers."""
+    n = [int(x) for x in re.findall(r"\d+", tag)]
+    return tuple((n + [0, 0, 0, 0])[:4])
+
+
+def find_checkout(root, name, tag):
+    """A git checkout of source `name` that has `tag`: the directory of the tag first, then the others (a tag directory
+    may be an empty repository); None when no checkout has it."""
+    base = os.path.join(root, name)
+    cands = [os.path.join(base, tag)] + [os.path.join(base, d) for d in (sorted(os.listdir(base)) if os.path.isdir(base) else [])]
+    for g in cands:
+        if os.path.exists(os.path.join(g, ".git")) and subprocess.run(
+                ["git", "-C", g, "rev-parse", "-q", "--verify", tag + "^{commit}"], capture_output=True).returncode == 0:
+            return g
+    return None
+
+
+def tag_exists(root, name, tag):
+    return os.path.isdir(os.path.join(root, name, tag)) or find_checkout(root, name, tag) is not None
+
+
+def tags_from_args(a):
+    """Resolve --at-tag (TAG, or NAME=TAG[,NAME=TAG] with NAME linux or e2fsprogs) over --linux-tag/--e2fsprogs-tag.
+    A bare TAG applies to every source that has that tag; the other source keeps its own tag. Returns {name: tag}."""
+    tags = {"linux": a.linux_tag, "e2fsprogs": a.e2fsprogs_tag}
+    for part in (a.at_tag or "").split(","):
+        if not part.strip():
+            continue
+        name, _, tag = part.strip().rpartition("=")
+        names = [name] if name else [n for n in PINNED if tag_exists(a.src_root, n, tag)]
+        if not names or any(n not in PINNED for n in names) or not all(tag_exists(a.src_root, n, tag) for n in names):
+            raise Fail("--at-tag %s: no such source or tag under %s" % (part, a.src_root))
+        for n in names:
+            tags[n] = tag
+    return tags
+
+
+def absent_row(tag, source, path, group, required_from):
+    """The one row for an input that the extractor declares as required only from `required_from` and that is not at `tag`."""
+    item, value = "not present at " + tag, "%s:%s" % (source, path)
+    # the ref has no file to point at: it is the row's own key with spaces made "_", which the citation check accepts as an anchor key
+    return (item, group, value, re.sub(r"\s+", "_", "%s|%s|%s" % (item, group, value)), "absent",
+            "input declared as required from %s; not read at %s" % (required_from, tag))
+
+
+def must_be_absent_ok(tag, required_from, what):
+    """True when `what` may be absent at `tag` (before its declared tag); raises Fail when it was required there."""
+    if tag_key(tag) < tag_key(required_from):
+        return True
+    raise Fail("%s is required from %s and is missing at %s" % (what, required_from, tag))
+
+
+def write_list(path, rows, tags):
+    """Write the list: header item group value key ref how notes. `rows` are (item, group, value, ref, how, notes).
+    A ref into a source at a tag other than the pinned one gets @tag. Rows with one key from one source are merged (the first
+    ref stays, the others go to notes); one key from two sources is a failure (the extractor must give them different groups).
+    The file is read back and checked (header, 7 cells, key = item|group|value, keys unique). Returns the row count."""
+    def clean(s):
+        return re.sub(r"[\t\r\n]+", " ", str(s))
+    out, by_key = [], {}
+    for item, group, value, ref, how, notes in rows:
+        item, group, value, ref, how, notes = (clean(x) for x in (item, group, value, ref, how, notes))
+        m = re.match(r"^(linux|e2fsprogs):", ref)
+        if m and "@" not in ref and tags[m.group(1)] != PINNED[m.group(1)]:
+            ref += "@" + tags[m.group(1)]
+        key = "%s|%s|%s" % (item, group, value)
+        if key in by_key:
+            first = by_key[key]
+            if first[4].split(":")[0] != ref.split(":")[0]:
+                raise Fail("duplicate key %r from two sources (%s, %s)" % (key, first[4], ref))
+            first[6] = (first[6] + "; " if first[6] else "") + "also " + ref
+            continue
+        by_key[key] = [item, group, value, key, ref, how, notes]
+        out.append(by_key[key])
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\t".join(LIST_HEADER) + "\n")
+        for r in out:
+            f.write("\t".join(r) + "\n")
+    with open(path, encoding="utf-8", newline="") as f:
+        lines = f.read().split("\n")
+    seen = set()
+    if lines[0].split("\t") != LIST_HEADER or lines[-1] != "" or len(lines) - 2 != len(out):
+        raise Fail("%s: read-back differs from what was written" % path)
+    for n, line in enumerate(lines[1:-1], 2):
+        c = line.split("\t")
+        if len(c) != 7 or c[3] != "|".join(c[:3]) or c[3] in seen:
+            raise Fail("%s:%d: bad row or duplicate key after write: %r" % (path, n, line))
+        seen.add(c[3])
+    return len(out)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--src-root", default=os.environ.get("CORPUS_SRC") or
                     os.path.join(os.path.expanduser("~"), ".cache", "corpus-src"))
-    ap.add_argument("--linux-tag", default="v7.3")
-    ap.add_argument("--e2fsprogs-tag", default="v1.47.4")
+    ap.add_argument("--linux-tag", default=PINNED["linux"])
+    ap.add_argument("--e2fsprogs-tag", default=PINNED["e2fsprogs"])
+    ap.add_argument("--at-tag", help="TAG, or NAME=TAG[,NAME=TAG] (NAME linux or e2fsprogs): run at that release")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     if not os.path.isdir(a.src_root):
@@ -387,7 +507,12 @@ def main():
     except ImportError:
         die("libclang python package (clang.cindex) not importable; use the corpus venv")
 
-    rows, problems, log = [], [], []
+    try:
+        tags = tags_from_args(a)
+    except Fail as e:
+        die(str(e))
+    a.linux_tag, a.e2fsprogs_tag = tags["linux"], tags["e2fsprogs"]
+    rows, problems, log, absent = [], [], [], []
     parsed = {}
     for s in SOURCES:
         tag = getattr(a, s["tag_arg"])
@@ -401,16 +526,20 @@ def main():
         names = {st["name"] for st in structs}
         for need in EXPECTED_STRUCTS:
             if need not in names and STRUCT_ALIAS.get(need) not in names:
-                if need in LATE_STRUCTS:
-                    print("SKIP: struct %s is not in %s at %s (it did not exist yet)" % (need, s["path"], tag),
-                          file=sys.stderr)
+                if (s["name"], need) in REQUIRED_FROM:
+                    must_be_absent_ok(tag, REQUIRED_FROM[(s["name"], need)], "struct %s in %s" % (need, what))
+                    absent.append(absent_row(tag, s["name"], s["path"] + "#" + need, pre + need, REQUIRED_FROM[(s["name"], need)]))
                     continue
                 problems.append("%s: struct %s not found" % (what, need))
         for st in structs:
             for f in st["fields"]:
+                note = "type %s; struct %s sizeof %d" % (f["type"], st["tag"], st["size"])
+                if st["name"] in TAG_NOTES:
+                    note += "; " + TAG_NOTES[st["name"]]
+                    if st["name"] + "." + f["name"] in TAG_FIELD_NOTES:
+                        note += "; " + TAG_FIELD_NOTES[st["name"] + "." + f["name"]]
                 rows.append((st["name"] + "." + f["name"], pre + st["name"],
-                             "%d:%d" % (f["off"], f["size"]), ref(f["line"]), "parsed",
-                             "type %s; struct %s sizeof %d" % (f["type"], st["tag"], st["size"])))
+                             "%d:%d" % (f["off"], f["size"]), ref(f["line"]), "parsed", note))
         known, got = {}, {}
         for name, val, line in macros:
             grp = next((g for rx, g in MACRO_GROUPS if re.fullmatch(rx, name)), None)
@@ -431,9 +560,9 @@ def main():
             rows.append((name, pre + grp, v, ref(line), "parsed", note))
         for need in EXPECTED_MACROS:
             if need not in got and re.sub(r"^JBD2_", "JFS_", need) not in got:
-                if need in LATE_MACROS:
-                    print("SKIP: constant %s is not in %s at %s (it did not exist yet)" % (need, s["path"], tag),
-                          file=sys.stderr)
+                if (s["name"], need) in REQUIRED_FROM:
+                    must_be_absent_ok(tag, REQUIRED_FROM[(s["name"], need)], "constant %s in %s" % (need, what))
+                    absent.append(absent_row(tag, s["name"], s["path"] + "#" + need, pre + "constant", REQUIRED_FROM[(s["name"], need)]))
                     continue
                 problems.append("%s: constant %s not found" % (what, need))
         # self-check 1: plain count of #define lines
@@ -448,12 +577,14 @@ def main():
     doc_tag = a.linux_tag
     doc_text = read_source_opt(a.src_root, "linux", doc_tag, DOC_PATH)
     if doc_text is None:
-        print("SKIP: optional input linux:%s is not present at %s: the documentation check is not run "
+        must_be_absent_ok(doc_tag, REQUIRED_FROM[("linux", DOC_PATH)], "linux:" + DOC_PATH)
+        absent.append(absent_row(doc_tag, "linux", DOC_PATH, DOC_PATH, REQUIRED_FROM[("linux", DOC_PATH)]))
+        print("NOTE: linux:%s is not present at %s: the documentation check is not run "
               "(the plain define counts and the line check are the self-check)" % (DOC_PATH, doc_tag), file=sys.stderr)
         log.append("doc-check: skipped, no %s at %s" % (DOC_PATH, doc_tag))
     else:
         doc, sizes = parse_doc(doc_text)
-        in_sync = (a.linux_tag == ap.get_default("linux_tag") and a.e2fsprogs_tag == ap.get_default("e2fsprogs_tag"))
+        in_sync = (a.linux_tag == PINNED["linux"] and a.e2fsprogs_tag == PINNED["e2fsprogs"])
         for s in SOURCES:
             probs = []
             n = doc_check(s["name"], parsed[s["name"]][0], doc, sizes, probs)
@@ -490,12 +621,12 @@ def main():
             print("SELF-CHECK FAILED: " + p, file=sys.stderr)
         sys.exit(1)
     rows.sort(key=lambda r: (r[1], r[0], r[3]))
-    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    with open(a.out, "w", encoding="utf-8", newline="\n") as f:
-        f.write("item\tgroup\tvalue\tref\thow\tnotes\n")
-        for r in rows:
-            f.write("\t".join(r) + "\n")
-    print("self-check passed; %d rows written to %s" % (len(rows), a.out))
+    try:
+        n = write_list(a.out, rows + absent, tags)
+    except Fail as e:
+        die(str(e))
+    print("self-check passed; %d rows written to %s (%d parsed, %d not-present, %d merged as same-key duplicates)"
+          % (n, a.out, len(rows), len(absent), len(rows) + len(absent) - n))
 
 
 if __name__ == "__main__":

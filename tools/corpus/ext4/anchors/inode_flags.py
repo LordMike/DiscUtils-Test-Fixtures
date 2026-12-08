@@ -3,8 +3,12 @@
 
 Run (Git Bash on Windows; libclang from the corpus venv):
     ~/.venvs/corpus/Scripts/python -I tools/corpus/ext4/anchors/inode_flags.py \
-        [--src-root DIR] [--linux-tag v7.3] [--e2fsprogs-tag v1.47.4] \
-        --out catalog/ext4/anchors/inode-flags.tsv
+        [--src-root DIR] [--linux-tag v7.3] [--e2fsprogs-tag v1.47.4] [--at-tag TAG | NAME=TAG,NAME=TAG] \
+        --out inode-flags.tsv
+--at-tag reruns at another release (a bare TAG applies to each source that has it; NAME is linux or e2fsprogs); refs then
+carry @TAG. An input declared in REQUIRED_FROM and missing before its tag gives one "not present at <tag>" row (the old
+form of the same items is then read where the script knows it); from its tag on, or when not declared, a missing input fails.
+Output: item group value key ref how notes (key = item|group|value, unique); groups of e2fsprogs rows start with "e2fsprogs:".
 
 Needs: Python 3 with the `clang` package (libclang bindings). Nothing else.
 Sources: <src-root>/linux/<tag> and <src-root>/e2fsprogs/<tag> (default src-root: $CORPUS_SRC or
@@ -36,27 +40,36 @@ class Fail(Exception):
     pass
 
 
+class Missing(Fail):
+    """A file that is not in the tree at the tag."""
+
+
+# input -> release from which it exists (checked with git against the tags of both repositories)
+REQUIRED_FROM = {
+    ("linux", "include/uapi/linux/fs.h"): "v3.7",     # before: the FS_*_FL macros are in include/linux/fs.h
+    ("linux", "fs/ext4/ext4.h:EXT4_FT_*"): "v2.6.28",
+}
+
+
 # ---------------------------------------------------------------- source access
 def read_source(root, name, tag, rel):
     tree = os.path.join(root, name, tag)
-    if os.path.isdir(tree):
-        p = os.path.join(tree, rel)
-        if not os.path.isfile(p):
-            raise Fail("missing file %s:%s at %s" % (name, rel, tag))
+    p = os.path.join(tree, rel)
+    if os.path.isfile(p):
         with open(p, "rb") as f:
             return f.read().decode("utf-8", "replace")
-    base = os.path.join(root, name)
-    if os.path.isdir(base):
-        for d in sorted(os.listdir(base)):
-            g = os.path.join(base, d)
-            if os.path.exists(os.path.join(g, ".git")):
-                r = subprocess.run(["git", "-C", g, "show", "%s:%s" % (tag, rel)],
-                                   capture_output=True)
-                if r.returncode != 0:
-                    raise Fail("git show %s:%s failed in %s: %s" %
-                               (tag, rel, g, r.stderr.decode("utf-8", "replace").strip()))
-                return r.stdout.decode("utf-8", "replace")
-    raise Fail("no tree %s and no git checkout under %s" % (tree, base))
+    if os.path.isdir(tree) and not os.path.exists(os.path.join(tree, ".git")):
+        raise Missing("missing file %s:%s at %s" % (name, rel, tag))
+    # no tree, or a tree with nothing (or not this file) checked out: git at the tag
+    g = find_checkout(root, name, tag)
+    if g:
+        r = subprocess.run(["git", "-C", g, "show", "%s:%s" % (tag, rel)], capture_output=True)
+        if r.returncode != 0:
+            err = r.stderr.decode("utf-8", "replace").strip()
+            gone = "does not exist in" in err or "exists on disk, but not in" in err
+            raise (Missing if gone else Fail)("git show %s:%s failed in %s: %s" % (tag, rel, g, err))
+        return r.stdout.decode("utf-8", "replace")
+    raise Fail("no tree %s, and no git checkout of %s under %s has tag %s" % (tree, name, root, tag))
 
 
 # ---------------------------------------------------------------- libclang worker
@@ -224,6 +237,7 @@ def is_flag_expr(body, flag_names):
 
 def extract(root, ltag, etag, deadline):
     rows = Rows()
+    absent = []
     selfcheck = []
 
     def check(label, parsed, text):
@@ -258,7 +272,8 @@ def extract(root, ltag, etag, deadline):
                  "expression: " + expr)
     fts = [n for n, ln, t in macros if re.fullmatch(r"EXT4_FT_\w+", n)]
     if not fts:
-        print("SKIP: no EXT4_FT_* macros in %s at %s: file-type rows not written" % (rel, ltag), file=sys.stderr)
+        must_be_absent_ok(ltag, REQUIRED_FROM[("linux", rel + ":EXT4_FT_*")], "linux:%s EXT4_FT_* macros" % rel)
+        absent.append(absent_row(ltag, "linux", rel + ":EXT4_FT_*", "file-type", REQUIRED_FROM[("linux", rel + ":EXT4_FT_*")]))
     for n in fts:
         ln, toks = mm[n]
         rows.add(n, "file-type", hexs(env[n]) if env[n] > 9 else str(env[n]),
@@ -307,9 +322,11 @@ def extract(root, ltag, etag, deadline):
     rel = "include/uapi/linux/fs.h"
     try:
         txt = read_source(root, "linux", ltag, rel)
-    except Fail:
-        print("SKIP: optional input %s is not present at %s; the FS_*_FL macros are read in include/linux/fs.h"
-              % (rel, ltag), file=sys.stderr)
+    except Missing:
+        must_be_absent_ok(ltag, REQUIRED_FROM[("linux", rel)], "linux:" + rel)
+        absent.append(absent_row(ltag, "linux", rel, "uapi", REQUIRED_FROM[("linux", rel)]))
+        print("NOTE: %s is not present at %s (required from %s); the FS_*_FL macros are read in include/linux/fs.h"
+              % (rel, ltag, REQUIRED_FROM[("linux", rel)]), file=sys.stderr)
         rel = "include/linux/fs.h"
         txt = read_source(root, "linux", ltag, rel)
     macros, enums = parse_file(txt, "fs.h", deadline)
@@ -404,20 +421,120 @@ def extract(root, ltag, etag, deadline):
     second = len(re.findall(r'\{\s*\w+\s*,\s*"[^"]*"\s*,\s*"[^"]*"\s*\}', "\n".join(lines[start:end])))
     check("e2fsprogs pf.c flags_array rows", n_tab, second)
 
-    return rows.rows, selfcheck
+    return rows.rows + absent, selfcheck
+
+
+# ---------------------------------------------------------------- tags, list file (same block in the six on-disk anchor extractors)
+PINNED = {"linux": "v7.3", "e2fsprogs": "v1.47.4"}
+LIST_HEADER = ["item", "group", "value", "key", "ref", "how", "notes"]
+
+
+def tag_key(tag):
+    """Sort key of a release tag (v2.6.28, v5.2, v1.47.4): its first four numbers."""
+    n = [int(x) for x in re.findall(r"\d+", tag)]
+    return tuple((n + [0, 0, 0, 0])[:4])
+
+
+def find_checkout(root, name, tag):
+    """A git checkout of source `name` that has `tag`: the directory of the tag first, then the others (a tag directory
+    may be an empty repository); None when no checkout has it."""
+    base = os.path.join(root, name)
+    cands = [os.path.join(base, tag)] + [os.path.join(base, d) for d in (sorted(os.listdir(base)) if os.path.isdir(base) else [])]
+    for g in cands:
+        if os.path.exists(os.path.join(g, ".git")) and subprocess.run(
+                ["git", "-C", g, "rev-parse", "-q", "--verify", tag + "^{commit}"], capture_output=True).returncode == 0:
+            return g
+    return None
+
+
+def tag_exists(root, name, tag):
+    return os.path.isdir(os.path.join(root, name, tag)) or find_checkout(root, name, tag) is not None
+
+
+def tags_from_args(a):
+    """Resolve --at-tag (TAG, or NAME=TAG[,NAME=TAG] with NAME linux or e2fsprogs) over --linux-tag/--e2fsprogs-tag.
+    A bare TAG applies to every source that has that tag; the other source keeps its own tag. Returns {name: tag}."""
+    tags = {"linux": a.linux_tag, "e2fsprogs": a.e2fsprogs_tag}
+    for part in (a.at_tag or "").split(","):
+        if not part.strip():
+            continue
+        name, _, tag = part.strip().rpartition("=")
+        names = [name] if name else [n for n in PINNED if tag_exists(a.src_root, n, tag)]
+        if not names or any(n not in PINNED for n in names) or not all(tag_exists(a.src_root, n, tag) for n in names):
+            raise Fail("--at-tag %s: no such source or tag under %s" % (part, a.src_root))
+        for n in names:
+            tags[n] = tag
+    return tags
+
+
+def absent_row(tag, source, path, group, required_from):
+    """The one row for an input that the extractor declares as required only from `required_from` and that is not at `tag`."""
+    item, value = "not present at " + tag, "%s:%s" % (source, path)
+    # the ref has no file to point at: it is the row's own key with spaces made "_", which the citation check accepts as an anchor key
+    return (item, group, value, re.sub(r"\s+", "_", "%s|%s|%s" % (item, group, value)), "absent",
+            "input declared as required from %s; not read at %s" % (required_from, tag))
+
+
+def must_be_absent_ok(tag, required_from, what):
+    """True when `what` may be absent at `tag` (before its declared tag); raises Fail when it was required there."""
+    if tag_key(tag) < tag_key(required_from):
+        return True
+    raise Fail("%s is required from %s and is missing at %s" % (what, required_from, tag))
+
+
+def write_list(path, rows, tags):
+    """Write the list: header item group value key ref how notes. `rows` are (item, group, value, ref, how, notes).
+    A ref into a source at a tag other than the pinned one gets @tag. Rows with one key from one source are merged (the first
+    ref stays, the others go to notes); one key from two sources is a failure (the extractor must give them different groups).
+    The file is read back and checked (header, 7 cells, key = item|group|value, keys unique). Returns the row count."""
+    def clean(s):
+        return re.sub(r"[\t\r\n]+", " ", str(s))
+    out, by_key = [], {}
+    for item, group, value, ref, how, notes in rows:
+        item, group, value, ref, how, notes = (clean(x) for x in (item, group, value, ref, how, notes))
+        m = re.match(r"^(linux|e2fsprogs):", ref)
+        if m and "@" not in ref and tags[m.group(1)] != PINNED[m.group(1)]:
+            ref += "@" + tags[m.group(1)]
+        key = "%s|%s|%s" % (item, group, value)
+        if key in by_key:
+            first = by_key[key]
+            if first[4].split(":")[0] != ref.split(":")[0]:
+                raise Fail("duplicate key %r from two sources (%s, %s)" % (key, first[4], ref))
+            first[6] = (first[6] + "; " if first[6] else "") + "also " + ref
+            continue
+        by_key[key] = [item, group, value, key, ref, how, notes]
+        out.append(by_key[key])
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\t".join(LIST_HEADER) + "\n")
+        for r in out:
+            f.write("\t".join(r) + "\n")
+    with open(path, encoding="utf-8", newline="") as f:
+        lines = f.read().split("\n")
+    seen = set()
+    if lines[0].split("\t") != LIST_HEADER or lines[-1] != "" or len(lines) - 2 != len(out):
+        raise Fail("%s: read-back differs from what was written" % path)
+    for n, line in enumerate(lines[1:-1], 2):
+        c = line.split("\t")
+        if len(c) != 7 or c[3] != "|".join(c[:3]) or c[3] in seen:
+            raise Fail("%s:%d: bad row or duplicate key after write: %r" % (path, n, line))
+        seen.add(c[3])
+    return len(out)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--src-root", default=os.environ.get("CORPUS_SRC") or
                     os.path.join(os.path.expanduser("~"), ".cache", "corpus-src"))
-    ap.add_argument("--linux-tag", default="v7.3")
-    ap.add_argument("--e2fsprogs-tag", default="v1.47.4")
+    ap.add_argument("--linux-tag", default=PINNED["linux"])
+    ap.add_argument("--e2fsprogs-tag", default=PINNED["e2fsprogs"])
+    ap.add_argument("--at-tag", help="TAG, or NAME=TAG[,NAME=TAG] (NAME linux or e2fsprogs): run at that release")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     deadline = time.time() + TOTAL_LIMIT
     try:
-        rows, sc = extract(a.src_root, a.linux_tag, a.e2fsprogs_tag, deadline)
+        tags = tags_from_args(a)
+        rows, sc = extract(a.src_root, tags["linux"], tags["e2fsprogs"], deadline)
     except Fail as e:
         print("inode_flags: FAIL: %s" % e, file=sys.stderr)
         return 2
@@ -429,13 +546,15 @@ def main():
     if bad:
         print("inode_flags: FAIL: self-check mismatch", file=sys.stderr)
         return 3
+    # e2fsprogs rows live in their own groups, so that a flag both sources define is two rows with two keys
+    rows = [(r[0], "e2fsprogs:" + r[1] if r[3].startswith("e2fsprogs:") else r[1]) + tuple(r[2:]) for r in rows]
     rows.sort(key=lambda r: (r[1], r[0], r[3]))
-    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    with open(a.out, "w", encoding="utf-8", newline="\n") as f:
-        f.write("item\tgroup\tvalue\tref\thow\tnotes\n")
-        for r in rows:
-            f.write("\t".join(r) + "\n")
-    print("inode_flags: wrote %d rows to %s" % (len(rows), a.out), file=sys.stderr)
+    try:
+        n = write_list(a.out, rows, tags)
+    except Fail as e:
+        print("inode_flags: FAIL: %s" % e, file=sys.stderr)
+        return 2
+    print("inode_flags: wrote %d rows to %s (%d merged as same-key duplicates)" % (n, a.out, len(rows) - n), file=sys.stderr)
     return 0
 
 

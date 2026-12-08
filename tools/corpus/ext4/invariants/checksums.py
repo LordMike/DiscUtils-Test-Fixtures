@@ -19,7 +19,7 @@ Method (corpus-discover section 2, narrow first, parse second):
   5. self-check: an independent text pass (column-0 brace function scanner, comments removed) must find the same
      csum-named definitions and the same primitive-calling functions per file as the parse.
 
-Output TSV columns: item, group, value, ref, how, notes.  Exit status is non-zero on any missing file, parse
+Output TSV columns: item, group, value, key (item|group|value, unique), ref, how, notes; --at-tag NAME=TAG pins a source tag.  Exit status is non-zero on any missing file, parse
 failure, timeout, unmapped or missing function, or self-check mismatch.  Nothing is printed in place of an error.
 """
 import argparse
@@ -341,16 +341,51 @@ def csum_named_callees(body):
     return {m.group(1) for m in re.finditer(r"\b(\w*(?:csum|chksum|checksum)\w*)\s*\(", body, re.I)}
 
 
+HEADER = "item\tgroup\tvalue\tkey\tref\thow\tnotes\n"
+
+
+def keyed_rows(rows, fail):
+    """(item, group, value, ref, how, notes) rows -> rows with the key column `item|group|value` after value.
+    Calls fail() on a tab/newline in item, group or value, and on a key that is not unique within the list."""
+    out, seen, dups = [], set(), []
+    for r in rows:
+        r = tuple(r)
+        if any(c in x for x in r[:3] for c in "\t\n\r"):
+            fail("tab or newline in item/group/value: %r" % (r[:3],))
+        key = "%s|%s|%s" % r[:3]
+        if key in seen:
+            dups.append(key)
+        seen.add(key)
+        out.append(r[:3] + (key,) + r[3:])
+    if dups:
+        fail("%d duplicate key(s), first: %s" % (len(dups), "; ".join(dups[:5])))
+    return out
+
+
+def apply_at_tag(a, fail):
+    for spec in a.at_tag:
+        name, _, tag = spec.partition("=")
+        if name == "linux" and tag:
+            a.linux_tag = tag
+        elif name == "e2fsprogs" and tag:
+            a.e2fsprogs_tag = tag
+        else:
+            fail("--at-tag wants linux=TAG or e2fsprogs=TAG, got %r" % spec)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src-root", default=os.environ.get("CORPUS_SRC") or os.path.expanduser("~/.cache/corpus-src"))
     ap.add_argument("--linux-tag", default="v7.3")
     ap.add_argument("--e2fsprogs-tag", default="v1.47.4")
     ap.add_argument("--out")
+    ap.add_argument("--at-tag", action="append", default=[], metavar="NAME=TAG",
+                    help="pin a source tag: linux=TAG or e2fsprogs=TAG (repeatable; overrides --linux-tag/--e2fsprogs-tag)")
     ap.add_argument("--worker")
     ap.add_argument("--file-timeout", type=int, default=60)
     ap.add_argument("--total-timeout", type=int, default=600)
     a = ap.parse_args()
+    apply_at_tag(a, lambda m: (_ for _ in ()).throw(Fail(m)))
     if a.worker:
         return worker(a.worker)
     if not a.out:
@@ -493,8 +528,9 @@ def main():
             raise Fail("expected function %s:%s not found in the sources" % key)
 
     rows = sorted(set(rows), key=lambda r: (r[1], r[0], r[2], r[3], r[5]))
+    rows = keyed_rows(rows, lambda m: (_ for _ in ()).throw(Fail(m)))
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
-        f.write("item\tgroup\tvalue\tref\thow\tnotes\n")
+        f.write(HEADER)
         for r in rows:
             f.write("\t".join(r) + "\n")
 

@@ -14,7 +14,7 @@ text rule (kernel style: function body opens with `{` in column 0 and closes wit
 the name is the identifier before the first `(` of the signature lines above), so every row is
 `text-only`.  --src-root defaults to $CORPUS_SRC, then ~/.cache/corpus-src.
 
-Output TSV columns: item  group  value  ref  how  notes   (sorted by group, then item).
+Output TSV columns: item  group  value  key  ref  how  notes (key = item|group|value, unique; --at-tag linux=TAG|e2fsprogs=TAG pins tags)  (sorted by group, then item).
   item  = <file>:<function>#<n> (n-th site in that function, all groups counted), validators
           <file>:<function>, error codes the symbol as in the source.
   group = the call or code matched; `validator`; `err-code`.
@@ -541,6 +541,38 @@ def e2fsprogs_err_codes(src):
 
 
 # ----------------------------------------------------------------------------- main
+HEADER = "item\tgroup\tvalue\tkey\tref\thow\tnotes\n"
+
+
+def keyed_rows(rows, fail):
+    """(item, group, value, ref, how, notes) rows -> rows with the key column `item|group|value` after value.
+    Calls fail() on a tab/newline in item, group or value, and on a key that is not unique within the list."""
+    out, seen, dups = [], set(), []
+    for r in rows:
+        r = tuple(r)
+        if any(c in x for x in r[:3] for c in "\t\n\r"):
+            fail("tab or newline in item/group/value: %r" % (r[:3],))
+        key = "%s|%s|%s" % r[:3]
+        if key in seen:
+            dups.append(key)
+        seen.add(key)
+        out.append(r[:3] + (key,) + r[3:])
+    if dups:
+        fail("%d duplicate key(s), first: %s" % (len(dups), "; ".join(dups[:5])))
+    return out
+
+
+def apply_at_tag(a, fail):
+    for spec in a.at_tag:
+        name, _, tag = spec.partition("=")
+        if name == "linux" and tag:
+            a.linux_tag = tag
+        elif name == "e2fsprogs" and tag:
+            a.e2fsprogs_tag = tag
+        else:
+            fail("--at-tag wants linux=TAG or e2fsprogs=TAG, got %r" % spec)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--src-root", default=os.environ.get("CORPUS_SRC")
@@ -548,8 +580,11 @@ def main():
     ap.add_argument("--linux-tag", default=SOURCES["linux"])
     ap.add_argument("--e2fsprogs-tag", default=SOURCES["e2fsprogs"])
     ap.add_argument("--out", required=True)
+    ap.add_argument("--at-tag", action="append", default=[], metavar="NAME=TAG",
+                    help="pin a source tag: linux=TAG or e2fsprogs=TAG (repeatable; overrides --linux-tag/--e2fsprogs-tag)")
     ap.add_argument("--stats", help="optional file for counts/self-check detail (text)")
     args = ap.parse_args()
+    apply_at_tag(args, lambda m: (_ for _ in ()).throw(Fail(m)))
     timer = Timer()
     stats = []
 
@@ -641,12 +676,14 @@ def main():
         raise Fail("self-check failed: %d mismatches" % len(mism))
 
     out.sort(key=lambda t: (t[1], t[0]))
+    out = [tuple(x.replace("\t", " ").replace("\n", " ") for x in it) for it in out]
+    out = keyed_rows(out, lambda m: (_ for _ in ()).throw(Fail(m)))
     d = os.path.dirname(os.path.abspath(args.out))
     os.makedirs(d, exist_ok=True)
     with open(args.out, "w", encoding="utf-8", newline="\n") as f:
-        f.write("item\tgroup\tvalue\tref\thow\tnotes\n")
+        f.write(HEADER)
         for it in out:
-            f.write("\t".join(x.replace("\t", " ").replace("\n", " ") for x in it) + "\n")
+            f.write("\t".join(it) + "\n")
 
     # --- stats
     by_group = {}

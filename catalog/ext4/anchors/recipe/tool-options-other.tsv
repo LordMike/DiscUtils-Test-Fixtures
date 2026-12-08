@@ -1,0 +1,434 @@
+item	group	value	key	ref	how	notes
+debugfs	command	block_dump	debugfs|command|block_dump	e2fsprogs:debugfs/debug_cmds.ct:196	text-only	handler=do_block_dump; table=debug_cmds.ct; description=Dump contents of a block; aliases: bdump, bd; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/zap.c:174
+debugfs	command	blocks	debugfs|command|blocks	e2fsprogs:debugfs/debug_cmds.ct:52	text-only	handler=do_blocks; table=debug_cmds.ct; description=Dump blocks used by an inode; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:1092
+debugfs	command	bmap	debugfs|command|bmap	e2fsprogs:debugfs/debug_cmds.ct:160	text-only	handler=do_bmap; table=debug_cmds.ct; description=Calculate the logical->physical block mapping for an inode; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:2063
+debugfs	command	cat	debugfs|command|cat	e2fsprogs:debugfs/debug_cmds.ct:130	text-only	handler=do_cat; table=debug_cmds.ct; description=Dump an inode out to stdout; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/dump.c:373
+debugfs	command	change_root_directory	debugfs|command|change_root_directory	e2fsprogs:debugfs/debug_cmds.ct:37	text-only	handler=do_chroot; table=debug_cmds.ct; description=Change root directory; aliases: chroot; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:1110
+debugfs	command	change_working_directory	debugfs|command|change_working_directory	e2fsprogs:debugfs/debug_cmds.ct:40	text-only	handler=do_change_working_dir; table=debug_cmds.ct; description=Change working directory; aliases: cd; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:1428
+debugfs	command	close_filesys	debugfs|command|close_filesys	e2fsprogs:debugfs/debug_cmds.ct:13	text-only	handler=do_close_filesys; table=debug_cmds.ct; description=Close the filesystem; aliases: close; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:346
+debugfs	command	clri	debugfs|command|clri	e2fsprogs:debugfs/debug_cmds.ct:79	text-only	handler=do_clri; table=debug_cmds.ct; description=Clear an inode's contents; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:1128
+debugfs	command	copy_inode	debugfs|command|copy_inode	e2fsprogs:debugfs/debug_cmds.ct:76	text-only	handler=do_copy_inode; table=debug_cmds.ct; description=Copy the inode structure; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:1635
+debugfs	command	current_node	debugfs|command|current_node	e2fsprogs:debugfs/extent_cmds.ct:7	text-only	handler=do_current_node; table=extent_cmds.ct; description=Current extent node; aliases: current; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/extent_inode.c:164
+debugfs	command	delete_node	debugfs|command|delete_node	e2fsprogs:debugfs/extent_cmds.ct:46	text-only	handler=do_delete_node; table=extent_cmds.ct; description=Delete node; aliases: delete; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/extent_inode.c:242
+debugfs	command	dirsearch	debugfs|command|dirsearch	e2fsprogs:debugfs/debug_cmds.ct:157	text-only	handler=do_dirsearch; table=debug_cmds.ct; description=Search a directory for a particular filename; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/htree.c:428
+debugfs	command	dirty_filesys	debugfs|command|dirty_filesys	e2fsprogs:debugfs/debug_cmds.ct:22	text-only	handler=do_dirty_filesys; table=debug_cmds.ct; description=Mark the filesystem as dirty; aliases: dirty; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:533
+debugfs	command	down_node	debugfs|command|down_node	e2fsprogs:debugfs/extent_cmds.ct:43	text-only	handler=do_down; table=extent_cmds.ct; description=Down node; aliases: down, d; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/extent_inode.c:236
+debugfs	command	dump_extents	debugfs|command|dump_extents	e2fsprogs:debugfs/debug_cmds.ct:49	text-only	handler=do_dump_extents; table=debug_cmds.ct; description=Dump extents information; aliases: extents, ex; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:1019
+debugfs	command	dump_inode	debugfs|command|dump_inode	e2fsprogs:debugfs/debug_cmds.ct:127	text-only	handler=do_dump; table=debug_cmds.ct; description=Dump an inode out to a file; aliases: dump; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/dump.c:149
+debugfs	command	dump_mmp	debugfs|command|dump_mmp	e2fsprogs:debugfs/debug_cmds.ct:184	text-only	handler=do_dump_mmp; table=debug_cmds.ct; description=Dump MMP information; 2 definitions (arms of an #if), first one used; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:2412
+debugfs	command	dump_unused	debugfs|command|dump_unused	e2fsprogs:debugfs/debug_cmds.ct:175	text-only	handler=do_dump_unused; table=debug_cmds.ct; description=Dump unused blocks; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/unused.c:28
+debugfs	command	dx_hash	debugfs|command|dx_hash	e2fsprogs:debugfs/debug_cmds.ct:154	text-only	handler=do_dx_hash; table=debug_cmds.ct; description=Calculate the directory hash of a filename; aliases: hash; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/htree.c:332
+debugfs	command	ea_get	debugfs|command|ea_get	e2fsprogs:debugfs/debug_cmds.ct:202	text-only	handler=do_get_xattr; table=debug_cmds.ct; description=Get an extended attribute of an inode; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/xattrs.c:141
+debugfs	command	ea_list	debugfs|command|ea_list	e2fsprogs:debugfs/debug_cmds.ct:199	text-only	handler=do_list_xattr; table=debug_cmds.ct; description=List extended attributes of an inode; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/xattrs.c:120
+debugfs	command	ea_rm	debugfs|command|ea_rm	e2fsprogs:debugfs/debug_cmds.ct:208	text-only	handler=do_rm_xattr; table=debug_cmds.ct; description=Remove an extended attribute of an inode; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/xattrs.c:323
+debugfs	command	ea_set	debugfs|command|ea_set	e2fsprogs:debugfs/debug_cmds.ct:205	text-only	handler=do_set_xattr; table=debug_cmds.ct; description=Set an extended attribute of an inode; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/xattrs.c:239
+debugfs	command	expand_dir	debugfs|command|expand_dir	e2fsprogs:debugfs/debug_cmds.ct:112	text-only	handler=do_expand_dir; table=debug_cmds.ct; description=Expand directory; aliases: expand; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:2026
+debugfs	command	extent_close	debugfs|command|extent_close	e2fsprogs:debugfs/extent_cmds.ct:73	text-only	handler=do_extent_close; table=extent_cmds.ct; description=Close extent handle; aliases: ec; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/extent_inode.c:118
+debugfs	command	extent_open	debugfs|command|extent_open	e2fsprogs:debugfs/debug_cmds.ct:190	text-only	handler=do_extent_open; table=debug_cmds.ct; description=Open inode for extent manipulation; aliases: eo; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/extent_inode.c:68
+debugfs	command	fallocate	debugfs|command|fallocate	e2fsprogs:debugfs/debug_cmds.ct:163	text-only	handler=do_fallocate; table=debug_cmds.ct; description=Allocate uninitialized blocks to an inode; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:2358
+debugfs	command	feature	debugfs|command|feature	e2fsprogs:debugfs/debug_cmds.ct:19	text-only	handler=do_features; table=debug_cmds.ct; description=Set/print superblock features; aliases: features; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:2041; field-edit command, not a writer
+debugfs	command	filefrag	debugfs|command|filefrag	e2fsprogs:debugfs/debug_cmds.ct:55	text-only	handler=do_filefrag; table=debug_cmds.ct; description=Report fragmentation information for an inode; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/filefrag.c:255
+debugfs	command	find_free_block	debugfs|command|find_free_block	e2fsprogs:debugfs/debug_cmds.ct:103	text-only	handler=do_find_free_block; table=debug_cmds.ct; description=Find free block(s); aliases: ffb; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:1664
+debugfs	command	find_free_inode	debugfs|command|find_free_inode	e2fsprogs:debugfs/debug_cmds.ct:106	text-only	handler=do_find_free_inode; table=debug_cmds.ct; description=Find free inode(s); aliases: ffi; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:1718
+debugfs	command	first_sibling	debugfs|command|first_sibling	e2fsprogs:debugfs/extent_cmds.ct:16	text-only	handler=do_first_sib; table=extent_cmds.ct; description=Goto first sibling; aliases: first_sib; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/extent_inode.c:182
+debugfs	command	fix_parents	debugfs|command|fix_parents	e2fsprogs:debugfs/extent_cmds.ct:55	text-only	handler=do_fix_parents; table=extent_cmds.ct; description=Fix parents; aliases: fixp; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/extent_inode.c:487
+debugfs	command	freeb	debugfs|command|freeb	e2fsprogs:debugfs/debug_cmds.ct:91	text-only	handler=do_freeb; table=debug_cmds.ct; description=Clear a block's in-use flag; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:1222
+debugfs	command	freefrag	debugfs|command|freefrag	e2fsprogs:debugfs/debug_cmds.ct:16	text-only	handler=do_freefrag; table=debug_cmds.ct; description=Report free space fragmentation; aliases: e2freefrag; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at misc/e2freefrag.c:368
+debugfs	command	freei	debugfs|command|freei	e2fsprogs:debugfs/debug_cmds.ct:82	text-only	handler=do_freei; table=debug_cmds.ct; description=Clear an inode's in-use flag; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:1144
+debugfs	command	get_quota	debugfs|command|get_quota	e2fsprogs:debugfs/debug_cmds.ct:214	text-only	handler=do_get_quota; table=debug_cmds.ct; description=Get quota; aliases: gq; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/quota.c:135
+debugfs	command	goto_block	debugfs|command|goto_block	e2fsprogs:debugfs/extent_cmds.ct:67	text-only	handler=do_goto_block; table=extent_cmds.ct; description=Goto extent containing specified block; aliases: goto; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/extent_inode.c:538
+debugfs	command	htree_dump	debugfs|command|htree_dump	e2fsprogs:debugfs/debug_cmds.ct:151	text-only	handler=do_htree_dump; table=debug_cmds.ct; description=Dump a hash-indexed directory; aliases: htree; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/htree.c:248
+debugfs	command	icheck	debugfs|command|icheck	e2fsprogs:debugfs/debug_cmds.ct:34	text-only	handler=do_icheck; table=debug_cmds.ct; description=Do block->inode translation; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/icheck.c:56
+debugfs	command	imap	debugfs|command|imap	e2fsprogs:debugfs/debug_cmds.ct:172	text-only	handler=do_imap; table=debug_cmds.ct; description=Calculate the location of an inode; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:2128
+debugfs	command	info	debugfs|command|info	e2fsprogs:debugfs/extent_cmds.ct:70	text-only	handler=do_info; table=extent_cmds.ct; description=Print extent info; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/extent_inode.c:503
+debugfs	command	init_filesys	debugfs|command|init_filesys	e2fsprogs:debugfs/debug_cmds.ct:25	text-only	handler=do_init_filesys; table=debug_cmds.ct; description=Initialize a filesystem (DESTROYS DATA); handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:375
+debugfs	command	inode_dump	debugfs|command|inode_dump	e2fsprogs:debugfs/debug_cmds.ct:217	text-only	handler=do_idump; table=debug_cmds.ct; description=Dump the inode structure in hex; aliases: idump, id; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:2160
+debugfs	command	insert_node	debugfs|command|insert_node	e2fsprogs:debugfs/extent_cmds.ct:49	text-only	handler=do_insert_node; table=extent_cmds.ct; description=Insert node; aliases: insert; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/extent_inode.c:327
+debugfs	command	journal_close	debugfs|command|journal_close	e2fsprogs:debugfs/debug_cmds.ct:223	text-only	handler=do_journal_close; table=debug_cmds.ct; description=Close the journal; aliases: jc; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/do_journal.c:935
+debugfs	command	journal_open	debugfs|command|journal_open	e2fsprogs:debugfs/debug_cmds.ct:220	text-only	handler=do_journal_open; table=debug_cmds.ct; description=Open the journal; aliases: jo; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/do_journal.c:865
+debugfs	command	journal_run	debugfs|command|journal_run	e2fsprogs:debugfs/debug_cmds.ct:229	text-only	handler=do_journal_run; table=debug_cmds.ct; description=Recover the journal; aliases: jr; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/do_journal.c:948
+debugfs	command	journal_write	debugfs|command|journal_write	e2fsprogs:debugfs/debug_cmds.ct:226	text-only	handler=do_journal_write; table=debug_cmds.ct; description=Write a transaction to the journal; aliases: jw; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/do_journal.c:537
+debugfs	command	kill_file	debugfs|command|kill_file	e2fsprogs:debugfs/debug_cmds.ct:73	text-only	handler=do_kill_file; table=debug_cmds.ct; description=Deallocate an inode and its blocks; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:1882
+debugfs	command	last_leaf	debugfs|command|last_leaf	e2fsprogs:debugfs/extent_cmds.ct:13	text-only	handler=do_last_leaf; table=extent_cmds.ct; description=Goto last leaf; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/extent_inode.c:176
+debugfs	command	last_sibling	debugfs|command|last_sibling	e2fsprogs:debugfs/extent_cmds.ct:19	text-only	handler=do_last_sib; table=extent_cmds.ct; description=Goto last sibling; aliases: last_sib; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/extent_inode.c:188
+debugfs	command	lcd	debugfs|command|lcd	e2fsprogs:debugfs/debug_cmds.ct:133	text-only	handler=do_lcd; table=debug_cmds.ct; description=Change the current directory on your native filesystem; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:308
+debugfs	command	link	debugfs|command|link	e2fsprogs:debugfs/debug_cmds.ct:58	text-only	handler=do_link; table=debug_cmds.ct; description=Create directory link; aliases: ln; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:1538
+debugfs	command	list_deleted_inodes	debugfs|command|list_deleted_inodes	e2fsprogs:debugfs/debug_cmds.ct:118	text-only	handler=do_lsdel; table=debug_cmds.ct; description=List deleted inodes; aliases: lsdel; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/lsdel.c:74
+debugfs	command	list_directory	debugfs|command|list_directory	e2fsprogs:debugfs/debug_cmds.ct:43	text-only	handler=do_list_dir; table=debug_cmds.ct; description=List directory; aliases: ls; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/ls.c:182
+debugfs	command	list_quota	debugfs|command|list_quota	e2fsprogs:debugfs/debug_cmds.ct:211	text-only	handler=do_list_quota; table=debug_cmds.ct; description=List quota; aliases: lq; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/quota.c:105
+debugfs	command	logdump	debugfs|command|logdump	e2fsprogs:debugfs/debug_cmds.ct:148	text-only	handler=do_logdump; table=debug_cmds.ct; description=Dump the contents of the journal; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/logdump.c:89
+debugfs	command	mkdir	debugfs|command|mkdir	e2fsprogs:debugfs/debug_cmds.ct:64	text-only	handler=do_mkdir; table=debug_cmds.ct; description=Create a directory; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:1828
+debugfs	command	mknod	debugfs|command|mknod	e2fsprogs:debugfs/debug_cmds.ct:115	text-only	handler=do_mknod; table=debug_cmds.ct; description=Create a special file; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:1774
+debugfs	command	modify_inode	debugfs|command|modify_inode	e2fsprogs:debugfs/debug_cmds.ct:100	text-only	handler=do_modify_inode; table=debug_cmds.ct; description=Modify an inode by structure; aliases: mi; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:1350
+debugfs	command	ncheck	debugfs|command|ncheck	e2fsprogs:debugfs/debug_cmds.ct:31	text-only	handler=do_ncheck; table=debug_cmds.ct; description=Do inode->name translation; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/ncheck.c:93
+debugfs	command	next	debugfs|command|next	e2fsprogs:debugfs/extent_cmds.ct:34	text-only	handler=do_next; table=extent_cmds.ct; description=Goto next node; aliases: n; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/extent_inode.c:218
+debugfs	command	next_leaf	debugfs|command|next_leaf	e2fsprogs:debugfs/extent_cmds.ct:28	text-only	handler=do_next_leaf; table=extent_cmds.ct; description=Goto next leaf; aliases: nl; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/extent_inode.c:206
+debugfs	command	next_sibling	debugfs|command|next_sibling	e2fsprogs:debugfs/extent_cmds.ct:22	text-only	handler=do_next_sib; table=extent_cmds.ct; description=Goto next sibling; aliases: next_sib, ns; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/extent_inode.c:194
+debugfs	command	open_filesys	debugfs|command|open_filesys	e2fsprogs:debugfs/debug_cmds.ct:10	text-only	handler=do_open_filesys; table=debug_cmds.ct; description=Open a filesystem; aliases: open; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:225
+debugfs	command	orphan_inodes	debugfs|command|orphan_inodes	e2fsprogs:debugfs/debug_cmds.ct:232	text-only	handler=do_orphan_inodes; table=debug_cmds.ct; description=List the orphan inodes on the file system; aliases: orphan; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/do_orphan.c:74
+debugfs	command	prev_leaf	debugfs|command|prev_leaf	e2fsprogs:debugfs/extent_cmds.ct:31	text-only	handler=do_prev_leaf; table=extent_cmds.ct; description=Goto previous leaf; aliases: pl; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/extent_inode.c:212
+debugfs	command	prev_sibling	debugfs|command|prev_sibling	e2fsprogs:debugfs/extent_cmds.ct:25	text-only	handler=do_prev_sib; table=extent_cmds.ct; description=Goto previous sibling; aliases: prev_sib, ps; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/extent_inode.c:200
+debugfs	command	previous	debugfs|command|previous	e2fsprogs:debugfs/extent_cmds.ct:37	text-only	handler=do_prev; table=extent_cmds.ct; description=Goto previous node; aliases: prev, p; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/extent_inode.c:224
+debugfs	command	print_all	debugfs|command|print_all	e2fsprogs:debugfs/extent_cmds.ct:64	text-only	handler=do_print_all; table=extent_cmds.ct; description=Iterate over all nodes and print them; aliases: all; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/extent_inode.c:435
+debugfs	command	print_working_directory	debugfs|command|print_working_directory	e2fsprogs:debugfs/debug_cmds.ct:109	text-only	handler=do_print_working_directory; table=debug_cmds.ct; description=Print current working directory; aliases: pwd; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:1447
+debugfs	command	punch	debugfs|command|punch	e2fsprogs:debugfs/debug_cmds.ct:166	text-only	handler=do_punch; table=debug_cmds.ct; description=Punch (or truncate) blocks from an inode by deallocating them; aliases: truncate; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:2322
+debugfs	command	rdump	debugfs|command|rdump	e2fsprogs:debugfs/debug_cmds.ct:136	text-only	handler=do_rdump; table=debug_cmds.ct; description=Recursively dump a directory to the native filesystem; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/dump.c:328
+debugfs	command	replace_node	debugfs|command|replace_node	e2fsprogs:debugfs/extent_cmds.ct:61	text-only	handler=do_replace_node; table=extent_cmds.ct; description=Insert node; aliases: replace; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/extent_inode.c:265
+debugfs	command	rm	debugfs|command|rm	e2fsprogs:debugfs/debug_cmds.ct:70	text-only	handler=do_rm; table=debug_cmds.ct; description=Remove a file (unlink and kill_file, if appropriate); handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:1893
+debugfs	command	rmdir	debugfs|command|rmdir	e2fsprogs:debugfs/debug_cmds.ct:67	text-only	handler=do_rmdir; table=debug_cmds.ct; description=Remove a directory; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:1955
+debugfs	command	root_node	debugfs|command|root_node	e2fsprogs:debugfs/extent_cmds.ct:10	text-only	handler=do_root_node; table=extent_cmds.ct; description=Goto root extent; aliases: root; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/extent_inode.c:170
+debugfs	command	set_block_group	debugfs|command|set_block_group	e2fsprogs:debugfs/debug_cmds.ct:145	text-only	handler=do_set_block_group_descriptor; table=debug_cmds.ct; description=Set block group descriptor field; aliases: set_bg; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/set_fields.c:917; field-edit command, not a writer
+debugfs	command	set_bmap	debugfs|command|set_bmap	e2fsprogs:debugfs/extent_cmds.ct:58	text-only	handler=do_set_bmap; table=extent_cmds.ct; description=Set block mapping; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/extent_inode.c:386
+debugfs	command	set_current_time	debugfs|command|set_current_time	e2fsprogs:debugfs/debug_cmds.ct:178	text-only	handler=do_set_current_time; table=debug_cmds.ct; description=Set current time to use when setting filesystem fields; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:2231
+debugfs	command	set_inode_field	debugfs|command|set_inode_field	e2fsprogs:debugfs/debug_cmds.ct:142	text-only	handler=do_set_inode; table=debug_cmds.ct; description=Set inode field; aliases: sif; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/set_fields.c:875; field-edit command, not a writer
+debugfs	command	set_mmp_value	debugfs|command|set_mmp_value	e2fsprogs:debugfs/debug_cmds.ct:187	text-only	handler=do_set_mmp_value; table=debug_cmds.ct; description=Set MMP value; aliases: smmp; 2 definitions (arms of an #if), first one used; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/set_fields.c:997; field-edit command, not a writer
+debugfs	command	set_super_value	debugfs|command|set_super_value	e2fsprogs:debugfs/debug_cmds.ct:139	text-only	handler=do_set_super; table=debug_cmds.ct; description=Set superblock value; aliases: ssv; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/set_fields.c:847; field-edit command, not a writer
+debugfs	command	setb	debugfs|command|setb	e2fsprogs:debugfs/debug_cmds.ct:94	text-only	handler=do_setb; table=debug_cmds.ct; description=Set a block's in-use flag; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:1242
+debugfs	command	seti	debugfs|command|seti	e2fsprogs:debugfs/debug_cmds.ct:85	text-only	handler=do_seti; table=debug_cmds.ct; description=Set an inode's in-use flag; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:1175
+debugfs	command	show_debugfs_params	debugfs|command|show_debugfs_params	e2fsprogs:debugfs/debug_cmds.ct:7	text-only	handler=do_show_debugfs_params; table=debug_cmds.ct; description=Show debugfs parameters; aliases: params; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:2013
+debugfs	command	show_inode_info	debugfs|command|show_inode_info	e2fsprogs:debugfs/debug_cmds.ct:46	text-only	handler=do_stat; table=debug_cmds.ct; description=Show inode information; aliases: stat; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:987
+debugfs	command	show_super_stats	debugfs|command|show_super_stats	e2fsprogs:debugfs/debug_cmds.ct:28	text-only	handler=do_show_super_stats; table=debug_cmds.ct; description=Show superblock statistics; aliases: stats; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:436
+debugfs	command	split_node	debugfs|command|split_node	e2fsprogs:debugfs/extent_cmds.ct:52	text-only	handler=do_split_node; table=extent_cmds.ct; description=Split node; aliases: split; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/extent_inode.c:310
+debugfs	command	supported_features	debugfs|command|supported_features	e2fsprogs:debugfs/debug_cmds.ct:181	text-only	handler=do_supported_features; table=debug_cmds.ct; description=Print features supported by this version of e2fsprogs; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:2292
+debugfs	command	symlink	debugfs|command|symlink	e2fsprogs:debugfs/debug_cmds.ct:169	text-only	handler=do_symlink; table=debug_cmds.ct; description=Create a symbolic link; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:2395
+debugfs	command	testb	debugfs|command|testb	e2fsprogs:debugfs/debug_cmds.ct:97	text-only	handler=do_testb; table=debug_cmds.ct; description=Test a block's in-use flag; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:1263
+debugfs	command	testi	debugfs|command|testi	e2fsprogs:debugfs/debug_cmds.ct:88	text-only	handler=do_testi; table=debug_cmds.ct; description=Test an inode's in-use flag; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/debugfs.c:1207
+debugfs	command	undelete	debugfs|command|undelete	e2fsprogs:debugfs/debug_cmds.ct:121	text-only	handler=do_undel; table=debug_cmds.ct; description=Undelete file; aliases: undel; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:1561
+debugfs	command	unlink	debugfs|command|unlink	e2fsprogs:debugfs/debug_cmds.ct:61	text-only	handler=do_unlink; table=debug_cmds.ct; description=Delete a directory link; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:1625
+debugfs	command	up_node	debugfs|command|up_node	e2fsprogs:debugfs/extent_cmds.ct:40	text-only	handler=do_up; table=extent_cmds.ct; description=Up node; aliases: up, u; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): no; defined at debugfs/extent_inode.c:230
+debugfs	command	write	debugfs|command|write	e2fsprogs:debugfs/debug_cmds.ct:124	text-only	handler=do_write; table=debug_cmds.ct; description=Copy a file from your native filesystem; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/debugfs.c:1760
+debugfs	command	zap_block	debugfs|command|zap_block	e2fsprogs:debugfs/debug_cmds.ct:193	text-only	handler=do_zap_block; table=debug_cmds.ct; description=Zap block: fill with 0, pattern, flip bits etc.; aliases: zap; handler body requires a read-write open (check_fs_read_write or CHECK_FS_RW): yes; defined at debugfs/zap.c:28; field-edit command, not a writer
+debugfs	env	DEBUGFS_JBD_DEBUG	debugfs|env|DEBUGFS_JBD_DEBUG	e2fsprogs:debugfs/debugfs.c:2576	parsed	read by debugfs/debugfs.c via ss_safe_getenv
+debugfs	env	DEBUGFS_PAGER	debugfs|env|DEBUGFS_PAGER	e2fsprogs:debugfs/util.c:83	parsed	read by debugfs/util.c via ss_safe_getenv
+debugfs	env	E2FSPROGS_UNDO_DIR	debugfs|env|E2FSPROGS_UNDO_DIR	e2fsprogs:debugfs/debugfs.c:94	parsed	read by debugfs/debugfs.c via ss_safe_getenv
+debugfs	env	PAGER	debugfs|env|PAGER	e2fsprogs:debugfs/util.c:90	parsed	read by debugfs/util.c via ss_safe_getenv
+debugfs	env	TZ	debugfs|env|TZ	e2fsprogs:debugfs/util.c:206	parsed	read by debugfs/util.c via ss_safe_getenv
+e2fsck.conf	bitmaps/all		e2fsck.conf|bitmaps/all|	e2fsprogs:e2fsck/util.c:833	parsed	type uint; profile_get type=uint; default=type
+e2fsck.conf	bitmaps/block_dup_map		e2fsck.conf|bitmaps/block_dup_map|	e2fsprogs:e2fsck/util.c:831	parsed	type uint; profile_get type=uint; default=default_type
+e2fsck.conf	bitmaps/block_ea_map		e2fsck.conf|bitmaps/block_ea_map|	e2fsprogs:e2fsck/util.c:831	parsed	type uint; profile_get type=uint; default=default_type
+e2fsck.conf	bitmaps/block_found_map		e2fsck.conf|bitmaps/block_found_map|	e2fsprogs:e2fsck/util.c:831	parsed	type uint; profile_get type=uint; default=default_type
+e2fsck.conf	bitmaps/block_metadata_map		e2fsck.conf|bitmaps/block_metadata_map|	e2fsprogs:e2fsck/util.c:831	parsed	type uint; profile_get type=uint; default=default_type
+e2fsck.conf	bitmaps/default		e2fsck.conf|bitmaps/default|	e2fsprogs:e2fsck/util.c:831	parsed	type uint; profile_get type=uint; default=default_type
+e2fsck.conf	bitmaps/fs_bitmaps		e2fsck.conf|bitmaps/fs_bitmaps|	e2fsprogs:e2fsck/util.c:831	parsed	type uint; profile_get type=uint; default=default_type
+e2fsck.conf	bitmaps/inode_bad_map		e2fsck.conf|bitmaps/inode_bad_map|	e2fsprogs:e2fsck/util.c:831	parsed	type uint; profile_get type=uint; default=default_type
+e2fsck.conf	bitmaps/inode_bb_map		e2fsck.conf|bitmaps/inode_bb_map|	e2fsprogs:e2fsck/util.c:831	parsed	type uint; profile_get type=uint; default=default_type
+e2fsck.conf	bitmaps/inode_casefold_map		e2fsck.conf|bitmaps/inode_casefold_map|	e2fsprogs:e2fsck/util.c:831	parsed	type uint; profile_get type=uint; default=default_type
+e2fsck.conf	bitmaps/inode_count		e2fsck.conf|bitmaps/inode_count|	e2fsprogs:e2fsck/util.c:831	parsed	type uint; profile_get type=uint; default=default_type
+e2fsck.conf	bitmaps/inode_dir_map		e2fsck.conf|bitmaps/inode_dir_map|	e2fsprogs:e2fsck/util.c:831	parsed	type uint; profile_get type=uint; default=default_type
+e2fsck.conf	bitmaps/inode_done_map		e2fsck.conf|bitmaps/inode_done_map|	e2fsprogs:e2fsck/util.c:831	parsed	type uint; profile_get type=uint; default=default_type
+e2fsck.conf	bitmaps/inode_dup_map		e2fsck.conf|bitmaps/inode_dup_map|	e2fsprogs:e2fsck/util.c:831	parsed	type uint; profile_get type=uint; default=default_type
+e2fsck.conf	bitmaps/inode_imagic_map		e2fsck.conf|bitmaps/inode_imagic_map|	e2fsprogs:e2fsck/util.c:831	parsed	type uint; profile_get type=uint; default=default_type
+e2fsck.conf	bitmaps/inode_link_info		e2fsck.conf|bitmaps/inode_link_info|	e2fsprogs:e2fsck/util.c:831	parsed	type uint; profile_get type=uint; default=default_type
+e2fsck.conf	bitmaps/inode_loop_detect		e2fsck.conf|bitmaps/inode_loop_detect|	e2fsprogs:e2fsck/util.c:831	parsed	type uint; profile_get type=uint; default=default_type
+e2fsck.conf	bitmaps/inode_reg_map		e2fsck.conf|bitmaps/inode_reg_map|	e2fsprogs:e2fsck/util.c:831	parsed	type uint; profile_get type=uint; default=default_type
+e2fsck.conf	bitmaps/inode_used_map		e2fsck.conf|bitmaps/inode_used_map|	e2fsprogs:e2fsck/util.c:831	parsed	type uint; profile_get type=uint; default=default_type
+e2fsck.conf	bitmaps/inodes_to_rebuild		e2fsck.conf|bitmaps/inodes_to_rebuild|	e2fsprogs:e2fsck/util.c:831	parsed	type uint; profile_get type=uint; default=default_type
+e2fsck.conf	defaults/undo_dir		e2fsck.conf|defaults/undo_dir|	e2fsprogs:e2fsck/unix.c:1342	parsed	type string; profile_get type=string; default="/var/lib/e2fsprogs"
+e2fsck.conf	options/accept_time_fudge		e2fsck.conf|options/accept_time_fudge|	e2fsprogs:e2fsck/super.c:1323	parsed	type boolean; profile_get type=boolean; default=1
+e2fsck.conf	options/allow_cancellation		e2fsck.conf|options/allow_cancellation|	e2fsprogs:e2fsck/unix.c:2156	parsed	type boolean; profile_get type=boolean; default=0
+e2fsck.conf	options/broken_system_clock		e2fsck.conf|options/broken_system_clock|	e2fsprogs:e2fsck/super.c:1329	parsed	type boolean; profile_get type=boolean; default=0; also read at e2fsprogs:e2fsck/unix.c:358
+e2fsck.conf	options/buggy_init_scripts		e2fsck.conf|options/buggy_init_scripts|	e2fsprogs:e2fsck/super.c:1325	parsed	type boolean; profile_get type=boolean; default=accept_time_fudge
+e2fsck.conf	options/clear_test_fs_flag		e2fsck.conf|options/clear_test_fs_flag|	e2fsprogs:e2fsck/super.c:1249	parsed	type boolean; profile_get type=boolean; default=1
+e2fsck.conf	options/defer_check_on_battery		e2fsck.conf|options/defer_check_on_battery|	e2fsprogs:e2fsck/unix.c:362	parsed	type boolean; profile_get type=boolean; default=1
+e2fsck.conf	options/indexed_dir_slack_percentage		e2fsck.conf|options/indexed_dir_slack_percentage|	e2fsprogs:e2fsck/rehash.c:556	parsed	type uint; profile_get type=uint; default=20
+e2fsck.conf	options/inode_count_fullmap		e2fsck.conf|options/inode_count_fullmap|	e2fsprogs:e2fsck/unix.c:1074	parsed	type boolean; profile_get type=boolean; default=0
+e2fsck.conf	options/log_dir_fallback		e2fsck.conf|options/log_dir_fallback|	e2fsprogs:e2fsck/logfile.c:324	parsed	type string; profile_get type=string; default=0
+e2fsck.conf	options/log_dir_wait		e2fsck.conf|options/log_dir_wait|	e2fsprogs:e2fsck/logfile.c:300	parsed	type boolean; profile_get type=boolean; default=0
+e2fsck.conf	options/log_dir		e2fsck.conf|options/log_dir|	e2fsprogs:e2fsck/logfile.c:307	parsed	type string; profile_get type=string; default=0
+e2fsck.conf	options/log_filename		e2fsck.conf|options/log_filename|	e2fsprogs:e2fsck/logfile.c:305	parsed	type string; profile_get type=string; default=0
+e2fsck.conf	options/max_count_problems		e2fsck.conf|options/max_count_problems|	e2fsprogs:e2fsck/problem.c:2550	parsed	type integer; profile_get type=integer; default=0
+e2fsck.conf	options/no_optimize_extents		e2fsck.conf|options/no_optimize_extents|	e2fsprogs:e2fsck/unix.c:1069	parsed	type boolean; profile_get type=boolean; default=0
+e2fsck.conf	options/old_bitmaps		e2fsck.conf|options/old_bitmaps|	e2fsprogs:e2fsck/unix.c:1510	parsed	type boolean; profile_get type=boolean; default=0
+e2fsck.conf	options/problem_log_filename		e2fsck.conf|options/problem_log_filename|	e2fsprogs:e2fsck/logfile.c:305	parsed	type string; profile_get type=string; default=0
+e2fsck.conf	options/readahead_kb		e2fsck.conf|options/readahead_kb|	e2fsprogs:e2fsck/unix.c:1084	parsed	type integer; profile_get type=integer; default=-1
+e2fsck.conf	options/readahead_mem_pct		e2fsck.conf|options/readahead_mem_pct|	e2fsprogs:e2fsck/unix.c:1080	parsed	type integer; profile_get type=integer; default=-1
+e2fsck.conf	options/report_features		e2fsck.conf|options/report_features|	e2fsprogs:e2fsck/unix.c:146	parsed	type boolean; profile_get type=boolean; default=0
+e2fsck.conf	options/report_time		e2fsck.conf|options/report_time|	e2fsprogs:e2fsck/unix.c:1060	parsed	type boolean; profile_get type=boolean; default=0
+e2fsck.conf	options/report_verbose		e2fsck.conf|options/report_verbose|	e2fsprogs:e2fsck/unix.c:1064	parsed	type boolean; profile_get type=boolean; default=0
+e2fsck.conf	problems/<0x%06x>/description		e2fsck.conf|problems/<0x%06x>/description|	e2fsprogs:e2fsck/problem.c:2535	parsed	type string; profile_get type=string; default=0; key is a problem code printed with 0x%06x
+e2fsck.conf	problems/<0x%06x>/force_no		e2fsck.conf|problems/<0x%06x>/force_no|	e2fsprogs:e2fsck/problem.c:2467	parsed	type boolean; profile_get type=boolean; default=val; key is a problem code printed with 0x%06x
+e2fsck.conf	problems/<0x%06x>/max_count		e2fsck.conf|problems/<0x%06x>/max_count|	e2fsprogs:e2fsck/problem.c:2553	parsed	type integer; profile_get type=integer; default=ptr->max_count; key is a problem code printed with 0x%06x
+e2fsck.conf	problems/<0x%06x>/no_collate		e2fsck.conf|problems/<0x%06x>/no_collate|	e2fsprogs:e2fsck/problem.c:2467	parsed	type boolean; profile_get type=boolean; default=val; key is a problem code printed with 0x%06x
+e2fsck.conf	problems/<0x%06x>/no_default		e2fsck.conf|problems/<0x%06x>/no_default|	e2fsprogs:e2fsck/problem.c:2467	parsed	type boolean; profile_get type=boolean; default=val; key is a problem code printed with 0x%06x
+e2fsck.conf	problems/<0x%06x>/no_nomsg		e2fsck.conf|problems/<0x%06x>/no_nomsg|	e2fsprogs:e2fsck/problem.c:2467	parsed	type boolean; profile_get type=boolean; default=val; key is a problem code printed with 0x%06x
+e2fsck.conf	problems/<0x%06x>/no_ok		e2fsck.conf|problems/<0x%06x>/no_ok|	e2fsprogs:e2fsck/problem.c:2467	parsed	type boolean; profile_get type=boolean; default=val; key is a problem code printed with 0x%06x
+e2fsck.conf	problems/<0x%06x>/not_a_fix		e2fsck.conf|problems/<0x%06x>/not_a_fix|	e2fsprogs:e2fsck/problem.c:2467	parsed	type boolean; profile_get type=boolean; default=val; key is a problem code printed with 0x%06x
+e2fsck.conf	problems/<0x%06x>/preen_noheader		e2fsck.conf|problems/<0x%06x>/preen_noheader|	e2fsprogs:e2fsck/problem.c:2467	parsed	type boolean; profile_get type=boolean; default=val; key is a problem code printed with 0x%06x
+e2fsck.conf	problems/<0x%06x>/preen_nomessage		e2fsck.conf|problems/<0x%06x>/preen_nomessage|	e2fsprogs:e2fsck/problem.c:2467	parsed	type boolean; profile_get type=boolean; default=val; key is a problem code printed with 0x%06x
+e2fsck.conf	problems/<0x%06x>/preen_ok		e2fsck.conf|problems/<0x%06x>/preen_ok|	e2fsprogs:e2fsck/problem.c:2467	parsed	type boolean; profile_get type=boolean; default=val; key is a problem code printed with 0x%06x
+e2fsck.conf	problems/<0x%06x>/print_message_only		e2fsck.conf|problems/<0x%06x>/print_message_only|	e2fsprogs:e2fsck/problem.c:2467	parsed	type boolean; profile_get type=boolean; default=val; key is a problem code printed with 0x%06x
+e2fsck.conf	scratch_files/directory		e2fsck.conf|scratch_files/directory|	e2fsprogs:e2fsck/dirinfo.c:55	parsed	type string; profile_get type=string; default=0; also read at e2fsprogs:e2fsck/pass1.c:874
+e2fsck.conf	scratch_files/dirinfo		e2fsck.conf|scratch_files/dirinfo|	e2fsprogs:e2fsck/dirinfo.c:59	parsed	type boolean; profile_get type=boolean; default=1
+e2fsck.conf	scratch_files/icount		e2fsck.conf|scratch_files/icount|	e2fsprogs:e2fsck/pass1.c:878	parsed	type boolean; profile_get type=boolean; default=1
+e2fsck.conf	scratch_files/numdirs_threshold		e2fsck.conf|scratch_files/numdirs_threshold|	e2fsprogs:e2fsck/dirinfo.c:57	parsed	type uint; profile_get type=uint; default=0; also read at e2fsprogs:e2fsck/pass1.c:876
+e2fsck	-B		e2fsck|-B|	e2fsprogs:e2fsck/unix.c:941	parsed	takes an argument; first assignment: ctx->blocksize = atoi(optarg);
+e2fsck	-C		e2fsck|-C|	e2fsprogs:e2fsck/unix.c:866	parsed	takes an argument; first assignment: ctx->progress = e2fsck_update_progress;
+e2fsck	-D		e2fsck|-D|	e2fsprogs:e2fsck/unix.c:890	parsed	takes no argument; first assignment: ctx->options |= E2F_OPT_COMPRESS_DIRS;
+e2fsck	-E		e2fsck|-E|	e2fsprogs:e2fsck/unix.c:893	parsed	takes an argument; first assignment: extended_opts = optarg;
+e2fsck	-E	bmap2extent	e2fsck|-E|bmap2extent	e2fsprogs:e2fsck/unix.c:756	parsed	
+e2fsck	-E	check_encoding	e2fsck|-E|check_encoding	e2fsprogs:e2fsck/unix.c:766	parsed	
+e2fsck	-E	clear_all_uninit_bits	e2fsck|-E|clear_all_uninit_bits	e2fsprogs:e2fsck/unix.c:770	parsed	
+e2fsck	-E	discard	e2fsck|-E|discard	e2fsprogs:e2fsck/unix.c:726	parsed	
+e2fsck	-E	ea_ver	e2fsck|-E|ea_ver	e2fsprogs:e2fsck/unix.c:690	parsed	
+e2fsck	-E	fixes_only	e2fsck|-E|fixes_only	e2fsprogs:e2fsck/unix.c:759	parsed	
+e2fsck	-E	fragcheck	e2fsck|-E|fragcheck	e2fsprogs:e2fsck/unix.c:717	parsed	
+e2fsck	-E	inode_count_fullmap	e2fsck|-E|inode_count_fullmap	e2fsprogs:e2fsck/unix.c:738	parsed	
+e2fsck	-E	journal_only	e2fsck|-E|journal_only	e2fsprogs:e2fsck/unix.c:720	parsed	
+e2fsck	-E	log_filename	e2fsck|-E|log_filename	e2fsprogs:e2fsck/unix.c:744	parsed	
+e2fsck	-E	no_inode_count_fullmap	e2fsck|-E|no_inode_count_fullmap	e2fsprogs:e2fsck/unix.c:741	parsed	
+e2fsck	-E	no_optimize_extents	e2fsck|-E|no_optimize_extents	e2fsprogs:e2fsck/unix.c:735	parsed	
+e2fsck	-E	nodiscard	e2fsck|-E|nodiscard	e2fsprogs:e2fsck/unix.c:729	parsed	
+e2fsck	-E	optimize_extents	e2fsck|-E|optimize_extents	e2fsprogs:e2fsck/unix.c:732	parsed	
+e2fsck	-E	problem_log	e2fsck|-E|problem_log	e2fsprogs:e2fsck/unix.c:750	parsed	
+e2fsck	-E	readahead_kb	e2fsck|-E|readahead_kb	e2fsprogs:e2fsck/unix.c:704	parsed	
+e2fsck	-E	unshare_blocks	e2fsck|-E|unshare_blocks	e2fsprogs:e2fsck/unix.c:762	parsed	
+e2fsck	-F		e2fsck|-F|	e2fsprogs:e2fsck/unix.c:978	parsed	takes no argument; first assignment: flush = 1;
+e2fsck	-I		e2fsck|-I|	e2fsprogs:e2fsck/unix.c:944	parsed	takes an argument; first assignment: res = sscanf(optarg, "%d", &ctx->inode_buffer_blocks);
+e2fsck	-L		e2fsck|-L|	e2fsprogs:e2fsck/unix.c:964	parsed	takes an argument
+e2fsck	-M		e2fsck|-M|	e2fsprogs:e2fsck/unix.c:988	parsed	takes an argument; first assignment: mallwatch = (void *) strtol(optarg, NULL, 0);
+e2fsck	-N		e2fsck|-N|	e2fsprogs:e2fsck/unix.c:992	parsed	takes an argument; first assignment: ctx->device_name = string_copy(ctx, optarg, 0);
+e2fsck	-P		e2fsck|-P|	e2fsprogs:e2fsck/unix.c:959	parsed	takes an argument; first assignment: res = sscanf(optarg, "%d", &ctx->process_inode_size);
+e2fsck	-V		e2fsck|-V|	e2fsprogs:e2fsck/unix.c:984	parsed	takes no argument; first assignment: show_version_only = 1;
+e2fsck	-a		e2fsck|-a|	e2fsprogs:e2fsck/unix.c:897	parsed	takes no argument; first assignment: ctx->options |= E2F_OPT_PREEN;
+e2fsck	-b		e2fsck|-b|	e2fsprogs:e2fsck/unix.c:934	parsed	takes an argument; first assignment: res = sscanf(optarg, "%llu", &blk);
+e2fsck	-c		e2fsck|-c|	e2fsprogs:e2fsck/unix.c:926	parsed	takes no argument; first assignment: ctx->options |= E2F_OPT_WRITECHECK;
+e2fsck	-d		e2fsck|-d|	e2fsprogs:e2fsck/unix.c:972	parsed	takes no argument; first assignment: ctx->options |= E2F_OPT_DEBUG;
+e2fsck	-f		e2fsck|-f|	e2fsprogs:e2fsck/unix.c:975	parsed	takes no argument; first assignment: ctx->options |= E2F_OPT_FORCE;
+e2fsck	-j		e2fsck|-j|	e2fsprogs:e2fsck/unix.c:949	parsed	takes an argument; first assignment: ctx->journal_name = get_devname(ctx->blkid, optarg, NULL);
+e2fsck	-k		e2fsck|-k|	e2fsprogs:e2fsck/unix.c:995	parsed	takes no argument
+e2fsck	-l		e2fsck|-l|	e2fsprogs:e2fsck/unix.c:967	parsed	takes an argument; first assignment: bad_blocks_file = string_copy(ctx, optarg, 0);
+e2fsck	-n		e2fsck|-n|	e2fsprogs:e2fsck/unix.c:905	parsed	takes no argument; first assignment: ctx->options |= E2F_OPT_NO;
+e2fsck	-p		e2fsck|-p|	e2fsprogs:e2fsck/unix.c:896	parsed	takes no argument; shares the statements of the next case label
+e2fsck	-r		e2fsck|-r|	e2fsprogs:e2fsck/unix.c:931	parsed	takes no argument
+e2fsck	-t		e2fsck|-t|	e2fsprogs:e2fsck/unix.c:915	parsed	takes no argument; first assignment: ctx->options |= E2F_OPT_TIME2;
+e2fsck	-v		e2fsck|-v|	e2fsprogs:e2fsck/unix.c:981	parsed	takes no argument; first assignment: verbose = 1;
+e2fsck	-y		e2fsck|-y|	e2fsprogs:e2fsck/unix.c:910	parsed	takes no argument; first assignment: ctx->options |= E2F_OPT_YES;
+e2fsck	-z		e2fsck|-z|	e2fsprogs:e2fsck/unix.c:998	parsed	takes an argument; first assignment: ctx->undo_file = optarg;
+e2fsck	env	E2FSCK_CONFIG	e2fsck|env|E2FSCK_CONFIG	e2fsprogs:e2fsck/unix.c:1055	parsed	read by e2fsck/unix.c via getenv
+e2fsck	env	E2FSCK_FIXES_ONLY	e2fsck|env|E2FSCK_FIXES_ONLY	e2fsprogs:e2fsck/unix.c:1040	parsed	read by e2fsck/unix.c via getenv
+e2fsck	env	E2FSCK_FORCE_INTERACTIVE	e2fsck|env|E2FSCK_FORCE_INTERACTIVE	e2fsprogs:e2fsck/unix.c:845	parsed	read by e2fsck/unix.c via getenv
+e2fsck	env	E2FSCK_JBD_DEBUG	e2fsck|env|E2FSCK_JBD_DEBUG	e2fsprogs:e2fsck/unix.c:1157	parsed	read by e2fsck/unix.c via getenv
+e2fsck	env	E2FSCK_TIME	e2fsck|env|E2FSCK_TIME	e2fsprogs:e2fsck/e2fsck.c:38	parsed	read by e2fsck/e2fsck.c via getenv
+e2fsck	env	E2FSPROGS_UNDO_DIR	e2fsck|env|E2FSPROGS_UNDO_DIR	e2fsprogs:e2fsck/unix.c:1340	parsed	read by e2fsck/unix.c via getenv
+e2fsck	env	MALLOC_TRACE	e2fsck|env|MALLOC_TRACE	e2fsprogs:e2fsck/mtrace.c:143	parsed	read by e2fsck/mtrace.c via getenv; argument is the variable mallenv
+e2fsck	env	PATH	e2fsck|env|PATH	e2fsprogs:e2fsck/unix.c:1138	parsed	read by e2fsck/unix.c via getenv
+e2fsck	env	TEST_IO_BLOCK	e2fsck|env|TEST_IO_BLOCK	e2fsprogs:e2fsck/unix.c:1503	parsed	read by e2fsck/unix.c via getenv
+e2fsck	env	TEST_IO_FLAGS	e2fsck|env|TEST_IO_FLAGS	e2fsprogs:e2fsck/unix.c:1503	parsed	read by e2fsck/unix.c via getenv
+e2fsck	env	TZ	e2fsck|env|TZ	e2fsprogs:e2fsck/message.c:229	parsed	read by e2fsck/message.c via getenv
+e2fsdroid	-B		e2fsdroid|-B|	e2fsprogs:contrib/android/e2fsdroid.c:260	parsed	takes an argument; first assignment: block_list = absolute_path(optarg);
+e2fsdroid	-C		e2fsdroid|-C|	e2fsprogs:contrib/android/e2fsdroid.c:228	parsed	takes an argument; first assignment: fs_config_file = absolute_path(optarg);
+e2fsdroid	-D		e2fsdroid|-D|	e2fsprogs:contrib/android/e2fsdroid.c:254	parsed	takes an argument; first assignment: basefs_out = absolute_path(optarg);
+e2fsdroid	-S		e2fsdroid|-S|	e2fsprogs:contrib/android/e2fsdroid.c:232	parsed	takes an argument; first assignment: token = strtok(optarg, ",");
+e2fsdroid	-T		e2fsdroid|-T|	e2fsprogs:contrib/android/e2fsdroid.c:224	parsed	takes an argument; first assignment: fixed_time = strtoul(optarg, &p, 0);
+e2fsdroid	-a		e2fsdroid|-a|	e2fsprogs:contrib/android/e2fsdroid.c:251	parsed	takes an argument; first assignment: mountpoint = strdup(optarg);
+e2fsdroid	-d		e2fsdroid|-d|	e2fsprogs:contrib/android/e2fsdroid.c:257	parsed	takes an argument; first assignment: basefs_in = absolute_path(optarg);
+e2fsdroid	-e		e2fsdroid|-e|	e2fsprogs:contrib/android/e2fsdroid.c:266	parsed	takes no argument; first assignment: android_sparse_file = 0;
+e2fsdroid	-f		e2fsdroid|-f|	e2fsprogs:contrib/android/e2fsdroid.c:263	parsed	takes an argument; first assignment: src_dir = absolute_path(optarg);
+e2fsdroid	-g		e2fsdroid|-g|	e2fsprogs:contrib/android/e2fsdroid.c:277	parsed	takes an argument; first assignment: android_configure = 1;
+e2fsdroid	-p		e2fsdroid|-p|	e2fsprogs:contrib/android/e2fsdroid.c:247	parsed	takes an argument; first assignment: product_out = absolute_path(optarg);
+e2fsdroid	-s		e2fsdroid|-s|	e2fsprogs:contrib/android/e2fsdroid.c:269	parsed	takes no argument; first assignment: flags |= EXT2_FLAG_SHARE_DUP;
+e2fsdroid	-u		e2fsdroid|-u|	e2fsprogs:contrib/android/e2fsdroid.c:272	parsed	takes an argument; first assignment: android_configure = 1;
+e2label	newlabel		e2label|newlabel|	e2fsprogs:misc/e2label.c:115	parsed	type string; second positional argument: change_label(device, label) writes the label into the superblock; also read at e2fsprogs:misc/tune2fs.c:3208
+e2undo	-f		e2undo|-f|	e2fsprogs:misc/e2undo.c:333	parsed	takes no argument; first assignment: force = 1;
+e2undo	-h		e2undo|-h|	e2fsprogs:misc/e2undo.c:336	parsed	takes no argument; first assignment: dump = 1;
+e2undo	-n		e2undo|-n|	e2fsprogs:misc/e2undo.c:339	parsed	takes no argument; first assignment: dry_run = 1;
+e2undo	-o		e2undo|-o|	e2fsprogs:misc/e2undo.c:342	parsed	takes an argument; first assignment: offset = strtoull(optarg, &buf, 0);
+e2undo	-v		e2undo|-v|	e2fsprogs:misc/e2undo.c:352	parsed	takes no argument; first assignment: verbose = 1;
+e2undo	-z		e2undo|-z|	e2fsprogs:misc/e2undo.c:355	parsed	takes an argument; first assignment: undo_file = optarg;
+e2undo	env	E2FSPROGS_UNDO_DIR	e2undo|env|E2FSPROGS_UNDO_DIR	e2fsprogs:misc/e2undo.c:253	parsed	read by misc/e2undo.c via getenv
+e4defrag	-c		e4defrag|-c|	e2fsprogs:misc/e4defrag.c:1695	parsed	takes no argument; first assignment: mode_flag |= STATISTIC;
+e4defrag	-v		e4defrag|-v|	e2fsprogs:misc/e4defrag.c:1692	parsed	takes no argument; first assignment: mode_flag |= DETAIL;
+fuse2fs	--helpfull		fuse2fs|--helpfull|	e2fsprogs:misc/fuse2fs.c:4568	parsed	target FUSE2FS_HELPFULL; handled by key in fuse2fs_opt_proc
+fuse2fs	--help		fuse2fs|--help|	e2fsprogs:misc/fuse2fs.c:4567	parsed	target FUSE2FS_HELP; handled by key in fuse2fs_opt_proc
+fuse2fs	--version		fuse2fs|--version|	e2fsprogs:misc/fuse2fs.c:4565	parsed	target FUSE2FS_VERSION; handled by key in fuse2fs_opt_proc
+fuse2fs	-V		fuse2fs|-V|	e2fsprogs:misc/fuse2fs.c:4564	parsed	target FUSE2FS_VERSION; handled by key in fuse2fs_opt_proc
+fuse2fs	-h		fuse2fs|-h|	e2fsprogs:misc/fuse2fs.c:4566	parsed	target FUSE2FS_HELP; handled by key in fuse2fs_opt_proc
+fuse2fs	-o	acl	fuse2fs|-o|acl	e2fsprogs:misc/fuse2fs.c:4555	parsed	target acl=1; stored in struct fuse2fs field acl
+fuse2fs	-o	bsddf	fuse2fs|-o|bsddf	e2fsprogs:misc/fuse2fs.c:4546	parsed	target minixdf=0; stored in struct fuse2fs field minixdf
+fuse2fs	-o	cache_size=%s	fuse2fs|-o|cache_size=%s	e2fsprogs:misc/fuse2fs.c:4561	parsed	target FUSE2FS_CACHE_SIZE; handled by key in fuse2fs_opt_proc
+fuse2fs	-o	directio	fuse2fs|-o|directio	e2fsprogs:misc/fuse2fs.c:4554	parsed	target directio=1; stored in struct fuse2fs field directio
+fuse2fs	-o	errors=panic	fuse2fs|-o|errors=panic	e2fsprogs:misc/fuse2fs.c:4544	parsed	target panic_on_error=1; stored in struct fuse2fs field panic_on_error
+fuse2fs	-o	fakeroot	fuse2fs|-o|fakeroot	e2fsprogs:misc/fuse2fs.c:4547	parsed	target fakeroot=1; stored in struct fuse2fs field fakeroot
+fuse2fs	-o	fuse2fs_debug	fuse2fs|-o|fuse2fs_debug	e2fsprogs:misc/fuse2fs.c:4548	parsed	target debug=1; stored in struct fuse2fs field debug
+fuse2fs	-o	kernel	fuse2fs|-o|kernel	e2fsprogs:misc/fuse2fs.c:4553	parsed	target kernel=1; stored in struct fuse2fs field kernel
+fuse2fs	-o	lockfile=%s	fuse2fs|-o|lockfile=%s	e2fsprogs:misc/fuse2fs.c:4562	parsed	target lockfile=0; stored in struct fuse2fs field lockfile
+fuse2fs	-o	minixdf	fuse2fs|-o|minixdf	e2fsprogs:misc/fuse2fs.c:4545	parsed	target minixdf=1; stored in struct fuse2fs field minixdf
+fuse2fs	-o	no_default_opts	fuse2fs|-o|no_default_opts	e2fsprogs:misc/fuse2fs.c:4549	parsed	target no_default_opts=1; stored in struct fuse2fs field no_default_opts
+fuse2fs	-o	noacl	fuse2fs|-o|noacl	e2fsprogs:misc/fuse2fs.c:4556	parsed	target acl=0; stored in struct fuse2fs field acl
+fuse2fs	-o	noblock_validity	fuse2fs|-o|noblock_validity	e2fsprogs:misc/fuse2fs.c:4559	parsed	target FUSE2FS_IGNORED; handled by key in fuse2fs_opt_proc
+fuse2fs	-o	nodelalloc	fuse2fs|-o|nodelalloc	e2fsprogs:misc/fuse2fs.c:4560	parsed	target FUSE2FS_IGNORED; handled by key in fuse2fs_opt_proc
+fuse2fs	-o	noload	fuse2fs|-o|noload	e2fsprogs:misc/fuse2fs.c:4551	parsed	target norecovery=1; stored in struct fuse2fs field norecovery
+fuse2fs	-o	norecovery	fuse2fs|-o|norecovery	e2fsprogs:misc/fuse2fs.c:4550	parsed	target norecovery=1; stored in struct fuse2fs field norecovery
+fuse2fs	-o	offset=%lu	fuse2fs|-o|offset=%lu	e2fsprogs:misc/fuse2fs.c:4552	parsed	target offset=0; stored in struct fuse2fs field offset
+fuse2fs	-o	ro	fuse2fs|-o|ro	e2fsprogs:misc/fuse2fs.c:4542	parsed	target ro=1; stored in struct fuse2fs field ro
+fuse2fs	-o	rw	fuse2fs|-o|rw	e2fsprogs:misc/fuse2fs.c:4543	parsed	target ro=0; stored in struct fuse2fs field ro
+fuse2fs	-o	user_xattr	fuse2fs|-o|user_xattr	e2fsprogs:misc/fuse2fs.c:4558	parsed	target FUSE2FS_IGNORED; handled by key in fuse2fs_opt_proc
+fuse2fs	env	FUSE2FS_ALLOC_ALL_BLOCKS	fuse2fs|env|FUSE2FS_ALLOC_ALL_BLOCKS	e2fsprogs:misc/fuse2fs.c:4728	parsed	read by misc/fuse2fs.c via getenv
+fuse2fs	env	FUSE2FS_LOGFILE	fuse2fs|env|FUSE2FS_LOGFILE	e2fsprogs:misc/fuse2fs.c:924	parsed	read by misc/fuse2fs.c via getenv
+libext2fs	env	E2FSPROGS_FAKE_TIME	libext2fs|env|E2FSPROGS_FAKE_TIME	e2fsprogs:lib/ext2fs/initialize.c:133	text-only	read via ext2fs_safe_getenv when a filesystem is created (ext2fs_initialize) and when one is opened (ext2fs_open2); sets fs->now, the time every timestamp written to disk comes from; read only when SOURCE_DATE_EPOCH is not set; also read at e2fsprogs:lib/ext2fs/openfs.c:157
+libext2fs	env	SOURCE_DATE_EPOCH	libext2fs|env|SOURCE_DATE_EPOCH	e2fsprogs:lib/ext2fs/initialize.c:128	text-only	read via ext2fs_safe_getenv when a filesystem is created (ext2fs_initialize) and when one is opened (ext2fs_open2); sets fs->now, the time every timestamp written to disk comes from; read first, wins over E2FSPROGS_FAKE_TIME, and sets EXT2_FLAG2_USE_FAKE_TIME; also read at e2fsprogs:lib/ext2fs/openfs.c:152
+mke2fs.conf	hugefiles_align_disk		mke2fs.conf|hugefiles_align_disk|	e2fsprogs:misc/mk_hugefiles.c:388	parsed	type bool; default=0
+mke2fs.conf	hugefiles_align		mke2fs.conf|hugefiles_align|	e2fsprogs:misc/mk_hugefiles.c:385	parsed	type string; default="0"
+mke2fs.conf	hugefiles_digits		mke2fs.conf|hugefiles_digits|	e2fsprogs:misc/mk_hugefiles.c:412	parsed	type int; default=5
+mke2fs.conf	hugefiles_dir		mke2fs.conf|hugefiles_dir|	e2fsprogs:misc/mk_hugefiles.c:404	parsed	type string; default="/"
+mke2fs.conf	hugefiles_gid		mke2fs.conf|hugefiles_gid|	e2fsprogs:misc/mk_hugefiles.c:376	parsed	type int; default=0
+mke2fs.conf	hugefiles_name		mke2fs.conf|hugefiles_name|	e2fsprogs:misc/mk_hugefiles.c:410	parsed	type string; default="hugefile"
+mke2fs.conf	hugefiles_size		mke2fs.conf|hugefiles_size|	e2fsprogs:misc/mk_hugefiles.c:382	parsed	type string; default="0"
+mke2fs.conf	hugefiles_slack		mke2fs.conf|hugefiles_slack|	e2fsprogs:misc/mk_hugefiles.c:379	parsed	type string; default="1M"
+mke2fs.conf	hugefiles_uid		mke2fs.conf|hugefiles_uid|	e2fsprogs:misc/mk_hugefiles.c:375	parsed	type int; default=0
+mke2fs.conf	hugefiles_umask		mke2fs.conf|hugefiles_umask|	e2fsprogs:misc/mk_hugefiles.c:377	parsed	type int; default=077
+mke2fs.conf	make_hugefiles		mke2fs.conf|make_hugefiles|	e2fsprogs:misc/mk_hugefiles.c:369	parsed	type bool; default=0
+mke2fs.conf	num_hugefiles		mke2fs.conf|num_hugefiles|	e2fsprogs:misc/mk_hugefiles.c:378	parsed	type int; default=0
+mke2fs.conf	zero_hugefiles		mke2fs.conf|zero_hugefiles|	e2fsprogs:misc/mk_hugefiles.c:401	parsed	type bool; default=zero_hugefile
+resize2fs	-F		resize2fs|-F|	e2fsprogs:resize/main.c:299	parsed	takes no argument; first assignment: flush = 1;
+resize2fs	-M		resize2fs|-M|	e2fsprogs:resize/main.c:302	parsed	takes no argument; first assignment: force_min_size = 1;
+resize2fs	-P		resize2fs|-P|	e2fsprogs:resize/main.c:305	parsed	takes no argument; first assignment: print_min_size = 1;
+resize2fs	-S		resize2fs|-S|	e2fsprogs:resize/main.c:314	parsed	takes an argument; first assignment: use_stride = atoi(optarg);
+resize2fs	-b		resize2fs|-b|	e2fsprogs:resize/main.c:317	parsed	takes no argument; first assignment: flags |= RESIZE_ENABLE_64BIT;
+resize2fs	-d		resize2fs|-d|	e2fsprogs:resize/main.c:308	parsed	takes an argument; first assignment: flags |= atoi(optarg);
+resize2fs	-d	0x0001	resize2fs|-d|0x0001	e2fsprogs:resize/resize2fs.h:75	text-only	RESIZE_DEBUG_IO
+resize2fs	-d	0x0002	resize2fs|-d|0x0002	e2fsprogs:resize/resize2fs.h:76	text-only	RESIZE_DEBUG_BMOVE
+resize2fs	-d	0x0004	resize2fs|-d|0x0004	e2fsprogs:resize/resize2fs.h:77	text-only	RESIZE_DEBUG_INODEMAP
+resize2fs	-d	0x0008	resize2fs|-d|0x0008	e2fsprogs:resize/resize2fs.h:78	text-only	RESIZE_DEBUG_ITABLEMOVE
+resize2fs	-d	0x0010	resize2fs|-d|0x0010	e2fsprogs:resize/resize2fs.h:79	text-only	RESIZE_DEBUG_RTRACK
+resize2fs	-d	0x0020	resize2fs|-d|0x0020	e2fsprogs:resize/resize2fs.h:80	text-only	RESIZE_DEBUG_MIN_CALC
+resize2fs	-f		resize2fs|-f|	e2fsprogs:resize/main.c:296	parsed	takes no argument; first assignment: force = 1;
+resize2fs	-h		resize2fs|-h|	e2fsprogs:resize/main.c:293	parsed	takes no argument
+resize2fs	-p		resize2fs|-p|	e2fsprogs:resize/main.c:311	parsed	takes no argument; first assignment: flags |= RESIZE_PERCENT_COMPLETE;
+resize2fs	-s		resize2fs|-s|	e2fsprogs:resize/main.c:320	parsed	takes no argument; first assignment: flags |= RESIZE_DISABLE_64BIT;
+resize2fs	-z		resize2fs|-z|	e2fsprogs:resize/main.c:323	parsed	takes an argument; first assignment: undo_file = optarg;
+resize2fs	env	E2FSPROGS_UNDO_DIR	resize2fs|env|E2FSPROGS_UNDO_DIR	e2fsprogs:resize/main.c:199	parsed	read by resize/main.c via getenv
+resize2fs	env	RESIZE2FS_FORCE_ITABLE_INIT	resize2fs|env|RESIZE2FS_FORCE_ITABLE_INIT	e2fsprogs:resize/resize2fs.c:941	parsed	read by resize/resize2fs.c via getenv
+resize2fs	env	RESIZE2FS_FORCE_LAZY_ITABLE_INIT	resize2fs|env|RESIZE2FS_FORCE_LAZY_ITABLE_INIT	e2fsprogs:resize/resize2fs.c:940	parsed	read by resize/resize2fs.c via getenv
+resize2fs	env	RESIZE2FS_KERNEL_VERSION	resize2fs|env|RESIZE2FS_KERNEL_VERSION	e2fsprogs:resize/online.c:69	parsed	read by resize/online.c via getenv; also read at e2fsprogs:resize/online.c:70
+resize2fs	env	TEST_IO_BLOCK	resize2fs|env|TEST_IO_BLOCK	e2fsprogs:resize/main.c:401	parsed	read by resize/main.c via getenv
+resize2fs	env	TEST_IO_FLAGS	resize2fs|env|TEST_IO_FLAGS	e2fsprogs:resize/main.c:401	parsed	read by resize/main.c via getenv
+tune2fs	-C		tune2fs|-C|	e2fsprogs:misc/tune2fs.c:2010	parsed	takes an argument; first assignment: mount_count = strtoul(optarg, &tmp, 0);
+tune2fs	-E		tune2fs|-E|	e2fsprogs:misc/tune2fs.c:2037	parsed	takes an argument; first assignment: extended_cmd = optarg;
+tune2fs	-E	^test_fs	tune2fs|-E|^test_fs	e2fsprogs:misc/tune2fs.c:2333	parsed	
+tune2fs	-E	clear-mmp	tune2fs|-E|clear-mmp	e2fsprogs:misc/tune2fs.c:2292	parsed	alias of clear_mmp
+tune2fs	-E	clear_mmp	tune2fs|-E|clear_mmp	e2fsprogs:misc/tune2fs.c:2293	parsed	alias of clear-mmp
+tune2fs	-E	encoding	tune2fs|-E|encoding	e2fsprogs:misc/tune2fs.c:2396	parsed	
+tune2fs	-E	encoding_flags	tune2fs|-E|encoding_flags	e2fsprogs:misc/tune2fs.c:2423	parsed	
+tune2fs	-E	force_fsck	tune2fs|-E|force_fsck	e2fsprogs:misc/tune2fs.c:2325	parsed	
+tune2fs	-E	hash-alg	tune2fs|-E|hash-alg	e2fsprogs:misc/tune2fs.c:2367	parsed	alias of hash_alg
+tune2fs	-E	hash_alg	tune2fs|-E|hash_alg	e2fsprogs:misc/tune2fs.c:2366	parsed	alias of hash-alg
+tune2fs	-E	mmp_update_interval	tune2fs|-E|mmp_update_interval	e2fsprogs:misc/tune2fs.c:2295	parsed	
+tune2fs	-E	mount_opts	tune2fs|-E|mount_opts	e2fsprogs:misc/tune2fs.c:2385	parsed	
+tune2fs	-E	orphan_file_size	tune2fs|-E|orphan_file_size	e2fsprogs:misc/tune2fs.c:2429	parsed	
+tune2fs	-E	stride	tune2fs|-E|stride	e2fsprogs:misc/tune2fs.c:2337	parsed	
+tune2fs	-E	stripe-width	tune2fs|-E|stripe-width	e2fsprogs:misc/tune2fs.c:2351	parsed	alias of stripe_width
+tune2fs	-E	stripe_width	tune2fs|-E|stripe_width	e2fsprogs:misc/tune2fs.c:2352	parsed	alias of stripe-width
+tune2fs	-E	test_fs	tune2fs|-E|test_fs	e2fsprogs:misc/tune2fs.c:2329	parsed	
+tune2fs	-I		tune2fs|-I|	e2fsprogs:misc/tune2fs.c:2202	parsed	takes an argument; first assignment: new_inode_size = strtoul(optarg, &tmp, 0);
+tune2fs	-J		tune2fs|-J|	e2fsprogs:misc/tune2fs.c:2101	parsed	takes an argument; first assignment: open_flag = EXT2_FLAG_RW;
+tune2fs	-J	device	tune2fs|-J|device	e2fsprogs:misc/util.c:192	parsed	
+tune2fs	-J	fast_commit_size	tune2fs|-J|fast_commit_size	e2fsprogs:misc/util.c:210	parsed	
+tune2fs	-J	location	tune2fs|-J|location	e2fsprogs:misc/util.c:218	parsed	
+tune2fs	-J	size	tune2fs|-J|size	e2fsprogs:misc/util.c:202	parsed	
+tune2fs	-J	v1_superblock	tune2fs|-J|v1_superblock	e2fsprogs:misc/util.c:224	parsed	
+tune2fs	-L		tune2fs|-L|	e2fsprogs:misc/tune2fs.c:2108	parsed	takes an argument; first assignment: new_label = optarg;
+tune2fs	-M		tune2fs|-M|	e2fsprogs:misc/tune2fs.c:2126	parsed	takes an argument; first assignment: new_last_mounted = optarg;
+tune2fs	-O		tune2fs|-O|	e2fsprogs:misc/tune2fs.c:2140	parsed	takes an argument; first assignment: features_cmd = optarg;
+tune2fs	-O	64bit	tune2fs|-O|64bit	e2fsprogs:misc/tune2fs.c:195	parsed	class=incompat; macro=EXT4_FEATURE_INCOMPAT_64BIT; mask=0x0080
+tune2fs	-O	^64bit	tune2fs|-O|^64bit	e2fsprogs:misc/tune2fs.c:225	parsed	class=incompat; macro=EXT4_FEATURE_INCOMPAT_64BIT; mask=0x0080
+tune2fs	-O	^casefold	tune2fs|-O|^casefold	e2fsprogs:misc/tune2fs.c:227	parsed	class=incompat; macro=EXT4_FEATURE_INCOMPAT_CASEFOLD; mask=0x20000; same bit as fname_encoding
+tune2fs	-O	^dir_index	tune2fs|-O|^dir_index	e2fsprogs:misc/tune2fs.c:218	parsed	class=compat; macro=EXT2_FEATURE_COMPAT_DIR_INDEX; mask=0x0020
+tune2fs	-O	^dir_nlink	tune2fs|-O|^dir_nlink	e2fsprogs:misc/tune2fs.c:231	parsed	class=ro_compat; macro=EXT4_FEATURE_RO_COMPAT_DIR_NLINK; mask=0x0020
+tune2fs	-O	^extra_isize	tune2fs|-O|^extra_isize	e2fsprogs:misc/tune2fs.c:232	parsed	class=ro_compat; macro=EXT4_FEATURE_RO_COMPAT_EXTRA_ISIZE; mask=0x0040
+tune2fs	-O	^fast_commit	tune2fs|-O|^fast_commit	e2fsprogs:misc/tune2fs.c:219	parsed	class=compat; macro=EXT4_FEATURE_COMPAT_FAST_COMMIT; mask=0x0400
+tune2fs	-O	^filetype	tune2fs|-O|^filetype	e2fsprogs:misc/tune2fs.c:222	parsed	class=incompat; macro=EXT2_FEATURE_INCOMPAT_FILETYPE; mask=0x0002
+tune2fs	-O	^flex_bg	tune2fs|-O|^flex_bg	e2fsprogs:misc/tune2fs.c:223	parsed	class=incompat; macro=EXT4_FEATURE_INCOMPAT_FLEX_BG; mask=0x0200
+tune2fs	-O	^fname_encoding	tune2fs|-O|^fname_encoding	e2fsprogs:misc/tune2fs.c:227	parsed	class=incompat; macro=EXT4_FEATURE_INCOMPAT_CASEFOLD; mask=0x20000; same bit as casefold
+tune2fs	-O	^has_journal	tune2fs|-O|^has_journal	e2fsprogs:misc/tune2fs.c:216	parsed	class=compat; macro=EXT3_FEATURE_COMPAT_HAS_JOURNAL; mask=0x0004
+tune2fs	-O	^huge_file	tune2fs|-O|^huge_file	e2fsprogs:misc/tune2fs.c:230	parsed	class=ro_compat; macro=EXT4_FEATURE_RO_COMPAT_HUGE_FILE; mask=0x0008
+tune2fs	-O	^large_file	tune2fs|-O|^large_file	e2fsprogs:misc/tune2fs.c:229	parsed	class=ro_compat; macro=EXT2_FEATURE_RO_COMPAT_LARGE_FILE; mask=0x0002
+tune2fs	-O	^metadata_csum	tune2fs|-O|^metadata_csum	e2fsprogs:misc/tune2fs.c:236	parsed	class=ro_compat; macro=EXT4_FEATURE_RO_COMPAT_METADATA_CSUM; mask=0x0400
+tune2fs	-O	^metadata_csum_seed	tune2fs|-O|^metadata_csum_seed	e2fsprogs:misc/tune2fs.c:226	parsed	class=incompat; macro=EXT4_FEATURE_INCOMPAT_CSUM_SEED; mask=0x2000
+tune2fs	-O	^mmp	tune2fs|-O|^mmp	e2fsprogs:misc/tune2fs.c:224	parsed	class=incompat; macro=EXT4_FEATURE_INCOMPAT_MMP; mask=0x0100
+tune2fs	-O	^orphan_file	tune2fs|-O|^orphan_file	e2fsprogs:misc/tune2fs.c:220	parsed	class=compat; macro=EXT4_FEATURE_COMPAT_ORPHAN_FILE; mask=0x1000
+tune2fs	-O	^project	tune2fs|-O|^project	e2fsprogs:misc/tune2fs.c:235	parsed	class=ro_compat; macro=EXT4_FEATURE_RO_COMPAT_PROJECT; mask=0x2000
+tune2fs	-O	^quota	tune2fs|-O|^quota	e2fsprogs:misc/tune2fs.c:234	parsed	class=ro_compat; macro=EXT4_FEATURE_RO_COMPAT_QUOTA; mask=0x0100
+tune2fs	-O	^read-only	tune2fs|-O|^read-only	e2fsprogs:misc/tune2fs.c:237	parsed	class=ro_compat; macro=EXT4_FEATURE_RO_COMPAT_READONLY; mask=0x1000
+tune2fs	-O	^resize_inode	tune2fs|-O|^resize_inode	e2fsprogs:misc/tune2fs.c:217	parsed	class=compat; macro=EXT2_FEATURE_COMPAT_RESIZE_INODE; mask=0x0010
+tune2fs	-O	^uninit_bg	tune2fs|-O|^uninit_bg	e2fsprogs:misc/tune2fs.c:233	parsed	class=ro_compat; macro=EXT4_FEATURE_RO_COMPAT_GDT_CSUM; mask=0x0010; same bit as uninit_groups
+tune2fs	-O	^uninit_groups	tune2fs|-O|^uninit_groups	e2fsprogs:misc/tune2fs.c:233	parsed	class=ro_compat; macro=EXT4_FEATURE_RO_COMPAT_GDT_CSUM; mask=0x0010; same bit as uninit_bg
+tune2fs	-O	casefold	tune2fs|-O|casefold	e2fsprogs:misc/tune2fs.c:199	parsed	class=incompat; macro=EXT4_FEATURE_INCOMPAT_CASEFOLD; mask=0x20000; same bit as fname_encoding
+tune2fs	-O	clear	tune2fs|-O|clear	e2fsprogs:lib/e2p/feature.c:354	parsed	pseudo-value of e2p_edit_feature2: clears all three mask words of the request
+tune2fs	-O	dir_index	tune2fs|-O|dir_index	e2fsprogs:misc/tune2fs.c:185	parsed	class=compat; macro=EXT2_FEATURE_COMPAT_DIR_INDEX; mask=0x0020
+tune2fs	-O	dir_nlink	tune2fs|-O|dir_nlink	e2fsprogs:misc/tune2fs.c:203	parsed	class=ro_compat; macro=EXT4_FEATURE_RO_COMPAT_DIR_NLINK; mask=0x0020
+tune2fs	-O	ea_inode	tune2fs|-O|ea_inode	e2fsprogs:misc/tune2fs.c:193	parsed	class=incompat; macro=EXT4_FEATURE_INCOMPAT_EA_INODE; mask=0x0400
+tune2fs	-O	encrypt	tune2fs|-O|encrypt	e2fsprogs:misc/tune2fs.c:196	parsed	class=incompat; macro=EXT4_FEATURE_INCOMPAT_ENCRYPT; mask=0x10000
+tune2fs	-O	extent	tune2fs|-O|extent	e2fsprogs:misc/tune2fs.c:191	parsed	class=incompat; macro=EXT3_FEATURE_INCOMPAT_EXTENTS; mask=0x0040; same bit as extents
+tune2fs	-O	extents	tune2fs|-O|extents	e2fsprogs:misc/tune2fs.c:191	parsed	class=incompat; macro=EXT3_FEATURE_INCOMPAT_EXTENTS; mask=0x0040; same bit as extent
+tune2fs	-O	extra_isize	tune2fs|-O|extra_isize	e2fsprogs:misc/tune2fs.c:204	parsed	class=ro_compat; macro=EXT4_FEATURE_RO_COMPAT_EXTRA_ISIZE; mask=0x0040
+tune2fs	-O	fast_commit	tune2fs|-O|fast_commit	e2fsprogs:misc/tune2fs.c:186	parsed	class=compat; macro=EXT4_FEATURE_COMPAT_FAST_COMMIT; mask=0x0400
+tune2fs	-O	filetype	tune2fs|-O|filetype	e2fsprogs:misc/tune2fs.c:190	parsed	class=incompat; macro=EXT2_FEATURE_INCOMPAT_FILETYPE; mask=0x0002
+tune2fs	-O	flex_bg	tune2fs|-O|flex_bg	e2fsprogs:misc/tune2fs.c:192	parsed	class=incompat; macro=EXT4_FEATURE_INCOMPAT_FLEX_BG; mask=0x0200
+tune2fs	-O	fname_encoding	tune2fs|-O|fname_encoding	e2fsprogs:misc/tune2fs.c:199	parsed	class=incompat; macro=EXT4_FEATURE_INCOMPAT_CASEFOLD; mask=0x20000; same bit as casefold
+tune2fs	-O	has_journal	tune2fs|-O|has_journal	e2fsprogs:misc/tune2fs.c:184	parsed	class=compat; macro=EXT3_FEATURE_COMPAT_HAS_JOURNAL; mask=0x0004
+tune2fs	-O	huge_file	tune2fs|-O|huge_file	e2fsprogs:misc/tune2fs.c:202	parsed	class=ro_compat; macro=EXT4_FEATURE_RO_COMPAT_HUGE_FILE; mask=0x0008
+tune2fs	-O	large_dir	tune2fs|-O|large_dir	e2fsprogs:misc/tune2fs.c:198	parsed	class=incompat; macro=EXT4_FEATURE_INCOMPAT_LARGEDIR; mask=0x4000
+tune2fs	-O	large_file	tune2fs|-O|large_file	e2fsprogs:misc/tune2fs.c:201	parsed	class=ro_compat; macro=EXT2_FEATURE_RO_COMPAT_LARGE_FILE; mask=0x0002
+tune2fs	-O	metadata_csum	tune2fs|-O|metadata_csum	e2fsprogs:misc/tune2fs.c:208	parsed	class=ro_compat; macro=EXT4_FEATURE_RO_COMPAT_METADATA_CSUM; mask=0x0400
+tune2fs	-O	metadata_csum_seed	tune2fs|-O|metadata_csum_seed	e2fsprogs:misc/tune2fs.c:197	parsed	class=incompat; macro=EXT4_FEATURE_INCOMPAT_CSUM_SEED; mask=0x2000
+tune2fs	-O	mmp	tune2fs|-O|mmp	e2fsprogs:misc/tune2fs.c:194	parsed	class=incompat; macro=EXT4_FEATURE_INCOMPAT_MMP; mask=0x0100
+tune2fs	-O	none	tune2fs|-O|none	e2fsprogs:lib/e2p/feature.c:353	parsed	pseudo-value of e2p_edit_feature2: clears all three mask words of the request
+tune2fs	-O	orphan_file	tune2fs|-O|orphan_file	e2fsprogs:misc/tune2fs.c:188	parsed	class=compat; macro=EXT4_FEATURE_COMPAT_ORPHAN_FILE; mask=0x1000
+tune2fs	-O	project	tune2fs|-O|project	e2fsprogs:misc/tune2fs.c:210	parsed	class=ro_compat; macro=EXT4_FEATURE_RO_COMPAT_PROJECT; mask=0x2000
+tune2fs	-O	quota	tune2fs|-O|quota	e2fsprogs:misc/tune2fs.c:207	parsed	class=ro_compat; macro=EXT4_FEATURE_RO_COMPAT_QUOTA; mask=0x0100
+tune2fs	-O	read-only	tune2fs|-O|read-only	e2fsprogs:misc/tune2fs.c:209	parsed	class=ro_compat; macro=EXT4_FEATURE_RO_COMPAT_READONLY; mask=0x1000
+tune2fs	-O	sparse_super	tune2fs|-O|sparse_super	e2fsprogs:misc/tune2fs.c:206	parsed	class=ro_compat; macro=EXT2_FEATURE_RO_COMPAT_SPARSE_SUPER; mask=0x0001
+tune2fs	-O	stable_inodes	tune2fs|-O|stable_inodes	e2fsprogs:misc/tune2fs.c:187	parsed	class=compat; macro=EXT4_FEATURE_COMPAT_STABLE_INODES; mask=0x0800
+tune2fs	-O	uninit_bg	tune2fs|-O|uninit_bg	e2fsprogs:misc/tune2fs.c:205	parsed	class=ro_compat; macro=EXT4_FEATURE_RO_COMPAT_GDT_CSUM; mask=0x0010; same bit as uninit_groups
+tune2fs	-O	uninit_groups	tune2fs|-O|uninit_groups	e2fsprogs:misc/tune2fs.c:205	parsed	class=ro_compat; macro=EXT4_FEATURE_RO_COMPAT_GDT_CSUM; mask=0x0010; same bit as uninit_bg
+tune2fs	-O	verity	tune2fs|-O|verity	e2fsprogs:misc/tune2fs.c:211	parsed	class=ro_compat; macro=EXT4_FEATURE_RO_COMPAT_VERITY; mask=0x8000
+tune2fs	-Q		tune2fs|-Q|	e2fsprogs:misc/tune2fs.c:2149	parsed	takes an argument; first assignment: Q_flag = 1;
+tune2fs	-Q	^grp	tune2fs|-Q|^grp	e2fsprogs:misc/tune2fs.c:1906	parsed	matched by prefix (strncmp)
+tune2fs	-Q	^prj	tune2fs|-Q|^prj	e2fsprogs:misc/tune2fs.c:1910	parsed	matched by prefix (strncmp)
+tune2fs	-Q	^usr	tune2fs|-Q|^usr	e2fsprogs:misc/tune2fs.c:1902	parsed	matched by prefix (strncmp)
+tune2fs	-Q	grp	tune2fs|-Q|grp	e2fsprogs:misc/tune2fs.c:1904	parsed	matched by prefix (strncmp)
+tune2fs	-Q	prj	tune2fs|-Q|prj	e2fsprogs:misc/tune2fs.c:1908	parsed	matched by prefix (strncmp)
+tune2fs	-Q	usr	tune2fs|-Q|usr	e2fsprogs:misc/tune2fs.c:1900	parsed	matched by prefix (strncmp)
+tune2fs	-T		tune2fs|-T|	e2fsprogs:misc/tune2fs.c:2171	parsed	takes an argument; first assignment: T_flag = 1;
+tune2fs	-U		tune2fs|-U|	e2fsprogs:misc/tune2fs.c:2196	parsed	takes an argument; first assignment: requested_uuid = optarg;
+tune2fs	-U	<uuid string>	tune2fs|-U|<uuid string>	e2fsprogs:misc/tune2fs.c:3643	parsed	any other argument goes to uuid_parse
+tune2fs	-U	clear	tune2fs|-U|clear	e2fsprogs:misc/tune2fs.c:3637	parsed	compared with requested_uuid by strcasecmp
+tune2fs	-U	null	tune2fs|-U|null	e2fsprogs:misc/tune2fs.c:3636	parsed	compared with requested_uuid by strcasecmp
+tune2fs	-U	random	tune2fs|-U|random	e2fsprogs:misc/tune2fs.c:3641	parsed	compared with requested_uuid by strcasecmp
+tune2fs	-U	time	tune2fs|-U|time	e2fsprogs:misc/tune2fs.c:3639	parsed	compared with requested_uuid by strcasecmp
+tune2fs	-c		tune2fs|-c|	e2fsprogs:misc/tune2fs.c:1992	parsed	takes an argument; first assignment: open_flag = EXT2_FLAG_RW;
+tune2fs	-c	random	tune2fs|-c|random	e2fsprogs:misc/tune2fs.c:1995	parsed	literal compared with optarg by strcmp
+tune2fs	-e		tune2fs|-e|	e2fsprogs:misc/tune2fs.c:2021	parsed	takes an argument; first assignment: errors = EXT2_ERRORS_CONTINUE;
+tune2fs	-e	continue	tune2fs|-e|continue	e2fsprogs:misc/tune2fs.c:2022	parsed	literal compared with optarg by strcmp
+tune2fs	-e	panic	tune2fs|-e|panic	e2fsprogs:misc/tune2fs.c:2026	parsed	literal compared with optarg by strcmp
+tune2fs	-e	remount-ro	tune2fs|-e|remount-ro	e2fsprogs:misc/tune2fs.c:2024	parsed	literal compared with optarg by strcmp
+tune2fs	-f		tune2fs|-f|	e2fsprogs:misc/tune2fs.c:2041	parsed	takes no argument
+tune2fs	-g		tune2fs|-g|	e2fsprogs:misc/tune2fs.c:2044	parsed	takes an argument; first assignment: resgid = strtoul(optarg, &tmp, 0);
+tune2fs	-i		tune2fs|-i|	e2fsprogs:misc/tune2fs.c:2064	parsed	takes an argument; first assignment: interval = strtoul(optarg, &tmp, 0);
+tune2fs	-j		tune2fs|-j|	e2fsprogs:misc/tune2fs.c:2096	parsed	takes no argument; first assignment: journal_size = -1;
+tune2fs	-l		tune2fs|-l|	e2fsprogs:misc/tune2fs.c:2105	parsed	takes no argument; first assignment: l_flag = 1;
+tune2fs	-m		tune2fs|-m|	e2fsprogs:misc/tune2fs.c:2114	parsed	takes an argument; first assignment: reserved_ratio = strtod(optarg, &tmp);
+tune2fs	-o		tune2fs|-o|	e2fsprogs:misc/tune2fs.c:2131	parsed	takes an argument; first assignment: mntopts_cmd = optarg;
+tune2fs	-o	MNTOPT_<n>	tune2fs|-o|MNTOPT_<n>	e2fsprogs:lib/e2p/mntopts.c:70	parsed	bit n, 0 to 31, of s_default_mount_opts without a name in the table
+tune2fs	-o	acl	tune2fs|-o|acl	e2fsprogs:lib/e2p/mntopts.c:31	parsed	macro=EXT2_DEFM_ACL; mask=0x0008; a leading ^ clears it (e2p_edit_mntopts)
+tune2fs	-o	block_validity	tune2fs|-o|block_validity	e2fsprogs:lib/e2p/mntopts.c:37	parsed	macro=EXT4_DEFM_BLOCK_VALIDITY; mask=0x0200; a leading ^ clears it (e2p_edit_mntopts)
+tune2fs	-o	bsdgroups	tune2fs|-o|bsdgroups	e2fsprogs:lib/e2p/mntopts.c:29	parsed	macro=EXT2_DEFM_BSDGROUPS; mask=0x0002; a leading ^ clears it (e2p_edit_mntopts)
+tune2fs	-o	debug	tune2fs|-o|debug	e2fsprogs:lib/e2p/mntopts.c:28	parsed	macro=EXT2_DEFM_DEBUG; mask=0x0001; a leading ^ clears it (e2p_edit_mntopts)
+tune2fs	-o	discard	tune2fs|-o|discard	e2fsprogs:lib/e2p/mntopts.c:38	parsed	macro=EXT4_DEFM_DISCARD; mask=0x0400; a leading ^ clears it (e2p_edit_mntopts)
+tune2fs	-o	journal_data	tune2fs|-o|journal_data	e2fsprogs:lib/e2p/mntopts.c:33	parsed	macro=EXT3_DEFM_JMODE_DATA; mask=0x0020; a leading ^ clears it (e2p_edit_mntopts)
+tune2fs	-o	journal_data_ordered	tune2fs|-o|journal_data_ordered	e2fsprogs:lib/e2p/mntopts.c:34	parsed	macro=EXT3_DEFM_JMODE_ORDERED; mask=0x0040; a leading ^ clears it (e2p_edit_mntopts)
+tune2fs	-o	journal_data_writeback	tune2fs|-o|journal_data_writeback	e2fsprogs:lib/e2p/mntopts.c:35	parsed	macro=EXT3_DEFM_JMODE_WBACK; mask=0x0060; a leading ^ clears it (e2p_edit_mntopts)
+tune2fs	-o	nobarrier	tune2fs|-o|nobarrier	e2fsprogs:lib/e2p/mntopts.c:36	parsed	macro=EXT4_DEFM_NOBARRIER; mask=0x0100; a leading ^ clears it (e2p_edit_mntopts)
+tune2fs	-o	nodelalloc	tune2fs|-o|nodelalloc	e2fsprogs:lib/e2p/mntopts.c:39	parsed	macro=EXT4_DEFM_NODELALLOC; mask=0x0800; a leading ^ clears it (e2p_edit_mntopts)
+tune2fs	-o	uid16	tune2fs|-o|uid16	e2fsprogs:lib/e2p/mntopts.c:32	parsed	macro=EXT2_DEFM_UID16; mask=0x0010; a leading ^ clears it (e2p_edit_mntopts)
+tune2fs	-o	user_xattr	tune2fs|-o|user_xattr	e2fsprogs:lib/e2p/mntopts.c:30	parsed	macro=EXT2_DEFM_XATTR_USER; mask=0x0004; a leading ^ clears it (e2p_edit_mntopts)
+tune2fs	-r		tune2fs|-r|	e2fsprogs:misc/tune2fs.c:2156	parsed	takes an argument; first assignment: reserved_blocks = strtoul(optarg, &tmp, 0);
+tune2fs	-s		tune2fs|-s|	e2fsprogs:misc/tune2fs.c:2167	parsed	takes an argument; first assignment: s_flag = atoi(optarg);
+tune2fs	-u		tune2fs|-u|	e2fsprogs:misc/tune2fs.c:2176	parsed	takes an argument; first assignment: resuid = strtoul(optarg, &tmp, 0);
+tune2fs	-z		tune2fs|-z|	e2fsprogs:misc/tune2fs.c:2221	parsed	takes an argument; first assignment: undo_file = optarg;
+tune2fs	env	E2FSPROGS_UNDO_DIR	tune2fs|env|E2FSPROGS_UNDO_DIR	e2fsprogs:misc/tune2fs.c:2988	parsed	read by misc/tune2fs.c via getenv
+tune2fs	env	TEST_IO_BLOCK	tune2fs|env|TEST_IO_BLOCK	e2fsprogs:misc/tune2fs.c:310	parsed	read by misc/tune2fs.c via getenv; also read at e2fsprogs:misc/tune2fs.c:1712
+tune2fs	env	TEST_IO_DEBUG	tune2fs|env|TEST_IO_DEBUG	e2fsprogs:misc/tune2fs.c:3213	parsed	read by misc/tune2fs.c via getenv
+tune2fs	env	TEST_IO_FLAGS	tune2fs|env|TEST_IO_FLAGS	e2fsprogs:misc/tune2fs.c:310	parsed	read by misc/tune2fs.c via getenv; also read at e2fsprogs:misc/tune2fs.c:1712, e2fsprogs:misc/tune2fs.c:3213
+tune2fs	env	TUNE2FS_FORCE_PROMPT	tune2fs|env|TUNE2FS_FORCE_PROMPT	e2fsprogs:misc/tune2fs.c:483	parsed	read by misc/tune2fs.c via getenv

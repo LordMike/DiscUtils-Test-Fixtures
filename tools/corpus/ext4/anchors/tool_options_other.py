@@ -9,7 +9,7 @@ Needs:  Python 3.8+, standard library only; git on PATH only when the tree at
         --src-root defaults to $CORPUS_SRC, else ~/.cache/corpus-src.
         --linux-tag is accepted for a uniform command line; this list reads only e2fsprogs.
 
-What it lists (item form `<tool>:<option>`, `e2fsck.conf:<section>/<key>`, `env:<NAME>`):
+What it lists (as extracted, item form `<tool>:<option>`; the written list reshapes every row to tool|option|value, see recipe_rows, `e2fsck.conf:<section>/<key>`, `env:<NAME>`):
   tune2fs   getopt letters and the arguments they compare with literals, -E keys, -O features that
             can be set and cleared (ok_features / clear_ok_features resolved through
             lib/e2p/feature.c), -o default mount options (lib/e2p/mntopts.c), -U forms, -J keys
@@ -31,6 +31,12 @@ conditional are read.
 Exit status: 0 on success; 1 on any missing file, struct, table, function or call, unresolved key,
 parse failure, timeout (60 s per file, 600 s in total, checked after each file) or self-check
 mismatch.  Nothing is ever written in place of an error.
+
+Output shape (all four recipe lists): header `item<TAB>group<TAB>value<TAB>key<TAB>ref<TAB>how<TAB>notes`; key is the full
+item|group|value and unique in the list (rows that share a key are merged, the others' refs go to the notes, and each merge is
+reported on stderr as "DUPLICATE KEY merged"). `--at-tag TAG` reruns at another tag (a v1.* tag is an e2fsprogs tag, any other a
+linux tag; `linux=TAG,e2fsprogs=TAG` sets both) and overrides --linux-tag / --e2fsprogs-tag. Every input has a "required from"
+tag (REQUIRED_FROM): before it a missing input gives one `not-present` row (empty ref, how `absent`), from it on a failure.
 """
 import argparse
 import bisect
@@ -72,10 +78,9 @@ class Fatal(Exception):
 
 
 class Missing(Fatal):
-    """An optional input that does not exist at this release."""
-
-
-REQUIRED = {"misc/tune2fs.c", "lib/e2p/feature.c", "lib/ext2fs/ext2_fs.h", "e2fsck/unix.c", "lib/e2p/mntopts.c"}
+    """An input that does not exist yet at this release (before the tag it is required from)."""
+    rel = None
+    since = None
 
 
 # --------------------------------------------------------------------------- source access
@@ -96,21 +101,30 @@ class Tree:
                 raise Fatal("no tree at %s and no git checkout under %s" % (self.dir, base))
         self._cache = {}
 
+    def _missing(self, rel, msg):
+        """Fatal when the input is required at this tag (or undeclared), Missing before the tag it is required from."""
+        since = REQUIRED_FROM.get(rel)
+        if since is None or required_at(self.tag, since):
+            return Fatal(msg + " (required from %s)" % (since or "an undeclared tag"))
+        e = Missing(msg)
+        e.rel, e.since = rel, since
+        return e
+
     def read(self, rel):
         if rel in self._cache:
             return self._cache[rel]
         if self.fs:
             p = os.path.join(self.dir, rel)
             if not os.path.isfile(p):
-                raise (Fatal if rel in REQUIRED else Missing)("missing file %s:%s at %s" % (self.name, rel, self.tag))
+                raise self._missing(rel, "missing file %s:%s at %s" % (self.name, rel, self.tag))
             with open(p, "rb") as f:
                 data = f.read()
         else:
             r = subprocess.run(["git", "-C", self.git_dir, "show", "%s:%s" % (self.tag, rel)],
                                stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             if r.returncode != 0:
-                raise (Fatal if rel in REQUIRED else Missing)("git show %s:%s failed in %s: %s"
-                            % (self.tag, rel, self.git_dir, r.stderr.decode("utf-8", "replace").strip()))
+                raise self._missing(rel, "git show %s:%s failed in %s: %s"
+                                % (self.tag, rel, self.git_dir, r.stderr.decode("utf-8", "replace").strip()))
             data = r.stdout
         txt = data.decode("utf-8", "replace").replace("\r\n", "\n")
         self._cache[rel] = txt
@@ -379,10 +393,11 @@ class Rows:
                 r["how"] = r["how"]
             return
         self.d[key] = {"group": group, "item": item, "value": value, "ref": ref, "how": how,
-                       "notes": notes, "also": []}
+                       "notes": notes, "also": list(also or [])}
 
-    def write(self, path):
-        lines = ["item\tgroup\tvalue\tref\thow\tnotes"]
+    def write(self, path, absent=()):
+        """Writes the recipe list; returns (rows written, keys merged)."""
+        old = []
         for key in sorted(self.d, key=lambda k: (k[0], k[1], k[2], self.d[k]["ref"])):
             r = self.d[key]
             notes = r["notes"]
@@ -390,13 +405,13 @@ class Rows:
                 al = sorted(set(r["also"]) - {r["ref"]})
                 if al:
                     notes = (notes + "; " if notes else "") + "also read at " + ", ".join(al)
-            for f in (r["item"], r["group"], r["value"], r["ref"], notes):
-                if "\t" in f or "\n" in f:
-                    raise Fatal("tab or newline in field: %r" % f)
-            lines.append("\t".join([r["item"], r["group"], r["value"], r["ref"], r["how"], notes]))
-        with open(path, "w", encoding="utf-8", newline="\n") as f:
-            f.write("\n".join(lines) + "\n")
-        return len(lines) - 1
+            old.append((r["item"], r["group"], r["value"], r["ref"], r["how"], notes))
+        try:
+            n, dups = write_recipe_tsv(path, recipe_rows(old) + list(absent))
+        except ValueError as e:
+            raise Fatal(str(e))
+        report_dups(dups)
+        return n, len(dups)
 
 
 # --------------------------------------------------------------------------- the extractor
@@ -405,6 +420,7 @@ class Extractor:
         self.t = tree
         self.b = budget
         self.rows = Rows()
+        self.absent_rows = {}
         self.src = {}
         self.checks = []   # (name, ok, detail)
 
@@ -428,6 +444,16 @@ class Extractor:
 
     def check(self, name, ok, detail):
         self.checks.append((name, ok, detail))
+
+    def absent(self, rel, what):
+        """An input that is not there: a failure from the tag it is required from (or when it is not declared), otherwise
+        one not-present row."""
+        since = REQUIRED_FROM.get(rel)
+        if since is None or required_at(self.t.tag, since):
+            raise Fatal("missing input %s (required from %s) at %s" % (rel, since or "an undeclared tag", self.t.tag))
+        if rel not in self.absent_rows:
+            self.absent_rows[rel] = absent_row("e2fsprogs:" + rel, self.t.tag, since)
+        print("NOTE: input %s is not present at %s (required from %s); %s" % (rel, self.t.tag, since, what), file=sys.stderr)
 
     # ---- resolving identifiers to literals
     def resolve(self, sf, off, expr, scope_files, depth=0):
@@ -798,7 +824,7 @@ def do_e2fsck(x):
     x.check("e2fsck.conf call sites vs raw text count", raw == total, "%d parsed, %d in text" % (total, raw))
     # man page cross-check
     if not x.t.exists("e2fsck/e2fsck.conf.5.in"):
-        print("SKIP: optional input e2fsck/e2fsck.conf.5.in is not present at %s; man page cross-check not done" % x.t.tag, file=sys.stderr)
+        x.absent("e2fsck/e2fsck.conf.5.in", "man page cross-check not done")
         return files
     man = x.t.read("e2fsck/e2fsck.conf.5.in").split("\n")
     sec = None
@@ -840,7 +866,7 @@ def do_envs(x, e2fsck_files):
         scope.append(("e2fsck", fr))
     for fr in ("misc/tune2fs.c", "misc/e4defrag.c", "misc/e2undo.c", "misc/fuse2fs.c", "misc/mk_hugefiles.c", "misc/e2label.c"):
         if not x.t.exists(fr):
-            print("SKIP: optional input %s is not present at %s; its getenv calls were not read" % (fr, x.t.tag), file=sys.stderr)
+            x.absent(fr, "its getenv calls were not read")
             continue
         scope.append((os.path.basename(fr)[:-2], fr))
     for fr in x.t.listdir("resize", ".c"):
@@ -888,7 +914,7 @@ def do_small_getopts(x):
         if x.t.exists(rel_):
             x.getopt_list(tool, rel_, tool + "/getopt")
         else:
-            print("SKIP: optional input %s is not present at %s; %s options not read" % (rel_, x.t.tag, tool), file=sys.stderr)
+            x.absent(rel_, "%s options not read" % tool)
     # e2label
     rel = "misc/e2label.c"
     sf = x.sf(rel)
@@ -962,7 +988,7 @@ def do_debugfs(x):
     if x.t.exists("misc/e2freefrag.c"):
         dfiles.append("misc/e2freefrag.c")
     else:
-        print("SKIP: optional input misc/e2freefrag.c is not present at %s; its debugfs handlers not read" % x.t.tag, file=sys.stderr)
+        x.absent("misc/e2freefrag.c", "its debugfs handlers not read")
     for fr in dfiles:
         sf = x.sf(fr)
         for nm, lst in sf.defs().items():
@@ -971,7 +997,7 @@ def do_debugfs(x):
     total = lines_total = 0
     for ct in ("debugfs/debug_cmds.ct", "debugfs/extent_cmds.ct"):
         if ct != "debugfs/debug_cmds.ct" and not x.t.exists(ct):
-            print("SKIP: optional input %s is not present at %s; its commands not read" % (ct, x.t.tag), file=sys.stderr)
+            x.absent(ct, "its commands not read")
             continue
         text = x.t.read(ct)
         reqs = list(re.finditer(r"^request\s+(\w+)\s*,\s*\"((?:[^\"\\]|\\.)*)\"\s*,\s*([^;]+);", text, re.M))
@@ -1012,14 +1038,192 @@ def do_debugfs(x):
             raise Fatal("field-edit handler %s not found in debugfs/*.c" % hname)
 
 
+def do_libext2fs_env(x):
+    """The time environment variables of libext2fs. Every e2fsprogs program that creates or opens a filesystem reads them in
+    ext2fs_initialize / ext2fs_open2, and the value is what fs->now (the timestamps written to disk) comes from. The other
+    getenv calls of lib/ext2fs (E2FSPROGS_BITMAP_STATS, E2FSPROGS_SKIP_PROGRESS, EXT2FS_PRETEND_*, EXT2FS_NO_MTAB_OK, TEST_IO_*)
+    have no on-disk effect and are out of scope (conventions section 3)."""
+    names = ("SOURCE_DATE_EPOCH", "E2FSPROGS_FAKE_TIME")
+    sites = {n: [] for n in names}
+    raw_count = 0
+    for rel in ("lib/ext2fs/initialize.c", "lib/ext2fs/openfs.c"):
+        text = x.t.read(rel)
+        clean = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text, flags=re.S)
+        for n in names:
+            for m in re.finditer(r"(?:ext2fs_safe_)?getenv\s*\(\s*\"%s\"\s*\)" % n, clean):
+                sites[n].append((rel, clean.count("\n", 0, m.start()) + 1))
+        raw_count += len(re.findall(r"getenv\s*\(\s*\"(?:SOURCE_DATE_EPOCH|E2FSPROGS_FAKE_TIME)\"", clean))
+    n_sites = sum(len(v) for v in sites.values())
+    x.check("libext2fs time getenv calls vs raw text count", n_sites == raw_count,
+            "%d parsed, %d in text" % (n_sites, raw_count))
+    for n in names:
+        if not sites[n]:
+            if x.t.tag == DEFAULT_E2_TAG:
+                raise Fatal("getenv(%s) not found in lib/ext2fs/initialize.c or openfs.c at %s" % (n, x.t.tag))
+            continue
+        first = sites[n][0]
+        also = ["e2fsprogs:%s:%d" % s_ for s_ in sites[n][1:]]
+        note = ("read via ext2fs_safe_getenv when a filesystem is created (ext2fs_initialize) and when one is opened "
+                "(ext2fs_open2); sets fs->now, the time every timestamp written to disk comes from")
+        if n == "SOURCE_DATE_EPOCH":
+            note += "; read first, wins over E2FSPROGS_FAKE_TIME, and sets EXT2_FLAG2_USE_FAKE_TIME"
+        else:
+            note += "; read only when SOURCE_DATE_EPOCH is not set"
+        x.rows.add("env/libext2fs", "env:" + n, "", "e2fsprogs:%s:%d" % first, "text-only", note, also=also)
+
+
 # --------------------------------------------------------------------------- main
+# ---------------------------------------------------------------- recipe-list output (shared by the four recipe extractors)
+# Every recipe list has the header RECIPE_HEADER; `key` is the full item|group|value and is unique in the list. Rows that share
+# a key are merged into one (the first ref stays, the others go to the notes as "also at ...") and counted on stderr.
+RECIPE_HEADER = "item\tgroup\tvalue\tkey\tref\thow\tnotes"
+
+
+def tag_tuple(tag):
+    """Version tuple of a tag (v2.6.28 -> (2, 6, 28), v1.47.4 -> (1, 47, 4)); fails on a tag with no number."""
+    nums = re.findall(r"\d+", tag)
+    if not nums:
+        raise ValueError("cannot read a version from tag %r" % tag)
+    return tuple(int(n) for n in nums)
+
+
+def required_at(tag, since):
+    """True when an input that is required from tag `since` on is required at `tag`."""
+    return tag_tuple(tag) >= tag_tuple(since)
+
+
+def absent_row(path, tag, since):
+    """The one row an input gives before the tag it is required from (instead of a failure); ref is empty on purpose."""
+    return (path, "not-present", tag, "", "absent", "input required from %s; not present at %s" % (since, tag))
+
+
+def resolve_at_tag(spec, linux_tag, e2fsprogs_tag):
+    """--at-tag SPEC: `TAG` (a v1.* tag is an e2fsprogs tag, any other a linux tag) or `linux=TAG,e2fsprogs=TAG`."""
+    for part in [p.strip() for p in spec.split(",") if p.strip()]:
+        name, eq, tag = part.partition("=")
+        if not eq:
+            name, tag = ("e2fsprogs" if re.match(r"v1\.\d", part) else "linux"), part
+        if name == "linux":
+            linux_tag = tag
+        elif name == "e2fsprogs":
+            e2fsprogs_tag = tag
+        else:
+            raise ValueError("--at-tag: unknown source %r (linux or e2fsprogs)" % name)
+    return linux_tag, e2fsprogs_tag
+
+
+def write_recipe_tsv(path, rows):
+    """rows: (item, group, value, ref, how, notes) tuples. Writes the list sorted by key and re-reads it as a self-check.
+    Returns (row count, [(key, [refs])] of the keys that were merged)."""
+    merged = {}
+    for item, group, value, ref, how, notes in rows:
+        for cell in (item, group, value, ref, how, notes):
+            if "\t" in cell or "\n" in cell or "\r" in cell:
+                raise ValueError("tab or line break in a cell: %r" % (cell,))
+        key = "%s|%s|%s" % (item, group, value)
+        merged.setdefault(key, []).append((ref, item, group, value, how, notes))
+    out, dups = [], []
+    for key in sorted(merged):
+        group_rows = sorted(merged[key])
+        ref, item, group, value, how, notes = group_rows[0]
+        if len(group_rows) > 1:
+            more = [r[0] for r in group_rows[1:] if r[0] and r[0] != ref]
+            dups.append((key, [ref] + more))
+            if more:
+                notes = (notes + "; " if notes else "") + "also at " + ", ".join(more)
+        out.append("\t".join((item, group, value, key, ref, how, notes)))
+    tmp = path + ".tmp"
+    d = os.path.dirname(os.path.abspath(path))
+    os.makedirs(d, exist_ok=True)
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        f.write(RECIPE_HEADER + "\n" + "\n".join(out) + "\n")
+    # self-check of the written file: header, 7 cells, key == item|group|value, keys unique, count
+    with open(tmp, encoding="utf-8", newline="") as f:
+        lines = f.read().split("\n")
+    if lines[-1] != "" or lines[0] != RECIPE_HEADER or len(lines) - 2 != len(merged):
+        raise ValueError("self-check: the written list does not have the header and %d rows" % len(merged))
+    seen = set()
+    for ln in lines[1:-1]:
+        c = ln.split("\t")
+        if len(c) != 7 or c[3] != "|".join(c[:3]) or c[3] in seen:
+            raise ValueError("self-check: bad or duplicate row %r" % ln[:80])
+        seen.add(c[3])
+    os.replace(tmp, path)
+    return len(out), dups
+
+
+def report_dups(dups):
+    for key, refs in dups:
+        print("DUPLICATE KEY merged: %s (%s)" % (key, ", ".join(refs)), file=sys.stderr)
+    print("duplicate keys merged: %d" % len(dups), file=sys.stderr)
+
+
+
+# input -> tag from which it is required (first e2fsprogs release that has it; probed with git cat-file). Before that tag a
+# missing input gives one not-present row; from it on (or when it is not listed here) a missing input is a failure.
+REQUIRED_FROM = {
+    "misc/tune2fs.c": "v1.40", "misc/util.c": "v1.40", "lib/e2p/feature.c": "v1.40", "lib/ext2fs/ext2_fs.h": "v1.40",
+    "lib/e2p/mntopts.c": "v1.40", "e2fsck/unix.c": "v1.40", "e2fsck/e2fsck.conf.5.in": "v1.40", "resize/main.c": "v1.40",
+    "resize/resize2fs.h": "v1.40", "misc/e2label.c": "v1.40", "debugfs/debug_cmds.ct": "v1.40",
+    "debugfs/extent_cmds.ct": "v1.42.7", "misc/e2freefrag.c": "v1.41.9", "misc/e2undo.c": "v1.41.0",
+    "misc/e4defrag.c": "v1.42", "misc/mk_hugefiles.c": "v1.42.10", "misc/fuse2fs.c": "v1.43",
+    "contrib/android/e2fsdroid.c": "v1.44.0",
+}
+
+
+def recipe_rows(rows):
+    """Reshape the extracted rows (item `tool:option`, group = kind) to the item|group|value vocabulary of the case
+    records: tune2fs:-O + ^has_journal -> tune2fs|-O|^has_journal. An option row (getopt letter) has an empty value, the
+    argument kind goes to the notes; the clearing of a feature (-O-clear) is the value with a leading ^."""
+    out = []
+    for item, group, value, ref, how, notes in rows:
+        def n(extra):
+            return extra + ("; " + notes if notes else "")
+        tool, _, opt = item.partition(":")
+        if group == "debugfs-cmd":
+            out.append((tool, "command", opt, ref, how, notes))
+        elif group == "e2fsck.conf":
+            out.append((tool, opt, "", ref, how, n("type %s" % value)))
+        elif group.endswith("/getopt"):
+            out.append((tool, opt, "", ref, how, n("takes an argument" if value == "arg" else "takes no argument")))
+        elif group.endswith("/getopt-arg") or group in ("e2fsck/-E", "resize2fs/-d") or (
+                group.startswith("tune2fs/-") and group not in ("tune2fs/-O-set", "tune2fs/-O-clear")):
+            out.append((tool, opt, value, ref, how, notes))
+        elif group == "tune2fs/-O-set":
+            out.append((tool, opt, value, ref, how, notes))
+        elif group == "tune2fs/-O-clear":
+            out.append((tool, opt, "^" + value, ref, how, notes))
+        elif group == "e2label":
+            out.append((tool, opt, "", ref, how, n("type %s" % value)))
+        elif group.startswith("env/"):
+            out.append((group[len("env/"):], "env", opt, ref, how, notes))
+        elif group == "fuse2fs/mount-option":
+            if opt.startswith("-"):
+                out.append((tool, opt, "", ref, how, n("target %s" % value)))
+            else:
+                out.append((tool, "-o", opt, ref, how, n("target %s" % value)))
+        elif group == "mk_hugefiles/mke2fs.conf":
+            out.append((tool, opt.replace("fs_types/", "", 1), "", ref, how, n("type %s" % value)))
+        else:
+            raise Fatal("row with a group this list does not reshape: %r" % ((item, group, value),))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description="anchor list tool-options-other (see the file header)")
     ap.add_argument("--src-root", default=os.environ.get("CORPUS_SRC") or os.path.join(os.path.expanduser("~"), ".cache", "corpus-src"))
     ap.add_argument("--linux-tag", default="v7.3")
     ap.add_argument("--e2fsprogs-tag", default=DEFAULT_E2_TAG)
+    ap.add_argument("--at-tag", default=None,
+                    help="run at this e2fsprogs tag (a v1.* tag, or e2fsprogs=TAG); overrides --e2fsprogs-tag")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    if a.at_tag:
+        try:
+            _, a.e2fsprogs_tag = resolve_at_tag(a.at_tag, a.linux_tag, a.e2fsprogs_tag)
+        except ValueError as e:
+            print("tool_options_other: FATAL: %s" % e, file=sys.stderr)
+            return 1
     try:
         tree = Tree(a.src_root, "e2fsprogs", a.e2fsprogs_tag)
         x = Extractor(tree, Budget())
@@ -1027,11 +1231,14 @@ def main():
             try:
                 return fn(*args)
             except Missing as e:
-                print("SKIP: %s: %s; the rest of this part was not read at %s" % (label, e, a.e2fsprogs_tag), file=sys.stderr)
+                print("NOTE: %s: %s; the rest of this part was not read at %s: one not-present row" % (label, e, a.e2fsprogs_tag),
+                      file=sys.stderr)
+                x.absent_rows.setdefault(e.rel, absent_row("e2fsprogs:" + e.rel, a.e2fsprogs_tag, e.since))
                 return None
         step("tune2fs", do_tune2fs, x)
         ef = step("e2fsck", do_e2fsck, x)
         step("env", do_envs, x, ef or [])
+        step("libext2fs env", do_libext2fs_env, x)
         step("resize2fs", do_resize, x)
         step("small getopts", do_small_getopts, x)
         step("fuse2fs", do_fuse2fs, x)
@@ -1042,13 +1249,13 @@ def main():
             print("selfcheck %s: %s (%s)" % ("PASS" if ok else "FAIL", name, detail), file=sys.stderr)
         if bad:
             raise Fatal("%d self-check(s) failed" % len(bad))
-        n = x.rows.write(a.out)
+        n, n_merged = x.rows.write(a.out, x.absent_rows.values())
         by_group = defaultdict(int)
         by_how = defaultdict(int)
         for r in x.rows.d.values():
             by_group[r["group"]] += 1
             by_how[r["how"]] += 1
-        print("rows: %d" % n)
+        print("rows: %d (%d keys merged)" % (n, n_merged))
         for g in sorted(by_group):
             print("group %s: %d" % (g, by_group[g]))
         for h in sorted(by_how):

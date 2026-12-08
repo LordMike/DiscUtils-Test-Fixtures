@@ -93,13 +93,48 @@ class Source:
         return self._git("show", "%s:%s" % (self.tag, rel))
 
 
+HEADER = "item\tgroup\tvalue\tkey\tref\thow\tnotes\n"
+
+
+def keyed_rows(rows, fail):
+    """(item, group, value, ref, how, notes) rows -> rows with the key column `item|group|value` after value.
+    Calls fail() on a tab/newline in item, group or value, and on a key that is not unique within the list."""
+    out, seen, dups = [], set(), []
+    for r in rows:
+        r = tuple(r)
+        if any(c in x for x in r[:3] for c in "\t\n\r"):
+            fail("tab or newline in item/group/value: %r" % (r[:3],))
+        key = "%s|%s|%s" % r[:3]
+        if key in seen:
+            dups.append(key)
+        seen.add(key)
+        out.append(r[:3] + (key,) + r[3:])
+    if dups:
+        fail("%d duplicate key(s), first: %s" % (len(dups), "; ".join(dups[:5])))
+    return out
+
+
+def apply_at_tag(a, fail):
+    for spec in a.at_tag:
+        name, _, tag = spec.partition("=")
+        if name == "linux" and tag:
+            a.linux_tag = tag
+        elif name == "e2fsprogs" and tag:
+            a.e2fsprogs_tag = tag
+        else:
+            fail("--at-tag wants linux=TAG or e2fsprogs=TAG, got %r" % spec)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src-root", default=os.environ.get("CORPUS_SRC") or os.path.join(os.path.expanduser("~"), ".cache", "corpus-src"))
     ap.add_argument("--linux-tag", default="v7.3")
     ap.add_argument("--e2fsprogs-tag", default="v1.47.4")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--at-tag", action="append", default=[], metavar="NAME=TAG",
+                    help="pin a source tag: linux=TAG or e2fsprogs=TAG (repeatable; overrides --linux-tag/--e2fsprogs-tag)")
     a = ap.parse_args()
+    apply_at_tag(a, die)
     t0 = time.time()
     src = Source(a.src_root, a.e2fsprogs_tag)
     lst = src.listing()
@@ -123,6 +158,7 @@ def main():
         if time.time() - t0 > 600:
             die("total time limit of 600 s exceeded")
     rows.sort(key=lambda r: (r[1], r[0]))
+    rows = keyed_rows(rows, die)
 
     # self-check, counted a second way: name-or-script directories, plus tests with neither
     # (they are tests by the Makefile rule), must equal the rows.
@@ -136,7 +172,7 @@ def main():
             die("helper directory %s holds a name or script file" % d)
 
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
-        f.write("item\tgroup\tvalue\tref\thow\tnotes\n")
+        f.write(HEADER)
         for r in rows:
             f.write("\t".join(r) + "\n")
     print("rows=%d name_or_script=%d neither=%d helpers=%s" % (len(rows), with_marker, len(neither), ",".join(sorted(helpers))), file=sys.stderr)

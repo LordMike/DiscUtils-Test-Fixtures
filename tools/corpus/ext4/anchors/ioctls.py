@@ -24,6 +24,12 @@ that this list needs.
 --git-fallback lets a file that is missing inside an existing tree be read with `git show <tag>:<path>` from that
 tree; the row's notes say so. Without it a missing file is an error.
 
+Output shape (all four recipe lists): header `item<TAB>group<TAB>value<TAB>key<TAB>ref<TAB>how<TAB>notes`; key is the full
+item|group|value and unique in the list (rows that share a key are merged, the others' refs go to the notes, and each merge is
+reported on stderr as "DUPLICATE KEY merged"). `--at-tag TAG` reruns at another tag (a v1.* tag is an e2fsprogs tag, any other a
+linux tag; `linux=TAG,e2fsprogs=TAG` sets both) and overrides --linux-tag / --e2fsprogs-tag. Every input has a "required from"
+tag (REQUIRED_FROM): before it a missing input gives one `not-present` row (empty ref, how `absent`), from it on a failure.
+
 Exit codes: 0 all checks pass and the TSV is written; 1 usage; 2 missing input file, function or macro;
 3 parse failure or timeout; 4 self-check mismatch. Nothing is written to --out on a non-zero exit.
 Per-file parse limit 60 s, total 600 s.
@@ -60,6 +66,19 @@ C_KEYWORDS = {'if', 'else', 'while', 'for', 'switch', 'return', 'sizeof', 'case'
               'unlikely', 'likely', '__typeof__', 'BUILD_BUG_ON', 'WARN_ON', 'WARN_ON_ONCE', 'BUG_ON'}
 
 
+# input -> tag from which it is required (first release that has it; found by probing the linux tags with git cat-file)
+REQUIRED_FROM = {
+    'ioctl': 'v2.6.19',     # fs/ext4/ioctl.c
+    'ext4h': 'v2.6.26',     # fs/ext4/ext4.h
+    'uext4': 'v6.4',        # include/uapi/linux/ext4.h
+    'fs': 'v2.6.11',        # include/linux/fs.h until the uapi split, include/uapi/linux/fs.h from v3.7
+    'fscrypt': 'v5.4',      # include/uapi/linux/fscrypt.h
+    'fsverity': 'v5.4',     # include/uapi/linux/fsverity.h
+    'fsmap': 'v4.12',       # include/uapi/linux/fsmap.h
+}
+FILE_ATTR_FROM = 'v6.17'    # fs/file_attr.c; before it the fileattr wrappers are in fs/ioctl.c
+
+
 class Fail(Exception):
     def __init__(self, code, msg):
         super().__init__(msg)
@@ -71,6 +90,14 @@ class Tree:
     def __init__(self, root, name, tag, git_fallback):
         self.dir = os.path.join(root, name, tag)
         self.has_tree = os.path.isdir(self.dir)
+        in_git = os.path.exists(os.path.join(self.dir, '.git'))
+        if self.has_tree and in_git:
+            # a git checkout is read as files only when its HEAD is this tag; otherwise through `git show <tag>:<path>`
+            r = subprocess.run(['git', '-C', self.dir, 'rev-parse', 'HEAD', tag + '^{commit}'], capture_output=True, text=True)
+            heads = r.stdout.split()
+            self.has_tree = r.returncode == 0 and len(heads) == 2 and heads[0] == heads[1]
+            # a sparse checkout of this tag: a file outside its worktree is read with git show (the same tag)
+            git_fallback = True
         self.tag = tag
         self.git_fallback = git_fallback
         self.gitdir = None
@@ -307,22 +334,116 @@ def is_command_value(val, known_cmds):
     return val in known_cmds
 
 
+# ---------------------------------------------------------------- recipe-list output (shared by the four recipe extractors)
+# Every recipe list has the header RECIPE_HEADER; `key` is the full item|group|value and is unique in the list. Rows that share
+# a key are merged into one (the first ref stays, the others go to the notes as "also at ...") and counted on stderr.
+RECIPE_HEADER = "item\tgroup\tvalue\tkey\tref\thow\tnotes"
+
+
+def tag_tuple(tag):
+    """Version tuple of a tag (v2.6.28 -> (2, 6, 28), v1.47.4 -> (1, 47, 4)); fails on a tag with no number."""
+    nums = re.findall(r"\d+", tag)
+    if not nums:
+        raise ValueError("cannot read a version from tag %r" % tag)
+    return tuple(int(n) for n in nums)
+
+
+def required_at(tag, since):
+    """True when an input that is required from tag `since` on is required at `tag`."""
+    return tag_tuple(tag) >= tag_tuple(since)
+
+
+def absent_row(path, tag, since):
+    """The one row an input gives before the tag it is required from (instead of a failure); ref is empty on purpose."""
+    return (path, "not-present", tag, "", "absent", "input required from %s; not present at %s" % (since, tag))
+
+
+def resolve_at_tag(spec, linux_tag, e2fsprogs_tag):
+    """--at-tag SPEC: `TAG` (a v1.* tag is an e2fsprogs tag, any other a linux tag) or `linux=TAG,e2fsprogs=TAG`."""
+    for part in [p.strip() for p in spec.split(",") if p.strip()]:
+        name, eq, tag = part.partition("=")
+        if not eq:
+            name, tag = ("e2fsprogs" if re.match(r"v1\.\d", part) else "linux"), part
+        if name == "linux":
+            linux_tag = tag
+        elif name == "e2fsprogs":
+            e2fsprogs_tag = tag
+        else:
+            raise ValueError("--at-tag: unknown source %r (linux or e2fsprogs)" % name)
+    return linux_tag, e2fsprogs_tag
+
+
+def write_recipe_tsv(path, rows):
+    """rows: (item, group, value, ref, how, notes) tuples. Writes the list sorted by key and re-reads it as a self-check.
+    Returns (row count, [(key, [refs])] of the keys that were merged)."""
+    merged = {}
+    for item, group, value, ref, how, notes in rows:
+        for cell in (item, group, value, ref, how, notes):
+            if "\t" in cell or "\n" in cell or "\r" in cell:
+                raise ValueError("tab or line break in a cell: %r" % (cell,))
+        key = "%s|%s|%s" % (item, group, value)
+        merged.setdefault(key, []).append((ref, item, group, value, how, notes))
+    out, dups = [], []
+    for key in sorted(merged):
+        group_rows = sorted(merged[key])
+        ref, item, group, value, how, notes = group_rows[0]
+        if len(group_rows) > 1:
+            more = [r[0] for r in group_rows[1:] if r[0] and r[0] != ref]
+            dups.append((key, [ref] + more))
+            if more:
+                notes = (notes + "; " if notes else "") + "also at " + ", ".join(more)
+        out.append("\t".join((item, group, value, key, ref, how, notes)))
+    tmp = path + ".tmp"
+    d = os.path.dirname(os.path.abspath(path))
+    os.makedirs(d, exist_ok=True)
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        f.write(RECIPE_HEADER + "\n" + "\n".join(out) + "\n")
+    # self-check of the written file: header, 7 cells, key == item|group|value, keys unique, count
+    with open(tmp, encoding="utf-8", newline="") as f:
+        lines = f.read().split("\n")
+    if lines[-1] != "" or lines[0] != RECIPE_HEADER or len(lines) - 2 != len(merged):
+        raise ValueError("self-check: the written list does not have the header and %d rows" % len(merged))
+    seen = set()
+    for ln in lines[1:-1]:
+        c = ln.split("\t")
+        if len(c) != 7 or c[3] != "|".join(c[:3]) or c[3] in seen:
+            raise ValueError("self-check: bad or duplicate row %r" % ln[:80])
+        seen.add(c[3])
+    os.replace(tmp, path)
+    return len(out), dups
+
+
+def report_dups(dups):
+    for key, refs in dups:
+        print("DUPLICATE KEY merged: %s (%s)" % (key, ", ".join(refs)), file=sys.stderr)
+    print("duplicate keys merged: %d" % len(dups), file=sys.stderr)
+
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--src-root', default=os.environ.get('CORPUS_SRC') or os.path.expanduser('~/.cache/corpus-src'))
     ap.add_argument('--linux-tag', default='v7.3')
     ap.add_argument('--e2fsprogs-tag', default='v1.47.4')
+    ap.add_argument('--at-tag', default=None,
+                    help='run at this tag: TAG (a v1.* tag is e2fsprogs, any other linux) or linux=TAG,e2fsprogs=TAG; '
+                         'overrides --linux-tag / --e2fsprogs-tag')
     ap.add_argument('--out', required=True)
     ap.add_argument('--git-fallback', action='store_true')
     a = ap.parse_args()
+    if a.at_tag:
+        try:
+            a.linux_tag, a.e2fsprogs_tag = resolve_at_tag(a.at_tag, a.linux_tag, a.e2fsprogs_tag)
+        except ValueError as e:
+            raise Fail(1, str(e))
 
     tree = Tree(a.src_root, 'linux', a.linux_tag, a.git_fallback)
     texts, via = {}, {}
-    # Required inputs: the ext4 ioctl source and header. The others are optional: a header that did not exist yet at
-    # an old tag is skipped with a line on stderr. Before the uapi split (v3.7) the FS_IOC* macros are in include/linux/fs.h.
-    for k in ('ioctl', 'ext4h'):
-        texts[k], via[k] = tree.read(LINUX_FILES[k])
-    for k in ('uext4', 'fs', 'fscrypt', 'fsverity', 'fsmap'):
+    absent = []   # not-present rows of inputs read before the tag they are required from
+    # Every input and the tag from which it is required (REQUIRED_FROM). Before that tag a missing input gives one
+    # "not present" row; from it on a missing input is a failure. Before the uapi split (v3.7) the FS_IOC* macros are in
+    # include/linux/fs.h, so the `fs` input has an alternative.
+    for k in ('ioctl', 'ext4h', 'uext4', 'fs', 'fscrypt', 'fsverity', 'fsmap'):
         alts = [LINUX_FILES[k]] + (['include/linux/fs.h'] if k == 'fs' else [])
         for rel in alts:
             try:
@@ -330,11 +451,21 @@ def main():
                 LINUX_FILES[k] = rel
                 break
             except Fail:
-                print('SKIP: optional input %s is not present at %s' % (rel, a.linux_tag), file=sys.stderr)
+                pass
         else:
-            if k == 'fs':
-                raise Fail(2, 'neither include/uapi/linux/fs.h nor include/linux/fs.h exists at %s' % a.linux_tag)
+            since = REQUIRED_FROM[k]
+            if required_at(a.linux_tag, since):
+                raise Fail(2, 'missing input %s (required from %s) at %s' % (' or '.join(alts), since, a.linux_tag))
+            print('NOTE: input %s is not present at %s (required from %s): one not-present row' % (alts[0], a.linux_tag, since),
+                  file=sys.stderr)
+            absent.append(absent_row('linux:' + alts[0], a.linux_tag, since))
             del LINUX_FILES[k]
+    if 'ioctl' not in texts or 'ext4h' not in texts:
+        # nothing to parse: the ext4 ioctl source or header does not exist yet at this tag
+        n, dups = write_recipe_tsv(a.out, absent)
+        report_dups(dups)
+        print('rows total %d (not-present only)' % n)
+        return
 
     def ref(k, line):
         return 'linux:%s:%d' % (LINUX_FILES[k], line)
@@ -483,8 +614,10 @@ def main():
             fa_text = tree.read('fs/file_attr.c')[0]
             fa_rel = 'fs/file_attr.c'
         except Fail:
-            print('SKIP: optional input fs/file_attr.c is not present at %s; the fileattr wrappers are read in fs/ioctl.c'
-                  % a.linux_tag, file=sys.stderr)
+            if required_at(a.linux_tag, FILE_ATTR_FROM):
+                raise Fail(2, 'missing input fs/file_attr.c (required from %s) at %s' % (FILE_ATTR_FROM, a.linux_tag))
+            print('NOTE: fs/file_attr.c is not present at %s (required from %s); the fileattr wrappers are read in fs/ioctl.c'
+                  % (a.linux_tag, FILE_ATTR_FROM), file=sys.stderr)
     fa_clean = strip_comments(fa_text)
     for fname, ops in ((('ext4_fileattr_get', 'fileattr_get'), ('ext4_fileattr_set', 'fileattr_set')) if has_fileattr else ()):
         s = func_text[fname][0][0]
@@ -622,14 +755,9 @@ def main():
             print('SELF-CHECK FAIL: ' + m, file=sys.stderr)
         raise Fail(4, 'self-check failed (%d)' % len(errs))
 
-    rows.sort(key=lambda r: (r[1], r[0], r[3]))
-    tmp = a.out + '.tmp'
-    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('item\tgroup\tvalue\tref\thow\tnotes\n')
-        for r in rows:
-            f.write('\t'.join(re.sub(r'[\t\r\n]+', ' ', str(x)) for x in r) + '\n')
-    os.replace(tmp, a.out)
+    rows.extend(absent)
+    n_out, dups = write_recipe_tsv(a.out, [tuple(re.sub(r'[\t\r\n]+', ' ', str(x)) for x in r) for r in rows])
+    report_dups(dups)
     by = {}
     for r in rows:
         by[(r[1], r[4])] = by.get((r[1], r[4]), 0) + 1
@@ -637,7 +765,7 @@ def main():
           % (n_case_text, n_case_rows, n_all_text, n_all_rows))
     for (g, h), n in sorted(by.items()):
         print('rows %-18s %-10s %d' % (g, h, n))
-    print('rows total %d' % len(rows))
+    print('rows total %d (after merging %d duplicate keys: %d)' % (len(rows), len(dups), n_out))
 
 
 if __name__ == '__main__':

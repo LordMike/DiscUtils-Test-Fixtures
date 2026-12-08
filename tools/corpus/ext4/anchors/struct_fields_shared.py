@@ -7,8 +7,8 @@ kernel, plus the e2fsprogs counterparts (group prefix "e2fsprogs:").
 
 Run (Git Bash or any shell; needs the venv with libclang, see tools/corpus/requirements.txt):
 
-    ~/.venvs/corpus/bin/python tools/corpus/ext4/anchors/struct_fields_shared.py \
-        --src-root ~/.cache/corpus-src --out catalog/ext4/anchors/struct-fields-shared.tsv
+    ~/.venvs/corpus/bin/python -I tools/corpus/ext4/anchors/struct_fields_shared.py \
+        --src-root ~/.cache/corpus-src --out struct-fields-shared.tsv [--at-tag TAG | NAME=TAG,NAME=TAG]
 
 Windows: ~/.venvs/corpus/Scripts/python instead of bin/python.
 
@@ -19,7 +19,12 @@ Arguments:
                      checkout found under <root>/<name>/.
     --linux-tag      default v7.3
     --e2fsprogs-tag  default v1.47.4
-    --out            TSV to write
+    --out            TSV to write: item group value key ref how notes (key = item|group|value, unique). A struct field
+                     row has value OFFSET:SIZE in bytes (SIZE 0 for a flexible array member); the row `struct NAME` /
+                     `union NAME` has the sizeof as value; constants have the macro value.
+    --at-tag         TAG, or NAME=TAG[,NAME=TAG] (NAME linux or e2fsprogs): run at that release (a bare TAG applies to
+                     each source that has it); refs then carry @TAG. An input declared in REQUIRED_FROM and missing before
+                     its tag gives one "not present at <tag>" row; from its tag on, or when not declared, it fails.
 
 How: constants (#define lines) are read by a text pass (how = text-only). Struct and union
 fields and the utf8_normalization enum are read by libclang (how = parsed); each header is
@@ -121,26 +126,37 @@ ALT_PATHS = {
     (E, "lib/support/quotaio_tree.h"): ["lib/quota/quotaio_tree.h"],
     (E, "lib/support/quotaio.h"): ["lib/quota/quotaio.h"],
 }
-# Files that did not exist yet at the oldest supported releases (or do not at some later ones): a late file that
-# is missing is skipped with a line on stderr; any other missing file fails. The same rule covers the late
-# items inside an existing file: names, groups and enums that a given release does not have yet.
-LATE_FILES = {
-    (L, "fs/crypto/fscrypt_private.h"), (L, "include/uapi/linux/fscrypt.h"), (L, "include/uapi/linux/fsverity.h"),
-    (L, "fs/quota/quotaio_v2.h"), (L, "fs/quota/quota_tree.h"), (L, "include/uapi/linux/posix_acl_xattr.h"),
-    (L, "include/uapi/linux/posix_acl.h"), (L, "include/linux/unicode.h"), (L, "fs/unicode/utf8data.c_shipped"),
-    (E, "lib/support/quotaio_v2.h"), (E, "lib/support/quotaio_tree.h"), (E, "lib/support/quotaio.h"),
-    (E, "lib/ext2fs/ext4_acl.h"), (E, "lib/e2p/encoding.c"),
+# Inputs that did not exist yet at the oldest supported releases (or do not at some later ones), with the release from
+# which each exists (checked with git against the tags of both repositories; for a file with an older location in ALT_PATHS,
+# the release from which either location exists). Keys are (source, file), (source, struct/enum/constant name) or
+# (source, constant group). Before its release an input gives one "not present at <tag>" row; from it on a missing input
+# fails, and so does any missing input that is not declared here.
+REQUIRED_FROM = {
+    (L, "fs/crypto/fscrypt_private.h"): "v4.10", (L, "include/uapi/linux/fscrypt.h"): "v5.4",
+    (L, "include/uapi/linux/fsverity.h"): "v5.4", (L, "fs/quota/quotaio_v2.h"): "v2.6.28",
+    (L, "fs/quota/quota_tree.h"): "v2.6.30", (L, "include/uapi/linux/posix_acl_xattr.h"): "v2.6.28",
+    (L, "include/uapi/linux/posix_acl.h"): "v2.6.28", (L, "include/linux/unicode.h"): "v5.2",
+    (L, "fs/unicode/utf8data.c_shipped"): "v5.2",
+    (E, "lib/support/quotaio_v2.h"): "v1.42", (E, "lib/support/quotaio_tree.h"): "v1.42",
+    (E, "lib/support/quotaio.h"): "v1.42", (E, "lib/ext2fs/ext4_acl.h"): "v1.43.4", (E, "lib/e2p/encoding.c"): "v1.45.0",
+    (L, "fscrypt_context_v1"): "v5.4", (L, "fscrypt_context_v2"): "v5.4", (L, "fscrypt_context"): "v5.4",
+    (L, "fscrypt_policy_v1"): "v5.4", (L, "fscrypt_policy_v2"): "v5.4", (L, "fsverity_descriptor"): "v5.4",
+    (E, "ext4_encryption_policy"): "v1.43", (E, "ext4_encryption_key"): "v1.43",
+    (L, "utf8_normalization"): "v5.17", (L, "FSCRYPT_MODE_AES_256_HCTR2"): "v6.0", (L, "UNICODE_AGE"): "v5.17",
+    (L, "UTF8_LATEST"): "v6.13", (L, "XATTR_SYSTEM_PREFIX"): "v2.6.28",
+    (E, "EXT4_ENC_UTF8_12_1"): "v1.45.1", (E, "EXT4_ENC_STRICT_MODE_FL"): "v1.45.0",
+    (E, "EXT4_ENCRYPTION_MODE_AES_256_XTS"): "v1.43",
+    (L, "XATTR_POSIX_ACL"): "v3.2", (L, "FSCRYPT_POLICY_FLAG"): "v5.4",
+    (E, "e2fsprogs:EXT4_ENC"): "v1.45.0", (E, "e2fsprogs:EXT4_ENCRYPTION_MODE"): "v1.43",
+    (E, "e2fsprogs:EXT4_KEY_SIZE"): "v1.43", (E, "e2fsprogs:EXT4_PASSWORD"): "v1.43",
+    # the quota structs and macros of later forms (before: the older form in OLD_STRUCTS, or nothing)
+    (L, "v2r0_disk_dqblk"): "v2.6.33", (L, "v2r1_disk_dqblk"): "v2.6.33",
+    (E, "v2r0_disk_dqblk"): "v1.46.5",      # lib/support/quotaio_v2.h has none from v1.43 to v1.46.4
+    (E, "INITQMAGICS"): "v1.42.4", (E, "e2fsprogs:quotaio"): "v1.42.4",
+    (E, "V2_VERSION_R0"): "v1.46.5", (E, "V2_VERSION_R1"): "v1.46.5",
+    (L, "FSCRYPT_CONTEXT_V"): "v5.4", (L, "FSCRYPT_CONTEXT_V1"): "v5.4", (L, "FSCRYPT_CONTEXT_V2"): "v5.4",
 }
-LATE_GROUPS = {
-    "XATTR_POSIX_ACL", "UNICODE_AGE", "FSCRYPT_POLICY_FLAG",
-    "e2fsprogs:EXT4_ENC", "e2fsprogs:EXT4_ENCRYPTION_MODE", "e2fsprogs:EXT4_KEY_SIZE", "e2fsprogs:EXT4_PASSWORD",
-}
-LATE_NAMES = {
-    "fscrypt_context_v1", "fscrypt_context_v2", "fscrypt_context", "fscrypt_policy_v1", "fscrypt_policy_v2",
-    "fsverity_descriptor", "ext4_encryption_policy", "ext4_encryption_key", "utf8_normalization",
-    "FSCRYPT_MODE_AES_256_HCTR2", "UNICODE_AGE", "UTF8_LATEST", "XATTR_SYSTEM_PREFIX",
-    "EXT4_ENC_UTF8_12_1", "EXT4_ENC_STRICT_MODE_FL", "EXT4_ENCRYPTION_MODE_AES_256_XTS",
-}
+LATE_FILES = {k for k in REQUIRED_FROM if "/" in k[1]}
 
 DEPS = {
     (L, "fs/crypto/fscrypt_private.h"): [(L, "include/uapi/linux/fscrypt.h")],
@@ -233,6 +249,10 @@ class Fail(Exception):
     pass
 
 
+class Missing(Fail):
+    """A file that is not in the tree at the tag."""
+
+
 # --------------------------------------------------------------------------------------
 # Source access
 # --------------------------------------------------------------------------------------
@@ -246,22 +266,20 @@ class Sources:
         return os.path.join(self.root, name, self.tags[name])
 
     def checkout(self, name):
-        base = os.path.join(self.root, name)
-        if not os.path.isdir(base):
-            raise Fail("source directory missing: %s" % base)
-        for entry in sorted(os.listdir(base)):
-            d = os.path.join(base, entry)
-            if os.path.exists(os.path.join(d, ".git")):
-                return d
-        raise Fail("no git checkout under %s to read tag %s from" % (base, self.tags[name]))
+        co = find_checkout(self.root, name, self.tags[name])
+        if co is None:
+            raise Fail("no git checkout of %s under %s has tag %s" % (name, self.root, self.tags[name]))
+        return co
 
     def exists(self, name, path):
         """True when the file is in the tree (or at the tag of the git checkout)."""
         tree = self.tree(name)
-        if os.path.isdir(tree):
-            return os.path.isfile(os.path.join(tree, path))
-        r = subprocess.run(["git", "-C", self.checkout(name), "cat-file", "-e",
-                            "%s:%s" % (self.tags[name], path)], capture_output=True)
+        if os.path.isfile(os.path.join(tree, path)):
+            return True
+        if os.path.isdir(tree) and not os.path.exists(os.path.join(tree, ".git")):
+            return False
+        co = self.checkout(name)
+        r = subprocess.run(["git", "-C", co, "cat-file", "-e", "%s:%s" % (self.tags[name], path)], capture_output=True)
         return r.returncode == 0
 
     def read(self, name, path):
@@ -269,19 +287,20 @@ class Sources:
         if key in self.cache:
             return self.cache[key]
         tree = self.tree(name)
-        if os.path.isdir(tree):
-            full = os.path.join(tree, path)
-            if not os.path.isfile(full):
-                raise Fail("expected file missing: %s:%s at %s" % (name, path, self.tags[name]))
+        full = os.path.join(tree, path)
+        if os.path.isfile(full):
             with open(full, "rb") as f:
                 data = f.read()
+        elif os.path.isdir(tree) and not os.path.exists(os.path.join(tree, ".git")):
+            raise Missing("expected file missing: %s:%s at %s" % (name, path, self.tags[name]))
         else:
             co = self.checkout(name)
             r = subprocess.run(["git", "-C", co, "show", "%s:%s" % (self.tags[name], path)],
                                capture_output=True)
             if r.returncode != 0:
-                raise Fail("git show %s:%s failed in %s: %s" % (self.tags[name], path, co,
-                                                              r.stderr.decode("utf-8", "replace").strip()))
+                err = r.stderr.decode("utf-8", "replace").strip()
+                gone = "does not exist in" in err or "exists on disk, but not in" in err
+                raise (Missing if gone else Fail)("git show %s:%s failed in %s: %s" % (self.tags[name], path, co, err))
             data = r.stdout
         text = data.decode("utf-8", "replace").replace("\r\n", "\n")
         self.cache[key] = text
@@ -412,6 +431,8 @@ def worker_main():
                 continue
             if off < 0:
                 raise RuntimeError("no offset for field %s" % f.spelling)
+            if f.is_bitfield():
+                raise RuntimeError("bit-field %s: its size is not whole bytes" % f.spelling)
             rows.append({"name": f.spelling, "offset": base + off // 8, "size": sz,
                          "type": ft.spelling, "line": f.location.line - offset,
                          "bits": f.is_bitfield()})
@@ -614,11 +635,110 @@ def hexdec(v):
     return str(v)
 
 
+# ---------------------------------------------------------------- tags, list file (same block in the six on-disk anchor extractors)
+PINNED = {"linux": "v7.3", "e2fsprogs": "v1.47.4"}
+LIST_HEADER = ["item", "group", "value", "key", "ref", "how", "notes"]
+
+
+def tag_key(tag):
+    """Sort key of a release tag (v2.6.28, v5.2, v1.47.4): its first four numbers."""
+    n = [int(x) for x in re.findall(r"\d+", tag)]
+    return tuple((n + [0, 0, 0, 0])[:4])
+
+
+def find_checkout(root, name, tag):
+    """A git checkout of source `name` that has `tag`: the directory of the tag first, then the others (a tag directory
+    may be an empty repository); None when no checkout has it."""
+    base = os.path.join(root, name)
+    cands = [os.path.join(base, tag)] + [os.path.join(base, d) for d in (sorted(os.listdir(base)) if os.path.isdir(base) else [])]
+    for g in cands:
+        if os.path.exists(os.path.join(g, ".git")) and subprocess.run(
+                ["git", "-C", g, "rev-parse", "-q", "--verify", tag + "^{commit}"], capture_output=True).returncode == 0:
+            return g
+    return None
+
+
+def tag_exists(root, name, tag):
+    return os.path.isdir(os.path.join(root, name, tag)) or find_checkout(root, name, tag) is not None
+
+
+def tags_from_args(a):
+    """Resolve --at-tag (TAG, or NAME=TAG[,NAME=TAG] with NAME linux or e2fsprogs) over --linux-tag/--e2fsprogs-tag.
+    A bare TAG applies to every source that has that tag; the other source keeps its own tag. Returns {name: tag}."""
+    tags = {"linux": a.linux_tag, "e2fsprogs": a.e2fsprogs_tag}
+    for part in (a.at_tag or "").split(","):
+        if not part.strip():
+            continue
+        name, _, tag = part.strip().rpartition("=")
+        names = [name] if name else [n for n in PINNED if tag_exists(a.src_root, n, tag)]
+        if not names or any(n not in PINNED for n in names) or not all(tag_exists(a.src_root, n, tag) for n in names):
+            raise Fail("--at-tag %s: no such source or tag under %s" % (part, a.src_root))
+        for n in names:
+            tags[n] = tag
+    return tags
+
+
+def absent_row(tag, source, path, group, required_from):
+    """The one row for an input that the extractor declares as required only from `required_from` and that is not at `tag`."""
+    item, value = "not present at " + tag, "%s:%s" % (source, path)
+    # the ref has no file to point at: it is the row's own key with spaces made "_", which the citation check accepts as an anchor key
+    return (item, group, value, re.sub(r"\s+", "_", "%s|%s|%s" % (item, group, value)), "absent",
+            "input declared as required from %s; not read at %s" % (required_from, tag))
+
+
+def must_be_absent_ok(tag, required_from, what):
+    """True when `what` may be absent at `tag` (before its declared tag); raises Fail when it was required there."""
+    if tag_key(tag) < tag_key(required_from):
+        return True
+    raise Fail("%s is required from %s and is missing at %s" % (what, required_from, tag))
+
+
+def write_list(path, rows, tags):
+    """Write the list: header item group value key ref how notes. `rows` are (item, group, value, ref, how, notes).
+    A ref into a source at a tag other than the pinned one gets @tag. Rows with one key from one source are merged (the first
+    ref stays, the others go to notes); one key from two sources is a failure (the extractor must give them different groups).
+    The file is read back and checked (header, 7 cells, key = item|group|value, keys unique). Returns the row count."""
+    def clean(s):
+        return re.sub(r"[\t\r\n]+", " ", str(s))
+    out, by_key = [], {}
+    for item, group, value, ref, how, notes in rows:
+        item, group, value, ref, how, notes = (clean(x) for x in (item, group, value, ref, how, notes))
+        m = re.match(r"^(linux|e2fsprogs):", ref)
+        if m and "@" not in ref and tags[m.group(1)] != PINNED[m.group(1)]:
+            ref += "@" + tags[m.group(1)]
+        key = "%s|%s|%s" % (item, group, value)
+        if key in by_key:
+            first = by_key[key]
+            if first[4].split(":")[0] != ref.split(":")[0]:
+                raise Fail("duplicate key %r from two sources (%s, %s)" % (key, first[4], ref))
+            first[6] = (first[6] + "; " if first[6] else "") + "also " + ref
+            continue
+        by_key[key] = [item, group, value, key, ref, how, notes]
+        out.append(by_key[key])
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\t".join(LIST_HEADER) + "\n")
+        for r in out:
+            f.write("\t".join(r) + "\n")
+    with open(path, encoding="utf-8", newline="") as f:
+        lines = f.read().split("\n")
+    seen = set()
+    if lines[0].split("\t") != LIST_HEADER or lines[-1] != "" or len(lines) - 2 != len(out):
+        raise Fail("%s: read-back differs from what was written" % path)
+    for n, line in enumerate(lines[1:-1], 2):
+        c = line.split("\t")
+        if len(c) != 7 or c[3] != "|".join(c[:3]) or c[3] in seen:
+            raise Fail("%s:%d: bad row or duplicate key after write: %r" % (path, n, line))
+        seen.add(c[3])
+    return len(out)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--src-root", default=os.environ.get("CORPUS_SRC") or os.path.expanduser("~/.cache/corpus-src"))
-    ap.add_argument("--linux-tag", default="v7.3")
-    ap.add_argument("--e2fsprogs-tag", default="v1.47.4")
+    ap.add_argument("--linux-tag", default=PINNED["linux"])
+    ap.add_argument("--e2fsprogs-tag", default=PINNED["e2fsprogs"])
+    ap.add_argument("--at-tag", help="TAG, or NAME=TAG[,NAME=TAG] (NAME linux or e2fsprogs): run at that release")
     ap.add_argument("--out")
     ap.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     args = ap.parse_args()
@@ -637,8 +757,21 @@ def main():
 def run(args):
     t0 = time.time()
     deadline = t0 + TOTAL_LIMIT
+    tags = tags_from_args(args)
+    args.linux_tag, args.e2fsprogs_tag = tags[L], tags[E]
     src = Sources(args.src_root, {L: args.linux_tag, E: args.e2fsprogs_tag})
     rows = Rows()
+    absent = {}     # key -> row: one "not present at <tag>" row per input
+
+    def not_present(sname, thing, path, group):
+        """`thing` (a file, name or group of REQUIRED_FROM) is missing: allowed before its release, else Fail."""
+        if (sname, thing) not in REQUIRED_FROM:
+            raise Fail("%s:%s is missing at %s and is not declared in REQUIRED_FROM" % (sname, thing, src.tags[sname]))
+        must_be_absent_ok(src.tags[sname], REQUIRED_FROM[(sname, thing)], "%s:%s" % (sname, thing))
+        if sname == E and not group.startswith("e2fsprogs:"):
+            group = "e2fsprogs:" + group
+        r = absent_row(src.tags[sname], sname, path, group, REQUIRED_FROM[(sname, thing)])
+        absent.setdefault(r[3], r)
     checks = []  # (description, ok)
     problems = []
     skipped_files = set()
@@ -664,8 +797,9 @@ def run(args):
         if (sname, path) in LATE_FILES:
             if (sname, path) not in skipped_files:
                 skipped_files.add((sname, path))
-                skip("optional input %s:%s is not present at %s: its structs and constants are not read"
-                     % (sname, path, src.tags[sname]))
+                not_present(sname, path, path, path)
+                skip("%s:%s is not present at %s (required from %s): its structs and constants are not read"
+                     % (sname, path, src.tags[sname], REQUIRED_FROM[(sname, path)]))
             return None
         raise Fail("expected file missing: %s:%s at %s" % (sname, path, src.tags[sname]))
 
@@ -726,9 +860,8 @@ def run(args):
             if s is None:
                 if (sname, path, kind, name) in old_items:
                     continue    # older form that this tag does not have
-                if name in LATE_NAMES or (sname, orig_of.get((sname, path), path)) in LATE_FILES:
-                    skip("%s %s is not in %s:%s at %s (it did not exist yet)" % (kind, name, sname, path,
-                                                                                  src.tags[sname]))
+                if (sname, name) in REQUIRED_FROM:
+                    not_present(sname, name, "%s#%s %s" % (path, kind, name), group)
                     continue
                 raise Fail("struct not found by the parser: %s %s in %s:%s" % (kind, name, sname, path))
             typedef = kind == "typedef"
@@ -739,6 +872,8 @@ def run(args):
             pack = ""
             rows.add(label, group, s["size"], ref0, "parsed",
                      "sizeof in bytes; %d fields%s" % (len(s["fields"]), pack))
+            if ckind == "union":
+                rows.rows[-1][5] += "; union: members share offset 0"
             # second pass: field names and sizes by text
             known = {"struct " + n: sz for n, sz in sizes_by_source[sname].items()}
             known.update(sizes_by_source[sname])
@@ -754,9 +889,13 @@ def run(args):
             check("%s:%s field sizes %s sizeof %d" % (sname, name, "sum to" if ckind != "union" else "max to",
                                                        s["size"]), size_ok and [x for _, x in tf] == [x for _, x in pf])
             for f in s["fields"]:
-                note = "type %s; size %d" % (f["type"], f["size"]) if f["size"] >= 0 else "type %s" % f["type"]
-                rows.add("%s.%s" % (name, f["name"]), group, f["offset"],
-                         "%s:%s:%d" % (sname, path, f["line"]), "parsed", note + "; value is the byte offset")
+                if f["size"] < 0:
+                    raise Fail("%s.%s has no size" % (name, f["name"]))
+                note = "type %s" % f["type"]
+                if f["type"].endswith("[]"):
+                    note += "; flexible array member: offset fixed, length variable (size 0 here)"
+                rows.add("%s.%s" % (name, f["name"]), group, "%d:%d" % (f["offset"], f["size"]),
+                         "%s:%s:%d" % (sname, path, f["line"]), "parsed", note + "; value is offset:size in bytes")
 
     # enums
     for key, items in sorted(enum_by_file.items()):
@@ -765,9 +904,8 @@ def run(args):
         for ename, group in items:
             en = parsed[key]["enums"].get(ename)
             if en is None:
-                if ename in LATE_NAMES:
-                    skip("enum %s is not in %s:%s at %s (it did not exist yet or is gone)" % (ename, sname, path,
-                                                                                            src.tags[sname]))
+                if (sname, ename) in REQUIRED_FROM:
+                    not_present(sname, ename, "%s#enum %s" % (path, ename), group)
                     continue
                 raise Fail("enum not found by the parser: %s in %s:%s" % (ename, sname, path))
             body = strip_comments(text)
@@ -797,9 +935,9 @@ def run(args):
         found = [(ln, nm, pr, bd) for ln, nm, pr, bd in logical_defines(text) if pat.match(nm)]
         # independent count over the raw text
         raw = re.findall(r"^[ \t]*#[ \t]*define[ \t]+((?:%s))(?![\w])" % rx, text, re.M)
-        if not found and not raw and (old or group in LATE_GROUPS or (sname, opath) in LATE_FILES):
+        if not found and not raw and (old or (sname, group) in REQUIRED_FROM):
             if not old:
-                skip("no #define matching /%s/ in %s at %s (it did not exist yet)" % (rx, prefix, src.tags[sname]))
+                not_present(sname, group, "%s#/%s/" % (path, rx), group)
             continue
         check("%s defines for /%s/: %d rows, %d raw matches" % (prefix, rx, len(found), len(raw)),
               len(found) == len(raw) and len(found) > 0)
@@ -824,10 +962,9 @@ def run(args):
         kp = resolve(key[0], key[1], quiet=True)
         for n in names:
             have = kp is not None and n in taken.get((key[0], kp), set())
-            if not have and (kp is None or n in LATE_NAMES or key in LATE_FILES):
+            if not have and (kp is None or (key[0], n) in REQUIRED_FROM):
                 if kp is not None:
-                    skip("required constant %s:%s %s is not in the file at %s (it did not exist yet)"
-                         % (key[0], kp, n, src.tags[key[0]]))
+                    not_present(key[0], n, "%s#%s" % (kp, n), n)
                 continue
             check("required constant %s:%s %s extracted" % (key[0], key[1], n), have)
 
@@ -842,6 +979,9 @@ def run(args):
         lines = text.split("\n")
         start = next((i for i, l in enumerate(lines) if re.match(r"^\s*#\s*define\s+%s\b" % macro, l)), None)
         if start is None:
+            if (sname, macro) in REQUIRED_FROM:
+                not_present(sname, macro, "%s#%s" % (path, macro), group)
+                continue
             raise Fail("macro %s not found in %s:%s" % (macro, sname, path))
         i = start
         items = []
@@ -996,11 +1136,10 @@ def run(args):
         print("  %s:%s %d / %d" % (sname, path, sel, tot))
     if problems:
         raise Fail("%d self-check mismatches" % len(problems))
-    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-    with open(args.out, "w", encoding="utf-8", newline="\n") as f:
-        f.write("item\tgroup\tvalue\tref\thow\tnotes\n")
-        for r in rows.rows:
-            f.write("\t".join(r) + "\n")
+    out_rows = [tuple(r) for r in rows.rows] + list(absent.values())
+    n_written = write_list(args.out, out_rows, tags)
+    print("wrote %d rows (%d parsed or read, %d not-present, %d merged as same-key duplicates)"
+          % (n_written, len(rows.rows), len(absent), len(out_rows) - n_written))
     by_group = {}
     by_how = {}
     for r in rows.rows:

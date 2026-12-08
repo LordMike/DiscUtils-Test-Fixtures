@@ -8,7 +8,7 @@ Needs: Python 3.8+ and git (git is used only when <src-root>/e2fsprogs/<tag> is 
 Source root: --src-root, else $CORPUS_SRC, else ~/.cache/corpus-src.
 --linux-tag is accepted for a uniform command line; this list reads only e2fsprogs.
 
-TSV columns: item, group, value, ref, how, notes. Sorted by group, then item.
+TSV columns: item, group, value, key (item|group|value, unique), ref, how, notes; --at-tag NAME=TAG pins a source tag. Sorted by group, then item.
 Every row is read by text pass (how = text-only): problem.h is a list of one-line #defines and
 problem_table[] is one brace-balanced initializer, so no C parser is needed.
 
@@ -182,13 +182,48 @@ def one_line(s):
     return re.sub(r'\s+', ' ', s).strip().replace('\t', ' ')
 
 
+HEADER = "item\tgroup\tvalue\tkey\tref\thow\tnotes\n"
+
+
+def keyed_rows(rows, fail):
+    """(item, group, value, ref, how, notes) rows -> rows with the key column `item|group|value` after value.
+    Calls fail() on a tab/newline in item, group or value, and on a key that is not unique within the list."""
+    out, seen, dups = [], set(), []
+    for r in rows:
+        r = tuple(r)
+        if any(c in x for x in r[:3] for c in "\t\n\r"):
+            fail("tab or newline in item/group/value: %r" % (r[:3],))
+        key = "%s|%s|%s" % r[:3]
+        if key in seen:
+            dups.append(key)
+        seen.add(key)
+        out.append(r[:3] + (key,) + r[3:])
+    if dups:
+        fail("%d duplicate key(s), first: %s" % (len(dups), "; ".join(dups[:5])))
+    return out
+
+
+def apply_at_tag(a, fail):
+    for spec in a.at_tag:
+        name, _, tag = spec.partition("=")
+        if name == "linux" and tag:
+            a.linux_tag = tag
+        elif name == "e2fsprogs" and tag:
+            a.e2fsprogs_tag = tag
+        else:
+            fail("--at-tag wants linux=TAG or e2fsprogs=TAG, got %r" % spec)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--src-root', default=os.environ.get('CORPUS_SRC') or os.path.expanduser('~/.cache/corpus-src'))
     ap.add_argument('--linux-tag', default='v7.3')
     ap.add_argument('--e2fsprogs-tag', default='v1.47.4')
     ap.add_argument('--out', required=True)
+    ap.add_argument('--at-tag', action='append', default=[], metavar='NAME=TAG',
+                    help='pin a source tag: linux=TAG or e2fsprogs=TAG (repeatable; overrides --linux-tag/--e2fsprogs-tag)')
     a = ap.parse_args()
+    apply_at_tag(a, die)
     root, tag = a.src_root, a.e2fsprogs_tag
 
     h = read_source(root, 'e2fsprogs', tag, 'e2fsck/problem.h')
@@ -266,10 +301,11 @@ def main():
         rows.append((sym, 'none', '', 'e2fsprogs:e2fsck/problem.c:%d' % tl, 'text-only',
                      'problem_table entry with no #define in problem.h'))
     rows.sort(key=lambda r: (r[1], r[0]))
+    rows = keyed_rows(rows, die)
 
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, 'w', encoding='utf-8', newline='') as f:
-        f.write('item\tgroup\tvalue\tref\thow\tnotes\n')
+        f.write(HEADER)
         for r in rows:
             f.write('\t'.join(r) + '\n')
     sys.stderr.write('rows=%d defines=%d table=%d\n' % (len(rows), len(codes), len(table)))

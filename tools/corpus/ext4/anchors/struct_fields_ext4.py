@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
 """Anchor list: fields of the on-disk structs of the ext4 driver and of e2fsprogs.
 
-Writes catalog/ext4/anchors/struct-fields-ext4.tsv (one row per leaf field, union member
-paths included) and checks it against the field tables of Documentation/filesystems/ext4/*.rst.
+Writes struct-fields-ext4.tsv (one row per leaf field, union member paths included; value is
+OFFSET:SIZE in bytes, SIZE 0 for a flexible array member) and checks it against the field tables of
+Documentation/filesystems/ext4/*.rst. Columns: item group value key ref how notes (key = item|group|value,
+unique). Groups of e2fsprogs rows start with "e2fsprogs:". A field whose presence depends on the inode
+size (offset >= 128 of the large inode) or whose length is variable says so in notes.
 
 Run (Git Bash, from anywhere):
-    ~/.venvs/corpus/Scripts/python tools/corpus/ext4/anchors/struct_fields_ext4.py \
-        --out catalog/ext4/anchors/struct-fields-ext4.tsv
+    ~/.venvs/corpus/Scripts/python -I tools/corpus/ext4/anchors/struct_fields_ext4.py \
+        --out struct-fields-ext4.tsv [--at-tag TAG | NAME=TAG,NAME=TAG]
+--at-tag reruns at another release (a bare TAG applies to each source that has it; NAME is linux or
+e2fsprogs); refs then carry @TAG. An input declared in REQUIRED_FROM and missing before its tag gives one
+"not present at <tag>" row; from its tag on, or when not declared, a missing input exits non-zero.
 
 Needs: Python 3 with the `libclang` package (pip install libclang); git on PATH only when a tag is
 read with `git show` (the tree at <src-root>/<name>/<tag> is used when it exists).
@@ -52,14 +58,23 @@ LINUX_REQUIRED = {
                               "ext4_fc_tail"],
     "fs/ext4/acl.h": ["ext4_acl_entry", "ext4_acl_entry_short", "ext4_acl_header"],
 }
-# Files and structs that did not exist yet at the oldest supported release (linux v2.6.28, e2fsprogs v1.41.0).
-# A missing late file, or a late struct that is not in its file, is skipped with a line on stderr;
-# every other file or struct still fails when it is missing.
+# Inputs that did not exist yet at the oldest supported release (linux v2.6.28, e2fsprogs v1.41.0), with the release
+# from which each exists (checked with git against the tags of both repositories). Before it a missing late file,
+# a late struct that is not in its file, or the documentation tables give one "not present at <tag>" row; from it on
+# they fail like every other missing file or struct.
 DOC_MIN_COMPARED = 150
-LINUX_LATE_FILES = {"fs/ext4/fast_commit.h"}
-LINUX_LATE_STRUCTS = {"ext4_dir_entry_hash", "ext4_orphan_block_tail", "mmp_struct", "ext4_extent_tail",
-                      "ext4_dir_entry_tail", "dx_tail"}
-E2FS_LATE_STRUCTS = {"mmp_struct"}
+REQUIRED_FROM = {
+    ("linux", "fs/ext4/fast_commit.h"): "v5.10",
+    ("linux", "ext4_dir_entry_hash"): "v5.13", ("linux", "ext4_orphan_block_tail"): "v5.15",
+    ("linux", "mmp_struct"): "v3.0", ("linux", "ext4_extent_tail"): "v3.5",
+    ("linux", "ext4_dir_entry_tail"): "v3.5", ("linux", "dx_tail"): "v3.5",
+    ("e2fsprogs", "mmp_struct"): "v1.40",
+    ("linux", "Documentation/filesystems/ext4"): "v4.20",
+}
+LINUX_LATE_FILES = {k[1] for k in REQUIRED_FROM if k[0] == "linux" and "/" in k[1] and not k[1].startswith("Doc")}
+LINUX_LATE_STRUCTS = {k[1] for k in REQUIRED_FROM if k[0] == "linux" and "/" not in k[1]}
+E2FS_LATE_STRUCTS = {k[1] for k in REQUIRED_FROM if k[0] == "e2fsprogs"}
+ABSENT = []     # "not present at <tag>" rows collected while reading
 E2FS_FILES = ["lib/ext2fs/ext2_fs.h", "lib/ext2fs/ext3_extents.h"]
 # structs of those headers that are not on-disk layouts (reason kept for the log)
 E2FS_EXCLUDE = {
@@ -134,6 +149,10 @@ class Fail(Exception):
     pass
 
 
+class Missing(Fail):
+    """A file or directory that is not in the tree at the tag."""
+
+
 def die(msg):
     sys.stderr.write("struct_fields_ext4: FAIL: %s\n" % msg)
     sys.exit(2)
@@ -147,51 +166,52 @@ class Source:
         self.name, self.tag = name, tag
         d = os.path.join(root, name, tag)
         self.git = None
-        if os.path.isdir(d):
-            self.root = d
+        populated = os.path.isdir(d) and any(e != ".git" for e in os.listdir(d))
+        if populated and not os.path.exists(os.path.join(d, ".git")):
+            self.root = self.spill = d
             return
-        base = os.path.join(root, name)
-        if os.path.isdir(base):
-            for sub in sorted(os.listdir(base)):
-                if os.path.exists(os.path.join(base, sub, ".git")):
-                    self.git = os.path.join(base, sub)
-                    break
-        if not self.git:
-            raise Fail("no tree %s and no git checkout of %s under %s" % (d, name, base))
-        self.root = os.path.join(tmp, name + "-" + tag)
-        os.makedirs(self.root, exist_ok=True)
-        r = subprocess.run(["git", "-C", self.git, "rev-parse", "--verify", tag + "^{commit}"],
-                           capture_output=True, text=True)
-        if r.returncode:
-            raise Fail("tag %s not in %s: %s" % (tag, self.git, r.stderr.strip()))
+        self.git = find_checkout(root, name, tag)
+        if not self.git and not populated:
+            raise Fail("no tree %s with files, and no git checkout of %s under %s has tag %s" % (d, name, root, tag))
+        # a sparse or empty tree: what is not on disk is read with git at the tag and written to a temporary directory
+        self.spill = os.path.join(tmp, name + "-" + tag)
+        os.makedirs(self.spill, exist_ok=True)
+        self.root = d if populated else self.spill
 
     def fetch(self, rel):
         """Make rel exist under self.root; return its absolute path."""
         p = os.path.join(self.root, rel)
         if os.path.exists(p):
             return p
+        p = os.path.join(self.spill, rel)
+        if os.path.exists(p):
+            return p
         if not self.git:
-            raise Fail("missing expected file %s:%s" % (self.name, rel))
+            raise Missing("missing expected file %s:%s" % (self.name, rel))
         r = subprocess.run(["git", "-C", self.git, "show", "%s:%s" % (self.tag, rel)],
                            capture_output=True)
         if r.returncode:
-            raise Fail("missing expected file %s:%s at %s (git show: %s)"
-                       % (self.name, rel, self.tag, r.stderr.decode(errors="replace").strip()))
+            err = r.stderr.decode(errors="replace").strip()
+            gone = "does not exist in" in err or "exists on disk, but not in" in err
+            raise (Missing if gone else Fail)("missing expected file %s:%s at %s (git show: %s)"
+                                              % (self.name, rel, self.tag, err))
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p, "wb") as f:
             f.write(r.stdout)
         return p
 
     def listdir(self, rel):
-        if not self.git:
-            d = os.path.join(self.root, rel)
-            if not os.path.isdir(d):
-                raise Fail("missing directory %s:%s" % (self.name, rel))
+        d = os.path.join(self.root, rel)
+        if os.path.isdir(d):
             return sorted(os.listdir(d))
+        if not self.git:
+            raise Missing("missing directory %s:%s" % (self.name, rel))
         r = subprocess.run(["git", "-C", self.git, "ls-tree", "--name-only", self.tag,
                             rel.rstrip("/") + "/"], capture_output=True, text=True)
-        if r.returncode or not r.stdout.strip():
-            raise Fail("missing directory %s:%s at %s" % (self.name, rel, self.tag))
+        if r.returncode:
+            raise Fail("git ls-tree %s:%s failed: %s" % (self.tag, rel, r.stderr.strip()))
+        if not r.stdout.strip():
+            raise Missing("missing directory %s:%s at %s" % (self.name, rel, self.tag))
         return sorted(os.path.basename(x) for x in r.stdout.split())
 
     def read(self, rel):
@@ -322,8 +342,8 @@ def collect_linux(src, tmp, deadline):
     for rel in LINUX_REQUIRED:
         if rel not in rels:
             if rel in LINUX_LATE_FILES:
-                print("SKIP: optional input linux:%s is not present at %s: its structs are not read" % (rel, src.tag),
-                      file=sys.stderr)
+                must_be_absent_ok(src.tag, REQUIRED_FROM[("linux", rel)], "linux:" + rel)
+                ABSENT.append(absent_row(src.tag, "linux", rel, rel, REQUIRED_FROM[("linux", rel)]))
                 continue
             raise Fail("missing expected file linux:%s" % rel)
     for rel in rels:
@@ -416,7 +436,11 @@ def struct_rows(src, group_prefix, rec, notes_extra=""):
         name, rel, line = ref.split(":")[0], ref.split(":")[1], ref.split(":")[2]
         rel = true_case(src, rel)
         val = "%d:%d" % (f["offset"], f["size"])
-        notes = f["type"] + ("; flexible array member" if f["flex"] else "") + notes_extra
+        notes = f["type"] + ("; flexible array member: offset fixed, length variable (size 0 here)" if f["flex"] else "") + notes_extra
+        if rec["name"] in ("ext4_inode", "ext2_inode_large") and f["offset"] >= 128:
+            end = f["offset"] + f["size"]
+            notes += ("; offset >= 128: exists only when 128 + i_extra_isize >= %d (EXT4_FITS_IN_INODE), "
+                      "i.e. the inode is larger than 128 bytes" % end)
         rows.append((f["path"], group_prefix + rec["name"], val,
                      "%s:%s:%s" % (name, rel, line), "parsed", notes))
     return rows
@@ -526,12 +550,111 @@ def doc_check(src, linux_structs, report):
     return mism, sum(compared.values())
 
 
+# ---------------------------------------------------------------- tags, list file (same block in the six on-disk anchor extractors)
+PINNED = {"linux": "v7.3", "e2fsprogs": "v1.47.4"}
+LIST_HEADER = ["item", "group", "value", "key", "ref", "how", "notes"]
+
+
+def tag_key(tag):
+    """Sort key of a release tag (v2.6.28, v5.2, v1.47.4): its first four numbers."""
+    n = [int(x) for x in re.findall(r"\d+", tag)]
+    return tuple((n + [0, 0, 0, 0])[:4])
+
+
+def find_checkout(root, name, tag):
+    """A git checkout of source `name` that has `tag`: the directory of the tag first, then the others (a tag directory
+    may be an empty repository); None when no checkout has it."""
+    base = os.path.join(root, name)
+    cands = [os.path.join(base, tag)] + [os.path.join(base, d) for d in (sorted(os.listdir(base)) if os.path.isdir(base) else [])]
+    for g in cands:
+        if os.path.exists(os.path.join(g, ".git")) and subprocess.run(
+                ["git", "-C", g, "rev-parse", "-q", "--verify", tag + "^{commit}"], capture_output=True).returncode == 0:
+            return g
+    return None
+
+
+def tag_exists(root, name, tag):
+    return os.path.isdir(os.path.join(root, name, tag)) or find_checkout(root, name, tag) is not None
+
+
+def tags_from_args(a):
+    """Resolve --at-tag (TAG, or NAME=TAG[,NAME=TAG] with NAME linux or e2fsprogs) over --linux-tag/--e2fsprogs-tag.
+    A bare TAG applies to every source that has that tag; the other source keeps its own tag. Returns {name: tag}."""
+    tags = {"linux": a.linux_tag, "e2fsprogs": a.e2fsprogs_tag}
+    for part in (a.at_tag or "").split(","):
+        if not part.strip():
+            continue
+        name, _, tag = part.strip().rpartition("=")
+        names = [name] if name else [n for n in PINNED if tag_exists(a.src_root, n, tag)]
+        if not names or any(n not in PINNED for n in names) or not all(tag_exists(a.src_root, n, tag) for n in names):
+            raise Fail("--at-tag %s: no such source or tag under %s" % (part, a.src_root))
+        for n in names:
+            tags[n] = tag
+    return tags
+
+
+def absent_row(tag, source, path, group, required_from):
+    """The one row for an input that the extractor declares as required only from `required_from` and that is not at `tag`."""
+    item, value = "not present at " + tag, "%s:%s" % (source, path)
+    # the ref has no file to point at: it is the row's own key with spaces made "_", which the citation check accepts as an anchor key
+    return (item, group, value, re.sub(r"\s+", "_", "%s|%s|%s" % (item, group, value)), "absent",
+            "input declared as required from %s; not read at %s" % (required_from, tag))
+
+
+def must_be_absent_ok(tag, required_from, what):
+    """True when `what` may be absent at `tag` (before its declared tag); raises Fail when it was required there."""
+    if tag_key(tag) < tag_key(required_from):
+        return True
+    raise Fail("%s is required from %s and is missing at %s" % (what, required_from, tag))
+
+
+def write_list(path, rows, tags):
+    """Write the list: header item group value key ref how notes. `rows` are (item, group, value, ref, how, notes).
+    A ref into a source at a tag other than the pinned one gets @tag. Rows with one key from one source are merged (the first
+    ref stays, the others go to notes); one key from two sources is a failure (the extractor must give them different groups).
+    The file is read back and checked (header, 7 cells, key = item|group|value, keys unique). Returns the row count."""
+    def clean(s):
+        return re.sub(r"[\t\r\n]+", " ", str(s))
+    out, by_key = [], {}
+    for item, group, value, ref, how, notes in rows:
+        item, group, value, ref, how, notes = (clean(x) for x in (item, group, value, ref, how, notes))
+        m = re.match(r"^(linux|e2fsprogs):", ref)
+        if m and "@" not in ref and tags[m.group(1)] != PINNED[m.group(1)]:
+            ref += "@" + tags[m.group(1)]
+        key = "%s|%s|%s" % (item, group, value)
+        if key in by_key:
+            first = by_key[key]
+            if first[4].split(":")[0] != ref.split(":")[0]:
+                raise Fail("duplicate key %r from two sources (%s, %s)" % (key, first[4], ref))
+            first[6] = (first[6] + "; " if first[6] else "") + "also " + ref
+            continue
+        by_key[key] = [item, group, value, key, ref, how, notes]
+        out.append(by_key[key])
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\t".join(LIST_HEADER) + "\n")
+        for r in out:
+            f.write("\t".join(r) + "\n")
+    with open(path, encoding="utf-8", newline="") as f:
+        lines = f.read().split("\n")
+    seen = set()
+    if lines[0].split("\t") != LIST_HEADER or lines[-1] != "" or len(lines) - 2 != len(out):
+        raise Fail("%s: read-back differs from what was written" % path)
+    for n, line in enumerate(lines[1:-1], 2):
+        c = line.split("\t")
+        if len(c) != 7 or c[3] != "|".join(c[:3]) or c[3] in seen:
+            raise Fail("%s:%d: bad row or duplicate key after write: %r" % (path, n, line))
+        seen.add(c[3])
+    return len(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src-root", default=os.environ.get("CORPUS_SRC")
                     or os.path.join(os.path.expanduser("~"), ".cache", "corpus-src"))
-    ap.add_argument("--linux-tag", default="v7.3")
-    ap.add_argument("--e2fsprogs-tag", default="v1.47.4")
+    ap.add_argument("--linux-tag", default=PINNED["linux"])
+    ap.add_argument("--e2fsprogs-tag", default=PINNED["e2fsprogs"])
+    ap.add_argument("--at-tag", help="TAG, or NAME=TAG[,NAME=TAG] (NAME linux or e2fsprogs): run at that release")
     ap.add_argument("--out", required=True)
     ap.add_argument("--log-extra")
     a = ap.parse_args()
@@ -544,6 +667,8 @@ def main():
         die("libclang not importable: %s" % e)
     with tempfile.TemporaryDirectory(prefix="sfe4-") as tmp:
         try:
+            tags = tags_from_args(a)
+            a.linux_tag, a.e2fsprogs_tag = tags["linux"], tags["e2fsprogs"]
             lsrc = Source(a.src_root, "linux", a.linux_tag, tmp)
             esrc = Source(a.src_root, "e2fsprogs", a.e2fsprogs_tag, tmp)
             narrowed, lres = collect_linux(lsrc, tmp, deadline)
@@ -562,8 +687,8 @@ def main():
                 for n in names:
                     hits = [r for (fr, r) in lfound.get(n, []) if fr == rel]
                     if not hits and n in LINUX_LATE_STRUCTS:
-                        print("SKIP: struct %s is not in linux:%s at %s (it did not exist yet)" % (n, rel, a.linux_tag),
-                              file=sys.stderr)
+                        must_be_absent_ok(a.linux_tag, REQUIRED_FROM[("linux", n)], "struct %s in linux:%s" % (n, rel))
+                        ABSENT.append(absent_row(a.linux_tag, "linux", rel + "#" + n, n, REQUIRED_FROM[("linux", n)]))
                         continue
                     if len(hits) != 1:
                         raise Fail("struct %s not found exactly once in linux:%s (%d)"
@@ -640,8 +765,9 @@ def main():
                 e_used.append(n)
             for n, sz in E2FS_SIZES.items():
                 if n not in e_used and n in E2FS_LATE_STRUCTS:
-                    print("SKIP: e2fsprogs struct %s is not in the headers at %s (it did not exist yet)"
-                          % (n, a.e2fsprogs_tag), file=sys.stderr)
+                    must_be_absent_ok(a.e2fsprogs_tag, REQUIRED_FROM[("e2fsprogs", n)], "e2fsprogs struct %s" % n)
+                    ABSENT.append(absent_row(a.e2fsprogs_tag, "e2fsprogs", "lib/ext2fs/ext2_fs.h#" + n, "e2fsprogs:" + n,
+                                             REQUIRED_FROM[("e2fsprogs", n)]))
                     continue
                 if n not in e_used:
                     raise Fail("expected e2fsprogs struct %s missing" % n)
@@ -658,11 +784,14 @@ def main():
             try:
                 lsrc.listdir("Documentation/filesystems/ext4")
                 have_doc = True
-            except Fail:
+            except Missing:
                 have_doc = False
-                print("SKIP: optional input linux:Documentation/filesystems/ext4/*.rst is not present at %s: "
-                      "the documentation check is not run (the sizes and the text pass are the self-check)"
-                      % a.linux_tag, file=sys.stderr)
+                must_be_absent_ok(a.linux_tag, REQUIRED_FROM[("linux", "Documentation/filesystems/ext4")],
+                                  "linux:Documentation/filesystems/ext4")
+                ABSENT.append(absent_row(a.linux_tag, "linux", "Documentation/filesystems/ext4", "Documentation/filesystems/ext4",
+                                         REQUIRED_FROM[("linux", "Documentation/filesystems/ext4")]))
+                print("NOTE: linux:Documentation/filesystems/ext4/*.rst is not present at %s: the documentation check is not "
+                      "run (the sizes and the text pass are the self-check)" % a.linux_tag, file=sys.stderr)
             if have_doc:
                 mism, ncmp = doc_check(lsrc, required, report)
                 if mism:
@@ -681,13 +810,10 @@ def main():
                 if k in seen:
                     raise Fail("duplicate row %s" % (k,))
                 seen.add(k)
-            os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-            with open(a.out, "w", encoding="utf-8", newline="\n") as f:
-                f.write("item\tgroup\tvalue\tref\thow\tnotes\n")
-                for r in rows:
-                    item = r[0]
-                    f.write("\t".join([item, r[1], r[2], r[3], r[4], r[5]]) + "\n")
-            report.append("rows: %d" % len(rows))
+            n_rows = write_list(a.out, rows + ABSENT, tags)
+            if n_rows != len(rows) + len(ABSENT):
+                raise Fail("self-check: wrote %d rows from %d" % (n_rows, len(rows) + len(ABSENT)))
+            report.append("rows: %d (+ %d not-present rows)" % (len(rows), len(ABSENT)))
             report.append("linux structs: %d required, %d added by text pass: %s" % (
                 len(required), len(ast_le), ", ".join(extras) or "none"))
             report.append("linux structs with __le members skipped (not resolvable on-disk "

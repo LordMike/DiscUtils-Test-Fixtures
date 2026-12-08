@@ -1,0 +1,13 @@
+writer	option	role	era	pointer
+ext4 driver		reference-writer	v2.6.28	linux:fs/ext4/super.c:7543 ext4_fs_type
+ext4 driver	reader	reference-reader	v2.6.28	linux:fs/ext4/super.c:5845 ext4_fill_super
+ext3 driver		reference-writer	v2.4.15	linux:fs/ext3/super.c:3126@v4.2 ext3_fs_type
+mke2fs		reference-writer	E2FSPROGS-0_5B	e2fsprogs:misc/mke2fs.c:3204 main
+tune2fs		reference-writer	E2FSPROGS-0_5B	e2fsprogs:misc/tune2fs.c:3177 tune2fs_main
+e2fsck		reference-writer	E2FSPROGS-0_5B	e2fsprogs:e2fsck/unix.c:1400 main
+resize2fs		reference-writer	E2FSPROGS-1_11	e2fsprogs:resize/main.c:247 main
+debugfs		reference-writer	E2FSPROGS-0_5B	e2fsprogs:debugfs/debugfs.c:2533 main
+e2fsdroid		reference-writer	v1.44.0	e2fsprogs:contrib/android/e2fsdroid.c:203 main
+fuse2fs		reference-writer	v1.43	e2fsprogs:misc/fuse2fs.c:4680 main
+e4defrag		reference-writer	v1.42	e2fsprogs:misc/e4defrag.c:1671 main
+e2undo		reference-writer	v1.41.0	e2fsprogs:misc/e2undo.c:301 main

@@ -10,10 +10,19 @@ Needs: Python 3.8+ and git (git only when the tree <root>/e2fsprogs/<tag> is abs
 Source root: --src-root, else $CORPUS_SRC, else ~/.cache/corpus-src.
 --linux-tag is accepted for a uniform command line; this list reads only e2fsprogs.
 
+The written list reshapes the rows to the vocabulary of the case records (see recipe_rows): mkfs.ext4|-O|bigalloc,
+mke2fs.conf|<profile path>|<value>, mkfs.ext4|env|<NAME>.
+
 Rows come from: misc/mke2fs.c (getopt string, option switch, parse_extended_opts,
 ok_features, profile and getenv calls), lib/e2p/feature.c (feature names),
 lib/e2p/ostype.c (creator OS names), lib/ext2fs/ext2_fs.h (feature mask values),
 misc/mke2fs.conf.in (stanzas and defaults).
+
+Output shape (all four recipe lists): header `item<TAB>group<TAB>value<TAB>key<TAB>ref<TAB>how<TAB>notes`; key is the full
+item|group|value and unique in the list (rows that share a key are merged, the others' refs go to the notes, and each merge is
+reported on stderr as "DUPLICATE KEY merged"). `--at-tag TAG` reruns at another tag (a v1.* tag is an e2fsprogs tag, any other a
+linux tag; `linux=TAG,e2fsprogs=TAG` sets both) and overrides --linux-tag / --e2fsprogs-tag. Every input has a "required from"
+tag (REQUIRED_FROM): before it a missing input gives one `not-present` row (empty ref, how `absent`), from it on a failure.
 
 Exit status is non-zero (message on stderr, no output file written) when any
 expected file, function, table or literal is missing, when a parse step does not
@@ -559,6 +568,7 @@ def conf_in(conf, mk):
         raise Fail("unterminated stanza %s" % stanza)
     if not stanzas or not kv:
         raise Fail("mke2fs.conf.in yielded no stanzas or settings")
+    STANZAS.update(name for name, _ in stanzas)
     # self-check: independent count of assignment lines and of stanza openers
     lines = [l.strip() for l in conf.split("\n") if l.strip() and not l.strip().startswith("#")]
     openers = sum(1 for l in lines if re.fullmatch(r"\S+\s*=\s*\{", l))
@@ -589,18 +599,171 @@ def conf_in(conf, mk):
     return len(stanzas), len(kv), nt, nT
 
 
+# ---------------------------------------------------------------- recipe-list output (shared by the four recipe extractors)
+# Every recipe list has the header RECIPE_HEADER; `key` is the full item|group|value and is unique in the list. Rows that share
+# a key are merged into one (the first ref stays, the others go to the notes as "also at ...") and counted on stderr.
+RECIPE_HEADER = "item\tgroup\tvalue\tkey\tref\thow\tnotes"
+
+
+def tag_tuple(tag):
+    """Version tuple of a tag (v2.6.28 -> (2, 6, 28), v1.47.4 -> (1, 47, 4)); fails on a tag with no number."""
+    nums = re.findall(r"\d+", tag)
+    if not nums:
+        raise ValueError("cannot read a version from tag %r" % tag)
+    return tuple(int(n) for n in nums)
+
+
+def required_at(tag, since):
+    """True when an input that is required from tag `since` on is required at `tag`."""
+    return tag_tuple(tag) >= tag_tuple(since)
+
+
+def absent_row(path, tag, since):
+    """The one row an input gives before the tag it is required from (instead of a failure); ref is empty on purpose."""
+    return (path, "not-present", tag, "", "absent", "input required from %s; not present at %s" % (since, tag))
+
+
+def resolve_at_tag(spec, linux_tag, e2fsprogs_tag):
+    """--at-tag SPEC: `TAG` (a v1.* tag is an e2fsprogs tag, any other a linux tag) or `linux=TAG,e2fsprogs=TAG`."""
+    for part in [p.strip() for p in spec.split(",") if p.strip()]:
+        name, eq, tag = part.partition("=")
+        if not eq:
+            name, tag = ("e2fsprogs" if re.match(r"v1\.\d", part) else "linux"), part
+        if name == "linux":
+            linux_tag = tag
+        elif name == "e2fsprogs":
+            e2fsprogs_tag = tag
+        else:
+            raise ValueError("--at-tag: unknown source %r (linux or e2fsprogs)" % name)
+    return linux_tag, e2fsprogs_tag
+
+
+def write_recipe_tsv(path, rows):
+    """rows: (item, group, value, ref, how, notes) tuples. Writes the list sorted by key and re-reads it as a self-check.
+    Returns (row count, [(key, [refs])] of the keys that were merged)."""
+    merged = {}
+    for item, group, value, ref, how, notes in rows:
+        for cell in (item, group, value, ref, how, notes):
+            if "\t" in cell or "\n" in cell or "\r" in cell:
+                raise ValueError("tab or line break in a cell: %r" % (cell,))
+        key = "%s|%s|%s" % (item, group, value)
+        merged.setdefault(key, []).append((ref, item, group, value, how, notes))
+    out, dups = [], []
+    for key in sorted(merged):
+        group_rows = sorted(merged[key])
+        ref, item, group, value, how, notes = group_rows[0]
+        if len(group_rows) > 1:
+            more = [r[0] for r in group_rows[1:] if r[0] and r[0] != ref]
+            dups.append((key, [ref] + more))
+            if more:
+                notes = (notes + "; " if notes else "") + "also at " + ", ".join(more)
+        out.append("\t".join((item, group, value, key, ref, how, notes)))
+    tmp = path + ".tmp"
+    d = os.path.dirname(os.path.abspath(path))
+    os.makedirs(d, exist_ok=True)
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        f.write(RECIPE_HEADER + "\n" + "\n".join(out) + "\n")
+    # self-check of the written file: header, 7 cells, key == item|group|value, keys unique, count
+    with open(tmp, encoding="utf-8", newline="") as f:
+        lines = f.read().split("\n")
+    if lines[-1] != "" or lines[0] != RECIPE_HEADER or len(lines) - 2 != len(merged):
+        raise ValueError("self-check: the written list does not have the header and %d rows" % len(merged))
+    seen = set()
+    for ln in lines[1:-1]:
+        c = ln.split("\t")
+        if len(c) != 7 or c[3] != "|".join(c[:3]) or c[3] in seen:
+            raise ValueError("self-check: bad or duplicate row %r" % ln[:80])
+        seen.add(c[3])
+    os.replace(tmp, path)
+    return len(out), dups
+
+
+def report_dups(dups):
+    for key, refs in dups:
+        print("DUPLICATE KEY merged: %s (%s)" % (key, ", ".join(refs)), file=sys.stderr)
+    print("duplicate keys merged: %d" % len(dups), file=sys.stderr)
+
+
+
+# input -> tag from which it is required (first e2fsprogs release that has it; probed with git cat-file). Before that tag a
+# missing input gives one not-present row; from it on a missing input is a failure.
+REQUIRED_FROM = {
+    "misc/mke2fs.c": "v1.40", "lib/e2p/e2p.h": "v1.40", "lib/e2p/feature.c": "v1.40", "lib/ext2fs/ext2_fs.h": "v1.40",
+    "lib/e2p/ostype.c": "v1.40", "misc/mke2fs.conf.in": "v1.42.2",
+}
+STANZAS = set()   # fs_types stanza names of mke2fs.conf.in, set by conf_in
+
+
+def recipe_rows(rows):
+    """Reshape the extracted rows to the item|group|value vocabulary of the case records (`mkfs.ext4:-O` + `bigalloc` is
+    mkfs.ext4|-O|bigalloc); the getopt letter rows carry an empty value, the argument kind goes to the notes."""
+    out = []
+    for item, group, value, ref, how, notes in rows:
+        def n(extra):
+            return extra + ("; " + notes if notes else "")
+        if group == "option":
+            tool, opt = item.split(":", 1)
+            out.append((tool, opt, "", ref, how, n("takes an argument" if value == "arg" else "takes no argument")))
+        elif group in ("extended-option", "feature:ok_features", "creator-os", "mke2fs.conf"):
+            tool, opt = item.split(":", 1)
+            out.append((tool, opt, value, ref, how, notes))
+        elif group == "conf-key":
+            tool, key = item.split(":", 1)
+            out.append((tool, key, "", ref, how, n("default %s" % value)))
+        elif group == "env":
+            out.append(("mkfs.ext4", "env", value, ref, how, notes))
+        elif group.startswith("mke2fs.conf.in:"):
+            sec = group[len("mke2fs.conf.in:"):]
+            if sec == "defaults":
+                path = "defaults." + item
+            elif sec in STANZAS:
+                path = "fs_types.%s.%s" % (sec, item)
+            else:
+                path = "%s.%s" % (sec, item)   # a section other than defaults and fs_types (e.g. [options] in newer files)
+            out.append(("mke2fs.conf", path, value, ref, how, n("shipped in misc/mke2fs.conf.in")))
+        else:
+            raise Fail("row with a group this list does not reshape: %r" % ((item, group, value),))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--src-root", default=os.environ.get("CORPUS_SRC") or os.path.join(os.path.expanduser("~"), ".cache", "corpus-src"))
     ap.add_argument("--linux-tag", default="v7.3")
     ap.add_argument("--e2fsprogs-tag", default="v1.47.4")
+    ap.add_argument("--at-tag", default=None,
+                    help="run at this e2fsprogs tag (a v1.* tag, or e2fsprogs=TAG); overrides --e2fsprogs-tag")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    if a.at_tag:
+        try:
+            _, a.e2fsprogs_tag = resolve_at_tag(a.at_tag, a.linux_tag, a.e2fsprogs_tag)
+        except ValueError as e:
+            raise Fail(str(e))
     src = Source(a.src_root, "e2fsprogs", a.e2fsprogs_tag)
-    mk = src.read("misc/mke2fs.c")
+    absent = []
+
+    def need(path):
+        try:
+            return src.read(path)
+        except Fail:
+            since = REQUIRED_FROM[path]
+            if required_at(a.e2fsprogs_tag, since):
+                raise Fail("missing input %s (required from %s) at %s" % (path, since, a.e2fsprogs_tag))
+            print("NOTE: input %s is not present at %s (required from %s): one not-present row" % (path, a.e2fsprogs_tag, since),
+                  file=sys.stderr)
+            absent.append(absent_row("e2fsprogs:" + path, a.e2fsprogs_tag, since))
+            return None
+    mk = need("misc/mke2fs.c")
+    hdr = {"e2p.h": need("lib/e2p/e2p.h"), "feature.c": need("lib/e2p/feature.c"),
+           "ext2_fs.h": need("lib/ext2fs/ext2_fs.h"), "ostype.c": need("lib/e2p/ostype.c")}
+    if absent:
+        # an input of the option tables does not exist yet at this tag: nothing to extract
+        n_rows, dups = write_recipe_tsv(a.out, absent)
+        report_dups(dups)
+        print("self-check passed; %d rows (not-present only)" % n_rows, file=sys.stderr)
+        return
     mkc = strip_comments(mk)
-    hdr = {"e2p.h": src.read("lib/e2p/e2p.h"), "feature.c": src.read("lib/e2p/feature.c"),
-           "ext2_fs.h": src.read("lib/ext2fs/ext2_fs.h"), "ostype.c": src.read("lib/e2p/ostype.c")}
     global CONF
     conf = None
     for cname in ("mke2fs.conf.in", "mke2fs.conf"):
@@ -611,7 +774,12 @@ def main():
                 print("NOTE: misc/mke2fs.conf.in is not present at %s; reading misc/%s" % (a.e2fsprogs_tag, cname), file=sys.stderr)
             break
     if conf is None:
-        print("SKIP: optional input misc/mke2fs.conf.in (or misc/mke2fs.conf) is not present at %s; profile defaults and stanzas not read" % a.e2fsprogs_tag, file=sys.stderr)
+        since = REQUIRED_FROM["misc/mke2fs.conf.in"]
+        if required_at(a.e2fsprogs_tag, since):
+            raise Fail("missing input misc/mke2fs.conf.in (required from %s) at %s" % (since, a.e2fsprogs_tag))
+        print("NOTE: input misc/mke2fs.conf.in is not present at %s (required from %s): one not-present row" % (a.e2fsprogs_tag, since),
+              file=sys.stderr)
+        absent.append(absent_row("e2fsprogs:misc/mke2fs.conf.in", a.e2fsprogs_tag, since))
     counts = {}
     counts["option"] = options(mk, mkc)
     counts["extended-option"] = extended(mk, mkc)
@@ -627,13 +795,12 @@ def main():
                 raise Fail("tab or newline in a field: %r" % (r,))
     if len(set(rows)) != len(rows):
         raise Fail("duplicate rows")
-    tmp = a.out + ".tmp"
-    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
-        f.write("item\tgroup\tvalue\tref\thow\tnotes\n")
-        for r in rows:
-            f.write("\t".join(r) + "\n")
-    os.replace(tmp, a.out)
-    print("self-check passed; %d rows" % len(rows), file=sys.stderr)
+    try:
+        n_rows, dups = write_recipe_tsv(a.out, recipe_rows(rows) + absent)
+    except ValueError as e:
+        raise Fail(str(e))
+    report_dups(dups)
+    print("self-check passed; %d rows (%d extracted, %d keys merged)" % (n_rows, len(rows), len(dups)), file=sys.stderr)
     for k in sorted(counts):
         print("  %s: %d" % (k, counts[k]), file=sys.stderr)
 
