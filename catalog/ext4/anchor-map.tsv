@@ -149,8 +149,8 @@ enums	EXT4_MMP_UPDATE_INTERVAL|e2fsprogs:mmp|5	EXT4-MMP-004
 enums	EXT4_NAME_LEN|limit|255	EXT4-NAME-002	
 enums	EXT4_NON_EXTRA_TIMESTAMP_MAX|e2fsprogs:time|INT32_MAX	EXT4-TIME-001,EXT4-TIME-019	
 enums	EXT4_NON_EXTRA_TIMESTAMP_MAX|time|S32_MAX	EXT4-TIME-001,EXT4-TIME-019	
-enums	EXT4_NSEC_MASK|e2fsprogs:time|(~0UL << EXT4_EPOCH_BITS)	EXT4-TIME-010,EXT4-TIME-011	
-enums	EXT4_NSEC_MASK|time|(~0UL << EXT4_EPOCH_BITS)	EXT4-TIME-010,EXT4-TIME-011	
+enums	EXT4_NSEC_MASK|e2fsprogs:time|(~0UL << EXT4_EPOCH_BITS)	EXT4-TIME-010	
+enums	EXT4_NSEC_MASK|time|(~0UL << EXT4_EPOCH_BITS)	EXT4-TIME-010	
 enums	EXT4_ORPHAN_BLOCK_MAGIC|e2fsprogs:orphan|0x0b10ca04	EXT4-ORPHAN-009	
 enums	EXT4_ORPHAN_BLOCK_MAGIC|orphan|0x0b10ca04	EXT4-ORPHAN-009	
 enums	EXT4_ORPHAN_FS|s_state|0x0004	EXT4-STATE-016	
@@ -170,8 +170,8 @@ enums	EXT4_XATTR_INDEX_ENCRYPTION|xattr-index|9	EXT4-CRYPT-005
 enums	EXT4_XATTR_INDEX_HURD|xattr-handler|ext4_xattr_hurd_handler	EXT4-HURD-008	
 enums	EXT4_XATTR_INDEX_HURD|xattr-index|10	EXT4-HURD-008	
 enums	EXT4_XATTR_INDEX_LUSTRE|xattr-index|5	EXT4-XATTR-4000	
-enums	EXT4_XATTR_INDEX_POSIX_ACL_ACCESS|xattr-handler|nop_posix_acl_access	EXT4-ACL-001,EXT4-ACL-002,EXT4-ACL-004	
-enums	EXT4_XATTR_INDEX_POSIX_ACL_ACCESS|xattr-index|2	EXT4-ACL-001,EXT4-ACL-002,EXT4-ACL-004	
+enums	EXT4_XATTR_INDEX_POSIX_ACL_ACCESS|xattr-handler|nop_posix_acl_access	EXT4-ACL-001,EXT4-ACL-004	
+enums	EXT4_XATTR_INDEX_POSIX_ACL_ACCESS|xattr-index|2	EXT4-ACL-001,EXT4-ACL-004	
 enums	EXT4_XATTR_INDEX_POSIX_ACL_DEFAULT|xattr-handler|nop_posix_acl_default	EXT4-ACL-004,EXT4-ACL-005,EXT4-ACL-006	
 enums	EXT4_XATTR_INDEX_POSIX_ACL_DEFAULT|xattr-index|3	EXT4-ACL-004,EXT4-ACL-005,EXT4-ACL-006	
 enums	EXT4_XATTR_INDEX_RICHACL|xattr-index|8	EXT4-XATTR-4000	
@@ -190,7 +190,7 @@ enums	EXT_UNINIT_MAX_LEN|e2fsprogs:extent|(EXT_INIT_MAX_LEN - 1)	EXT4-EXTENTS-02
 enums	EXT_UNWRITTEN_MAX_LEN|extent|(EXT_INIT_MAX_LEN - 1)	EXT4-EXTENTS-020,EXT4-EXTENTS-021	
 enums	gnu.|e2fsprogs:xattr-handler|10	EXT4-HURD-008	
 enums	security.|e2fsprogs:xattr-handler|6	EXT4-XATTR-028	
-enums	system.posix_acl_access|e2fsprogs:xattr-handler|2	EXT4-ACL-001,EXT4-ACL-002,EXT4-ACL-004	
+enums	system.posix_acl_access|e2fsprogs:xattr-handler|2	EXT4-ACL-001,EXT4-ACL-004	
 enums	system.posix_acl_default|e2fsprogs:xattr-handler|3	EXT4-ACL-004,EXT4-ACL-005,EXT4-ACL-006	
 enums	system.richacl|e2fsprogs:xattr-handler|8	EXT4-XATTR-4000	
 enums	system.|e2fsprogs:xattr-handler|7	EXT4-XATTR-4000	
@@ -665,8 +665,8 @@ struct-fields-ext4	ext2_super_block.s_checksum|e2fsprogs:ext2_super_block|1020:4
 struct-fields-ext4	ext2_super_block.s_clusters_per_group|e2fsprogs:ext2_super_block|36:4	EXT4-BIGALLOC-003	
 struct-fields-ext4	ext2_super_block.s_creator_os|e2fsprogs:ext2_super_block|72:4	EXT4-SB-007,EXT4-SB-008,EXT4-SB-010,EXT4-SB-012	
 struct-fields-ext4	ext2_super_block.s_def_hash_version|e2fsprogs:ext2_super_block|252:1	EXT4-HTREE-010	
-struct-fields-ext4	ext2_super_block.s_def_resgid|e2fsprogs:ext2_super_block|82:2	EXT4-SB-069,EXT4-SB-070	
-struct-fields-ext4	ext2_super_block.s_def_resuid|e2fsprogs:ext2_super_block|80:2	EXT4-SB-069,EXT4-SB-070	
+struct-fields-ext4	ext2_super_block.s_def_resgid|e2fsprogs:ext2_super_block|82:2	EXT4-SB-069	
+struct-fields-ext4	ext2_super_block.s_def_resuid|e2fsprogs:ext2_super_block|80:2	EXT4-SB-069	
 struct-fields-ext4	ext2_super_block.s_default_mount_opts|e2fsprogs:ext2_super_block|256:4	EXT4-SB-048,EXT4-SB-049,EXT4-SB-050,EXT4-SB-051,EXT4-SB-052,EXT4-SB-053,EXT4-SB-054,EXT4-SB-055,EXT4-SB-056,EXT4-SB-057,EXT4-SB-058,EXT4-SB-059,EXT4-SB-060	
 struct-fields-ext4	ext2_super_block.s_desc_size|e2fsprogs:ext2_super_block|254:2	EXT4-GEOM-006,EXT4-GEOM-007	
 struct-fields-ext4	ext2_super_block.s_encoding_flags|e2fsprogs:ext2_super_block|638:2	EXT4-CASEFOLD-002,EXT4-CASEFOLD-003	
@@ -687,7 +687,7 @@ struct-fields-ext4	ext2_super_block.s_first_error_ino|e2fsprogs:ext2_super_block
 struct-fields-ext4	ext2_super_block.s_first_error_line|e2fsprogs:ext2_super_block|456:4	EXT4-SB-081,EXT4-SB-085,EXT4-STATE-006,EXT4-STATE-007,EXT4-STATE-010	
 struct-fields-ext4	ext2_super_block.s_first_error_time_hi|e2fsprogs:ext2_super_block|632:1	EXT4-SB-046,EXT4-SB-047,EXT4-STATE-006,EXT4-STATE-007	
 struct-fields-ext4	ext2_super_block.s_first_error_time|e2fsprogs:ext2_super_block|408:4	EXT4-SB-081,EXT4-SB-085,EXT4-STATE-006,EXT4-STATE-007,EXT4-STATE-010	
-struct-fields-ext4	ext2_super_block.s_first_ino|e2fsprogs:ext2_super_block|84:4	EXT4-SB-072,EXT4-SB-073	
+struct-fields-ext4	ext2_super_block.s_first_ino|e2fsprogs:ext2_super_block|84:4	EXT4-SB-072	
 struct-fields-ext4	ext2_super_block.s_first_meta_bg|e2fsprogs:ext2_super_block|260:4	EXT4-BG-005,EXT4-BG-006	
 struct-fields-ext4	ext2_super_block.s_flags|e2fsprogs:ext2_super_block|352:4	EXT4-HTREE-010,EXT4-SB-064	
 struct-fields-ext4	ext2_super_block.s_free_blocks_count|e2fsprogs:ext2_super_block|12:4	EXT4-ALLOC-010,EXT4-ALLOC-011,EXT4-ALLOC-012,EXT4-ALLOC-020,EXT4-ALLOC-021,EXT4-ALLOC-022	
@@ -769,12 +769,12 @@ struct-fields-ext4	ext3_extent_idx.ei_leaf_hi|e2fsprogs:ext3_extent_idx|8:2	EXT4
 struct-fields-ext4	ext3_extent_idx.ei_leaf|e2fsprogs:ext3_extent_idx|4:4	EXT4-EXTENTS-004	
 struct-fields-ext4	ext3_extent_idx.ei_unused|e2fsprogs:ext3_extent_idx|10:2	EXT4-EXTENTS-6050	
 struct-fields-ext4	ext3_extent_tail.et_checksum|e2fsprogs:ext3_extent_tail|0:4	EXT4-CSUM-015	
-struct-fields-ext4	ext4_acl_entry.e_id|ext4_acl_entry|4:4	EXT4-ACL-001,EXT4-ACL-002	
-struct-fields-ext4	ext4_acl_entry.e_perm|ext4_acl_entry|2:2	EXT4-ACL-001,EXT4-ACL-002	
-struct-fields-ext4	ext4_acl_entry.e_tag|ext4_acl_entry|0:2	EXT4-ACL-001,EXT4-ACL-002	
+struct-fields-ext4	ext4_acl_entry.e_id|ext4_acl_entry|4:4	EXT4-ACL-001	
+struct-fields-ext4	ext4_acl_entry.e_perm|ext4_acl_entry|2:2	EXT4-ACL-001	
+struct-fields-ext4	ext4_acl_entry.e_tag|ext4_acl_entry|0:2	EXT4-ACL-001	
 struct-fields-ext4	ext4_acl_entry_short.e_perm|ext4_acl_entry_short|2:2	EXT4-ACL-004	
 struct-fields-ext4	ext4_acl_entry_short.e_tag|ext4_acl_entry_short|0:2	EXT4-ACL-004	
-struct-fields-ext4	ext4_acl_header.a_version|ext4_acl_header|0:4	EXT4-ACL-001,EXT4-ACL-002	
+struct-fields-ext4	ext4_acl_header.a_version|ext4_acl_header|0:4	EXT4-ACL-001	
 struct-fields-ext4	ext4_dir_entry.inode|ext4_dir_entry|0:4	EXT4-DIR-001,EXT4-DIR-012,EXT4-DIR-015,EXT4-NAME-010,EXT4-NAME-011	
 struct-fields-ext4	ext4_dir_entry.name_len|ext4_dir_entry|6:2	EXT4-NAME-001,EXT4-NAME-002	
 struct-fields-ext4	ext4_dir_entry.name|ext4_dir_entry|8:255	EXT4-NAME-005,EXT4-NAME-006,EXT4-NAME-007,EXT4-NAME-008,EXT4-NAME-009	
@@ -927,9 +927,9 @@ struct-fields-ext4	ext4_super_block.s_clusters_per_group|ext4_super_block|36:4	E
 struct-fields-ext4	ext4_super_block.s_creator_os|ext4_super_block|72:4	EXT4-SB-007,EXT4-SB-008,EXT4-SB-010,EXT4-SB-012	
 struct-fields-ext4	ext4_super_block.s_def_hash_version|ext4_super_block|252:1	EXT4-HTREE-010	
 struct-fields-ext4	ext4_super_block.s_def_resgid_hi|ext4_super_block|646:2	EXT4-SB-071	
-struct-fields-ext4	ext4_super_block.s_def_resgid|ext4_super_block|82:2	EXT4-SB-069,EXT4-SB-070	
+struct-fields-ext4	ext4_super_block.s_def_resgid|ext4_super_block|82:2	EXT4-SB-069	
 struct-fields-ext4	ext4_super_block.s_def_resuid_hi|ext4_super_block|644:2	EXT4-SB-071	
-struct-fields-ext4	ext4_super_block.s_def_resuid|ext4_super_block|80:2	EXT4-SB-069,EXT4-SB-070	
+struct-fields-ext4	ext4_super_block.s_def_resuid|ext4_super_block|80:2	EXT4-SB-069	
 struct-fields-ext4	ext4_super_block.s_default_mount_opts|ext4_super_block|256:4	EXT4-SB-048,EXT4-SB-049,EXT4-SB-050,EXT4-SB-051,EXT4-SB-052,EXT4-SB-053,EXT4-SB-054,EXT4-SB-055,EXT4-SB-056,EXT4-SB-057,EXT4-SB-058,EXT4-SB-059,EXT4-SB-060	
 struct-fields-ext4	ext4_super_block.s_desc_size|ext4_super_block|254:2	EXT4-GEOM-006,EXT4-GEOM-007	
 struct-fields-ext4	ext4_super_block.s_encoding_flags|ext4_super_block|638:2	EXT4-CASEFOLD-002,EXT4-CASEFOLD-003	
@@ -950,7 +950,7 @@ struct-fields-ext4	ext4_super_block.s_first_error_ino|ext4_super_block|412:4	EXT
 struct-fields-ext4	ext4_super_block.s_first_error_line|ext4_super_block|456:4	EXT4-SB-081,EXT4-SB-085,EXT4-STATE-006,EXT4-STATE-007,EXT4-STATE-010	
 struct-fields-ext4	ext4_super_block.s_first_error_time_hi|ext4_super_block|632:1	EXT4-SB-046,EXT4-SB-047,EXT4-STATE-006,EXT4-STATE-007	
 struct-fields-ext4	ext4_super_block.s_first_error_time|ext4_super_block|408:4	EXT4-SB-081,EXT4-SB-085,EXT4-STATE-006,EXT4-STATE-007,EXT4-STATE-010	
-struct-fields-ext4	ext4_super_block.s_first_ino|ext4_super_block|84:4	EXT4-SB-072,EXT4-SB-073	
+struct-fields-ext4	ext4_super_block.s_first_ino|ext4_super_block|84:4	EXT4-SB-072	
 struct-fields-ext4	ext4_super_block.s_first_meta_bg|ext4_super_block|260:4	EXT4-BG-005,EXT4-BG-006	
 struct-fields-ext4	ext4_super_block.s_flags|ext4_super_block|352:4	EXT4-HTREE-010,EXT4-SB-064	
 struct-fields-ext4	ext4_super_block.s_free_blocks_count_hi|ext4_super_block|344:4	EXT4-ALLOC-010,EXT4-ALLOC-011,EXT4-ALLOC-012,EXT4-ALLOC-020,EXT4-ALLOC-021,EXT4-ALLOC-022	
@@ -1194,14 +1194,14 @@ struct-fields-jbd2	journal_superblock_t.s_users|journal_superblock_t|256:768	EXT
 struct-fields-jbd2	journal_superblock_t.s_uuid|e2fsprogs:journal_superblock_t|48:16	EXT4-JOURNAL-009,EXT4-JOURNAL-012,EXT4-JOURNAL-027	
 struct-fields-jbd2	journal_superblock_t.s_uuid|journal_superblock_t|48:16	EXT4-JOURNAL-009,EXT4-JOURNAL-012,EXT4-JOURNAL-027	
 struct-fields-shared	ACL_EXECUTE|ACL_PERM|(0x01)	EXT4-ACL-001	
-struct-fields-shared	ACL_GROUP_OBJ|ACL_TAG|(0x04)	EXT4-ACL-001,EXT4-ACL-002,EXT4-ACL-004	
-struct-fields-shared	ACL_GROUP_OBJ|e2fsprogs:ACL_TAG|(0x04)	EXT4-ACL-001,EXT4-ACL-002,EXT4-ACL-004	
-struct-fields-shared	ACL_GROUP|ACL_TAG|(0x08)	EXT4-ACL-001,EXT4-ACL-002,EXT4-ACL-004	
-struct-fields-shared	ACL_GROUP|e2fsprogs:ACL_TAG|(0x08)	EXT4-ACL-001,EXT4-ACL-002,EXT4-ACL-004	
-struct-fields-shared	ACL_MASK|ACL_TAG|(0x10)	EXT4-ACL-001,EXT4-ACL-002,EXT4-ACL-004	
-struct-fields-shared	ACL_MASK|e2fsprogs:ACL_TAG|(0x10)	EXT4-ACL-001,EXT4-ACL-002,EXT4-ACL-004	
-struct-fields-shared	ACL_OTHER|ACL_TAG|(0x20)	EXT4-ACL-001,EXT4-ACL-002,EXT4-ACL-004	
-struct-fields-shared	ACL_OTHER|e2fsprogs:ACL_TAG|(0x20)	EXT4-ACL-001,EXT4-ACL-002,EXT4-ACL-004	
+struct-fields-shared	ACL_GROUP_OBJ|ACL_TAG|(0x04)	EXT4-ACL-001,EXT4-ACL-004	
+struct-fields-shared	ACL_GROUP_OBJ|e2fsprogs:ACL_TAG|(0x04)	EXT4-ACL-001,EXT4-ACL-004	
+struct-fields-shared	ACL_GROUP|ACL_TAG|(0x08)	EXT4-ACL-001,EXT4-ACL-004	
+struct-fields-shared	ACL_GROUP|e2fsprogs:ACL_TAG|(0x08)	EXT4-ACL-001,EXT4-ACL-004	
+struct-fields-shared	ACL_MASK|ACL_TAG|(0x10)	EXT4-ACL-001,EXT4-ACL-004	
+struct-fields-shared	ACL_MASK|e2fsprogs:ACL_TAG|(0x10)	EXT4-ACL-001,EXT4-ACL-004	
+struct-fields-shared	ACL_OTHER|ACL_TAG|(0x20)	EXT4-ACL-001,EXT4-ACL-004	
+struct-fields-shared	ACL_OTHER|e2fsprogs:ACL_TAG|(0x20)	EXT4-ACL-001,EXT4-ACL-004	
 struct-fields-shared	ACL_READ|ACL_PERM|(0x04)	EXT4-ACL-001	
 struct-fields-shared	ACL_TYPE_ACCESS|ACL_TYPE|(0x8000)	not-relevant	in-memory only: the type argument selects name index 2 or 3 (fs/ext4/acl.c:156 `case ACL_TYPE_ACCESS:`), the value 0x8000/0x4000 is never stored
 struct-fields-shared	ACL_TYPE_ACCESS|e2fsprogs:ACL_TYPE|(0x8000)	not-relevant	defined, never used by any writer or reader: `git grep -E 'ACL_TYPE_ACCESS|ACL_TYPE_DEFAULT'` at e2fsprogs v1.47.4 over lib misc debugfs e2fsck resize finds only the 2 #define line(s) in lib/ext2fs/ext4_acl.h
@@ -1210,10 +1210,10 @@ struct-fields-shared	ACL_TYPE_DEFAULT|e2fsprogs:ACL_TYPE|(0x4000)	not-relevant	d
 struct-fields-shared	ACL_UNDEFINED_ID|ACL_ID|(-1)	not-relevant	in-memory only: `ACL_UNDEFINED_ID` fills `e_id` when converting to the userspace xattr format (fs/posix_acl.c:868); the short on-disk entries have no `e_id` field (`ext4_acl_entry_short`, fs/ext4/acl.h)
 struct-fields-shared	ACL_UNDEFINED_ID|e2fsprogs:ACL_ID|((id_t)-1)	not-relevant	defined, never used by any writer or reader: `git grep -E 'ACL_UNDEFINED_ID'` at e2fsprogs v1.47.4 over lib misc debugfs e2fsck resize finds only the 1 #define line(s) in lib/ext2fs/ext4_acl.h
 struct-fields-shared	ACL_UNDEFINED_TAG|e2fsprogs:ACL_TAG|(0x00)	not-relevant	defined, never used by any writer or reader: `git grep -E 'ACL_UNDEFINED_TAG'` at e2fsprogs v1.47.4 over lib misc debugfs e2fsck resize finds only the 1 #define line(s) in lib/ext2fs/ext4_acl.h
-struct-fields-shared	ACL_USER_OBJ|ACL_TAG|(0x01)	EXT4-ACL-001,EXT4-ACL-002,EXT4-ACL-004	
-struct-fields-shared	ACL_USER_OBJ|e2fsprogs:ACL_TAG|(0x01)	EXT4-ACL-001,EXT4-ACL-002,EXT4-ACL-004	
-struct-fields-shared	ACL_USER|ACL_TAG|(0x02)	EXT4-ACL-001,EXT4-ACL-002,EXT4-ACL-004	
-struct-fields-shared	ACL_USER|e2fsprogs:ACL_TAG|(0x02)	EXT4-ACL-001,EXT4-ACL-002,EXT4-ACL-004	
+struct-fields-shared	ACL_USER_OBJ|ACL_TAG|(0x01)	EXT4-ACL-001,EXT4-ACL-004	
+struct-fields-shared	ACL_USER_OBJ|e2fsprogs:ACL_TAG|(0x01)	EXT4-ACL-001,EXT4-ACL-004	
+struct-fields-shared	ACL_USER|ACL_TAG|(0x02)	EXT4-ACL-001,EXT4-ACL-004	
+struct-fields-shared	ACL_USER|e2fsprogs:ACL_TAG|(0x02)	EXT4-ACL-001,EXT4-ACL-004	
 struct-fields-shared	ACL_WRITE|ACL_PERM|(0x02)	EXT4-ACL-001	
 struct-fields-shared	EXT4_ACL_VERSION|e2fsprogs:ACL_VERSION|0x0001	EXT4-ACL-001	
 struct-fields-shared	EXT4_AES_256_CBC_KEY_SIZE|e2fsprogs:EXT4_KEY_SIZE|32	not-relevant	in-memory only: key length of an e4crypt keyring payload (lib/ext2fs/ext2_fs.h); keys are never stored on the volume
@@ -1327,15 +1327,15 @@ struct-fields-shared	XATTR_BTRFS_PREFIX|XATTR_PREFIX|"btrfs."	not-relevant	no ex
 struct-fields-shared	XATTR_HURD_PREFIX|XATTR_PREFIX|"gnu."	EXT4-HURD-008	
 struct-fields-shared	XATTR_MAC_OSX_PREFIX|XATTR_PREFIX|"osx."	not-relevant	no ext4 handler: `ext4_xattr_handler_map` (fs/ext4/xattr.c) has no entry for this prefix and the e2fsprogs `ea_names[]` table (lib/ext2fs/ext_attr.c) has none
 struct-fields-shared	XATTR_OS2_PREFIX|XATTR_PREFIX|"os2."	not-relevant	no ext4 handler: `ext4_xattr_handler_map` (fs/ext4/xattr.c) has no entry for this prefix and the e2fsprogs `ea_names[]` table (lib/ext2fs/ext_attr.c) has none
-struct-fields-shared	XATTR_POSIX_ACL_ACCESS|XATTR_POSIX_ACL|"posix_acl_access"	EXT4-ACL-001,EXT4-ACL-002,EXT4-ACL-004,EXT4-ACL-010	
+struct-fields-shared	XATTR_POSIX_ACL_ACCESS|XATTR_POSIX_ACL|"posix_acl_access"	EXT4-ACL-001,EXT4-ACL-004,EXT4-ACL-010	
 struct-fields-shared	XATTR_POSIX_ACL_DEFAULT|XATTR_POSIX_ACL|"posix_acl_default"	EXT4-ACL-004,EXT4-ACL-005,EXT4-ACL-006	
 struct-fields-shared	XATTR_SECURITY_PREFIX|XATTR_PREFIX|"security."	EXT4-XATTR-028	
 struct-fields-shared	XATTR_SYSTEM_PREFIX|XATTR_PREFIX|"system."	EXT4-XATTR-4000	
 struct-fields-shared	XATTR_TRUSTED_PREFIX|XATTR_PREFIX|"trusted."	EXT4-XATTR-028	
 struct-fields-shared	XATTR_USER_PREFIX|XATTR_PREFIX|"user."	EXT4-XATTR-028	
-struct-fields-shared	ext4_acl_entry.e_id|e2fsprogs:ext4_acl_entry|4:4	EXT4-ACL-001,EXT4-ACL-002	
-struct-fields-shared	ext4_acl_entry.e_perm|e2fsprogs:ext4_acl_entry|2:2	EXT4-ACL-001,EXT4-ACL-002	
-struct-fields-shared	ext4_acl_entry.e_tag|e2fsprogs:ext4_acl_entry|0:2	EXT4-ACL-001,EXT4-ACL-002	
+struct-fields-shared	ext4_acl_entry.e_id|e2fsprogs:ext4_acl_entry|4:4	EXT4-ACL-001	
+struct-fields-shared	ext4_acl_entry.e_perm|e2fsprogs:ext4_acl_entry|2:2	EXT4-ACL-001	
+struct-fields-shared	ext4_acl_entry.e_tag|e2fsprogs:ext4_acl_entry|0:2	EXT4-ACL-001	
 struct-fields-shared	ext4_acl_entry_short.e_perm|e2fsprogs:ext4_acl_entry_short|2:2	EXT4-ACL-004	
 struct-fields-shared	ext4_acl_entry_short.e_tag|e2fsprogs:ext4_acl_entry_short|0:2	EXT4-ACL-004	
 struct-fields-shared	ext4_acl_header.a_version|e2fsprogs:ext4_acl_header|0:4	EXT4-ACL-001	
@@ -1425,7 +1425,7 @@ struct-fields-shared	struct v2r0_disk_dqblk|v2r0_disk_dqblk|48	EXT4-QUOTA-011
 struct-fields-shared	struct v2r1_disk_dqblk|e2fsprogs:v2r1_disk_dqblk|72	EXT4-QUOTA-013,EXT4-QUOTA-024	
 struct-fields-shared	struct v2r1_disk_dqblk|v2r1_disk_dqblk|72	EXT4-QUOTA-013,EXT4-QUOTA-024	
 struct-fields-shared	typedef ext4_acl_entry_short|e2fsprogs:ext4_acl_entry_short|4	EXT4-ACL-004	
-struct-fields-shared	typedef ext4_acl_entry|e2fsprogs:ext4_acl_entry|8	EXT4-ACL-001,EXT4-ACL-002	
+struct-fields-shared	typedef ext4_acl_entry|e2fsprogs:ext4_acl_entry|8	EXT4-ACL-001	
 struct-fields-shared	typedef ext4_acl_header|e2fsprogs:ext4_acl_header|4	EXT4-ACL-001	
 struct-fields-shared	typedef posix_acl_xattr_entry|e2fsprogs:posix_acl_xattr_entry|8	EXT4-ACL-013	
 struct-fields-shared	typedef posix_acl_xattr_header|e2fsprogs:posix_acl_xattr_header|4	EXT4-ACL-013	

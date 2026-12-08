@@ -406,7 +406,8 @@ fast commit	holes-sparse	area blocks unwritten extents of the journal inode (laz
 fast commit	holes-sparse	area never written: all zero	case	mke2fs -O fast_commit	EXT4-FC-045
 fast commit	holes-sparse	rest of a commit last block covered by the TAIL, next commit in the next block	case	ext4 driver	EXT4-FC-014
 fast commit	holes-sparse	typical: area fully written (zero-filled by mke2fs or holding tags)	case	mke2fs -O fast_commit	EXT4-FC-002
-fast commit	holes-sparse	zero block between two valid fast commits (block whose first tag is 0)	n/a	no record yet: no record states a zero block between two valid fast commits (the scan stops or skips it)	
+fast commit	holes-sparse	zero block after a commit whose TAIL was counted (scan stops there; driver and e2fsck accept)	case	linux:fs/ext4/fast_commit.c ext4_fc_replay_scan	EXT4-FC-047
+fast commit	holes-sparse	zero block before any counted TAIL (tag 0 is not a valid tag)	invariant	linux:fs/ext4/fast_commit.c ext4_fc_value_len_isvalid	EXT4-INV-FASTCOMMIT-005
 fast commit	version-feature	64bit file system: ADD_RANGE extent with ee_start_hi non-zero	case	linux:fs/ext4/fast_commit.c:943 ext4_ext_store_pblock	EXT4-FC-2003
 fast commit	version-feature	HEAD fc_features with a bit outside EXT4_FC_SUPPORTED_FEATURES (0)	invariant	linux:fs/ext4/fast_commit.h:22 EXT4_FC_SUPPORTED_FEATURES	EXT4-INV-FASTCOMMIT-003
 fast commit	version-feature	TAIL and PAD tags of kernels before v6.2: last byte of the block left outside the tag	case	ext4 driver	EXT4-FC-015, EXT4-FC-019
@@ -731,7 +732,7 @@ inode	encoding-case	i_mode with a type nibble that names none of the seven file 
 inode	encoding-case	inode version 32 bits only (osd1 word, no i_version_hi)	case	ext4 driver	EXT4-INODE-018
 inode	encoding-case	inode version 64 bits (osd1 word plus i_version_hi)	case	linux:fs/ext4/inode.c:5568 __ext4_iget	EXT4-INODE-019
 inode	encoding-case	nanosecond field of 10^9 or more: normalised into the seconds for i_ctime_extra, left unnormalised for the other three	case	linux:fs/ext4/ext4.h:936 EXT4_INODE_GET_XTIME_VAL	EXT4-TIME-861, EXT4-TIME-862
-inode	encoding-case	nonzero nanoseconds in an extended timestamp, up to 999999999	case	linux:fs/ext4/ext4.h:902 ext4_decode_extra_time	EXT4-TIME-010, EXT4-TIME-011
+inode	encoding-case	nonzero nanoseconds in an extended timestamp, up to 999999999	case	linux:fs/ext4/ext4.h:902 ext4_decode_extra_time	EXT4-TIME-010
 inode	encoding-case	past form: i_flags bit 0x800 as ECOMPR (compression error), stored and not acted on by kernels before v4.1, where it became ENCRYPT_FL (EXT4-CRYPT-005 is the current form)	case	ext4 driver (era older:ext4 driver v4.1)	EXT4-INODE-034
 inode	encoding-case	plain data fields: i_generation nonzero or zero (counter or random value), i_projid nonzero	case	ext4 driver	EXT4-INODE-015, EXT4-INODE-016, EXT4-INODE-017
 inode	encoding-case	timestamp before 1970 (epoch bits 0, negative seconds), smallest value 1901-12-13 (INT32_MIN)	case	linux:fs/ext4/ext4.h:855 EXT4_EPOCH_BITS	EXT4-TIME-002, EXT4-TIME-018
@@ -849,7 +850,7 @@ journal	length-count	journal inode of 4 GiB or more (i_size_high nonzero, mirror
 journal	length-count	journal requested on a filesystem of fewer than 2048 blocks (the typical default-size journal needs 2048 or more): none made, has_journal cleared	case	mke2fs	EXT4-JOURNAL-004
 journal	length-count	largest journal: 10,240,000 blocks (JBD2_MAX_JOURNAL_BLOCKS)	case	e2fsprogs:lib/ext2fs/kernel-jbd.h JBD2_MAX_JOURNAL_BLOCKS	EXT4-JOURNAL-052
 journal	length-count	log empty after clean use	case	ext4 driver	EXT4-JOURNAL-041
-journal	length-count	more than 10,240,000 blocks (past the mke2fs maximum)	n/a	no record yet: no record states a journal of more than 10,240,000 blocks (the far side of EXT4-JOURNAL-052, kind out-of-limit)	
+journal	length-count	more than 10,240,000 blocks: an external journal device (mke2fs -O journal_dev) whose s_maxlen is the device size; driver and e2fsck accept it	case	e2fsprogs:lib/ext2fs/mkjournal.c ext2fs_get_journal_params	EXT4-JOURNAL-7101
 journal	length-count	more than 48 users (s_nr_users past JBD2_USERS_MAX)	out-of-limit	e2fsprogs:lib/ext2fs/mkjournal.c ext2fs_add_journal_device	EXT4-INV-JOURNAL-2000
 journal	length-count	one committed transaction in the log	case	ext4 driver	EXT4-JOURNAL-042
 journal	length-count	r_count larger than the block size minus the tail	invariant	linux:fs/jbd2/recovery.c scan_revoke_records	EXT4-INV-JOURNAL-038
@@ -1201,6 +1202,8 @@ superblock	length-count	group descriptors larger than 64 bytes (s_desc_size 128 
 superblock	length-count	group descriptors of 32 bytes (no 64bit)	case	mke2fs	EXT4-GEOM-006
 superblock	length-count	group descriptors of 64 bytes (64bit, hi words present)	case	mke2fs -O 64bit	EXT4-GEOM-007
 superblock	length-count	inodes per group at the maximum, 8 times the block size (every bit of the inode bitmap block is an inode)	case	mke2fs -N	EXT4-GEOM-3050
+superblock	length-count	inodes per group held at the mke2fs cap EXT2_MAX_INODES_PER_GROUP (65536 minus the inodes of one block) for block sizes of 8 KiB and above	case	e2fsprogs:lib/ext2fs/initialize.c ext2fs_initialize	EXT4-SB-7201
+superblock	length-count	s_inodes_count at the 32-bit ceiling (mke2fs caps the inode count at 2^32-1 on a 64bit volume)	case	e2fsprogs:misc/mke2fs.c MAX_32_NUM	EXT4-INODE-009
 superblock	length-count	inodes per group at the stated minimum: the inodes of one inode-table block	case	mke2fs -N	EXT4-ALLOC-3400, EXT4-INODE-007
 superblock	length-count	inodes per group below the inodes of one table block or above the bitmap capacity	out-of-limit	linux:fs/ext4/super.c:5336 ext4_block_group_meta_init	EXT4-INV-LAYOUT-007
 superblock	length-count	inodes per group not a multiple of 8 or of the inodes per block	invariant	linux:fs/ext4/super.c:5338 ext4_block_group_meta_init	EXT4-INV-LAYOUT-008
@@ -1209,7 +1212,7 @@ superblock	length-count	no reserved GDT blocks: resize_inode off, s_reserved_gdt
 superblock	length-count	reserved block count above half of the block count	out-of-limit	linux:fs/ext4/ioctl.c:1418 ext4_ioctl_set_tune_sb	EXT4-INV-SUPERBLOCK-010
 superblock	length-count	resize_inode set with s_reserved_gdt_blocks 0 (inode 7 maps nothing)	case	mke2fs -E resize	EXT4-RESIZE-927
 superblock	length-count	s_desc_size not a power of two from 64 to 1024 on a 64bit volume	out-of-limit	linux:fs/ext4/super.c:5316 ext4_block_group_meta_init	EXT4-INV-LAYOUT-006
-superblock	length-count	s_first_ino 11 (the first non-reserved inode), or a larger value up to s_inodes_count (variants)	case	mke2fs	EXT4-SB-072, EXT4-SB-073
+superblock	length-count	s_first_ino 11 (the first non-reserved inode), or a larger value up to s_inodes_count (variants)	case	mke2fs	EXT4-SB-072
 superblock	length-count	s_first_ino above s_inodes_count	out-of-limit	e2fsprogs:e2fsck/super.c:991 check_super_value first_ino MAX_CHECK against s_inodes_count	EXT4-INV-SUPERBLOCK-4000
 superblock	length-count	s_first_ino below 11 on a revision 1 volume	invariant	linux:fs/ext4/ext4.h:323 EXT4_GOOD_OLD_FIRST_INO	EXT4-INV-INODES-004
 superblock	length-count	s_free_blocks_count above the block count or s_free_inodes_count above the inode count	out-of-limit	e2fsprogs:e2fsck/super.c:1212 ext2fs_free_blocks_count(sb) > ext2fs_blocks_count(sb)	EXT4-INV-ALLOC-4001
@@ -1280,7 +1283,7 @@ superblock	representation	packed_meta_blocks: all bitmaps and inode tables at th
 superblock	representation	primary superblock at byte 1024 of the volume, s_magic 0xEF53 at offset 0x38	case	mke2fs	EXT4-SB-001
 superblock	representation	resize_inode on sparse_super2: reserved blocks only in group 0 and the s_backup_bgs groups	case	mke2fs -O sparse_super2	EXT4-RESIZE-920
 superblock	representation	resize_inode: reserved GDT blocks repeated after the descriptors in every backup group	case	mke2fs	EXT4-RESIZE-004, EXT4-RESIZE-001
-superblock	representation	s_def_resuid and s_def_resgid 0, or set to 16-bit ids, or with the _hi halves nonzero (variants)	case	tune2fs -u -g	EXT4-SB-069, EXT4-SB-070, EXT4-SB-071
+superblock	representation	s_def_resuid and s_def_resgid 0, or set to 16-bit ids, or with the _hi halves nonzero (variants)	case	tune2fs -u -g	EXT4-SB-069,EXT4-SB-071
 superblock	representation	s_default_mount_opts with a bit not in the name table	case	debugfs	EXT4-SB-060
 superblock	representation	s_default_mount_opts: 0, the mke2fs default acl and user_xattr (0xC), or other defined bits (variants: debug, bsdgroups, uid16, journal modes, nobarrier, block_validity, discard, nodelalloc)	case	tune2fs -o; mke2fs	EXT4-SB-048, EXT4-SB-049, EXT4-SB-050, EXT4-SB-051, EXT4-SB-052, EXT4-SB-053, EXT4-SB-054, EXT4-SB-055, EXT4-SB-056, EXT4-SB-057, EXT4-SB-058, EXT4-SB-059
 superblock	representation	s_journal_dev holding the 32-bit device number of an external journal (st_rdev by e2fsprogs, kernel encoding differs)	case	mke2fs -J device=	EXT4-SB-902
@@ -1497,7 +1500,7 @@ xattr set	length-count	ACL of short entries only (4-byte entries): the three bas
 xattr set	length-count	ACL too large for the in-inode area: stored in the xattr block	case	ext4 driver	EXT4-ACL-010
 xattr set	length-count	ACL value of the header only (zero entries)	case	debugfs ea_set -r	EXT4-ACL-012
 xattr set	length-count	ACL value stored in an EA inode	case	ext4 driver	EXT4-ACL-011
-xattr set	length-count	ACL with named user or group entries (8-byte long entries)	case	ext4 driver	EXT4-ACL-001, EXT4-ACL-002
+xattr set	length-count	ACL with named user or group entries (8-byte long entries)	case	ext4 driver	EXT4-ACL-001
 xattr set	length-count	EA inode shared by several owners (reference count above 1)	case	ext4 driver	EXT4-XATTR-021
 xattr set	length-count	EA-inode entry with e_value_size above 1<<24 (EXT4_XATTR_SIZE_MAX)	out-of-limit	fs/ext4/xattr.c check_xattrs	EXT4-INV-XATTR-4001
 xattr set	length-count	EA-inode value from 65537 bytes up to 1<<24 (VFS bound passed, on-disk limit not)	case	fs/ext4/xattr.c check_xattrs	EXT4-XATTR-4205
