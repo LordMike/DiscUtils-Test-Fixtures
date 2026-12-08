@@ -75,6 +75,72 @@ BAT	redundancy	typical: every nonzero FileOffsetMB names a distinct block	case	m
 BAT	damage-interrupted	file ends inside the last allocated block (partial last block, as old qemu wrote)	case	qemu:block/vhdx.c:926 Allow that the last block exists only partially	VHDX-BAT-035
 BAT	damage-interrupted	typical: undamaged, every allocated block inside the file	case	ms-vhdx 2.5	VHDX-BAT-013
 BAT	damage-interrupted	write interrupted after the file was extended and before the BAT entry was updated: orphan block, entry still NOT_PRESENT or ZERO	case	qemu:block/vhdx.c:1297 vhdx_allocate_block	VHDX-BLOCK-035
+file identifier and headers	members	2.2.1 File Type Identifier, 2.2.1 Header section	n/a	struct anchors spec-layout.tsv group 2.2.1 File Type Identifier (Signature 0:8, Creator 8:512); structure-extra.tsv slot File Type Identifier 0:65536	
+file identifier and headers	members	2.2.2 Headers, 2.2.2 Header section	n/a	struct anchors spec-layout.tsv group 2.2.2 Headers (Signature 0:4 ... Reserved 80:4016); structure-extra.tsv slots Header 1 and Header 2; the header section as a whole (2.1 Layout, 2.2) has no struct row, its constants are in constants.tsv; the region table slots (2.2.3) belong to the region table object	
+file identifier and headers	length-count	Creator empty: all 512 bytes zero	case	ms-vhdx 2.2.1 Creator (optional field)	VHDX-IDENT-002
+file identifier and headers	length-count	Creator fills all 256 UTF-16 code units, no terminator (far end of the field)	case	ms-vhdx 2.2.1 Creator (512 bytes)	VHDX-IDENT-003
+file identifier and headers	length-count	Creator shorter than the field, null-terminated UTF-16 string	case	ms-vhdx 2.2.1 Creator	VHDX-IDENT-004
+file identifier and headers	length-count	LogLength 0xFFF00000, the largest multiple of 1 MB in the 32-bit field	case	ms-vhdx 2.2.2 LogLength (4 bytes)	VHDX-LOG-042
+file identifier and headers	length-count	LogLength above 1 MB (a multi-MB log)	case	ms-vhdx 2.2.2 LogLength; qemu-img log_size	VHDX-LOG-032
+file identifier and headers	length-count	LogLength or LogOffset not a multiple of 1 MB	out-of-limit	ms-vhdx 2.2.2 LogLength, LogOffset MUST be multiples of 1MB; qemu:block/vhdx-log.c:799 vhdx_parse_log (VHDX-INV-LAYOUT-029 dropped as a duplicate of VHDX-INV-LOG-027 and -028)	VHDX-INV-LOG-027,VHDX-INV-LOG-028
+file identifier and headers	length-count	LogLength zero with LogGuid zero (no log region)	case	ms-vhdx 2.2.2 LogLength (zero is a multiple of 1 MB); qemu:block/vhdx-log.c:792 vhdx_parse_log	VHDX-LOG-087
+file identifier and headers	length-count	file length not a multiple of 1 MB (last payload block only partly present)	case	ms-vhdx 2.1; qemu:block/vhdx.c:907 vhdx_check_bat_entries	VHDX-BAT-035
+file identifier and headers	length-count	file longer than the last structure (trailing zero or preallocated space)	case	ms-vhdx 2.1	VHDX-LAYOUT-008
+file identifier and headers	length-count	file shorter than the 1 MB header section (cut inside the file type identifier, after it, after header 1, before or between the region tables)	out-of-limit	ms-vhdx 2.2 (the header section is 1 MB); qemu:block/vhdx.c:421 vhdx_parse_header	VHDX-INV-LAYOUT-025
+file identifier and headers	length-count	log region ends exactly at the end of the file (LogOffset + LogLength = file length)	case	ms-vhdx 2.2.2 LogOffset; 2.3	VHDX-LOG-100
+file identifier and headers	length-count	smallest dynamic file: ends exactly at the end of the metadata region, no payload block	case	ms-vhdx 2.1; qemu:block/vhdx.c:1738 data_file_offset	VHDX-LAYOUT-009
+file identifier and headers	length-count	typical: header section of 1 MB (five 64 KB items), log of 1 MB at 1 MB, file ends at the last structure on a 1 MB boundary	case	ms-vhdx 2.1, 2.2; qemu:block/vhdx.c:1549 vhdx_create_new_headers	VHDX-LAYOUT-001,VHDX-LOG-031
+file identifier and headers	encoding-case	Creator bytes that are not valid UTF-16 (unpaired surrogate, odd-length garbage)	case	ms-vhdx 2.2.1 Creator (MUST NOT influence behaviour)	VHDX-IDENT-005
+file identifier and headers	encoding-case	FileWriteGuid and DataWriteGuid both all-zero (a generated unique GUID is required)	invariant	none: treated as corruption; ms-vhdx 2.2.2 FileWriteGuid, DataWriteGuid	VHDX-INV-LAYOUT-034
+file identifier and headers	encoding-case	FileWriteGuid and DataWriteGuid degenerate: all-zero GUID, or the two equal	case	ms-vhdx 2.2.2 (no stated relation between the two GUIDs)	VHDX-HEADER-019
+file identifier and headers	encoding-case	file type identifier Signature other than vhdxfile (any byte, including a case change)	invariant	ms-vhdx 2.2.1 Signature MUST be 0x7668647866696C65	VHDX-INV-LAYOUT-001
+file identifier and headers	encoding-case	header Signature other than head (any byte, including a case change)	invariant	ms-vhdx 2.2.2 Signature MUST be 0x68656164	VHDX-INV-LAYOUT-002
+file identifier and headers	encoding-case	typical: Signatures are the UTF-8 text vhdxfile and head; Creator is well-formed UTF-16LE	case	ms-vhdx 2.2.1, 2.2.2	VHDX-IDENT-001
+file identifier and headers	representation	n/a	n/a	the file type identifier and the headers are fixed-offset, fixed-size binary structures (2.2.1, 2.2.2) with no second way to store the same data; device geometry does not move them (64 KB slots at any sector size); the placement of what follows the header section is the ordering dimension	
+file identifier and headers	nesting-depth	n/a	n/a	a flat set of fixed structures in a fixed 1 MB section: no tree and no nesting; the parent chain of a differencing disk belongs to the parent locator and chain object	
+file identifier and headers	ordering	SequenceNumber with the high bit set (a signed comparison picks the other header)	case	ms-vhdx 2.2.2 SequenceNumber (unsigned)	VHDX-HEADER-007
+file identifier and headers	ordering	SequenceNumbers differ only in the high 32 bits (a 32-bit comparison picks the other header)	case	ms-vhdx 2.2.2 SequenceNumber (64-bit)	VHDX-HEADER-006
+file identifier and headers	ordering	current header SequenceNumber 0xFFFFFFFFFFFFFFFF (no greater number for the next update)	case	ms-vhdx 2.2.2.1 step 2; qemu:block/vhdx.c:357 vhdx_update_header	VHDX-HEADER-018
+file identifier and headers	ordering	equal SequenceNumbers, different content: no header is greater, no current header	invariant	ms-vhdx 2.2.2 SequenceNumber (current definition); qemu:block/vhdx.c:421 vhdx_parse_header	VHDX-INV-LAYOUT-004
+file identifier and headers	ordering	equal SequenceNumbers, identical content (Disk2VHD form)	case	qemu:block/vhdx.c:421 vhdx_parse_header identical headers	VHDX-HEADER-017
+file identifier and headers	ordering	header at 128 KB current: greater SequenceNumber (qemu fresh file: r and r+1)	case	ms-vhdx 2.2.2 SequenceNumber; qemu:block/vhdx.c:1546 vhdx_create_new_headers	VHDX-HEADER-002
+file identifier and headers	ordering	header at 64 KB current: greater SequenceNumber	case	ms-vhdx 2.2.2 SequenceNumber; qemu:block/vhdx.c:421 vhdx_parse_header	VHDX-HEADER-001
+file identifier and headers	ordering	log region overlapping the header section (LogOffset below 1 MB) or another structure	invariant	ms-vhdx 2.2.2 LogOffset (the log MUST NOT overlap any other structures); qemu:block/vhdx.c:231 vhdx_region_check (VHDX-INV-LAYOUT-028 dropped as a duplicate of VHDX-INV-LOG-029)	VHDX-INV-LOG-029
+file identifier and headers	ordering	log, BAT region and metadata region in an order other than the writer's (any non-overlapping 1 MB-aligned order)	case	ms-vhdx 2.1 (no particular order)	VHDX-LAYOUT-004
+file identifier and headers	ordering	only valid header has SequenceNumber 0 (current as the only valid header; boundary)	case	ms-vhdx 2.2.2 SequenceNumber; qemu:block/vhdx.c:421 vhdx_parse_header	VHDX-HEADER-022
+file identifier and headers	ordering	typical: writer order, log first at 1 MB, then BAT, then metadata; first structure directly after the header section	case	qemu:block/vhdx.c:1861 vhdx_create_new_region_table; ms-vhdx 2.1	VHDX-LAYOUT-002
+file identifier and headers	holes-sparse	file cut inside the log region while LogGuid is zero (the unwritten tail is a log nothing reads at open)	invariant	none: treated as corruption (file cut short, Addendum 1); ms-vhdx 2.2.2 LogOffset, LogLength; qemu:block/vhdx-log.c:792 vhdx_parse_log	VHDX-INV-LAYOUT-033
+file identifier and headers	holes-sparse	free 1 MB-aligned space between structures	case	ms-vhdx 2.1 (free space intermixed)	VHDX-LAYOUT-003
+file identifier and headers	holes-sparse	nonzero bytes in the reserved space of the file type identifier after Creator (520 to 65535)	invariant	none: treated as corruption; ms-vhdx 2.2.1 (the space is reserved, no zero or ignore wording)	VHDX-INV-LAYOUT-031
+file identifier and headers	holes-sparse	nonzero bytes in the slack of the header section outside the items' structures (68-128 KB, 132-192 KB, 320 KB-1 MB)	invariant	none: treated as corruption; ms-vhdx 2.2.2 (the space after the 4 KB header is reserved), 2.2	VHDX-INV-LAYOUT-032
+file identifier and headers	holes-sparse	nonzero header Reserved bytes (80-4095) with a valid checksum; or nonzero header Reserved bytes: the writer rule that they are zero	invariant	ms-vhdx 2.2.2 Reserved MUST be set to 0 and ignored; VHDX-HEADER-011 retired into VHDX-INV-LAYOUT-030	VHDX-INV-LAYOUT-030
+file identifier and headers	holes-sparse	typical: slack zero (identifier after Creator, header after byte 4096, header-section gaps)	case	ms-vhdx 2.2.1, 2.2.2 (reserved space); qemu leaves the slack zero	VHDX-LAYOUT-001
+file identifier and headers	holes-sparse	unused space after the last structure (file longer than needed)	case	ms-vhdx 2.1	VHDX-LAYOUT-008
+file identifier and headers	version-feature	LogVersion nonzero with LogGuid nonzero	invariant	ms-vhdx 2.2.2 LogVersion	VHDX-INV-LAYOUT-008
+file identifier and headers	version-feature	LogVersion nonzero with LogGuid zero (no log to replay, file still processed)	case	ms-vhdx 2.2.2 LogVersion; qemu:block/vhdx-log.c:783 vhdx_parse_log fails here (differs from the spec)	VHDX-HEADER-010
+file identifier and headers	version-feature	Version other than 1	invariant	ms-vhdx 2.2.2 Version MUST be 1; qemu:block/vhdx.c:455 vhdx_parse_header	VHDX-INV-LAYOUT-009
+file identifier and headers	version-feature	current header Version 2 with checksum valid beside a valid Version 1 header with lower SequenceNumber	case	qemu:block/vhdx.c:455 vhdx_parse_header (a header with Version not 1 is not valid)	VHDX-HEADER-020
+file identifier and headers	version-feature	differencing disk with a dirty log (log feature crossed with the disk type)	case	ms-vhdx 2.5.1.1; 2.3.3 (owned by the log object)	VHDX-LOG-082
+file identifier and headers	version-feature	differencing disk: DataWriteGuid is the identity the child's parent_linkage names	invariant	ms-vhdx 2.2.2 DataWriteGuid; 2.6.2.6 (the parent locator, owned by the chain object)	VHDX-INV-DIFF-009
+file identifier and headers	version-feature	log in use: LogGuid nonzero in the current header; or 4096-byte logical (and physical) sectors with a dirty log (log feature crossed with the sector-size feature)	case	ms-vhdx 2.2.2 LogGuid	VHDX-HEADER-009
+file identifier and headers	version-feature	only valid header has Version 2, no Version 1 header to fall back on (boundary)	case	ms-vhdx 2.2.2 Version; qemu:block/vhdx.c:455 vhdx_parse_header	VHDX-HEADER-023
+file identifier and headers	version-feature	typical: Version 1 and LogVersion 0	case	ms-vhdx 2.2.2 Version, LogVersion	VHDX-HEADER-015
+file identifier and headers	redundancy	after a user-visible change: FileWriteGuid and DataWriteGuid both replaced in the newer header	case	ms-vhdx 2.2.2 DataWriteGuid	VHDX-HEADER-013
+file identifier and headers	redundancy	after the first update pass: new FileWriteGuid in the newer header only, DataWriteGuid kept	case	ms-vhdx 2.2.2.1	VHDX-HEADER-012
+file identifier and headers	redundancy	both valid; the noncurrent header holds older values (an update interrupted between the two passes, or a stale copy)	case	ms-vhdx 2.2.2.1	VHDX-HEADER-005
+file identifier and headers	redundancy	equal SequenceNumbers, identical content: two copies that agree and neither is greater	case	qemu:block/vhdx.c:421 vhdx_parse_header	VHDX-HEADER-017
+file identifier and headers	redundancy	only the header at 128 KB validates	case	ms-vhdx 2.2.2 SequenceNumber	VHDX-HEADER-004
+file identifier and headers	redundancy	only the header at 64 KB validates (other: bad signature or checksum, zeroed, or torn)	case	ms-vhdx 2.2.2 SequenceNumber (the only valid header is current)	VHDX-HEADER-003
+file identifier and headers	redundancy	the headers agree on LogGuid, LogOffset and LogLength	case	ms-vhdx 2.2.2	VHDX-LOG-086
+file identifier and headers	redundancy	the headers disagree on LogGuid, LogOffset or LogLength (only the current header counts)	case	ms-vhdx 2.2.2 (the implementation MUST only use data from the current header)	VHDX-LOG-037
+file identifier and headers	redundancy	typical: both headers valid and current in content, SequenceNumbers N and N+1 (after the second update pass)	case	ms-vhdx 2.2.2.1	VHDX-HEADER-014
+file identifier and headers	damage-interrupted	LogGuid nonzero and LogLength zero	invariant	ms-vhdx 2.3.3 (empty candidate sequence); qemu:block/vhdx-log.c:795 vhdx_parse_log (the reader skips)	VHDX-INV-LOG-024
+file identifier and headers	damage-interrupted	file cut after the header section but inside the log, the BAT region or the metadata region while LogGuid is nonzero or the table names the structure	invariant	ms-vhdx 2.2.2 LogOffset; 2.1; ref:log VHDX-INV-LOG-011 (FlushedFileOffset above the file size)	VHDX-INV-LAYOUT-026
+file identifier and headers	damage-interrupted	file cut inside an allocated payload block (BAT entry places the block past the end of the file)	invariant	qemu:block/vhdx.c:907 vhdx_check_bat_entries	VHDX-INV-BAT-015
+file identifier and headers	damage-interrupted	header checksum wrong: stale after an edit, or computed over fewer than 4096 bytes	invariant	ms-vhdx 2.2.2 Checksum	VHDX-INV-LAYOUT-003
+file identifier and headers	damage-interrupted	neither header valid (both fail signature or checksum): no current header, file corrupt	invariant	ms-vhdx 2.2.2 SequenceNumber (if there is no current header the file is corrupt)	VHDX-INV-LAYOUT-004
+file identifier and headers	damage-interrupted	torn update of the noncurrent header: it fails its checksum, the older complete header stays current	case	ms-vhdx 2.2.2.1 steps 5 (the other header can be overwritten safely)	VHDX-HEADER-003,VHDX-HEADER-004
+file identifier and headers	damage-interrupted	typical: identifier valid, both headers valid	case	ms-vhdx 2.2	VHDX-IDENT-001,VHDX-HEADER-014
 log	members	2.3.1 Log descriptor sector (first), 2.3.1 Log descriptor sector (subsequent)	n/a	struct anchors (structure-extra.tsv)	
 log	members	2.3.1.1 Entry Header, 2.3.1.2 Zero Descriptor, 2.3.1.3 Data Descriptor, 2.3.1.4 Data Sector	n/a	struct anchors (spec-layout.tsv)	
 log	length-count	DescriptorCount 0: one descriptor sector, no data sector	case	ms-vhdx 2.3.1.1 DescriptorCount (the value can be zero)	VHDX-LOG-009
@@ -102,6 +168,7 @@ log	length-count	zero descriptor covering exactly one 4 KB sector	case	ms-vhdx 2
 log	length-count	zero descriptor covering more than one sector	case	ms-vhdx 2.3.1.2 ZeroLength	VHDX-LOG-022
 log	length-count	zero descriptor with ZeroLength 0	case	ms-vhdx 2.3.1.2 ZeroLength	VHDX-LOG-061
 log	encoding-case	n/a	n/a	the log holds fixed binary fields only; the four signatures are fixed ASCII constants whose violations are VHDX-INV-LOG-001, -012, -017 and -020; there is no text, case or code page	
+log	representation	SequenceNumber carry across the 32-bit boundary (0x00000000FFFFFFFF then 0x0000000100000000)	case	ms-vhdx 2.3.1.4 SequenceHigh/SequenceLow	VHDX-LOG-122
 log	representation	SequenceNumber with nonzero upper 32 bits (SequenceHigh of the data sector nonzero)	case	ms-vhdx 2.3.1.4 SequenceHigh	VHDX-LOG-018
 log	representation	descriptor writing a payload block data sector (user data, not a metadata structure)	case	ms-vhdx 2.3.1; 2.3.3	VHDX-LOG-091
 log	representation	descriptors updating a region table copy	case	ms-vhdx 2.2.3	VHDX-LOG-025
@@ -263,3 +330,211 @@ metadata	damage-interrupted	interrupted creation: table written, items not (ever
 metadata	damage-interrupted	pending log entry updating the metadata region	case	ms-vhdx 2.3	VHDX-LOG-027
 metadata	damage-interrupted	two entries with the same ItemID and IsUser (duplicate item in the table)	invariant	ms-vhdx 2.6.1.2 ItemID (ItemID and IsUser pair MUST be unique)	VHDX-INV-META-004
 metadata	damage-interrupted	typical: undamaged table and items	case	ms-vhdx 2.6	VHDX-META-001
+parent locator and chain	members	Parent Locator Header (LocatorType, Reserved, KeyValueCount), Parent Locator Entry (KeyOffset, ValueOffset, KeyLength, ValueLength)	n/a	struct anchors spec-layout.tsv, ms-vhdx 2.6.2.6.1, 2.6.2.6.2	
+parent locator and chain	members	VHDX Parent Locator key-value list (parent_linkage, parent_linkage2, relative_path, volume_path, absolute_win32_path), UTF-16LE key and value strings	n/a	struct anchors spec-layout.tsv and structure-extra.tsv, ms-vhdx 2.6.2.6.3	
+parent locator and chain	members	chain of files a reader resolves: File Parameters HasParent, header DataWriteGuid (the link target), Virtual Disk ID, Virtual Disk Size and sector sizes compared across child and parent	n/a	ms-vhdx 1.3, 2.2.2, 2.6.2.1, 2.6.2.6.3	
+parent locator and chain	length-count	KeyValueCount 0: header only, no entries, HasParent set	invariant	ms-vhdx 2.6.2.6.3 (parent_linkage MUST be present)	VHDX-INV-DIFF-006
+parent locator and chain	length-count	KeyValueCount larger than the entry table that fits the item (far side of the metadata item maximum of 1 MB)	out-of-limit	ms-vhdx 2.6.2.6.1, 2.6.1.2 Length at most 1 MB	VHDX-INV-DIFF-015,VHDX-INV-META-008
+parent locator and chain	length-count	all five defined keys: parent_linkage2 beside parent_linkage and the three paths	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-034
+parent locator and chain	length-count	extra key not defined by the spec (more entries than defined keys)	case	ms-vhdx 2.6.2.6	VHDX-PLOC-018
+parent locator and chain	length-count	locator item at the 1 MB maximum (metadata item Length exactly 1048576, strings then zero padding)	case	ms-vhdx 2.6.1.2 Length at most 1 MB	VHDX-PLOC-040
+parent locator and chain	length-count	minimum valid: parent_linkage and one path key (two entries)	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-002
+parent locator and chain	length-count	path value at 260 UTF-16 code units (MAX_PATH boundary)	case	none: hypothesis, 260 is the Win32 MAX_PATH limit that the \\?\ prefix lifts	VHDX-PLOC-027
+parent locator and chain	length-count	path value longer than 260 code units (extended-length path)	case	ms-vhdx 2.6.2.6.3 (absolute_win32_path is extended-length)	VHDX-PLOC-025
+parent locator and chain	length-count	typical: parent_linkage and the three path keys written by New-VHD -ParentPath	case	Windows virtual disk stack New-VHD -Differencing -ParentPath	VHDX-PLOC-005,VHDX-PLOC-001,VHDX-DIFF-022
+parent locator and chain	length-count	value at the ValueLength ceiling (65534 bytes, the largest even value; 65535 is odd and not UTF-16LE)	case	ms-vhdx 2.6.2.6.2 ValueLength	VHDX-PLOC-026
+parent locator and chain	encoding-case	internal NUL, or Length counting a trailing NUL	invariant	ms-vhdx 2.6.2.6.2	VHDX-INV-DIFF-004
+parent locator and chain	encoding-case	key spelled with upper-case letters (keys are case sensitive)	case	ms-vhdx 2.6.2.6.2	VHDX-PLOC-019
+parent locator and chain	encoding-case	odd KeyLength or ValueLength, unpaired surrogate (not valid UTF-16LE)	invariant	ms-vhdx 2.6.2.6.2	VHDX-INV-DIFF-016
+parent locator and chain	encoding-case	parent_linkage value not a lowercase braced GUID string	invariant	ms-vhdx 2.6.2.6.3	VHDX-INV-DIFF-008
+parent locator and chain	encoding-case	parent_linkage2 value not a lowercase braced GUID string	invariant	ms-vhdx 2.6.2.6.3	VHDX-INV-DIFF-007
+parent locator and chain	encoding-case	path separator "/" instead of "\"	invariant	ms-vhdx 2.6.2.6.3 (relative_path uses "\" as the path separator, read as a rule per rules section 2)	VHDX-INV-DIFF-019
+parent locator and chain	encoding-case	path value with non-ASCII BMP characters and a surrogate pair	case	ms-vhdx 2.6.2.6.2 (UTF-16 little-endian)	VHDX-PLOC-021
+parent locator and chain	encoding-case	relative_path letter case differs from the parent file name	case	none: hypothesis, the spec is silent on path case	VHDX-PLOC-029
+parent locator and chain	encoding-case	typical: lowercase braced GUID text, ASCII path with backslash separators, UTF-16LE	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-010,VHDX-PLOC-008
+parent locator and chain	encoding-case	uppercase braced GUID text in parent_linkage (the spec example is uppercase, the text says lowercase)	case	ms-vhdx 2.6.2.6.3 (two readings in one sentence)	VHDX-PLOC-011
+parent locator and chain	representation	LogicalSectorSize 4096 in child and parent (chunk ratio and bitmap geometry follow it)	case	ms-vhdx 2.6.2.4	VHDX-DIFF-025
+parent locator and chain	representation	LogicalSectorSize differs between child and parent (512 and 4096), also along a three-disk chain	invariant	ms-vhdx 2.6.2.4 (must be the same)	VHDX-INV-META-021
+parent locator and chain	representation	PhysicalSectorSize differs between child and parent	case	none: hypothesis, the spec requires only the logical size to match	VHDX-DIFF-034
+parent locator and chain	representation	absolute_win32_path value forms (drive letter, UNC share)	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-009
+parent locator and chain	representation	child BlockSize differs from the parent (two disks)	case	virtdisk.h:228 (a differencing child takes the parent block size by default)	VHDX-DIFF-019
+parent locator and chain	representation	child VirtualDiskSize above one chunk (payload blocks exceed the chunk ratio: two sector bitmap blocks)	case	ms-vhdx 2.4, 2.5	VHDX-DIFF-044
+parent locator and chain	representation	child VirtualDiskSize larger than the parent (reads past the parent end)	case	ms-vhdx 1.3	VHDX-DIFF-023
+parent locator and chain	representation	child VirtualDiskSize smaller than the parent	case	ms-vhdx 1.3	VHDX-DIFF-024
+parent locator and chain	representation	explicit PhysicalSectorSize on a child (512 or 4096)	case	Windows virtual disk stack New-VHD -PhysicalSectorSizeBytes, Set-VHD	VHDX-DIFF-020
+parent locator and chain	representation	only absolute_win32_path as path key	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-004
+parent locator and chain	representation	only relative_path as path key	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-002
+parent locator and chain	representation	only volume_path as path key	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-003
+parent locator and chain	representation	parent is a fixed VHDX (no NOT_PRESENT blocks in the parent)	case	ms-vhdx 1.3	VHDX-DIFF-035
+parent locator and chain	representation	parent is itself a differencing disk (chain of three or more)	case	ms-vhdx 1.3	VHDX-DIFF-002
+parent locator and chain	representation	parent that is not a VHDX file (LocatorType of another type)	invariant	ms-vhdx 2.6.2.6.1 (an implementation MUST validate the type)	VHDX-INV-DIFF-013
+parent locator and chain	representation	relative_path and absolute_win32_path	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-016
+parent locator and chain	representation	relative_path and volume_path	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-015
+parent locator and chain	representation	relative_path value forms (same folder, parent folder with "..", deeper folders)	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-008
+parent locator and chain	representation	three disks with three different BlockSize values	case	none: hypothesis, depth-3 combination of the block size	VHDX-DIFF-033
+parent locator and chain	representation	typical: parent is a dynamic VHDX, child created with the same geometry as the parent	case	Windows virtual disk stack New-VHD -Differencing	VHDX-DIFF-001
+parent locator and chain	representation	volume_path and absolute_win32_path	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-017
+parent locator and chain	representation	volume_path value through a volume GUID	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-014
+parent locator and chain	nesting-depth	chain of four or more files (leaf, two or more differencing middle disks, base)	case	ms-vhdx 1.3 (a parent may itself be a differencing file; no depth limit stated); repeated New-VHD -ParentPath	VHDX-DIFF-039
+parent locator and chain	nesting-depth	cycle: a disk that names itself, two disks that name each other, a longer loop	out-of-limit	none: treated as corruption (SI-085); no sentence states it, the reader must not loop	VHDX-INV-DIFF-014
+parent locator and chain	nesting-depth	dirty log in an intermediate disk of the chain	case	ms-vhdx 2.3.3	VHDX-DIFF-030
+parent locator and chain	nesting-depth	dirty log in the parent of a differencing child	case	ms-vhdx 2.3.3	VHDX-DIFF-031
+parent locator and chain	nesting-depth	missing base of a three-disk chain (middle exists, its parent absent)	case	ms-vhdx 1.3	VHDX-DIFF-036
+parent locator and chain	nesting-depth	missing middle disk (leaf parent path absent, base exists)	case	ms-vhdx 1.3	VHDX-DIFF-028
+parent locator and chain	nesting-depth	parent file missing (two-disk chain, stored paths do not resolve)	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-007
+parent locator and chain	nesting-depth	partial middle disk: file cut short (truncated before the BAT or metadata)	invariant	ms-vhdx 2.2.3.2 (break of VHDX-INV-LAYOUT-026 on the middle of VHDX-DIFF-002)	VHDX-INV-LAYOUT-026
+parent locator and chain	nesting-depth	partial middle disk: truncated before the BAT or metadata, or invalid headers	case	ms-vhdx 1.3	VHDX-DIFF-029
+parent locator and chain	nesting-depth	three files: leaf, middle differencing disk, base	case	ms-vhdx 1.3	VHDX-DIFF-002
+parent locator and chain	nesting-depth	three-disk chain over a fixed base (the walk ends at a file with no NOT_PRESENT blocks)	case	ms-vhdx 1.3, 2.5.1.1	VHDX-DIFF-043
+parent locator and chain	nesting-depth	typical: child and one parent (two files)	case	ms-vhdx 1.3	VHDX-DIFF-001
+parent locator and chain	ordering	entries and strings in arbitrary order and placement (no ordering to the entries)	case	ms-vhdx 2.6.2.6.2	VHDX-PLOC-012
+parent locator and chain	ordering	evaluation order: relative_path resolves to a file with the wrong identity, absolute_win32_path to the right one	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-024
+parent locator and chain	ordering	evaluation order: relative_path stale, absolute_win32_path resolves	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-023
+parent locator and chain	ordering	evaluation order: relative_path stale, volume_path resolves	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-033
+parent locator and chain	ordering	key and value strings sharing bytes (two entries to one string)	invariant	none: treated as corruption (SI-085); the spec gives only the offsets	VHDX-INV-DIFF-018
+parent locator and chain	ordering	last string ends on the last byte of the item	case	ms-vhdx 2.6.2.6.2	VHDX-PLOC-028
+parent locator and chain	ordering	typical: entries and strings packed in sequence after the entry table; relative_path resolves first	case	ms-vhdx 2.6.2.6.2, 2.6.2.6.3	VHDX-PLOC-001
+parent locator and chain	holes-sparse	block held only by the middle disk, resolved by the nearest ancestor in a three-disk chain	case	ms-vhdx 1.3	VHDX-DIFF-037
+parent locator and chain	holes-sparse	child block FULLY_PRESENT: bitmap not consulted	case	ms-vhdx 2.5.1.1	VHDX-DIFF-007
+parent locator and chain	holes-sparse	child block NOT_PRESENT: contents from the parent	case	ms-vhdx 1.3, 2.5.1.1	VHDX-DIFF-005
+parent locator and chain	holes-sparse	child block PARTIALLY_PRESENT: sector bitmap chooses child or parent per sector	case	ms-vhdx 2.5.1.1, 2.4	VHDX-DIFF-006
+parent locator and chain	holes-sparse	child block ZERO, UNMAPPED or UNDEFINED	case	ms-vhdx 2.5.1.1	VHDX-DIFF-008
+parent locator and chain	holes-sparse	middle disk block PARTIALLY_PRESENT: sector bitmap decides per sector, cleared sectors fall through to the base	case	ms-vhdx 2.5.1.1, 2.4	VHDX-DIFF-041
+parent locator and chain	holes-sparse	middle disk block ZERO or UNMAPPED over a base block that holds data	case	ms-vhdx 2.5.1.1 (reader branch unobserved)	VHDX-DIFF-042
+parent locator and chain	holes-sparse	range NOT_PRESENT in every disk of the chain (zeros)	case	ms-vhdx 1.3	VHDX-DIFF-002
+parent locator and chain	holes-sparse	typical: freshly created child, every block NOT_PRESENT	case	Windows virtual disk stack New-VHD -Differencing	VHDX-DIFF-022
+parent locator and chain	version-feature	HasParent set, no parent locator in the metadata table	invariant	ms-vhdx 2.6.2.6	VHDX-INV-META-016
+parent locator and chain	version-feature	chain files from VM checkpoints (.avhdx), Convert-VHD -VHDType Differencing or a merged parent: the same form as VHDX-DIFF-001; the operations are recipe leads; or child VirtualDiskId differs from the parent VirtualDiskId	case	learn-snapshots hyper-v convert-vhd and merge-vhd; writer recipes VHDX-R-010 to VHDX-R-014	VHDX-DIFF-001
+parent locator and chain	version-feature	differencing file with LeaveBlockAllocated also set (A is ignored when HasParent is set)	case	ms-vhdx 2.6.2.1	VHDX-DIFF-040
+parent locator and chain	version-feature	parent_linkage2 present: the merge-safe second identity	case	ms-vhdx 2.6.2.6.3 footnote 12	VHDX-PLOC-006
+parent locator and chain	version-feature	stand-in parent, metadata not copied (DO_NOT_COPY_METADATA_FROM_PARENT)	case	virtdisk.h:339 CREATE_VIRTUAL_DISK_FLAG_DO_NOT_COPY_METADATA_FROM_PARENT	VHDX-DIFF-004
+parent locator and chain	version-feature	typical: differencing as created (HasParent set, parent locator)	case	Windows virtual disk stack New-VHD -Differencing	VHDX-DIFF-022
+parent locator and chain	redundancy	both identities differ from the parent DataWriteGuid	invariant	ms-vhdx 2.6.2.6.3 (MUST verify)	VHDX-INV-DIFF-009
+parent locator and chain	redundancy	parent DataWriteGuid zero and parent_linkage zero	invariant	none: treated as corruption (SI-085); no source states a zero identity	VHDX-INV-DIFF-017
+parent locator and chain	redundancy	parent_linkage differs, parent_linkage2 equals the parent DataWriteGuid (merge in progress)	case	ms-vhdx 2.6.2.6.3 footnote 12	VHDX-PLOC-031
+parent locator and chain	redundancy	parent_linkage equals, parent_linkage2 holds another GUID	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-006
+parent locator and chain	redundancy	relative_path and absolute_win32_path name two files with the matching identity	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-032
+parent locator and chain	redundancy	typical: parent_linkage equals the parent DataWriteGuid; or parent FileWriteGuid changed by a read-write open, DataWriteGuid unchanged: the link stays valid (the form on disk is the typical child; the open is a recipe lead)	case	ms-vhdx 2.6.2.6.3	VHDX-DIFF-001
+parent locator and chain	damage-interrupted	KeyOffset or ValueOffset outside the item (or a string extent past its end)	invariant	ms-vhdx 2.6.2.6.2	VHDX-INV-DIFF-003
+parent locator and chain	damage-interrupted	KeyOffset, ValueOffset, KeyLength or ValueLength zero	invariant	ms-vhdx 2.6.2.6.2	VHDX-INV-DIFF-002
+parent locator and chain	damage-interrupted	Reserved of the locator header not 0	invariant	ms-vhdx 2.6.2.6.1	VHDX-INV-DIFF-001
+parent locator and chain	damage-interrupted	absolute_win32_path without the \\?\ prefix	invariant	ms-vhdx 2.6.2.6.3	VHDX-INV-DIFF-012
+parent locator and chain	damage-interrupted	duplicate keys	invariant	ms-vhdx 2.6.2.6.2	VHDX-INV-DIFF-005
+parent locator and chain	damage-interrupted	no parent_linkage entry (also parent_linkage2 alone)	invariant	ms-vhdx 2.6.2.6.3	VHDX-INV-DIFF-006
+parent locator and chain	damage-interrupted	no path key (relative_path, volume_path, absolute_win32_path)	invariant	ms-vhdx 2.6.2.6.3	VHDX-INV-DIFF-010
+parent locator and chain	damage-interrupted	parent_linkage differs from the parent DataWriteGuid (parent changed by a merge or a write)	invariant	ms-vhdx 2.6.2.6.3	VHDX-INV-DIFF-009
+parent locator and chain	damage-interrupted	typical: undamaged chain, every link resolves and matches	case	ms-vhdx 1.3	VHDX-DIFF-001
+parent locator and chain	damage-interrupted	volume_path in a form other than the volume GUID path	invariant	ms-vhdx 2.6.2.6.3	VHDX-INV-DIFF-011
+region table	members	Region Table 1 (192 KB), Region Table 2 (256 KB): the two 64 KB table copies (2.2.3)	n/a	anchors structure-extra, constants First/Second region table offset	
+region table	members	Region Table Header (2.2.3.1), Region Table Entry (2.2.3.2)	n/a	anchors spec-layout 2.2.3.1, 2.2.3.2	
+region table	length-count	BAT or metadata Length above what its contents need (free tail in the region)	case	ms-vhdx 2.2.3.2 Length	VHDX-REGION-011
+region table	length-count	EntryCount 0 (no entries) or entries present but the BAT or the metadata entry is missing (includes EntryCount 1)	invariant	qemu:block/vhdx.c vhdx_open_region_tables bat_rt_found; ms-vhdx 2.2.3.1, 2.2.3.2	VHDX-INV-LAYOUT-100
+region table	length-count	EntryCount 2047, the stated maximum (entries fill the 64 KB table)	case	ms-vhdx 2.2.3.1 EntryCount	VHDX-REGION-004
+region table	length-count	EntryCount 2048 or more (entries run past the 64 KB table)	out-of-limit	ms-vhdx 2.2.3.1 EntryCount; qemu:block/vhdx.c vhdx_open_region_tables	VHDX-INV-LAYOUT-015
+region table	length-count	entry FileOffset at or above 4 GiB (64-bit field used past 32 bits)	case	ms-vhdx 2.2.3.2 FileOffset	VHDX-REGION-007
+region table	length-count	entry FileOffset below 1 MB (0, or inside the header section)	invariant	ms-vhdx 2.2.3.2 FileOffset; qemu:block/vhdx.c vhdx_open_region_tables	VHDX-INV-LAYOUT-023
+region table	length-count	entry FileOffset exactly 1 MB, the stated minimum (first structure after the header section)	case	ms-vhdx 2.2.3.2 FileOffset	VHDX-LAYOUT-002
+region table	length-count	entry FileOffset not a multiple of 1 MB	invariant	ms-vhdx 2.2.3.2 FileOffset	VHDX-INV-LAYOUT-017
+region table	length-count	entry Length 0 (the minimum multiple of 1 MB)	case	ms-vhdx 2.2.3.2 Length	VHDX-REGION-013
+region table	length-count	entry Length 0xFFF00000, the largest multiple of 1 MB in the 32-bit field	case	ms-vhdx 2.2.3.2 Length (32-bit)	VHDX-REGION-012
+region table	length-count	entry Length not a multiple of 1 MB	invariant	ms-vhdx 2.2.3.2 Length	VHDX-INV-LAYOUT-018
+region table	length-count	metadata entry Length exactly 1 MB (minimum non-zero length)	case	ms-vhdx 2.2.3.2 Length; ms-vhdx 2.6	VHDX-REGION-010
+region table	length-count	typical: EntryCount 2, the BAT and metadata entries	case	ms-vhdx 2.2.3.2 Table 7; qemu-img and Windows write two	VHDX-REGION-001
+region table	encoding-case	a known region GUID stored in text (big-endian) byte order, so it matches no known region	invariant	none: treated as corruption (spec says binary form; reader sees an unknown GUID)	VHDX-INV-LAYOUT-103
+region table	encoding-case	typical: integers little-endian, GUIDs in [MS-DTYP] binary byte order, signature regi	case	ms-vhdx 2.2.3.2 Table 7 (GUIDs in binary form)	VHDX-REGION-001
+region table	representation	image with 4096-byte logical and physical sectors: table offsets unchanged, BAT region sized for the 4 KB chunk ratio	case	ms-vhdx 2.6.2.4, 2.5 chunk ratio; New-VHD -LogicalSectorSizeBytes 4096 -PhysicalSectorSizeBytes 4096	VHDX-REGION-019
+region table	representation	typical: two 64 KB table copies at 192 KB and 256 KB, 512-byte logical sectors	case	ms-vhdx 2.2.3	VHDX-REGION-001
+region table	nesting-depth	n/a	n/a	the region table is a flat array of 32-byte entries; entries do not nest and tables do not chain (ms-vhdx 2.2.3)	
+region table	ordering	metadata entry first, BAT entry second	case	ms-vhdx 2.2.3.2 (found by Guid, no order stated)	VHDX-REGION-002
+region table	ordering	the log, BAT and metadata regions in file order that differs from the typical one	case	ms-vhdx 2.3, 2.2.3.2	VHDX-LAYOUT-004
+region table	ordering	the two copies list the entries in different order or at different offsets	case	ms-vhdx 2.2.3 (two copies); qemu reads copy 1 only	VHDX-REGION-015
+region table	ordering	typical: BAT entry first, metadata entry second	case	ms-vhdx 2.2.3.2 Table 7; Windows virtual disk stack	VHDX-REGION-001
+region table	holes-sparse	a region extends past the end of the file	invariant	ms-vhdx 2.2.3.2 (hypothesis: reader on short files)	VHDX-INV-LAYOUT-102
+region table	holes-sparse	bytes after the last entry up to the 64 KB boundary nonzero (reserved space)	case	ms-vhdx 2.2.3.2 last paragraph	VHDX-REGION-005
+region table	holes-sparse	last region ends exactly at the end of the file (no payload block after it)	case	ms-vhdx 2.2.3.2 (near side of region past end of file)	VHDX-REGION-020
+region table	holes-sparse	two regions adjacent: one ends exactly where the next begins	case	qemu:block/vhdx.c vhdx_region_check (end == start is not overlap)	VHDX-REGION-009
+region table	holes-sparse	typical: regions packed on 1 MB boundaries after the first structure	case	ms-vhdx 2.2.3.2	VHDX-LAYOUT-005
+region table	holes-sparse	unused 1 MB multiple between structures	case	ms-vhdx 2.2.3.2	VHDX-LAYOUT-003
+region table	version-feature	Required with bits other than bit 0 set	case	ms-vhdx 2.2.3.2 Required	VHDX-REGION-008
+region table	version-feature	Reserved header field nonzero (ignored)	case	ms-vhdx 2.2.3.1 Reserved	VHDX-REGION-006
+region table	version-feature	known BAT or metadata entry with Required 0	case	ms-vhdx 2.2.3.2 Table 7; qemu:block/vhdx.c vhdx_open_region_tables	VHDX-REGION-014
+region table	version-feature	typical: only the two known regions, both Required 1	case	ms-vhdx 2.2.3.2 Table 7	VHDX-REGION-001
+region table	version-feature	unknown region with Required 0 (reader skips it)	case	ms-vhdx 2.2.3.2 Required	VHDX-REGION-003
+region table	version-feature	unknown region with Required 1 (reader refuses)	invariant	ms-vhdx 2.2.3.2 Required	VHDX-INV-LAYOUT-019
+region table	redundancy	a Guid appears twice in one table	invariant	ms-vhdx 2.2.3.2 Guid	VHDX-INV-LAYOUT-016
+region table	redundancy	both copies invalid (no valid table)	invariant	none: treated as corruption	VHDX-INV-LAYOUT-104
+region table	redundancy	both copies valid but different	case	ms-vhdx 2.2.3; qemu:block/vhdx.c vhdx_open_region_tables (copy 1 only)	VHDX-REGION-015
+region table	redundancy	exactly one bad copy: copy 1 Signature not regi with a valid Checksum, copy 2 valid	case	ms-vhdx 2.2.3.1 Signature; ms-vhdx 2.2.3	VHDX-REGION-021
+region table	redundancy	exactly one bad copy: copy 1 bad, copy 2 valid	case	ms-vhdx 2.2.3; qemu:block/vhdx.c reads copy 1 only	VHDX-REGION-017
+region table	redundancy	exactly one bad copy: copy 2 bad or never written, copy 1 valid	case	ms-vhdx 2.2.3; qemu-img writes copy 2	VHDX-REGION-016
+region table	redundancy	typical: both copies valid and identical	case	ms-vhdx 2.2.3	VHDX-REGION-001
+region table	damage-interrupted	Checksum mismatch	invariant	ms-vhdx 2.2.3.1 Checksum	VHDX-INV-LAYOUT-014
+region table	damage-interrupted	Signature not regi	invariant	ms-vhdx 2.2.3.1 Signature	VHDX-INV-LAYOUT-013
+region table	damage-interrupted	a region overlaps payload or sector bitmap blocks	invariant	ms-vhdx 2.2.3.2	VHDX-INV-LAYOUT-024
+region table	damage-interrupted	a region overlaps the log	invariant	ms-vhdx 2.2.3.2; qemu:block/vhdx.c vhdx_region_register	VHDX-INV-LAYOUT-101
+region table	damage-interrupted	interrupted table update leaving copy 1 new and copy 2 old	case	ms-vhdx 2.2.3 (updates through the log); the operation is a recipe lead	VHDX-REGION-015
+region table	damage-interrupted	regions overlap each other or the header section	invariant	ms-vhdx 2.2.3.2	VHDX-INV-LAYOUT-020
+region table	damage-interrupted	typical: undamaged	case	ms-vhdx 2.2.3	VHDX-REGION-001
+sector bitmap	members	sector bitmap BAT entry states SB_BLOCK_NOT_PRESENT, SB_BLOCK_PRESENT (2.5.1.2 reading of the 64-bit BAT entry, struct owned by object BAT)	n/a	constants.tsv SB_BLOCK_NOT_PRESENT, SB_BLOCK_PRESENT, Sector bitmap BAT entry state reserved values	
+sector bitmap	members	sector bitmap block (2.4: 1 MB, one bit per logical sector, 2^23 sectors per block)	n/a	no struct anchor: constants.tsv Sector bitmap block size and Sectors described by one sector bitmap block (text-only)	
+sector bitmap	length-count	VirtualDiskSize above 64 TB (more sector bitmap blocks than the maximum)	out-of-limit	ms-vhdx 2.6.2.2; qemu:block/vhdx.c -EFBIG (metadata object)	VHDX-INV-META-018
+sector bitmap	length-count	VirtualDiskSize an exact multiple of the chunk size: last chunk fully covered, last BAT entry a sector bitmap entry	case	ms-vhdx 2.5 Total BAT Entries (BAT object)	VHDX-BAT-008
+sector bitmap	length-count	bitmap block at the first 1 MB slot after the last region of the region table	case	ms-vhdx 2.5.1 FileOffsetMB (block after the header section, overlapping nothing)	VHDX-SBM-025
+sector bitmap	length-count	bitmap block at the lowest legal file offset: first 1 MB slot after the header section (partner of the last-MB class)	case	ms-vhdx 2.5.1 FileOffsetMB (block must reside after the header section)	VHDX-SBM-027
+sector bitmap	length-count	bits past the virtual disk end set in the last chunk's block	invariant	none: treated as corruption	VHDX-INV-BAT-061
+sector bitmap	length-count	differencing at the stated maximum: 64 TB, 16,384 sector bitmap blocks (1 MB blocks, 512-byte sectors)	case	ms-vhdx 2.6.2.2 VirtualDiskSize at most 64 TB; ms-vhdx 2.5	VHDX-SBM-016
+sector bitmap	length-count	differencing, several chunks, one distinct sector bitmap block per chunk	case	ms-vhdx 2.5 Sector Bitmap Blocks Count	VHDX-SBM-014
+sector bitmap	length-count	last chunk covers fewer than 2^23 sectors: block still 1 MB	case	ms-vhdx 2.4	VHDX-SBM-008
+sector bitmap	length-count	no sector bitmap block allocated: fixed or dynamic, every sector bitmap entry NOT_PRESENT	case	ms-vhdx 2.5; Windows virtual disk stack New-VHD	VHDX-SBM-001
+sector bitmap	length-count	typical: differencing, disk within one chunk, one sector bitmap block	case	ms-vhdx 2.4, 2.5.1.2; Windows virtual disk stack New-VHD -ParentPath	VHDX-SBM-003
+sector bitmap	encoding-case	all bits one while a payload block is PARTIALLY_PRESENT	case	ms-vhdx 2.4	VHDX-SBM-006
+sector bitmap	encoding-case	all bits zero while a payload block is PARTIALLY_PRESENT	case	ms-vhdx 2.4	VHDX-SBM-005
+sector bitmap	encoding-case	bits clear for sectors of a FULLY_PRESENT payload block (bitmap not inspected)	case	ms-vhdx 2.5.1.1	VHDX-SBM-023
+sector bitmap	encoding-case	bits mixed, set = sector in this file, clear = from the parent	case	ms-vhdx 2.4	VHDX-SBM-004
+sector bitmap	encoding-case	bits set for sectors of a NOT_PRESENT, ZERO or UNMAPPED payload block	case	ms-vhdx 2.5.1.1	VHDX-SBM-022
+sector bitmap	encoding-case	reserved states 1-5 and 7	invariant	ms-vhdx 2.5.1.2	VHDX-INV-BAT-006
+sector bitmap	encoding-case	state 0 SB_BLOCK_NOT_PRESENT, differencing, no PARTIALLY_PRESENT block in the chunk	case	ms-vhdx 2.5.1.2	VHDX-SBM-002
+sector bitmap	encoding-case	state 0 SB_BLOCK_NOT_PRESENT, fixed or dynamic	case	ms-vhdx 2.5.1.2	VHDX-SBM-001
+sector bitmap	encoding-case	state 0 with a PARTIALLY_PRESENT payload block in the chunk	invariant	ms-vhdx 2.5.1.2	VHDX-INV-BAT-009
+sector bitmap	encoding-case	state 0 with a nonzero (reserved) FileOffsetMB	case	ms-vhdx 2.5.1.2 FileOffsetMB reserved in this state	VHDX-SBM-017
+sector bitmap	encoding-case	state 0 with a nonzero (reserved) FileOffsetMB, fixed or dynamic	case	ms-vhdx 2.5.1.2 FileOffsetMB reserved in this state for every disk type	VHDX-SBM-026
+sector bitmap	encoding-case	state 6 in a fixed or dynamic file	invariant	ms-vhdx 2.5.1.2	VHDX-INV-BAT-008
+sector bitmap	encoding-case	typical: state 6 SB_BLOCK_PRESENT, differencing	case	ms-vhdx 2.5.1.2	VHDX-SBM-003
+sector bitmap	representation	4096-byte logical sectors: bit n is bytes n*4096 of the chunk, block covers 32 GiB	case	ms-vhdx 2.4, 2.6.2.4	VHDX-SBM-015
+sector bitmap	representation	fixed or dynamic: entries kept for interleave, no block (conversion needs no insertion)	case	ms-vhdx 2.5	VHDX-SBM-001
+sector bitmap	representation	typical: 512-byte logical sectors, bit n is bytes n*512 of the chunk, block at its own FileOffsetMB	case	ms-vhdx 2.4	VHDX-SBM-003
+sector bitmap	nesting-depth	n/a	n/a	a sector bitmap block is a flat bit array and one entry per chunk, with no tree; parent chains (a clear bit sends the read to the parent's own bitmap) belong to object chain	
+sector bitmap	ordering	bit numbering: bit 0 of byte 0 is the first sector, least significant bit first	case	ms-vhdx 2.4	VHDX-SBM-018
+sector bitmap	ordering	bit numbering: last sector of the chunk, bit 2^23-1 (byte 1048575, bit 7)	case	ms-vhdx 2.4	VHDX-SBM-028
+sector bitmap	ordering	bitmap block at a lower file offset than the payload blocks of its chunk, chunks not in BAT order	case	ms-vhdx 2.5 (offset only constrained by overlap and uniqueness)	VHDX-SBM-013
+sector bitmap	ordering	bitmap block the last 1 MB of the file	case	ms-vhdx 2.5.1.2	VHDX-SBM-012
+sector bitmap	ordering	entry value misplaced against the interleave (payload value at a bitmap slot or the reverse)	invariant	ms-vhdx 2.5	VHDX-INV-BAT-050
+sector bitmap	ordering	typical: bitmap blocks in ascending file offset in chunk order	case	ms-vhdx 2.5	VHDX-SBM-014
+sector bitmap	holes-sparse	PARTIALLY_PRESENT block not the first of its chunk	case	ms-vhdx 2.5.1.1	VHDX-SBM-011
+sector bitmap	holes-sparse	all hole: every chunk's bitmap NOT_PRESENT, no PARTIALLY_PRESENT block	case	ms-vhdx 2.5.1.2	VHDX-SBM-002
+sector bitmap	holes-sparse	bitmap PRESENT while no payload block of the chunk is PARTIALLY_PRESENT	case	ms-vhdx 2.5.1.2 states only the must-be-present direction	VHDX-SBM-009
+sector bitmap	holes-sparse	hole at the end: last chunk NOT_PRESENT after PRESENT chunks	case	ms-vhdx 2.5.1.2	VHDX-SBM-021
+sector bitmap	holes-sparse	hole at the start: chunk 0 NOT_PRESENT, later chunk PRESENT	case	ms-vhdx 2.5.1.2	VHDX-SBM-019
+sector bitmap	holes-sparse	hole in the middle: middle chunk NOT_PRESENT between PRESENT chunks	case	ms-vhdx 2.5.1.2	VHDX-SBM-020
+sector bitmap	holes-sparse	one bitmap shared by payload blocks in different states within a chunk	case	ms-vhdx 2.5.1.2	VHDX-SBM-007
+sector bitmap	holes-sparse	typical: PARTIALLY_PRESENT block first in its chunk, bitmap PRESENT	case	ms-vhdx 2.5.1.1, 2.5.1.2	VHDX-SBM-003
+sector bitmap	version-feature	4096-byte sectors: chunk 32 GiB, bit per 4096-byte sector	case	ms-vhdx 2.4, 2.6.2.4	VHDX-SBM-015
+sector bitmap	version-feature	child and parent LogicalSectorSize different	invariant	ms-vhdx 2.6.2.4; chain object	VHDX-INV-META-021
+sector bitmap	version-feature	child and parent both 4096-byte LogicalSectorSize	case	ms-vhdx 2.6.2.4; chain object	VHDX-DIFF-025
+sector bitmap	version-feature	child and parent with different BlockSize (different chunk ratios; bits index virtual sectors, not blocks)	case	ms-vhdx 2.4, 2.5; chain object	VHDX-DIFF-019
+sector bitmap	version-feature	chunk ratio 16 (256 MB blocks, 512-byte sectors): lowest ratio, bitmap entry every 16 payload entries	case	ms-vhdx 2.4 Chunk Ratio	VHDX-BAT-044
+sector bitmap	version-feature	chunk ratio 32768 (1 MB blocks, 4096-byte sectors): highest ratio	case	ms-vhdx 2.4 Chunk Ratio; 2.6.2.4	VHDX-PARAM-025
+sector bitmap	version-feature	differencing HasParent set but BAT sized for fixed or dynamic, or the reverse	invariant	ms-vhdx 2.5	VHDX-INV-BAT-010
+sector bitmap	version-feature	fixed or dynamic versus differencing (HasParent): bitmap blocks only in differencing	invariant	ms-vhdx 2.5.1.2	VHDX-INV-BAT-008
+sector bitmap	version-feature	physical sector size 4096 with 512-byte logical sectors: bit still per logical sector	case	ms-vhdx 2.6.2.5; chain object	VHDX-DIFF-020
+sector bitmap	version-feature	typical: 512-byte sectors, 1 MB block, 2^23 sectors (4 GiB) per chunk, differencing	case	ms-vhdx 2.4 chunk size	VHDX-SBM-010
+sector bitmap	redundancy	bitmap entry sharing FileOffsetMB with a payload entry; or two entries (two bitmap entries, or bitmap and payload) naming the same offset	invariant	ms-vhdx 2.5.1 FileOffsetMB unique	VHDX-INV-BAT-002
+sector bitmap	redundancy	bitmap entry state contradicts the chunk's payload states (PARTIALLY_PRESENT with NOT_PRESENT bitmap)	invariant	ms-vhdx 2.5.1.2	VHDX-INV-BAT-009
+sector bitmap	redundancy	typical: every bitmap entry names its own block (unique offsets), bitmap agrees with the payload states	case	ms-vhdx 2.5.1	VHDX-SBM-003
+sector bitmap	damage-interrupted	allocated bitmap block not referenced by any entry (interrupted allocation)	case	none: no source documents the allocation order	VHDX-SBM-024
+sector bitmap	damage-interrupted	bitmap block extends past the end of the file	invariant	ms-vhdx 2.4; qemu:block/vhdx.c:915 vhdx_check_bat_entries	VHDX-INV-BAT-060
+sector bitmap	damage-interrupted	bitmap block inside the header section or overlapping another structure	invariant	ms-vhdx 2.5.1 FileOffsetMB	VHDX-INV-BAT-003,VHDX-INV-BAT-004
+sector bitmap	damage-interrupted	bits past the virtual disk end set	invariant	none: treated as corruption	VHDX-INV-BAT-061
+sector bitmap	damage-interrupted	dirty log whose active sequence updates a sector bitmap block	case	ms-vhdx 2.3, 2.4	VHDX-LOG-028,VHDX-LOG-082
+sector bitmap	damage-interrupted	reserved state value in the entry	invariant	ms-vhdx 2.5.1.2	VHDX-INV-BAT-006
+sector bitmap	damage-interrupted	typical: undamaged bitmap block inside the file	case	ms-vhdx 2.4	VHDX-SBM-003
