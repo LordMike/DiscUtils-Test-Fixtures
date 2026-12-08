@@ -6,7 +6,7 @@ allocation	length-count	every cluster of a group in use: bitmap all ones, free c
 allocation	length-count	every inode of a group in use: inode bitmap all ones, bg_itable_unused 0	case	ext4 driver	EXT4-ALLOC-015
 allocation	length-count	flex group of one group (s_log_groups_per_flex 0): flex_bg set, every group holds its own tables	case	mke2fs -O flex_bg -G 1	EXT4-CONVERT-018
 allocation	length-count	flex group of the stated maximum, s_log_groups_per_flex 31: the whole volume is one flex group	case	fs/ext4/super.c ext4_check_geometry	EXT4-BG-997
-allocation	length-count	free count above 65535 in a group: bg_free_blocks_count_hi nonzero (64-byte descriptor)	invariant	lib/ext2fs/blknum.c ext2fs_bg_free_blocks_count_set	EXT4-INV-ALLOC-4001
+allocation	length-count	free count above 65535 in a group: bg_free_blocks_count_hi nonzero (64-byte descriptor)	invariant	lib/ext2fs/blknum.c ext2fs_bg_free_blocks_count_set	EXT4-INV-ALLOC-015
 allocation	length-count	inode bitmap of a group, one bit per inode, padding bits set	case	mke2fs	EXT4-ALLOC-011, EXT4-ALLOC-012
 allocation	length-count	inode count above 65535 in a group (64 KiB blocks): bg_free_inodes_count_hi and bg_used_dirs_count_hi nonzero (64-byte descriptor)	invariant	lib/ext2fs/blknum.c ext2fs_bg_free_inodes_count_set	EXT4-INV-LAYOUT-5000
 allocation	length-count	inodes per group at the stated maximum, 8 x block size: no padding bits in the inode bitmap	case	fs/ext4/super.c ext4_block_group_meta_init	EXT4-GEOM-3050
@@ -83,7 +83,7 @@ allocation	redundancy	block bitmap bit clear for a block an inode owns (reader-o
 allocation	redundancy	block bitmap bit set for a block no inode or metadata owns (reader-only: only debugfs produces it)	invariant	debugfs setb	EXT4-INV-ALLOC-003
 allocation	redundancy	descriptor free counts agree with the bitmaps (invariant form)	invariant	e2fsck/pass5.c check_block_bitmaps	EXT4-INV-ALLOC-015, EXT4-INV-ALLOC-016, EXT4-INV-ALLOC-017
 allocation	redundancy	descriptor free counts disagree with the bitmaps	case	fs/ext4/mballoc.c ext4_mb_generate_buddy	EXT4-BG-1024
-allocation	redundancy	free count above the group's clusters or inodes (or the superblock count above the volume)	out-of-limit	e2fsck/pass5.c check_block_bitmaps	EXT4-INV-ALLOC-4001
+allocation	redundancy	free count above the group's clusters or inodes (or the superblock count above the volume)	out-of-limit	e2fsck/pass5.c check_block_bitmaps	EXT4-INV-ALLOC-015
 allocation	redundancy	inode bitmap bit clear for an inode in use (reader-only: only debugfs produces it)	invariant	debugfs freei	EXT4-INV-ALLOC-007
 allocation	redundancy	inode bitmap bit set for an unused inode (reader-only: only debugfs produces it)	invariant	debugfs seti	EXT4-INV-ALLOC-008
 allocation	redundancy	superblock and descriptor backups marked in exactly the groups sparse_super selects	invariant	e2fsck/pass5.c check_block_bitmaps	EXT4-INV-CONVERT-002
@@ -239,7 +239,7 @@ directory	redundancy	typical: entries agree with the inodes they name	case	ext4 
 directory	damage-interrupted	INDEX_FL on a non-directory inode	invariant	e2fsck/pass1.c	EXT4-INV-HTREE-002
 directory	damage-interrupted	directory block checksum mismatch	invariant	fs/ext4/namei.c ext4_dirblock_csum_verify	EXT4-INV-DIR-021
 directory	damage-interrupted	directory growth interrupted without a journal: new block mapped, i_size not yet extended	case	e2fsprogs lib/ext2fs/expanddir.c:138 ext2fs_expand_dir	EXT4-DIR-2303
-directory	damage-interrupted	dx limit not equal to the block capacity	invariant	fs/ext4/namei.c:857 dx_probe	EXT4-INV-HTREE-009, EXT4-INV-CSUM-013
+directory	damage-interrupted	dx limit not equal to the block capacity	invariant	fs/ext4/namei.c:857 dx_probe	EXT4-INV-HTREE-009
 directory	damage-interrupted	dx_root '..' entry not covering the rest of the block	invariant	fs/ext4/namei.c:2284 make_indexed_dir	EXT4-INV-HTREE-2000
 directory	damage-interrupted	dx_root_info.unused_flags bit 0 set	invariant	fs/ext4/namei.c:874 dx_probe	EXT4-INV-HTREE-006
 directory	damage-interrupted	entries do not tile the block (1 to 11 bytes left over)	invariant	fs/ext4/dir.c __ext4_check_dir_entry	EXT4-INV-DIR-003
@@ -260,7 +260,7 @@ directory	damage-interrupted	name that is not valid UTF-8 in a casefolded direct
 directory	damage-interrupted	rec_len below the minimum, unaligned, or too small for the name	invariant	fs/ext4/dir.c __ext4_check_dir_entry	EXT4-INV-DIR-001
 directory	damage-interrupted	rec_len past the block end	invariant	fs/ext4/dir.c:93 __ext4_check_dir_entry	EXT4-INV-DIR-002
 directory	damage-interrupted	rename interrupted before '..' updated	case	fs/ext4/namei.c ext4_rename	EXT4-LINK-995
-directory	damage-interrupted	root inode not a directory with blocks	invariant	e2fsck/pass2.c	EXT4-INV-DIR-023
+directory	damage-interrupted	root inode not a directory with blocks	invariant	e2fsck/pass2.c	EXT4-INV-INODES-006
 directory	damage-interrupted	s_def_hash_version out of range	invariant	e2fsck/super.c	EXT4-INV-HTREE-019
 directory	damage-interrupted	s_encoding unknown	invariant	fs/ext4/super.c ext4_fill_super (encoding)	EXT4-INV-HTREE-022
 directory	damage-interrupted	s_encoding_flags with an undefined bit (driver and e2fsck ignore it; rules v2)	case	fs/ext4/super.c ext4_encoding_init	EXT4-CASEFOLD-7100
@@ -365,7 +365,7 @@ fast commit	length-count	PAD tag of length 0 (exactly 4 bytes left in the block)
 fast commit	length-count	area filled up to its last usable block	case	ext4 driver	EXT4-FC-010
 fast commit	length-count	area never used: first block is not a HEAD tag, nothing to replay	case	mke2fs -O fast_commit	EXT4-FC-045
 fast commit	length-count	area read to the block index s_maxlen: the scan asks for a block past the end of the journal	case	linux:fs/jbd2/recovery.c:245 fc_do_one_pass	EXT4-FC-010
-fast commit	length-count	block end with 1 to 3 bytes left (no room for a PAD header): last tag ends short of the block end	case	linux:fs/ext4/fast_commit.c:721 ext4_fc_reserve_space	EXT4-FC-2450
+fast commit	length-count	block end with 1 to 3 bytes left (no room for a PAD header): last tag ends short of the block end	invariant	linux:fs/ext4/fast_commit.c:721 ext4_fc_reserve_space	EXT4-INV-FASTCOMMIT-8240
 fast commit	length-count	dentry tag with a 1-byte name	case	ext4 driver	EXT4-FC-037
 fast commit	length-count	dentry tag with a 255-byte name (EXT4_NAME_LEN)	case	ext4 driver	EXT4-FC-038
 fast commit	length-count	mapping longer than one extent split into several ADD_RANGE tags	case	ext4 driver	EXT4-FC-023
@@ -458,7 +458,7 @@ file mapping	length-count	empty extent root: EXTENTS_FL set, eh_entries 0	case	e
 file mapping	length-count	extent covering the last representable logical block 0xFFFFFFFE	case	linux:fs/ext4/super.c:3485 ext4_max_size	EXT4-EXTENTS-029
 file mapping	length-count	extent ee_len 0 in a file no writer produced (the migration state of the row above excluded)	invariant	e2fsprogs:e2fsck/pass1.c:2999 scan_extent_node PR_1_EXTENT_LENGTH_ZERO	EXT4-INV-EXTENTS-008
 file mapping	length-count	extent that wraps past logical block 0xFFFFFFFF	out-of-limit	linux:fs/ext4/extents.c:364 ext4_valid_extent	EXT4-INV-EXTENTS-009
-file mapping	length-count	extent whose physical run crosses block 2^32 (ee_start_hi 0, run ends at or above 2^32)	case	linux:fs/ext4/extents.c:364 ext4_valid_extent	EXT4-EXTENTS-3200
+file mapping	length-count	extent whose physical run crosses block 2^32 (ee_start_hi 0, run ends at or above 2^32)	invariant	linux:fs/ext4/extents.c:364 ext4_valid_extent	EXT4-INV-ALLOC-012
 file mapping	length-count	extent whose physical start is above block 2^32 (ee_start_hi non-zero)	case	ext4 driver	EXT4-EXTENTS-015
 file mapping	length-count	extent-mapped file whose only data block is the highest logical block, i_size at the limit	case	linux:fs/ext4/super.c:3467 ext4_max_size	EXT4-FILESIZE-010
 file mapping	length-count	fast symlink of the largest size: 59-byte target, NUL in the last byte of the 60-byte i_block (fast side of the 60-byte boundary)	case	linux:fs/ext4/inode.c:151 ext4_inode_is_fast_symlink	EXT4-SYMLINK-002
@@ -471,7 +471,7 @@ file mapping	length-count	inline file of 1 to 59 bytes, all in i_block	case	linu
 file mapping	length-count	inline file of 61 bytes (first byte in system.data)	case	linux:fs/ext4/inline.c:19 EXT4_MIN_INLINE_DATA_SIZE	EXT4-INLINE-003
 file mapping	length-count	inline file of exactly 60 bytes (i_block full, system.data value empty)	case	linux:fs/ext4/inline.c:19 EXT4_MIN_INLINE_DATA_SIZE	EXT4-INLINE-002
 file mapping	length-count	inline file on a 128-byte-inode volume: no in-inode xattr space, at most 60 bytes	invariant	linux:fs/ext4/inline.c:110 ext4_get_max_inline_size	EXT4-INV-INLINE-003
-file mapping	length-count	inline file whose length exceeds PAGE_SIZE	out-of-limit	linux:fs/ext4/inline.c:523 ext4_read_inline_folio	EXT4-INV-INLINE-010
+file mapping	length-count	inline file whose length exceeds PAGE_SIZE	case	linux:fs/ext4/inline.c:523 ext4_read_inline_folio	EXT4-INLINE-8220
 file mapping	length-count	inline file, empty (size 0, INLINE_DATA_FL set, system.data empty)	case	linux:fs/ext4/inline.c:143 ext4_find_inline_data_nolock	EXT4-INLINE-005
 file mapping	length-count	largest block-mapped file with huge_file (limited by the block tree)	case	linux:fs/ext4/super.c:3502 ext4_max_bitmap_size	EXT4-FILESIZE-001
 file mapping	length-count	largest block-mapped file without huge_file (block tree at 1 KiB and 2 KiB, 32-bit i_blocks at 4 KiB and above)	case	linux:fs/ext4/super.c:3502 ext4_max_bitmap_size	EXT4-FILESIZE-002
@@ -523,7 +523,7 @@ file mapping	nesting-depth	eh_depth of a node not one below its parent's	invaria
 file mapping	nesting-depth	index node with no entries	invariant	linux:fs/ext4/extents.c:455 __ext4_ext_check	EXT4-INV-EXTENTS-006
 file mapping	nesting-depth	indirect block that references itself	invariant	e2fsprogs:e2fsck/pass1.c:2400 mark_block_used	EXT4-INV-BLOCKMAP-007
 file mapping	nesting-depth	typical: extent tree depth 0 (root in the inode)	case	ext4 driver	EXT4-EXTENTS-002
-file mapping	ordering	block map indirect block on critical filesystem metadata	invariant	linux:fs/ext4/block_validity.c:304 ext4_sb_block_valid	EXT4-INV-BLOCKMAP-002
+file mapping	ordering	block map indirect block on critical filesystem metadata	invariant	linux:fs/ext4/block_validity.c:304 ext4_sb_block_valid	EXT4-INV-ALLOC-012
 file mapping	ordering	block map pointer on the first data block or beyond the volume	invariant	linux:fs/ext4/indirect.c:161 ext4_get_branch	EXT4-INV-BLOCKMAP-001
 file mapping	ordering	entries out of order or overlapping inside one node	invariant	e2fsprogs:e2fsck/pass1.c:2992 scan_extent_node PR_1_OUT_OF_ORDER_EXTENTS	EXT4-INV-EXTENTS-013
 file mapping	ordering	first entry of a child node not at the parent index entry's ei_block	invariant	e2fsprogs:e2fsck/pass1.c:2932 scan_extent_node	EXT4-INV-EXTENTS-014
@@ -581,7 +581,7 @@ file mapping	damage-interrupted	eh_max zero	invariant	linux:fs/ext4/extents.c:47
 file mapping	damage-interrupted	empty leaf block below the root	invariant	linux:fs/ext4/extents.c:455 __ext4_ext_check	EXT4-INV-EXTENTS-007
 file mapping	damage-interrupted	extent block checksum mismatch	invariant	linux:fs/ext4/extents.c:59 ext4_extent_block_csum_verify	EXT4-INV-EXTENTS-016
 file mapping	damage-interrupted	extent header with a non-zero eh_generation	case	linux:fs/ext4/ext4_extents.h:83 ext4_extent_header eh_generation	EXT4-EXTENTS-6050
-file mapping	damage-interrupted	extent or index entry mapping filesystem metadata	invariant	linux:fs/ext4/block_validity.c:304 ext4_sb_block_valid	EXT4-INV-EXTENTS-012
+file mapping	damage-interrupted	extent or index entry mapping filesystem metadata	invariant	linux:fs/ext4/block_validity.c:304 ext4_sb_block_valid	EXT4-INV-ALLOC-012
 file mapping	damage-interrupted	index entry whose leaf block is outside the volume	invariant	linux:fs/ext4/extents.c:380 ext4_valid_extent_idx	EXT4-INV-EXTENTS-011
 file mapping	damage-interrupted	index entry with a non-zero ei_unused	case	linux:fs/ext4/ext4_extents.h:72 ext4_extent_idx ei_unused	EXT4-EXTENTS-6050
 file mapping	damage-interrupted	interrupted conversion of an inline file to an extent file without a journal: the inode (INLINE_DATA_FL cleared, EXTENTS_FL set, system.data removed, old i_size) reached the disk before the data block	case	linux:fs/ext4/inline.c:1099 ext4_convert_inline_data_nolock	EXT4-INLINE-4001
@@ -813,7 +813,8 @@ inode	damage-interrupted	bad blocks inode or other reserved inode with a mode, o
 inode	damage-interrupted	deleted inode whose uid and gid high halves are cleared while the low halves are kept	case	ext4 driver	EXT4-OWNER-008
 inode	damage-interrupted	device, FIFO or socket inode with nonzero i_size, or a directory whose i_mode lacks the directory type	invariant	e2fsprogs:e2fsck/pass1.c:299 check_size	EXT4-INV-INODES-020, EXT4-INV-INODES-022, EXT4-INV-DIR-026
 inode	damage-interrupted	directory link count states a rename or a removed subdirectory: '..' naming the old parent, count 1 after the subdirectories are gone	case	debugfs	EXT4-LINK-995, EXT4-LINK-007
-inode	damage-interrupted	i_dtime nonzero on an inode with links, zero on an unlinked inode with a mode, or a leftover next-orphan pointer	invariant	e2fsprogs:e2fsck/pass1.c:1510 e2fsck_pass1 (dtime checks)	EXT4-INV-INODES-012, EXT4-INV-INODES-013, EXT4-INV-INODES-034
+inode	damage-interrupted	i_dtime nonzero on an inode with links, zero on an unlinked inode with a mode, or a leftover next-orphan pointer	invariant	e2fsprogs:e2fsck/pass1.c:1510 e2fsck_pass1 (dtime checks)	EXT4-INV-INODES-012,EXT4-INV-INODES-034
+inode	damage-interrupted	i_dtime nonzero on an inode with links, zero on an unlinked inode with a mode, or a leftover next-orphan pointer (the form a writer leaves or both programs tolerate)	case	e2fsprogs:e2fsck/pass1.c:1510 e2fsck_pass1 (dtime checks)	EXT4-INODE-8220
 inode	damage-interrupted	i_size disagrees with the blocks mapped, or i_blocks disagrees with the mapped blocks	invariant	e2fsprogs:e2fsck/pass1.c:3467 check_blocks	EXT4-INV-INODES-025, EXT4-INV-INODES-026
 inode	damage-interrupted	inode checksum mismatch on a metadata_csum volume	invariant	linux:fs/ext4/inode.c:5413 __ext4_iget (checksum invalid)	EXT4-INV-CSUM-007
 inode	damage-interrupted	inode freed by debugfs rm or rmdir: bitmap bits cleared, dtime set, mapping and size left	case	e2fsprogs:debugfs/debugfs.c:1862 kill_file_by_inode	EXT4-INODE-701
@@ -899,7 +900,8 @@ journal	ordering	log wraps past the end of the journal back to s_first	case	ext4
 journal	ordering	next transaction of a debugfs session starts on the commit block of the previous one	case	debugfs	EXT4-JOURNAL-759
 journal	ordering	revoke block listing the same block number twice	case	debugfs	EXT4-JOURNAL-761
 journal	ordering	revoke record with transaction id at least that of the logged block: block not replayed	case	ext4 driver	EXT4-JOURNAL-035
-journal	ordering	s_head or s_start outside the log	invariant	linux:fs/jbd2/journal.c journal_reset	EXT4-INV-JOURNAL-016, EXT4-INV-JOURNAL-015
+journal	ordering	s_head or s_start outside the log	invariant	linux:fs/jbd2/journal.c journal_reset	EXT4-INV-JOURNAL-015
+journal	ordering	s_head or s_start outside the log (the form a writer leaves or both programs tolerate)	case	linux:fs/jbd2/journal.c journal_reset	EXT4-JOURNAL-8200
 journal	ordering	stale blocks of an older pass after the last transaction (h_sequence does not match)	case	ext4 driver	EXT4-JOURNAL-1044
 journal	ordering	stale leftover transaction after a wrap, commit time older than the previous one	case	ext4 driver	EXT4-JOURNAL-1042
 journal	ordering	superblock records the head block (s_head): log continues across mounts	case	ext4 driver	EXT4-JOURNAL-041
@@ -1216,7 +1218,7 @@ superblock	length-count	s_desc_size not a power of two from 64 to 1024 on a 64bi
 superblock	length-count	s_first_ino 11 (the first non-reserved inode), or a larger value up to s_inodes_count (variants)	case	mke2fs	EXT4-SB-072
 superblock	length-count	s_first_ino above s_inodes_count	out-of-limit	e2fsprogs:e2fsck/super.c:991 check_super_value first_ino MAX_CHECK against s_inodes_count	EXT4-INV-SUPERBLOCK-4000
 superblock	length-count	s_first_ino below 11 on a revision 1 volume	invariant	linux:fs/ext4/ext4.h:323 EXT4_GOOD_OLD_FIRST_INO	EXT4-INV-INODES-004
-superblock	length-count	s_free_blocks_count above the block count or s_free_inodes_count above the inode count	out-of-limit	e2fsprogs:e2fsck/super.c:1212 ext2fs_free_blocks_count(sb) > ext2fs_blocks_count(sb)	EXT4-INV-ALLOC-4001
+superblock	length-count	s_free_blocks_count above the block count or s_free_inodes_count above the inode count	out-of-limit	e2fsprogs:e2fsck/super.c:1212 ext2fs_free_blocks_count(sb) > ext2fs_blocks_count(sb)	EXT4-INV-ALLOC-015
 superblock	length-count	s_free_blocks_count_hi nonzero (2^32 or more free blocks)	case	mke2fs -O 64bit	EXT4-ALLOC-021
 superblock	length-count	s_inode_size not a power of two from 128 up to the block size	invariant	linux:fs/ext4/super.c:2085@v2.6.28 ext4_fill_super	EXT4-INV-SUPERBLOCK-008
 superblock	length-count	s_kbytes_written 0 after mke2fs, or nonzero advanced by mounted writes (variants)	case	mke2fs; ext4 driver	EXT4-SB-078, EXT4-SB-079
@@ -1305,7 +1307,7 @@ superblock	ordering	flex_bg: all block bitmaps, then all inode bitmaps, then all
 superblock	ordering	past form: the last short flex group's tables not contiguous	case	mke2fs (older e2fsprogs)	EXT4-BG-010
 superblock	ordering	s_lastcheck equal to s_mkfs_time at creation, or later after e2fsck or tune2fs -T (variants)	case	mke2fs; e2fsck	EXT4-SB-040, EXT4-SB-044
 superblock	ordering	s_mtime 0 (never mounted), or set with s_wtime by the kernel at read-write mounts and writes (variants)	case	mke2fs; ext4 driver	EXT4-SB-041, EXT4-SB-042, EXT4-SB-043
-superblock	ordering	s_mtime or s_wtime later than the current time	invariant	e2fsprogs:e2fsck/super.c:804@v1.41.0 check_super_block	EXT4-INV-SUPERBLOCK-011
+superblock	ordering	s_mtime or s_wtime later than the current time	case	e2fsprogs:e2fsck/super.c:804@v1.41.0 check_super_block	EXT4-SB-042
 superblock	ordering	typical: block bitmap, inode bitmap and inode table in that order inside each group (no flex_bg)	case	mke2fs -O ^flex_bg	EXT4-BG-009
 superblock	holes-sparse	BLOCK_UNINIT on group 0 or on the last group	invariant	linux:fs/ext4/balloc.c:167 num_clusters_in_group	EXT4-INV-LAYOUT-024, EXT4-INV-LAYOUT-028
 superblock	holes-sparse	INODE_ZEROED set and the whole inode table zeroed (mke2fs lazy_itable_init=0, or the kernel lazy-init thread after mount)	case	mke2fs -E lazy_itable_init=0; ext4 driver	EXT4-ALLOC-1049
@@ -1344,7 +1346,7 @@ superblock	version-feature	inode checksums not checked when the creator OS is no
 superblock	version-feature	meta_bg and resize_inode both set, other than the form older mke2fs wrote (the past form of the row above)	case	linux:fs/ext4/resize.c:2063 ext4_resize_fs	EXT4-BG-315
 superblock	version-feature	metadata_csum: crc32c low 16 bits over seed, group number and descriptor	case	mke2fs -O metadata_csum	EXT4-CSUM-004
 superblock	version-feature	metadata_csum_seed after a UUID change: seed differs from crc32c of the current UUID	case	tune2fs -U	EXT4-CSUM-011
-superblock	version-feature	metadata_csum_seed set without metadata_csum, s_checksum_seed nonzero	invariant	debugfs	EXT4-INV-CSUM-004
+superblock	version-feature	metadata_csum_seed set without metadata_csum, s_checksum_seed nonzero	case	debugfs	EXT4-CSUM-8200
 superblock	version-feature	no metadata checksums: neither uninit_bg nor metadata_csum	case	mke2fs -O ^uninit_bg	EXT4-CSUM-001
 superblock	version-feature	nonzero s_minor_rev_level	case	debugfs	EXT4-SB-805
 superblock	version-feature	pair: meta_bg and resize_inode both set (past form, repaired by dropping resize_inode)	case	mke2fs -O meta_bg (older e2fsprogs)	EXT4-BG-315
@@ -1360,7 +1362,7 @@ superblock	version-feature	resize_inode on a volume with 1 KiB or 2 KiB blocks: 
 superblock	version-feature	resize_inode on a volume with 4 KiB blocks or more: inode 7 i_size needs i_size_high and large_file	case	mke2fs	EXT4-RESIZE-313
 superblock	version-feature	resize_inode on, inode 7 maps the reserved GDT blocks	case	mke2fs	EXT4-RESIZE-001
 superblock	version-feature	revision 0 (GOOD_OLD_REV): no feature words, first inode 11 and inode size 128 implied	case	mke2fs -r 0	EXT4-SB-003
-superblock	version-feature	revision 0 volume whose feature words are nonzero, revision not raised	invariant	debugfs	EXT4-INV-SUPERBLOCK-003
+superblock	version-feature	revision 0 volume whose feature words are nonzero, revision not raised	case	debugfs	EXT4-SB-8220
 superblock	version-feature	ro_compat features btree_dir, has_snapshot or replica set (obsolete, no reader implements them) (variants)	invariant	debugfs	EXT4-INV-SUPERBLOCK-005
 superblock	version-feature	ro_compat read-only feature set: the volume mounts read-only	case	tune2fs -O read-only	EXT4-SB-096
 superblock	version-feature	ro_compat shared_blocks feature set	case	tune2fs -O shared_blocks	EXT4-SB-097
@@ -1388,7 +1390,8 @@ superblock	version-feature	stale s_checksum_seed left after metadata_csum_seed i
 superblock	version-feature	stale s_checksum_type 1 left with metadata_csum off	case	tune2fs -O ^metadata_csum	EXT4-CSUM-914
 superblock	version-feature	superblock checksum crc32c(~0, superblock up to s_checksum)	case	mke2fs -O metadata_csum	EXT4-CSUM-008
 superblock	version-feature	typical: revision 1 (DYNAMIC_REV), s_first_ino and s_inode_size in use	case	mke2fs	EXT4-SB-002
-superblock	redundancy	a backup superblock's s_checksum or a backup descriptor's bg_checksum not matching while the primary copies are intact	invariant	e2fsprogs:lib/ext2fs/closefs.c:435 ext2fs_flush2	EXT4-INV-CSUM-019, EXT4-INV-LAYOUT-022
+superblock	redundancy	a backup superblock's s_checksum or a backup descriptor's bg_checksum not matching while the primary copies are intact	invariant	e2fsprogs:lib/ext2fs/closefs.c:435 ext2fs_flush2	EXT4-INV-LAYOUT-022
+superblock	redundancy	a backup superblock's s_checksum or a backup descriptor's bg_checksum not matching while the primary copies are intact (the form a writer leaves or both programs tolerate)	case	e2fsprogs:lib/ext2fs/closefs.c:435 ext2fs_flush2	EXT4-CSUM-8201
 superblock	redundancy	backup superblock and descriptors newer than the primary (mounted read-write at the backup with sb=)	case	ext4 driver	EXT4-SB-920
 superblock	redundancy	backup superblock copied from the live primary by the kernel online resize (needs_recovery and state as of the resize)	case	ext4 driver	EXT4-SB-091
 superblock	redundancy	backup superblock written by e2fsprogs with VALID_FS cleared and without needs_recovery	case	mke2fs	EXT4-SB-089, EXT4-SB-090
@@ -1504,7 +1507,7 @@ xattr set	length-count	ACL value stored in an EA inode	case	ext4 driver	EXT4-ACL
 xattr set	length-count	ACL with named user or group entries (8-byte long entries)	case	ext4 driver	EXT4-ACL-001
 xattr set	length-count	EA inode shared by several owners (reference count above 1)	case	ext4 driver	EXT4-XATTR-021
 xattr set	length-count	EA-inode entry with e_value_size above 1<<24 (EXT4_XATTR_SIZE_MAX)	out-of-limit	fs/ext4/xattr.c check_xattrs	EXT4-INV-XATTR-4001
-xattr set	length-count	EA-inode value from 65537 bytes up to 1<<24 (VFS bound passed, on-disk limit not)	case	fs/ext4/xattr.c check_xattrs	EXT4-XATTR-4205
+xattr set	length-count	EA-inode value from 65537 bytes up to 1<<24 (VFS bound passed, on-disk limit not)	case	fs/ext4/xattr.c check_xattrs	EXT4-XATTR-3850
 xattr set	length-count	attribute name of 255 bytes (e_name_len is 8 bits: the maximum)	case	ext4 driver	EXT4-XATTR-036
 xattr set	length-count	attribute that exactly fills the in-inode area (the edge before spilling to a block)	case	ext4 driver	EXT4-XATTR-010
 xattr set	length-count	attributes spill past the in-inode area: external block with one reference	case	ext4 driver	EXT4-XATTR-003
