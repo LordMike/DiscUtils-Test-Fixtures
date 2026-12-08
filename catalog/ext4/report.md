@@ -3,6 +3,35 @@
 Counts come from the installed files in `catalog/ext4/` (script `.corpus-work/ext4/report/counts.py`, output `counts.txt`). The log,
 rulings and review rounds come from `.corpus-work/ext4/STATE.md`.
 
+## Round v2 (2026-12-08): rules.md version 2 applied
+
+This section supersedes the counts and open entries of section 0 where they differ.
+
+**Counts:** live cases 1010 (975 hypothesis, 35 reader-only; was 1007), retired cases 419 (was 413); live invariants 309
+(was 320), retired invariants 128 (was 117). Open entries: 0 (was 11). variation.tsv 1609 rows.
+
+**Six user answers applied:** EXT4-INV-SUPERBLOCK-010, EXT4-INV-LAYOUT-5000 (and EXT4-INV-SUPERBLOCK-801, EXT4-INV-MMP-004)
+stay invariants; EXT4-INV-JOURNAL-2003 revived by transitivity, EXT4-JOURNAL-6155 retired into it; EXT4-HTREE-969,
+EXT4-XATTR-3850, EXT4-HURD-006 stay cases with reader-accepts expected results.
+
+**Re-placement under v2:** case -> invariant 4 (JOURNAL-6155, ALLOC-019, GEOM-3800, JOURNAL-2200; BG-6208 narrowed);
+invariant -> case 12 (10 reserved field groups that the driver and e2fsck both ignore, now one case each: EXTENTS-6050,
+HTREE-6051, INODE-034, INODE-971, BG-801, SB-805, CASEFOLD-7100, JOURNAL-7100, MMP-7100, XATTR-7100; and
+INV-INODES-5001/5002 -> damage-interrupted cases INODE-7100/7101).
+
+**Disputes:** all five settled (INODE-690 -> CRYPT-6013; INV-INODES-5001/5002 -> cases by rules section 10; QUOTA-014,
+QUOTA-4262 text).
+
+**Gaps:** 257 duplicate pairs decided (both signals, or text ratio >= 0.5) plus 13 from new records; 5 duplicates retired.
+Variation holes filled (fast-commit zero block: FC-047 / INV-FASTCOMMIT-005; journal > 10,240,000 blocks: JOURNAL-7101).
+Stubs DIR-2000, CRYPT-3101, XATTR-3651, XATTR-4004 are covered by live records. Fable gap list: 12 items covered, 3 not classes.
+Per-object completeness review: one new class (SB-7201, inodes per group at the mke2fs cap). Seven of the 14 reviewers answered
+from the variation rows without opening sources; their "none" is weaker.
+
+**Checks (rerun by the parent session):** lint --done 0 problems on cases (1429), invariants (437), ledger (85), variation.tsv,
+both maps, writers.tsv; find-dups --done per area exit 0, across areas 0 undecided on both signals; unmapped-anchors 0 on both
+maps; check-citations 20332 pointers, 0 problems.
+
 ## 0. Amendment (2026-12-08): discovery refocus (SI-083/084/085)
 
 This section supersedes the counts in the sections below, which describe attempt 2 before the amendment. Scope, cut-off,
