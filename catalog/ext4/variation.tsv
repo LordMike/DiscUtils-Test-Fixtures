@@ -6,7 +6,7 @@ allocation	length-count	every cluster of a group in use: bitmap all ones, free c
 allocation	length-count	every inode of a group in use: inode bitmap all ones, bg_itable_unused 0	case	ext4 driver	EXT4-ALLOC-015
 allocation	length-count	flex group of one group (s_log_groups_per_flex 0): flex_bg set, every group holds its own tables	case	mke2fs -O flex_bg -G 1	EXT4-CONVERT-018
 allocation	length-count	flex group of the stated maximum, s_log_groups_per_flex 31: the whole volume is one flex group	case	fs/ext4/super.c ext4_check_geometry	EXT4-BG-997
-allocation	length-count	free count above 65535 in a group: bg_free_blocks_count_hi nonzero (64-byte descriptor)	case	lib/ext2fs/blknum.c ext2fs_bg_free_blocks_count_set	EXT4-ALLOC-019
+allocation	length-count	free count above 65535 in a group: bg_free_blocks_count_hi nonzero (64-byte descriptor)	invariant	lib/ext2fs/blknum.c ext2fs_bg_free_blocks_count_set	EXT4-INV-ALLOC-4001
 allocation	length-count	inode bitmap of a group, one bit per inode, padding bits set	case	mke2fs	EXT4-ALLOC-011, EXT4-ALLOC-012
 allocation	length-count	inode count above 65535 in a group (64 KiB blocks): bg_free_inodes_count_hi and bg_used_dirs_count_hi nonzero (64-byte descriptor)	invariant	lib/ext2fs/blknum.c ext2fs_bg_free_inodes_count_set	EXT4-INV-LAYOUT-5000
 allocation	length-count	inodes per group at the stated maximum, 8 x block size: no padding bits in the inode bitmap	case	fs/ext4/super.c ext4_block_group_meta_init	EXT4-GEOM-3050
@@ -57,7 +57,7 @@ allocation	holes-sparse	inode table zeroed (INODE_ZEROED set) versus lazily init
 allocation	holes-sparse	on-disk bitmap block of a BLOCK_UNINIT group holds stale nonzero bytes, never read	case	fs/ext4/balloc.c ext4_read_block_bitmap_nowait	EXT4-ALLOC-4001
 allocation	holes-sparse	typical: bitmap with used clusters and free runs	case	ext4 driver	EXT4-ALLOC-001
 allocation	version-feature	64bit: 64-byte descriptors with the hi words of counts and locations	case	fs/ext4/ext4.h EXT4_MIN_DESC_SIZE_64BIT	EXT4-GEOM-007
-allocation	version-feature	bg_exclude_bitmap fields nonzero (snapshot-era descriptor field, never written by any program: reader-only)	invariant	fs/ext4/ext4.h ext4_group_desc	EXT4-INV-LAYOUT-3501
+allocation	version-feature	bg_exclude_bitmap fields nonzero (snapshot-era descriptor field, never written by any program: reader-only)	case	fs/ext4/ext4.h ext4_group_desc	EXT4-BG-801
 allocation	version-feature	bigalloc on: descriptor counts in clusters, superblock count in blocks	case	fs/ext4/ext4.h ext4_free_blocks_count	EXT4-ALLOC-020
 allocation	version-feature	group descriptor of 32 bytes without 64bit	case	mke2fs -O ^64bit	EXT4-GEOM-006
 allocation	version-feature	journal removed: inode 8 zeroed but still marked in the inode bitmap	case	tune2fs -O ^has_journal	EXT4-CONVERT-020
@@ -261,7 +261,8 @@ directory	damage-interrupted	rec_len past the block end	invariant	fs/ext4/dir.c:
 directory	damage-interrupted	rename interrupted before '..' updated	case	fs/ext4/namei.c ext4_rename	EXT4-LINK-995
 directory	damage-interrupted	root inode not a directory with blocks	invariant	e2fsck/pass2.c	EXT4-INV-DIR-023
 directory	damage-interrupted	s_def_hash_version out of range	invariant	e2fsck/super.c	EXT4-INV-HTREE-019
-directory	damage-interrupted	s_encoding unknown, or s_encoding_flags with an undefined bit	invariant	fs/ext4/super.c ext4_fill_super (encoding)	EXT4-INV-HTREE-022, EXT4-INV-HTREE-802
+directory	damage-interrupted	s_encoding unknown	invariant	fs/ext4/super.c ext4_fill_super (encoding)	EXT4-INV-HTREE-022
+directory	damage-interrupted	s_encoding_flags with an undefined bit (driver and e2fsck ignore it; rules v2)	case	fs/ext4/super.c ext4_encoding_init	EXT4-CASEFOLD-7100
 directory	damage-interrupted	typical: undamaged	case	ext4 driver	EXT4-DIR-002
 directory	damage-interrupted	unknown hash version in dx_root	invariant	fs/ext4/namei.c dx_probe	EXT4-INV-HTREE-004
 encryption	members	fscrypt_context_v1, fscrypt_context_v2, fscrypt_context	n/a	struct anchors (the context xattr value; union fscrypt_context is its two forms)	
@@ -577,7 +578,7 @@ file mapping	damage-interrupted	eh_magic not 0xF30A	invariant	linux:fs/ext4/exte
 file mapping	damage-interrupted	eh_max zero	invariant	linux:fs/ext4/extents.c:471 __ext4_ext_check invalid eh_max	EXT4-INV-EXTENTS-004
 file mapping	damage-interrupted	empty leaf block below the root	invariant	linux:fs/ext4/extents.c:455 __ext4_ext_check	EXT4-INV-EXTENTS-007
 file mapping	damage-interrupted	extent block checksum mismatch	invariant	linux:fs/ext4/extents.c:59 ext4_extent_block_csum_verify	EXT4-INV-EXTENTS-016
-file mapping	damage-interrupted	extent header with a non-zero eh_generation	invariant	linux:fs/ext4/ext4_extents.h:83 ext4_extent_header eh_generation	EXT4-INV-EXTENTS-3400
+file mapping	damage-interrupted	extent header with a non-zero eh_generation	case	linux:fs/ext4/ext4_extents.h:83 ext4_extent_header eh_generation	EXT4-EXTENTS-6050
 file mapping	damage-interrupted	extent or index entry mapping filesystem metadata	invariant	linux:fs/ext4/block_validity.c:304 ext4_sb_block_valid	EXT4-INV-EXTENTS-012
 file mapping	damage-interrupted	index entry whose leaf block is outside the volume	invariant	linux:fs/ext4/extents.c:380 ext4_valid_extent_idx	EXT4-INV-EXTENTS-011
 file mapping	damage-interrupted	index entry with a non-zero ei_unused	case	linux:fs/ext4/ext4_extents.h:72 ext4_extent_idx ei_unused	EXT4-EXTENTS-6050
@@ -629,7 +630,7 @@ file name	encoding-case	name '.' or '..' in an entry after the first two	invaria
 file name	encoding-case	name containing '/' or NUL in an unencrypted directory	invariant	e2fsprogs:e2fsck/pass2.c:532 check_name	EXT4-INV-DIR-012
 file name	encoding-case	names that resemble dot and dotdot but differ	case	ext4 driver	EXT4-NAME-009
 file name	encoding-case	s_encoding names an encoding the reader does not know (any value but 1, including 0 with the casefold feature set; one reader branch, ext4_sb_read_encoding returns NULL)	invariant	linux:fs/ext4/super.c:4655 ext4_encoding_init	EXT4-INV-HTREE-022
-file name	encoding-case	s_encoding_flags with a bit outside the two defined	invariant	linux:fs/ext4/ioctl.c:1278 SB_ENC_SUPP_MASK	EXT4-INV-HTREE-802
+file name	encoding-case	s_encoding_flags with a bit outside the two defined	case	linux:fs/ext4/ioctl.c:1278 SB_ENC_SUPP_MASK	EXT4-CASEFOLD-7100
 file name	encoding-case	s_encoding_flags with the no-compat-fallback bit	case	linux:fs/ext4/namei.c:1572 ext4_find_entry	EXT4-CASEFOLD-003
 file name	encoding-case	s_encoding_flags with the strict mode bit: invalid UTF-8 names refused at creation	case	linux:include/linux/fs.h:3383 generic_ci_validate_strict_name	EXT4-CASEFOLD-002
 file name	encoding-case	two names differing only in letter case in one directory	case	ext4 driver	EXT4-NAME-007
@@ -716,7 +717,8 @@ inode	encoding-case	device inode, largest old 16-bit number 255:255 (i_block[0] 
 inode	encoding-case	device inode, new 32-bit number: i_block[0] = 0, minor above 255 or major above 255 in i_block[1]; both words zero is device 0:0 (same branch)	case	linux:fs/ext4/inode.c:5659 new_decode_dev	EXT4-SPECIALFILE-002
 inode	encoding-case	device inode, old 16-bit number: i_block[0] nonzero = major*256 + minor, i_block[1] = 0; a nonzero i_block[1] beside it is ignored (only i_block[0] is decoded)	case	linux:fs/ext4/inode.c:5656 old_decode_dev	EXT4-SPECIALFILE-001
 inode	encoding-case	dtime of a deleted inode: seconds since the epoch, low 32 bits, kept at or above s_inodes_count	case	ext4 driver	EXT4-TIME-015, EXT4-TIME-016
-inode	encoding-case	i_faddr, or the reserved word at bytes 126 to 127, nonzero (obsolete or unused field)	invariant	debugfs	EXT4-INV-INODES-030, EXT4-INV-INODES-3250
+inode	encoding-case	i_faddr nonzero (obsolete field)	invariant	debugfs	EXT4-INV-INODES-030
+inode	encoding-case	reserved bytes nonzero: l_i_reserved (126 to 127) and the extra area past the last defined field (driver and e2fsck ignore them; rules v2)	case	fs/ext4/ext4.h l_i_reserved	EXT4-INODE-971
 inode	encoding-case	i_flags attribute bits that change no layout: SECRM, UNRM, SYNC, NODUMP, NOATIME, NOTAIL, DIRSYNC, TOPDIR, DAX (as variants)	case	linux:fs/ext4/ext4.h:516 EXT4_FL_USER_MODIFIABLE	EXT4-INODE-1083
 inode	encoding-case	i_flags carries a bit no inode of that type may hold (IMMUTABLE or APPEND on a symlink as the current driver reads it; kernels up to v2.6.29 wrote it, see EXT4-INODE-038)	invariant	linux:fs/ext4/inode.c:5609 __ext4_iget	EXT4-INV-INODES-019
 inode	encoding-case	i_flags with COMPR set (compression requested)	case	e2fsprogs:lib/e2p/pf.c:39 EXT2_COMPR_FL	EXT4-INODE-023
@@ -730,7 +732,7 @@ inode	encoding-case	inode version 32 bits only (osd1 word, no i_version_hi)	case
 inode	encoding-case	inode version 64 bits (osd1 word plus i_version_hi)	case	linux:fs/ext4/inode.c:5568 __ext4_iget	EXT4-INODE-019
 inode	encoding-case	nanosecond field of 10^9 or more: normalised into the seconds for i_ctime_extra, left unnormalised for the other three	case	linux:fs/ext4/ext4.h:936 EXT4_INODE_GET_XTIME_VAL	EXT4-TIME-861, EXT4-TIME-862
 inode	encoding-case	nonzero nanoseconds in an extended timestamp, up to 999999999	case	linux:fs/ext4/ext4.h:902 ext4_decode_extra_time	EXT4-TIME-010, EXT4-TIME-011
-inode	encoding-case	past form: i_flags bit 0x800 as ECOMPR (compression error), stored and not acted on by kernels before v4.1, where it became ENCRYPT_FL (EXT4-CRYPT-005 is the current form)	invariant	ext4 driver (era older:ext4 driver v4.1)	EXT4-INV-INODES-5000
+inode	encoding-case	past form: i_flags bit 0x800 as ECOMPR (compression error), stored and not acted on by kernels before v4.1, where it became ENCRYPT_FL (EXT4-CRYPT-005 is the current form)	case	ext4 driver (era older:ext4 driver v4.1)	EXT4-INODE-034
 inode	encoding-case	plain data fields: i_generation nonzero or zero (counter or random value), i_projid nonzero	case	ext4 driver	EXT4-INODE-015, EXT4-INODE-016, EXT4-INODE-017
 inode	encoding-case	timestamp before 1970 (epoch bits 0, negative seconds), smallest value 1901-12-13 (INT32_MIN)	case	linux:fs/ext4/ext4.h:855 EXT4_EPOCH_BITS	EXT4-TIME-002, EXT4-TIME-018
 inode	encoding-case	timestamp of 2038 to 2446 (epoch bits 1 to 3, positive and negative seconds as variants), largest value 2446-05-10	case	linux:fs/ext4/ext4.h:2172 EXT4_EXTRA_TIMESTAMP_MAX	EXT4-TIME-004, EXT4-TIME-006, EXT4-TIME-008, EXT4-TIME-017
@@ -1008,7 +1010,7 @@ mmp	ordering	running sequence between 0 and EXT4_MMP_SEQ_MAX (random start, then
 mmp	ordering	typical: at rest, mmp_seq is EXT4_MMP_SEQ_CLEAN	case	mke2fs -O mmp	EXT4-MMP-001
 mmp	holes-sparse	MMP block entirely zero: feature set, block named, never initialised (no magic)	invariant	fs/ext4/mmp.c read_mmp_block	EXT4-INV-MMP-002
 mmp	holes-sparse	typical: unused bytes (mmp_pad1, mmp_pad2, block bytes after the structure) are zero	case	mke2fs -O mmp	EXT4-MMP-001
-mmp	holes-sparse	unused bytes non-zero (neither reader examines them)	invariant	none: treated as corruption	EXT4-INV-MMP-4000
+mmp	holes-sparse	unused bytes non-zero (neither reader examines them)	case	none: treated as corruption	EXT4-MMP-7100
 mmp	version-feature	current form: mmp_nodename holds the host name	case	ext4 driver	EXT4-MMP-013
 mmp	version-feature	current form: sequence reset to clean on remount read-only	case	ext4 driver	EXT4-MMP-011
 mmp	version-feature	mmp feature off, never enabled: s_mmp_block and s_mmp_update_interval 0	case	mke2fs -O ^mmp	EXT4-MMP-4005
@@ -1247,7 +1249,7 @@ superblock	length-count	typical: several block groups, blocks per group 8 times 
 superblock	encoding-case	casefold on: s_encoding utf8-12.1 with s_encoding_flags 0, the strict-mode bit or the no-compat-fallback bit (variants)	case	mke2fs -O casefold; tune2fs -E encoding_flags	EXT4-CASEFOLD-001, EXT4-CASEFOLD-002, EXT4-CASEFOLD-003
 superblock	encoding-case	casefold volume whose s_encoding names an encoding the reader does not know	out-of-limit	e2fsprogs:lib/ext2fs/nls_utf8.c:983 ext2fs_load_nls_table	EXT4-INV-HTREE-022
 superblock	encoding-case	s_encoding and s_encoding_flags nonzero while the casefold feature is clear (fields ignored)	case	tune2fs -O ^casefold	EXT4-SB-3100
-superblock	encoding-case	s_encoding_flags with a bit outside the two defined	out-of-limit	linux:fs/ext4/ioctl.c:1278 SB_ENC_SUPP_MASK	EXT4-INV-HTREE-802
+superblock	encoding-case	s_encoding_flags with a bit outside the two defined	case	linux:fs/ext4/ioctl.c:1278 SB_ENC_SUPP_MASK	EXT4-CASEFOLD-7100
 superblock	encoding-case	text fields holding non-ASCII bytes (UTF-8 or invalid sequences): stored and printed as raw bytes	case	tune2fs -L	EXT4-SB-4000
 superblock	encoding-case	typical: ASCII text in s_volume_name, s_last_mounted and s_mount_opts	case	tune2fs -L	EXT4-SB-022
 superblock	representation	64-byte descriptors laid out on a volume whose 64bit feature is off (readers step 32 bytes)	invariant	debugfs	EXT4-INV-LAYOUT-006
@@ -1258,7 +1260,7 @@ superblock	representation	bigalloc with flex_bg: tables placed block by block so
 superblock	representation	bigalloc: descriptor free counts and bitmaps in clusters, superblock free count in blocks	case	mke2fs -O bigalloc	EXT4-ALLOC-020
 superblock	representation	bitmap checksums stored as the low 16 bits only (32-byte descriptors)	case	mke2fs -O metadata_csum	EXT4-CSUM-005
 superblock	representation	bitmap checksums stored in 32 bits across _lo and _hi (64bit)	case	mke2fs -O metadata_csum,64bit	EXT4-CSUM-006
-superblock	representation	descriptors of 64 bytes with hi words: locations and counts above 2^32 split lo and hi	case	mke2fs -O 64bit	EXT4-BG-1028, EXT4-ALLOC-019
+superblock	representation	descriptors of 64 bytes with hi words: locations and counts above 2^32 split lo and hi	case	mke2fs -O 64bit	EXT4-BG-1028
 superblock	representation	descriptors of groups added by online resize: INODE_UNINIT, and BLOCK_UNINIT except on the last group	case	ext4 driver	EXT4-ALLOC-049
 superblock	representation	first data block 0 on 2 KiB or larger blocks, superblock at byte 1024 of block 0	case	mke2fs	EXT4-GEOM-002
 superblock	representation	first data block 1 on 1 KiB blocks, superblock in block 1	case	mke2fs -b 1024	EXT4-GEOM-001
@@ -1305,12 +1307,12 @@ superblock	holes-sparse	BLOCK_UNINIT on group 0 or on the last group	invariant	l
 superblock	holes-sparse	INODE_ZEROED set and the whole inode table zeroed (mke2fs lazy_itable_init=0, or the kernel lazy-init thread after mount)	case	mke2fs -E lazy_itable_init=0; ext4 driver	EXT4-ALLOC-1049
 superblock	holes-sparse	UNINIT flags or nonzero bg_itable_unused without uninit_bg or metadata_csum	invariant	linux:fs/ext4/balloc.c:515 ext4_read_block_bitmap_nowait	EXT4-INV-ALLOC-022
 superblock	holes-sparse	a named inode in an INODE_UNINIT group or among the unused tail of its inode table	invariant	e2fsprogs:e2fsck/pass2.c:1552 check_dir_block	EXT4-INV-LAYOUT-027, EXT4-INV-ALLOC-024
-superblock	holes-sparse	bg_exclude_bitmap_lo and bg_exclude_bitmap_hi nonzero in a 64-byte descriptor	invariant	debugfs	EXT4-INV-LAYOUT-3501
+superblock	holes-sparse	bg_exclude_bitmap_lo and bg_exclude_bitmap_hi nonzero in a 64-byte descriptor	case	debugfs	EXT4-BG-801
 superblock	holes-sparse	bg_itable_unused above the free inode count or the inodes per group, or hiding reserved inodes	invariant	linux:fs/ext4/ialloc.c:1564 ext4_init_inode_table	EXT4-INV-LAYOUT-025, EXT4-INV-LAYOUT-026
 superblock	holes-sparse	bitmap checksum field of a BLOCK_UNINIT or INODE_UNINIT group left unset by the e2fsprogs bitmap writer	case	mke2fs -O metadata_csum	EXT4-CSUM-022, EXT4-CSUM-023
 superblock	holes-sparse	checksummed groups with INODE_ZEROED only and bg_itable_unused 0 (no group UNINIT)	case	tune2fs -O ^uninit_bg	EXT4-CONVERT-015
 superblock	holes-sparse	declared or reserved superblock fields the kernel does not read, nonzero: s_snapshot_*, s_algorithm_usage_bitmap, s_prealloc_blocks, s_prealloc_dir_blocks, s_lpf_ino, and s_encryption_level without the encrypt feature	case	debugfs	EXT4-SB-986
-superblock	holes-sparse	declared or reserved superblock fields the kernel does not read, nonzero: s_snapshot_*, s_algorithm_usage_bitmap, s_prealloc_blocks, s_prealloc_dir_blocks, s_lpf_ino, and s_encryption_level without the encrypt feature (as an invariant)	invariant	debugfs	EXT4-INV-SUPERBLOCK-3500
+superblock	holes-sparse	declared or reserved superblock fields the kernel does not read, nonzero: s_snapshot_*, s_algorithm_usage_bitmap, s_prealloc_blocks, s_prealloc_dir_blocks, s_lpf_ino, and s_encryption_level without the encrypt feature (as an invariant)	case	debugfs	EXT4-SB-805
 superblock	holes-sparse	group descriptor bytes past 64 up to s_desc_size: padding covered by the checksum	case	mke2fs -E	EXT4-BG-984
 superblock	holes-sparse	lazy_itable_init on: INODE_ZEROED clear, only the used part of each inode table written	case	mke2fs -E lazy_itable_init=1	EXT4-BG-018
 superblock	holes-sparse	no group checksums: no UNINIT flags, only INODE_ZEROED	case	mke2fs -O ^uninit_bg,^metadata_csum	EXT4-BG-017
@@ -1340,7 +1342,7 @@ superblock	version-feature	metadata_csum: crc32c low 16 bits over seed, group nu
 superblock	version-feature	metadata_csum_seed after a UUID change: seed differs from crc32c of the current UUID	case	tune2fs -U	EXT4-CSUM-011
 superblock	version-feature	metadata_csum_seed set without metadata_csum, s_checksum_seed nonzero	invariant	debugfs	EXT4-INV-CSUM-004
 superblock	version-feature	no metadata checksums: neither uninit_bg nor metadata_csum	case	mke2fs -O ^uninit_bg	EXT4-CSUM-001
-superblock	version-feature	nonzero s_minor_rev_level	invariant	debugfs	EXT4-INV-SUPERBLOCK-3500
+superblock	version-feature	nonzero s_minor_rev_level	case	debugfs	EXT4-SB-805
 superblock	version-feature	pair: meta_bg and resize_inode both set (past form, repaired by dropping resize_inode)	case	mke2fs -O meta_bg (older e2fsprogs)	EXT4-BG-315
 superblock	version-feature	pair: meta_bg with flex_bg	case	mke2fs -O meta_bg,flex_bg	EXT4-BG-992
 superblock	version-feature	pair: metadata_csum and uninit_bg both set (kernel mounts, metadata_csum algorithm wins)	invariant	debugfs	EXT4-INV-CSUM-003
@@ -1371,7 +1373,7 @@ superblock	version-feature	s_errors 1, 2 or 3 (continue, remount read-only, pani
 superblock	version-feature	s_feature_incompat bit outside the supported set	out-of-limit	linux:fs/ext4/super.c:2008@v2.6.28 ext4_fill_super	EXT4-INV-SUPERBLOCK-004
 superblock	version-feature	s_feature_ro_compat bit outside the supported set	out-of-limit	linux:fs/ext4/super.c:2014@v2.6.28 ext4_fill_super	EXT4-INV-SUPERBLOCK-005
 superblock	version-feature	s_flags with TEST_FILESYS	case	tune2fs -f	EXT4-SB-064
-superblock	version-feature	s_flags with a snapshot bit (IS_SNAPSHOT, FIX_SNAPSHOT, FIX_EXCLUDE)	invariant	debugfs	EXT4-INV-SUPERBLOCK-3500
+superblock	version-feature	s_flags with a snapshot bit (IS_SNAPSHOT, FIX_SNAPSHOT, FIX_EXCLUDE)	case	debugfs	EXT4-SB-805
 superblock	version-feature	s_flags with both SIGNED_HASH and UNSIGNED_HASH set	case	debugfs	EXT4-SB-1009
 superblock	version-feature	s_hash_seed all zero: built-in default seed	case	debugfs	EXT4-HTREE-018
 superblock	version-feature	s_hash_seed random or given	case	mke2fs	EXT4-HTREE-019

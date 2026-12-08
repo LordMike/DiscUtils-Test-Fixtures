@@ -1431,7 +1431,7 @@ problem-codes	PR_1_BAD_PRIMARY_BLOCK_PROMPT|pass1|0x010018	EXT4-INV-LAYOUT-035
 problem-codes	PR_1_BAD_PRIMARY_GROUP_DESCRIPTOR|pass1|0x01001A	EXT4-INV-LAYOUT-035	
 problem-codes	PR_1_BAD_PRIMARY_SUPERBLOCK|pass1|0x010019	EXT4-INV-LAYOUT-035	
 problem-codes	PR_1_BAD_SUPERBLOCK|pass1|0x01001B	EXT4-INV-LAYOUT-035	
-problem-codes	PR_1_BBINODE_BAD_METABLOCK|pass1|0x010015	EXT4-INV-INODES-5001	
+problem-codes	PR_1_BBINODE_BAD_METABLOCK|pass1|0x010015	not-relevant	case-side: EXT4-INODE-7100
 problem-codes	PR_1_BBINODE_BAD_METABLOCK_PROMPT|pass1|0x010016	not-relevant	not a volume form: advisory prompt text printed after PR_1_BBINODE_BAD_METABLOCK
 problem-codes	PR_1_BB_BAD_BLOCK|pass1|0x01000A	EXT4-INV-LAYOUT-035	
 problem-codes	PR_1_BB_CONFLICT|pass1|0x010007	EXT4-INV-ALLOC-011	
@@ -1591,7 +1591,7 @@ problem-codes	PR_2_BAD_INODE_DOT|pass2|0x020001	EXT4-INV-DIR-006
 problem-codes	PR_2_BAD_MODE|pass2|0x020012	EXT4-INV-INODES-021	
 problem-codes	PR_2_BAD_NAME|pass2|0x020008	EXT4-INV-DIR-012	
 problem-codes	PR_2_BAD_SOCKET|pass2|0x020026	EXT4-INV-INODES-018,EXT4-INV-INODES-022	
-problem-codes	PR_2_BB_INODE|pass2|0x020005	EXT4-INV-INODES-5002	
+problem-codes	PR_2_BB_INODE|pass2|0x020005	not-relevant	case-side: EXT4-INODE-7101
 problem-codes	PR_2_BLOCKS_HI_ZERO|pass2|0x020044	not-relevant	case-side: EXT4-INODE-858
 problem-codes	PR_2_CLEAR_FILETYPE|pass2|0x020029	not-relevant	case-side: EXT4-CONVERT-944
 problem-codes	PR_2_DBLIST_ITERATE|pass2|0x02001F	not-relevant	not a volume form: e2fsck's own directory block list iteration error
