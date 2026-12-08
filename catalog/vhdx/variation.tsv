@@ -109,7 +109,7 @@ file identifier and headers	ordering	log region overlapping the header section (
 file identifier and headers	ordering	log, BAT region and metadata region in an order other than the writer's (any non-overlapping 1 MB-aligned order)	case	ms-vhdx 2.1 (no particular order)	VHDX-LAYOUT-004
 file identifier and headers	ordering	only valid header has SequenceNumber 0 (current as the only valid header; boundary)	case	ms-vhdx 2.2.2 SequenceNumber; qemu:block/vhdx.c:421 vhdx_parse_header	VHDX-HEADER-022
 file identifier and headers	ordering	typical: writer order, log first at 1 MB, then BAT, then metadata; first structure directly after the header section	case	qemu:block/vhdx.c:1861 vhdx_create_new_region_table; ms-vhdx 2.1	VHDX-LAYOUT-002
-file identifier and headers	holes-sparse	file cut inside the log region while LogGuid is zero (the unwritten tail is a log nothing reads at open)	invariant	none: treated as corruption (file cut short, Addendum 1); ms-vhdx 2.2.2 LogOffset, LogLength; qemu:block/vhdx-log.c:792 vhdx_parse_log	VHDX-INV-LAYOUT-033
+file identifier and headers	holes-sparse	file cut inside the log region while LogGuid is zero (the unwritten tail is a log nothing reads at open)	invariant	none: treated as corruption (file cut short, Addendum 1); ms-vhdx 2.2.2 LogOffset, LogLength; qemu:block/vhdx-log.c:792 vhdx_parse_log	VHDX-INV-LOG-040
 file identifier and headers	holes-sparse	free 1 MB-aligned space between structures	case	ms-vhdx 2.1 (free space intermixed)	VHDX-LAYOUT-003
 file identifier and headers	holes-sparse	nonzero bytes in the reserved space of the file type identifier after Creator (520 to 65535)	invariant	none: treated as corruption; ms-vhdx 2.2.1 (the space is reserved, no zero or ignore wording)	VHDX-INV-LAYOUT-031
 file identifier and headers	holes-sparse	nonzero bytes in the slack of the header section outside the items' structures (68-128 KB, 132-192 KB, 320 KB-1 MB)	invariant	none: treated as corruption; ms-vhdx 2.2.2 (the space after the 4 KB header is reserved), 2.2	VHDX-INV-LAYOUT-032
@@ -129,6 +129,7 @@ file identifier and headers	redundancy	after a user-visible change: FileWriteGui
 file identifier and headers	redundancy	after the first update pass: new FileWriteGuid in the newer header only, DataWriteGuid kept	case	ms-vhdx 2.2.2.1	VHDX-HEADER-012
 file identifier and headers	redundancy	both valid; the noncurrent header holds older values (an update interrupted between the two passes, or a stale copy)	case	ms-vhdx 2.2.2.1	VHDX-HEADER-005
 file identifier and headers	redundancy	equal SequenceNumbers, identical content: two copies that agree and neither is greater	case	qemu:block/vhdx.c:421 vhdx_parse_header	VHDX-HEADER-017
+file identifier and headers	redundancy	noncurrent header LogOffset or LogLength differs from the current header (the reader uses the current header only)	case	ms-vhdx 2.2.2.1	VHDX-LOG-121
 file identifier and headers	redundancy	only the header at 128 KB validates	case	ms-vhdx 2.2.2 SequenceNumber	VHDX-HEADER-004
 file identifier and headers	redundancy	only the header at 64 KB validates (other: bad signature or checksum, zeroed, or torn)	case	ms-vhdx 2.2.2 SequenceNumber (the only valid header is current)	VHDX-HEADER-003
 file identifier and headers	redundancy	the headers agree on LogGuid, LogOffset and LogLength	case	ms-vhdx 2.2.2	VHDX-LOG-086
