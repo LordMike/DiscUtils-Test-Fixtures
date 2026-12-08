@@ -480,7 +480,7 @@ file mapping	length-count	non-root extent block filled to eh_max (leaf or index)
 file mapping	length-count	non-root extent block partly filled (eh_entries below eh_max)	case	ext4 driver	EXT4-EXTENTS-012
 file mapping	length-count	past form: extent covering logical block 0xFFFFFFFF	case	linux:fs/ext4/super.c:3485 ext4_max_size (past form, era older:linux v2.6.39)	EXT4-EXTENTS-030
 file mapping	length-count	past form: full non-root extent block split in two half-filled blocks when an extent is appended (libext2fs before v1.42.12)	case	e2fsprogs:lib/ext2fs/extent.c:906 extent_node_split (past form, era older:e2fsprogs v1.42.9)	EXT4-EXTENTS-650
-file mapping	length-count	past form: inline limit 156 bytes (256-byte inode, i_extra_isize 28) before the system.data compaction, 160 afterwards	case	e2fsprogs:lib/ext2fs/inline_data.c:92 ext2fs_inline_data_size (past form)	EXT4-INLINE-026
+file mapping	length-count	past form: inline limit 156 bytes (256-byte inode, i_extra_isize 28) before the system.data compaction, 160 afterwards	case	e2fsprogs:lib/ext2fs/inline_data.c:92 ext2fs_inline_data_size (past form)	EXT4-INLINE-004
 file mapping	length-count	past form: slow symlink whose target is exactly one block long, no room for the NUL (superseded by EXT4-SYMLINK-006)	case	linux:fs/ext4/namei.c:3377 ext4_symlink (past form)	EXT4-SYMLINK-317
 file mapping	length-count	preallocated run longer than 32767 blocks stored as several unwritten extents	case	linux:fs/ext4/ext4_extents.h:150 EXT_UNWRITTEN_MAX_LEN	EXT4-EXTENTS-021
 file mapping	length-count	slow symlink of the largest size: block size minus 1 bytes plus NUL in one block (limit reached)	case	linux:fs/ext4/namei.c:3377 ext4_symlink	EXT4-SYMLINK-006
@@ -588,7 +588,7 @@ file mapping	damage-interrupted	interrupted migration after the swap, before the
 file mapping	damage-interrupted	interrupted migration before the swap: leaked temporary inode mapping the blocks of the still block-mapped original	case	linux:fs/ext4/migrate.c:410 ext4_ext_migrate	EXT4-EXTENTS-983
 file mapping	damage-interrupted	interrupted migration before the swap: temporary inode with an empty extent root and the original's i_size	case	linux:fs/ext4/migrate.c:410 ext4_ext_migrate	EXT4-EXTENTS-983
 file mapping	damage-interrupted	interrupted migration, depth-1 stage: leaked temporary inode with a root index and one leaf	case	linux:fs/ext4/migrate.c:410 ext4_ext_migrate	EXT4-EXTENTS-3252
-file mapping	damage-interrupted	interrupted truncate of a block-mapped file: orphan chain through i_dtime	case	ext3 driver	EXT4-ORPHAN-943
+file mapping	damage-interrupted	interrupted truncate of a block-mapped file: orphan chain through i_dtime	case	ext3 driver	EXT4-ORPHAN-003
 file mapping	damage-interrupted	interrupted truncate: extents past i_disksize already written	case	linux:fs/ext4/extents.c:2845 ext4_ext_remove_space	EXT4-ORPHAN-004
 file mapping	damage-interrupted	leaf extent start or length outside the volume (ee_start through the end of the run)	invariant	e2fsprogs:e2fsck/pass1.c:2990 scan_extent_node PR_1_EXTENT_BAD_START_BLK	EXT4-INV-EXTENTS-010
 file mapping	damage-interrupted	typical: undamaged	case	ext4 driver	EXT4-EXTENTS-002
@@ -1065,7 +1065,7 @@ orphan	holes-sparse	hole inside the orphan file's block mapping	case	fs/ext4/orp
 orphan	holes-sparse	orphan file block mapped as an unwritten extent	case	fs/ext4/orphan.c ext4_init_orphan_info	EXT4-ORPHAN-6153
 orphan	holes-sparse	orphan_present set while every entry is zero	case	fs/ext4/orphan.c ext4_orphan_file_empty	EXT4-ORPHAN-019
 orphan	holes-sparse	typical: orphan file fully allocated (every block mapped and written, none sparse)	case	ext4 driver	EXT4-ORPHAN-2504
-orphan	version-feature	ext3-era chain: block-mapped inode, truncate in progress, ext3 driver	case	ext3 driver	EXT4-ORPHAN-943
+orphan	version-feature	ext3-era chain: block-mapped inode, truncate in progress, ext3 driver	case	ext3 driver	EXT4-ORPHAN-003
 orphan	version-feature	orphan file inode not a regular file or with no links	invariant	fs/ext4/orphan.c ext4_init_orphan_info	EXT4-INV-STATE-006, EXT4-INV-STATE-008
 orphan	version-feature	orphan_file off: s_last_orphan list only	case	mke2fs -O ^orphan_file	EXT4-ORPHAN-001
 orphan	version-feature	orphan_file off: the inode s_orphan_file_inum still names is empty (no links, no blocks, zero i_block[0])	invariant	tune2fs -O ^orphan_file	EXT4-INV-STATE-007

@@ -1104,7 +1104,7 @@ e2fsprogs-tests	f_opt_extent_ext3|f_|expect,name,script	not-relevant	not a volum
 e2fsprogs-tests	f_orphan|f_|expect.1,expect.2,image.gz,name	not-relevant	case-side: EXT4-ORPHAN-002
 e2fsprogs-tests	f_orphan_dotdot_ft|f_|expect.1,expect.2,image.gz,name	EXT4-INV-INODES-020,EXT4-INV-DIR-014	
 e2fsprogs-tests	f_orphan_extents_inode|f_|expect.1,expect.2,image.gz,name	not-relevant	case-side: EXT4-ORPHAN-003
-e2fsprogs-tests	f_orphan_indirect_inode|f_|expect.1,expect.2,image.gz,name,script	not-relevant	case-side: EXT4-ORPHAN-943
+e2fsprogs-tests	f_orphan_indirect_inode|f_|expect.1,expect.2,image.gz,name,script	not-relevant	case-side: EXT4-ORPHAN-003
 e2fsprogs-tests	f_orphquot|f_|expect,image.bz2,script	not-relevant	case-side: EXT4-ORPHAN-003
 e2fsprogs-tests	f_overfsblks|f_|expect.1,expect.2,image.gz,name	EXT4-INV-ALLOC-008,EXT4-INV-ALLOC-009,EXT4-INV-ALLOC-011	
 e2fsprogs-tests	f_pre_1970_date_encoding|f_|expect,name,script	not-relevant	case-side: EXT4-TIME-002
