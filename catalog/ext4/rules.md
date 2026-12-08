@@ -1,7 +1,9 @@
 
 # Rules for `ext4` records
 
-**Version:** 2, frozen 2026-12-08. **Changes:**
+**Version:** 3, frozen 2026-12-08. **Changes:**
+- 3, 2026-12-08: debugfs is never a writer (user, after the Fable review: debugfs-made corruption sat beside invariants for the
+  same state). Migration: re-place every case whose only writer is debugfs by the conventions table.
 - 2, 2026-12-08: placement when programs disagree (user answers to the six open questions; conventions section 3, "How to read
   the table when the programs disagree"). Migration: re-place every record the new reading moves; reserved field groups split into
   case or invariant per group.
@@ -58,8 +60,10 @@ Format-specific exceptions (from the pilot, each answered by the user):
 
 - Writers are the rows of `writers.tsv`, spelled as there, with their roles (conventions section 3, "Writers"). A component a page
   merely mentions (a library, a parser) is not a writer.
-- A debugging tool's commands that build structures are writers; its commands that set named fields or bytes are field edits. A
-  binary editor (a byte write at an offset) is never a writer, only a build method.
+- Version 3 (user, 2026-12-08): debugfs is never a writer, whichever command is used (write, mkdir, link, journal_write, set_*);
+  it is a build method, like a field edit. A form only debugfs makes counts as "no writer produces it" and is placed by the
+  conventions table: an invariant if e2fsck refuses or repairs it, a reader-only case if the driver and e2fsck both tolerate it.
+  A binary editor (a byte write at an offset) is never a writer, only a build method.
 - Placement follows conventions section 3, "Where a form goes". Never retire a form for lack of a writer; retire only when no reader
   could meet it, and name what absorbed it in `moved_to`.
 - A form the text forbids, with no writer, is an invariant lead.
