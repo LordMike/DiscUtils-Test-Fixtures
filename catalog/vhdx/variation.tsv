@@ -51,7 +51,7 @@ BAT	ordering	typical: payload blocks at ascending file offsets in BAT index orde
 BAT	holes-sparse	all hole: no block allocated (dynamic as created)	case	ms-vhdx 2.5.1.1 NOT_PRESENT is the default for dynamic	VHDX-BAT-013
 BAT	holes-sparse	differencing hole: NOT_PRESENT entry whose contents come from the parent	case	ms-vhdx 2.5.1.1	VHDX-DIFF-005
 BAT	holes-sparse	no hole: every payload block allocated (fixed as created)	case	ms-vhdx 2.5.1.1 FULLY_PRESENT is the default for fixed	VHDX-BAT-014
-BAT	holes-sparse	reserved FileOffsetMB holding a stale nonzero value in a NOT_PRESENT or ZERO or SB_BLOCK_NOT_PRESENT entry	case	ms-vhdx 2.5.1.1 FileOffsetMB reserved; qemu:block/vhdx.c:1319 writes zero	VHDX-BLOCK-022
+BAT	holes-sparse	reserved FileOffsetMB holding a stale nonzero value in a NOT_PRESENT or ZERO or SB_BLOCK_NOT_PRESENT entry	invariant	ms-vhdx 2.5.1.1 FileOffsetMB reserved (no read rule); qemu:block/vhdx.c:1323 writes zero, Hyper-V fails to read a nonzero value	VHDX-INV-BAT-062
 BAT	holes-sparse	typical: dynamic with some blocks allocated and some unallocated (NOT_PRESENT)	case	ms-vhdx 2.5.1.1	VHDX-BLOCK-007,VHDX-BLOCK-004
 BAT	holes-sparse	unreferenced space in the file between or after blocks (free space, orphan block no BAT entry names)	case	qemu:block/vhdx.c:1297 vhdx_allocate_block truncate before BAT update	VHDX-BLOCK-003,VHDX-BLOCK-035
 BAT	version-feature	BlockSize above 256 MB	out-of-limit	ms-vhdx 2.6.2.1 not greater than 256 MB	VHDX-INV-META-024
@@ -101,8 +101,7 @@ file identifier and headers	nesting-depth	n/a	n/a	a flat set of fixed structures
 file identifier and headers	ordering	SequenceNumber with the high bit set (a signed comparison picks the other header)	case	ms-vhdx 2.2.2 SequenceNumber (unsigned)	VHDX-HEADER-007
 file identifier and headers	ordering	SequenceNumbers differ only in the high 32 bits (a 32-bit comparison picks the other header)	case	ms-vhdx 2.2.2 SequenceNumber (64-bit)	VHDX-HEADER-006
 file identifier and headers	ordering	current header SequenceNumber 0xFFFFFFFFFFFFFFFF (no greater number for the next update)	case	ms-vhdx 2.2.2.1 step 2; qemu:block/vhdx.c:357 vhdx_update_header	VHDX-HEADER-018
-file identifier and headers	ordering	equal SequenceNumbers, different content: no header is greater, no current header	invariant	ms-vhdx 2.2.2 SequenceNumber (current definition); qemu:block/vhdx.c:421 vhdx_parse_header	VHDX-INV-LAYOUT-004
-file identifier and headers	ordering	equal SequenceNumbers, identical content (Disk2VHD form)	case	qemu:block/vhdx.c:421 vhdx_parse_header identical headers	VHDX-HEADER-017
+file identifier and headers	ordering	equal SequenceNumbers (identical or different content): no header is greater, no current header	invariant	ms-vhdx 2.2.2 SequenceNumber (no current header: corrupt); qemu:block/vhdx.c:421 opens identical headers (reader fact, rules v2 section 3)	VHDX-INV-LAYOUT-004
 file identifier and headers	ordering	header at 128 KB current: greater SequenceNumber (qemu fresh file: r and r+1)	case	ms-vhdx 2.2.2 SequenceNumber; qemu:block/vhdx.c:1546 vhdx_create_new_headers	VHDX-HEADER-002
 file identifier and headers	ordering	header at 64 KB current: greater SequenceNumber	case	ms-vhdx 2.2.2 SequenceNumber; qemu:block/vhdx.c:421 vhdx_parse_header	VHDX-HEADER-001
 file identifier and headers	ordering	log region overlapping the header section (LogOffset below 1 MB) or another structure	invariant	ms-vhdx 2.2.2 LogOffset (the log MUST NOT overlap any other structures); qemu:block/vhdx.c:231 vhdx_region_check (VHDX-INV-LAYOUT-028 dropped as a duplicate of VHDX-INV-LOG-029)	VHDX-INV-LOG-029
@@ -113,22 +112,20 @@ file identifier and headers	holes-sparse	file cut inside the log region while Lo
 file identifier and headers	holes-sparse	free 1 MB-aligned space between structures	case	ms-vhdx 2.1 (free space intermixed)	VHDX-LAYOUT-003
 file identifier and headers	holes-sparse	nonzero bytes in the reserved space of the file type identifier after Creator (520 to 65535)	invariant	none: treated as corruption; ms-vhdx 2.2.1 (the space is reserved, no zero or ignore wording)	VHDX-INV-LAYOUT-031
 file identifier and headers	holes-sparse	nonzero bytes in the slack of the header section outside the items' structures (68-128 KB, 132-192 KB, 320 KB-1 MB)	invariant	none: treated as corruption; ms-vhdx 2.2.2 (the space after the 4 KB header is reserved), 2.2	VHDX-INV-LAYOUT-032
-file identifier and headers	holes-sparse	nonzero header Reserved bytes (80-4095) with a valid checksum; or nonzero header Reserved bytes: the writer rule that they are zero	invariant	ms-vhdx 2.2.2 Reserved MUST be set to 0 and ignored; VHDX-HEADER-011 retired into VHDX-INV-LAYOUT-030	VHDX-INV-LAYOUT-030
+file identifier and headers	holes-sparse	nonzero header Reserved bytes (80-4095) with a valid checksum	case	ms-vhdx 2.2.2 Reserved MUST be set to 0 and ignored (ignored on read: rules v2 section 3)	VHDX-HEADER-011
 file identifier and headers	holes-sparse	typical: slack zero (identifier after Creator, header after byte 4096, header-section gaps)	case	ms-vhdx 2.2.1, 2.2.2 (reserved space); qemu leaves the slack zero	VHDX-LAYOUT-001
 file identifier and headers	holes-sparse	unused space after the last structure (file longer than needed)	case	ms-vhdx 2.1	VHDX-LAYOUT-008
 file identifier and headers	version-feature	LogVersion nonzero with LogGuid nonzero	invariant	ms-vhdx 2.2.2 LogVersion	VHDX-INV-LAYOUT-008
 file identifier and headers	version-feature	LogVersion nonzero with LogGuid zero (no log to replay, file still processed)	case	ms-vhdx 2.2.2 LogVersion; qemu:block/vhdx-log.c:783 vhdx_parse_log fails here (differs from the spec)	VHDX-HEADER-010
-file identifier and headers	version-feature	Version other than 1	invariant	ms-vhdx 2.2.2 Version MUST be 1; qemu:block/vhdx.c:455 vhdx_parse_header	VHDX-INV-LAYOUT-009
-file identifier and headers	version-feature	current header Version 2 with checksum valid beside a valid Version 1 header with lower SequenceNumber	case	qemu:block/vhdx.c:455 vhdx_parse_header (a header with Version not 1 is not valid)	VHDX-HEADER-020
+file identifier and headers	version-feature	Version other than 1 in the current or only valid header (also beside a valid Version-1 header with lower SequenceNumber)	invariant	ms-vhdx 2.2.2 Version MUST be 1; qemu:block/vhdx.c:455 vhdx_parse_header	VHDX-INV-LAYOUT-009
 file identifier and headers	version-feature	differencing disk with a dirty log (log feature crossed with the disk type)	case	ms-vhdx 2.5.1.1; 2.3.3 (owned by the log object)	VHDX-LOG-082
 file identifier and headers	version-feature	differencing disk: DataWriteGuid is the identity the child's parent_linkage names	invariant	ms-vhdx 2.2.2 DataWriteGuid; 2.6.2.6 (the parent locator, owned by the chain object)	VHDX-INV-DIFF-009
 file identifier and headers	version-feature	log in use: LogGuid nonzero in the current header; or 4096-byte logical (and physical) sectors with a dirty log (log feature crossed with the sector-size feature)	case	ms-vhdx 2.2.2 LogGuid	VHDX-HEADER-009
-file identifier and headers	version-feature	only valid header has Version 2, no Version 1 header to fall back on (boundary)	case	ms-vhdx 2.2.2 Version; qemu:block/vhdx.c:455 vhdx_parse_header	VHDX-HEADER-023
 file identifier and headers	version-feature	typical: Version 1 and LogVersion 0	case	ms-vhdx 2.2.2 Version, LogVersion	VHDX-HEADER-015
 file identifier and headers	redundancy	after a user-visible change: FileWriteGuid and DataWriteGuid both replaced in the newer header	case	ms-vhdx 2.2.2 DataWriteGuid	VHDX-HEADER-013
 file identifier and headers	redundancy	after the first update pass: new FileWriteGuid in the newer header only, DataWriteGuid kept	case	ms-vhdx 2.2.2.1	VHDX-HEADER-012
 file identifier and headers	redundancy	both valid; the noncurrent header holds older values (an update interrupted between the two passes, or a stale copy)	case	ms-vhdx 2.2.2.1	VHDX-HEADER-005
-file identifier and headers	redundancy	equal SequenceNumbers, identical content: two copies that agree and neither is greater	case	qemu:block/vhdx.c:421 vhdx_parse_header	VHDX-HEADER-017
+file identifier and headers	redundancy	equal SequenceNumbers, identical content: two copies that agree and neither is greater (no current header)	invariant	ms-vhdx 2.2.2 SequenceNumber (no current header: corrupt)	VHDX-INV-LAYOUT-004
 file identifier and headers	redundancy	noncurrent header LogOffset or LogLength differs from the current header (the reader uses the current header only)	case	ms-vhdx 2.2.2.1	VHDX-LOG-121
 file identifier and headers	redundancy	only the header at 128 KB validates	case	ms-vhdx 2.2.2 SequenceNumber	VHDX-HEADER-004
 file identifier and headers	redundancy	only the header at 64 KB validates (other: bad signature or checksum, zeroed, or torn)	case	ms-vhdx 2.2.2 SequenceNumber (the only valid header is current)	VHDX-HEADER-003
@@ -321,10 +318,8 @@ metadata	damage-interrupted	File Parameters Reserved bits non-zero	invariant	ms-
 metadata	damage-interrupted	LogicalSectorSize not 512 or 4096	invariant	ms-vhdx 2.6.2.4	VHDX-INV-META-019
 metadata	damage-interrupted	PhysicalSectorSize not 512 or 4096	invariant	ms-vhdx 2.6.2.5	VHDX-INV-META-020
 metadata	damage-interrupted	a required known item missing from the table (each of the five)	invariant	ms-vhdx 2.6.2; qemu:block/vhdx.c vhdx_parse_metadata	VHDX-INV-META-048
-metadata	damage-interrupted	entry Reserved bits non-zero	invariant	ms-vhdx 2.6.1.2	VHDX-INV-META-011
-metadata	damage-interrupted	entry Reserved2 non-zero	invariant	ms-vhdx 2.6.1.2	VHDX-INV-META-023
-metadata	damage-interrupted	header Reserved non-zero	invariant	ms-vhdx 2.6.1.1	VHDX-INV-META-002
-metadata	damage-interrupted	header Reserved2 non-zero	invariant	ms-vhdx 2.6.1.1	VHDX-INV-META-022
+metadata	damage-interrupted	entry Reserved bits or Reserved2 non-zero	invariant	ms-vhdx 2.6.1.2	VHDX-INV-META-011
+metadata	damage-interrupted	header Reserved or Reserved2 non-zero	invariant	ms-vhdx 2.6.1.1	VHDX-INV-META-002
 metadata	damage-interrupted	header Signature not 'metadata'	invariant	ms-vhdx 2.6.1.1	VHDX-INV-META-001
 metadata	damage-interrupted	interrupted creation: table written, items not (every item reads as zeros: BlockSize 0, sector sizes 0)	invariant	ms-vhdx 2.6.2.1 BlockSize (items read as zeros give BlockSize 0 and sector sizes 0); qemu:block/vhdx.c vhdx_create_new_metadata	VHDX-INV-META-013
 metadata	damage-interrupted	pending log entry updating the metadata region	case	ms-vhdx 2.3	VHDX-LOG-027
@@ -492,8 +487,7 @@ sector bitmap	encoding-case	reserved states 1-5 and 7	invariant	ms-vhdx 2.5.1.2	
 sector bitmap	encoding-case	state 0 SB_BLOCK_NOT_PRESENT, differencing, no PARTIALLY_PRESENT block in the chunk	case	ms-vhdx 2.5.1.2	VHDX-SBM-002
 sector bitmap	encoding-case	state 0 SB_BLOCK_NOT_PRESENT, fixed or dynamic	case	ms-vhdx 2.5.1.2	VHDX-SBM-001
 sector bitmap	encoding-case	state 0 with a PARTIALLY_PRESENT payload block in the chunk	invariant	ms-vhdx 2.5.1.2	VHDX-INV-BAT-009
-sector bitmap	encoding-case	state 0 with a nonzero (reserved) FileOffsetMB	case	ms-vhdx 2.5.1.2 FileOffsetMB reserved in this state	VHDX-SBM-017
-sector bitmap	encoding-case	state 0 with a nonzero (reserved) FileOffsetMB, fixed or dynamic	case	ms-vhdx 2.5.1.2 FileOffsetMB reserved in this state for every disk type	VHDX-SBM-026
+sector bitmap	encoding-case	state 0 with a nonzero (reserved) FileOffsetMB, any disk type	invariant	ms-vhdx 2.5.1.2 FileOffsetMB reserved in this state; qemu:block/vhdx.c:1323	VHDX-INV-BAT-062
 sector bitmap	encoding-case	state 6 in a fixed or dynamic file	invariant	ms-vhdx 2.5.1.2	VHDX-INV-BAT-008
 sector bitmap	encoding-case	typical: state 6 SB_BLOCK_PRESENT, differencing	case	ms-vhdx 2.5.1.2	VHDX-SBM-003
 sector bitmap	representation	4096-byte logical sectors: bit n is bytes n*4096 of the chunk, block covers 32 GiB	case	ms-vhdx 2.4, 2.6.2.4	VHDX-SBM-015
