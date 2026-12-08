@@ -27,6 +27,12 @@ exists, how to produce it, what the official reader and checker do with it) come
 not from Phase 1's reading. The goal of Phase 1 (no image in the wild falls outside the case set), its limit, and why it spends its
 effort on recall are at the top of [../_shared/conventions.md](../_shared/conventions.md); its default scope is conventions section 7.
 
+**An idea for Phase 2, not yet a step (SI-090).** Where the reference reader or checker is open source, code coverage over the built
+images could serve as a referee for Phase 1's completeness: uncovered branches in the code that interprets on-disk bytes are
+triaged (missing case, invariant, write/runtime only, dead code), not chased one image at a time. It is undefined on purpose; act on
+it only if Phase 2 shows the case set has gaps. Discovery from the sources stays the generator of cases: the best source remains a
+correct specification.
+
 ## How every phase runs
 
 Every phase skill runs as an orchestrator with workers (conventions section 0). The session that loads it coordinates on Opus and
