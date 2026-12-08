@@ -204,13 +204,16 @@ feature-flags	EXT2_FEATURE_COMPAT_EXT_ATTR|e2fsprogs:compat|0x0008	EXT4-XATTR-00
 feature-flags	EXT2_FEATURE_COMPAT_IMAGIC_INODES|e2fsprogs:compat|0x0002	not-relevant	defined, never set by any writer: git grep -n -E 'IMAGIC_INODES' finds only definition, acceptance-mask and name-table lines: linux v7.3 fs/ext2/ext2.h:522, fs/ext4/ext4.h:2181, fs/ext4/ext4.h:2294; e2fsprogs v1.47.4 lib/e2p/feature.c:34, lib/ext2fs/ext2_fs.h:825, lib/ext2fs/ext2_fs.h:930, lib/ext2fs/ext2fs.h:706; none of these lines stores a value other than a byte-order conversion of the stored one
 feature-flags	EXT2_FEATURE_COMPAT_LAZY_BG|e2fsprogs:compat|0x0040	not-relevant	defined, never set by any writer: git grep -n -E 'COMPAT_LAZY_BG' finds only definition, acceptance-mask and name-table lines: linux v7.3 no line; e2fsprogs v1.47.4 lib/e2p/feature.c:42, lib/ext2fs/ext2_fs.h:830; none of these lines stores a value other than a byte-order conversion of the stored one
 feature-flags	EXT2_FEATURE_COMPAT_RESIZE_INODE|e2fsprogs:compat|0x0010	EXT4-RESIZE-001,EXT4-RESIZE-003,EXT4-RESIZE-004	
+feature-flags	EXT2_FEATURE_COMPAT_SUPP|e2fsprogs:supp-mask|0	not-relevant	acceptance mask, not a feature bit: e2fsprogs v1.47.4 lib/ext2fs/ext2_fs.h:976 defines it as 0 for old callers; no on-disk field stores it
 feature-flags	EXT2_FEATURE_COMPAT_SUPP|supp-mask|EXT4_FEATURE_COMPAT_EXT_ATTR	not-relevant	reader-side acceptance mask compared with s_feature_* when mounting, not a stored form: linux:fs/ext4/ext4.h:2353 and its use at linux:fs/ext4/super.c:3652; the unknown-bit rule is an invariant lead
 feature-flags	EXT2_FEATURE_INCOMPAT_COMPRESSION|e2fsprogs:incompat|0x0001	not-relevant	defined, never set by any writer: git grep -n -E 'INCOMPAT_COMPRESSION' finds only definition, acceptance-mask and name-table lines: linux v7.3 fs/ext2/ext2.h:534, fs/ext4/ext4.h:2220; e2fsprogs v1.47.4 lib/e2p/feature.c:88, lib/ext2fs/ext2_fs.h:861; none of these lines stores a value other than a byte-order conversion of the stored one
 feature-flags	EXT2_FEATURE_INCOMPAT_FILETYPE|e2fsprogs:incompat|0x0002	EXT4-DIR-001,EXT4-DIR-002	
 feature-flags	EXT2_FEATURE_INCOMPAT_META_BG|e2fsprogs:incompat|0x0010	EXT4-BG-005,EXT4-BG-006,EXT4-BG-007	
+feature-flags	EXT2_FEATURE_INCOMPAT_SUPP|e2fsprogs:supp-mask|EXT2_FEATURE_INCOMPAT_FILETYPE|EXT4_FEATURE_INCOMPAT_MMP|EXT4_FEATURE_INCOMPAT_LARGEDIR|EXT4_FEATURE_INCOMPAT_EA_INODE	not-relevant	acceptance mask, not a feature bit: e2fsprogs v1.47.4 lib/ext2fs/ext2_fs.h:977 (and lib/blkid/probe.h:130) is the set of incompat bits a reader accepts; each member bit is mapped under its own key
 feature-flags	EXT2_FEATURE_INCOMPAT_SUPP|supp-mask|EXT4_FEATURE_INCOMPAT_FILETYPE|EXT4_FEATURE_INCOMPAT_META_BG	EXT4-HTREE-006,EXT4-HTREE-008	
 feature-flags	EXT2_FEATURE_RO_COMPAT_LARGE_FILE|e2fsprogs:ro_compat|0x0002	EXT4-SB-092	
 feature-flags	EXT2_FEATURE_RO_COMPAT_SPARSE_SUPER|e2fsprogs:ro_compat|0x0001	EXT4-BG-001,EXT4-BG-002	
+feature-flags	EXT2_FEATURE_RO_COMPAT_SUPP|e2fsprogs:supp-mask|EXT2_FEATURE_RO_COMPAT_SPARSE_SUPER|EXT2_FEATURE_RO_COMPAT_LARGE_FILE|EXT4_FEATURE_RO_COMPAT_DIR_NLINK|EXT2_FEATURE_RO_COMPAT_BTREE_DIR|EXT4_FEATURE_RO_COMPAT_VERITY	not-relevant	acceptance mask, not a feature bit: e2fsprogs v1.47.4 lib/ext2fs/ext2_fs.h:981 (and lib/blkid/probe.h:127) is the set of ro_compat bits a reader accepts; each member bit is mapped under its own key
 feature-flags	EXT2_FEATURE_RO_COMPAT_SUPP|supp-mask|EXT4_FEATURE_RO_COMPAT_SPARSE_SUPER|EXT4_FEATURE_RO_COMPAT_LARGE_FILE|EXT4_FEATURE_RO_COMPAT_BTREE_DIR	not-relevant	reader-side acceptance mask compared with s_feature_* when mounting, not a stored form: linux:fs/ext4/ext4.h:2353 and its use at linux:fs/ext4/super.c:3652; the unknown-bit rule is an invariant lead
 feature-flags	EXT2_LIB_FEATURE_COMPAT_SUPP|e2fsprogs:lib-supp-mask|EXT2_FEATURE_COMPAT_DIR_PREALLOC|EXT2_FEATURE_COMPAT_IMAGIC_INODES|EXT3_FEATURE_COMPAT_HAS_JOURNAL|EXT2_FEATURE_COMPAT_RESIZE_INODE|EXT2_FEATURE_COMPAT_DIR_INDEX|EXT2_FEATURE_COMPAT_EXT_ATTR|EXT4_FEATURE_COMPAT_SPARSE_SUPER2|EXT4_FEATURE_COMPAT_FAST_COMMIT|EXT4_FEATURE_COMPAT_STABLE_INODES|EXT4_FEATURE_COMPAT_ORPHAN_FILE	EXT4-HTREE-001,EXT4-HTREE-002	
 feature-flags	EXT2_LIB_FEATURE_INCOMPAT_SUPP|e2fsprogs:lib-supp-mask|EXT2_FEATURE_INCOMPAT_FILETYPE|EXT3_FEATURE_INCOMPAT_JOURNAL_DEV|EXT2_FEATURE_INCOMPAT_META_BG|EXT3_FEATURE_INCOMPAT_RECOVER|EXT3_FEATURE_INCOMPAT_EXTENTS|EXT4_FEATURE_INCOMPAT_FLEX_BG|EXT4_FEATURE_INCOMPAT_EA_INODE|EXT4_LIB_INCOMPAT_MMP|EXT4_FEATURE_INCOMPAT_64BIT|EXT4_FEATURE_INCOMPAT_INLINE_DATA|EXT4_FEATURE_INCOMPAT_ENCRYPT|EXT4_FEATURE_INCOMPAT_CASEFOLD|EXT4_FEATURE_INCOMPAT_CSUM_SEED|EXT4_FEATURE_INCOMPAT_LARGEDIR	EXT4-CASEFOLD-001,EXT4-HTREE-006,EXT4-HTREE-008	
@@ -226,47 +229,72 @@ feature-flags	EXT4_FEATURE_COMPAT_DIR_INDEX|compat|0x0020	EXT4-HTREE-001,EXT4-HT
 feature-flags	EXT4_FEATURE_COMPAT_DIR_PREALLOC|compat|0x0001	not-relevant	defined, never set by any writer: git grep -n -E 'DIR_PREALLOC' finds only definition, acceptance-mask and name-table lines: linux v7.3 fs/ext2/ext2.h:521, fs/ext4/ext4.h:1420, fs/ext4/ext4.h:2180, fs/ext4/ext4.h:2293; e2fsprogs v1.47.4 lib/e2p/feature.c:30, lib/ext2fs/ext2_fs.h:704, lib/ext2fs/ext2_fs.h:824, lib/ext2fs/ext2_fs.h:929, lib/ext2fs/ext2fs.h:705; none of these lines stores a value other than a byte-order conversion of the stored one
 feature-flags	EXT4_FEATURE_COMPAT_EXT_ATTR|compat|0x0008	EXT4-XATTR-003	
 feature-flags	EXT4_FEATURE_COMPAT_FAST_COMMIT|compat|0x0400	EXT4-FC-001,EXT4-FC-002,EXT4-FC-009	
+feature-flags	EXT4_FEATURE_COMPAT_FAST_COMMIT|e2fsprogs:compat|0x0400	EXT4-FC-001,EXT4-FC-002,EXT4-FC-009	
 feature-flags	EXT4_FEATURE_COMPAT_HAS_JOURNAL|compat|0x0004	EXT4-JOURNAL-001,EXT4-JOURNAL-002,EXT4-JOURNAL-003,EXT4-JOURNAL-004,EXT4-JOURNAL-009,EXT4-JOURNAL-010,EXT4-JOURNAL-011,EXT4-JOURNAL-012,EXT4-JOURNAL-042,EXT4-JOURNAL-051,EXT4-JOURNAL-052	
 feature-flags	EXT4_FEATURE_COMPAT_IMAGIC_INODES|compat|0x0002	not-relevant	defined, never set by any writer: git grep -n -E 'IMAGIC_INODES' finds only definition, acceptance-mask and name-table lines: linux v7.3 fs/ext2/ext2.h:522, fs/ext4/ext4.h:2181, fs/ext4/ext4.h:2294; e2fsprogs v1.47.4 lib/e2p/feature.c:34, lib/ext2fs/ext2_fs.h:825, lib/ext2fs/ext2_fs.h:930, lib/ext2fs/ext2fs.h:706; none of these lines stores a value other than a byte-order conversion of the stored one
 feature-flags	EXT4_FEATURE_COMPAT_ORPHAN_FILE|compat|0x1000	EXT4-ORPHAN-007,EXT4-ORPHAN-008,EXT4-ORPHAN-015,EXT4-ORPHAN-017,EXT4-ORPHAN-021	
+feature-flags	EXT4_FEATURE_COMPAT_ORPHAN_FILE|e2fsprogs:compat|0x1000	EXT4-HTREE-001,EXT4-HTREE-002,EXT4-ORPHAN-007,EXT4-ORPHAN-008,EXT4-ORPHAN-015,EXT4-ORPHAN-017,EXT4-ORPHAN-021	
 feature-flags	EXT4_FEATURE_COMPAT_RESIZE_INODE|compat|0x0010	EXT4-RESIZE-001,EXT4-RESIZE-003,EXT4-RESIZE-004	
 feature-flags	EXT4_FEATURE_COMPAT_SPARSE_SUPER2|compat|0x0200	EXT4-BG-003,EXT4-BG-004	
+feature-flags	EXT4_FEATURE_COMPAT_SPARSE_SUPER2|e2fsprogs:compat|0x0200	EXT4-BG-003,EXT4-BG-004	
 feature-flags	EXT4_FEATURE_COMPAT_STABLE_INODES|compat|0x0800	EXT4-CRYPT-004	
+feature-flags	EXT4_FEATURE_COMPAT_STABLE_INODES|e2fsprogs:compat|0x0800	EXT4-CRYPT-004	
 feature-flags	EXT4_FEATURE_COMPAT_SUPP|supp-mask|EXT4_FEATURE_COMPAT_EXT_ATTR|EXT4_FEATURE_COMPAT_ORPHAN_FILE	not-relevant	reader-side acceptance mask compared with s_feature_* when mounting, not a stored form: linux:fs/ext4/ext4.h:2353 and its use at linux:fs/ext4/super.c:3652; the unknown-bit rule is an invariant lead
+feature-flags	EXT4_FEATURE_INCOMPAT_64BIT|e2fsprogs:incompat|0x0080	EXT4-GEOM-006,EXT4-GEOM-007	
 feature-flags	EXT4_FEATURE_INCOMPAT_64BIT|incompat|0x0080	EXT4-GEOM-006,EXT4-GEOM-007	
+feature-flags	EXT4_FEATURE_INCOMPAT_CASEFOLD|e2fsprogs:incompat|0x20000	EXT4-CASEFOLD-001	
 feature-flags	EXT4_FEATURE_INCOMPAT_CASEFOLD|incompat|0x20000	EXT4-CASEFOLD-001	
 feature-flags	EXT4_FEATURE_INCOMPAT_COMPRESSION|incompat|0x0001	not-relevant	defined, never set by any writer: git grep -n -E 'INCOMPAT_COMPRESSION' finds only definition, acceptance-mask and name-table lines: linux v7.3 fs/ext2/ext2.h:534, fs/ext4/ext4.h:2220; e2fsprogs v1.47.4 lib/e2p/feature.c:88, lib/ext2fs/ext2_fs.h:861; none of these lines stores a value other than a byte-order conversion of the stored one
+feature-flags	EXT4_FEATURE_INCOMPAT_CSUM_SEED|e2fsprogs:incompat|0x2000	EXT4-CSUM-001,EXT4-CSUM-002,EXT4-CSUM-003,EXT4-CSUM-004,EXT4-CSUM-009,EXT4-CSUM-010,EXT4-CSUM-011,EXT4-CSUM-018	
 feature-flags	EXT4_FEATURE_INCOMPAT_CSUM_SEED|incompat|0x2000	EXT4-CSUM-001,EXT4-CSUM-002,EXT4-CSUM-003,EXT4-CSUM-004,EXT4-CSUM-009,EXT4-CSUM-010,EXT4-CSUM-011,EXT4-CSUM-018	
+feature-flags	EXT4_FEATURE_INCOMPAT_DIRDATA|e2fsprogs:incompat|0x1000	not-relevant	defined, never set by any writer: linux v7.3 fs/ext4/ext4.h:2230,2329 and e2fsprogs v1.47.4 lib/ext2fs/ext2_fs.h:871,969, lib/e2p/feature.c:110 are definition and name-table lines only; it is outside the driver's supported incompat set, so a volume carrying it is the invariant EXT4-INV-SUPERBLOCK-004
 feature-flags	EXT4_FEATURE_INCOMPAT_DIRDATA|incompat|0x1000	not-relevant	defined, never set by any writer: git grep -nE 'dirdata|DIRDATA' v7.3 -- fs/ext4/ matches only the definition (fs/ext4/ext4.h:2230) and the accessor macro (fs/ext4/ext4.h:2329); e2fsprogs v1.47.4 matches only the flag name table (lib/e2p/feature.c:110-111) and the definition and accessor (lib/ext2fs/ext2_fs.h:871, 969); mke2fs and tune2fs do not list it; ext4_feature_set_ok (fs/ext4/super.c:3650) and ext2fs_open2 (lib/ext2fs/openfs.c:281) refuse a volume that has it
+feature-flags	EXT4_FEATURE_INCOMPAT_EA_INODE|e2fsprogs:incompat|0x0400	EXT4-XATTR-009,EXT4-XATTR-018,EXT4-XATTR-019,EXT4-XATTR-020,EXT4-XATTR-021,EXT4-XATTR-025,EXT4-XATTR-026,EXT4-XATTR-027	
 feature-flags	EXT4_FEATURE_INCOMPAT_EA_INODE|incompat|0x0400	EXT4-XATTR-009,EXT4-XATTR-018,EXT4-XATTR-019,EXT4-XATTR-020,EXT4-XATTR-021,EXT4-XATTR-025,EXT4-XATTR-026,EXT4-XATTR-027	
+feature-flags	EXT4_FEATURE_INCOMPAT_ENCRYPT|e2fsprogs:incompat|0x10000	EXT4-CRYPT-001,EXT4-CRYPT-002,EXT4-CRYPT-005	
 feature-flags	EXT4_FEATURE_INCOMPAT_ENCRYPT|incompat|0x10000	EXT4-CRYPT-001,EXT4-CRYPT-002,EXT4-CRYPT-005	
 feature-flags	EXT4_FEATURE_INCOMPAT_EXTENTS|incompat|0x0040	EXT4-EXTENTS-001,EXT4-EXTENTS-002,EXT4-EXTENTS-003,EXT4-EXTENTS-004	
 feature-flags	EXT4_FEATURE_INCOMPAT_FILETYPE|incompat|0x0002	EXT4-DIR-001,EXT4-DIR-002	
+feature-flags	EXT4_FEATURE_INCOMPAT_FLEX_BG|e2fsprogs:incompat|0x0200	EXT4-ALLOC-009,EXT4-ALLOC-015,EXT4-BG-008,EXT4-BG-009,EXT4-BG-010,EXT4-BG-011,EXT4-BG-012	
 feature-flags	EXT4_FEATURE_INCOMPAT_FLEX_BG|incompat|0x0200	EXT4-ALLOC-009,EXT4-ALLOC-015,EXT4-BG-008,EXT4-BG-009,EXT4-BG-010,EXT4-BG-011,EXT4-BG-012	
+feature-flags	EXT4_FEATURE_INCOMPAT_INLINE_DATA|e2fsprogs:incompat|0x8000	EXT4-INLINE-001,EXT4-INLINE-010,EXT4-INLINE-018	
 feature-flags	EXT4_FEATURE_INCOMPAT_INLINE_DATA|incompat|0x8000	EXT4-INLINE-001,EXT4-INLINE-010,EXT4-INLINE-018	
 feature-flags	EXT4_FEATURE_INCOMPAT_JOURNAL_DEV|incompat|0x0008	EXT4-JOURNAL-007,EXT4-JOURNAL-008,EXT4-JOURNAL-009	
+feature-flags	EXT4_FEATURE_INCOMPAT_LARGEDIR|e2fsprogs:incompat|0x4000	EXT4-CASEFOLD-001,EXT4-HTREE-006,EXT4-HTREE-008	
 feature-flags	EXT4_FEATURE_INCOMPAT_LARGEDIR|incompat|0x4000	EXT4-HTREE-006,EXT4-HTREE-008	
 feature-flags	EXT4_FEATURE_INCOMPAT_META_BG|incompat|0x0010	EXT4-BG-005,EXT4-BG-006,EXT4-BG-007	
+feature-flags	EXT4_FEATURE_INCOMPAT_MMP|e2fsprogs:incompat|0x0100	EXT4-MMP-001,EXT4-MMP-019	
 feature-flags	EXT4_FEATURE_INCOMPAT_MMP|incompat|0x0100	EXT4-MMP-001,EXT4-MMP-019	
 feature-flags	EXT4_FEATURE_INCOMPAT_RECOVER|incompat|0x0004	EXT4-JOURNAL-039,EXT4-JOURNAL-042,EXT4-JOURNAL-043,EXT4-JOURNAL-044,EXT4-JOURNAL-045,EXT4-JOURNAL-046,EXT4-STATE-001,EXT4-STATE-002,EXT4-STATE-004	
 feature-flags	EXT4_FEATURE_INCOMPAT_SUPP|supp-mask|EXT4_FEATURE_INCOMPAT_FILETYPE|EXT4_FEATURE_INCOMPAT_RECOVER|EXT4_FEATURE_INCOMPAT_META_BG|EXT4_FEATURE_INCOMPAT_EXTENTS|EXT4_FEATURE_INCOMPAT_64BIT|EXT4_FEATURE_INCOMPAT_FLEX_BG|EXT4_FEATURE_INCOMPAT_EA_INODE|EXT4_FEATURE_INCOMPAT_MMP|EXT4_FEATURE_INCOMPAT_INLINE_DATA|EXT4_FEATURE_INCOMPAT_ENCRYPT|EXT4_FEATURE_INCOMPAT_CASEFOLD|EXT4_FEATURE_INCOMPAT_CSUM_SEED|EXT4_FEATURE_INCOMPAT_LARGEDIR	EXT4-CASEFOLD-001,EXT4-HTREE-006,EXT4-HTREE-008	
+feature-flags	EXT4_FEATURE_RO_COMPAT_BIGALLOC|e2fsprogs:ro_compat|0x0200	EXT4-ALLOC-002,EXT4-ALLOC-020,EXT4-BIGALLOC-001,EXT4-BIGALLOC-003,EXT4-BIGALLOC-005,EXT4-BIGALLOC-920	
 feature-flags	EXT4_FEATURE_RO_COMPAT_BIGALLOC|ro_compat|0x0200	EXT4-ALLOC-002,EXT4-ALLOC-020,EXT4-BIGALLOC-001,EXT4-BIGALLOC-003,EXT4-BIGALLOC-005,EXT4-BIGALLOC-920	
 feature-flags	EXT4_FEATURE_RO_COMPAT_BTREE_DIR|ro_compat|0x0004	not-relevant	defined, never set by any writer: git grep -n -E 'BTREE_DIR' finds only definition, acceptance-mask and name-table lines: linux v7.3 fs/ext2/ext2.h:531, fs/ext2/ext2.h:546, fs/ext4/ext4.h:2200, fs/ext4/ext4.h:2306, fs/ext4/ext4.h:2341, fs/ext4/ext4.h:2349 and 1 more; e2fsprogs v1.47.4 lib/blkid/probe.h:109, lib/blkid/probe.h:129, lib/blkid/probe.h:137, lib/ext2fs/ext2_fs.h:840, lib/ext2fs/ext2_fs.h:984; none of these lines stores a value other than a byte-order conversion of the stored one
+feature-flags	EXT4_FEATURE_RO_COMPAT_DIR_NLINK|e2fsprogs:ro_compat|0x0020	EXT4-LINK-004,EXT4-LINK-006,EXT4-LINK-007	
 feature-flags	EXT4_FEATURE_RO_COMPAT_DIR_NLINK|ro_compat|0x0020	EXT4-LINK-004,EXT4-LINK-006,EXT4-LINK-007	
+feature-flags	EXT4_FEATURE_RO_COMPAT_EXTRA_ISIZE|e2fsprogs:ro_compat|0x0040	EXT4-SB-077	
 feature-flags	EXT4_FEATURE_RO_COMPAT_EXTRA_ISIZE|ro_compat|0x0040	EXT4-SB-077	
+feature-flags	EXT4_FEATURE_RO_COMPAT_GDT_CSUM|e2fsprogs:ro_compat|0x0010	EXT4-ALLOC-006,EXT4-ALLOC-007,EXT4-ALLOC-014,EXT4-BG-014,EXT4-BG-015,EXT4-BG-016,EXT4-BG-017,EXT4-BG-018,EXT4-CSUM-001,EXT4-CSUM-002,EXT4-CSUM-003,EXT4-CSUM-004,EXT4-CSUM-009,EXT4-CSUM-018	
 feature-flags	EXT4_FEATURE_RO_COMPAT_GDT_CSUM|ro_compat|0x0010	EXT4-ALLOC-006,EXT4-ALLOC-007,EXT4-ALLOC-014,EXT4-BG-014,EXT4-BG-015,EXT4-BG-016,EXT4-BG-017,EXT4-BG-018,EXT4-CSUM-001,EXT4-CSUM-002,EXT4-CSUM-003,EXT4-CSUM-004,EXT4-CSUM-009,EXT4-CSUM-018,EXT4-CSUM-028	
 feature-flags	EXT4_FEATURE_RO_COMPAT_HAS_SNAPSHOT|e2fsprogs:ro_compat|0x0080	not-relevant	defined, never set by any writer: git grep -n -E 'HAS_SNAPSHOT' finds only definition, acceptance-mask and name-table lines: linux v7.3 no line; e2fsprogs v1.47.4 lib/ext2fs/ext2_fs.h:845, lib/ext2fs/ext2_fs.h:948; none of these lines stores a value other than a byte-order conversion of the stored one
+feature-flags	EXT4_FEATURE_RO_COMPAT_HUGE_FILE|e2fsprogs:ro_compat|0x0008	EXT4-FILESIZE-001,EXT4-FILESIZE-002,EXT4-FILESIZE-003,EXT4-FILESIZE-004,EXT4-INODE-011,EXT4-INODE-012	
 feature-flags	EXT4_FEATURE_RO_COMPAT_HUGE_FILE|ro_compat|0x0008	EXT4-FILESIZE-001,EXT4-FILESIZE-002,EXT4-FILESIZE-003,EXT4-FILESIZE-004,EXT4-INODE-011,EXT4-INODE-012	
 feature-flags	EXT4_FEATURE_RO_COMPAT_LARGE_FILE|ro_compat|0x0002	EXT4-FILESIZE-006,EXT4-SB-092	
+feature-flags	EXT4_FEATURE_RO_COMPAT_METADATA_CSUM|e2fsprogs:ro_compat|0x0400	EXT4-CSUM-001,EXT4-CSUM-002,EXT4-CSUM-003,EXT4-CSUM-004,EXT4-CSUM-005,EXT4-CSUM-006,EXT4-CSUM-007,EXT4-CSUM-008,EXT4-CSUM-009,EXT4-CSUM-018	
 feature-flags	EXT4_FEATURE_RO_COMPAT_METADATA_CSUM|ro_compat|0x0400	EXT4-CSUM-001,EXT4-CSUM-002,EXT4-CSUM-003,EXT4-CSUM-004,EXT4-CSUM-005,EXT4-CSUM-006,EXT4-CSUM-007,EXT4-CSUM-008,EXT4-CSUM-009,EXT4-CSUM-018,EXT4-CSUM-028	
+feature-flags	EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT|e2fsprogs:ro_compat|0x10000	EXT4-ORPHAN-018,EXT4-ORPHAN-019,EXT4-ORPHAN-020,EXT4-STATE-004	
 feature-flags	EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT|ro_compat|0x10000	EXT4-ORPHAN-018,EXT4-ORPHAN-019,EXT4-ORPHAN-020,EXT4-STATE-004	
+feature-flags	EXT4_FEATURE_RO_COMPAT_PROJECT|e2fsprogs:ro_compat|0x2000	EXT4-INODE-017,EXT4-INODE-042,EXT4-QUOTA-004,EXT4-QUOTA-005,EXT4-QUOTA-006,EXT4-QUOTA-007,EXT4-QUOTA-019	
 feature-flags	EXT4_FEATURE_RO_COMPAT_PROJECT|ro_compat|0x2000	EXT4-INODE-017,EXT4-INODE-042,EXT4-QUOTA-004,EXT4-QUOTA-005,EXT4-QUOTA-006,EXT4-QUOTA-007,EXT4-QUOTA-019	
+feature-flags	EXT4_FEATURE_RO_COMPAT_QUOTA|e2fsprogs:ro_compat|0x0100	EXT4-QUOTA-001,EXT4-QUOTA-002,EXT4-QUOTA-004,EXT4-QUOTA-005,EXT4-QUOTA-007,EXT4-QUOTA-010	
 feature-flags	EXT4_FEATURE_RO_COMPAT_QUOTA|ro_compat|0x0100	EXT4-QUOTA-001,EXT4-QUOTA-002,EXT4-QUOTA-003,EXT4-QUOTA-004,EXT4-QUOTA-005,EXT4-QUOTA-007,EXT4-QUOTA-010	
+feature-flags	EXT4_FEATURE_RO_COMPAT_READONLY|e2fsprogs:ro_compat|0x1000	EXT4-SB-096	
 feature-flags	EXT4_FEATURE_RO_COMPAT_READONLY|ro_compat|0x1000	EXT4-SB-096	
 feature-flags	EXT4_FEATURE_RO_COMPAT_REPLICA|e2fsprogs:ro_compat|0x0800	not-relevant	defined, never set by any writer: git grep -n -E 'RO_COMPAT_REPLICA' finds only definition, acceptance-mask and name-table lines: linux v7.3 no line; e2fsprogs v1.47.4 lib/e2p/feature.c:75, lib/ext2fs/ext2_fs.h:854, lib/ext2fs/ext2fs.h:757; none of these lines stores a value other than a byte-order conversion of the stored one
 feature-flags	EXT4_FEATURE_RO_COMPAT_SHARED_BLOCKS|e2fsprogs:ro_compat|0x4000	EXT4-SB-097	
 feature-flags	EXT4_FEATURE_RO_COMPAT_SPARSE_SUPER|ro_compat|0x0001	EXT4-BG-001,EXT4-BG-002	
 feature-flags	EXT4_FEATURE_RO_COMPAT_SUPP|supp-mask|EXT4_FEATURE_RO_COMPAT_SPARSE_SUPER|EXT4_FEATURE_RO_COMPAT_LARGE_FILE|EXT4_FEATURE_RO_COMPAT_GDT_CSUM|EXT4_FEATURE_RO_COMPAT_DIR_NLINK|EXT4_FEATURE_RO_COMPAT_EXTRA_ISIZE|EXT4_FEATURE_RO_COMPAT_BTREE_DIR|EXT4_FEATURE_RO_COMPAT_HUGE_FILE|EXT4_FEATURE_RO_COMPAT_BIGALLOC|EXT4_FEATURE_RO_COMPAT_METADATA_CSUM|EXT4_FEATURE_RO_COMPAT_QUOTA|EXT4_FEATURE_RO_COMPAT_PROJECT|EXT4_FEATURE_RO_COMPAT_VERITY|EXT4_FEATURE_RO_COMPAT_ORPHAN_PRESENT	not-relevant	reader-side acceptance mask compared with s_feature_* when mounting, not a stored form: linux:fs/ext4/ext4.h:2353 and its use at linux:fs/ext4/super.c:3652; the unknown-bit rule is an invariant lead
+feature-flags	EXT4_FEATURE_RO_COMPAT_VERITY|e2fsprogs:ro_compat|0x8000	EXT4-VERITY-001,EXT4-VERITY-002	
 feature-flags	EXT4_FEATURE_RO_COMPAT_VERITY|ro_compat|0x8000	EXT4-VERITY-001,EXT4-VERITY-002	
 feature-flags	bigalloc|e2fsprogs:e2p-name|EXT4_FEATURE_RO_COMPAT_BIGALLOC	EXT4-ALLOC-002,EXT4-ALLOC-020,EXT4-BIGALLOC-001,EXT4-BIGALLOC-003,EXT4-BIGALLOC-005,EXT4-BIGALLOC-920	
 feature-flags	casefold|e2fsprogs:e2p-name|EXT4_FEATURE_INCOMPAT_CASEFOLD	EXT4-CASEFOLD-001	
@@ -365,6 +393,7 @@ inode-flags	EXT3_JOURNAL_DATA_FL|e2fsprogs:e2p-name|0x00004000	EXT4-INODE-029
 inode-flags	EXT3_JOURNAL_DATA_FL|e2fsprogs:flag|0x00004000	EXT4-INODE-029	
 inode-flags	EXT4_APPEND_FL|flag|0x00000020	EXT4-INODE-026	
 inode-flags	EXT4_CASEFOLD_FL|e2fsprogs:e2p-name|0x40000000	EXT4-CASEFOLD-004	
+inode-flags	EXT4_CASEFOLD_FL|e2fsprogs:flag|0x40000000	EXT4-CASEFOLD-004	
 inode-flags	EXT4_CASEFOLD_FL|flag|0x40000000	EXT4-CASEFOLD-004	
 inode-flags	EXT4_COMPRBLK_FL|flag|0x00000200	EXT4-INODE-034	
 inode-flags	EXT4_COMPR_FL|flag|4	EXT4-INODE-023	
@@ -372,11 +401,14 @@ inode-flags	EXT4_DAX_FL|flag|0x02000000	EXT4-INODE-033
 inode-flags	EXT4_DAX_MUT_EXCL|mask|0x10104800	EXT4-INODE-029,EXT4-INODE-033	
 inode-flags	EXT4_DIRSYNC_FL|flag|0x00010000	EXT4-INODE-031	
 inode-flags	EXT4_DIRTY_FL|flag|0x00000100	EXT4-INODE-034	
+inode-flags	EXT4_EA_INODE_FL|e2fsprogs:flag|0x00200000	EXT4-XATTR-020	
 inode-flags	EXT4_EA_INODE_FL|flag|0x00200000	EXT4-XATTR-020	
 inode-flags	EXT4_ENCRYPT_FL|e2fsprogs:e2p-name|0x00000800	EXT4-CRYPT-005	
+inode-flags	EXT4_ENCRYPT_FL|e2fsprogs:flag|0x00000800	EXT4-CRYPT-005	
 inode-flags	EXT4_ENCRYPT_FL|flag|0x00000800	EXT4-CRYPT-005	
 inode-flags	EXT4_ENC_STRICT_MODE_FL|e2fsprogs:flag|1	EXT4-CASEFOLD-002,EXT4-CASEFOLD-003	
 inode-flags	EXT4_EXTENTS_FL|e2fsprogs:e2p-name|0x00080000	EXT4-EXTENTS-001	
+inode-flags	EXT4_EXTENTS_FL|e2fsprogs:flag|0x00080000	EXT4-EXTENTS-001,EXT4-EXTENTS-002	
 inode-flags	EXT4_EXTENTS_FL|flag|0x00080000	EXT4-EXTENTS-001,EXT4-EXTENTS-002	
 inode-flags	EXT4_FL_INHERITED|mask|0x6201C4CF	EXT4-CASEFOLD-004,EXT4-INODE-024,EXT4-INODE-025,EXT4-INODE-026,EXT4-INODE-027,EXT4-INODE-028,EXT4-INODE-031,EXT4-INODE-038	
 inode-flags	EXT4_FL_SHOULD_SWAP|mask|0x000C0000	EXT4-INODE-012,EXT4-SPECIAL-007	
@@ -392,11 +424,13 @@ inode-flags	EXT4_FT_REG_FILE|file-type|1	EXT4-DIR-003
 inode-flags	EXT4_FT_SOCK|file-type|6	EXT4-DIR-008	
 inode-flags	EXT4_FT_SYMLINK|file-type|7	EXT4-DIR-009	
 inode-flags	EXT4_FT_UNKNOWN|file-type|0	EXT4-DIR-001	
+inode-flags	EXT4_HUGE_FILE_FL|e2fsprogs:flag|0x00040000	EXT4-INODE-011,EXT4-INODE-012	
 inode-flags	EXT4_HUGE_FILE_FL|flag|0x00040000	EXT4-INODE-011,EXT4-INODE-012	
 inode-flags	EXT4_IMAGIC_FL|flag|0x00002000	EXT4-INODE-035	
 inode-flags	EXT4_IMMUTABLE_FL|flag|0x00000010	EXT4-INODE-025	
 inode-flags	EXT4_INDEX_FL|flag|0x00001000	EXT4-HTREE-001,EXT4-HTREE-002	
 inode-flags	EXT4_INLINE_DATA_FL|e2fsprogs:e2p-name|0x10000000	EXT4-INLINE-001,EXT4-INLINE-005,EXT4-INLINE-010	
+inode-flags	EXT4_INLINE_DATA_FL|e2fsprogs:flag|0x10000000	EXT4-INLINE-001,EXT4-INLINE-005,EXT4-INLINE-010	
 inode-flags	EXT4_INLINE_DATA_FL|flag|0x10000000	EXT4-INLINE-001,EXT4-INLINE-005,EXT4-INLINE-010	
 inode-flags	EXT4_JOURNAL_DATA_FL|flag|0x00004000	EXT4-INODE-029	
 inode-flags	EXT4_NOATIME_FL|flag|0x00000080	EXT4-INODE-028	
@@ -405,6 +439,7 @@ inode-flags	EXT4_NODUMP_FL|flag|0x00000040	EXT4-INODE-027
 inode-flags	EXT4_NOTAIL_FL|flag|0x00008000	EXT4-INODE-030	
 inode-flags	EXT4_OTHER_FLMASK|mask|0x000000C0	EXT4-INODE-038,EXT4-INODE-041,EXT4-INODE-042	
 inode-flags	EXT4_PROJINHERIT_FL|e2fsprogs:e2p-name|0x20000000	EXT4-INODE-017,EXT4-INODE-042	
+inode-flags	EXT4_PROJINHERIT_FL|e2fsprogs:flag|0x20000000	EXT4-INODE-017,EXT4-INODE-042	
 inode-flags	EXT4_PROJINHERIT_FL|flag|0x20000000	EXT4-INODE-017,EXT4-INODE-042	
 inode-flags	EXT4_REG_FLMASK|mask|0x9FFCFFFF	EXT4-CASEFOLD-004,EXT4-INODE-038,EXT4-INODE-041,EXT4-INODE-042	
 inode-flags	EXT4_RESERVED_FL|flag|0x80000000	not-relevant	defined, never set by any writer and never read: searched \|=[^;]*(EXT[24]_RESERVED_FL|FS_RESERVED_FL) linux:v7.3 fs/ext4/: no match; searched \|=[^;]*(EXT[24]_RESERVED_FL|EXT2_RESERVED_FL) e2fsprogs:v1.47.4 lib/ext2fs/,misc/,e2fsck/,debugfs/,resize/: no match
@@ -430,6 +465,7 @@ inode-flags	EXT4_SYNC_FL|flag|8	EXT4-INODE-024
 inode-flags	EXT4_TOPDIR_FL|flag|0x00020000	EXT4-ALLOC-023,EXT4-GEOM-010,EXT4-INODE-032	
 inode-flags	EXT4_UNRM_FL|flag|2	EXT4-INODE-022	
 inode-flags	EXT4_VERITY_FL|e2fsprogs:e2p-name|0x00100000	EXT4-VERITY-002	
+inode-flags	EXT4_VERITY_FL|e2fsprogs:flag|0x00100000	EXT4-VERITY-002,EXT4-VERITY-021	
 inode-flags	EXT4_VERITY_FL|flag|0x00100000	EXT4-VERITY-002,EXT4-VERITY-021	
 inode-flags	FS_APPEND_FL|uapi|0x00000020	EXT4-INODE-026	
 inode-flags	FS_BTREE_FL|uapi|0x00001000	EXT4-HTREE-001,EXT4-HTREE-002	
