@@ -85,6 +85,10 @@ Format-specific exceptions (from the pilot, each answered by the user):
   non-zero or unknown values there is a case (the reader accepts it); a "must be" with no read rule and no writer producing anything
   else is an invariant. qemu-img as a reader does not overrule the spec. Reserved groups: one record per structure's group, case or
   invariant by that test. A form that can only fail below VHDX (an offset past the end of the file) is an invariant.
+- A read rule in any revision from the cut-off on counts, unless a later revision says to reject: [MS-VHDX] v1.00 says Reserved
+  fields are set to 0, not validated and preserved, so every Reserved group is tolerated and is a case (the reader accepts
+  non-zero bytes), even where 8.0 says only "MUST be set to 0" (user, 2026-12-08: the BAT entry, metadata table header and entry,
+  File Parameters, parent locator and log reserved groups).
 
 ## 4. The build recipe
 
