@@ -91,6 +91,10 @@ Format-specific exceptions (from the pilot, each answered by the user):
   fields are set to 0, not validated and preserved, so every Reserved group is tolerated and is a case (the reader accepts
   non-zero bytes), even where 8.0 says only "MUST be set to 0" (user, 2026-12-08: the BAT entry, metadata table header and entry,
   File Parameters, parent locator and log reserved groups).
+- Evidence of what the reference reader does outranks the spec's general wording, as on ext4 ("follow the kernel"): FileOffsetMB
+  non-zero in a BAT entry with no stored block (VHDX-INV-BAT-062) stays an invariant, because qemu writes 0 and records that
+  Hyper-V fails to read such a disk (qemu:block/vhdx.c:1323). Marked for Phase 2 to observe on Windows; if Windows accepts it, it
+  becomes a case (user, 2026-12-08: "Let's do what we usually do").
 
 ## 4. The build recipe
 
