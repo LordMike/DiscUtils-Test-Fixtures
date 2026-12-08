@@ -743,3 +743,8 @@ EXT4-INV-CSUM-013	EXT4-INV-HTREE-009	keep-apart: dx_tail reservation on metadata
 EXT4-INV-ALLOC-021	EXT4-INV-LAYOUT-022	keep-apart: INODE_UNINIT on group 0 vs descriptor checksum (orchestrator)
 EXT4-INV-LAYOUT-010	EXT4-RESIZE-003	keep-apart: upper bound of s_reserved_gdt_blocks (invariant) vs no resize_inode with the count 0 (case) (orchestrator)
 EXT4-INV-JOURNAL-028	EXT4-SB-902	keep-apart: the writer-stored s_journal_dev (case) vs a stale value with no mount option (invariant) (orchestrator)
+EXT4-HURD-7060	EXT4-INODE-017	keep-apart: Hurd volume where i_extra_isize hides i_projid vs a plain nonzero project id (orchestrator)
+EXT4-ORPHAN-941	EXT4-SB-7100	keep-apart: primary orphan chain without a journal vs a backup superblock copy of s_last_orphan (orchestrator)
+EXT4-HURD-7060	EXT4-QUOTA-005	keep-apart: Hurd project-id storage vs the three quota inodes (orchestrator)
+EXT4-INLINE-016	EXT4-INV-INLINE-7003	keep-apart: casefold flag on an inline directory (case) vs INDEX_FL on one (invariant) (orchestrator)
+EXT4-ACL-011	EXT4-INV-XATTR-7002	keep-apart: ACL value in an EA inode (case) vs inline flag on an EA inode (invariant) (orchestrator)
