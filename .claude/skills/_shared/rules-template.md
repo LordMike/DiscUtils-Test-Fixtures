@@ -51,7 +51,7 @@ Format-specific exceptions (from the pilot, each answered by the user):
 
 - Writers are the rows of `writers.tsv`, spelled as there, with their roles (conventions section 3, "Writers"). A component a page
   merely mentions (a library, a parser) is not a writer.
-- A debugging tool's commands that build structures are writers; its commands that set named fields or bytes are field edits. A
+- A debugging tool is never a writer, whichever command is used; it is a build method, like a field edit (conventions section 3). A
   binary editor (a byte write at an offset) is never a writer, only a build method.
 - Placement follows conventions section 3, "Where a form goes". Never retire a form for lack of a writer; retire only when no reader
   could meet it, and name what absorbed it in `moved_to`.

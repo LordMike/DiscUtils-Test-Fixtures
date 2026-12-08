@@ -98,6 +98,7 @@ Status values: `open` (not applied), `decided` (user decision recorded, not yet 
 | SI-089 | corpus-pipeline, driver.py, brief-template | Orchestrators hand-edit driver state, settle disputes in extra rounds, and cannot write report.md as subagents | open |
 | SI-090 | corpus-pipeline (Phase 2 idea) | No objective measure of Phase 1 completeness | deferred (idea, noted in corpus-pipeline) |
 | SI-091 | corpus-discover (anchors, on-disk lists) | Anchor lists give field layouts but not how to find each structure | deferred (idea) |
+| SI-092 | conventions (retired_reason), lint-catalog.py, set-open.py, spec-anchors | Tools cannot record an invariant moved to a case or clear an open entry | open |
 
 ---
 
@@ -1901,3 +1902,15 @@ section), one row per structure, not per case. Hex-editor templates themselves a
 
 **Decision (user, 8 December 2026):** "It's out of scope. It's just a thing we could consider for phase 1 - identifying enough info
 (where to find it) to do such a task." Recorded as an idea; not applied.
+## SI-092: Tools cannot record an invariant moved to a case or clear an open entry
+
+**Skill:** conventions (`retired_reason`), lint-catalog.py, set-open.py, VHDX spec-layout anchors
+**Source:** VHDX reserved-groups change, 8 December 2026
+
+**Observed.** Rules v2 moves invariants to cases, but `retired_reason` allows only wrong, duplicate, out-of-scope and
+moved-to-invariant, so both rounds used `duplicate` with a note. `set-open.py` can add an open entry but not clear one, so each run
+wrote its own script. VHDX `spec-layout.tsv` gives the metadata table entry's Reserved2 at 24:4 (it counts the bit-field word
+alone); the true offset is 28, as `structure-extra.tsv` has it.
+
+**Proposal.** Add `moved-to-case` to the vocabulary and lint; add `set-open.py --clear <record> <question>`; fix the VHDX anchor
+script for bit-field words and rerun it.
