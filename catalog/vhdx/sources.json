@@ -1,8 +1,87 @@
 {
  "fs": "vhdx",
  "note": "VHDX has a closed official driver (Windows' virtual disk stack). Phase 1 sources are published documents only (conventions section 1, 'Never the machine the session runs on'). Git sources here are documentation repositories pinned at a commit: their history is the documents' history, not the driver's. The learn-pages entry was replaced by git sources pinned at a commit (sdk-api, win32, windowsserverdocs) and a learn-snapshots document source; every URL of learn-urls.txt is under 'pages' of exactly one of them. MicrosoftDocs/windows-powershell-docs and the commercialization repositories named in the page metadata are not public (git ls-remote: Repository not found), so those pages are snapshots.",
+ "considered_not_sources": [
+  {
+   "name": "ms-rsvd",
+   "reason": "[MS-RSVD] 17.0 (2024-09-16) defines the Remote Shared Virtual Disk protocol and VHD Set (.vhds) files; it neither names VHDX nor cites [MS-VHDX] (searches in .corpus-work/vhdx/sources/src-spec). .vhds is a separate format, not a VHDX form."
+  }
+ ],
+ "picture_transcripts": {
+  "6d1802f3e503d4556d97153aac8ec56f563398c499b9101e16cf29181861b083": {
+   "image": "MS-VHDX_picte457e549-cfbb-4ab4-949b-2bd4e99267a6.png",
+   "text": "Chunk Ratio = (2^23 * LogicalSectorSize) / BlockSize",
+   "read_by": "image read visually by the fetch worker; the 8.0 DOCX holds this equation only as a picture"
+  },
+  "5649c8c0b7dfa098edeef127cba1f1a976c4ef95568e4ac09f74bbf9a2ac9d33": {
+   "image": "MS-VHDX_pict8ca58dc7-27ef-47d1-a870-94bd26d99b6e.png",
+   "text": "Payload Blocks Count = Ceil(VirtualDiskSize / BlockSize)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "b6dc4db1a17fa803e67e30708eab3f5e7ab084741fd1017427c95f51e83bbe41": {
+   "image": "MS-VHDX_pict93ac8610-82a6-4fc3-9519-107f79dfab0d.png",
+   "text": "Sector Bitmap Blocks Count = Ceil(Payload Blocks Count / Chunk Ratio)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "9298c75dc7e26d97a4200b281a5670185bca6380ee56eca37737aace9e874078": {
+   "image": "MS-VHDX_pictdba7ddc3-15c9-493b-aca6-b4f68d9e9014.png",
+   "text": "Total BAT Entries = Payload Blocks Count + Fl((Payload Blocks Count - 1) / Chunk Ratio)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "d4f0ef52576445d5fa5f07de00c8e135e533f67a8b0302f7d45327b1c514bc29": {
+   "image": "MS-VHDX_pict15901573-8899-45b3-bb1b-b0691c7f19f8.png",
+   "text": "Total BAT Entries = Sector Bitmap Blocks Count * (Chunk Ratio + 1)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "9585eb5f6fa3cd9d726c1c404cec179c7422667396e5739634b974c6118a5a10": {
+   "image": "equation picture in MS-VHDX revisions 1.0 to 4.0",
+   "text": "Chunk Ratio = (2^23 * LogicalSectorSize) / BlockSize",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "28bbd4f94984872d8ad4c90639ccf843e2becabd6c621e32be84c50a99e33ea0": {
+   "image": "equation picture in MS-VHDX revisions 1.0 to 4.0",
+   "text": "Data Blocks Count = Ceil(VirtualDiskSize / BlockSize)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "3592cfdd4f63b639867dd68e89026b2873aba967dc27d80a6945d4e0212a312a": {
+   "image": "equation picture in MS-VHDX revisions 1.0 to 4.0",
+   "text": "Sector Bitmap Blocks Count = Ceil(Data Blocks Count / Chunk Ratio)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "56b7a7db71ebaf86480df15016ee096c9ed3324509f881d6768692c888ece37f": {
+   "image": "equation picture in MS-VHDX revisions 1.0 to 4.0",
+   "text": "Total BAT Entries = Data Blocks Count + Fl((Data Blocks Count - 1) / Chunk Ratio)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "f336a7d4fdff1537d8206099fb1ec972944d909f1126121bf76c86eb09adf669": {
+   "image": "equation picture in MS-VHDX revisions 1.0 to 4.0",
+   "text": "Total BAT Entries = Sector Bitmap Blocks Count * (Chunk Ratio + 1)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "d95245af05bf7ec58fda768d035e8ce073c7bdf0cc6f79ee52559a38ec63f539": {
+   "image": "equation picture in MS-VHDX revisions 5.0 to 6.0",
+   "text": "Data Blocks Count = Ceil(VirtualDiskSize / BlockSize)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "0df66fb7a38e0f6b6dd14e8baa80c9d7f62b1091e92aeb39c4e6bfb875e772cd": {
+   "image": "equation picture in MS-VHDX revisions 5.0 to 6.0",
+   "text": "Sector Bitmap Blocks Count = Ceil(Data Blocks Count / Chunk Ratio)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "824b34980f831f97f4867139159059c7eaadc6618b5d75df6d6732ee5c5df11d": {
+   "image": "equation picture in MS-VHDX revisions 5.0 to 6.0",
+   "text": "Total BAT Entries = Data Blocks Count + Fl((Data Blocks Count - 1) / Chunk Ratio)",
+   "read_by": "image read visually by the fetch worker"
+  },
+  "0796eacae94619138aedafa85b90a01db494229987e99f90921041de48d8c33d": {
+   "image": "equation picture in MS-VHDX revisions 5.0 to 6.0",
+   "text": "Total BAT Entries = Sector Bitmap Blocks Count * (Chunk Ratio + 1)",
+   "read_by": "image read visually by the fetch worker"
+  }
+ },
  "authority": {
-  "source": "ms-vhdx",
+  "name": "ms-vhdx",
+  "class": "specification",
   "title": "[MS-VHDX]: Virtual Hard Disk v2 (VHDX) File Format, Microsoft Open Specifications, with its published revisions and errata",
   "reason": "VHDX's official driver (Windows' virtual disk stack) is closed, so no code can decide the format. [MS-VHDX] is Microsoft's own normative specification of the on-disk format (its section 5 lists the Windows releases it applies to). The virtdisk API documentation and header, the cmdlet, diskpart, WMI and DISM references, and the Hyper-V pages support it: they say which official programs write VHDX and with which options; they do not define the format."
  },
@@ -371,7 +450,8 @@
     "ms-vhdx.txt",
     "ms-winerrata-vhdx.txt"
    ],
-   "writers": []
+   "writers": [],
+   "version": "8.0"
   },
   {
    "name": "windows-sdk-virtdisk",
@@ -481,7 +561,11 @@
     "sdk-api-src/content/virtdisk/ns-virtdisk-virtual_storage_type.md"
    ],
    "writers": [
-    "Virtual Disk API (virtdisk.dll)"
+    {
+     "writer": "Windows virtual disk stack",
+     "role": "reference-writer",
+     "via": "Virtual Disk API (virtdisk.dll)"
+    }
    ],
    "pages": [
     {
@@ -1415,7 +1499,8 @@
    ],
    "writers": [],
    "authority": {
-    "source": "ms-dtyp",
+    "name": "ms-dtyp",
+    "class": "specification",
     "title": "[MS-DTYP]: Windows Data Types, Microsoft Open Specifications (published revision 42.0, 2024-11-19)",
     "reason": "[MS-VHDX] names GUIDs but does not lay out their stored bytes. [MS-DTYP] section 2.3.4 is Microsoft's normative definition of the GUID type and its packet (binary) representation, so it decides how a GUID is stored in the bytes of a VHDX structure. It defines a data type; it does not define the VHDX format."
    }
@@ -1435,113 +1520,45 @@
    ],
    "writers": [],
    "authority": {
-    "source": "rfc3720",
+    "name": "rfc3720",
+    "class": "specification",
     "title": "RFC 3720 (iSCSI), section 12.1 CRC32C (Castagnoli), published revision RFC 3720",
     "reason": "A definition source for the CRC-32C term only. [MS-VHDX] names its checksum CRC-32C and writes the polynomial as a hexadecimal code in two notations; RFC 3720 section 12.1 is a published definition of what the CRC-32C polynomial is. [MS-VHDX] remains the authority for the VHDX format; this source decides nothing about VHDX structures, only the meaning of the CRC-32C term."
    }
-  }
- ],
- "writers": {
-  "name": "windows",
-  "kind": "observed",
-  "builds": [],
-  "writers": [
-   "vhdmp.sys (VHD parser)",
-   "Virtual Disk API (virtdisk.dll)",
-   "New-VHD",
-   "Resize-VHD",
-   "Convert-VHD",
-   "Optimize-VHD",
-   "Merge-VHD",
-   "Set-VHD",
-   "Checkpoint-VM / Remove-VMCheckpoint / Remove-VMSnapshot (Hyper-V checkpoints)",
-   "Msvm_ImageManagementService",
-   "diskpart: create vdisk",
-   "diskpart: expand vdisk",
-   "diskpart: compact vdisk",
-   "diskpart: merge vdisk",
-   "Disk Management (diskmgmt.msc) Create VHD / Attach VHD",
-   "Windows native boot VHDX deployment (DiskPart, Diskmgmt.msc, DISM, bcdboot)",
-   "Hyper-V Manager New Virtual Hard Disk wizard / Edit Disk wizard"
-  ],
-  "source": "per writer: .corpus-work/vhdx/sources/writers-cite/out.jsonl (merged into catalog with Phase 1 commit)"
- },
- "considered_not_sources": [
+  },
   {
-   "name": "ms-rsvd",
-   "reason": "[MS-RSVD] 17.0 (2024-09-16) defines the Remote Shared Virtual Disk protocol and VHD Set (.vhds) files; it neither names VHDX nor cites [MS-VHDX] (searches in .corpus-work/vhdx/sources/src-spec). .vhds is a separate format, not a VHDX form."
+   "name": "windows",
+   "kind": "observed",
+   "builds": [],
+   "writers": [
+    {
+     "writer": "Windows virtual disk stack",
+     "role": "reference-writer"
+    },
+    {
+     "writer": "Windows virtual disk stack",
+     "role": "reference-reader"
+    }
+   ],
+   "programs": [
+    "vhdmp.sys (VHD parser)",
+    "Virtual Disk API (virtdisk.dll)",
+    "New-VHD",
+    "Resize-VHD",
+    "Convert-VHD",
+    "Optimize-VHD",
+    "Merge-VHD",
+    "Set-VHD",
+    "Checkpoint-VM / Remove-VMCheckpoint / Remove-VMSnapshot (Hyper-V checkpoints)",
+    "Msvm_ImageManagementService",
+    "diskpart: create vdisk",
+    "diskpart: expand vdisk",
+    "diskpart: compact vdisk",
+    "diskpart: merge vdisk",
+    "Disk Management (diskmgmt.msc) Create VHD / Attach VHD",
+    "Windows native boot VHDX deployment (DiskPart, Diskmgmt.msc, DISM, bcdboot)",
+    "Hyper-V Manager New Virtual Hard Disk wizard / Edit Disk wizard"
+   ]
   }
- ],
- "picture_transcripts": {
-  "6d1802f3e503d4556d97153aac8ec56f563398c499b9101e16cf29181861b083": {
-   "image": "MS-VHDX_picte457e549-cfbb-4ab4-949b-2bd4e99267a6.png",
-   "text": "Chunk Ratio = (2^23 * LogicalSectorSize) / BlockSize",
-   "read_by": "image read visually by the fetch worker; the 8.0 DOCX holds this equation only as a picture"
-  },
-  "5649c8c0b7dfa098edeef127cba1f1a976c4ef95568e4ac09f74bbf9a2ac9d33": {
-   "image": "MS-VHDX_pict8ca58dc7-27ef-47d1-a870-94bd26d99b6e.png",
-   "text": "Payload Blocks Count = Ceil(VirtualDiskSize / BlockSize)",
-   "read_by": "image read visually by the fetch worker"
-  },
-  "b6dc4db1a17fa803e67e30708eab3f5e7ab084741fd1017427c95f51e83bbe41": {
-   "image": "MS-VHDX_pict93ac8610-82a6-4fc3-9519-107f79dfab0d.png",
-   "text": "Sector Bitmap Blocks Count = Ceil(Payload Blocks Count / Chunk Ratio)",
-   "read_by": "image read visually by the fetch worker"
-  },
-  "9298c75dc7e26d97a4200b281a5670185bca6380ee56eca37737aace9e874078": {
-   "image": "MS-VHDX_pictdba7ddc3-15c9-493b-aca6-b4f68d9e9014.png",
-   "text": "Total BAT Entries = Payload Blocks Count + Fl((Payload Blocks Count - 1) / Chunk Ratio)",
-   "read_by": "image read visually by the fetch worker"
-  },
-  "d4f0ef52576445d5fa5f07de00c8e135e533f67a8b0302f7d45327b1c514bc29": {
-   "image": "MS-VHDX_pict15901573-8899-45b3-bb1b-b0691c7f19f8.png",
-   "text": "Total BAT Entries = Sector Bitmap Blocks Count * (Chunk Ratio + 1)",
-   "read_by": "image read visually by the fetch worker"
-  },
-  "9585eb5f6fa3cd9d726c1c404cec179c7422667396e5739634b974c6118a5a10": {
-   "image": "equation picture in MS-VHDX revisions 1.0 to 4.0",
-   "text": "Chunk Ratio = (2^23 * LogicalSectorSize) / BlockSize",
-   "read_by": "image read visually by the fetch worker"
-  },
-  "28bbd4f94984872d8ad4c90639ccf843e2becabd6c621e32be84c50a99e33ea0": {
-   "image": "equation picture in MS-VHDX revisions 1.0 to 4.0",
-   "text": "Data Blocks Count = Ceil(VirtualDiskSize / BlockSize)",
-   "read_by": "image read visually by the fetch worker"
-  },
-  "3592cfdd4f63b639867dd68e89026b2873aba967dc27d80a6945d4e0212a312a": {
-   "image": "equation picture in MS-VHDX revisions 1.0 to 4.0",
-   "text": "Sector Bitmap Blocks Count = Ceil(Data Blocks Count / Chunk Ratio)",
-   "read_by": "image read visually by the fetch worker"
-  },
-  "56b7a7db71ebaf86480df15016ee096c9ed3324509f881d6768692c888ece37f": {
-   "image": "equation picture in MS-VHDX revisions 1.0 to 4.0",
-   "text": "Total BAT Entries = Data Blocks Count + Fl((Data Blocks Count - 1) / Chunk Ratio)",
-   "read_by": "image read visually by the fetch worker"
-  },
-  "f336a7d4fdff1537d8206099fb1ec972944d909f1126121bf76c86eb09adf669": {
-   "image": "equation picture in MS-VHDX revisions 1.0 to 4.0",
-   "text": "Total BAT Entries = Sector Bitmap Blocks Count * (Chunk Ratio + 1)",
-   "read_by": "image read visually by the fetch worker"
-  },
-  "d95245af05bf7ec58fda768d035e8ce073c7bdf0cc6f79ee52559a38ec63f539": {
-   "image": "equation picture in MS-VHDX revisions 5.0 to 6.0",
-   "text": "Data Blocks Count = Ceil(VirtualDiskSize / BlockSize)",
-   "read_by": "image read visually by the fetch worker"
-  },
-  "0df66fb7a38e0f6b6dd14e8baa80c9d7f62b1091e92aeb39c4e6bfb875e772cd": {
-   "image": "equation picture in MS-VHDX revisions 5.0 to 6.0",
-   "text": "Sector Bitmap Blocks Count = Ceil(Data Blocks Count / Chunk Ratio)",
-   "read_by": "image read visually by the fetch worker"
-  },
-  "824b34980f831f97f4867139159059c7eaadc6618b5d75df6d6732ee5c5df11d": {
-   "image": "equation picture in MS-VHDX revisions 5.0 to 6.0",
-   "text": "Total BAT Entries = Data Blocks Count + Fl((Data Blocks Count - 1) / Chunk Ratio)",
-   "read_by": "image read visually by the fetch worker"
-  },
-  "0796eacae94619138aedafa85b90a01db494229987e99f90921041de48d8c33d": {
-   "image": "equation picture in MS-VHDX revisions 5.0 to 6.0",
-   "text": "Total BAT Entries = Sector Bitmap Blocks Count * (Chunk Ratio + 1)",
-   "read_by": "image read visually by the fetch worker"
-  }
- }
+ ]
 }
