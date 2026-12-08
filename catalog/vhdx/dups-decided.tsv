@@ -4716,3 +4716,5 @@ VHDX-LOG-031	VHDX-PLOC-041	keep-apart: reserved-group tolerance case vs a differ
 VHDX-LOG-123	VHDX-REGION-006	keep-apart: reserved-group tolerance case vs a different form; shared pointers are spec lines or sections only (r4 reserved decision)
 VHDX-HEADER-011	VHDX-LOG-123	keep-apart: reserved-group tolerance case vs a different form; shared pointers are spec lines or sections only (r4 reserved decision)
 VHDX-LOG-123	VHDX-LOG-124	keep-apart: different reserved groups of different structures; shared pointers are common spec lines only (v1.00 Reserved definition, era line, entry checksum line) (r4 reserved decision)
+VHDX-BLOCK-020	VHDX-PARAM-020	keep-apart: one qemu-img fixed file shows both, but they are classes of different objects (BAT entry state vs File Parameters flag against the BAT); shared pointers are qemu create lines (round F)
+VHDX-BLOCK-010	VHDX-PARAM-020	keep-apart: dynamic ZERO entry state vs the LeaveBlockAllocated flag on an unallocated BAT; shared pointers are qemu create lines (round F)

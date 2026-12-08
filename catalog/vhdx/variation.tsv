@@ -11,6 +11,7 @@ BAT	length-count	VirtualDiskSize at the 64 TB maximum with 1 MB blocks and 512-b
 BAT	length-count	VirtualDiskSize not a multiple of BlockSize: the last payload block covers less than BlockSize of disk and is still a full block in the file	case	ms-vhdx 2.5 Ceil	VHDX-BAT-009
 BAT	length-count	differencing, exactly one payload block: one real payload entry, padding payload entries, then the sector bitmap entry (count 1 boundary)	case	ms-vhdx 2.5 Total BAT Entries = Sector Bitmap Blocks Count * (Chunk Ratio + 1)	VHDX-BAT-060
 BAT	length-count	differencing, payload count above the chunk ratio and not a multiple: padding payload entries after the last real block, then the sector bitmap entry	case	ms-vhdx 2.5; qemu:block/vhdx.c:898 vhdx_calc_bat_entries	VHDX-BAT-007
+BAT	length-count	differencing padding payload entries holding a nonzero value	invariant	none: treated as corruption; ms-vhdx 2.5 states only the entry count	VHDX-INV-BAT-063
 BAT	length-count	differencing, payload count an exact multiple of the chunk ratio: no padding entries, the last entry is a sector bitmap entry	case	ms-vhdx 2.5	VHDX-BAT-008
 BAT	length-count	differencing, payload count below the chunk ratio: one full chunk of payload entries plus the sector bitmap entry	case	ms-vhdx 2.5 Total BAT Entries = Sector Bitmap Blocks Count * (Chunk Ratio + 1)	VHDX-BAT-006
 BAT	length-count	fixed or dynamic, payload count an exact multiple of the chunk ratio: last entry is a payload entry, no trailing sector bitmap entry	case	ms-vhdx 2.5 Fl((Payload Blocks Count - 1) / Chunk Ratio)	VHDX-BAT-004
@@ -67,7 +68,7 @@ BAT	version-feature	chunk ratio 32768 (BlockSize 1 MB, 4096-byte sectors): highe
 BAT	version-feature	differencing file (HasParent set): BAT sized from the sector bitmap block count	case	ms-vhdx 2.5	VHDX-BAT-007,VHDX-PARAM-003
 BAT	version-feature	differencing: SB_BLOCK_NOT_PRESENT entry in a chunk with a PARTIALLY_PRESENT payload entry	invariant	ms-vhdx 2.5.1.2	VHDX-INV-BAT-009
 BAT	version-feature	differencing: SB_BLOCK_PRESENT entry in a chunk with no PARTIALLY_PRESENT payload entry	case	ms-vhdx 2.5.1.2 states only the must-be-present direction	VHDX-SBM-009
-BAT	version-feature	fixed disk with payload entries NOT_PRESENT, UNDEFINED, ZERO or UNMAPPED instead of FULLY_PRESENT (accepted; a writer cannot transition to them)	case	ms-vhdx Appendix A <6>, <7>, <8>, <9>	VHDX-BLOCK-018,VHDX-BLOCK-019,VHDX-BLOCK-020,VHDX-BLOCK-021
+BAT	version-feature	fixed disk with payload entries NOT_PRESENT, UNDEFINED, ZERO or UNMAPPED instead of FULLY_PRESENT (accepted; qemu-img writes ZERO entries in a fixed file by default)	case	ms-vhdx Appendix A <6>, <7>, <8>, <9>	VHDX-BLOCK-018,VHDX-BLOCK-019,VHDX-BLOCK-020,VHDX-BLOCK-021
 BAT	version-feature	typical: 512-byte logical sectors, 32 MB or 8 MB blocks (chunk ratio 128 or 512), HasParent clear	case	ms-vhdx 2.4 chunk ratio; Windows virtual disk stack New-VHD default; qemu:block/vhdx.c:1996 default block size	VHDX-BAT-011
 BAT	redundancy	two entries (payload and payload, or payload and sector bitmap) with the same nonzero FileOffsetMB: one block named twice; or a stale nonzero FileOffsetMB in an entry whose offset is reserved, equal to an allocated block's (same rule, the reading is in the notes)	invariant	ms-vhdx 2.5.1 FileOffsetMB must be unique across all BAT entries	VHDX-INV-BAT-002
 BAT	redundancy	two entries whose blocks overlap without sharing the start offset, or a block overlapping a region or the log	invariant	ms-vhdx 2.5.1 must not overlap any other structure	VHDX-INV-BAT-004
@@ -332,6 +333,7 @@ parent locator and chain	length-count	KeyValueCount 0: header only, no entries, 
 parent locator and chain	length-count	KeyValueCount larger than the entry table that fits the item (far side of the metadata item maximum of 1 MB)	out-of-limit	ms-vhdx 2.6.2.6.1, 2.6.1.2 Length at most 1 MB	VHDX-INV-DIFF-015,VHDX-INV-META-008
 parent locator and chain	length-count	all five defined keys: parent_linkage2 beside parent_linkage and the three paths	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-034
 parent locator and chain	length-count	extra key not defined by the spec (more entries than defined keys)	case	ms-vhdx 2.6.2.6	VHDX-PLOC-018
+parent locator and chain	length-count	empty value: ValueOffset and ValueLength 0 (v1.00 "may be zero")	case	ms-vhdx:vhdx-format-spec-v1.00.txt:542@v1.00 (read rule, rules section 3)	VHDX-PLOC-042
 parent locator and chain	length-count	locator item at the 1 MB maximum (metadata item Length exactly 1048576, strings then zero padding)	case	ms-vhdx 2.6.1.2 Length at most 1 MB	VHDX-PLOC-040
 parent locator and chain	length-count	minimum valid: parent_linkage and one path key (two entries)	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-002
 parent locator and chain	length-count	path value at 260 UTF-16 code units (MAX_PATH boundary)	case	none: hypothesis, 260 is the Win32 MAX_PATH limit that the \\?\ prefix lifts	VHDX-PLOC-027
@@ -411,7 +413,7 @@ parent locator and chain	redundancy	parent_linkage equals, parent_linkage2 holds
 parent locator and chain	redundancy	relative_path and absolute_win32_path name two files with the matching identity	case	ms-vhdx 2.6.2.6.3	VHDX-PLOC-032
 parent locator and chain	redundancy	typical: parent_linkage equals the parent DataWriteGuid; or parent FileWriteGuid changed by a read-write open, DataWriteGuid unchanged: the link stays valid (the form on disk is the typical child; the open is a recipe lead)	case	ms-vhdx 2.6.2.6.3	VHDX-DIFF-001
 parent locator and chain	damage-interrupted	KeyOffset or ValueOffset outside the item (or a string extent past its end)	invariant	ms-vhdx 2.6.2.6.2	VHDX-INV-DIFF-003
-parent locator and chain	damage-interrupted	KeyOffset, ValueOffset, KeyLength or ValueLength zero	invariant	ms-vhdx 2.6.2.6.2	VHDX-INV-DIFF-002
+parent locator and chain	damage-interrupted	KeyOffset or KeyLength zero	invariant	ms-vhdx 2.6.2.6.2; v1.00 line 541 key values greater than zero	VHDX-INV-DIFF-002
 parent locator and chain	damage-interrupted	Reserved of the locator header not 0	case	ms-vhdx 2.6.2.6.1; v1.00 line 127 Reserved not validated (rules v2 section 3)	VHDX-PLOC-041
 parent locator and chain	damage-interrupted	absolute_win32_path without the \\?\ prefix	invariant	ms-vhdx 2.6.2.6.3	VHDX-INV-DIFF-012
 parent locator and chain	damage-interrupted	duplicate keys	invariant	ms-vhdx 2.6.2.6.2	VHDX-INV-DIFF-005
