@@ -225,3 +225,17 @@ considered" is not a reason).
 | directory | damage-interrupted | directory block checksum mismatch | invariant | fs/ext4/namei.c ext4_dirblock_csum_verify | EXT4-INV-CSUM-004 |
 | directory | damage-interrupted | unknown hash version in dx_root | invariant | fs/ext4/namei.c dx_probe | EXT4-INV-DIR-013 |
 | directory | damage-interrupted | inline and block entries in one directory | invariant | none: treated as corruption | EXT4-INV-DIR-014 |
+
+## Addendum 1 (2026-12-08): rulings since the freeze
+
+These apply from now on; they clarify sections 2 and 7 and do not change the granularity rule.
+- **Undocumented variants.** A form no source documents (no writer produces it, the specification neither permits nor forbids it)
+  is treated as corruption and recorded as an invariant with basis `none: treated as corruption` (SI-085). Section 7's "rules come
+  from MUST and SHALL sentences" names the usual source; a missing MUST sentence is not a reason to drop such a record. Reader
+  evidence (e.g. a qemu check) goes in `pointers` and notes.
+- **Truncation.** A file cut short is an invariant; its `break` is a file-length edit that states the new length exactly.
+- **Kind and ID.** A record whose kind changes between case and invariant is renumbered into the other ID series while it is still a
+  stub; after it enters the catalog it is retired with `moved_to`.
+- **Self-contradicting specification text** (e.g. ms-vhdx 2.6.2.6.3 on `parent_linkage2` against its footnote 12): keep the record,
+  `confidence: hypothesis`, and note both readings.
+- **Bases.** Every base form needs an exact build route (section 4); a writer capture may be a second build entry, not the only one.

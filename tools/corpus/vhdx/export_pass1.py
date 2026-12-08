@@ -14,7 +14,7 @@ import json
 import sys
 from pathlib import Path
 
-AREA_CODE = {"log": "LOG", "metadata": "META", "bat": "BAT"}
+AREA_CODE = {"log": "LOG", "metadata": "META", "bat": "BAT", "header": "LAYOUT", "region": "LAYOUT", "sbm": "BAT", "chain": "DIFF"}
 
 
 def main():
