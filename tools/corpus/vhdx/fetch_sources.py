@@ -30,7 +30,9 @@ What it does, by source kind:
   document, nuget-member   downloads a NuGet package and extracts one member as-is (virtdisk.h)
   document, html-pages     (learn-snapshots) every page in "pages" fetched and converted; file header carries ms.date / updated_at
   git                      sparse, blob-less clone of the repository at the pinned commit (paths = exactly the files used);
-                           a missing commit is resolved from the branch head and written back
+                           a missing commit is resolved from the branch head and written back. A release-tag source (tag differs
+                           from commit, no branch) is cloned at the tag with full history into <src>/<name>/<tag>; its missing
+                           commit is resolved from the tag and written back, and a recorded commit must equal what the tag resolves to
 Then it writes back into sources.json the sha256 of each downloaded file, the resolved commit of each git source and the self-check
 counts. Exits 1 if anything is missing, differs from a recorded sha256 / commit, or fails a self-check; it never substitutes a default.
 
@@ -506,6 +508,16 @@ def patterns(paths):
 
 def fetch_git(src, entry):
     name = cache_name(entry)
+    if placeholder(entry.get("commit")) and entry.get("branch") is None and not placeholder(entry.get("tag")):
+        out = run_git(["ls-remote", entry["repo"], "refs/tags/" + entry["tag"] + "^{}", "refs/tags/" + entry["tag"]])
+        lines = out.splitlines()
+        peeled = [l for l in lines if l.endswith("^{}")]   # an annotated tag: the commit is the peeled line
+        sha = (peeled or lines or [""])[0].split()[0] if (peeled or lines) else ""
+        if not re.fullmatch(r"[0-9a-f]{40}", sha):
+            fail("%s: cannot resolve tag %s of %s" % (entry["name"], entry["tag"], entry["repo"]))
+            return
+        entry["commit"] = sha
+        note("resolved %s tag %s -> %s" % (entry["repo"], entry["tag"], sha))
     if placeholder(entry.get("commit")):
         out = run_git(["ls-remote", entry["repo"], "refs/heads/" + entry["branch"]])
         sha = out.split()[0] if out else ""
@@ -515,21 +527,25 @@ def fetch_git(src, entry):
         entry["commit"] = sha
         entry["tag"] = sha
         note("resolved %s %s -> %s" % (entry["repo"], entry["branch"], sha))
-    if entry.get("tag") != entry["commit"]:
-        fail("%s: tag and commit differ (%s, %s)" % (entry["name"], entry.get("tag"), entry["commit"]))
+    release = entry.get("tag") != entry["commit"]   # a release-tag source: <src>/<name>/<tag>, cloned with full history (blob-less)
+    if release and (placeholder(entry.get("tag")) or entry.get("branch")):
+        fail("%s: a release tag source names the tag and no branch (tag %s)" % (entry["name"], entry.get("tag")))
         return
-    dest = src / name / entry["commit"]
+    dest = src / name / (entry["tag"] if release else entry["commit"])
     if not (dest / ".git").exists():
         dest.parent.mkdir(parents=True, exist_ok=True)
         if dest.exists():
             fail("%s: %s exists and is not a git checkout; not touching it" % (entry["name"], dest))
             return
-        run_git(["-c", "core.autocrlf=false", "clone", "-q", "--filter=blob:none", "--no-checkout", "--sparse", "--branch", entry["branch"],
-                 "--single-branch", entry["repo"], str(dest)])
+        run_git(["-c", "core.autocrlf=false", "clone", "-q", "--filter=blob:none", "--no-checkout", "--sparse", "--branch",
+                 entry["tag"] if release else entry["branch"], "--single-branch", entry["repo"], str(dest)])
         run_git(["config", "core.autocrlf", "false"], cwd=str(dest))
     if run_git(["cat-file", "-t", entry["commit"]], cwd=str(dest), check=False) != "commit":
         run_git(["fetch", "-q", "--filter=blob:none", "origin", entry["commit"]], cwd=str(dest))
     run_git(["sparse-checkout", "set", "--no-cone", "--"] + patterns(entry["paths"]), cwd=str(dest))
+    if release and placeholder(entry.get("commit")) is False and run_git(["rev-parse", "--verify", "-q", entry["tag"] + "^{commit}"], cwd=str(dest), check=False) != entry["commit"]:
+        fail("%s: tag %s does not resolve to the recorded commit %s" % (entry["name"], entry["tag"], entry["commit"]))
+        return
     run_git(["checkout", "-q", "--detach", entry["commit"]], cwd=str(dest))
     head = run_git(["rev-parse", "HEAD"], cwd=str(dest))
     if head != entry["commit"]:
@@ -558,7 +574,7 @@ def files_tsv(src, sources, dest):
         if s.get("kind") == "document-set":
             continue
         for v, _ in revision_views(s):
-            base = src / cache_name(v) / (v["commit"] if v["kind"] == "git" else str(v["version"]))
+            base = src / cache_name(v) / ((v["tag"] if v["tag"] != v["commit"] else v["commit"]) if v["kind"] == "git" else str(v["version"]))
             for p in v["paths"]:
                 target = base / p
                 files = [target] if target.is_file() else sorted(x for x in target.rglob("*") if x.is_file() and ".git" not in x.relative_to(base).parts) if target.exists() else []

@@ -1559,6 +1559,35 @@
     "Windows native boot VHDX deployment (DiskPart, Diskmgmt.msc, DISM, bcdboot)",
     "Hyper-V Manager New Virtual Hard Disk wizard / Edit Disk wizard"
    ]
+  },
+  {
+   "name": "qemu",
+   "kind": "git",
+   "repo": "https://gitlab.com/qemu-project/qemu.git",
+   "tag": "v11.1.4",
+   "commit": "d82d183997549b1c62836a19621dad1cb48fbaf5",
+   "paths": [
+    "block/vhdx.c",
+    "block/vhdx.h",
+    "block/vhdx-log.c",
+    "block/vhdx-endian.c",
+    "qapi/block-core.json",
+    "docs/system/qemu-block-drivers.rst.inc",
+    "docs/tools/qemu-img.rst"
+   ],
+   "writers": [
+    {
+     "writer": "qemu-img",
+     "role": "common-writer",
+     "via": "qemu-img create/convert -f vhdx; qemu-system block layer (also an open reader: a pointer, never the authority)",
+     "paths": [
+      "block/vhdx.c",
+      "block/vhdx-log.c",
+      "block/vhdx-endian.c",
+      "block/vhdx.h"
+     ]
+    }
+   ]
   }
  ]
 }
