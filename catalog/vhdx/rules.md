@@ -38,7 +38,9 @@ The default scope is conventions section 7, and the goal and its limit are at th
 Format-specific exceptions (from the pilot, each answered by the user):
 
 - None. The pilot (log; metadata and BAT) raised no scope question beyond the default scope: qemu-img is a common writer by
-  role (settled for every format); VirtualBox (read-only VHDX backend) and Disk2vhd (VHD only) are not writers; VHD Set files and
+  role (settled for every format); VirtualBox (read-only VHDX backend) is not a writer. Disk2vhd (Sysinternals) is a writer of VHDX
+  (user, 2026-12-08, after the Fable review): it writes two byte-identical headers with equal SequenceNumber
+  (qemu:block/vhdx.c:494-497), a case the reader accepts; equal SequenceNumber with different headers stays an invariant; VHD Set files and
   anything inside the payload are other formats.
 
 ## 2. What a record is for
