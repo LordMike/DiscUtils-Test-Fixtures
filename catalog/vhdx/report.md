@@ -1,6 +1,10 @@
-# VHDX: Phase 1 (Discover) report, attempt 1
+# VHDX: Phase 1 (Discover) report, amendment
 
-## Scope
+This report replaces the attempt-1 report. The amendment re-ran recall with two independent enumeration passes per object, built
+`variation.tsv` for all seven objects, renumbered and re-elaborated the catalog, and repeated the invariant, map, ledger and
+duplicate steps. Branch `claude/vhdx-attempt-1-4d8133`.
+
+## Scope (unchanged from attempt 1)
 
 - **Container only** (user decision). VHDX is treated as a container of bytes: a block device. The catalog covers the VHDX file itself: header section, region table, log, BAT and sector bitmap, metadata region, parent locator and differencing chains, and the official operations that change the stored form (create, resize, compact, convert, mirror, merge). The virtual disk's contents are not modelled. No partition table or filesystem is assumed, and test images hold whatever payload a case needs: zeros or sentinel bytes.
 - **VHD Set (.vhds) is out of scope** (user decision): it holds no disk data. Pages about VHD Set files were set aside in `sources-skipped.tsv`.
@@ -11,78 +15,107 @@
 
   Nothing was run on this machine. No Windows program, cmdlet, help text, registry key or system file was used as evidence. Everything only Windows can show is in `observe`.
 
-## Summary
+## Counts before and after
 
-- **Cases:** 218. Of these, 187 are `hypothesis`, 9 `reader-only` and 22 `retired`. The live cases carry 677 `observe` entries.
-- **Anchor items:** 1,200 rows. 596 map to cases and 604 are `not-relevant` with a reason. Every anchor list reports 0 unmapped.
-- **Source files:** 80 are in `sources-skipped.tsv` with a reason; every other file under `paths` was read by a worker.
-- **Invariants:** 95 (layout 19, log 31, metadata 23, bat 10, diff 12, ops 0).
-  - Every driver action (169 entries) and every checker action (190 entries) is `unobserved`, each with an `observe` entry. The documents state the rules but not what Windows or Test-VHD does on breaking them.
-  - Map coverage: 155 normative statements, 25 error codes and 8 checker outcomes, all mapped or set aside.
-- **Version ledger:** 24 rows.
-  - `recorded_as`: none 20, field-edit 3, latest 1.
-  - `driver_needed`: none 20, latest 4.
-  - Checkpoints:
-    - v1.00 (Windows 8 / Server 2012) covers 16 rows.
-    - Revision 1.0 covers 14 rows. No revision text names its Windows release; by user decision it is assumed to be a release in use and is not dated.
-- **Checks:** `lint-catalog.py --done` and `check-citations.py` report 0 problems on cases.jsonl (5,641 citations), invariants.jsonl (2,321) and ledger.jsonl (408).
+| | Before (attempt 1) | After |
+|---|---|---|
+| Cases | 218: 187 hypothesis, 9 reader-only, 22 retired | 356: 242 hypothesis, 36 reader-only, 78 retired |
+| Invariants | 95 (none retired) | 127: 117 hypothesis, 10 retired |
+| variation.tsv rows | none | 535 |
+| Version ledger rows | 24 | 25 (recorded_as: none 23, latest-driver 1, older-driver 1) |
+| Writer recipes | | 36 |
+| Decided duplicate pairs | | 4,543 |
 
-### Review rounds: confirmed error rate per area
+- Live records per area (cases / invariants): header 31/12, region 20/15, log 60/31, metadata 40/24, bat 40/14, sbm 28/0
+  (sector bitmap invariants sit in INV-BAT), chain 59/21.
+- Retired records keep `moved_to`; the retired count grew because pass 2 found finer and coarser forms of the same case, and
+  rules section 2 (granularity) merged them.
+- Anchors: 226 on-disk keys in `anchor-map.tsv` and 158 normative keys in `invariant-map.tsv`, all mapped. New anchor lists:
+  `anchors/recipe/qemu-img.tsv` (109 rows) and 23 rows in `anchors/on-disk/structure-extra.tsv`, both reproduced by kept scripts
+  under `tools/corpus/vhdx/anchors/`.
 
-The rate is (corrected + dropped) / verdicts, after settling. Each round was an independent version, a diff against the previous one, a reconcile from the source, a haiku review and a sonnet settle. The user asked for round 3 to see whether the rate drops near zero.
+## Recall: pass 1 against pass 2
 
-| Area | Round 1 | Round 2 | Round 3 |
-|---|---|---|---|
-| Cases: layout | not recorded (first unit failed) | 19% | 1.8% (3/165) |
-| Cases: log | 43 corrected; second pass 8.5% | 5.5% | 6.2% (9/145) |
-| Cases: metadata | 30% | 4.5% | 5.3% (8/151) |
-| Cases: bat | 35% | 15.9% | 2.4% (5/209) |
-| Cases: diff | 25% | 9.7% | 2.6% (4/156) |
-| Cases: ops | 28% | 20.6% | 6.0% (11/182) |
-| Invariants: layout | 9.1% | 1.4% | 1.3% (1/76) |
-| Invariants: log | 5.2% | 3.3% | 0% (0/124) |
-| Invariants: metadata | 11.9% | 7.6% | 2.2% (2/92) |
-| Invariants: bat | 2.3% | 10% | 0% (0/40) |
-| Invariants: diff | 3.6% | 0% (48/48 agree) | no round 3 needed |
-| Version ledger | 22% | 4.2% | 5.2% (5/96), a re-review, not a redo |
+Matched = pass-2 stubs covered by or the same as a pass-1 record. Only-pass-2 stubs were kept as new records.
 
-**Result.** Invariants reached 0 to 2.2%. Cases fell sharply for bat, diff, layout and ops, but stayed at 5 to 6% for log, metadata and ops.
+| Object | Cases: matched / only pass 1 / only pass 2 | Invariants: matched / only pass 1 / only pass 2 |
+|---|---|---|
+| log | 27 / 6 / 16 | 28 / 4 / 5 |
+| metadata | 37 / 6 / 9 | 37 / 0 / 3 |
+| BAT | 19 / 12 / 3 | 10 / 0 / 2 |
+| file identifier and headers | 28 / 5 / 10, plus 1 lead | 8 / 1 / 5 |
+| region table | 9 / 0 / 8, plus 1 lead | 10 / 1 / 4 |
+| sector bitmap | 32 / 0 / 2 | 10 / 0 / 1 |
+| parent locator and chain | 37 / 7 / 16, plus 3 leads | 19 / 0 / 3 |
 
-The remaining case errors are almost all of one kind: a claim stated as documented that no cited line states. Examples:
-- a program "covers differencing disks" when its page says VHD only;
-- a field's value or position given as stated when it was derived;
-- a writer's release taken from a different API's minimum.
+Pass 2 found something pass 1 missed in every object; the largest gaps were the log, the header and the chain. Every gap from
+the outside (Fable) review was either named as covered by an existing record or kept as a new stub.
 
-The ledger's round 3 was a fresh review of the round-2 ledger. An independent redo of the ledger had agreed with the first version on 0 of 22 rows, so a third redo would not be comparable.
+## Variation (variation.tsv, 535 rows)
 
-## Rules and decisions applied
+| Object | Rows |
+|---|---|
+| log | 107 |
+| parent locator and chain | 93 |
+| metadata | 81 |
+| BAT | 76 |
+| file identifier and headers | 67 |
+| sector bitmap | 62 |
+| region table | 49 |
 
-- **Basis.** `specified` is used when [MS-VHDX] or the official page for the program or API states what the record claims. A record whose page states only that an option exists claims no on-disk form; the form is in `observe`. This applies to STATE-001 and 005, TYPE-005 and 006, COMPACT-005 and MIRROR-001 to 004.
-- **Reader-only.** A case is `reader-only` only on a quote that writers do not or need not produce the form, or that only another implementation could. Its `written_by` is empty. PLOC-007 went back to `hypothesis` on this rule; REGION-003 and 004 stay reader-only on lines 151 and 245.
-- **Probe values** (sizes, counts used to exercise a limit) are labelled derived and kept out of `requires` and `variants`.
-- **`field-edit`** (not a skill word) marks a past form no documented writer produces. It is made by editing a latest-written image. It applies to V-003, V-007 and V-014.
-- **CRC-32C (V-020).** The checksum is CRC-32C (Castagnoli) in every revision. The constant is printed as 0x11EDC6F41 in revisions 1.0 to 4.0 and as 0x1EDC6F41 from 5.0. By user decision these are two notations of the same CRC, so no stored bytes change.
-- **Retired as a group:**
-  - STATE-003 and 004, duplicates of PARAM-011 and 009;
-  - BLOCK-022 (nonzero reserved FileOffsetMB): wrong, the text says only "reserved";
-  - SBM-005 and 006, moved into SBM-004.
-  - Links and `applies_to_cases` to retired records were repointed to the replacement, or removed where there is none.
-- **Documents that disagree** are kept with both statements cited and the question in `observe`:
-  - the block size lists;
-  - the 2,040 GB and 64 TB maximums;
-  - Optimize-VHD and the WMI method on fixed disks;
-  - differencing resize.
+Each object has the 9 dimensions, one `typical:` per dimension, `members` rows naming on-disk anchor struct groups, and no ID
+twice in a dimension. The reader-driven pass and the variation pass added stubs that were elaborated in 10 to 15 record units.
 
-## Known gaps
+## Units and time
 
-- **Interleave rule.** The [MS-VHDX] line 366 BAT interleave rule has no invariant, because it is not a MUST sentence.
-- **No invariant for a cycle in a differencing chain.**
-- **Interaction placeholders.** 15 had no target case and were removed: layout 1, diff 2, bat 2, ops 10.
-- **Normative statement row 114** (unknown required metadata item) is set aside.
-- **Retired DIFF-011.** It describes a child left pointing at a parent that a merge changed. Round 3 found that form three times as produced by an official merge, so it may deserve a live case.
+207 driver units: 199 done, 8 marked failed. The 8 are re-reviews folded into other units (named with reasons in
+`driver.py status`). About 11.6 worker-hours in total; about 2.1 hours wall time between the first unit start and the last unit
+end recorded in the driver state. Up to 8 workers ran at once. Workers were Sonnet (produce, settle, fix, script) and Haiku
+(review).
 
-## Notes for Phase 2
+## Done means (all green)
 
-- **Writers.** The Windows 8 / Server 2012 and later stack, through New-VHD, Set-VHD, Resize-VHD, Optimize-VHD, Convert-VHD, Merge-VHD, the Virtual Disk API and the Msvm WMI classes. No build flags apply.
-- **Field-edit forms.** The 3 field-edit ledger rows need an image written by the latest release, then edited.
-- **Observations.** Every invariant needs an observation of what Windows and Test-VHD do; none is documented.
+- `lint-catalog.py --done`: 0 problems on cases (356), invariants (127) and ledger (25).
+- `variation.py --done`: 535 rows, 0 problems.
+- `check-citations.py`: 5,413 pointers, 0 problems.
+- `find-dups.py --all-areas --done` against `dups-decided.tsv`: exit 0.
+- `unmapped-anchors.py`: 0 unmapped on both maps.
+- `coverage.py`: passes (see the caveat below).
+- Driver: no open units, 0 open disputes, 0 questions.
+
+## Decisions applied
+
+- **Granularity** (delegated to the orchestrator): decided with the pilot (log, metadata, BAT) and frozen in `rules.md` version 1,
+  section 2.
+- **Rules Addendum 1** (after the freeze, recorded in `rules.md`, no version bump):
+  - an undocumented variant is treated as corruption and recorded as an invariant;
+  - truncation is an invariant whose break is a file-length edit;
+  - a kind change before catalog entry is a renumbering;
+  - self-contradicting spec text is noted both ways (for example parent_linkage2), as hypotheses with the question in `observe`;
+  - every base needs an exact build route.
+- Pilot dispute rulings: `.corpus-work/vhdx/leads/pilot-disputes-decided.tsv` (uncommitted work file).
+- IDs were renumbered where the kind changed (for example DIFF-027 to INV-DIFF-017, PLOC-020 and 022 to INV-DIFF-018 and 019).
+- Attempt-1 gaps now closed: chain cycles (VHDX-INV-DIFF-014); DIFF-011 retired into VHDX-INV-DIFF-009.
+
+## Open user questions
+
+None. No `open` entry of kind user was recorded.
+
+## Caveats and notes for Phase 2
+
+- **Coverage is checked against the pinned [MS-VHDX] 8.0 text only.** The `paths` of the ms-vhdx source now name only
+  `ms-vhdx.txt`; older revisions were read by workers but are not coverage-checked. Coverage ran on a local mirror of the source
+  cache with local git tags, because the tag check failed on the shared cache.
+- Small open nits for elaboration in Phase 2: DIFF-030 wording; DIFF-037 `requires`; DIFF-044 `requires` -SizeBytes on the
+  child; REGION-009 and 010 may equal the base.
+- Writers, field-edit forms and observations: as in attempt 1. Every invariant still needs an observation of what Windows and
+  Test-VHD do; none is documented.
+
+## Tool quirks
+
+- `driver.py` has no command to reset a unit's status or set gates for a new step; these were edited in `state.json` by hand.
+- `check-fix-scope.py` refuses a `+ID` line for a stub already in the given set, and a settle that renumbers needs filtered
+  given and fix-list files.
+- `merge.py` does not split by kind; a work script (`merge_split.py`) routes "-INV-" IDs to invariants.jsonl.
+- `variation.py` rejects `members` rows that do not name an anchor struct group, and IDs that no longer exist.
+- Workers sometimes created a repo-level `tmp/`; it was moved into `.corpus-work/vhdx/stray-repo-tmp/`.
