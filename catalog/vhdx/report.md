@@ -4,6 +4,28 @@ This report replaces the attempt-1 report. The amendment re-ran recall with two 
 `variation.tsv` for all seven objects, renumbered and re-elaborated the catalog, and repeated the invariant, map, ledger and
 duplicate steps. Branch `claude/vhdx-attempt-1-4d8133`.
 
+## Round 3 (2026-12-08): rules v2 placement, gaps and coverage
+
+This section supersedes the counts below where they differ. Rules v2 (the spec stands in for the closed reader): a field the spec
+says a reader ignores is a case; "must be" with no read rule and no writer is an invariant; reserved groups are one record per
+structure.
+- Re-placed: 6 cases became invariants (HEADER-017 into INV-LAYOUT-004; HEADER-020, -023 into INV-LAYOUT-009; BLOCK-022,
+  SBM-017, SBM-026 into new INV-BAT-062, FileOffsetMB 0 where reserved), 1 invariant became a case (INV-LAYOUT-030 into the
+  revived HEADER-011), 2 reserved-group merges (INV-META-022 into -002, -023 into -011).
+- Counts: live cases 278 -> 273 (240 hypothesis, 33 reader-only), live invariants 117 -> 115; retired 83 cases, 13 invariants;
+  ledger 27 rows; variation.tsv 529 rows.
+- Duplicates: 126 candidate pairs decided, all keep-apart; no undecided pair on both signals across areas.
+- Older [MS-VHDX] revisions (v1.00 to 7.0, errata) diffed against 8.0: 29 stored-form changes, 25 already in the ledger,
+  VHDX-V-029 (log entry Tail base) and VHDX-V-030 (CDA348C7 label in 1.0) added; renames left out as editorial.
+- Phase-2 nits fixed: DIFF-030 wording, DIFF-037 and DIFF-044 requires; REGION-009 and -010 built by qemu-img.
+- Variation review of the seven objects: no class missing for an in-scope writer.
+- Checks (rerun by the parent session): lint --done 0 problems on cases, ledger, variation.tsv, both maps, writers.tsv; on
+  invariants only the 7 open entries; find-dups per area exit 0, across areas 0 undecided on both signals; check-citations 5114
+  pointers, 0 problems.
+- Open (user): v1.00 says Reserved fields are not validated; 8.0 says MUST be 0. The BAT, metadata, File Parameters, parent
+  locator and log reserved groups (INV-BAT-001, META-002, META-011, META-015, DIFF-001, LOG-007, LOG-013) are placed by 8.0 as
+  invariants until answered.
+
 ## Scope (unchanged from attempt 1)
 
 - **Container only** (user decision). VHDX is treated as a container of bytes: a block device. The catalog covers the VHDX file itself: header section, region table, log, BAT and sector bitmap, metadata region, parent locator and differencing chains, and the official operations that change the stored form (create, resize, compact, convert, mirror, merge). The virtual disk's contents are not modelled. No partition table or filesystem is assumed, and test images hold whatever payload a case needs: zeros or sentinel bytes.
