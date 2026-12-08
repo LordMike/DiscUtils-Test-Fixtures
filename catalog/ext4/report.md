@@ -3,6 +3,49 @@
 Counts come from the installed files in `catalog/ext4/` (script `.corpus-work/ext4/report/counts.py`, output `counts.txt`). The log,
 rulings and review rounds come from `.corpus-work/ext4/STATE.md`.
 
+## 0. Amendment (2026-12-08): discovery refocus (SI-083/084/085)
+
+This section supersedes the counts in the sections below, which describe attempt 2 before the amendment. Scope, cut-off,
+sources and writers are unchanged. Counts are recomputed by `.corpus-work/ext4/report/amend_counts.py`.
+
+| | Before (ff45e07) | After migration (7d543c2) | Now |
+|---|---|---|---|
+| Case records | 1039 | 1039 | 1420 |
+| live (hypothesis + reader-only) | 1009 | 775 | 1007 (976 + 31) |
+| retired | 30 | 264 | 413 |
+| moved to a writer recipe | – | 187 | 185 |
+| Writer recipes | – | 100 | 100 |
+| Invariant records | 393 | 393 | 437 |
+| live / retired | 382 / 11 | 367 / 26 | 320 / 117 |
+| Variation rows | – | – | 1604 |
+| Ledger rows | 78 | 78 | 85 |
+
+- Retired cases by reason: out-of-scope 190, duplicate 163, moved-to-invariant 56, wrong 4. Retired invariants: moved-to-case 64,
+  duplicate 46, out-of-scope 5, wrong 2. 84 live past-form cases, each named in a ledger row.
+- **Recall:** 641 pass-1 and 2116 pass-2 stubs, 134 matched; 507 only in pass 1, 1982 only in pass 2 (per area:
+  `.corpus-work/ext4/enumerate/union-*/recall.txt`).
+- **Variation:** 1604 rows (1166 case, 337 invariant, 57 out-of-limit, 44 n/a) over 14 objects: superblock 266, directory 158,
+  file mapping 158, journal 152, inode 150, xattr set 116, allocation 107, encryption 88, file name 86, fast commit 82, orphan 73,
+  quota 68, verity 55, mmp 45. Two classes have no case or invariant (`.corpus-work/ext4/var-final/variation/holes.tsv`).
+- **Maps:** `anchor-map.tsv` 1510 keys (194 not relevant), `invariant-map.tsv` 1742 keys (895 invariant, 235 case-side, 612 not a
+  volume form); `unmapped-anchors.py` reports 0 on both.
+- **Coverage:** 2134 files: 716 pointed to, 580 read, 1572 skipped, 0 uncovered.
+- **Checks:** `lint-catalog.py --done` reports only the 11 open entries below; 0 problems on `variation.tsv`, `ledger.jsonl`, both
+  maps and `writers.tsv`. `check-citations.py` 20194 pointers, 0 problems. `find-dups.py --decisions --done` exits 0 per area;
+  across areas (`--all-areas`) 649 case pairs (80 on both signals) and 152 invariant pairs (11 on both) are undecided.
+- **Units:** 648 driver units, about 63 worker-hours over about 12 hours of wall time.
+
+**Open entries (block Done):**
+- User questions (6), in `.corpus-work/ext4/user-questions.tsv`: EXT4-INV-SUPERBLOCK-010 and EXT4-INV-LAYOUT-5000 (does an
+  e2fsck abort count under placement rule 3), EXT4-JOURNAL-6155 (needs `fs/buffer.c`, `block/blk-core.c`), EXT4-HTREE-969
+  (dx_root_info.unused_flags as a reserved group), EXT4-XATTR-3850 (ERANGE as a refusal), EXT4-HURD-006 (Hurd osd2 fields).
+- Disputes (5): EXT4-INODE-690 retirement; EXT4-INV-INODES-5001/5002 (interrupted `e2fsck -c/-l/-L` as damage-interrupted
+  case); EXT4-QUOTA-014 and EXT4-QUOTA-4262 (stale text after the ledger correction).
+
+**Known deviations:** disputes after the single re-review were mostly settled in further fix rounds instead of going to the user;
+placement-rule briefs were wrong early and corrected over rounds r2-r4 and s5/s6; stubs DIR-2000, CRYPT-3101, XATTR-3651 and
+XATTR-4004 were never merged; linux v5.2, v5.4, v6.2 and v3.16 were read with `git show` because their checkouts are empty.
+
 ## 1. Scope and cut-off
 
 **Cut-off:** linux v2.6.28 and e2fsprogs v1.41.0 (decided by the user, 2026-12-05). ext4 was declared stable in v2.6.28, which covers
