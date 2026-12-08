@@ -1,7 +1,10 @@
 
 # Rules for `ext4` records
 
-**Version:** 1, frozen 2026-12-08. **Changes:** none yet (one line per later version: number, date, the user decision, the migration).
+**Version:** 2, frozen 2026-12-08. **Changes:**
+- 2, 2026-12-08: placement when programs disagree (user answers to the six open questions; conventions section 3, "How to read
+  the table when the programs disagree"). Migration: re-place every record the new reading moves; reserved field groups split into
+  case or invariant per group.
 
 Version 1 was fixed by the pilot (directory and journal areas: enumeration pass 2, union, elaboration, variation tables for the
 directory, file-name, journal, fast-commit and orphan objects, one review, settle and re-review each). The pilot raised no new scope
@@ -35,9 +38,11 @@ Format-specific exceptions (from the pilot, each answered by the user):
 - Cut-off linux v2.6.28 / e2fsprogs v1.41.0 (user, 2026-12-05).
 - Container formats (e2image files, qcow2 images from e2image -Q, Android sparse images from e2fsdroid or img2simg) are out:
   default scope item 3 (user, 2026-12-08: "answered by the default scope"). Their raw payload (an ext4 image) is in.
-- Reserved and unused fields (s_reserved, i_osd2 padding, l_i_reserved, bg_reserved, ...): one invariant per field group
-  (what the reader and checker do with non-zero bytes), not a case per field: default scope item 6 (user, 2026-12-08).
-  Attempt 2's cases for single reserved fields become those invariants.
+- Reserved and unused fields (s_reserved, i_osd2 padding, l_i_reserved, bg_reserved, ...): one record per field group, not
+  per field: default scope item 6 (user, 2026-12-08). Version 2: the record is a case where the driver and e2fsck both ignore
+  non-zero bytes, an invariant where either refuses or repairs them (user, 2026-12-08, EXT4-HTREE-969).
+- The Hurd's defined osd2 fields (h_i_mode_high and the like) are fields, not reserved bytes: cases (user, 2026-12-08,
+  EXT4-HURD-006).
 
 ## 2. What a record is for
 
@@ -58,6 +63,14 @@ Format-specific exceptions (from the pilot, each answered by the user):
 - Placement follows conventions section 3, "Where a form goes". Never retire a form for lack of a writer; retire only when no reader
   could meet it, and name what absorbed it in `moved_to`.
 - A form the text forbids, with no writer, is an invariant lead.
+- Version 2 (user, 2026-12-08), conventions section 3 "How to read the table when the programs disagree":
+  - an e2fsck abort or refusal on a form no writer produces makes it an invariant, even when the driver mounts it
+    (EXT4-INV-SUPERBLOCK-010, EXT4-INV-LAYOUT-5000);
+  - a form that can only fail below ext4 (a journal target past the end of the device) is an invariant by transitivity
+    (EXT4-JOURNAL-6155);
+  - a form the driver and e2fsck both tolerate is a case, and the reader must tolerate it (EXT4-HTREE-969, EXT4-HURD-006);
+  - the getxattr 64 KiB call limit is not a driver refusal: an EA-inode value up to EXT4_XATTR_SIZE_MAX is a case and the reader
+    returns it whole (EXT4-XATTR-3850).
 
 ## 4. The build recipe
 
