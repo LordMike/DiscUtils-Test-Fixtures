@@ -31,6 +31,10 @@ write tests yourself.
 Write a single test helper that opens an image with the parser, enumerates the filesystem completely, and emits what it finds in the
 logical manifest's schema (see `corpus-describe`). Every test below builds on it.
 
+Open the image with the `reader_parameters` its cases name (code page, view preference), and run each case's `lookup` vectors
+through the parser's name lookup; a lookup that opens a different object, or opens a name meant to be absent, is a difference like any
+other.
+
 Emit only what the parser actually reports. Where it has no way to expose a field, emit "not captured" for that field, not a guess.
 
 ## 2. Conformance: parser against manifest

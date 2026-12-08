@@ -93,7 +93,8 @@ the build record.
 - format tool and version, and the exact format command line
 - anything pinned (UUID, seeds), and the content generator's seed
 - state: clean, or which interruption method at which point
-- SHA-256 and length of the image
+- the image's files, each with its role (`image`, `descriptor`, `extent`, `parent`, `log`, `journal`), SHA-256 and length
+- the device geometry used (sector size, length)
 - any post-build manipulation, byte range by byte range
 
 Record these from the tools' own output (`uname -r`, `mkfs.ext4 -V`, `sha256sum`), not from what you intended to run.

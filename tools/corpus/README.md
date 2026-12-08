@@ -1,16 +1,35 @@
 # Corpus tools
 
-Scripts used by the `corpus-*` skills (`.claude/skills/`). Only the scripts a later run needs are kept here: fetching the sources,
-extracting the anchor and invariant lists, and checking the catalog. Working scripts of a single run stay in the git-ignored
-`.corpus-work/` folder.
+Scripts used by the `corpus-*` skills (`.claude/skills/`). Only the scripts a later run needs are kept here: the queue driver and
+the assemblers, the recall and coverage aids, the version-survey scripts and the catalog checks. Working scripts of a single run stay
+in the git-ignored `.corpus-work/` folder.
 
-| Folder | What |
+Every tool is in `common/` and works for any format. What differs per format is in an optional plug-in, `<fs>/plugin.py`; a
+spec-only format needs none. Each script's header says how to run it, what it reads, and which plug-in names it uses with the
+default when one is missing. Only `change-points.py` needs one (`TREES`, the release tags of the git trees).
+
+| Tool | Purpose |
 |---|---|
-| `common/` | Filesystem-independent checks: `lint-catalog.py` (records are definite and complete), `check-citations.py` (every citation and recorded search holds against the source trees) |
-| `<fs>/fetch-sources.sh` | Fetches the sources named in `catalog/<fs>/sources.json` into the source cache |
-| `<fs>/anchors/` | Extract the anchor lists (feature flags, struct fields, options, ...) from the driver source |
-| `<fs>/invariants/` | Extract the lists invariants are checked against (checker problem codes, driver check sites, checksums) |
-| `<fs>/checks/` | Filesystem-specific checks (source coverage, ledger, cross-references, `since` recheck) |
+| `common/driver.py` | The run's queue: unit kinds produce, fix, settle, xref, script; folder locks; per-step gates and review batches from `run-plan.json`; the fixed produce-gate-review-settle-gate-re-review pipeline; disputes into a dispute unit; `retry-gate`; budgets; reaping a unit's processes at `done`; a concurrency suggestion from unit times |
+| `common/merge.py` | Merges finished units' `out.jsonl` into a catalog file under a lock, resumably, with the `RECORDS <n>` count check and the xref units' placeholder resolutions; ends with `lint-catalog.py --fix-symmetric` |
+| `common/union.py` | Union of the two enumeration passes: matched, only-pass-1, only-pass-2 (recall), and the final IDs |
+| `common/packets.py` | Reviewer packets: records, anchor and variation rows, pointed-to source excerpts once each, split at 1,500 lines |
+| `common/variation.py` | Assembles `variation.tsv` from the variation units' rows and checks it |
+| `common/set-open.py` | Appends `open` entries (kind dispute or user) to records from an `ID<TAB>question` file |
+| `common/lint-catalog.py` | Catalog files are well formed: schema, vocabulary, links, sort order, variation table rules |
+| `common/check-citations.py` | Every pointer's file and line (or spec section) exists at its tag |
+| `common/check-fix-scope.py` | A settle or fix unit changed only the records it was given (record IDs only); writes the changed IDs for the re-review |
+| `common/find-dups.py` | Duplicate candidates: similar scenario or rule text, or overlapping pointers; `--decisions dups-decided.tsv`, `--done` |
+| `common/unmapped-anchors.py` | Every on-disk anchor key (or invariant list key, with `--lists-dir`/`--map`) maps to a record or a not-relevant reason |
+| `common/coverage.py` | Every file under the `paths` of `sources.json` is pointed to, read (`READ` lines of the worker logs) or set aside; `--presort` |
+| `common/triage-uncovered.py` | Flags uncovered files that name on-disk structures, call the format library, run a writer, or are samples |
+| `common/follow-includes.py` | Project headers the sources include (one level) that `sources.json` does not fetch yet |
+| `common/spec-anchors.py` | From specification text: layout rows to `anchors/on-disk/spec-layout.tsv`, MUST/SHALL/SHOULD/MAY sentences to `invariants/spec-rules.tsv` |
+| `common/change-points.py` | Version survey: the change points from past-form cases, ledger candidates and the keys file, with the release ranges of older forms |
+| `common/checkpoints.py` | Version survey: the smallest set of releases with one inside every range, plus the cut-off |
+| `common/gitrel.py` | Library: optional plug-in loading, batched git (one `cat-file --batch` per checkout, bulk `name-rev`, one `log -p` for many needles), anchor lists, pointers, source text |
+| `common/tests/` | `d/run_test.py` (driver), `lint/test_lint.py` and `lint/test_citations.py`, `tools/run_tests.py` (the other tools) |
+| `ext4/plugin.py` | ext4 plug-in: trees and release tags, block-I/O, writer-command, library and sample patterns, prose names of anchors, include roots |
 
 ## Setting up a fresh machine
 
@@ -24,11 +43,8 @@ extracting the anchor and invariant lists, and checking the catalog. Working scr
 2. **git**, and for the Linux filesystems' extractors **Linux or WSL** with **gcc** (the preprocessor) and **libclang** (the
    `libclang` package in `requirements.txt` ships it; a system libclang also works). Each script's header names what it needs.
 
-3. **The source cache.** Sources are never stored in the repository. Set `CORPUS_SRC` (default `~/.cache/corpus-src`) and fetch:
-
-   ```sh
-   sh tools/corpus/ext4/fetch-sources.sh
-   ```
+3. **The source cache.** Sources are never stored in the repository. Set `CORPUS_SRC` (default `~/.cache/corpus-src`) and fetch
+   the sources named in `catalog/<fs>/sources.json` (the run's fetch step).
 
    Trees land in `$CORPUS_SRC/<repo>/<tag>`, for example `linux/v7.3` and `e2fsprogs/v1.47.4`. The version survey's older releases
    are fetched the same way, with `--tag`.
@@ -40,14 +56,31 @@ From the repository root, with nothing else set but `CORPUS_SRC`:
 ```sh
 python3 tools/corpus/common/lint-catalog.py catalog/ext4/cases.jsonl --done
 python3 tools/corpus/common/lint-catalog.py catalog/ext4/invariants.jsonl --done
-python3 tools/corpus/common/check-citations.py catalog/ext4/cases.jsonl catalog/ext4/sources.json
+python3 tools/corpus/common/check-citations.py catalog/ext4/cases.jsonl catalog/ext4/invariants.jsonl
+python3 tools/corpus/common/check-citations.py catalog/ext4/anchors catalog/ext4/invariants --sources catalog/ext4/sources.json
+python3 tools/corpus/common/unmapped-anchors.py --fs ext4
+python3 tools/corpus/common/unmapped-anchors.py --fs ext4 --lists-dir catalog/ext4/invariants --map catalog/ext4/invariant-map.tsv
+python3 tools/corpus/common/lint-catalog.py catalog/ext4/variation.tsv --done
+python3 tools/corpus/common/find-dups.py catalog/ext4/cases.jsonl --decisions catalog/ext4/dups-decided.tsv --done
+python3 tools/corpus/common/coverage.py --fs ext4
 ```
 
-Every script exits non-zero when it finds a problem or cannot do its job; none of them prints a default or an empty result in place
+Every check exits non-zero when it finds a problem or cannot do its job (the listing tools `find-dups.py` without `--done` and
+`triage-uncovered.py` exit 0 with their candidates and non-zero only when they cannot run); none of them prints a default or an empty result in place
 of an error.
+
+A fix unit's list holds record IDs only, one per line (`+<ID>` allows a new record):
+
+```sh
+printf 'EXT4-DIR-003\nEXT4-DIR-007\n' > fix-list.txt
+python3 tools/corpus/common/check-fix-scope.py --fix-list fix-list.txt --before given.jsonl --after out.jsonl --changed-out changed.txt
+```
 
 ## Rules for scripts kept here
 
+- Batch git (SI-057): never one git process per record; one long-running `cat-file --batch` per checkout, bulk `name-rev`, one
+  `log -p` for many pickaxe needles (`gitrel.py`).
+- Format-specific rules go in the plug-in, not in a common tool; a tool works without a plug-in unless it needs release tags.
 - No machine paths. Source trees come from `CORPUS_SRC`, repository paths are relative to the repository root, and both are
   arguments with those defaults.
 - The header says how to run the script and what it needs.

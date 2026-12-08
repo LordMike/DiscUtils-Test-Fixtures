@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Choose the checkpoint releases of the version survey (corpus-version-survey, section 3).
+"""Choose the checkpoint releases of the version survey (corpus-version-survey step 3). Ported from the ext4 run (MAIN ff45e07).
 
 Usage (from the repository root):
     python tools/corpus/common/checkpoints.py --change-points <folder with out.jsonl and releases.json> \
         --out <checkpoints.json> [--long-term <long-term.json>] [--src <corpus-src-root>]
 
 Needs Python 3.9 or later. No git and no network: the release order, the cut-off and the latest release per release line come
-from `releases.json`, written by change-points.py next to `out.jsonl`.
+from `releases.json`, written by change-points.py next to `out.jsonl` (with each tree's source-cache folder). No plug-in.
 
 For each release line separately (the kernel and the tools are never compared) it takes the intervals of releases in which an
 older form was written (`older_form.<line>.needs_release_in` of every change point) and chooses the smallest set of releases that
@@ -95,7 +95,7 @@ def main():
                 of = cp["older_form"].get(line)
                 if of and any(idx[iv["from"]] <= pick <= idx[iv["to"]] for iv in of["needs_release_in"]):
                     covers.append(cp["id"])
-            cached = (root / line / tag).is_dir()
+            cached = (root / info.get("cache", line) / tag).is_dir()
             if not cached:
                 to_fetch.append({"source": line, "tag": tag})
             releases.append({"source": line, "release": tag, "why": final[pick], "long_term": tag in longterm,

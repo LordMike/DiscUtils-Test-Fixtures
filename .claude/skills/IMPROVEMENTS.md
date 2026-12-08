@@ -3,7 +3,7 @@
 Issues found while running the `corpus-*` skills for real, and the change each one suggests. One entry per issue; newest last.
 Entries are observations from watching sessions. The status column says whether a change has reached the skills.
 
-Status values: `open` (not applied), `partly applied`, `applied` (skill changed, commit noted), `rejected` (with reason).
+Status values: `open` (not applied), `decided` (user decision recorded, not yet applied), `deferred` (decided to wait), `superseded` (a later decision replaced it), `partly applied`, `applied` (skill changed, commit noted), `rejected` (with reason).
 
 | ID | Skill | Issue | Status |
 |---|---|---|---|
@@ -45,18 +45,53 @@ Status values: `open` (not applied), `partly applied`, `applied` (skill changed,
 | SI-036 | conventions section 0, corpus-pipeline | Model split not explicit: orchestrator model unnamed, dispatches could inherit Opus | applied (69f2da6) |
 | SI-037 | conventions, corpus-invariants, corpus-discover, corpus-version-survey, common scripts | Record shapes and checks assume an open-source Linux driver with git history | applied (0a147fd) |
 | SI-038 | conventions section 3, corpus-discover | debugfs's ordinary commands are not covered by the definition of a writer | applied (c6cb255) |
-| SI-039 | conventions section 3 | No rule for a form first written by an unofficial tool and then kept by the official driver | open |
-| SI-040 | corpus-discover (step 1), conventions section 3 | The predecessor driver is a writer but not in the source paths | open |
-| SI-041 | corpus-discover (step 1) | The source path list is found one missing header at a time | open |
-| SI-042 | corpus-discover (step 2), corpus-version-survey (step 4) | Extractors that fail loudly at old tags have no way to say "did not exist then" | open |
-| SI-043 | corpus-discover (step 2), check-citations | Anchor-list line numbers are not checked | open |
-| SI-044 | corpus-discover (step 3, merge) | No scheme for references between research areas | open |
-| SI-045 | corpus-discover (step 5), scripts | The anchor-map key is too coarse | open |
+| SI-039 | conventions section 3 | No rule for a form first written by an unofficial tool and then kept by the official driver | applied (db57f73 + fix round) |
+| SI-040 | corpus-discover (step 1), conventions section 3 | The predecessor driver is a writer but not in the source paths | applied (db57f73 + fix round) |
+| SI-041 | corpus-discover (step 1) | The source path list is found one missing header at a time | applied (db57f73 + fix round) |
+| SI-042 | corpus-discover (step 2), corpus-version-survey (step 4) | Extractors that fail loudly at old tags have no way to say "did not exist then" | applied (db57f73 + fix round) |
+| SI-043 | corpus-discover (step 2), check-citations | Anchor-list line numbers are not checked | superseded (SI-083) |
+| SI-044 | corpus-discover (step 3, merge) | No scheme for references between research areas | applied (db57f73 + fix round) |
+| SI-045 | corpus-discover (step 5), scripts | The anchor-map key is too coarse | applied (db57f73 + fix round) |
 | SI-046 | brief template, conventions section 0 | A worker deleted a file it did not create | applied (7f14343) |
 | SI-047 | conventions section 1, merge scripts | Merge scripts fail on Windows when the target file is open | applied (7f14343) |
 | SI-048 | conventions section 0, corpus-pipeline | No budget pacing or orchestrator state file | applied (7f14343) |
 | SI-049 | corpus-discover (coverage), brief template | Worker coverage records are lost when a worker's context is compacted | applied (7f14343) |
 | SI-050 | conventions section 0, brief template | A finished worker re-sends its report | applied (7f14343) |
+| SI-051 | conventions section 1, corpus-discover, corpus-version-survey, corpus-invariants, brief template | Closed-driver Phase 1 read the session's own machine as a source | applied (e2efa86) |
+| SI-052 | conventions section 0, brief template | A worker ran a program that needs elevation, prompting the user | applied (e2efa86) |
+| SI-053 | corpus-discover (step 1) | Phase 1 does not start by naming the authoritative source of the format | applied (9ff33cb) |
+| SI-054 | conventions section 1 (sources) | A specification's errata and revisions were treated as separate sources | applied (9ff33cb) |
+| SI-055 | conventions sections 3 and 5, corpus-invariants, lint | Closed-driver behaviour only observation can show would block Done | applied (9ff33cb) |
+| SI-056 | conventions section 0, corpus-pipeline, brief template, review packets | The 1% review rule cannot be met, and redos do not converge | applied (db57f73 + fix round) |
+| SI-057 | tools/corpus/common/check-citations.py, ext4 since_recheck.py, conventions section 1 (kept scripts) | The checks start one git process per citation | partly applied (f4a3946) |
+| SI-058 | conventions section 0 ("Review rounds"), corpus-pipeline | The catalog's correctness is never measured | applied (db57f73 + fix round) |
+| SI-059 | conventions section 3, corpus-discover (new step 2b), lint; tooling | Models write fields a script can derive | superseded (SI-083) |
+| SI-060 | corpus-pipeline, corpus-discover (new step 0), new _shared/rules-template.md | Scope rules are decided mid-run | applied (db57f73 + fix round) |
+| SI-061 | corpus-discover (steps 3-5), corpus-invariants (step 2) | Enumeration and elaboration are one step | applied (db57f73 + fix round) |
+| SI-062 | conventions section 3 ("Where a form goes", retirement), corpus-discover, corpus-invariants | The catalog transcribes the sources but does not ask what a reader gets wrong | applied (db57f73 + fix round) |
+| SI-063 | tools/corpus/common/check-citations.py | check-citations passes things it should not | superseded (SI-083) |
+| SI-064 | tools/corpus/common/lint-catalog.py | lint-catalog has vacuous and missing checks | superseded (SI-083) |
+| SI-065 | new tools/corpus/common/check-support.py, conventions section 3; SI-056 direction 3 | Nothing checks that the quote supports the claim | superseded (SI-083) |
+| SI-066 | tools/corpus/common/, conventions section 1 | The ext4 orchestrator's gates are not shared tools | applied (db57f73 + fix round) |
+| SI-067 | corpus-discover (step 2), corpus-invariants, corpus-version-survey | Spec-only formats have no mechanical anchors or dating | superseded (SI-083) |
+| SI-068 | conventions section 0, corpus-pipeline | The orchestrator runs the queue in its own context | applied (db57f73 + fix round) |
+| SI-069 | conventions section 0, _shared/brief-template.md | Unit size and machine load are not managed | applied (db57f73 + fix round) |
+| SI-070 | conventions section 4 (trigger, proof, subject/control), corpus-describe sections 2-5, case applies_to | Phases 2-4 assume a mountable file tree | deferred |
+| SI-071 | conventions section 3 ("Writers", "Where a form goes"), corpus-discover step 1 | "One official driver" does not fit formats with peer writers or no origin | applied (db57f73 + fix round) |
+| SI-072 | corpus-build section 2, DESIGN ("Deterministic file content") | Seeded random file content defeats compression, dedup and zero detection | deferred |
+| SI-073 | corpus-discover step 1, conventions (basis) | No authority class for reverse-engineered formats | applied (db57f73 + fix round) |
+| SI-074 | _shared/environments.md, conventions section 4, corpus-describe section 3 | Oracles and environments exist only for Linux and Windows filesystems | deferred |
+| SI-075 | case requires, plan.json, dataset layout, corpus-describe | Layers, views and multi-file images cannot be expressed | applied (db57f73 + fix round) |
+| SI-076 | conventions section 4, corpus-plan, corpus-build section 4 | Mastered and read-only formats have no trigger model | deferred |
+| SI-077 | conventions (since, written_by, version_signal), corpus-version-survey | Versions assume release tags or OS builds | applied (db57f73 + fix round) |
+| SI-078 | corpus-invariants (actions, Done), lint-catalog.py action lists | The invariant vocabulary assumes mount plus fsck | applied (db57f73 + fix round) |
+| SI-079 | plan.json format, corpus-describe volume record, DESIGN schema | Device and reader parameters are missing | applied (db57f73 + fix round) |
+| SI-080 | conventions section 2 (IDs per <FS>), corpus-prove-case, review rounds | No rule for format families and shared sub-catalogs | applied (db57f73 + fix round) |
+| SI-081 | corpus-discover (step 1 sources, coverage step), corpus-version-survey (step 5 brief) | The coverage and ledger steps spend work a rule could save | applied (db57f73 + fix round) |
+| SI-082 | conventions section 0 ("Review rounds"), corpus-pipeline, all Phase 1 skills ("Done means") | Review, settle and fix loop on every new output, so the run has no end | applied (db57f73 + fix round) |
+| SI-083 | DESIGN, corpus-pipeline (main skill), all Phase 1 skills, conventions, common tools | Phase 1 tries to prove every claim instead of discovering cases | applied (db57f73 + fix round) |
+| SI-084 | conventions (anchor lists, where a form goes), corpus-discover (anchors, mapping, coverage), unmapped-anchors | Tool options are treated as a source of cases instead of build recipes | applied (db57f73 + fix round) |
+| SI-085 | corpus-pipeline (main skill), conventions, corpus-discover (reader-driven step, Done means), review | No completeness criterion for the case set | applied (db57f73 + fix round) |
 
 ---
 
@@ -1057,7 +1092,7 @@ maintains it". The orchestrator put it on the review list instead of deciding.
 
 **Proposed change.** Add a row: when the official driver writes the form only after another program created it, the case is
 `reader-only` for its creation, with `written_by` ranges for the driver's updates; Phase 2 creates the starting file with the
-foreign tool or by a field edit and records which. Decision pending.
+foreign tool or by a field edit and records which. **Decision (user, 7-8 December 2026):** as proposed.
 
 ## SI-040: The predecessor driver is a writer but not in the source paths
 
@@ -1070,7 +1105,7 @@ coverage check do not see those files.
 
 **Proposed change.** Step 1: each writer named in "Writers" brings its source paths, with the tag range in which they exist
 (`fs/ext3/` until v4.3, `fs/ext2/` if ext2 counts). Paths that exist only at older tags are fetched at the checkpoint tags.
-Decision pending.
+**Decision (user, 7-8 December 2026):** as proposed; coverage of a predecessor writer's source is limited to the files that write on-disk structures.
 
 ## SI-041: The source path list is found one missing header at a time
 
@@ -1084,7 +1119,7 @@ a follow-up dispatch; the ioctls list first ran with a fallback and had to be re
 
 **Proposed change.** Step 1: after the paths are fetched, a script follows `#include`s from the driver's own files one level
 (project headers only, not libc) and lists the headers not yet in the paths; the orchestrator adds them before research starts.
-Same for call targets the extractors already know (ioctl dispatch, VFS helpers). Decision pending.
+Same for call targets the extractors already know (ioctl dispatch, VFS helpers). **Decision (user, 7-8 December 2026):** as proposed.
 
 ## SI-042: Extractors that fail loudly at old tags have no way to say "did not exist then"
 
@@ -1098,7 +1133,7 @@ list, `misc/mke2fs.conf.in`; others parse a different table (`problem.c` pass ra
 
 **Proposed change.** Extractors declare, per input file or table, the tag from which it is required. Before that tag a missing input
 yields an explicit "not present at <tag>" row backed by a `searched` entry (the file list at that tag), not a failure and not a
-silent ABSENT. A different table at an old tag still fails until the extractor handles it. Decision pending.
+silent ABSENT. A different table at an old tag still fails until the extractor handles it. **Decision (user, 7-8 December 2026):** as proposed.
 
 ## SI-043: Anchor-list line numbers are not checked
 
@@ -1109,7 +1144,7 @@ silent ABSENT. A different table at an old tag still fails until the extractor h
 while citing. The anchor-map ref columns were also off by one column. The extractor's self-check compares counts, not refs.
 
 **Proposed change.** Every anchor and invariant list has a `ref` and a symbol on each row, and `check-citations.py` (or a list mode
-of it) checks that the symbol is on the cited line. Run it as part of each extractor's done check. Decision pending.
+of it) checks that the symbol is on the cited line. Run it as part of each extractor's done check. **Decision (user, 7-8 December 2026):** as proposed: rows carry ref and symbol; a list mode of check-citations verifies the symbol is on the cited line, as part of each extractor's done check. (Rejected alternative: drop line numbers and resolve from the symbol.)
 
 ## SI-044: No scheme for references between research areas
 
@@ -1122,7 +1157,7 @@ area's wording. Resolving them took a Haiku mapping step before anything could m
 
 **Proposed change.** Before research, a short script-built list of shared topics with an owner area and a reserved ID each (from the
 anchor lists, which already name the items). Workers reference the reserved ID; a reference to anything not on the list is reported
-as a new shared topic. Decision pending.
+as a new shared topic. **Decision (user, 7-8 December 2026):** counterproposal: no reserved IDs. Each `ref:` placeholder becomes a gated queue item for the owning area; the merge refuses to finish while any is open. The driver script (SI-068) runs them as units.
 
 ## SI-045: The anchor-map key is too coarse
 
@@ -1134,7 +1169,7 @@ several areas map the same key, produced merge conflicts, and gave 1,273 and the
 noise. The session switched to an `item|group|value` key mid-run.
 
 **Proposed change.** Conventions: the anchor key is `item|group|value` (empty parts allowed) for every list; extractors emit it as a
-column and the map and checks join on it. Decision pending.
+column and the map and checks join on it. **Decision (user, 7-8 December 2026):** as proposed: one `item|group|value` key for every list.
 
 ## SI-046: A worker deleted a file it did not create
 
@@ -1194,3 +1229,588 @@ new. Minor cost, but at 15 workers it could add up.
 
 **Proposed change.** Brief template: the worker ends after its final report and writes `DONE` in its unit folder. The orchestrator
 ignores repeat reports from a unit marked done. Accepted (user, 6 December 2026: "fix the generic stuff first"); applied in 7f14343.
+
+## SI-051: Closed-driver Phase 1 read the session's own machine as a source
+
+**Skill:** conventions section 1 ("Observations", "Sources"), corpus-discover, corpus-version-survey, corpus-invariants, brief template
+**Run:** VHDX Phase 1 attempt 1, 6 December 2026
+
+**Observed.** The writers worker took `Get-Help New-VHD` and diskpart usage from the session's own Windows as observations, and the
+skills allowed it: they described observations as "an official program run on a recorded OS build" without saying where. The host's
+build, installed features (the Hyper-V module), downloaded help and SDK headers are unrecorded and differ between contributors.
+
+**Decision (user, 6 December 2026).** "Can we somehow do analysis without relying on this windows's inner workings?" Yes: Phase 1
+reads published documents only, at a recorded version. Nothing on the session's machine is run, queried or read as evidence. Official
+programs are observed in a VM with a recorded OS build, from Phase 2 on; a claim only an observation could settle is `incomplete` and
+listed for Phase 2. Applied in e2efa86.
+
+## SI-052: A worker ran a program that needs elevation, prompting the user
+
+**Skill:** conventions section 0 (workers), brief template
+**Run:** VHDX Phase 1 attempt 1, 6 December 2026
+
+**Observed.** The writers worker ran `diskpart` to capture its usage text. diskpart always requires elevation, so each run raised a
+UAC prompt on the user's screen. The brief forbade creating disks but not elevated or interactive programs.
+
+**Decision (user, 6 December 2026).** Accepted with SI-051. Workers run nothing that needs elevation or an interactive answer; such a
+step is reported, not attempted. Applied in e2efa86.
+
+## SI-053: Phase 1 does not start by naming the authoritative source of the format
+
+**Skill:** corpus-discover (step 1)
+**Run:** VHDX Phase 1 attempt 1; raised by the user, 6 December 2026
+
+**Observed.** Step 1 went straight to listing sources and paths. For VHDX the session gathered seventeen sources (the specification's
+revisions, errata, SDK headers, documentation repositories) without first saying which one decides the format.
+
+**Decision (user, 6 December 2026).** "The Phase 1 skill should lead with identifying the authoritative source of the format." Step 1
+now starts by naming it, as `authority` in `sources.json`: the driver's code for an open driver (documentation describes, code
+decides; a difference is a finding), the vendor specification for a closed one. Other sources support it. Applied in 9ff33cb.
+
+## SI-054: A specification's errata and revisions were treated as separate sources
+
+**Skill:** conventions section 1 ("Sources")
+**Run:** VHDX Phase 1 attempt 1
+
+**Observed.** The VHDX `sources.json` listed MS-VHDX ten times (once per revision), the errata page and the 2012 v1.0 download as
+separate entries.
+
+**Decision (user, 6 December 2026).** The errata are "the same as the source of the spec, just more (minor) revisions". One entry
+with a `revisions` list, each fetched to its own folder; cite the revision that states the claim; an erratum supersedes the text it
+corrects; the revision history dates changes for `since`. Applied in 9ff33cb.
+
+## SI-055: Closed-driver behaviour only observation can show would block Done
+
+**Skill:** conventions sections 3 and 5, corpus-discover, corpus-invariants, corpus-version-survey, brief template, `lint-catalog.py`
+**Run:** VHDX Phase 1 attempt 1
+
+**Observed.** After SI-051 a claim only observation could settle was `incomplete`, and `incomplete` blocks Done. For a closed driver
+much of what it does with a broken volume is undocumented, so Phase 1 could never finish.
+
+**Decision (user, 6 December 2026).** "On what Windows does... that's best effort." Such claims go in a new `observe` list, and a
+driver or checker entry waiting on one has the action `unobserved`. Neither blocks Done. Phase 2 observes what it can on a recorded
+OS build; the rest is listed in the report. `lint-catalog.py` checks the `observe` shape and that `unobserved` has an entry. Applied
+in 9ff33cb.
+
+## SI-056: The 1% review rule cannot be met, and redos do not converge
+
+**Skill:** conventions section 0 ("Review rounds", steps 3 and 4), corpus-pipeline, `_shared/brief-template.md`, review packet tooling
+**Run:** ext4 Phase 1 attempt 2 and VHDX Phase 1 attempt 1, 6 December 2026
+
+**Observed.** Both runs measured the confirmed error rate per unit: settled reviewer-right verdicts over all verdicts.
+
+- **ext4.** The round-1 cases review found 436 confirmed errors in 13,250 claims (3.29%); 31 of 35 areas were above 1%, and so was
+  every invariant area (1.67% to 5.86%).
+  - Redos from the same brief left every area above 1% (state 2.93% to 1.70%, blockmap 4.40% to 1.13%, convert 2.26% to 1.49%), and
+    alloc got worse (2.53% to 7.90%).
+  - Redo analysis: the rate fell only because redo workers cited more lines. On non-citation claims it rose from 6.0% to 8.6%.
+  - Only 15 of 76 redo errors repeated a first-round error.
+  - 31% of confirmed errors came from rules the worker never had: reviewer rules, sweep items and user decisions made after the
+    brief was written.
+  - A pilot alloc redo had one shared rules file and four mechanical gates (`check-citations`, `lint-catalog`, `check_labels`,
+    `check_dates`). It gave 5.16% against 9.98%, and covered 32 records against 52.
+  - Record by record, a redo matched the old area on only 28% of claims, so it cannot verify the old work.
+  - Details: `.corpus-work/ext4/conundrum-review-rate.md` and `review/redo-analysis/report.md`.
+- **VHDX.** Round 3 briefs carried 17 lessons drawn from 558 settle decisions (`error-causes/lessons-r3.md`).
+
+  | Area | Round 1 | Round 2 | Round 3 |
+  |---|---|---|---|
+  | Invariants (layout, log, metadata, bat) | 2.3-11.9% | 1.4-10% | 0-2.2% |
+  | Cases (layout, bat, diff) | 25-35% | 9.7-19% | 1.8-2.6% |
+  | Cases (log, metadata, ops) | 8.5-30% | 4.5-20.6% | 5.3-6.2% |
+
+  - Nine areas ended above 1%.
+  - About 8 of the 40 round-3 case corrections were flip-flops: a claim round 2's settle had fixed, which round 3's independent
+    rewrite stated again and the reconcile let back in.
+  - Two Haiku reviewers wrote no verdicts at all, because their packets ran to 4,500 and 4,800 lines with source excerpts repeated.
+- **Both runs.** What remains is nearly all one class: a claim presented as documented, or as code-backed, when the cited line does
+  not say it. That covers form and effect text, scope that is too broad, and prerequisites that are not needed. Review plus settle
+  catches these, so the settled records are much better than the measured rate. But the rate the 1% rule judges is the worker's first
+  pass.
+
+**Why it matters.**
+- As written, the rule asks for redo after redo with no convergence. It also loses coverage, because each fresh worker splits the area
+  differently.
+- It weighs a missing second citation the same as a wrong rule.
+- It has no stopping point. Both runs stopped on a user decision instead: ext4 with "No more redos. Record the conundrum.", VHDX after
+  round 3.
+
+**Candidate directions (not decided):**
+1. Freeze settled claims, so a later round or a reconcile cannot reintroduce them.
+2. After round 1, run gates, a sweep by defect class and a re-review of changed claims only, instead of full redos. ext4 adopted this.
+3. Make the main class checkable by script: each claim names the phrase it rests on, and a check confirms the phrase is in the quoted
+   line.
+4. Judge the settled result, not the first pass: a second review sample of settled records, with errors graded by severity, a cap on
+   rounds, and "no open high-severity error" in place of "below 1%".
+5. Report errors per record and the non-citation rate alongside the overall rate.
+6. Keep one shared rules file for worker, reviewer and settler, and send rules settled mid-run to running workers as an addendum.
+7. Packets: one copy of each source excerpt, a size cap, retired records left out or shown with their reason and target, and verdicts
+   checked for shape as they are written.
+
+**Decision (user, 7-8 December 2026):** never redo a whole area. User: "If we went at a lower detail and said 'fix these 4 cases only', then we can have at most 4 new errors." A fix unit gets an explicit list of records (or claims); a script rejects any change outside the list; only changed claims are re-reviewed. Also adopted: direction 1 (freeze settled claims), 3 (claim names its phrase, checked by script; see SI-065), 5 (per-record and non-citation rates), 6 (one shared rules file, addenda to running workers), 7 (packet size and one copy per excerpt). Direction 4 replaced by SI-058 and SI-082.
+
+## SI-057: The checks start one git process per citation
+
+**Skill:** `tools/corpus/common/check-citations.py`, ext4 `since_recheck.py`, conventions section 1 (kept scripts)
+**Run:** ext4 Phase 1 attempt 2, 7 December 2026
+
+**Observed.** The citation check on the ext4 cases ran for about 3 hours before the orchestrator stopped it. It started `git show` or
+`git cat-file -e` once per citation (about 6,000). Under the load of the run, starting any process on this Windows machine took 1-6 s
+(`git --version` 1.1-3.9 s; idle it takes 0.04 s). `since_recheck.py` also ran `git describe --contains` once per commit (3-15 s each).
+Worker tool calls slowed from a median of about 1 s to 30-100 s over the run, so Sonnet units took 2-5 hours instead of 30-60 minutes.
+A global PreToolUse hook that started four processes per tool call, and five orphaned watcher loops from the watching session, added to
+the load.
+
+**Change.** `check-citations.py` reads each checkout through one long-running `git cat-file --batch` (same output on a sample and on a
+deliberately broken copy, 21 s to 0.9 s idle); `--searched-sample` fixed. `since_recheck.py` uses one `cat-file --batch-check` per
+checkout and one bulk `git name-rev --peel-tag --name-only --tags` (7x faster; one false mismatch from describe's date cutoff gone).
+Rule for kept scripts: never one process per record; batch git; cache file text.
+
+Applied to check-citations.py (f4a3946). since_recheck.py changed in the ext4 tree, not yet in the skills (see SI-066).
+
+## SI-058: The catalog's correctness is never measured
+
+**Skill:** conventions section 0 ("Review rounds"), corpus-pipeline; extends SI-056
+**Source:** Fable method review of both runs, 7 December 2026
+
+**Observed.** The 2-6% rates are first-pass errors as seen by Haiku reviewers whose own miss rate is unknown. Evidence that it is
+material: sweeps found 297 further field fixes in ext4, many beside defects reviewers had marked `agrees`; 11% of reviewer disagreements
+were overruled; 141 verdicts were `cannot tell`.
+
+**Proposed change.** Replace the 1% rule and whole-unit redos with a measured residual:
+- seed known errors per packet by script (wrong release, flag class, widened scope, swapped action, drawn from the measured cause table);
+  the catch rate per field class is reviewer recall, and decides Haiku or Sonnet per class;
+- a blind re-derivation audit of the settled catalog: a Sonnet auditor gets the stub question and the source only, answers in the
+  structured field, and a script compares; stratified by field class, graded S1 (test wrong) / S2 (build metadata) / S3 (cosmetic);
+- acceptance: no open S1 and a 95% upper bound of at most 1% on S1 (about 300 sampled claims with none found); S2 and S3 reported.
+Agrees with SI-056 directions 1, 2, 4-7. **Decision (user, 7-8 December 2026):** seeded errors are a few one-off calibration tests used to improve the skills (what reviewers catch, per field class, decides models and packet design), not a gate inside every run. No per-run blind audit with a statistical bar; quality per run is bounded by SI-082's fixed passes and limits.
+
+## SI-059: Models write fields a script can derive
+
+**Skill:** conventions section 3, corpus-discover (new step 2b), lint; tooling
+**Source:** Fable method and tooling reviews
+
+**Observed.** About 60% of the 563 classified ext4 errors are in fields a script can compute or check from a table: `since` and
+`written_by` dates (171), `version_signal` (42, ruled on three times mid-run), citation labels (116). Writer names: 280 distinct
+strings in ext4, 34 in VHDX ("New-VHD" and "Hyper-V PowerShell New-VHD").
+
+**Proposed change.** Build a writers table (program or option to first release, by pickaxe; for spec-only formats to first documented
+revision) as discover step 2b, before research, reviewed in full by Sonnet, committed as `catalog/<fs>/writers.tsv`. Workers record
+the writer and option with a citation; a script derives `since`, `written_by.from`, `version_signal` and labels, and checks writer
+names against `sources.json`. Settle first which rule holds: `since == written_by[0].from` (since_recheck) or the earliest `from`
+(check_dates); 99 ext4 cases differ. **Decision (user, 7-8 December 2026):** as proposed. Rule settled: `since` = the earliest `from` across all writer ranges, and `written_by` ranges are sorted by `from`, so since_recheck and check_dates agree.
+
+## SI-060: Scope rules are decided mid-run
+
+**Skill:** corpus-pipeline, corpus-discover (new step 0), new `_shared/rules-template.md`; extends SI-056 direction 6
+**Source:** Fable method review; ext4 and VHDX runs
+
+**Observed.** Writer definition (SI-038, SI-039, SI-040), reserved fields, `since` for reader-only forms and partial checks, default
+options in `requires`, container formats, `version_signal` and the migrated-volume rule were all settled while work ran, then
+re-applied across finished areas (5% of ext4 cost). 31% of confirmed errors came from rules the worker never had. Two scope questions
+were still open at the end of ext4 (SB-360/361 reserved fields, container formats).
+
+**Proposed change.** A pre-flight pilot: run two areas end to end (one structural, one tool-heavy), harvest rules and gates, ask the
+user every scope question at once, then freeze one versioned rules file for worker, reviewer and settler. Seed the template from VHDX
+`lessons-r3.md` (mostly format-generic). Later changes are scripted migrations with re-review of changed claims only; the orchestrator
+makes no rulings mid-run. **Decision (user, 7-8 December 2026):** user asked for a sharper scope so that naming a format implies it. Adopted a default scope in conventions plus a short pilot for format-specific exceptions, then one frozen, versioned rules file for worker, reviewer and settler; later changes by scripted migration with re-review of changed claims only; the orchestrator never rules. Default scope of Phase 1 for <format>: (1) IN: every on-disk form a reader can meet in an image, whoever wrote it (official driver and tools, predecessor drivers of the same format, peer writers) and crash, interrupted-operation and corrupt states; (2) IN: volumes migrated or converted from an older version of the same format; (3) OUT: any other format that wraps or carries it (qcow2, e2image, Android sparse, a container holding a filesystem), each its own run; a format's payload is opaque blocks (see SI-075); (4) OUT as cases: writer behaviour a reader cannot observe (allocation policy, ordering, timing), kept in a writer-recipe list for Phase 2; (5) reserved or unused fields: one invariant per field group, never a case per value; (6) time: from the first release that could write the format to the pinned latest; (7) anything else is a question for the user, record `incomplete` until answered. This answers the two open ext4 questions: container formats out; SB-360/361 become one invariant.
+
+## SI-061: Enumeration and elaboration are one step
+
+**Skill:** corpus-discover (steps 3-5), corpus-invariants (step 2); relates to SI-044, SI-045
+**Source:** Fable method review
+
+**Observed.** One worker both finds the forms and fills every field. Nothing measures recall (what was never listed); a redo matched the
+old area on only 28% of claims, so a second derivation could not be compared; 257-293 `ref:` placeholders had to be mapped.
+
+**Proposed change.** Enumeration produces stubs (ID, one-line form, anchor keys, one key citation), done twice independently with
+different slicing (by anchor list and by source file) and unioned by script: the difference measures recall. Elaboration fills
+fixed-ID stubs in units of 10-15 records and runs the gates before `DONE`. Anchor key `item|group|value` fixed before work (SI-045).
+About +10% production cost. **Decision (user, 7-8 December 2026):** as proposed: enumerate stubs twice with different slicing, union by script (the difference measures recall); elaborate fixed-ID stubs in units of 10-15 records with gates before DONE.
+
+## SI-062: The catalog transcribes the sources but does not ask what a reader gets wrong
+
+**Skill:** conventions section 3 ("Where a form goes", retirement), corpus-discover, corpus-invariants
+**Source:** Fable VHDX audit, 7 December 2026
+
+**Observed.** VHDX is accurate field by field (no wrong byte-level claim found), but incomplete as a reader test plan. The rule "record
+only forms a cited sentence names or a documented writer produces" removed or never created the cases where readers fail: dirty log on
+a read-only open or in a parent of a chain; a log entry split across the ring end; one bad region table copy; multi-level chain
+resolution (middle disk not present or partial, child larger than parent, mixed block sizes, 4K sectors); `parent_linkage2`;
+malformed locator and metadata tables; truncated files; VirtualDiskSize extremes; non-zero reserved slack; chain cycles; nearly all
+cross-feature combinations. Estimate: 40-50 cases and 10-12 invariants missing. Retirements for "no documented writer" lost reader
+coverage (LOG-024, LOG-032, PLOC-006/011/013). About 30 of 218 cases are operation or observation placeholders with no on-disk form
+(MIRROR-001..004, TYPE-005/006/007, STATE-005, COMPACT-004/005, RESIZE-005/006, CONVERT-005); about 8 duplicate pairs.
+
+**Proposed change.** Add a reader-driven step after research: per structure, list what a reader must decide (each field's range,
+each redundancy, each chain or replay path, each pair of interacting features) and make a case or invariant for each, built by a
+field edit when no writer produces it (status `reader-only`). Retire a form only when no reader could meet it, never for lack of a
+writer. Cases must name an on-disk form; operations and observations go to a writer-recipe list. **Decision (user, 7-8 December 2026):** as proposed.
+
+## SI-063: check-citations passes things it should not
+
+**Skill:** `tools/corpus/common/check-citations.py`
+**Source:** Fable tooling review
+
+**Observed.**
+- A negative search whose pathspec matches no file passes: `git grep` exits 1, read as "no match". A typo in `paths` passes forever.
+- When `<name>/<tag>/` is a checkout, the file on disk is read, not the blob at the tag; a moved or edited checkout verifies against
+  the wrong text.
+- Window ±5 lines with substring match and no minimum quote length: 584 of 8,328 ext4 quotes are under 20 characters (`-Fixed`,
+  `not_equiv = 1;`). In one-paragraph-per-line documents ±5 lines spans 11 paragraphs.
+- The `result` field is never read; prose after "no match" goes unchecked. Range refs (`path:10-20`) read as line 10.
+- Commit citations: only existence is checked, not `at` or the quote. `at` is not checked against `sources.json`.
+- Two regex dialects (ERE for git, Python `re` for documents), both case-sensitive.
+
+**Proposed change.** `git ls-tree` each search path first; always read the blob; window 0 for documents and a minimum length or
+uniqueness rule for quotes; exact `result`; ranges; commit `at` = first release and quote in message or diff; `at` must be a known
+tag or revision. **Decision (user, 7-8 December 2026):** as proposed (all fixes).
+
+## SI-064: lint-catalog has vacuous and missing checks
+
+**Skill:** `tools/corpus/common/lint-catalog.py`
+**Source:** Fable tooling review
+
+**Observed.**
+- The version-citation check passes any `at` (`VERSIONED` matches `v7.3`, `8.0`, section numbers): 1,018 of 1,018 ext4 and 313 of 313
+  VHDX passed.
+- `'[^']*'` pairs apostrophes, hiding text between two possessives from the hedge scan (VHDX-INV-META-010 hides "may"); "largest
+  possible" fires as a hedge.
+- No cross-record checks: duplicate IDs, sort order (ext4 `cases.jsonl` is not sorted), links to missing or retired records,
+  `supersedes`/`superseded_by` reciprocity (2 broken in ext4), `moved_to` as an ID (4 VHDX free text), `interacts_with` symmetry
+  (1,608 ext4 and 576 VHDX one-way). A non-object JSON line crashes it.
+- No format check on `since`/`from` (VHDX has free-text `since`), `requires` options not checked against the tool-options anchors,
+  `startswith(PRODUCIBLE)` accepts any suffix, ledger schema unknown (`recorded_as` vocabulary drifted between decide units).
+- Effect words are not checked against action classes: all 359 VHDX actions are `unobserved`, yet 32 invariants say repair and 20 say
+  refuse.
+
+**Proposed change.** Fix the version-citation rule (a commit ref, or a citation whose `at` equals the `since` release); quote-aware
+hedge scan; a file-level pass for IDs, order and links (auto-mirror symmetric links); enums for `since`, `basis`, `version_signal`,
+`recorded_as`; ledger schema; effect-word vs action leads. **Decision (user, 7-8 December 2026):** as proposed; symmetric links are mirrored automatically.
+
+## SI-065: Nothing checks that the quote supports the claim
+
+**Skill:** new `tools/corpus/common/check-support.py`, conventions section 3; SI-056 direction 3
+**Source:** Fable tooling and method reviews
+
+**Observed.** The largest error class in both runs is a claim the cited line does not say. A probe: hard tokens (numbers, hex,
+UPPER_SNAKE, snake_case, CamelCase) in `name`, `logical_effect`, `rule` and `break.how` absent from every quote and ref symbol of the
+record: VHDX cases 52 of 521, VHDX invariants 9 of 183, ext4 807 of 2,392 (486 records).
+
+**Proposed change.** A lexical gate: every hard token in a claim appears in its quote window or is listed in a `derived` field. Claims
+that are only "the cited line says X" go to scripts, not reviewers (about 45% of the 13,250 ext4 reviewed claims). Reviewer packets
+are prebuilt with one copy of each excerpt and a size cap so reviewers need no tool calls. **Decision (user, 7-8 December 2026):** as proposed: blocking gate.
+
+## SI-066: The ext4 orchestrator's gates are not shared tools
+
+**Skill:** `tools/corpus/common/`, conventions section 1
+**Source:** Fable tooling review; ext4 run
+
+**Observed.** ext4 wrote its own `check_dates.py` + `gitrel.py`, `check_labels.py`, `find_dups` (in merge_cases.py),
+`build_writers_table.py` (uncommitted), `since_recheck.py`, `coverage.py`, `unmapped_anchors.py`. They are generic apart from
+docstrings and hard-coded bits (`"linux"` as the unprefixed tree, the block-I/O regex, an e2fsprogs directory heuristic).
+`since_recheck.py` never recomputes `since` by pickaxe, though conventions section 0 step 1 says it does.
+
+**Proposed change.** Move them to `common/` behind small per-format plug-ins (language scanner for labels: C, rst/markdown, numbered
+spec text; a per-format writers table and regex rules for dates). Add a duplicate-candidate tool (name ratio and identical cited-line
+sets: ext4 3 groups, VHDX 6 + 10) and a commit check. **Decision (user, 7-8 December 2026):** as proposed. User: include it even though most of it serves open-source drivers.
+
+## SI-067: Spec-only formats have no mechanical anchors or dating
+
+**Skill:** corpus-discover (step 2), corpus-invariants, corpus-version-survey; extends SI-053, SI-054
+**Source:** Fable method and tooling reviews
+
+**Observed.** For VHDX, invariants came from model reading; 20 settle decisions were rules that added a clause, 43 break offsets were
+wrong, 47 `basis` values. `since` is dated by product name, not by revision: of 2,212 [MS-VHDX] quotes, 249 first appear in revisions
+2.0-8.0, on 108 records whose `since` still says "Windows 8" (probe: 0.06 s for 12 revisions).
+
+**Proposed change.** Extract every MUST/SHOULD/MAY sentence and every layout-table row by script as the anchor list; `rule` is the
+sentence verbatim; `break` offsets computed from the table row; prose no line states goes to `observe`. Date each quote by the earliest
+revision whose text contains it (fuzzy match to separate rewording); `since` from a closed per-revision product list; flag errata that
+touch a cited line; a web snapshot cannot be the only support for `since`. **Decision (user, 7-8 December 2026):** as proposed.
+
+## SI-068: The orchestrator runs the queue in its own context
+
+**Skill:** conventions section 0, corpus-pipeline; extends SI-048
+**Source:** Fable method review; ext4 run
+
+**Observed.** ext4 `STATE.md` reached about 150 KB, mostly one line per review batch (188 batches). The orchestrator reached 85%
+context, misread an ID range as free (7 collisions warned by message), and twice dispatched a second writer into a folder already in
+use (ledger settle on resume). A reserved-fields question was held for hours without being asked.
+
+**Proposed change.** A driver script owns the queue, per-unit locks, tallies and gate runs; the orchestrator reads one table per step
+plus exceptions and spends its context on pre-flight, the rules file and the audit. A unit folder refuses a second writer. Questions
+are asked when raised. **Decision (user, 7-8 December 2026):** as proposed. User note: the driver and small units set a natural limit on speed, and may also carry SI-044's gated cross-reference items and SI-060's scope migrations.
+
+## SI-069: Unit size and machine load are not managed
+
+**Skill:** conventions section 0, `_shared/brief-template.md`
+**Run:** ext4 Phase 1 attempt 2, last stretch (6-7 December 2026)
+
+**Observed.**
+- Settle and decide units covered 4-5 areas or about 17 change points each and ran 2-5 hours (inv-settle-e 318 min, version-decide
+  CP 1-17 235 min); the step waited on the slowest.
+- Parallelism was fixed at about 15 regardless of tool-call latency, which grew with load (see SI-057); more workers made each slower.
+- A worker's background check ran 3 hours with four leftover processes; watcher loops outlived their monitors.
+- A third of active time ran with fewer than 5 workers, because the next step waited on a barrier (whole review round before any settle).
+
+**Proposed change.** One area or about 8 change points per settle/decide unit; pipeline by area (settle an area as soon as its reviews
+are back); size parallelism to measured tool latency; workers start no background process that outlives the unit, and the
+orchestrator clears leftovers at unit end. **Decision (user, 7-8 December 2026):** as proposed.
+
+## SI-070: Phases 2-4 assume a mountable file tree
+
+**Skill:** conventions section 4 (trigger, proof, `subject`/`control`), corpus-describe sections 2-5, case `applies_to`
+**Source:** Fable skills review
+
+**Observed / expected.** For VHD, VHDX, VMDK, VDI, DMG, MBR, GPT, APM, registry hives and WIM there is no `$MNT` to write a subject
+into. The logical content of a container is a virtual block map, of a partition table an entry list, of a hive a key/value/security
+tree.
+
+**Proposed change.** A `kind` per format in `sources.json` (filesystem, container, partition table, archive, database), each with its
+own trigger/proof contract and logical-manifest core. **Decision (user, 7-8 December 2026):** Phase 2 concern. User: Phase 2 will always require mounting (Linux capabilities, Windows with admin, or a Windows VM with disks mounted from outside); "we'll find a way". Priority now: Phase 1 scenarios and cases as close to perfect as possible.
+
+## SI-071: "One official driver" does not fit formats with peer writers or no origin
+
+**Skill:** conventions section 3 ("Writers", "Where a form goes"), corpus-discover step 1; extends SI-039, SI-053
+**Source:** Fable skills review
+
+**Expected.** Rock Ridge is written only by mkisofs/xorriso; MBR has no origin; SquashFS's kernel only reads. For FAT, exFAT, HFS+, UDF
+and NTFS the open Linux driver would become the authority and its version would set `since`.
+
+**Proposed change.** `writers` becomes a ranked set with roles (reference writer, common writer, reference reader); "Where a form goes"
+keys on the reference reader; an open secondary implementation is citable as observed, never as authority or for `since`. **Decision (user, 7-8 December 2026):** as proposed. User: outside open-source implementations it is best effort: discover the cases, create the images, observe the behaviour.
+
+## SI-072: Seeded random file content defeats compression, dedup and zero detection
+
+**Skill:** corpus-build section 2, DESIGN ("Deterministic file content")
+**Source:** Fable skills review
+
+**Expected.** NTFS compression, Btrfs, SquashFS, WIM, DMG chunk types, HFS+ decmpfs, VMDK streamOptimized and zero blocks in
+VHDX/VMDK/VDI: writers store incompressible data raw, so every such proof ends `could-not-trigger`.
+
+**Proposed change.** Declared content classes (zeros, short-period, target-ratio compressible, incompressible, duplicate-of(file)),
+recorded in the manifest. **Decision (user, 7-8 December 2026):** with SI-070 (Phase 2 build).
+
+## SI-073: No authority class for reverse-engineered formats
+
+**Skill:** corpus-discover step 1, conventions (`basis`); extends SI-053, SI-055
+**Source:** Fable skills review
+
+**Expected.** DMG/UDIF, registry hives, HFS+ compression, VDI, VMDK seSparse, WIM LZMS/ESD have no vendor specification. A libyal
+document would be named authority and every case marked `specified`.
+
+**Proposed change.** A third authority class `reverse-engineered` with its own `basis` value; such cases need two independent sources
+or a Phase 2 observation, and `observe` is mandatory. **Decision (user, 7-8 December 2026):** as proposed. User: everything in Phase 2 is backed by an observation on a running system.
+
+## SI-074: Oracles and environments exist only for Linux and Windows filesystems
+
+**Skill:** `_shared/environments.md`, conventions section 4, corpus-describe section 3; relates to SI-052
+**Source:** Fable skills review
+
+**Expected.** HFS+, DMG, APM need macOS; VHDX/VHD the Hyper-V role; VMDK/VDI vendor products; hives a Windows kernel; WIM DISM. VHDX,
+VMDK, VDI and hives have no official offline dumper, so a proof worker would write its own parser or use qemu-img/libyal (a third
+guess as oracle). `Mount-VHD`, `diskpart`, `sudo mount` clash with the no-elevation rule.
+
+**Proposed change.** An oracle registry per format (tool, pedigree, code shared with the reader under test) and a "sole or third-party
+oracle" evidence grade; environment rows for macOS, Hyper-V, VMware, VirtualBox, DISM and media emulation; a pre-elevated build host
+that workers call. **Decision (user, 7-8 December 2026):** with SI-070 (Phase 2 environments and oracles).
+
+## SI-075: Layers, views and multi-file images cannot be expressed
+
+**Skill:** case `requires`, plan.json, dataset layout, corpus-describe
+**Source:** Fable skills review
+
+**Expected.** Stacks (GPT in VHDX in a differencing chain; DMG holding APM holding HFS+; hybrid ISO); views (ISO primary, Joliet, Rock
+Ridge, UDF bridge, El Torito; WIM indexes; Btrfs subvolumes; multisession); file sets (VMDK descriptor and extents; VHD/VHDX/VDI parents
+with build-machine paths in the locator; split WIM; hive plus `.LOG1/.LOG2`; external journals).
+
+**Proposed change.** An image is `files[]` with roles; manifests get named `views` (generalising as-is/replayed); cross-catalog
+`requires: {"format", "case"}`; a `stack` entry in the plan. **Decision (user, 7-8 December 2026):** partly. Adopted: an image is `files[]` with roles (descriptor, extent, parent, log); containers live in filesystems. Rejected: cross-format stacks and cross-catalog `requires`. User: "restrict our formats to not say anything about their contents. It's opaque blocks. Ext4 may hold a file, which itself is a vhdx. We don't care for our samples." Views within one format (ISO primary, Joliet, Rock Ridge) stay in that format's catalog.
+
+## SI-076: Mastered and read-only formats have no trigger model
+
+**Skill:** conventions section 4, corpus-plan, corpus-build section 4
+**Source:** Fable skills review
+
+**Expected.** ISO, UDF, SquashFS, WIM and DMG are built from a staging tree plus tool options; nearly every case is image-wide; the
+staging host filesystem limits what can be staged (case collisions, xattrs, device nodes); multisession, VAT and unfinalised UDF need
+ordered runs on emulated media.
+
+**Proposed change.** A staging-style trigger (`$STAGE`, an option fragment, ordered steps, pseudo-file definitions) and a
+media-emulation environment. **Decision (user, 7-8 December 2026):** with SI-070 (Phase 2 trigger model).
+
+## SI-077: Versions assume release tags or OS builds
+
+**Skill:** conventions (`since`, `written_by`, `version_signal`), corpus-version-survey; extends SI-037
+**Source:** Fable skills review
+
+**Expected.** UDF revisions 1.02-2.60, Rock Ridge/SUSP, SquashFS 1.x-4.0 (old ones only from old tools, some big-endian), VMDK across
+vendors, hive versions 1.3/1.5/1.6, WIM, DMG: `since` has no dated source, stays `incomplete` and blocks Done.
+
+**Proposed change.** `since` may be a specification revision, or `undated` with a `searched` entry; cut-offs by revision;
+`version_signal` extended (signature variant, descriptor key, "required" bits). **Decision (user, 7-8 December 2026):** counterproposal: for formats without release tags, `since` is the format version number written on disk (hive 1.5, SquashFS 4.0, VMDK version 3); software releases are not tracked for them. User: "Our main focus is the disk formats, not a complete encyclopedia on formats."
+
+## SI-078: The invariant vocabulary assumes mount plus fsck
+
+**Skill:** corpus-invariants (actions, Done), `lint-catalog.py` action lists
+**Source:** Fable skills review
+
+**Expected.** ISO, SquashFS, VHD, VMDK, VDI, GPT, MBR, DMG and hives have no checker, so "at least one checker entry" is unreachable.
+The commonest real behaviour, falling back to a redundant copy (GPT backup header, VHD footer copy, VHDX dual headers, FAT copies, UDF
+anchors, hive logs), has no action.
+
+**Proposed change.** Add `uses-redundant-copy` and attach/read-range actions; checker optional with a `searched` "none exists"; for
+specifications, shall/must sentences as the invariant anchors (SI-067). **Decision (user, 7-8 December 2026):** as proposed: add `uses-redundant-copy` (and attach/read-range actions); a checker entry is optional when a `searched` entry shows none exists.
+
+## SI-079: Device and reader parameters are missing
+
+**Skill:** plan.json `format`, corpus-describe volume record, DESIGN schema
+**Source:** Fable skills review
+
+**Expected.** Sector size (512, 4Kn, 2048) and device length decide where GPT backups and UDF anchors sit, and a raw image carries
+neither ("grown after creation" is a common state). A FAT short name decodes by a reader-chosen OEM code page; Joliet-versus-Rock-Ridge
+preference is a reader choice; case folding (NTFS `$UpCase`, exFAT upcase, HFS+ decomposition) is lookup behaviour, not a listing;
+ISO, FAT and UDF timestamps are structured local time; ISO both-endian fields can disagree.
+
+**Proposed change.** A `device` record, `reader_parameters`, lookup test vectors ("name X opens object Y, name Z does not"), structured
+raw timestamps. **Decision (user, 7-8 December 2026):** as proposed (all four are Phase 1 fields).
+
+## SI-080: No rule for format families and shared sub-catalogs
+
+**Skill:** conventions section 2 (IDs per `<FS>`), corpus-prove-case, review rounds
+**Source:** Fable skills review
+
+**Expected.** Whether ext2/3/4, FAT12/16/32, or ISO plus its extensions are one catalog or several is undefined. Shared material
+(compression codecs, partition tables inside containers) would be rediscovered per format. One VM boot per case on Windows or macOS
+is unaffordable.
+
+**Proposed change.** A family rule; shared sub-catalogs (codecs, partition tables) referenced across formats; proving batched per
+format configuration on VM hosts. **Decision (user, 7-8 December 2026):** one catalog per family only when the members are really similar (FAT12/16/32 one catalog if so); ISO keeps its extensions in the ISO catalog unless an extension is large enough to be a format of its own. No shared sub-catalogs: payload is opaque (SI-075). Compression codecs stay with the format that uses them (orchestrator's inference, not stated by the user).
+
+## SI-081: The coverage and ledger steps spend work a rule could save
+
+**Skill:** corpus-discover (step 1 sources, coverage step), corpus-version-survey (step 5 brief)
+**Run:** ext4 Phase 1 attempt 2, last stretch
+
+**Observed.** Coverage found 1,820 uncovered files, 1,393 of them e2fsprogs `tests/`; triage kept 12 entries; 6 of 11 Sonnet reading
+groups (2-4 h each) found no new case; about 11% of the last stretch's cost for about 17 cases. The four version-decide units each
+chose their own `recorded_as` words and extra fields; a 3.4-hour assemble unit normalised them.
+
+**Proposed change.** Skip rules (test data, build glue, translations) decided in step 1 when sources are fetched, written to
+`sources-skipped.tsv` by script; the decide brief carries the exact ledger schema and vocabulary, checked by lint (SI-064). **Decision (user, 7-8 December 2026):** no rule-based skipping. Uncovered files are triaged cheaply, by a Haiku skim or a grep/script for structure and field names, and Sonnet reads only the flagged files. The decide brief carries the exact ledger schema and vocabulary, checked by lint.
+
+## SI-082: Review, settle and fix loop on every new output, so the run has no end
+
+**Skill:** conventions section 0 ("Review rounds"), corpus-pipeline, "Done means" in corpus-discover, corpus-invariants and
+corpus-version-survey; relates to SI-056, SI-058
+**Run:** ext4 Phase 1 attempt 2, 5-7 December 2026
+
+**Observed.** Every output that changes records is reviewed, the review's disagreements are settled, the settle changes records and
+sometimes adds new ones, and those go to review again. Nothing says when the chain stops.
+- 696 worker units so far: 152 production, 403 review, 71 re-review, 31 settle, 9 redo, 30 fix/gate/apply.
+- After the main areas were done, the last two days were almost all follow-on rounds: invariant re-reviews, settle-a..e, interactions
+  review and settle, coverage review and settle, ledger review, settle, review of the settle's new cases, settle-2, final-cases review,
+  and then since fixes in 8 slices.
+- A settle often adds records (ledger settle: 8 new cases, 74 changed rows), and the reviewers of those records then disagree with the
+  settle itself (ALLOC-990 and FILESIZE-990 to be retired; the migrated-case ruling undid part of it), which needs a further settle.
+- New gates find new defect classes late: the since recheck, run on the full catalog once it was fast enough, reported about 410
+  dating errors in 301 records already reviewed and settled, starting another fix and review round.
+- The run ended because the user set a deadline, not because a stopping rule was met.
+
+**Why it matters.** Cost and wall clock are open-ended, and each round adds new first-pass records that need their own round. A run
+that cannot say "done" cannot be scheduled across dozens of formats.
+
+**Proposed change.**
+- A fixed pipeline per output with a fixed number of passes: produce, gates, one review, one settle, gates. Records a settle creates or
+  rewrites get gates and a re-review of the changed claims only, once; what is still disputed after that is marked `incomplete` with
+  the dispute, not sent round again.
+- All mechanical gates (dates, labels, links, support, citations) run on every unit before review, not at the end, so late defect
+  classes are found early (SI-059, SI-063 to SI-066).
+- Stopping rule from the measured residual (SI-058): when the audit sample meets the bar, the step is done; otherwise fix by defect
+  class and re-audit, at most once.
+- A run budget in the plan (units or hours per step); reaching it ends the step with an honest report of what is left.
+
+**Decision (user, 7-8 December 2026):** as proposed: fixed passes, one re-review of changed claims then `incomplete` to the user, gates before review, a budget per step. User: "we definitely need limits. Hopefully we can improve the skills so much that we don't hit them."
+
+## SI-083: Phase 1 tries to prove every claim instead of discovering cases
+
+**Skill:** DESIGN, corpus-pipeline (main skill), corpus-discover, corpus-invariants, corpus-version-survey, conventions, common tools;
+supersedes parts of SI-043, SI-059, SI-063, SI-064, SI-065, SI-067
+**Source:** user, after the SI decisions round, 8 December 2026
+
+**Observed.** Attempt 2 cost 2.4x attempt 1, mostly on rigor: a verified quote for every claim, release dating for every claim, and
+review, settle and fix rounds on whether a cited line says exactly X. Cases rose only about 20% (847 to 1,039), and the Fable reviews
+found the remaining problems are mainly missing scenarios (ext4 15-25 cases, VHDX 40-50), not wrong ones. The tools decided in this
+round (strict citations, support gate, derived dates, revision dating) would add more of the same. The user: the project's scope
+ballooned because it was unclear whether Phase 1 describes the formats in their entirety, with machine-checkable claims, or
+something softer and more prose-like.
+
+**Why it matters.** Every Phase 2 result is backed by an observation on a running system (SI-073 decision). So a wrong Phase 1 claim
+is cheap (Phase 2 builds, observes and corrects it) while a missing scenario is expensive (nothing downstream finds it).
+
+**Decision (user, 8 December 2026):** "Let's refocus so we're more on the discovery side of the formats in phase 1, and recall that
+phase 2 is the construction part." A main skill holds the phases as designed and states that Phase 2 is the building part.
+- Phase 1 is discovery: recall of scenarios (what a reader can meet), with enough structure for Phase 2 to build each one.
+- Structured where a script or Phase 2 consumes it (ID, area, one-line scenario, build recipe: writer and options or field edit with
+  offsets, requires/excludes, device, files with roles, expected reader result in the fixed vocabulary, confidence); prose elsewhere
+  (rationale, history, notes). Citations are pointers (file and line or section), not verified quotes.
+- Rigor in proportion to whether Phase 2 can catch the error: byte layouts used for field edits stay exact; reader and checker
+  behaviour can be soft (Phase 2 observes it); `since` is coarse ("needs an old writer" and which), not an exact release per claim.
+- Review asks "what scenario is missing, and can this be built", not "is this claim exactly supported".
+- Effect on this round's decisions: SI-043, SI-059 (derived fields beyond a coarse writer era), SI-063, SI-064 (beyond a light schema
+  lint and the link/duplicate checks), SI-065 and SI-067 (revision dating) are superseded and not applied. SI-067's spec anchor
+  extraction stays as a recall aid. Recall, scope, limits, driver and record-shape decisions stand.
+
+## SI-084: Tool options are treated as a source of cases instead of build recipes
+
+**Skill:** conventions (anchor lists, "Where a form goes"), corpus-discover (anchor lists, mapping, coverage), `unmapped-anchors.py`
+**Run:** ext4 Phase 1 attempt 2; user, 8 December 2026
+
+**Observed.** ext4's anchor lists hold 612 tool-option rows (mke2fs 179; tune2fs 124, debugfs 99, e2fsck.conf 58, e2fsck 43,
+environment variables 32, fuse2fs 25, resize2fs 17 and others), 233 mount options and 157 ioctls, and the rule was that every anchor
+row maps to a case or is dispositioned. All 2,479 anchor-map rows were mapped; the tool-option rows alone point at about 586
+distinct cases, and 157 cases exist only because of a tool, mount or ioctl row (debugfs 89, tune2fs 50). `item|group|value` keys on
+option lists produced the 1,273 then 2,150 near-duplicate pairs (SI-045), and Fable counted 70-90 writer-policy cases. The user:
+"Surely there aren't 600 named fields in ext4 we need to test because some tool is capable of setting it. We test the fields because
+we know that specific values hold specific meanings - we don't need to test exhaustively if we can parse e.g. each value in an enum."
+
+**Decision (user, 8 December 2026):** cases come from on-disk meaning, not from what a tool can set.
+- Case sources are the structures, fields, flags and enum values a reader parses. Tool options, configuration keys, environment
+  variables, mount options and ioctls are build recipes and recall hints: they fill a case's build recipe ("produced by mke2fs -O
+  metadata_csum") and may point at a meaning not yet listed, but they do not need a case each and are not counted in coverage.
+- A field gets one case per value class that changes how a reader interprets the structure (layout, size, which other fields are
+  valid, which algorithm applies). Values that are plain data (counts, timestamps, UUIDs, labels) are parsed by the same code: one
+  representative case, plus the reader-driven edges (minimum, maximum, unknown or reserved value) from SI-062.
+- An enum gets one case per value only where the reader must branch on the value; otherwise a representative value and an invariant
+  for unknown values.
+- Options with no on-disk effect (runtime mount options, checker configuration, environment variables that only change tool
+  behaviour) are out of scope; options that only reach a meaning another option already reaches add a second recipe to the existing
+  case, not a case.
+
+## SI-085: No completeness criterion for the case set
+
+**Skill:** corpus-pipeline (main skill), conventions, corpus-discover (reader-driven step, "Done means"), review packets
+**Source:** user, 8 December 2026
+
+**Observed.** Phase 1's "Done means" checks that listed anchors are mapped and records are well formed. Nothing states what the case
+set as a whole must achieve, so completeness was judged by coverage of sources (every file read, every anchor mapped), which rewarded
+tool-option cases (SI-084) and still missed reader scenarios (SI-062).
+
+**Decision (user, 8 December 2026):** "Cases should be designed so that when we cover all of them, we can reasonably say that we
+won't encounter an image out there which has e.g. a longer length file name we've never encountered before, or some weird casing, or
+some directory tree format we've never seen before and so on."
+- The goal of the case set is that every image met in the wild falls into a class some case covers. Completeness is judged against
+  the variation a reader can meet, not against the sources read.
+- For each structure, list its dimensions of variation and partition each into classes, each with a case: lengths and counts
+  (0, 1, typical, the format's maximum, and where a value spills into another block or a different representation); character
+  set, encoding, casing and normalisation; alternative representations of the same data (e.g. linear, hashed and inline
+  directories; direct, indirect and extent mapping); nesting and depth; ordering; holes, sparse and unwritten regions; versions and
+  feature combinations that change the layout; redundant copies and damaged or interrupted states.
+- Review asks: "could a real image fall outside every class listed here?" A yes is a missing case.
+- The limit (user, same day): "We don't need to scan the Internet for a disk image with just that byte more .. it is allowed to say
+  that we don't support some undocumented format because it's indistinguishable from corruption." Classes come from what the
+  sources (specification, reference reader and writers, known writers) define or produce. A variant no source documents and no known
+  writer produces is not hunted for; a reader may treat it as corruption, and the catalog records that stance as an invariant (the
+  reader rejects or ignores it) rather than as a case. No searching for sample images in the wild.
+

@@ -1,125 +1,116 @@
 ---
 name: corpus-invariants
-description: Phase 1 of the filesystem conformance corpus, second artifact - list every rule a filesystem's on-disk structures must satisfy (checksums, bounds, counts, tree shape, no loops) as numbered failure cases, each with how to break it and what the official driver and checker actually do when it is broken. Use this when asked about corruption handling, validation, strict or lenient reading, failure or error cases, robustness tests, fsck problem codes, or what a reader should do with a damaged volume.
+description: Phase 1 of the disk format conformance corpus, second artifact - discover the rules a format's on-disk structures must satisfy (checksums, bounds, counts, tree shape, redundant copies, no loops) as numbered failure scenarios, each with the exact edit that breaks it and what the reference reader and checker are expected to do. Use this when asked about corruption handling, validation, strict or lenient reading, failure or error cases, robustness tests, fsck problem codes, redundant copies, or what a reader should do with a damaged volume.
 ---
 
-# Invariants: the failure-case catalog
+# Invariants: the failure scenarios
 
-The feature catalog (`corpus-discover`) lists the forms a filesystem takes when its official writers write it. This skill lists the
-other side: the rules those forms obey, so that a reader can be tested on what happens when one is broken. It is part of Phase 1 and
-has its own artifact, `catalog/<fs>/invariants.jsonl`.
+The feature catalog (`corpus-discover`) lists the forms the writers produce. This skill lists the other side: the rules those forms
+obey, so a reader can be tested on what happens when one is broken. It is part of Phase 1 and writes `catalog/<fs>/invariants.jsonl`.
 
-Flipping any bit of an image is a failure, which would make trillions of cases. Almost every flip breaks one of a few hundred rules,
-so the catalog counts rules, not bits: one case per rule. Random bit flips are left to fuzzing (`corpus-consume`), which needs no
-expected answer beyond "no crash, no hang".
+Flipping any bit is a failure, which would make trillions of cases. Almost every flip breaks one of a few hundred rules, so the
+catalog counts rules, not bits: one record per rule. Random bit flips are left to fuzzing (`corpus-consume`).
 
-Read [../_shared/conventions.md](../_shared/conventions.md) first: layout, IDs, the orchestrator and worker roles and the review
-rounds (section 0), the record rules (section 3) and the rules in section 5 all apply here.
+As in discovery, recall comes first, and Phase 2 settles the behaviour by building each break. What must be exact is the break
+itself: the structure, field, offset, size and checksum handling, because Phase 2 runs it as written.
+
+Read [../_shared/conventions.md](../_shared/conventions.md) first: roles and the review pipeline (section 0), the record and the action
+vocabulary (section 3), the scope (section 7). The rules file's section 7 applies to every record.
 
 ## Record behaviour, not a policy
 
-Whether a reader stops or carries on when a rule is broken is the reader's policy, and it depends on what the reader is for: a
-recovery tool reads as much as it can, while a driver that aims to behave like the official one refuses where it refuses. The corpus
-does not choose. It records, as cited facts, what the official programs do, and a consumer derives its own policy from them later.
+Whether a reader stops or carries on when a rule is broken is the reader's policy. The corpus records what the reference programs do,
+and a consumer derives its own policy. Per invariant:
 
-For each invariant:
+- **What the reference reader does**, per path where they differ (`read`, `write`, `mount`), from the vocabulary in conventions
+  section 3: `refuse-mount`, `mount-ro-only`, `error-on-access`, `remount-ro`, `warn-continue`, `uses-redundant-copy`,
+  `refuses-attach`, `attaches-read-only`, `read-range-fails`, `not-detected`, `unobserved`. A check made only on allocate, free or
+  lazy-init paths is a `write` entry. When it depends on a mount option or volume setting (ext4 `errors=`), say so in `depends_on`.
+- **What the checker does**, if the format has one: `fix-no-loss`, `fix-discards-data`, `report-only`, `abort`, `not-detected`,
+  `unobserved`, with the problem code where there is one. A checker entry is left out when the format has no checker.
 
-- **What the driver does** (the official driver: for ext4 the Linux kernel's ext4 driver, for NTFS Windows' `ntfs.sys`), per path
-  where they differ (`read`, `write`, `mount`), as one of:
-
-  | Action | Meaning |
-  |---|---|
-  | `refuse-mount` | the mount fails |
-  | `mount-ro-only` | a read-only mount goes on; a read-write mount is refused |
-  | `error-on-access` | it mounts, and accessing the object returns an error (on Linux `-EIO`, `-EFSCORRUPTED`, `-EFSBADCRC`; on Windows `STATUS_FILE_CORRUPT_ERROR`, `STATUS_DISK_CORRUPT_ERROR`) |
-  | `remount-ro` | meeting it switches the mounted volume to read-only |
-  | `warn-continue` | it logs the problem and carries on |
-  | `not-detected` | the driver does not check it (with the search or observation that shows it) |
-
-  A check made only on allocate, free or lazy-init paths is recorded on the `write` path. When the action depends on a mount option
-  or a volume setting (on ext4 `errors=continue` against `errors=remount-ro`, a feature flag), record that in `depends_on`, and the
-  default the official format tool sets.
-- **What the checker does** (the official checker: for ext4 `e2fsck`, for NTFS `chkdsk`), as one of `fix-no-loss`, `fix-discards-data`, `report-only`, `abort` or
-  `not-detected`, with the problem code. Say what the fix changes when data is lost.
-
-Each action is cited at the check site, with a quote; for a closed driver, at the documentation or at a committed observation of
-the driver on a recorded OS build (conventions section 1, `observations/`). Generic operating-system code the driver relies on counts
-as the driver when it makes the check (on Linux the VFS, `verify_dirent_name` in `fs/readdir.c`).
+Write what the sources say, with a pointer to the check site or the document; `unobserved` where they do not say. Phase 2 observes it.
 
 ## Where the rules come from
 
-Anchor-style lists, extracted by script, so the catalog can be checked for completeness:
+Lists extracted by script into `catalog/<fs>/invariants/*.tsv`, each row with a `key` column (`item|group|value`), so the catalog
+can be mapped for completeness:
 
-- **The checker's problem table.** For ext4, `e2fsck/problem.c` and `problem.h`: every inconsistency e2fsck knows, with a code, a
-  description and the fix. Each problem code maps to an invariant or is set aside with a reason.
-- **The driver's own checks.** Every site that reports corruption (for ext4: `ext4_error`, `EXT4_ERROR_INODE`, `-EFSCORRUPTED`,
-  `-EFSBADCRC`) and every validation function (`__ext4_check_dir_entry`, `ext4_ext_check`, ...). Each site maps to an invariant.
-  A closed driver has no sites to list; its event-log messages and documented error codes take their place.
-- **Checksums.** Every checksummed structure is an invariant of its own ("checksum matches").
-- **The checker's test suite.** For ext4, e2fsprogs `tests/`: mostly a damaged image plus the expected repair. Each test is a
-  ready-made example of one or more invariants; cite it. These tests are read here, not in `corpus-discover`.
-- **Leads from discover.** Forms no official writer produces that the official driver or checker refuses or repairs
-  (conventions section 3, "Where a form goes").
+- **The checker's problem table.** For ext4, `e2fsck/problem.c`: every inconsistency e2fsck knows. Each code maps to an invariant or
+  is set aside with a reason.
+- **The reader's own checks.** Every site that reports corruption (`ext4_error`, `-EFSCORRUPTED`, `-EFSBADCRC`) and every validation
+  function. A closed driver's documented error codes and event messages take their place.
+- **Specification requirements.** For a specification, `spec-anchors.py` writes the MUST, SHOULD and MAY sentences to
+  `invariants/spec-rules.tsv` (and the layout rows, which give the break offsets, to `anchors/on-disk/spec-layout.tsv`). A MUST or
+  SHALL sentence about stored bytes maps to an invariant; SHOULD and MAY are leads (rules file section 7).
+- **Checksums and redundant copies.** Every checksummed structure is an invariant ("checksum matches"); every duplicated structure
+  (backup header, second region table, footer copy) gives "the copies agree" and "one copy is bad", where `uses-redundant-copy` is the
+  usual action.
+- **Reserved or unused fields.** One invariant per field group: non-zero bytes there (conventions section 7).
+- **The checker's test suite.** For ext4, e2fsprogs `tests/`: mostly a damaged image plus the expected repair. Each test is an example
+  of one or more invariants; point to it.
+- **Leads from discover.** Forms no writer produces that the reference reader or checker refuses or repairs, and the `invariant`
+  and `out-of-limit` rows of `variation.tsv`.
 
-The extractors follow the same rules as discover's anchor extractors: narrow by text first, parse only the files that matter with
-time limits, fail with a non-zero exit instead of writing a short list, and a self-check that counts the items a second way.
-
-Closed drivers have no problem table; use the vendor's checker output (`chkdsk` messages) and the documentation, and say in the
-report that the list cannot be checked for completeness the same way.
+The extractors follow corpus-discover step 2.
 
 ## Workers
 
-| Step | Unit | Worker writes (under `.corpus-work/<fs>/invariants/`) | Model tier |
+| Step | Unit (kind) | Writes (worker output under `.corpus-work/<fs>/invariants/`) | Model |
 |---|---|---|---|
-| 1. Lists | one worker per source list above | its extractor script (in `tools/corpus/<fs>/invariants/`), its TSV in `catalog/<fs>/invariants/` | mid |
-| 2. Invariants | one worker per feature area (the same areas as discover) | `<area>/out.jsonl` | mid |
-| 3. Map | one worker per list with unmapped items | `map-<list>/out.tsv` | small |
-| Review | after steps 2 and 3: conventions section 0, "Review rounds". The reviewer gets the cited check sites, not the record's wording, and says what the code does when the rule is broken | `review/<batch>.jsonl` | small, mid to settle |
+| 1. Lists | one script unit per source list above | its extractor (in `tools/corpus/<fs>/invariants/`), its TSV in `catalog/<fs>/invariants/` | Sonnet |
+| 2. Enumerate | two produce units per area: by list item and by structure | `enumerate-<pass>/<area>/out.jsonl` (stubs, provisional keys) | Sonnet |
+| 2. Union | script unit: `union.py`, then `find-dups.py --decisions`; one produce unit per area decides the pairs | IDs, `dups-decided.tsv` | Haiku / Sonnet |
+| 3. Elaborate | one produce unit per 10-15 stubs | `elaborate/<unit>/out.jsonl` | Sonnet |
+| 4. Map | script unit `unmapped-anchors.py --fs <fs> --lists-dir catalog/<fs>/invariants --map catalog/<fs>/invariant-map.tsv`; one produce unit per list with unmapped keys | `map-<list>/out.tsv` | Haiku |
+| Review | per produce unit: the pipeline of conventions section 0; script unit `packets.py` per batch. The reviewer asks which broken rules are missing and whether each break can be built as written | `<step>/<unit>.review-<i>/out.jsonl` | Haiku, Sonnet to settle |
+| Merge | script unit `merge.py`; `set-open.py` for disputes and user questions | `invariants.jsonl`, `invariant-map.tsv` | Haiku |
 
-Every brief starts from [../_shared/brief-template.md](../_shared/brief-template.md). Merge by script, as in discover. Feature cases
-and invariants link both ways: an invariant names the feature cases whose structures it constrains (`applies_to_cases`), so a test
-can break it on an image that has that structure.
+Enumeration works as in corpus-discover step 3: a stub is a provisional key, the rule in one line, its list keys and one pointer;
+`union.py` matches the two passes, reports the stubs only one pass found (recall) and allocates the IDs. Use the same areas as
+discover. Every brief starts from [../_shared/brief-template.md](../_shared/brief-template.md).
 
 ## The record
 
-One JSON object per line in `catalog/<fs>/invariants.jsonl`. IDs are `<FS>-INV-<AREA>-<NNN>`, e.g. `EXT4-INV-DIR-007`.
+One JSON object per line in `catalog/<fs>/invariants.jsonl`. IDs are `<FS>-INV-<AREA>-<NNN>`.
 
 ```json
 {
   "id": "EXT4-INV-DIR-007",
+  "area": "dir",
   "rule": "A directory entry's rec_len keeps the entry inside its block and is at least 12 plus the name length rounded up to 4",
-  "driver": [
-    {"path": "read", "action": "error-on-access", "depends_on": null,
-     "source": [{"ref": "fs/ext4/dir.c:92 __ext4_check_dir_entry", "at": "v7.3", "quote": "if (unlikely(rlen < ext4_dir_rec_len(1, fake ? NULL : dir)))"}]}
-  ],
-  "checker": [
-    {"tool": "e2fsck", "action": "fix-discards-data", "problem": "PR_2_DIR_CORRUPTED",
-     "fix": "PROMPT_SALVAGE: salvage_directory rewrites the damaged entry, and entries it cannot recover are lost",
-     "source": [{"ref": "e2fsck/problem.c:1569", "at": "v1.47.4", "quote": "@d @i %i, %B, offset %N: @d corrupted"}]}
-  ],
+  "status": "hypothesis",
+  "confidence": "sourced",
+  "break": {"base": "EXT4-DIR-001",
+            "edits": [{"structure": "ext4_dir_entry_2", "field": "rec_len", "offset": 4, "size": 2, "value": "block size + 4"}],
+            "checksum": "stale: the directory block checksum is not recomputed",
+            "also_breaks": ["EXT4-INV-CSUM-004"],
+            "how": "second entry of the first directory block"},
+  "expected": {"reader": [{"path": "read", "action": "error-on-access", "depends_on": "errors="}],
+               "checker": [{"tool": "e2fsck", "action": "fix-discards-data", "problem": "PR_2_DIR_CORRUPTED"}]},
   "applies_to_cases": ["EXT4-DIR-001"],
-  "break": {"tool": "debugfs", "how": "set rec_len of the second entry in a directory block to past the block end"},
-  "examples": [{"kind": "e2fsprogs-test", "ref": "tests/f_baddir"}],
-  "since": "<= v2.6.28",
-  "source": [{"ref": "Documentation/filesystems/ext4/directory.rst:50", "at": "v7.3", "quote": "- rec_len"}],
-  "searched": [],
-  "incomplete": []
+  "examples": ["e2fsprogs tests/f_baddir"],
+  "pointers": ["fs/ext4/dir.c:92 __ext4_check_dir_entry", "e2fsck/problem.c:1569"],
+  "notes": ""
 }
 ```
 
-`break` describes one targeted edit on a copy of a corpus image; it is how Phase 2 produces the failure image. Same honesty rules
-as the feature catalog: every claim found, checked and absent, or incomplete; nothing from memory.
+`break` is one targeted edit on a copy of a corpus image form named in `base`; it is how Phase 2 builds the failure image. Its
+offsets and sizes come from the struct-field or layout anchors and are exact. It says what happens to the structure's checksum and
+lists in `also_breaks` the other invariants the edit breaks. A rule that no single edit can isolate keeps `also_breaks` and says why
+in `notes`. `confidence` and `pointers` are as in conventions section 3.
 
 ## Done means
 
-- every item in every list from step 1 maps to an invariant or is set aside with a reason
-- every invariant has a `rule`, a `break`, and at least one `driver` and one `checker` entry, each with a cited action or, for
-  `not-detected`, a `searched` entry
-- `lint-catalog.py --done` and `check-citations.py`, run on `invariants.jsonl`, report nothing
-- every review round is finished
+- `lint-catalog.py catalog/<fs>/invariants.jsonl --done` reports nothing: schema and action vocabulary, links resolve, no duplicate
+  ID, every live invariant has a `rule`, a `break` with exact edits, and at least one `expected.reader` entry; no `open` entry
+- `check-citations.py` finds every pointer, in `invariants.jsonl` and in every list in `catalog/<fs>/invariants/`
+- `unmapped-anchors.py --fs <fs> --lists-dir catalog/<fs>/invariants --map catalog/<fs>/invariant-map.tsv` reports nothing:
+  every key of every list from step 1 maps to an invariant or a reason
+- `find-dups.py --decisions catalog/<fs>/dups-decided.tsv --done` exits 0
+- `driver.py status` shows no open unit, and every settle and fix unit passed `check-fix-scope.py`
 
 ## Report
 
-Add to `catalog/<fs>/report.md`: invariants by area and by driver action, the review round counts, and any rule whose behaviour
-depends on a mount option or setting. List items set aside, for a person to review, in your message to the user, not in the
-repository.
+Add to `catalog/<fs>/report.md`: invariants by area and by expected reader action, the stubs only one pass found, the scenarios the
+reviews added, and any rule whose behaviour depends on a mount option or setting. Items set aside go to the user in your message.
