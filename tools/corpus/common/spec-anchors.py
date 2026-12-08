@@ -2,24 +2,25 @@
 """Anchor lists from specification text (SI-067, recall aid only per SI-083: no dating, no claim checking).
 
 Usage:
-    python tools/corpus/common/spec-anchors.py --fs <fs> --source <name> [--version <v>] [--out-dir catalog/<fs>/anchors]
-           [--repo-root .] [--src-root "${CORPUS_SRC:-$HOME/.cache/corpus-src}"]
+    python tools/corpus/common/spec-anchors.py --fs <fs> --source <name> [--version <v>] [--repo-root .]
+           [--src-root "${CORPUS_SRC:-$HOME/.cache/corpus-src}"]
 
-Reads the text files of a document source of catalog/<fs>/sources.json (its `paths`, or its revision's `paths` when --version names
-one; files under <src-root>/<cache name>/<version>/; default version: the source's `version`, else its last revision) and writes two
-anchor lists in the shape of the other anchor lists (`item<TAB>group<TAB>value<TAB>ref<TAB>how<TAB>notes`):
-  spec-layout.tsv   one row per layout-table row written `Name (N bytes): text` or `Name (N bits): text`: item = field name, group =
-                    the numbered section it is in, value = `<offset>:<size>` in bytes (`b<bit offset>:<bits>` for bit fields), the
-                    offset summed over the rows above it in the same section (a section whose rows do not start at offset 0, or that
-                    mixes structures, needs a reader's check; rows after a size that is not a number get offset `?`); notes = the
-                    row's text
-  spec-rules.tsv    one row per sentence that uses MUST, MUST NOT, SHOULD, SHOULD NOT or MAY in capitals: item = `<section>#<n>`
-                    (n-th rule sentence of the section), group = the section, value = the keyword, notes = the sentence verbatim.
-                    The RFC 2119 definition sentences (glossary) are left out.
+Reads the text files of a document source of catalog/<fs>/sources.json (the `paths` of the revision --version names, else the
+source's `version`, else its last revision; files under <src-root>/<cache name>/<version>/) and writes two lists in the shape of
+the other lists (`item<TAB>group<TAB>value<TAB>key<TAB>ref<TAB>how<TAB>notes`, key = `item|group|value`). No plug-in is used.
+  catalog/<fs>/anchors/on-disk/spec-layout.tsv
+        one row per layout-table row written `Name (N bytes): text` or `Name (N bits): text`: item = field name, group = the
+        numbered section it is in, value = `<offset>:<size>` in bytes (`b<bit offset>:<bits>` for bit fields), the offset summed
+        over the rows above it in the same section (a section whose rows do not start at offset 0, or that mixes structures, needs
+        a reader's check; rows after a size that is not a number get offset `?`); notes = the row's text
+  catalog/<fs>/invariants/spec-rules.tsv
+        one row per sentence that uses MUST (NOT), SHALL (NOT), SHOULD (NOT) or MAY in capitals: item = `<section>#<n>` (n-th rule
+        sentence of the section), group = the section, value = the keyword, notes = the sentence verbatim. The RFC 2119
+        definition sentences (glossary) are left out.
 ref = `<source>:<file>:<line>`; how = `text`. Section = the nearest numbered heading above (`2.2.1 Header`), `(front)` before the
-first. These are recall lists: every row should map to a case, an invariant or a not-relevant reason (unmapped-anchors.py; declare
-spec-layout as `on-disk` and spec-rules as `on-disk` in the plug-in's ANCHOR_KINDS, or leave them out, which means on-disk).
-Exit 1 when no row is found, 2 on bad input. Python 3.9+, stdlib only.
+first. These are recall lists: layout rows map in anchor-map.tsv, rule sentences in invariant-map.tsv (unmapped-anchors.py). MUST and
+SHALL sentences are rules; SHOULD and MAY sentences are leads (they may define a permitted variant: a class, not an invariant).
+Exit 1 when no row is found (nothing is written), 2 on bad input. Python 3.9+, stdlib only.
 """
 import argparse
 import json
@@ -29,7 +30,7 @@ from pathlib import Path
 
 HEAD = re.compile(r"^(\d+(?:\.\d+)*)\s+([A-Z][^\t]{1,120})$")
 FIELD = re.compile(r"^([A-Z][A-Za-z0-9_ /-]{0,60}?)\s*\((\d+|[A-Za-z]+)\s+(bytes?|bits?)\)\s*(?::\s*(.*))?$")
-KEY = re.compile(r"\b(MUST NOT|MUST|SHOULD NOT|SHOULD|MAY)\b")
+KEY = re.compile(r"\b(MUST NOT|MUST|SHALL NOT|SHALL|SHOULD NOT|SHOULD|MAY)\b")
 
 
 def sentences(text):
@@ -41,7 +42,6 @@ def main():
     ap.add_argument("--fs", required=True)
     ap.add_argument("--source", required=True)
     ap.add_argument("--version")
-    ap.add_argument("--out-dir")
     ap.add_argument("--repo-root", default=".")
     ap.add_argument("--src-root")
     a = ap.parse_args()
@@ -55,9 +55,9 @@ def main():
         print(f"error: no source {a.source} in sources.json", file=sys.stderr)
         return 2
     revs = s.get("revisions") or []
-    rev = next((r for r in revs if r.get("version") == a.version), None) if a.version else None
     version = a.version or s.get("version") or (revs[-1]["version"] if revs else None)
-    paths = (rev or {}).get("paths") or s.get("paths") or (revs[-1].get("paths") if revs and not a.version else None)
+    rev = next((r for r in revs if r.get("version") == version), None)
+    paths = (rev or {}).get("paths") or s.get("paths")
     base = root / s["name"].lower() / str(version)
     if not version or not base.is_dir():
         print(f"error: {base}: no text of {a.source} version {version}", file=sys.stderr)
@@ -99,15 +99,18 @@ def main():
                     continue
                 nrule[section] = nrule.get(section, 0) + 1
                 rules.append((f"{section.split()[0]}#{nrule[section]}", section, k.group(1), ref, "text", snt[:500]))
-    out = Path(a.out_dir) if a.out_dir else catalog / "anchors"
-    out.mkdir(parents=True, exist_ok=True)
-    for name, rows in (("spec-layout.tsv", layout), ("spec-rules.tsv", rules)):
-        (out / name).write_text("item\tgroup\tvalue\tref\thow\tnotes\n" +
-                                "".join("\t".join(c.replace("\t", " ") for c in r) + "\n" for r in rows),
-                                encoding="utf-8", newline="\n")
-    print(f"{len(layout)} layout row(s), {len(rules)} rule sentence(s) from {len(files)} file(s) of {a.source} {version} -> {out}",
+    if not (layout or rules):
+        print(f"error: no layout row and no rule sentence in {len(files)} file(s) of {a.source} {version}; nothing written",
+              file=sys.stderr)
+        return 1
+    for out, rows in ((catalog / "anchors" / "on-disk" / "spec-layout.tsv", layout), (catalog / "invariants" / "spec-rules.tsv", rules)):
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text("item\tgroup\tvalue\tkey\tref\thow\tnotes\n" + "".join(
+            "\t".join(c.replace("\t", " ") for c in r[:3] + ("|".join(r[:3]).replace("\t", " "),) + r[3:]) + "\n" for r in rows),
+            encoding="utf-8", newline="\n")
+    print(f"{len(layout)} layout row(s), {len(rules)} rule sentence(s) from {len(files)} file(s) of {a.source} {version} -> {catalog}",
           file=sys.stderr)
-    return 0 if layout or rules else 1
+    return 0
 
 
 if __name__ == "__main__":

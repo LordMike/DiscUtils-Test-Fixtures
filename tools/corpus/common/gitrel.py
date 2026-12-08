@@ -1,17 +1,16 @@
-"""Shared helpers for the corpus tools: plug-in loading, source trees, release tags, first release of a commit, batched pickaxe.
+"""Shared helpers for the corpus tools: plug-in loading, source trees and their text, release tags, first release of a commit,
+batched pickaxe, anchor lists and pointers.
 
-Imported by build-writers-table.py, coverage.py, triage-uncovered.py and follow-includes.py (all in this folder). Python 3.9 or later
-and git. Not run on its own.
+Imported by the tools in this folder. Python 3.9 or later and git. Not run on its own.
 
 Batching (SI-057): git is never started once per record. Per checkout there is one long-running `git cat-file --batch` (file text,
 sha resolution), one `git name-rev` per group of commits (first-release candidates), one `git rev-list <release> ^<previous release>`
-per release a candidate names (to verify it: a commit in that range is in the release and not in the previous one, which is what
-`git merge-base --is-ancestor` against both would say), and one `git log -p` per pickaxe question set: the history of the union of
-the paths is read once and each needle is counted in the added and removed lines, which is what `git log -S<needle> --pickaxe-regex`
-decides for needles that do not span lines.
+per release a candidate names, and one `git log -p` per pickaxe question set (the history of the union of the paths is read once
+and each needle is counted in the added and removed lines).
 
-Trees and release-tag patterns come from the per-format plug-in tools/corpus/<fs>/plugin.py (`TREES`, see load_plugin); the cut-off
-of each tree comes from catalog/<fs>/checkpoints.json (`cutoff.<tree>`) when present, else from the plug-in.
+The plug-in tools/corpus/<fs>/plugin.py is optional (a spec-only format needs none): load_plugin returns an empty namespace without
+it, and each tool falls back to its documented defaults. Only tools that ask release questions (change-points.py) need `TREES`
+(need_trees); the cut-off of each tree comes from catalog/<fs>/checkpoints.json (`cutoff.<tree>`) when present, else the plug-in.
 """
 import importlib.util
 import json
@@ -19,6 +18,7 @@ import os
 import re
 import subprocess
 import sys
+import types
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -30,24 +30,35 @@ class Fail(Exception):
 
 
 def load_plugin(fs):
-    """tools/corpus/<fs>/plugin.py. Required: TREES = {tree: {"re": release-tag regex, "prefix": text written before a tag of the
-    tree in a release string ("" for exactly one tree, the primary one), "cutoff": default cut-off tag}}. Optional per tree:
-    "name_rev_refs" / "name_rev_exclude" (globs for `git name-rev`), "cache" (source-cache folder when it differs from the tree name).
-    Every other name is optional; each tool's header lists the hooks it uses and their defaults."""
-    path = HERE.parent / fs / "plugin.py"
+    """tools/corpus/<fs>/plugin.py as a module, or an empty namespace when the format has none. When it defines TREES, each tree is
+    {"re": release-tag regex, "prefix": text written before a tag of the tree in a release string ("" for exactly one tree, the
+    primary one), "cutoff": default cut-off tag}, optionally "name_rev_refs" / "name_rev_exclude" (globs for `git name-rev`) and
+    "cache" (source-cache folder when it differs from the tree name). Every other name is optional; each tool's header lists the
+    names it uses and their defaults."""
+    path = Path(os.environ.get("CORPUS_PLUGINS") or HERE.parent) / fs / "plugin.py"   # CORPUS_PLUGINS: tests only
     if not path.is_file():
-        raise Fail(f"{path}: no plug-in for format {fs!r}")
+        return types.SimpleNamespace()
     if str(HERE) not in sys.path:
         sys.path.insert(0, str(HERE))
     spec = importlib.util.spec_from_file_location(f"corpus_plugin_{fs}", path)
     mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    try:
+        spec.loader.exec_module(mod)
+    except Exception as e:      # a broken plug-in is a one-line error, not a traceback
+        raise Fail(f"{path}: cannot load: {type(e).__name__}: {e}")
     trees = getattr(mod, "TREES", None)
-    if not isinstance(trees, dict) or not trees:
-        raise Fail(f"{path}: TREES missing")
-    if sum(1 for c in trees.values() if c.get("prefix", "") == "") != 1:
-        raise Fail(f"{path}: exactly one tree must have the empty prefix (the primary tree)")
+    if trees is not None:
+        if not isinstance(trees, dict) or not trees:
+            raise Fail(f"{path}: TREES must be a non-empty dict")
+        if sum(1 for c in trees.values() if c.get("prefix", "") == "") != 1:
+            raise Fail(f"{path}: exactly one tree must have the empty prefix (the primary tree)")
     return mod
+
+
+def need_trees(plugin, fs, tool):
+    if not getattr(plugin, "TREES", None):
+        raise Fail(f"{tool} asks release questions of git trees: it needs TREES in tools/corpus/{fs}/plugin.py")
+    return plugin.TREES
 
 
 def corpus_root():
@@ -334,19 +345,6 @@ def default_release_of_tag(tree, tag, releases):
     return None
 
 
-def citations(value, path=""):
-    """(where, citation) for every {"ref", "at"} object in a record, not inside `searched`."""
-    if isinstance(value, dict):
-        if "ref" in value and "at" in value:
-            yield path, value
-        for key, item in value.items():
-            if key != "searched":
-                yield from citations(item, f"{path}.{key}" if path else key)
-    elif isinstance(value, list):
-        for index, item in enumerate(value):
-            yield from citations(item, f"{path}[{index}]")
-
-
 def read_jsonl(path):
     out = []
     with open(path, encoding="utf-8") as fh:
@@ -357,3 +355,90 @@ def read_jsonl(path):
                 except json.JSONDecodeError as e:
                     raise Fail(f"{path}:{n}: not JSON ({e})")
     return out
+
+
+# ---- anchor and invariant lists (catalog/<fs>/anchors/on-disk, anchors/recipe, invariants)
+def read_list(path):
+    """(header, [(line number, {column: value})]) of one list; every list has item, group, value and key, and key is the full
+    `item|group|value` the maps and checks join on."""
+    lines = Path(path).read_text(encoding="utf-8-sig").splitlines()
+    if not lines:
+        raise Fail(f"{path}: empty")
+    header = lines[0].split("\t")
+    missing = [c for c in ("item", "group", "value", "key") if c not in header]
+    if missing:
+        raise Fail(f"{path}: header lacks {', '.join(missing)}")
+    rows = []
+    for n, line in enumerate(lines[1:], 2):
+        if not line.strip():
+            continue
+        row = dict(zip(header, line.split("\t") + [""] * len(header)))
+        if row["key"] != f"{row['item']}|{row['group']}|{row['value']}":
+            raise Fail(f"{path}:{n}: key {row['key']!r} is not item|group|value")
+        rows.append((n, row))
+    return header, rows
+
+
+# ---- pointers: [source:]path:line[-line][@tag] | <source> <section> | commit | anchor key
+LOC = re.compile(r"^(?:([^\s:/]+):)?([^\s:]+):(\d+)(?:-(\d+))?(?:@(\S+))?$")
+
+
+def parse_pointer(text):
+    """{"kind": "file", "source", "path", "first", "last", "tag"} | {"kind": "commit", "sha"} | {"kind": "anchor"} |
+    {"kind": "other", "text"} (a spec section or anything else; the caller decides with the source names)."""
+    text = (text or "").strip()
+    if text.startswith("commit "):
+        text = text[7:].strip()
+    word = text.split(None, 1)[0] if text else ""
+    m = COMMIT.match(word)
+    if m and re.fullmatch(r"[0-9a-f]{7,40}", word):
+        return {"kind": "commit", "sha": word}
+    if "|" in word:
+        return {"kind": "anchor", "key": word}
+    m = LOC.match(word)
+    if m:
+        first = int(m.group(3))
+        return {"kind": "file", "source": m.group(1), "path": m.group(2), "first": first,
+                "last": int(m.group(4)) if m.group(4) else first, "tag": m.group(5)}
+    return {"kind": "other", "text": text}
+
+
+def pinned(source):
+    revs = source.get("revisions") or []
+    return source.get("tag") or source.get("version") or (revs[-1].get("version") if revs else None)
+
+
+def source_paths(source):
+    revs = source.get("revisions") or []
+    return source.get("paths") or (revs[-1].get("paths") if revs else None) or []
+
+
+class SourceText:
+    """Text of source files at their pinned tag (or another tag): document sources from <root>/<cache name>/<version>/, git sources
+    through one `git cat-file --batch` per checkout."""
+
+    def __init__(self, sources, root=None):
+        self.sources = [s for s in sources if isinstance(s, dict) and s.get("name") and s.get("kind") != "observed"]
+        self.root = Path(root) if root else corpus_root()
+        self.batches = {}
+
+    def named(self, name):
+        return [s for s in self.sources if name and name.lower() in (s["name"].lower(), cache_name(s).lower())]
+
+    def text(self, source, path, tag=None):
+        tag = str(tag or pinned(source))
+        base = self.root / cache_name(source)
+        direct = base / tag / path
+        if direct.is_file():
+            return direct.read_text(encoding="utf-8", errors="replace")
+        for repo in (sorted(d for d in base.iterdir() if (d / ".git").exists()) if base.is_dir() else []):
+            if repo not in self.batches:
+                self.batches[repo] = Batch(repo)
+            got = self.batches[repo].get(f"{tag}:{path}")
+            if got and got[1] == "blob":
+                return got[0].decode("utf-8", "replace")
+        return None
+
+    def close(self):
+        for b in self.batches.values():
+            b.close()

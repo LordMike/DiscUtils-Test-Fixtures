@@ -1,36 +1,46 @@
 #!/usr/bin/env python3
-"""Queue driver for a corpus run (SI-068, SI-069, SI-082, SI-044, SI-056). The orchestrator calls it; it never calls a model.
+"""Queue driver for a corpus run (SI-068, SI-069, SI-082, SI-044, SI-056). The orchestrator calls it and dispatches the workers
+itself; the driver never calls a model, never dispatches, and never sends anything to a running worker.
 
-Usage (from the repository root; every command takes --work <dir>, default .corpus-work/<fs>, and --fs <fs>):
-    driver.py init     --fs F [--plan plan.json] [--concurrency 15]
-    driver.py add      --kind produce|fix|xref --step S --area A --unit U [--brief B] [--model M] [--fix-list L --before X]
-    driver.py next     [--max N]                 ready units up to the concurrency, one JSON object per line; runs gate units itself
-    driver.py start    ID [--pid P ...]          lock the unit folder (a second writer is refused), record the PIDs it starts
-    driver.py done     ID [--changed FILE] [--disputes N] [--after FILE]
+Usage (from the repository root; every command takes --fs <fs> and --work <dir>, default .corpus-work/<fs>):
+    driver.py init     [--plan <work>/run-plan.json] [--concurrency N] [--force]
+    driver.py add      --kind produce|fix|settle|xref|script --step S --area A --unit U [--brief B] [--model M]
+                       [--fix-list L] [--before X] [--ref PLACEHOLDER] [--after UNIT ...]
+    driver.py next     [--max N]        ready units up to the concurrency, one JSON object per line; runs ready gates itself
+    driver.py start    ID [--pid P ...] lock the unit folder (a second writer is refused); record PIDs the unit starts
+    driver.py done     ID [--disputes-file F]
     driver.py fail     ID --reason TEXT
-    driver.py question ID TEXT                   raise a question for the user now (questions.md + log)
-    driver.py status                             one table per step: counts, budget use, open xrefs, latency, what is left
-    driver.py merge-ready [--step S]             exit 1 while a unit of the step or any xref unit is open
-    driver.py reap     [--kill]                  leftover processes units started (PIDs recorded at start), killed with --kill
+    driver.py retry-gate ID             re-run a failed gate (ID: the gate or the unit it checks) after the output was fixed
+    driver.py question ID TEXT          record a question for the user (questions.md and the log)
+    driver.py status                    one table per step, failures, open xrefs, disputes, a concurrency suggestion
+    driver.py merge-ready [--step S]    exit 1 while a unit of the step or any xref unit is open
     driver.py budget   --step S [--units N] [--hours H]
 
-Files, all under --work: driver/state.json (the queue; rewritten atomically under driver/driver.lock), driver/log.jsonl (append-only,
-one event per line), questions.md (questions, appended when raised), <step>/<unit>/LOCK (the folder's one writer), <step>/<unit>/pids
-(PIDs a unit started), <step>/<unit>/timings.tsv (workers append `epoch<TAB>seconds<TAB>tool` per tool call).
+Run plan, <work>/run-plan.json: {"concurrency": N, "steps": {"<step>": {"gates": ["<command>", ...], "review_batches": N,
+"units": N, "hours": H}}}. Every step of a produce, fix or settle unit must be in it with a `gates` list (empty only on purpose).
+A gate command may use {out} (the output checked), {unit} (the gate's folder), {fs} and {work}; it runs from the current folder.
 
-Pipeline per output (fixed passes, SI-082): produce -> gate -> review -> settle -> gate -> re-review (changed claims only, once) ->
-end. Disputes left after the re-review are recorded as incomplete and raised as a question; there is never a second re-review. A
-fix unit (SI-056) carries an explicit list (--fix-list, check-fix-scope.py format) and the records before the fix (--before); its
-`done` runs check-fix-scope.py on --after (default <unit>/out.jsonl) and fails the unit on any change outside the list; then gate ->
-re-review of the changed claims -> end. Settle is per area and ready as soon as that output's reviews are back (pipelining, SI-069).
-Gate units run the plan's gate commands (plan "gates": list of command strings with {out}, {unit}, {fs}, {work}); a gate that fails
-fails the unit and the pipeline stops there for the orchestrator to decide.
-Cross-area references (SI-044): every `ref:<area>/<description>` in a finished unit's out.jsonl becomes an xref unit of the owning
-area; merge-ready refuses while any xref unit is open.
-Budgets (SI-082): plan "steps": {step: {"units": N, "hours": H}}; `next` hands out no unit of a step whose started units or summed
-hours (model units; gate units are scripts and do not count) reached its budget, and `status` reports the step as stopped with what is left.
-Latency (SI-069): from timings.tsv of running units; when the median of the last 10 minutes is above 1.5x the baseline (median of
-the first 30 samples of the run), status suggests a lower concurrency (concurrency x baseline / median).
+Unit kinds:
+  produce  a worker writes <step>/<unit>/out.jsonl; then gate -> review (review_batches units) -> settle -> gate -> re-review -> end
+  settle   created by the pipeline when an output's reviews are back (or added with --before): given.jsonl is the records it was
+           given and fix-list.txt their IDs; it writes all of them, changed or not, plus new stubs, to out.jsonl
+  fix      added with --fix-list (record IDs, `+ID` for a new record) and --before (the records it is given); then gate -> re-review
+  xref     one per `ref:<area>/<description>` placeholder in a finished produce, settle or fix output; the worker writes
+           resolved.tsv (`<placeholder><TAB><ID>`), which merge.py applies; merge-ready refuses while one is open
+  script   a fetch, extractor, map or assembler run: no gates, no review
+`done` of a settle or fix unit runs check-fix-scope.py (--before = given.jsonl, record IDs only, a settle may add records) and fails
+the unit on a change outside its list; the changed IDs (changed.txt) go to the re-review. There is one re-review and no second
+settle: `done` of a re-review takes --disputes-file (`ID<TAB>question` per line) and creates a dispute unit (kind fix) whose only
+allowed change is appending `open` entries of kind dispute to those IDs; `next` gives the set-open.py command (`run`) that writes its
+out.jsonl, and its `done` ends the output. Disputes are listed under `open` in the state and counted by status.
+A gate that fails fails its gate unit and stops that output; fix the output and run `retry-gate`.
+`done` and `fail` kill the processes recorded with `start --pid` that are still alive (logged as reap).
+Budgets: `next` hands out no unit of a step whose started units or summed hours reached its budget (gates and dispute units do not
+count); status reports the step as stopped and what is left.
+Concurrency: the driver times every unit from start to done. Per step and kind, once 10 units are done, when the median of the last
+5 is above 1.5x the median of the first 5, status suggests concurrency x first / last.
+Files under --work: driver/state.json (rewritten atomically under driver/driver.lock), driver/log.jsonl (one event per line),
+questions.md, and per unit <step>/<unit>/LOCK, pids, given.jsonl, fix-list.txt, gates.log, fix-scope.log, changed.txt.
 Exit codes: 0 ok, 1 refused (lock held, gate or scope failure, not merge-ready), 2 bad input. Python 3.9+, stdlib only.
 """
 import argparse
@@ -38,6 +48,7 @@ import json
 import os
 import re
 import shlex
+import shutil
 import signal
 import statistics
 import subprocess
@@ -47,11 +58,25 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OPEN = ("queued", "ready", "running")
-REF = re.compile(r"ref:([A-Za-z0-9_-]+)/([^\"\\,;\]]+)")
+REF = re.compile(r"ref:[A-Za-z0-9_-]+/[^\"\\,;\]\t\n]+")
 
 
 class Refused(Exception):
     pass
+
+
+def ids_in(path):
+    return [json.loads(l)["id"] for l in Path(path).read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
+def pid_alive(pid):
+    if os.name == "nt":
+        return str(pid) in subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True).stdout
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
 
 
 class Driver:
@@ -60,7 +85,6 @@ class Driver:
         self.dir = self.work / "driver"
         self.state_file = self.dir / "state.json"
 
-    # ---- state, log, lock
     def __enter__(self):
         self.dir.mkdir(parents=True, exist_ok=True)
         lock = self.dir / "driver.lock"
@@ -83,7 +107,7 @@ class Driver:
         if self.s is not None and (exc[0] is None or exc[0] is Refused):
             tmp = self.state_file.with_suffix(".new")
             tmp.write_text(json.dumps(self.s, indent=1, sort_keys=True), encoding="utf-8")
-            for i in range(50):
+            for _ in range(50):
                 try:
                     os.replace(tmp, self.state_file)
                     break
@@ -101,121 +125,124 @@ class Driver:
             raise Refused("no queue: run `driver.py init` first")
         return self.s
 
-    # ---- units
+    def unit(self, uid):
+        u = self.need()["units"].get(uid)
+        if u is None:
+            raise Refused(f"no unit {uid}")
+        return u
+
     def folder(self, u):
         return self.work / u["step"] / u["unit"]
 
-    def new(self, kind, step, area, unit, parent=None, **extra):
-        s = self.need()
+    def step_plan(self, step):
+        return self.s["plan"].get("steps", {}).get(step, {})
+
+    def new(self, kind, step, area, unit, deps=(), **extra):
         uid = f"{step}/{unit}"
-        if uid in s["units"]:
+        if uid in self.need()["units"]:
             raise Refused(f"unit {uid} exists")
-        u = dict(id=uid, kind=kind, step=step, area=area, unit=unit, status="queued", parent=parent, deps=[],
-                 created=time.time(), started=None, ended=None, model=extra.pop("model", None), **extra)
-        s["units"][uid] = u
+        u = dict(id=uid, kind=kind, step=step, area=area, unit=unit, status="queued", deps=list(deps), created=time.time(),
+                 started=None, ended=None, model=None, root=None, root_unit=unit)
+        u.update(extra)
+        self.s["units"][uid] = u
         self.folder(u).mkdir(parents=True, exist_ok=True)
-        self.log("add", id=uid, kind=kind, area=area, parent=parent)
+        self.log("add", id=uid, kind=kind, area=area)
         return u
 
+    def given(self, u, before, fix_ids):
+        """copy the records a settle or fix unit is given, and its list, into its folder"""
+        shutil.copyfile(before, self.folder(u) / "given.jsonl")
+        (self.folder(u) / "fix-list.txt").write_text("".join(f"{i}\n" for i in fix_ids), encoding="utf-8")
+        u["before"], u["fix_list"] = str(self.folder(u) / "given.jsonl"), str(self.folder(u) / "fix-list.txt")
+
     def budget_left(self, step):
-        b = self.s["plan"].get("steps", {}).get(step, {})
-        us = [u for u in self.s["units"].values() if u["step"] == step and u["kind"] != "gate"]   # gates are scripts
+        b = self.step_plan(step)
+        us = [u for u in self.s["units"].values() if u["step"] == step and u["kind"] != "gate" and not u.get("disputes_of")]
         started = sum(1 for u in us if u["started"])
         hours = sum(((u["ended"] or time.time()) - u["started"]) / 3600 for u in us if u["started"])
         over = (b.get("units") is not None and started >= b["units"]) or (b.get("hours") is not None and hours >= b["hours"])
         return not over, started, hours, b
 
     def ready(self, u):
-        units = self.s["units"]
-        return u["status"] == "queued" and all(units[d]["status"] == "done" for d in u["deps"])
+        return u["status"] == "queued" and all(self.s["units"][d]["status"] == "done" for d in u["deps"])
 
     # ---- pipeline
-    def advance(self, u, changed=None, disputes=0):
+    def add_gate(self, u, then, changed=None):
+        return self.new("gate", u["step"], u["area"], f"{u['root_unit']}.gate-{u['kind']}", deps=[u["id"]], root=u["root"],
+                        root_unit=u["root_unit"], then=then, out=str(self.folder(u) / "out.jsonl"), changed=changed)
+
+    def advance(self, u, disputes=None):
         """queue what follows u in its output's fixed pipeline"""
-        k, root = u["kind"], u.get("root") or u["id"]
-        base = dict(root=root, model=None)
-        name = u["unit"]
-        if k in ("produce", "fix"):
-            self.add_gate(u, "gate1" if k == "produce" else "gate2", then="review" if k == "produce" else "re-review",
-                          changed=changed)
+        k = u["kind"]
+        if k == "produce":
+            self.add_gate(u, "review")
+        elif k in ("settle", "fix") and u.get("disputes_of"):
+            self.finish(u, f"{len(Path(u['fix_list']).read_text(encoding='utf-8').split())} dispute(s) recorded as open entries")
+        elif k in ("settle", "fix"):
+            self.add_gate(u, "re-review", changed=str(self.folder(u) / "changed.txt"))
+        elif k == "gate" and u["then"] == "review":
+            n = max(1, int(self.step_plan(u["step"]).get("review_batches", 1)))
+            for i in range(1, n + 1):
+                self.new("review", u["step"], u["area"], f"{u['root_unit']}.review-{i}", deps=[u["id"]], root=u["root"],
+                         root_unit=u["root_unit"], batch=i, of=n, records=u["out"])
         elif k == "gate":
-            nxt = u["then"]
-            if nxt == "review":
-                n = max(1, int(self.s["plan"].get("review_batches", 1)))
-                for i in range(1, n + 1):
-                    r = self.new("review", u["step"], u["area"], f"{u['root_unit']}.review-{i}", parent=u["id"],
-                                 root=root, root_unit=u["root_unit"], batch=i, of=n)
-                    r["deps"] = [u["id"]]
-            elif nxt == "settle-wait":
-                pass
-            elif nxt == "re-review":
-                if u.get("changed") and Path(u["changed"]).is_file() and Path(u["changed"]).stat().st_size == 0:
-                    self.finish_output(u, "no changed claims to re-review")
-                    return
-                r = self.new("re-review", u["step"], u["area"], f"{u['root_unit']}.re-review", parent=u["id"], root=root,
-                             root_unit=u["root_unit"], changed=u.get("changed"))
-                r["deps"] = [u["id"]]
+            if not Path(u["changed"]).read_text(encoding="utf-8").split():
+                return self.finish(u, "no changed records to re-review")
+            self.new("re-review", u["step"], u["area"], f"{u['root_unit']}.re-review", deps=[u["id"]], root=u["root"],
+                     root_unit=u["root_unit"], changed=u["changed"], records=u["out"])
         elif k == "review":
-            sibs = [x for x in self.s["units"].values() if x["kind"] == "review" and x.get("root") == root]
+            sibs = [x for x in self.s["units"].values() if x["kind"] == "review" and x["root"] == u["root"]]
             if all(x["status"] == "done" for x in sibs):
-                st = self.new("settle", u["step"], u["area"], f"{u['root_unit']}.settle", parent=u["id"], root=root,
-                              root_unit=u["root_unit"], reviews=[x["id"] for x in sibs])
-                st["deps"] = [x["id"] for x in sibs]
-        elif k == "settle":
-            self.add_gate(u, "gate2", then="re-review", changed=changed)
+                st = self.new("settle", u["step"], u["area"], f"{u['root_unit']}.settle", deps=[x["id"] for x in sibs],
+                              root=u["root"], root_unit=u["root_unit"], reviews=[str(self.folder(x)) for x in sibs])
+                self.given(st, u["records"], ids_in(u["records"]))
+                st["allow_new"] = True
         elif k == "re-review":
             if disputes:
-                self.s["incomplete"].append(dict(output=root, unit=u["id"], disputes=disputes))
-                self.question(u["id"], f"{disputes} claim(s) of {root} are still disputed after the one re-review; they are "
-                                       f"marked incomplete with the dispute (see {self.folder(u)}). Decide or leave incomplete.")
-            self.finish_output(u, f"{disputes} dispute(s) left")
-        elif k == "xref":
-            pass
+                dpu = self.new("fix", u["step"], u["area"], f"{u['root_unit']}.disputes", root=u["root"], root_unit=u["root_unit"],
+                               disputes_of=u["id"])
+                ids = list(dict.fromkeys(line.split("\t", 1)[0] for line in disputes))
+                self.given(dpu, u["records"], ids)
+                (self.folder(dpu) / "disputes.tsv").write_text("".join(l + "\n" for l in disputes), encoding="utf-8")
+                dpu["run"] = (f'"{sys.executable}" "{HERE / "set-open.py"}" "{dpu["before"]}" --questions '
+                              f'"{self.folder(dpu) / "disputes.tsv"}" --kind dispute --unit {u["id"]} '
+                              f'--out "{self.folder(dpu) / "out.jsonl"}"')
+                self.s["open"].append(dict(output=u["root"], unit=dpu["id"], ids=ids))
+            else:
+                self.finish(u, "no disputes left")
 
-    def add_gate(self, u, label, then, changed=None):
-        root_unit = u.get("root_unit") or u["unit"]
-        g = self.new("gate", u["step"], u["area"], f"{root_unit}.{label}", parent=u["id"], root=u.get("root") or u["id"],
-                     root_unit=root_unit, then=then, out=str(self.folder(u) / "out.jsonl"), changed=changed)
-        g["deps"] = [u["id"]]
-
-    def finish_output(self, u, why):
-        self.s["finished"].append(dict(output=u.get("root") or u["id"], why=why, t=time.time()))
-        self.log("output-finished", id=u.get("root") or u["id"], why=why)
+    def finish(self, u, why):
+        self.s["finished"].append(dict(output=u["root"], why=why, t=time.time()))
+        self.log("output-finished", id=u["root"], why=why)
 
     def run_gate(self, g):
-        cmds = self.s["plan"].get("gates", [])
         g["status"], g["started"] = "running", time.time()
         res = []
-        for c in cmds:
+        for c in self.step_plan(g["step"]).get("gates", []):
             cmd = c.format(out=g["out"], unit=str(self.folder(g)), fs=self.s["fs"], work=str(self.work))
             t0 = time.time()
-            p = subprocess.run(cmd if os.name == "nt" else shlex.split(cmd), capture_output=True, text=True,
-                               encoding="utf-8", errors="replace")
+            p = subprocess.run(cmd if os.name == "nt" else shlex.split(cmd), capture_output=True, text=True, encoding="utf-8",
+                               errors="replace")
             res.append(dict(cmd=cmd, rc=p.returncode, s=round(time.time() - t0, 1)))
-            (self.folder(g) / "gates.log").open("a", encoding="utf-8").write(
-                f"$ {cmd}\nexit {p.returncode}\n{p.stdout[-4000:]}{p.stderr[-4000:]}\n")
+            with (self.folder(g) / "gates.log").open("a", encoding="utf-8") as fh:
+                fh.write(f"$ {cmd}\nexit {p.returncode}\n{p.stdout[-4000:]}{p.stderr[-4000:]}\n")
         g["ended"], g["gates"] = time.time(), res
-        if any(r["rc"] for r in res):
-            g["status"] = "failed"
-            self.log("gate-failed", id=g["id"], results=res)
-            return False
-        g["status"] = "done"
-        self.log("gate-passed", id=g["id"], results=res)
-        self.advance(g)
-        return True
+        g["status"] = "failed" if any(r["rc"] for r in res) else "done"
+        self.log("gate-" + g["status"], id=g["id"], results=res)
+        if g["status"] == "done":
+            self.advance(g)
+        return g["status"] == "done"
 
     def xrefs(self, u):
         out = self.folder(u) / "out.jsonl"
         if not out.is_file():
             return
-        have = {(x["area"], x["ref"]) for x in self.s["units"].values() if x["kind"] == "xref"}
-        for m in REF.finditer(out.read_text(encoding="utf-8", errors="replace")):
-            area, desc = m.group(1), m.group(2).strip()
-            if (area, desc) in have:
-                continue
-            have.add((area, desc))
-            n = sum(1 for x in self.s["units"].values() if x["kind"] == "xref" and x["area"] == area) + 1
-            self.new("xref", "xref", area, f"{area}-{n:03d}", parent=u["id"], ref=desc, from_unit=u["id"])
+        have = {x["ref"] for x in self.s["units"].values() if x["kind"] == "xref"}
+        for ref in dict.fromkeys(m.group(0).strip() for m in REF.finditer(out.read_text(encoding="utf-8", errors="replace"))):
+            if ref not in have:
+                area = ref[4:].split("/", 1)[0]
+                n = sum(1 for x in self.s["units"].values() if x["kind"] == "xref" and x["area"] == area) + 1
+                self.new("xref", "xref", area, f"{area}-{n:03d}", ref=ref, from_unit=u["id"])
 
     def question(self, uid, text):
         q = dict(id=len(self.s["questions"]) + 1, unit=uid, text=text, t=time.time())
@@ -224,118 +251,117 @@ class Driver:
             fh.write(f"- Q{q['id']} ({time.strftime('%Y-%m-%d %H:%M')}, {uid}): {text}\n")
         self.log("question", **q)
 
-    # ---- latency
-    def latency(self):
-        samples, recent, now = [], [], time.time()
-        for u in self.s["units"].values():
-            f = self.folder(u) / "timings.tsv"
-            if not f.is_file():
-                continue
-            for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
-                p = line.split("\t")
-                try:
-                    t, d = float(p[0]), float(p[1])
-                except (ValueError, IndexError):
-                    continue
-                samples.append((t, d))
-                if u["status"] == "running" and now - t < 600:
-                    recent.append(d)
-        samples.sort()
-        base = self.s.get("latency_baseline")
-        if base is None and len(samples) >= 30:
-            base = self.s["latency_baseline"] = statistics.median(d for _, d in samples[:30])
-        med = statistics.median(recent) if len(recent) >= 5 else None
-        conc = self.s["concurrency"]
-        suggest = conc
-        if base and med and med > 1.5 * base:
-            suggest = max(1, int(conc * base / med))
-        return base, med, len(recent), suggest
+    def end_unit(self, u, status):
+        u["status"], u["ended"] = status, time.time()
+        (self.folder(u) / "LOCK").unlink(missing_ok=True)
+        f = self.folder(u) / "pids"
+        for pid in (int(x) for x in (f.read_text(encoding="utf-8").split() if f.is_file() else []) if x.isdigit()):
+            if pid_alive(pid):
+                if os.name == "nt":
+                    subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True)
+                else:
+                    os.kill(pid, signal.SIGTERM)
+                self.log("reap", id=u["id"], pid=pid)
+                print(f"reaped leftover process {pid} of {u['id']}", file=sys.stderr)
+
+    def suggestion(self):
+        """[(step, kind, first median, last median, suggested concurrency)] from start-to-done times"""
+        groups = {}
+        for u in sorted(self.s["units"].values(), key=lambda x: x["ended"] or 0):
+            if u["status"] == "done" and u["started"] and u["kind"] != "gate" and not u.get("disputes_of"):
+                groups.setdefault((u["step"], u["kind"]), []).append(u["ended"] - u["started"])
+        out = []
+        for (step, kind), d in sorted(groups.items()):
+            if len(d) >= 10:
+                first, last = statistics.median(d[:5]), statistics.median(d[-5:])
+                if first > 0 and last > 1.5 * first:
+                    out.append((step, kind, first, last, max(1, int(self.s["concurrency"] * first / last))))
+        return out
 
 
-# ------------------------------------------------------------------------------------------------------------------ commands
-def pid_alive(pid):
-    if os.name == "nt":
-        p = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True)
-        return str(pid) in p.stdout
-    try:
-        os.kill(pid, 0)
-        return True
-    except OSError:
-        return False
-
-
+# ---- commands
 def cmd_init(d, a):
     if d.s is not None and not a.force:
         raise Refused(f"{d.state_file} exists (use --force to start a new queue)")
-    plan = json.loads(Path(a.plan).read_text(encoding="utf-8")) if a.plan else {}
-    d.s = dict(fs=a.fs, concurrency=a.concurrency or plan.get("concurrency", 15), plan=plan, units={}, questions=[],
-               incomplete=[], finished=[], latency_baseline=None, created=time.time())
+    plan_file = Path(a.plan) if a.plan else d.work / "run-plan.json"
+    if not plan_file.is_file():
+        raise Refused(f"{plan_file}: no run plan")
+    plan = json.loads(plan_file.read_text(encoding="utf-8"))
+    for step, b in plan.get("steps", {}).items():
+        if not isinstance(b.get("gates", []), list):
+            raise Refused(f"run plan step {step}: gates must be a list of commands")
+    d.s = dict(fs=a.fs, concurrency=a.concurrency or plan.get("concurrency", 15), plan=plan, units={}, questions=[], open=[],
+               finished=[], created=time.time())
     d.log("init", fs=a.fs, plan=plan)
     print(f"queue initialised in {d.dir}")
 
 
 def cmd_add(d, a):
     d.need()
-    extra = {}
-    if a.kind == "fix":
-        if not (a.fix_list and a.before):
-            raise Refused("a fix unit needs --fix-list and --before (SI-056: an explicit list of records or claims)")
-        extra.update(fix_list=str(Path(a.fix_list).resolve()), before=str(Path(a.before).resolve()))
-    if a.kind == "xref":
-        extra.update(ref=a.ref or a.unit)
-    u = d.new(a.kind, a.step, a.area, a.unit, brief=a.brief, model=a.model, root=None, root_unit=a.unit, **extra)
+    if a.kind in ("produce", "fix", "settle") and "gates" not in d.step_plan(a.step):
+        raise Refused(f"step {a.step} has no `gates` in the run plan")
+    if a.kind == "fix" and not (a.fix_list and a.before):
+        raise Refused("a fix unit needs --fix-list and --before (SI-056: an explicit list of records)")
+    if a.kind == "settle" and not a.before:
+        raise Refused("a settle unit needs --before: the records it is given")
+    if a.kind == "xref" and not (a.ref or "").startswith("ref:"):
+        raise Refused("an xref unit needs --ref ref:<area>/<description>")
     for dep in a.after or []:
         if dep not in d.s["units"]:
             raise Refused(f"--after {dep}: no such unit")
-        u["deps"].append(dep)
+    u = d.new(a.kind, a.step, a.area, a.unit, deps=a.after or [], brief=a.brief, model=a.model, ref=a.ref)
+    u["root"] = u["id"]
+    if a.kind == "fix":
+        listed = [l.split("#", 1)[0].strip() for l in Path(a.fix_list).read_text(encoding="utf-8").splitlines()]
+        d.given(u, a.before, [x for x in listed if x])
+    elif a.kind == "settle":
+        d.given(u, a.before, ids_in(a.before))
+        u["allow_new"] = True
     print(u["id"])
 
 
 def cmd_next(d, a):
     s = d.need()
-    running = sum(1 for u in s["units"].values() if u["status"] in ("running", "ready") and u["kind"] != "gate")
-    slots = max(0, min(a.max or s["concurrency"], s["concurrency"] - running))
-    handed = 0
     progress = True
-    while progress:                    # gate units are scripts: run them here, which may make more units ready
+    while progress:                    # gates are scripts: run them here, which may make more units ready
         progress = False
         for u in sorted(s["units"].values(), key=lambda x: x["created"]):
             if u["kind"] == "gate" and d.ready(u):
                 d.run_gate(u)
                 progress = True
-    for u in sorted(s["units"].values(), key=lambda x: (x["kind"] not in ("settle", "re-review"), x["created"])):
-        if handed >= slots:
+    busy = sum(1 for u in s["units"].values() if u["status"] in ("running", "ready") and u["kind"] != "gate")
+    slots = max(0, min(a.max or s["concurrency"], s["concurrency"] - busy))
+    order = ("re-review", "settle", "fix", "review", "xref", "produce", "script")
+    for u in sorted(s["units"].values(), key=lambda x: (order.index(x["kind"]) if x["kind"] in order else 9, x["created"])):
+        if slots <= 0:
             break
-        if u["kind"] == "gate" or not d.ready(u):
-            continue
-        ok, *_ = d.budget_left(u["step"])
-        if not ok:
+        if u["kind"] == "gate" or not d.ready(u) or not (u.get("disputes_of") or d.budget_left(u["step"])[0]):
             continue
         u["status"] = "ready"
-        handed += 1
-        print(json.dumps(dict(id=u["id"], kind=u["kind"], area=u["area"], folder=str(d.folder(u)), model=u.get("model"),
-                              brief=u.get("brief"), changed=u.get("changed"), fix_list=u.get("fix_list"), ref=u.get("ref"),
-                              reviews=u.get("reviews"), batch=u.get("batch"))))
+        slots -= 1
+        keys = ("brief", "model", "before", "fix_list", "changed", "records", "reviews", "batch", "ref", "run")
+        print(json.dumps(dict(id=u["id"], kind=u["kind"], area=u["area"], folder=str(d.folder(u)),
+                              **{k: u[k] for k in keys if u.get(k) is not None})))
         d.log("handed-out", id=u["id"])
 
 
 def cmd_start(d, a):
-    u = d.need()["units"].get(a.id)
-    if u is None:
-        raise Refused(f"no unit {a.id}")
+    u = d.unit(a.id)
     lock = d.folder(u) / "LOCK"
     try:                               # the folder lock is the one-writer rule, checked first
         fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     except FileExistsError:
         raise Refused(f"{lock} exists: the folder has a writer ({lock.read_text(encoding='utf-8', errors='replace').strip()})")
-    os.write(fd, json.dumps(dict(unit=a.id, t=time.time(), pid=os.getppid())).encode())
+    os.write(fd, json.dumps(dict(unit=a.id, t=time.time())).encode())
     os.close(fd)
     why = None
-    if u["status"] not in ("queued", "ready"):
+    if u["kind"] == "gate":
+        why = f"{a.id} is a gate: `next` runs it"
+    elif u["status"] not in ("queued", "ready"):
         why = f"{a.id} is {u['status']}, not ready to start"
     elif u["status"] != "ready" and not d.ready(u):
         why = f"{a.id} waits on {[x for x in u['deps'] if d.s['units'][x]['status'] != 'done']}"
-    elif not d.budget_left(u["step"])[0]:
+    elif not (u.get("disputes_of") or d.budget_left(u["step"])[0]):
         why = f"step {u['step']} is at its budget"
     if why:
         lock.unlink(missing_ok=True)
@@ -348,44 +374,61 @@ def cmd_start(d, a):
     print(f"{a.id} started; folder {d.folder(u)}")
 
 
-def end_unit(d, u, status):
-    u["status"], u["ended"] = status, time.time()
-    (d.folder(u) / "LOCK").unlink(missing_ok=True)
-
-
 def cmd_done(d, a):
-    u = d.need()["units"].get(a.id)
-    if not u or u["status"] != "running":
+    u = d.unit(a.id)
+    if u["status"] != "running":
         raise Refused(f"{a.id} is not running")
-    changed = a.changed
-    if u["kind"] == "fix":
-        after = a.after or str(d.folder(u) / "out.jsonl")
-        changed = str(d.folder(u) / "changed.tsv")
-        p = subprocess.run([sys.executable, str(HERE / "check-fix-scope.py"), "--fix-list", u["fix_list"], "--before",
-                            u["before"], "--after", after, "--changed-out", changed], capture_output=True, text=True)
+    disputes = None
+    if a.disputes_file:
+        if u["kind"] != "re-review":
+            raise Refused("--disputes-file belongs to a re-review")
+        disputes = [l.rstrip("\r") for l in Path(a.disputes_file).read_text(encoding="utf-8").splitlines() if l.strip()]
+        bad = [l for l in disputes if len(l.split("\t", 1)) != 2 or not l.split("\t", 1)[1].strip()]
+        if bad:
+            raise Refused(f"{a.disputes_file}: lines must be ID<TAB>question: {bad[0][:80]}")
+    if u["kind"] == "xref":
+        res = d.folder(u) / "resolved.tsv"
+        if not res.is_file() or not any(l.split("\t")[0] == u["ref"] for l in res.read_text(encoding="utf-8").splitlines()):
+            raise Refused(f"{res}: no line `{u['ref']}<TAB><ID>`")
+    if u["kind"] in ("settle", "fix"):
+        out = d.folder(u) / "out.jsonl"
+        p = subprocess.run([sys.executable, str(HERE / "check-fix-scope.py"), "--fix-list", u["fix_list"], "--before", u["before"],
+                            "--after", str(out), "--changed-out", str(d.folder(u) / "changed.txt")]
+                           + (["--allow-new"] if u.get("allow_new") else []) + (["--open-only"] if u.get("disputes_of") else []),
+                           capture_output=True, text=True)
         (d.folder(u) / "fix-scope.log").write_text(p.stdout + p.stderr, encoding="utf-8")
         if p.returncode:
-            end_unit(d, u, "failed")
+            d.end_unit(u, "failed")
             u["reason"] = "changes outside the fix list (check-fix-scope.py)"
             d.log("fail", id=a.id, reason=u["reason"])
-            raise Refused(f"{a.id}: changes outside the fix list:\n{p.stdout.strip()[:2000]}")
-    end_unit(d, u, "done")
-    u["disputes"] = a.disputes
-    d.log("done", id=a.id, changed=changed, disputes=a.disputes)
+            raise Refused(f"{a.id}: changes outside the fix list:\n{(p.stdout + p.stderr).strip()[:2000]}")
+    d.end_unit(u, "done")
+    d.log("done", id=a.id, disputes=len(disputes or []))
     if u["kind"] in ("produce", "settle", "fix"):
         d.xrefs(u)
-    d.advance(u, changed=changed, disputes=a.disputes)
+    d.advance(u, disputes=disputes)
     print(f"{a.id} done")
 
 
 def cmd_fail(d, a):
-    u = d.need()["units"].get(a.id)
-    if not u or u["status"] not in OPEN:
+    u = d.unit(a.id)
+    if u["status"] not in OPEN:
         raise Refused(f"{a.id} is not open")
-    end_unit(d, u, "failed")
+    d.end_unit(u, "failed")
     u["reason"] = a.reason
     d.log("fail", id=a.id, reason=a.reason)
     print(f"{a.id} failed: {a.reason}")
+
+
+def cmd_retry_gate(d, a):
+    u = d.unit(a.id)
+    gates = [u] if u["kind"] == "gate" else [g for g in d.s["units"].values() if g["kind"] == "gate" and a.id in g["deps"]]
+    g = next((x for x in sorted(gates, key=lambda x: -x["created"]) if x["status"] == "failed"), None)
+    if g is None:
+        raise Refused(f"no failed gate of {a.id}")
+    if not d.run_gate(g):
+        raise Refused(f"{g['id']} failed again, see {d.folder(g) / 'gates.log'}")
+    print(f"{g['id']} passed")
 
 
 def cmd_question(d, a):
@@ -396,17 +439,15 @@ def cmd_question(d, a):
 
 def cmd_status(d, a):
     s = d.need()
-    steps = sorted({u["step"] for u in s["units"].values()})
     print(f"concurrency {s['concurrency']}; questions {len(s['questions'])}; outputs finished {len(s['finished'])}; "
-          f"incomplete {len(s['incomplete'])}")
+          f"open disputes {sum(len(o['ids']) for o in s['open'])} in {len(s['open'])} output(s)")
     print("step\tqueued\tready\trunning\tdone\tfailed\tunits/budget\thours/budget\tstate")
-    for st in steps:
+    for st in sorted({u["step"] for u in s["units"].values()}):
         us = [u for u in s["units"].values() if u["step"] == st]
         c = {k: sum(1 for u in us if u["status"] == k) for k in ("queued", "ready", "running", "done", "failed")}
         ok, started, hours, b = d.budget_left(st)
-        state = "open" if ok else "STOPPED at budget"
         print(f"{st}\t{c['queued']}\t{c['ready']}\t{c['running']}\t{c['done']}\t{c['failed']}\t{started}/{b.get('units', '-')}\t"
-              f"{hours:.2f}/{b.get('hours', '-')}\t{state}")
+              f"{hours:.2f}/{b.get('hours', '-')}\t{'open' if ok else 'STOPPED at budget'}")
         if not ok:
             left = [u["id"] for u in us if u["status"] in ("queued", "ready")]
             print(f"  left in {st} ({len(left)}): {', '.join(left[:20])}{' ...' if len(left) > 20 else ''}")
@@ -414,50 +455,21 @@ def cmd_status(d, a):
     print(f"open xref units: {len(xo)}" + (f" ({', '.join(xo[:10])})" if xo else ""))
     for u in s["units"].values():
         if u["status"] == "failed":
-            print(f"failed: {u['id']}: {u.get('reason') or 'gate failed, see gates.log'}")
-    base, med, n, suggest = d.latency()
-    if base:
-        line = f"tool latency: baseline {base:.1f}s, last 10 min median {med if med is None else round(med, 1)}s over {n} calls"
-        if suggest < s["concurrency"]:
-            line += f"; SUGGEST concurrency {suggest} (latency is up)"
-        print(line)
+            print(f"failed: {u['id']}: {u.get('reason') or 'gate failed, see gates.log; retry-gate after the fix'}")
+    for step, kind, first, last, conc in d.suggestion():
+        print(f"unit time {step}/{kind}: first {first:.0f}s, last {last:.0f}s; SUGGEST concurrency {conc}")
 
 
 def cmd_merge_ready(d, a):
     s = d.need()
-    blockers = [u["id"] for u in s["units"].values() if u["kind"] == "xref" and u["status"] in OPEN]
-    if a.step:
-        blockers += [u["id"] for u in s["units"].values() if u["step"] == a.step and u["status"] in OPEN]
+    blockers = [u["id"] for u in s["units"].values() if u["status"] in OPEN and (u["kind"] == "xref" or u["step"] == a.step)]
     if blockers:
-        raise Refused(f"not merge-ready: {len(blockers)} open unit(s): {', '.join(sorted(set(blockers))[:20])}")
+        raise Refused(f"not merge-ready: {len(blockers)} open unit(s): {', '.join(sorted(blockers)[:20])}")
     print("merge-ready")
 
 
-def cmd_reap(d, a):
-    s = d.need()
-    found = []
-    for u in s["units"].values():
-        f = d.folder(u) / "pids"
-        if not f.is_file():
-            continue
-        for line in f.read_text(encoding="utf-8").split():
-            if line.isdigit() and pid_alive(int(line)):
-                found.append((u["id"], u["status"], int(line)))
-    for uid, st, pid in found:
-        keep = st == "running" and not a.all
-        print(f"{'running' if keep else 'LEFTOVER'}\t{uid}\t{st}\tpid {pid}")
-        if a.kill and not keep:
-            if os.name == "nt":
-                subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True)
-            else:
-                os.kill(pid, signal.SIGTERM)
-            d.log("reap", id=uid, pid=pid)
-    print(f"{sum(1 for x in found if x[1] != 'running' or a.all)} leftover process(es)", file=sys.stderr)
-
-
 def cmd_budget(d, a):
-    s = d.need()
-    b = s["plan"].setdefault("steps", {}).setdefault(a.step, {})
+    b = d.need()["plan"].setdefault("steps", {}).setdefault(a.step, {})
     if a.units is not None:
         b["units"] = a.units
     if a.hours is not None:
@@ -476,35 +488,28 @@ def main(argv=None):
     p.add_argument("--concurrency", type=int)
     p.add_argument("--force", action="store_true")
     p = sub.add_parser("add")
-    p.add_argument("--kind", required=True, choices=["produce", "fix", "xref"])
-    p.add_argument("--step", required=True)
-    p.add_argument("--area", required=True)
-    p.add_argument("--unit", required=True)
+    p.add_argument("--kind", required=True, choices=["produce", "fix", "settle", "xref", "script"])
+    for o in ("--step", "--area", "--unit"):
+        p.add_argument(o, required=True)
     for o in ("--brief", "--model", "--fix-list", "--before", "--ref"):
         p.add_argument(o)
     p.add_argument("--after", nargs="*")
-    p = sub.add_parser("next")
-    p.add_argument("--max", type=int)
+    sub.add_parser("next").add_argument("--max", type=int)
     p = sub.add_parser("start")
     p.add_argument("id")
     p.add_argument("--pid", nargs="*", type=int)
     p = sub.add_parser("done")
     p.add_argument("id")
-    p.add_argument("--changed")
-    p.add_argument("--after")
-    p.add_argument("--disputes", type=int, default=0)
+    p.add_argument("--disputes-file")
     p = sub.add_parser("fail")
     p.add_argument("id")
     p.add_argument("--reason", required=True)
+    sub.add_parser("retry-gate").add_argument("id")
     p = sub.add_parser("question")
     p.add_argument("id")
     p.add_argument("text")
     sub.add_parser("status")
-    p = sub.add_parser("merge-ready")
-    p.add_argument("--step")
-    p = sub.add_parser("reap")
-    p.add_argument("--kill", action="store_true")
-    p.add_argument("--all", action="store_true", help="count running units' processes too")
+    sub.add_parser("merge-ready").add_argument("--step")
     p = sub.add_parser("budget")
     p.add_argument("--step", required=True)
     p.add_argument("--units", type=int)
@@ -513,13 +518,15 @@ def main(argv=None):
     if not a.work and not a.fs:
         print("error: --fs or --work is required", file=sys.stderr)
         return 2
-    work = a.work or f".corpus-work/{a.fs}"
     try:
-        with Driver(work) as d:
+        with Driver(a.work or f".corpus-work/{a.fs}") as d:
             globals()["cmd_" + a.cmd.replace("-", "_")](d, a)
     except Refused as e:
         print(f"refused: {e}", file=sys.stderr)
         return 1
+    except (OSError, ValueError, KeyError) as e:
+        print(f"error: {type(e).__name__}: {e}", file=sys.stderr)
+        return 2
     return 0
 
 

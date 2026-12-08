@@ -1,29 +1,35 @@
 # Corpus tools
 
-Scripts used by the `corpus-*` skills (`.claude/skills/`). Only the scripts a later run needs are kept here: the queue driver, the
-recall and coverage checks, the writers table and the catalog checks. Working scripts of a single run stay in the git-ignored
-`.corpus-work/` folder.
+Scripts used by the `corpus-*` skills (`.claude/skills/`). Only the scripts a later run needs are kept here: the queue driver and
+the assemblers, the recall and coverage aids, the version-survey scripts and the catalog checks. Working scripts of a single run stay
+in the git-ignored `.corpus-work/` folder.
 
-Every tool is in `common/` and works for any format; what differs per format is in a plug-in, `<fs>/plugin.py` (a Python file:
-the writer mapping and the writers-table predicates are code). Each script's header says how to run it, what it reads and which
-plug-in names it uses, with the default when one is missing.
+Every tool is in `common/` and works for any format. What differs per format is in an optional plug-in, `<fs>/plugin.py`; a
+spec-only format needs none. Each script's header says how to run it, what it reads, and which plug-in names it uses with the
+default when one is missing. Only `change-points.py` needs one (`TREES`, the release tags of the git trees).
 
 | Tool | Purpose |
 |---|---|
-| `common/lint-catalog.py` | Records are well-formed and definite (schema and vocabulary) |
-| `common/check-citations.py` | Every citation's file and line exist at its tag, and recorded negative searches still find nothing |
-| `common/coverage.py` | Every file under the `paths` of `sources.json` is cited, read or set aside; `--presort` counts anchor and block-I/O hits of the uncovered files |
-| `common/triage-uncovered.py` | Flags uncovered files that name on-disk structures or fields of the anchor lists (or call the format library, run a writer, or are on-disk samples), so only flagged files go to a reading worker (SI-081) |
-| `common/unmapped-anchors.py` | Every on-disk anchor item maps to a case or a not-relevant reason; recipe lists (tool options, mount options, ioctls) are optional (SI-084) |
-| `common/follow-includes.py` | Project headers the sources `#include` (one level) that `sources.json` does not fetch yet (SI-041) |
-| `common/spec-anchors.py` | Anchor lists from specification text: layout rows (`Name (N bytes): ...`, with offsets) and MUST/SHOULD/MAY sentences, as a recall aid (SI-067) |
-| `common/build-writers-table.py` | `build`: the writers table `catalog/<fs>/writers.tsv`, each program, option or command to its first release, by git; `era`: the coarse writer era each `written_by` entry needs (SI-059, SI-083) |
-| `common/find-dups.py` | Duplicate-case candidates: similar names, or overlapping cited lines (SI-066) |
-| `common/check-fix-scope.py` | A fix unit changed only the records or claims on its fix list; writes the changed claims for the one re-review (SI-056) |
-| `common/driver.py` | The run's queue: units, folder locks, the fixed produce-gate-review-settle-gate-re-review pipeline, budgets per step, cross-area xref units, fix units, leftover processes, questions, a concurrency suggestion from tool latency (SI-068, SI-069, SI-082, SI-044) |
-| `common/gitrel.py`, `common/csource.py` | Libraries, not run on their own: plug-in loading, batched git (one `cat-file --batch`, `name-rev`, `log -p` per checkout, SI-057), and the C-source predicates writers-table rows are built from |
-| `common/tests/d/run_test.py` | Simulated run of `driver.py` (pipeline, locks, budgets, xref gating, fix scope, reap, latency) |
-| `ext4/plugin.py` | ext4 plug-in: trees and release tags, writers-table rows, writer mapping, block-I/O and writer-command patterns, anchor list kinds, include roots |
+| `common/driver.py` | The run's queue: unit kinds produce, fix, settle, xref, script; folder locks; per-step gates and review batches from `run-plan.json`; the fixed produce-gate-review-settle-gate-re-review pipeline; disputes into a dispute unit; `retry-gate`; budgets; reaping a unit's processes at `done`; a concurrency suggestion from unit times |
+| `common/merge.py` | Merges finished units' `out.jsonl` into a catalog file under a lock, resumably, with the `RECORDS <n>` count check and the xref units' placeholder resolutions; ends with `lint-catalog.py --fix-symmetric` |
+| `common/union.py` | Union of the two enumeration passes: matched, only-pass-1, only-pass-2 (recall), and the final IDs |
+| `common/packets.py` | Reviewer packets: records, anchor and variation rows, pointed-to source excerpts once each, split at 1,500 lines |
+| `common/variation.py` | Assembles `variation.tsv` from the variation units' rows and checks it |
+| `common/set-open.py` | Appends `open` entries (kind dispute or user) to records from an `ID<TAB>question` file |
+| `common/lint-catalog.py` | Catalog files are well formed: schema, vocabulary, links, sort order, variation table rules |
+| `common/check-citations.py` | Every pointer's file and line (or spec section) exists at its tag |
+| `common/check-fix-scope.py` | A settle or fix unit changed only the records it was given (record IDs only); writes the changed IDs for the re-review |
+| `common/find-dups.py` | Duplicate candidates: similar scenario or rule text, or overlapping pointers; `--decisions dups-decided.tsv`, `--done` |
+| `common/unmapped-anchors.py` | Every on-disk anchor key (or invariant list key, with `--lists-dir`/`--map`) maps to a record or a not-relevant reason |
+| `common/coverage.py` | Every file under the `paths` of `sources.json` is pointed to, read (`READ` lines of the worker logs) or set aside; `--presort` |
+| `common/triage-uncovered.py` | Flags uncovered files that name on-disk structures, call the format library, run a writer, or are samples |
+| `common/follow-includes.py` | Project headers the sources include (one level) that `sources.json` does not fetch yet |
+| `common/spec-anchors.py` | From specification text: layout rows to `anchors/on-disk/spec-layout.tsv`, MUST/SHALL/SHOULD/MAY sentences to `invariants/spec-rules.tsv` |
+| `common/change-points.py` | Version survey: the change points from past-form cases, ledger candidates and the keys file, with the release ranges of older forms |
+| `common/checkpoints.py` | Version survey: the smallest set of releases with one inside every range, plus the cut-off |
+| `common/gitrel.py` | Library: optional plug-in loading, batched git (one `cat-file --batch` per checkout, bulk `name-rev`, one `log -p` for many needles), anchor lists, pointers, source text |
+| `common/tests/` | `d/run_test.py` (driver), `lint/test_lint.py` and `lint/test_citations.py`, `tools/run_tests.py` (the other tools) |
+| `ext4/plugin.py` | ext4 plug-in: trees and release tags, block-I/O, writer-command, library and sample patterns, prose names of anchors, include roots |
 
 ## Setting up a fresh machine
 
@@ -50,20 +56,31 @@ From the repository root, with nothing else set but `CORPUS_SRC`:
 ```sh
 python3 tools/corpus/common/lint-catalog.py catalog/ext4/cases.jsonl --done
 python3 tools/corpus/common/lint-catalog.py catalog/ext4/invariants.jsonl --done
-python3 tools/corpus/common/check-citations.py catalog/ext4/cases.jsonl catalog/ext4/sources.json
+python3 tools/corpus/common/check-citations.py catalog/ext4/cases.jsonl catalog/ext4/invariants.jsonl
+python3 tools/corpus/common/check-citations.py catalog/ext4/anchors catalog/ext4/invariants --sources catalog/ext4/sources.json
 python3 tools/corpus/common/unmapped-anchors.py --fs ext4
+python3 tools/corpus/common/unmapped-anchors.py --fs ext4 --lists-dir catalog/ext4/invariants --map catalog/ext4/invariant-map.tsv
+python3 tools/corpus/common/lint-catalog.py catalog/ext4/variation.tsv --done
+python3 tools/corpus/common/find-dups.py catalog/ext4/cases.jsonl --decisions catalog/ext4/dups-decided.tsv --done
 python3 tools/corpus/common/coverage.py --fs ext4
 ```
 
-Every check exits non-zero when it finds a problem or cannot do its job (the listing tools `find-dups.py` and
+Every check exits non-zero when it finds a problem or cannot do its job (the listing tools `find-dups.py` without `--done` and
 `triage-uncovered.py` exit 0 with their candidates and non-zero only when they cannot run); none of them prints a default or an empty result in place
 of an error.
+
+A fix unit's list holds record IDs only, one per line (`+<ID>` allows a new record):
+
+```sh
+printf 'EXT4-DIR-003\nEXT4-DIR-007\n' > fix-list.txt
+python3 tools/corpus/common/check-fix-scope.py --fix-list fix-list.txt --before given.jsonl --after out.jsonl --changed-out changed.txt
+```
 
 ## Rules for scripts kept here
 
 - Batch git (SI-057): never one git process per record; one long-running `cat-file --batch` per checkout, bulk `name-rev`, one
   `log -p` for many pickaxe needles (`gitrel.py`).
-- Format-specific rules go in the plug-in, not in a common tool.
+- Format-specific rules go in the plug-in, not in a common tool; a tool works without a plug-in unless it needs release tags.
 - No machine paths. Source trees come from `CORPUS_SRC`, repository paths are relative to the repository root, and both are
   arguments with those defaults.
 - The header says how to run the script and what it needs.

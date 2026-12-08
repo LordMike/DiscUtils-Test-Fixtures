@@ -1,1 +1,1 @@
-{"id": "T-V-001", "change_key": "dir form changed", "change": "prose", "at": ["v6.2"], "cases": ["T-DIR-001", "T-DIR-002"], "recorded_as": "older-driver", "past_form_writable_by_latest": "no", "past_form_readable_by_latest": "yes", "migration": "explicit: tune2fs -O x", "driver_needed": "v6.1", "pointers": ["a.c:1"], "notes": ""}
+{"id": "T-V-001", "change_key": "dir form changed", "cases": ["T-DIR-001", "T-DIR-002"], "recorded_as": "older-driver", "driver_needed": "v6.1", "migration": "explicit: tune2fs -O x", "pointers": ["a.c:1"], "notes": "changed at v6.2"}

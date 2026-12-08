@@ -7,7 +7,7 @@ Usage:
 
 Needs Python 3.8 or later and git. FILE is a .jsonl catalog file (the `pointers` list of each record: cases, invariants,
 writer-recipes, ledger) or a .tsv list (the `ref` column of an anchor or invariant list, the `pointer` column of writers.tsv); a
-folder stands for its .jsonl and .tsv files. --sources defaults to sources.json in the first file's folder or its parent.
+folder stands for its .jsonl and .tsv files, recursively. --sources defaults to sources.json in the first file's folder or a parent.
 Source trees are read from ${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<tag>/ (as fetched by tools/corpus/<fs>/fetch-sources.sh);
 a tag with no folder of its own is read from any checkout of the same source with `git cat-file`. Each checkout is read through one
 long-running `git cat-file --batch` process, never one git process per pointer. Run from the repository root.
@@ -220,7 +220,7 @@ def collect(paths):
     for p in paths:
         p = Path(p)
         if p.is_dir():
-            files += sorted(list(p.glob("*.jsonl")) + list(p.glob("*.tsv")))
+            files += sorted(list(p.rglob("*.jsonl")) + list(p.rglob("*.tsv")))
         elif p.is_file():
             files.append(p)
         else:
@@ -279,7 +279,7 @@ def main():
     if not files:
         die("no .jsonl or .tsv file to check")
     sources_file = Path(a.sources) if a.sources else next(
-        (c for c in (files[0].parent / "sources.json", files[0].parent.parent / "sources.json") if c.is_file()), None)
+        (c for c in (d / "sources.json" for d in list(files[0].parents)[:3]) if c.is_file()), None)
     if not sources_file or not sources_file.is_file():
         die("sources.json not found; pass --sources")
     try:

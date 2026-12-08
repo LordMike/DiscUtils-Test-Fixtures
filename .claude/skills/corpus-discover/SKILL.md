@@ -111,7 +111,7 @@ no script builds it. Records spell writers as the table does; `lint-catalog.py` 
 
 Finding scenarios and filling records are separate steps, so that recall can be measured.
 
-**A stub** is a provisional key, the one-line scenario, its anchor keys (`anchors`) and one pointer. Nothing else. Pass 1 writes keys
+**A stub** is a provisional key, its `feature` (from the area's feature list in `rules.md`; `union.py` builds the final ID from it), the one-line scenario, its anchor keys (`anchors`) and one pointer. Nothing else. Pass 1 writes keys
 `P1-<n>`, pass 2 `P2-<n>`.
 
 **Two passes, sliced differently.** Pass 1 takes each area by on-disk anchor list (its structs, fields, flags, enums); pass 2 by

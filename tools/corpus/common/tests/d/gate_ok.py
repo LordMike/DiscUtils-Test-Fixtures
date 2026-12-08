@@ -3,5 +3,5 @@ import json
 import sys
 
 for line in open(sys.argv[1], encoding="utf-8"):
-    if line.strip() and json.loads(line).get("name") == "BAD":
+    if line.strip() and json.loads(line).get("scenario") == "BAD":
         sys.exit(1)

@@ -4,17 +4,22 @@
 Usage:
     python tools/corpus/common/lint-catalog.py catalog/<fs>/cases.jsonl [--done] [--proved] [--fix-symmetric]
     python tools/corpus/common/lint-catalog.py catalog/<fs>/{invariants,writer-recipes,ledger}.jsonl
-    python tools/corpus/common/lint-catalog.py catalog/<fs>/{writers,variation,anchor-map}.tsv catalog/<fs>/sources.json
+    python tools/corpus/common/lint-catalog.py catalog/<fs>/{writers,variation,anchor-map,invariant-map}.tsv catalog/<fs>/sources.json
     options: --catalog DIR (where the sibling files are, default: the file's folder), --kind K (when the file name is not standard:
-             cases, invariants, recipes, ledger, writers, variation, anchor-map, sources), --anchors DIR (default DIR/anchors)
+             cases, invariants, recipes, ledger, writers, variation, anchor-map, invariant-map, sources), --anchors DIR (the on-disk
+             anchor lists, default DIR/anchors/on-disk)
 
 Needs only Python 3.8 or later. Exits 1 when anything is reported, 2 on unreadable input. Several files may be given. Each problem
 prints as `file:line ID: where: message [rule]`; stderr ends with the problem count per rule.
 
 It checks shape and vocabulary of what is present, that every link resolves (and is not retired), and file-level rules (duplicate
-IDs, sort order, supersedes and interacts_with symmetry). It does not judge claims: Phase 2 observes those.
+IDs, every .jsonl sorted by ID, supersedes and interacts_with symmetry, one ID in supersedes/superseded_by). A live record whose
+confidence is not `hypothesis` points at something (`pointers` not empty). variation.tsv: every object has a row for every dimension
+slug (classes, or `n/a` with a reason in `basis`), each dimension with classes has exactly one class starting `typical:`, every class
+names IDs of its kind. It does not judge claims: Phase 2 observes those.
 --done          end of a phase: every live record is complete (required fields, build, expected.reader, writer names from
-                writers.tsv, variation.tsv structure coverage), no `ref:` placeholder is left, no record still has an `open` entry.
+                writers.tsv), every struct of the on-disk anchors is a member of exactly one variation.tsv object (`members` rows),
+                no `ref:` placeholder is left, no record still has an `open` entry.
 --proved        end of proving (implies --done): no case left in `hypothesis`, and every `proven`, `could-not-trigger` or
                 `reader-only` case has `producible_by`.
 --fix-symmetric cases.jsonl only: add the missing mirror of interacts_with and supersedes/superseded_by (never overwrites a
@@ -37,9 +42,12 @@ READER = ("reads-as-valid", "refuse-mount", "mount-ro-only", "error-on-access", 
 CHECKER = ("no-change", "fix-no-loss", "fix-discards-data", "report-only", "abort", "not-detected", "unobserved")
 PATHS = ("read", "write", "mount")
 BUILD_BY = ("writer", "field-edit")
-ROLES = ("reference-writer", "common-writer", "reference-reader")
+ROLES = ("reference-writer", "common-writer", "reference-reader", "foreign-creator")
+CHECKSUM = ("recompute", "leave-stale")
+DIMENSIONS = ("length-count", "encoding-case", "representation", "nesting-depth", "ordering", "holes-sparse", "version-feature",
+              "redundancy", "damage-interrupted")
+VAR_KINDS = {"case": ("case",), "invariant": ("invariant",), "out-of-limit": ("invariant",), "n/a": ()}
 RECORDED_AS = ("none", "latest-tools-option", "latest-driver", "older-driver")
-YES_NO = ("yes", "no", "not-applicable")
 SOURCE_KINDS = ("git", "archive", "document", "observed")
 AUTHORITY_CLASS = ("reference-implementation", "specification", "reverse-engineered")
 OPEN_KINDS = ("user", "dispute")
@@ -54,8 +62,7 @@ INV_FIELDS = {"id", "area", "rule", "status", "confidence", "break", "expected",
               "retired_reason", "moved_to", "notes", "open", "anchors", "anchor_keys", "trigger", "proof", "producible_by"}
 RECIPE_FIELDS = {"id", "what", "writer", "options", "pointers", "forms", "area", "status", "confidence", "retired_reason",
                  "moved_to", "notes"}
-LEDGER_FIELDS = ("id", "change_key", "change", "at", "cases", "recorded_as", "past_form_writable_by_latest",
-                 "past_form_readable_by_latest", "migration", "driver_needed", "pointers", "notes")
+LEDGER_FIELDS = ("id", "change_key", "cases", "recorded_as", "driver_needed", "migration", "pointers", "notes")
 EDIT_KEYS = {"structure", "field", "offset", "size", "value"}
 BUILD_KEYS = {"writer": {"by", "writer", "options", "era", "how"}, "field-edit": {"by", "base", "edits", "how", "checksum"}}
 
@@ -68,7 +75,8 @@ REC_ID = re.compile(r"^([A-Z][A-Z0-9]*)-R-(\d{3,})$")
 CASE_ID = re.compile(r"^([A-Z][A-Z0-9]*)-([A-Z0-9]+(?:-[A-Z0-9]+)*)-(\d{3,})$")
 KINDS = {"cases": "case", "invariants": "invariant", "recipes": "recipe", "ledger": "ledger"}
 FILES = {"cases.jsonl": "cases", "invariants.jsonl": "invariants", "writer-recipes.jsonl": "recipes", "ledger.jsonl": "ledger",
-         "writers.tsv": "writers", "variation.tsv": "variation", "anchor-map.tsv": "anchor-map", "sources.json": "sources"}
+         "writers.tsv": "writers", "variation.tsv": "variation", "anchor-map.tsv": "anchor-map", "invariant-map.tsv": "invariant-map",
+         "sources.json": "sources"}
 
 
 def id_kind(value):
@@ -219,8 +227,8 @@ class Rec:
     def pointers(self, rec):
         if "pointers" in rec:
             self.strings("pointers", rec["pointers"])
-        if self.ctx.done and self.live and rec.get("confidence") == "sourced" and not rec.get("pointers"):
-            self.err("pointer-missing", "pointers", "confidence is sourced but nothing is pointed to")
+        if self.live and rec.get("confidence") in ("sourced", "observed") and not rec.get("pointers"):
+            self.err("pointer-missing", "pointers", f"confidence is {rec['confidence']} but nothing is pointed to")
 
     def vocab(self, where, value, allowed):
         if value not in allowed:
@@ -313,8 +321,8 @@ class Rec:
             if base != "fresh image":
                 self.link(f"{where}.base", base, ("case",))
             self.edits(f"{where}.edits", recipe.get("edits"))
-            if "checksum" in recipe and not is_str(recipe["checksum"]):
-                self.err("field-type", f"{where}.checksum", "must be a string")
+            if "checksum" in recipe:
+                self.vocab(f"{where}.checksum", recipe["checksum"], CHECKSUM)
 
     def writer_name(self, where, name):
         if not is_str(name):
@@ -393,7 +401,7 @@ def lint_case(rec, ctx, r, done, proved):
         if not isinstance(exp, dict):
             r.err("expected", "expected", "must be an object {reader, checker, logical_effect}")
         else:
-            for key in sorted(set(exp) - {"reader", "checker", "logical_effect"}):
+            for key in sorted(set(exp) - {"reader", "checker", "logical_effect", "observed"}):
                 r.err("field-unknown", f"expected.{key}", "not an expected key")
             if "reader" in exp:
                 r.vocab("expected.reader", exp["reader"], READER)
@@ -403,6 +411,8 @@ def lint_case(rec, ctx, r, done, proved):
                 r.vocab("expected.checker", exp["checker"], CHECKER)
             if "logical_effect" in exp and not isinstance(exp["logical_effect"], str):
                 r.err("field-type", "expected.logical_effect", "must be a string")
+            if "observed" in exp and not isinstance(exp["observed"], dict):
+                r.err("field-type", "expected.observed", "must be an object (Phase 2's observation)")
     if "files" in rec:
         files = rec["files"]
         if not isinstance(files, list) or not files:
@@ -449,10 +459,12 @@ def lint_case(rec, ctx, r, done, proved):
             r.err("link-self", "interacts_with", "lists the case itself")
     for key in ("supersedes", "superseded_by"):
         if key in rec and rec[key] is not None:
-            for i, v in enumerate(as_list(rec[key])):
-                r.link(f"{key}[{i}]" if isinstance(rec[key], list) else key, v, ("case",))
-                if v == rec.get("id"):
-                    r.err("link-self", key, "names the case itself")
+            if not isinstance(rec[key], str):
+                r.err("supersedes", key, "holds one case ID (or null)")
+                continue
+            r.link(key, rec[key], ("case",))
+            if rec[key] == rec.get("id"):
+                r.err("link-self", key, "names the case itself")
     if proved and rec.get("status") == "hypothesis":
         r.err("proved", "status", "still a hypothesis after proving")
     if proved and rec.get("status") in ("proven", "could-not-trigger", "reader-only"):
@@ -507,8 +519,10 @@ def lint_invariant(rec, ctx, r, done):
         if not isinstance(exp, dict):
             r.err("expected", "expected", "must be {reader: [...], checker: [...]}")
         else:
-            for key in sorted(set(exp) - {"reader", "checker"}):
+            for key in sorted(set(exp) - {"reader", "checker", "observed"}):
                 r.err("field-unknown", f"expected.{key}", "not an expected key")
+            if "observed" in exp and not isinstance(exp["observed"], dict):
+                r.err("field-type", "expected.observed", "must be an object (Phase 2's observation)")
             for key, actions, extra in (("reader", READER, "depends_on"), ("checker", CHECKER, "problem")):
                 entries = exp.get(key)
                 if entries is None:
@@ -569,20 +583,14 @@ def lint_ledger(rec, ctx, r, done):
     for key in LEDGER_FIELDS:
         if key not in rec:
             r.err("field-missing", key, "the ledger schema is fixed: every field is present")
-    for key in ("change_key", "change"):
-        if key in rec and not is_str(rec[key]):
-            r.err("field-type", key, "must be a non-empty string")
+    if "change_key" in rec and not is_str(rec["change_key"]):
+        r.err("field-type", "change_key", "must be a non-empty string")
     if "notes" in rec and not isinstance(rec["notes"], str):
         r.err("field-type", "notes", "must be a string")
-    if "at" in rec:
-        r.strings("at", rec["at"], nonempty=True)
     if "cases" in rec:
         r.links("cases", rec["cases"], ("case",))
     if "recorded_as" in rec:
         r.vocab("recorded_as", rec["recorded_as"], RECORDED_AS)
-    for key in ("past_form_writable_by_latest", "past_form_readable_by_latest"):
-        if key in rec:
-            r.vocab(key, rec[key], YES_NO)
     mig = rec.get("migration")
     if "migration" in rec and not (mig in ("none", "on-mount", "on-first-write") or (is_str(mig) and re.match(r"^explicit:\s*\S", mig))):
         r.err("vocab", "migration", f"{json.dumps(mig)[:40]} is not none, on-mount, on-first-write or 'explicit: <command>'")
@@ -613,8 +621,8 @@ def lint_records(path, kind, ctx, done, proved, fix, report):
         if rid in seen:
             r.err("id-dup", "id", f"duplicate of line {seen[rid]}")
         seen.setdefault(rid, number)
-        if kind == "cases" and previous is not None and rid < previous:
-            r.err("sort", "id", f"out of order after {previous} (cases.jsonl is sorted by ID)")
+        if previous is not None and rid < previous:
+            r.err("sort", "id", f"out of order after {previous} (every catalog .jsonl is sorted by ID)")
         previous = rid if previous is None or rid > previous else previous
         if kind == "cases":
             lint_case(rec, ctx, r, done, proved)
@@ -663,9 +671,6 @@ def symmetry(records, ctx, fix):
                 if fix and theirs is None:
                     byid[other][0][back] = me
                     fixed += 1
-                elif fix and isinstance(theirs, list):
-                    theirs.append(me)
-                    fixed += 1
                 else:
                     r.err("supersedes", mine, f"{other} has {back} {json.dumps(theirs)}, not {me}")
     return fixed
@@ -709,20 +714,20 @@ def ledger_rows(records, ctx, done):
 def lint_tsv(path, kind, ctx, done, report):
     header, rows = read_tsv(path)
     name = path.name
-    want = {"writers": ["writer", "option", "role", "era", "pointer"], "variation": ["structure", "dimension", "class", "ids"],
-            "anchor-map": ["list", "item", "cases", "not_relevant_reason"]}[kind]
+    want = {"writers": ["writer", "option", "role", "era", "pointer"],
+            "variation": ["object", "dimension", "class", "kind", "basis", "ids"]}.get(kind, ["list", "key", "cases", "not_relevant_reason"])
     if header != want:
         report.add(name, 1, "-", "tsv-header", "", f"header must be {' '.join(want)}, got {' '.join(header)}")
         return len(rows)
-    seen = {}
+    seen, good = {}, []
     for number, cells in rows:
         if len(cells) != len(want):
             report.add(name, number, "-", "tsv-row", "", f"{len(cells)} column(s), expected {len(want)}")
             continue
         row = dict(zip(want, (c.strip() for c in cells)))
-        key = (row["writer"], row["option"]) if kind == "writers" else (row["structure"], row["dimension"], row["class"]) \
-            if kind == "variation" else (row["list"], row["item"])
+        key = tuple(row[k] for k in want[:3] if k != "cases") if kind != "writers" else (row["writer"], row["option"])
         r = Rec(report, name, number, "|".join(key), ctx, True)
+        good.append((row, r))
         if key in seen:
             r.err("id-dup", "", f"duplicate of line {seen[key]}")
         seen.setdefault(key, number)
@@ -732,37 +737,85 @@ def lint_tsv(path, kind, ctx, done, report):
                     r.err("field-missing", k, "empty")
             if row["role"]:
                 r.vocab("role", row["role"], ROLES)
+        elif kind == "variation":
+            variation_row(row, r)
         else:
-            if kind == "variation":
-                for k in ("structure", "dimension", "class"):
-                    if not row[k]:
-                        r.err("field-missing", k, "empty")
-                ids = [i for i in re.split(r"[,;\s]+", row["ids"]) if i]
-                if not ids:
-                    r.err("variation", "ids", "a class names a case or invariant: ids is empty")
-            else:
-                ids = [i for i in re.split(r"[,;\s]+", row["cases"]) if i]
-                if row["cases"] == "not-relevant":
-                    ids = []
-                    if not row["not_relevant_reason"]:
-                        r.err("anchor-map", "not_relevant_reason", "not-relevant without a reason")
-                elif not ids and not row["not_relevant_reason"] and done:
-                    r.err("anchor-map", "cases", "maps to no case and gives no reason")
+            ids = [i for i in re.split(r"[,;\s]+", row["cases"]) if i]
+            if row["cases"] == "not-relevant":
+                ids = []
+                if not row["not_relevant_reason"]:
+                    r.err("anchor-map", "not_relevant_reason", "not-relevant without a reason")
+            elif not ids and not row["not_relevant_reason"] and done:
+                r.err("anchor-map", "cases", "maps to no record and gives no reason")
             for i, v in enumerate(ids):
-                r.link(f"ids[{i}]" if kind == "variation" else f"cases[{i}]", v, ("case", "invariant"))
-    if kind == "variation" and done:
-        covered = {c[0].strip() for _, c in rows if len(c) == 4}
-        for struct in sorted(struct_names(ctx.anchors_dir, report) - covered):
-            report.add(name, 0, struct, "variation", "", "struct of the struct-field anchors has no row in variation.tsv")
+                r.link(f"cases[{i}]", v, ("invariant",) if kind == "invariant-map" else ("case", "invariant"))
+    if kind == "variation":
+        variation_table(good, name, ctx, done, report)
     return len(rows)
 
 
+def variation_row(row, r):
+    dim, kind = row["dimension"], row["kind"]
+    for k in ("object", "dimension", "class", "kind"):
+        if not row[k]:
+            r.err("field-missing", k, "empty")
+    if dim and dim != "members" and dim not in DIMENSIONS:
+        r.err("vocab", "dimension", f"{dim!r} is not members or one of {', '.join(DIMENSIONS)}")
+    if kind and kind not in VAR_KINDS:
+        return r.err("vocab", "kind", f"{kind!r} is not one of {', '.join(VAR_KINDS)}")
+    ids = [i for i in re.split(r"[,;\s]+", row["ids"]) if i]
+    if dim == "members":
+        if kind != "n/a" or ids:
+            r.err("variation", "members", "a members row lists structs in class, with kind n/a and no ids")
+    elif kind == "n/a":
+        if not row["basis"] or row["basis"].lower().startswith("not considered"):
+            r.err("variation", "basis", "n/a needs a reason in basis ('not considered' is not one)")
+    else:
+        if not ids:
+            r.err("variation", "ids", "a class names a case or invariant: ids is empty")
+        if not row["basis"]:
+            r.err("variation", "basis", "say what defines the class: a pointer, a writer, or 'none: treated as corruption'")
+    for i, v in enumerate(ids):
+        r.link(f"ids[{i}]", v, VAR_KINDS.get(kind) or ("case", "invariant"))
+
+
+def variation_table(good, name, ctx, done, report):
+    """per object: every dimension slug has a row, one `typical:` class per dimension with classes; with done, the members cover
+    the structs of the on-disk anchors exactly once"""
+    objects = {}
+    for row, r in good:
+        objects.setdefault(row["object"], []).append(row)
+    member_of = {}
+    for obj, rows in sorted(objects.items()):
+        for dim in DIMENSIONS:
+            mine = [x for x in rows if x["dimension"] == dim]
+            classes = [x for x in mine if x["kind"] != "n/a"]
+            if not mine:
+                report.add(name, 0, obj, "variation", dim, "no row for this dimension (classes, or n/a with a reason)")
+            elif classes and sum(1 for x in classes if x["class"].startswith("typical:")) != 1:
+                report.add(name, 0, obj, "variation", dim, "needs exactly one class starting 'typical:'")
+        for x in rows:
+            if x["dimension"] == "members":
+                for st in (t.strip() for t in x["class"].split(",") if t.strip()):
+                    member_of.setdefault(st, []).append(obj)
+    if not done:
+        return
+    structs = struct_names(ctx.anchors_dir, report)
+    for st in sorted(structs):
+        objs = member_of.get(st, [])
+        if len(objs) != 1:
+            report.add(name, 0, st, "variation", "members", f"struct of the on-disk anchors is a member of {len(objs)} object(s)"
+                       + (f": {', '.join(objs)}" if objs else "") + "; it belongs to exactly one")
+    for st in sorted(set(member_of) - structs) if structs else []:
+        report.add(name, 0, st, "variation", "members", "member is no struct of the on-disk anchors")
+
+
 def struct_names(folder, report):
-    """Groups of the struct-field anchor rows (value = offset:size); the structures variation.tsv must cover."""
+    """Groups of the on-disk anchor rows whose value is offset:size (struct fields, spec layout rows): the structures."""
     names = set()
-    files = sorted(folder.glob("struct-fields*.tsv")) + sorted(folder.glob("spec-layout.tsv")) if folder.is_dir() else []
+    files = sorted(folder.glob("*.tsv")) if folder.is_dir() else []
     if not files:
-        print(f"note: no struct-field anchors in {folder}; structure coverage not checked", file=sys.stderr)
+        print(f"note: no on-disk anchor lists in {folder}; struct membership not checked", file=sys.stderr)
     for f in files:
         header, rows = read_tsv(f)
         if header[:3] != ["item", "group", "value"]:
@@ -845,7 +898,7 @@ def main():
         if not path.is_file():
             die(f"{f}: not found")
         folder = a.catalog or path.parent
-        ctx = Ctx(folder, kind, path, done, a.anchors or Path(folder) / "anchors")
+        ctx = Ctx(folder, kind, path, done, a.anchors or Path(folder) / "anchors" / "on-disk")
         prefixes = Counter(i.split("-")[0] for k in KINDS.values() for i in ctx.recs[k])
         ctx.prefix = prefixes.most_common(1)[0][0] if prefixes else None
         try:

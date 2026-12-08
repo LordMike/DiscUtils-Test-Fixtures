@@ -11,8 +11,8 @@ Input: the output of coverage.py (`UNCOVERED <tree>:<path>` lines), its --presor
 checkout (document sources from <src-root>/<name>/<version>/).
 
 Signals per file (each counts once per distinct name):
-  anchor     an `item` of an on-disk list in catalog/<fs>/anchors/*.tsv (recipe lists of the plug-in's ANCHOR_KINDS, such as tool
-             options, are left out: SI-084) (C identifier, whole word), or a part of a dotted item (struct.field: both),
+  anchor     an `item` of an on-disk list in catalog/<fs>/anchors/on-disk/*.tsv (recipe lists are left out: SI-084) (C identifier,
+             whole word), or a part of a dotted item (struct.field: both),
              when the name is distinctive (function distinctive: an underscore or digit, or an all-capitals macro; not a plain word)
   prose      a prose spelling of an item from the plug-in's derived_names(item, group): a feature macro's feature name (dir_index),
              a field without its prefix (hash_seed); whole word, distinctive names only
@@ -24,7 +24,7 @@ Signals per file (each counts once per distinct name):
 score = distinct anchor names + distinct prose names + distinct library calls (capped at 3) + bio calls (capped at 5) + 3 per writer command line (capped at 9) + 5 for a
 sample, 2 for sample-dir. A file is flagged at --min-score (default 1). Output, tab separated with a header: tree, path, lines, score, flagged (yes/no),
 signals (the names found, first 8). Summary on stderr: files, flagged, per signal. Exit 0; 2 on bad input.
-Plug-in names used (all optional): ANCHOR_KINDS, derived_names, LIBRARY_API, BLOCK_IO, WRITER_COMMAND, SAMPLE_FILE.
+The plug-in is optional; names used (each defaults to no match): derived_names, LIBRARY_API, BLOCK_IO, WRITER_COMMAND, SAMPLE_FILE.
 """
 import argparse
 import re
@@ -62,18 +62,13 @@ def read_uncovered(path):
 
 def anchor_names(catalog, plugin):
     ident, prose = set(), set()
-    files = sorted((Path(catalog) / "anchors").glob("*.tsv"))
+    files = sorted((Path(catalog) / "anchors" / "on-disk").glob("*.tsv"))
     if not files:
-        raise G.Fail(f"{catalog}/anchors: no anchor lists")
+        raise G.Fail(f"{catalog}/anchors/on-disk: no anchor lists")
     derive = getattr(plugin, "derived_names", lambda item, group: set())
-    kinds = getattr(plugin, "ANCHOR_KINDS", {})
     for f in files:
-        if kinds.get(f.stem) == "recipe":
-            continue   # option names are build recipes, not on-disk structures (SI-084)
-        lines = f.read_text(encoding="utf-8").splitlines()
-        for line in lines[1:]:
-            c = line.split("\t")
-            item, group = c[0].split("|")[0], (c[1] if len(c) > 1 else "")
+        for _, row in G.read_list(f)[1]:
+            item, group = row["item"], row["group"]
             if IDENT.fullmatch(item):
                 ident.add(item)
             elif "." in item and all(IDENT.fullmatch(p) for p in item.split(".")):
@@ -109,14 +104,14 @@ def main():
     sample = re.compile(getattr(plugin, "SAMPLE_FILE", r"(?!x)x"))
     lib = re.compile(getattr(plugin, "LIBRARY_API", r"(?!x)x"))
     sample_dirs = {(t, p.rsplit("/", 1)[0]) for t, p in files if "/" in p and sample.search(p)}
-    srcs = {G.cache_name(s): s for s in G.read_sources(catalog) if s.get("paths")}
+    srcs = {G.cache_name(s): s for s in G.read_sources(catalog) if G.source_paths(s)}
     batches = {}
 
     def read(tree, path):
         s = srcs.get(tree)
         if s is None:
             raise G.Fail(f"tree {tree} is not a source in sources.json")
-        ver = s.get("tag") or s.get("version")
+        ver = G.pinned(s)
         if s.get("kind", "git") != "git":
             return (Path(a.src_root) / tree / ver / path).read_bytes()
         if tree not in batches:
@@ -131,7 +126,7 @@ def main():
             raise G.Fail(f"cannot read {tree}:{path} at {ver}")
         return got[0]
 
-    rows, per = {}, {"anchor": 0, "prose": 0, "library": 0, "bio": 0, "writer": 0, "sample": 0, "sample-dir": 0}
+    per = {"anchor": 0, "prose": 0, "library": 0, "bio": 0, "writer": 0, "sample": 0, "sample-dir": 0}
     rows = []
     for tree, path in files:
         body = read(tree, path)

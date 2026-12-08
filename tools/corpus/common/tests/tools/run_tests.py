@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""Minimal tests of the common tools other than driver.py and lint-catalog.py, on a throw-away repository, source cache and plug-in
+folder: gitrel (optional plug-in), unmapped-anchors, spec-anchors, coverage, triage-uncovered, follow-includes, find-dups, set-open,
+merge, union, packets, variation, change-points and checkpoints.
+Run: python tools/corpus/common/tests/tools/run_tests.py   (stdlib and git; exit 1 on a failed expectation)"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+COMMON = Path(__file__).resolve().parents[2]
+T = Path(tempfile.mkdtemp(prefix="corpus-tools-"))
+SRC, PLUG, REPO = T / "src", T / "plugins", T / "repo"
+CAT = REPO / "catalog" / "t"
+ENV = dict(os.environ, CORPUS_SRC=str(SRC), CORPUS_PLUGINS=str(PLUG))
+failures = 0
+
+
+def run(tool, *args):
+    return subprocess.run([sys.executable, str(COMMON / tool), *map(str, args)], capture_output=True, text=True, cwd=REPO, env=ENV)
+
+
+def check(cond, what, p=None):
+    global failures
+    print(f"{'ok  ' if cond else 'FAIL'} {what}")
+    if not cond:
+        failures += 1
+        if p is not None:
+            print(f"     exit {p.returncode}\n{p.stdout[-1500:]}\n{p.stderr[-1500:]}")
+
+
+def git(repo, *args):
+    subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t", *args], check=True, capture_output=True)
+
+
+def put(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def jl(recs):
+    return "".join(json.dumps(r) + "\n" for r in recs)
+
+
+# ---- fixture: a git source with release tags, a document source, a catalog
+drv = SRC / "drv" / "v1.3"
+drv.mkdir(parents=True)
+git(drv, "init", "-q")
+for i, tag in enumerate(["v1.0", "v1.1", "v1.2", "v1.3"]):
+    put(drv / "fs" / "dir.c", '#include "dir.h"\n#include <lib/util.h>\n' + "".join(f"line {n} dx_root\n" for n in range(20 + i)))
+    put(drv / "fs" / "dir.h", "struct dx_root { int a; };\n")
+    put(drv / "fs" / "other.c", "nothing here\n")
+    put(drv / "fs" / "read.c", "sb_bread(x);\n")
+    put(drv / "lib" / "util.h", "int u;\n")
+    git(drv, "add", "-A")
+    git(drv, "commit", "-qm", tag)
+    git(drv, "tag", tag)
+put(SRC / "spec" / "2.0" / "spec.txt", "1 Intro\nThe file MUST start with a signature. Readers MAY ignore x.\n"
+    "2.1 Header\nSignature (8 bytes): the bytes vhdxfile.\nFlags (4 bytes): flags.\n")
+put(CAT / "sources.json", json.dumps([
+    {"name": "drv", "kind": "git", "repo": "https://x/drv.git", "tag": "v1.3", "paths": ["fs/"]},
+    {"name": "spec", "kind": "document", "version": "2.0", "paths": ["spec.txt"]}]))
+put(CAT / "anchors" / "on-disk" / "structs.tsv", "item\tgroup\tvalue\tkey\tref\thow\tnotes\n"
+    "dx_root.a\tdx_root\t0:4\tdx_root.a|dx_root|0:4\tdrv:fs/dir.h:1\tparsed\t\n"
+    "dx_root.b\tdx_root\t4:4\tdx_root.b|dx_root|4:4\tdrv:fs/dir.h:1\tparsed\t\n")
+put(CAT / "anchors" / "recipe" / "options.tsv", "item\tgroup\tvalue\tkey\tref\thow\tnotes\nmkfs:-O\topt\tx\tmkfs:-O|opt|x\t\t\t\n")
+put(CAT / "invariants" / "codes.tsv", "item\tgroup\tvalue\tkey\tref\thow\tnotes\nPR_1\tp1\t1\tPR_1|p1|1\t\t\t\n")
+put(CAT / "anchor-map.tsv", "list\tkey\tcases\tnot_relevant_reason\nstructs\tdx_root.a|dx_root|0:4\tT-DIR-001\t\n"
+    "structs\tdx_root.a|dx_root\tT-DIR-001\t\n")
+put(CAT / "invariant-map.tsv", "list\tkey\tcases\tnot_relevant_reason\ncodes\tPR_1|p1|1\tT-DIR-001\t\n")
+cases = [{"id": "T-DIR-001", "feature": "T-DIR", "scenario": "Hashed directory with one index level", "status": "hypothesis",
+          "pointers": ["drv:fs/dir.c:3", "drv:fs/dir.c:5"], "superseded_by": "T-DIR-002"},
+         {"id": "T-DIR-002", "feature": "T-DIR", "scenario": "Hashed directory, newer form", "status": "hypothesis",
+          "supersedes": "T-DIR-001", "build": {"by": "writer", "writer": "drv driver", "era": "latest"}},
+         {"id": "T-DIR-003", "feature": "T-DIR", "scenario": "Old directory form", "status": "hypothesis",
+          "build": {"by": "writer", "writer": "drv driver", "era": "older:drv driver v1.1"}},
+         {"id": "T-XA-001", "feature": "T-XA", "scenario": "Hashed directory with one index level!", "status": "hypothesis",
+          "pointers": ["drv:fs/dir.c:4", "fs/dir.c:5"]}]
+put(CAT / "cases.jsonl", jl(cases))
+put(CAT / "invariants.jsonl", jl([{"id": "T-INV-DIR-001", "rule": "rec_len stays in the block", "pointers": []}]))
+
+# ---- gitrel: plug-in optional, a broken plug-in is one line
+p = run("unmapped-anchors.py", "--fs", "t")
+check(p.returncode == 1 and "UNMAPPED structs dx_root.b|dx_root|4:4" in p.stdout and "Traceback" not in p.stderr,
+      "unmapped-anchors runs with no plug-in and reports an unmapped on-disk key", p)
+check("BAD-ROW anchor-map.tsv:3: no row dx_root.a|dx_root" in p.stdout, "a map row whose key is not the full key is a BAD-ROW", p)
+check("options" not in p.stdout, "recipe lists are never mapped")
+p = run("unmapped-anchors.py", "--fs", "t", "--lists-dir", CAT / "invariants", "--map", CAT / "invariant-map.tsv")
+check("UNKNOWN-ID codes PR_1|p1|1 T-DIR-001" in p.stdout, "--lists-dir/--map: an invariant map must name invariant IDs", p)
+put(CAT / "anchors" / "on-disk" / "bad.tsv", "item\tgroup\tvalue\tkey\nA\tg\t1\tA|g\n")
+p = run("unmapped-anchors.py", "--fs", "t")
+check(p.returncode == 1 and "is not item|group|value" in p.stderr and "Traceback" not in p.stderr,
+      "a key column that is not item|group|value fails with one line", p)
+(CAT / "anchors" / "on-disk" / "bad.tsv").unlink()
+put(PLUG / "t" / "plugin.py", "raise RuntimeError('boom')\n")
+p = run("coverage.py", "--fs", "t")
+check(p.returncode == 1 and "cannot load" in p.stderr and "Traceback" not in p.stderr, "a broken plug-in is a one-line error", p)
+(PLUG / "t" / "plugin.py").unlink()
+
+# ---- spec-anchors (no plug-in)
+p = run("spec-anchors.py", "--fs", "t", "--source", "spec", "--src-root", SRC)
+lay = (CAT / "anchors" / "on-disk" / "spec-layout.tsv").read_text(encoding="utf-8").splitlines()
+rules = (CAT / "invariants" / "spec-rules.tsv").read_text(encoding="utf-8").splitlines()
+check(p.returncode == 0 and lay[0].startswith("item\tgroup\tvalue\tkey") and "Flags\t2.1 Header\t8:4\tFlags|2.1 Header|8:4" in lay[2]
+      and len(rules) == 3 and "\tMUST\t" in rules[1], "spec-anchors writes layout rows and rule sentences, with keys, to their homes", p)
+(CAT / "anchors" / "on-disk" / "spec-layout.tsv").unlink()
+
+# ---- coverage: pointed by pointer and anchor ref, read by log line, skipped, uncovered
+put(REPO / ".corpus-work" / "t" / "dir" / "a" / "log.md", "READ drv:fs/read.c\nRUN x\nREAD drv:fs/nope.c\nRECORDS 1\n")
+put(CAT / "sources-skipped.tsv", "tree\tpath\treason\nspec\tspec.txt\tread whole by the spec unit\n")
+p = run("coverage.py", "--fs", "t", "--presort", T / "presort.tsv", "--report-out", T / "cov.tsv")
+rep = (T / "cov.tsv").read_text(encoding="utf-8")
+check(p.returncode == 1 and p.stdout.strip() == "UNCOVERED drv:fs/other.c" and "drv\tfs/dir.c\tpointed" in rep
+      and "drv\tfs/dir.h\tpointed" in rep and "drv\tfs/read.c\tread" in rep and "spec\tspec.txt\tpointed,skipped" in rep
+      and "nope.c matches no file" in p.stderr, "coverage: pointers, anchor refs, READ log lines and set-asides", p)
+check("CITATION" not in p.stdout, "coverage reports no citation problems")
+
+# ---- triage-uncovered and follow-includes, no plug-in
+put(REPO / "unc.txt", "UNCOVERED drv:fs/other.c\nUNCOVERED drv:fs/dir.c\n")
+p = run("triage-uncovered.py", "--fs", "t", "--uncovered", "unc.txt", "--src-root", SRC)
+check(p.returncode == 0 and "fs/dir.c\t" in p.stdout and "dx_root" in p.stdout, "triage-uncovered flags a file naming an on-disk struct", p)
+p = run("follow-includes.py", "--fs", "t", "--src-root", SRC)
+check(p.returncode == 1 and "lib/util.h" in p.stdout, "follow-includes runs without a plug-in", p)
+
+# ---- find-dups: scenario/rule text, pointers, decisions, --done
+p = run("find-dups.py", CAT / "cases.jsonl", CAT / "invariants.jsonl")
+check("T-DIR-001\tT-XA-001\tpointers+text" in p.stdout, "find-dups pairs records on scenario text and overlapping pointers", p)
+put(CAT / "dups-decided.tsv", "a\tb\tdecision\n")
+check(run("find-dups.py", CAT / "cases.jsonl", "--decisions", CAT / "dups-decided.tsv", "--done").returncode == 1,
+      "--done exits 1 on an undecided pair")
+put(CAT / "dups-decided.tsv", "a\tb\tdecision\nT-XA-001\tT-DIR-001\tkeep-apart\n")
+p = run("find-dups.py", CAT / "cases.jsonl", "--decisions", CAT / "dups-decided.tsv", "--done")
+check(p.returncode == 0 and "T-XA-001" not in p.stdout, "a decided pair (either order) is left out and --done passes", p)
+
+# ---- set-open
+put(T / "q.tsv", "T-DIR-003\tWhich writer?\nT-INV-DIR-001\tDoes e2fsck repair it?\n")
+shutil.copy(CAT / "cases.jsonl", T / "c.jsonl")
+shutil.copy(CAT / "invariants.jsonl", T / "i.jsonl")
+p = run("set-open.py", T / "c.jsonl", T / "i.jsonl", "--questions", T / "q.tsv", "--kind", "user", "--unit", "orchestrator")
+run("set-open.py", T / "c.jsonl", T / "i.jsonl", "--questions", T / "q.tsv", "--kind", "user", "--unit", "orchestrator")
+inv = json.loads((T / "i.jsonl").read_text().splitlines()[0])
+check(p.returncode == 0 and inv["open"] == [{"question": "Does e2fsck repair it?", "kind": "user", "unit": "orchestrator"}],
+      "set-open adds one open entry per question, across files, once", p)
+put(T / "q2.tsv", "T-NOPE-001\tq\n")
+check(run("set-open.py", T / "c.jsonl", "--questions", T / "q2.tsv", "--kind", "user", "--unit", "u").returncode == 1,
+      "set-open refuses an unknown ID")
+
+# ---- merge: count check, placeholders, resumable, lint after
+W = REPO / ".corpus-work" / "t"
+put(W / "elab" / "u1" / "out.jsonl", jl([{"id": "T-DIR-004", "scenario": "x", "interacts_with": ["ref:xa/hashed dir"]}]))
+put(W / "elab" / "u1" / "log.md", "READ drv:fs/dir.c\nRECORDS 2\n")
+put(W / "xref" / "xa-001" / "resolved.tsv", "ref:xa/hashed dir\tT-XA-001\n")
+into = T / "m" / "cases.jsonl"
+into.parent.mkdir()
+shutil.copy(CAT / "cases.jsonl", into)
+p = run("merge.py", "--fs", "t", "--into", into, W / "elab" / "u1")
+check(p.returncode == 1 and "log.md says 2" in p.stderr, "merge stops when out.jsonl and the log's RECORDS line disagree", p)
+put(W / "elab" / "u1" / "log.md", "READ drv:fs/dir.c\nRECORDS 1\n")
+p = run("merge.py", "--fs", "t", "--into", into, W / "elab" / "u1")
+got = {json.loads(l)["id"]: json.loads(l) for l in into.read_text().splitlines()}
+check(got["T-DIR-004"]["interacts_with"] == ["T-XA-001"] and (W / "elab" / "u1" / "MERGED").is_file()
+      and "1 placeholder(s) resolved" in p.stderr, "merge adds the records and resolves the placeholder", p)
+check("T-DIR-004" in got["T-XA-001"].get("interacts_with", []), "merge ends with lint --fix-symmetric (the mirror is added)", p)
+p = run("merge.py", "--fs", "t", "--into", into, W / "elab" / "u1")
+check("already merged" in p.stderr and not (W / "merge.lock").exists(), "a rerun skips merged units and leaves no lock", p)
+
+# ---- union
+put(T / "p1.jsonl", jl([{"id": "P1-1", "feature": "T-DIR", "scenario": "Hashed directory with two levels", "anchors": ["a|b|c"]},
+                        {"id": "P1-2", "feature": "T-DIR", "scenario": "Empty directory", "anchors": ["d|e|f"],
+                         "interacts_with": ["P1-1"]}]))
+put(T / "p2.jsonl", jl([{"id": "P2-1", "feature": "T-DIR", "scenario": "Hashed directory, two index levels", "anchors": ["a|b|c", "x|y|z"]},
+                        {"id": "P2-2", "feature": "T-DIR", "scenario": "Inline directory", "anchors": ["g|h|i"]}]))
+p = run("union.py", "--fs", "t", "--pass1", T / "p1.jsonl", "--pass2", T / "p2.jsonl", "--out", T / "u.jsonl",
+        "--existing", CAT / "cases.jsonl", "--report", T / "u.tsv")
+u = {json.loads(l)["id"]: json.loads(l) for l in (T / "u.jsonl").read_text().splitlines()}
+check(sorted(u) == ["T-DIR-004", "T-DIR-005", "T-DIR-006"] and u["T-DIR-004"]["anchors"] == ["a|b|c", "x|y|z"]
+      and u["T-DIR-005"]["interacts_with"] == ["T-DIR-004"] and "matched 1, only-pass-1 1, only-pass-2 1" in p.stderr,
+      "union matches by anchor key and text, counts recall, allocates IDs after the existing ones", p)
+
+# ---- packets
+put(T / "batch.jsonl", jl([cases[0], cases[3], {"id": "T-S-001", "scenario": "s", "pointers": ["spec 2.1"], "anchors": ["dx_root.a|dx_root|0:4"]}]))
+put(CAT / "variation.tsv", "object\tdimension\tclass\tkind\tbasis\tids\ndirectory\tlength-count\ttypical: one\tcase\tx\tT-DIR-001\n")
+p = run("packets.py", "--fs", "t", "--records", T / "batch.jsonl", "--out-dir", T / "pk", "--src-root", SRC, "--context", "1")
+pk = (T / "pk" / "packet-1.md").read_text(encoding="utf-8")
+check(p.returncode == 0 and pk.count("### drv:fs/dir.c:") == 1 and "Signature (8 bytes)" in pk and "typical: one" in pk
+      and "structs\tdx_root.a" in pk, "packets: records, joined excerpts once, spec section, anchor and variation rows", p)
+p = run("packets.py", "--fs", "t", "--records", T / "batch.jsonl", "--out-dir", T / "pk2", "--src-root", SRC, "--max-lines", "15")
+check(len(list((T / "pk2").glob("packet-*.md"))) >= 2, "packets split at the line cap", p)
+
+# ---- variation
+dims = ["length-count", "encoding-case", "representation", "nesting-depth", "ordering", "holes-sparse", "version-feature", "redundancy"]
+rows = "object\tdimension\tclass\tkind\tbasis\tids\ndirectory\tmembers\tdx_root\tn/a\tstruct anchors\t\n" + "".join(
+    f"directory\t{d}\ttypical: x\tcase\tdrv driver\tT-DIR-001\n" for d in dims)
+put(W / "variation" / "directory" / "rows.tsv", rows)
+p = run("variation.py", "--fs", "t")
+check(p.returncode == 1 and "damage-interrupted: no row for this dimension" in p.stdout and (CAT / "variation.tsv").is_file(),
+      "variation assembles the table and reports an object missing a dimension", p)
+put(W / "variation" / "directory" / "rows.tsv", rows + "directory\tdamage-interrupted\tn/a\tn/a\tnot considered\t\n")
+p = run("variation.py", "--fs", "t")
+check(p.returncode == 1 and "n/a needs a reason" in p.stdout, "variation reports an n/a row without a reason", p)
+put(W / "variation" / "directory" / "rows.tsv", rows + "directory\tdamage-interrupted\tn/a\tn/a\tno damage form\t\n")
+p = run("variation.py", "--fs", "t", "--done")
+check(p.returncode == 0, "a complete object passes, its struct a member once", p)
+
+# ---- change-points and checkpoints (plug-in with TREES)
+put(PLUG / "t" / "plugin.py", "TREES = {'drv': {'re': r'^v1\\.\\d+$', 'cutoff': 'v1.0', 'prefix': ''}}\n")
+put(CAT / "ledger-candidates.jsonl", jl([{"case": "T-DIR-002", "what": "hash was signed before v1.2", "pointers": ["fs/dir.c:1"]}]))
+p = run("change-points.py", "--fs", "t", "--list-candidates")
+h = p.stdout.split("\t")[0]
+check(p.returncode == 0 and "\tM\t" in p.stdout, "change-points lists candidates with their change marker", p)
+keys = {"change_points": [{"id": "T-CP-001", "change_key": "dir form", "kind": "new layout", "what": "w",
+                           "past_cases": ["T-DIR-001", "T-DIR-003"], "current_cases": ["T-DIR-002"], "at": ["v1.2"],
+                           "candidates": [h], "older_form": [{"from": "<= v1.0", "to": "v1.1", "writer": "drv driver"}]}]}
+put(T / "keys.json", json.dumps({"change_points": [dict(keys["change_points"][0], past_cases=["T-DIR-001"])]}))
+p = run("change-points.py", "--fs", "t", "--keys", T / "keys.json", "--out", T / "cp", "--src-root", SRC)
+check(p.returncode == 1 and "T-DIR-003 is in no change point" in p.stderr, "a past form (older: era) in no change point fails", p)
+put(T / "keys.json", json.dumps(keys))
+p = run("change-points.py", "--fs", "t", "--keys", T / "keys.json", "--out", T / "cp", "--src-root", SRC)
+cp = json.loads((T / "cp" / "out.jsonl").read_text().splitlines()[0]) if p.returncode == 0 else {}
+check(p.returncode == 0 and cp["older_form"]["drv"]["needs_release_in"] == [{"from": "v1.0", "to": "v1.1", "writers": ["drv driver"]},
+      {"from": "v1.1", "to": "v1.1", "writers": ["drv driver"]}] and not cp["discrepancies"],
+      "change-points: ranges from the older: era and the keys file, release order from the plug-in's TREES", p)
+p = run("checkpoints.py", "--change-points", T / "cp", "--out", T / "checkpoints.json", "--src", SRC)
+ck = json.loads((T / "checkpoints.json").read_text()) if p.returncode == 0 else {}
+check(p.returncode == 0 and [r["release"] for r in ck["releases"]] == ["v1.0", "v1.1"] and ck["to_fetch"] == [{"source": "drv", "tag": "v1.0"}, {"source": "drv", "tag": "v1.1"}],
+      "checkpoints: the cut-off plus one release per range; uncached tags to fetch", p)
+(PLUG / "t" / "plugin.py").unlink()
+p = run("change-points.py", "--fs", "t", "--keys", T / "keys.json", "--out", T / "cp")
+check(p.returncode == 2 and "needs TREES" in p.stderr and "Traceback" not in p.stderr, "change-points without TREES says so in one line", p)
+
+shutil.rmtree(T, ignore_errors=True)
+print(f"tool tests: {failures} failure(s)")
+sys.exit(1 if failures else 0)
