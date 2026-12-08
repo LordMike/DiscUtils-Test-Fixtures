@@ -1,8 +1,10 @@
 
 # Rules for `vhdx` records
 
-**Version:** 1, frozen 2026-12-08 (after the pilot: log; metadata with the BAT). **Changes:** none yet (one line per later version:
-number, date, the user decision, the migration).
+**Version:** 2, frozen 2026-12-08 (version 1 after the pilot: log; metadata with the BAT). **Changes:**
+- 2, 2026-12-08: Addendum 1 folded in as part of the frozen rules; placement when programs disagree (user answers to the ext4
+  open questions, conventions section 3, "How to read the table when the programs disagree"). Migration: re-place every record the
+  new reading moves; reserved field groups split into case or invariant per group by the spec's read rule.
 
 A rule marked (user, date) is a user decision and is not reopened by a worker, reviewer or settler.
 
@@ -78,6 +80,11 @@ Format-specific exceptions (from the pilot, each answered by the user):
 - Placement follows conventions section 3, "Where a form goes". Never retire a form for lack of a writer; retire only when no reader
   could meet it, and name what absorbed it in `moved_to`.
 - A form the text forbids, with no writer, is an invariant lead.
+- Version 2 (user, 2026-12-08), conventions section 3 "How to read the table when the programs disagree". The official driver is
+  closed, so [MS-VHDX] stands in for reader and checker: a field the spec says a reader ignores is tolerated, and a form with
+  non-zero or unknown values there is a case (the reader accepts it); a "must be" with no read rule and no writer producing anything
+  else is an invariant. qemu-img as a reader does not overrule the spec. Reserved groups: one record per structure's group, case or
+  invariant by that test. A form that can only fail below VHDX (an offset past the end of the file) is an invariant.
 
 ## 4. The build recipe
 
