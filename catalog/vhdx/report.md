@@ -4,6 +4,24 @@ This report replaces the attempt-1 report. The amendment re-ran recall with two 
 `variation.tsv` for all seven objects, renumbered and re-elaborated the catalog, and repeated the invariant, map, ledger and
 duplicate steps. Branch `claude/vhdx-attempt-1-4d8133`.
 
+## Round F (2026-12-08): fixes after the independent review
+
+This section supersedes the counts below where they differ. Commits d6dbbe5..65bf8af. Disk2vhd is a writer (HEADER-017
+revived; INV-LAYOUT-004 narrowed); INV-BAT-062 stays an invariant for Phase 2. Added qemu-img default-output classes
+(R-037/R-038, BLOCK-010/-020, PARAM-020, LAYOUT-008), PLOC-042, INV-BAT-063. Edit values now use one notation (JSON integers,
+`bytes ..`, `fill 0xNN`; rules section 4). Duplicates and products merged (19 cases, 3 invariants retired net; writer
+behaviour moved to recipes R-039..R-043); 326 boilerplate pointers trimmed. Ledger V-002 and V-027 corrected. 35 cases with
+no scriptable route got exact field-edit builds; LOG-032 is built by qemu-img log_size. One review finding rejected
+(INV-BAT-061 stays: Addendum 1).
+- Result: 263 live cases, 103 live invariants, 43 recipes, 27 ledger entries. Checks rerun by the parent session: lint --done 0
+  problems on all seven files; find-dups 0 undecided on both signals across areas; check-citations 4825 pointers, 0 problems;
+  every live case in a variation row; no open entries.
+- Leftover points settled by the existing rules (parent session): Disk2vhd era is `latest` (eras are coarse; the release was
+  from memory); HEADER-019 stays merged into INV-LAYOUT-034 (one rule, bad values in notes); INV-BAT-063 stays an invariant
+  (spec silent, no writer, Addendum 1; Phase 2 moves it if Windows ignores padding entries); PLOC-014 (volume_path value form)
+  and PLOC-003 (which keys are present) are different dimensions and both stay; field-edit base preconditions (4 MB New-VHD
+  layout, first block at 4 MB, 32 MB block size) are checked by Phase 2 before editing.
+
 ## Round 3 (2026-12-08): rules v2 placement, gaps and coverage
 
 This section supersedes the counts below where they differ. Rules v2 (the spec stands in for the closed reader): a field the spec

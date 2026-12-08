@@ -8,4 +8,4 @@ qemu-img	subformat=fixed	common-writer	QEMU 1.7	qemu:docs/system/qemu-block-driv
 qemu-img	block_state_zero=off	common-writer	QEMU 1.7	qemu:docs/system/qemu-block-drivers.rst.inc:356 block_state_zero
 qemu-img	block_size	common-writer	QEMU 1.7	qemu:docs/system/qemu-block-drivers.rst.inc:364 block_size
 qemu-img	log_size	common-writer	QEMU 1.7	qemu:docs/system/qemu-block-drivers.rst.inc:369 log_size
-Disk2vhd		common-writer	Disk2vhd 2.0	qemu:block/vhdx.c:495 vhdx_parse_header Disk2VHD comment
+Disk2vhd		common-writer	latest	qemu:block/vhdx.c:495 vhdx_parse_header Disk2VHD comment
