@@ -1,4 +1,4 @@
-source	path	reason
+tree	path	reason
 sdk-api	sdk-api-src/content/_vstor/index.md	Index page: opened (20 lines); says the Virtual Storage technology "is not associated with any headers" and defines no structure, flag or option
 sdk-api	sdk-api-src/content/virtdisk/ne-virtdisk-apply_snapshot_vhdset_flag.md	VHD Set snapshot flags (ApplySnapshotVhdSet); VHD Set files and snapshots are out of scope
 sdk-api	sdk-api-src/content/virtdisk/ne-virtdisk-apply_snapshot_vhdset_version.md	VHD Set snapshot version enum (APPLY_SNAPSHOT_VHDSET_VERSION_1 only); VHD Set is out of scope
@@ -78,3 +78,4 @@ sdk-api	sdk-api-src/content/virtdisk/ns-virtdisk-open_virtual_disk_parameters.md
 win32	desktop-src/HyperV_v2/getvirtualharddisksettingdata-msvm-imagemanagementservice.md	Runtime query returning an Msvm_VirtualHardDiskSettingData instance for a path (line 20, 49): reads settings, writes nothing to the file
 win32	desktop-src/HyperV_v2/getvirtualharddiskstate-msvm-imagemanagementservice.md	Runtime query returning an Msvm_VirtualHardDiskState instance (line 20, 49): reports state, writes nothing to the file
 win32	desktop-src/HyperV_v2/msvm-imagemanagementservice-validatepersistentreservationsupport.md	Checks whether a file system supports a virtual disk with persistent reservations (line 20): a persistent-reservation (SCSI pass-through) support check on the host file system, no stored VHDX form
+qemu	block/vhdx-endian.c	Byte-order conversion helpers for the VHDX structures (le*_to_cpus / cpu_to_le* per field); repeats the little-endian layout of the spec structures and states no on-disk rule of its own

@@ -502,7 +502,7 @@ sector bitmap	representation	typical: 512-byte logical sectors, bit n is bytes n
 sector bitmap	nesting-depth	n/a	n/a	a sector bitmap block is a flat bit array and one entry per chunk, with no tree; parent chains (a clear bit sends the read to the parent's own bitmap) belong to object chain	
 sector bitmap	ordering	bit numbering: bit 0 of byte 0 is the first sector, least significant bit first	case	ms-vhdx 2.4	VHDX-SBM-018
 sector bitmap	ordering	bit numbering: last sector of the chunk, bit 2^23-1 (byte 1048575, bit 7)	case	ms-vhdx 2.4	VHDX-SBM-028
-sector bitmap	ordering	bitmap block at a lower file offset than the payload blocks of its chunk, chunks not in BAT order	case	ms-vhdx 2.5 (offset only constrained by overlap and uniqueness)	VHDX-SBM-013
+sector bitmap	ordering	bitmap block placement in file order not following the BAT: below, between or above the payload blocks of its chunk, chunks not in BAT order (variants of one class)	case	ms-vhdx 2.5 (offset only constrained by overlap and uniqueness)	VHDX-SBM-013
 sector bitmap	ordering	bitmap block the last 1 MB of the file	case	ms-vhdx 2.5.1.2	VHDX-SBM-012
 sector bitmap	ordering	entry value misplaced against the interleave (payload value at a bitmap slot or the reverse)	invariant	ms-vhdx 2.5	VHDX-INV-BAT-050
 sector bitmap	ordering	typical: bitmap blocks in ascending file offset in chunk order	case	ms-vhdx 2.5	VHDX-SBM-014
