@@ -22,9 +22,13 @@ structure.
 - Checks (rerun by the parent session): lint --done 0 problems on cases, ledger, variation.tsv, both maps, writers.tsv; on
   invariants only the 7 open entries; find-dups per area exit 0, across areas 0 undecided on both signals; check-citations 5114
   pointers, 0 problems.
-- Open (user): v1.00 says Reserved fields are not validated; 8.0 says MUST be 0. The BAT, metadata, File Parameters, parent
-  locator and log reserved groups (INV-BAT-001, META-002, META-011, META-015, DIFF-001, LOG-007, LOG-013) are placed by 8.0 as
-  invariants until answered.
+- Answered (user, 2026-12-08): v1.00's "not validated" read rule counts, so every Reserved group is a tolerated case (b7e68c3).
+  Nine invariants became reader-only cases, one per group: INV-BAT-001 -> BAT-071, INV-META-002 -> META-038, INV-META-011 ->
+  META-039, INV-META-015 -> PARAM-029, INV-DIFF-001 -> PLOC-041, INV-LOG-007 -> LOG-123, INV-LOG-013 -> LOG-124, and the
+  reserved spaces INV-LAYOUT-031 -> IDENT-006, INV-LAYOUT-032 -> LAYOUT-006 (which also holds the unassigned 320 KB-1 MB tail of
+  the header section, tolerated like free space). Counts now: live cases 282, live invariants 106; no open entries. Checks rerun:
+  lint --done 0 problems on all seven files, find-dups clean per area and 0 both-signal pairs across areas, check-citations 5168
+  pointers, 0 problems.
 
 ## Scope (unchanged from attempt 1)
 
