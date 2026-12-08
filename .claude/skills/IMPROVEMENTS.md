@@ -97,6 +97,7 @@ Status values: `open` (not applied), `decided` (user decision recorded, not yet 
 | SI-088 | tools/corpus/common/variation.py | variation.py reads unit folders as objects and checks work rows, not the catalog | open |
 | SI-089 | corpus-pipeline, driver.py, brief-template | Orchestrators hand-edit driver state, settle disputes in extra rounds, and cannot write report.md as subagents | open |
 | SI-090 | corpus-pipeline (Phase 2 idea) | No objective measure of Phase 1 completeness | deferred (idea, noted in corpus-pipeline) |
+| SI-091 | corpus-discover (anchors, on-disk lists) | Anchor lists give field layouts but not how to find each structure | deferred (idea) |
 
 ---
 
@@ -1882,3 +1883,21 @@ reference reader never meets, or closed-source formats.
 
 **Decision (user, 8 December 2026):** "Make it an undefined bit of phase 2. More of an idea we might need to act on. We'll always have
 to do what we can since the absolute best would be a spec like VHDX which was correct." Noted in corpus-pipeline as an idea, not a step.
+## SI-091: Anchor lists give field layouts but not how to find each structure
+
+**Skill:** corpus-discover (anchors, `anchors/on-disk/`)
+**Source:** user, 8 December 2026 (side question: hex-editor templates)
+
+**Observed.** The on-disk anchor lists hold every structure's fields (offset, size, type), enums and flags: enough to overlay one
+structure on bytes. They do not record how to reach each structure from the start of the volume, so a reader of the catalog cannot
+follow every reference without going back to the sources. Missing, for ext4: locators (superblock at 1024, descriptor table after it,
+descriptor size by 64bit, meta_bg and flex_bg placement, backups under sparse_super, inode position from the group and inode size);
+layout selectors (i_block as extents, block map, inline data or fast symlink; osd2 by creator OS; in-inode xattrs after
+i_extra_isize; journal tag size by csum v2/v3 and 64bit); chains of variable-length records (rec_len, extent depth, htree levels,
+journal block sequence). VHDX needs little: the spec gives every offset.
+
+**Idea.** Phase 1 could keep, per structure, a pointer to where its locator and layout selector are defined (a source line or spec
+section), one row per structure, not per case. Hex-editor templates themselves are out of scope.
+
+**Decision (user, 8 December 2026):** "It's out of scope. It's just a thing we could consider for phase 1 - identifying enough info
+(where to find it) to do such a task." Recorded as an idea; not applied.
