@@ -3,7 +3,7 @@
 
 Usage (from the repository root):
     python tools/corpus/common/checkpoints.py --change-points <folder with out.jsonl and releases.json> \
-        --out <checkpoints.json> [--long-term <long-term.json>] [--src <corpus-src-root>]
+        --out .corpus-work/<fs>/checkpoints.json [--long-term <long-term.json>] [--src <corpus-src-root>]
 
 Needs Python 3.9 or later. No git and no network: the release order, the cut-off and the latest release per release line come
 from `releases.json`, written by change-points.py next to `out.jsonl` (with each tree's source-cache folder). No plug-in.
@@ -16,9 +16,10 @@ cut-off is covered by it. Among the choices, a long-term release replaces the in
 where the replacement still stabs every interval that choice was made for. A change point whose older form is still written by
 the latest release has no closed interval and needs no release of its own.
 
-Writes `--out`: the `releases` block for catalog/<fs>/checkpoints.json (release, line, why it was chosen, the change points it
-covers, whether its tree is in the source cache), plus `to_fetch`, the tags not in the cache (this script never fetches), and
-`open_only`, the change points that need no checkpoint. Deterministic. Exits 1 on any input it cannot read.
+Writes `--out`, a work file: the `releases` block (release, line, why it was chosen, the change points it covers, whether its tree
+is in the source cache), plus `to_fetch`, the tags not in the cache (this script never fetches), and `open_only`, the change points
+that need no checkpoint. Only `releases` is committed: it is merged into catalog/<fs>/sources.json as `survey.releases` (beside
+`survey.cutoff`); the rest is for the run. Deterministic. Exits 1 on any input it cannot read.
 """
 import argparse
 import json

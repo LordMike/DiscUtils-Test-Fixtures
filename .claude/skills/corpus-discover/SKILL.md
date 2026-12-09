@@ -23,7 +23,7 @@ You do not read the source yourself, and you make no rulings: a question the rul
 | 1. Sources | (orchestrator) | `catalog/<fs>/sources.json` | - |
 | 1. Fetch | one script unit: fetch every source, then `follow-includes.py` | `tools/corpus/<fs>/fetch-sources.sh`, the cache, headers to add | Sonnet |
 | 2. Anchors | one script unit per anchor list | extractor in `tools/corpus/<fs>/anchors/`, its TSV, a self-check | Sonnet |
-| 2b. Writers | one produce unit | `catalog/<fs>/writers.tsv` | Sonnet |
+| 2b. Writers | one produce unit | `writers` in `catalog/<fs>/sources.json` | Sonnet |
 | 2c. Pre-flight | (orchestrator), then the pilot: two areas through steps 3-5 | `catalog/<fs>/rules.md`, `run-plan.json` | - / Sonnet |
 | 3. Enumerate | two produce units per area, sliced differently | `enumerate-<pass>/<area>/out.jsonl` (stubs, provisional keys) | Sonnet |
 | 3. Union | script unit: `union.py`, then `find-dups.py --decisions`; one produce unit per area decides the pairs | IDs, `catalog/<fs>/dups-decided.tsv` | Haiku / Sonnet |
@@ -72,15 +72,15 @@ files (project headers only) and the call targets the extractors know, and lists
 Research alone cannot tell you what it missed. Anchor lists can. Every row has a `key` column with the full `item|group|value` (empty
 parts allowed: `mkfs.ext4|-O|bigalloc`, `feature-flags|incompat|EXTENTS`) and a pointer; the maps and every check join on the key.
 
-- **`catalog/<fs>/anchors/on-disk/*.tsv` are the case sources**: fields of every on-disk struct; feature flag bits with their class;
+- **`.corpus-work/<fs>/lists/on-disk/*.tsv` are the case sources**: fields of every on-disk struct; feature flag bits with their class;
   inode or file-record flags and file types; enum values; the format's extension points (xattr namespaces, attribute and stream
   types). Every key maps to a case or a reason (step 7).
-- **`catalog/<fs>/anchors/recipe/*.tsv` are hints**: format-time and tune options, debugging-tool commands, mount options, ioctls,
+- **`.corpus-work/<fs>/lists/recipe/*.tsv` are hints**: format-time and tune options, debugging-tool commands, mount options, ioctls,
   configuration keys, environment variables. They give `build` and `requires` their vocabulary and may point at a meaning no on-disk
   list shows yet. They are not mapped.
-- **For a specification**, `spec-anchors.py` writes the layout-table rows (field, offset, size) to `anchors/on-disk/spec-layout.tsv`,
+- **For a specification**, `spec-anchors.py` writes the layout-table rows (field, offset, size) to `lists/on-disk/spec-layout.tsv`,
   the struct-field list and the source of field-edit offsets, and the MUST, SHOULD and MAY sentences to
-  `catalog/<fs>/invariants/spec-rules.tsv` for corpus-invariants.
+  `.corpus-work/<fs>/lists/invariant/spec-rules.tsv` for corpus-invariants.
 
 Every extractor narrows by text first and parses only the files that matter, with time limits; uses a real parser for struct fields
 (libclang, clang's AST dump, pycparser), not regular expressions; exits non-zero when an expected input or table is missing or a parse
@@ -88,11 +88,11 @@ fails, so a short list cannot pass as complete; has a self-check that counts the
 version survey can rerun it. It declares, per input file or table, the tag from which that input is required: before it, a missing
 input gives one "not present at <tag>" row instead of a failure. Struct offsets and sizes must be exact: field edits use them.
 
-## 2b. Write the writers table (one worker)
+## 2b. Write the writers (one worker)
 
-One worker writes `catalog/<fs>/writers.tsv` (conventions section 3, "Writers"): a row per writer in `sources.json`, with its role,
-coarse era and a pointer, plus an option row only where a form needs an older writer or an option from a specific era. It is small;
-no script builds it. Records spell writers as the table does; `lint-catalog.py` checks it.
+One worker writes `writers` in `catalog/<fs>/sources.json` (conventions section 3, "Writers"): an entry per writer the sources name, with its role,
+coarse era and a pointer, plus an option entry only where a form needs an older writer or an option from a specific era. It is small;
+no script builds it. Records spell writers as the list does; `lint-catalog.py` checks it.
 
 ## 2c. Pre-flight: scope, pilot, frozen rules (orchestrator)
 
@@ -147,12 +147,12 @@ What matters most:
 - **`build`.** How Phase 2 makes it: the writer and options and the era, or the field edit with exact offsets from the anchors. A
   form no writer produces is still a case (`reader-only`, built by a field edit) or an invariant: conventions section 3, "Where a
   form goes".
-- **`requires` / `excludes`** with option keys from `anchors/recipe/`; `variants` for volume-wide settings; `files`, `device`,
+- **`requires` / `excludes`** with option keys from the recipe lists; `variants` for volume-wide settings; `files`, `device`,
   `reader_parameters` and `lookup` where they apply.
 - **`expected`**: what the sources say the reference reader and checker do, or `unobserved`.
 - **Past forms.** When code or documents say "in the past we did X" (a compatibility branch, a legacy flag, a fallback for old
   volumes), record the past form and the current form, linked by `supersedes` / `superseded_by`, the past one with an `older:` era.
-- **Version-dependent items** (a changed default, a removed option, a migration) go as a line to `ledger-candidates.jsonl` for the
+- **Version-dependent items** (a changed default, a removed option, a migration) go as a line to `.corpus-work/<fs>/ledger-candidates.jsonl` for the
   version survey.
 - **`confidence`** honestly: `sourced` or `hypothesis`. A scenario without a source is still recorded.
 
@@ -175,7 +175,7 @@ struct-field anchors, find the fields more than one area touches, and give each 
 
 ## 7. Map every on-disk anchor key
 
-`catalog/<fs>/anchor-map.tsv` (columns `list key cases not_relevant_reason`) maps each key of `anchors/on-disk/` to case IDs, or to a
+`catalog/<fs>/map.tsv` (columns `list key cases not_relevant_reason`) maps each key of the on-disk lists to case IDs, or to a
 reason. Many keys share a case: a field of plain data maps to its representative case, an enum value the reader does not branch on
 to the representative. `unmapped-anchors.py` reports the keys left, joining on the full key. For each list with unmapped keys, one
 worker maps each key or writes the missing stub. Repeat until the report is empty.
@@ -206,7 +206,7 @@ and the review of each object answered "no" to "could a real image fall outside 
 case). The rest is checked by script:
 
 - `lint-catalog.py catalog/<fs>/cases.jsonl --done` reports nothing: schema and vocabulary, every link resolves and is mirrored, no
-  duplicate ID, writer names from `writers.tsv`, every live case has a `build` and an `expected.reader`, no `open` entry
+  duplicate ID, writer names from `sources.json` `writers`, every live case has a `build` and an `expected.reader`, no `open` entry
 - `lint-catalog.py` on `variation.tsv` reports nothing: every ID exists, every on-disk struct belongs to exactly one object, every
   object has every dimension; `variation.py` reports nothing missing
 - `check-citations.py` finds every pointer in `cases.jsonl` and every anchor TSV
@@ -223,7 +223,7 @@ A step that reached its budget first is not done: the report says so, with what 
 ## Rerunning
 
 1. Update `sources.json`; run `fetch-sources.sh`, `follow-includes.py` and the anchor scripts, and diff the lists against
-   `anchor-map.tsv` by key. One worker checks `writers.tsv` against the new sources.
+   `map.tsv` by key. One worker checks `writers` in `sources.json` against the new sources.
 2. Enumerate stubs for the unmapped keys and for the areas whose source changed; elaborate and review them as above.
 3. Append new cases with new IDs. Once the catalog has a "Current as of" line, never renumber; retire what is wrong.
 

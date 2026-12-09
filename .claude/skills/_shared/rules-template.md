@@ -26,7 +26,7 @@ A rule marked (user, date) is a user decision and is not reopened by a worker, r
 - Sources: `<name>` `<tag or revision>` under `${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<version>`. Authority: `<source>`,
   class `<reference-implementation | specification | reverse-engineered>`.
 - Cut-off: `<first release that could write the format, or the user's later cut-off>`.
-- Writers and roles: `catalog/<fs>/writers.tsv`.
+- Writers and roles: `writers` in `catalog/<fs>/sources.json`.
 - Areas and their owners for cross-area topics: `<list>`.
 
 ## 1. Scope
@@ -49,7 +49,7 @@ Format-specific exceptions (from the pilot, each answered by the user):
 
 ## 3. Writers and placement
 
-- Writers are the rows of `writers.tsv`, spelled as there, with their roles (conventions section 3, "Writers"). A component a page
+- Writers are the entries of `writers` in `sources.json`, spelled as there, with their roles (conventions section 3, "Writers"). A component a page
   merely mentions (a library, a parser) is not a writer.
 - A debugging tool is never a writer, whichever command is used; it is a build method, like a field edit (conventions section 3). A
   binary editor (a byte write at an offset) is never a writer, only a build method.
@@ -68,7 +68,7 @@ Format-specific exceptions (from the pilot, each answered by the user):
 - `requires` lists only options without which the form cannot arise; such an option stays even when it is the tool's default (the
   builder passes it explicitly). (user, ext4 run) A probe value or a size that only makes the form fit a small image goes in
   `build.how`, labelled as a choice.
-- Option keys come from the lists in `anchors/recipe/`. Never free text in `requires` or `excludes`.
+- Option keys come from the recipe lists. Never free text in `requires` or `excludes`.
 - A form that needs a feature another tool sets first names that tool in `build.how`.
 
 ## 5. Expected result
@@ -93,7 +93,7 @@ Format-specific exceptions (from the pilot, each answered by the user):
 - One record per rule, not per check site, problem code or test. A rule two areas both state is one record under the area that owns
   the structure.
 - `rule` is one sentence a test can break: the structure, the field, the condition. For a specification, rules come from the MUST
-  and SHALL sentences of `invariants/spec-rules.tsv`. SHOULD and MAY sentences are leads: one may define a permitted variant, which is
+  and SHALL sentences of `lists/invariant/spec-rules.tsv`. SHOULD and MAY sentences are leads: one may define a permitted variant, which is
   a class in `variation.tsv` (section 10), not an invariant.
 - Not invariants: a rule about a program's behaviour rather than stored bytes, an evaluation order, a state the text permits.
 - `break` is one field edit on a named base form, exact as in section 4. List in `also_breaks` the other invariants the edit breaks
@@ -132,7 +132,7 @@ ids`.
 **Objects.** One section per object a reader resolves, not per struct. ext4: superblock and group descriptors, inode, file mapping,
 directory, file name, xattr set, journal, quota, ... VHDX: file identifier and headers, region table, log, BAT, metadata, parent
 locator and chain, sector bitmap. An object's first rows name its member structs (dimension `members`, the structs comma-separated
-in `class`, kind `n/a`). Every struct of `anchors/on-disk/` belongs to exactly one object; the lint checks it.
+in `class`, kind `n/a`). Every struct of the on-disk lists belongs to exactly one object; the lint checks it.
 
 **Dimensions.** Every object has rows for each of these slugs: its classes, or one `n/a` row whose basis gives the reason ("not
 considered" is not a reason).

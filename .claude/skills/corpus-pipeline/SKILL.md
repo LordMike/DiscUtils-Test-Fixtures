@@ -52,7 +52,7 @@ once, then one frozen rules file.
 | Catalog README | `catalog/<fs>/README.md` | Read first: Current as of, State, Known gaps and For the next phase say where the catalog stands |
 | Sources and rules | `catalog/<fs>/sources.json`, `rules.md` | Phase 1 has started; pre-flight done when `rules.md` is frozen |
 | Variation table | `catalog/<fs>/variation.tsv`, `variation.py` | Objects without their rows, and classes without a case, are holes in the catalog |
-| Anchor mapping | `catalog/<fs>/anchors/`, `anchor-map.tsv`, `unmapped-anchors.py` | Unmapped on-disk anchor keys are holes in the catalog |
+| Anchor mapping | `catalog/<fs>/map.tsv`, `unmapped-anchors.py` | Unmapped on-disk anchor keys are holes in the catalog |
 | Cases | `catalog/<fs>/cases.jsonl` | Count by `status` and by `confidence` |
 | Lint and pointers | `lint-catalog.py --done`, `check-citations.py` | No "Current as of" line is written while either reports anything |
 | Coverage (recall aid) | `coverage.py` | Source files not yet triaged |

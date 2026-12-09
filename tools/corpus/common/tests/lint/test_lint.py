@@ -1,11 +1,23 @@
 #!/usr/bin/env python3
 """Tests for lint-catalog.py: the good catalog in good/ passes; each mutation below must trigger exactly its rule.
+Each test builds a throw-away repository: good/catalog/ becomes catalog/t/ and good/lists/ becomes .corpus-work/t/lists/ (the
+fixture lists are not kept under a .corpus-work folder, which .gitignore leaves out).
 Run: python tools/corpus/common/tests/lint/test_lint.py   (stdlib only; exit 1 on a failed expectation)"""
 import json, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TOOL = HERE.parent.parent / "lint-catalog.py"
+GOOD = HERE / "good"
+
+
+def make_repo(tmp, lists=True):
+    """catalog/t of a new repository under tmp, with the fixture lists in .corpus-work/t/lists unless lists is False"""
+    repo = Path(tmp) / "r"
+    shutil.copytree(GOOD / "catalog", repo / "catalog" / "t")
+    if lists:
+        shutil.copytree(GOOD / "lists", repo / ".corpus-work" / "t" / "lists")
+    return repo / "catalog" / "t"
 
 
 def run(folder, name, *flags):
@@ -132,10 +144,15 @@ CASES = [
     ("ledger.jsonl", case(0, recorded_as="none"), [], ["ledger"]),
     ("ledger.jsonl", lambda recs: recs + [dict(recs[0], id="T-V-002")], [], ["ledger"]),
     ("ledger.jsonl", case(0, cases=["T-DIR-001"]), ["--done"], ["ledger"]),
-    ("writers.tsv", text_edit("reference-writer\tv2.6.28", "boss\tv2.6.28"), [], ["vocab"]),
-    ("writers.tsv", lambda t: t + "mke2fs\t-O\treference-writer\tv1\tp\n", [], ["id-dup"]),
-    ("writers.tsv", lambda t: t.replace("role", "kind"), [], ["tsv-header"]),
-    ("writers.tsv", text_edit("foreign-creator", "foreign"), [], ["vocab"]),
+    ("sources.json", text_edit('"reference-writer", "era": "v2.6.28"', '"boss", "era": "v2.6.28"'), [], ["vocab"]),
+    ("sources.json", text_edit('"writers": [', '"writers": [{"writer": "mke2fs", "option": "-O", "role": "reference-writer", '
+                                               '"era": "v1", "pointer": "p"}, '), [], ["id-dup"]),
+    ("sources.json", text_edit('"role": "foreign-creator"', '"kind": "foreign-creator"'), [], ["sources"]),
+    ("sources.json", text_edit("foreign-creator", "foreign"), [], ["vocab"]),
+    ("sources.json", text_edit('"era": "v3.0"', '"era": ""'), [], ["field-missing"]),
+    ("sources.json", text_edit('"pointer": "quota/quotacheck.c:1"', '"pointer": ""'), ["--done"], ["field-missing"]),
+    ("sources.json", text_edit('"pointer": "quota/quotacheck.c:1"', '"pointer": ""'), [], []),
+    ("cases.jsonl", case(0, build={"by": "writer", "writer": "quotacheck", "options": [], "era": "latest", "how": "x"}), [], []),
     ("variation.tsv", lambda t: t + "directory\tordering\tsorted\tcase\tx\tT-DIR-404\n", [], ["link-missing", "variation"]),
     ("variation.tsv", text_edit("zero entries\tcase\text4 driver\tT-DIR-001", "zero entries\tcase\text4 driver\t"), [], ["variation"]),
     ("variation.tsv", text_edit("T-DIR-002,T-DIR-001", "T-DIR-003"), [], ["link-retired"]),
@@ -151,11 +168,13 @@ CASES = [
     ("variation.tsv", text_edit("members\tdx_countlimit", "members\tother_struct"), [], []),
     ("variation.tsv", lambda t: t.replace("directory", "dir2") + "\n".join(t.splitlines()[1:]) + "\n", ["--done"], ["variation"]),
     ("variation.tsv", text_edit("struct anchors\t", "struct anchors\tT-DIR-001"), [], ["variation"]),
-    ("anchor-map.tsv", lambda t: t + "enums\tZ|g|1\tT-DIR-404\t\n", [], ["link-missing"]),
-    ("anchor-map.tsv", lambda t: t.replace("list\tkey", "list\titem"), [], ["tsv-header"]),
-    ("invariant-map.tsv", lambda t: t.replace("T-INV-DIR-001", "T-DIR-001"), [], ["link-kind"]),
-    ("invariant-map.tsv", lambda t: t.replace("message only", ""), [], ["anchor-map"]),
-    ("anchor-map.tsv", lambda t: t.replace("runtime only", ""), [], ["anchor-map"]),
+    ("map.tsv", lambda t: t + "enums\tZ|g|1\tT-DIR-404\t\n", [], ["link-missing"]),
+    ("map.tsv", lambda t: t.replace("list\tkey", "list\titem"), [], ["tsv-header"]),
+    ("map.tsv", lambda t: t.replace("T-INV-DIR-001", "T-DIR-001"), [], ["link-kind"]),     # an invariant list names invariants
+    ("map.tsv", text_edit("0x0002\tT-DIR-001", "0x0002\tT-INV-DIR-001"), [], []),          # an on-disk list may name either
+    ("map.tsv", lambda t: t.replace("message only", ""), [], ["map"]),
+    ("map.tsv", lambda t: t.replace("runtime only", ""), [], ["map"]),
+    ("map.tsv", lambda t: t + "struct-fields-ext4\tEXT4_BG_X|bg_flags|0x0002\tT-DIR-002\t\n", [], ["id-dup"]),
     ("sources.json", lambda t: t.replace('"git"', '"svn"'), [], ["vocab"]),
     ("sources.json", lambda t: t.replace('"reference-writer"', '"writer"'), [], ["vocab"]),
     ("sources.json", lambda t: t.replace('"name": "linux", "class"', '"name": "bsd", "class"'), [], ["sources"]),
@@ -186,18 +205,30 @@ CASES = [
 
 
 def main():
-    failures = 0
-    ok_code, ok_rules, out = run(HERE / "good", "cases.jsonl", "--done")
-    for name in ("cases.jsonl", "invariants.jsonl", "writer-recipes.jsonl", "ledger.jsonl", "writers.tsv", "variation.tsv",
-                 "anchor-map.tsv", "invariant-map.tsv", "sources.json"):
-        code, rules, out = run(HERE / "good", name, "--done")
-        if code != 0:
-            failures += 1
-            print(f"FAIL good/{name} --done reported: {out}")
+    failures, checks = 0, 0
+    good_files = ("cases.jsonl", "invariants.jsonl", "writer-recipes.jsonl", "ledger.jsonl", "variation.tsv", "map.tsv", "sources.json")
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = make_repo(tmp)
+        for name in good_files:
+            checks += 1
+            code, rules, out = run(folder, name, "--done")
+            if code != 0:
+                failures += 1
+                print(f"FAIL good/{name} --done reported: {out}")
+    # without the lists (not yet extracted) the checks that need them are skipped, not failed
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = make_repo(tmp, lists=False)
+        path = folder / "map.tsv"
+        path.write_text(path.read_text(encoding="utf-8").replace("T-INV-DIR-001", "T-DIR-001"), encoding="utf-8")
+        for name in ("variation.tsv", "map.tsv"):
+            checks += 1
+            code, rules, out = run(folder, name, "--done")
+            if code != 0 or (name == "variation.tsv" and "run the extract scripts first" not in out):
+                failures += 1
+                print(f"FAIL {name} --done without lists: {out}")
     for n, (name, fn, flags, expect) in enumerate(CASES):
         with tempfile.TemporaryDirectory() as tmp:
-            folder = Path(tmp) / "c"
-            shutil.copytree(HERE / "good", folder)
+            folder = make_repo(tmp)
             path = folder / name
             text = path.read_text(encoding="utf-8")
             path.write_text(mutate_jsonl(text, fn) if name.endswith(".jsonl") else fn(text), encoding="utf-8")
@@ -207,8 +238,7 @@ def main():
                 print(f"FAIL #{n} {name} {flags}: expected {expect}, got {rules} (exit {code})\n{out}")
     # out-of-scope pointing at a well-formed recipe ID while writer-recipes.jsonl is absent: accepted, not resolvable
     with tempfile.TemporaryDirectory() as tmp:
-        folder = Path(tmp) / "c"
-        shutil.copytree(HERE / "good", folder)
+        folder = make_repo(tmp)
         (folder / "writer-recipes.jsonl").unlink()
         path = folder / "cases.jsonl"
         path.write_text(mutate_jsonl(path.read_text(encoding="utf-8"), case(2, retired_reason="out-of-scope", moved_to="T-R-001")),
@@ -219,10 +249,9 @@ def main():
             print("FAIL out-of-scope recipe without writer-recipes.jsonl", rules, out)
     # --fix-symmetric
     with tempfile.TemporaryDirectory() as tmp:
-        folder = Path(tmp) / "c"
-        shutil.copytree(HERE / "good", folder)
+        folder = make_repo(tmp)
         path = folder / "cases.jsonl"
-        recs = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines()]
+        recs =[json.loads(l) for l in path.read_text(encoding="utf-8").splitlines()]
         recs[1]["interacts_with"] = ["T-DIR-001", "T-OPS-001"]
         recs[0]["superseded_by"] = None
         path.write_text("\n".join(json.dumps(r) for r in recs) + "\n", encoding="utf-8")
@@ -234,7 +263,7 @@ def main():
                 and got["T-DIR-001"]["superseded_by"] == "T-DIR-002"):
             failures += 1
             print("FAIL --fix-symmetric", before, fixed, after)
-    print(f"{len(CASES) + 11} checks, {failures} failure(s)")
+    print(f"{checks + len(CASES) + 2} checks, {failures} failure(s)")
     sys.exit(1 if failures else 0)
 
 

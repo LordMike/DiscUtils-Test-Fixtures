@@ -10,7 +10,10 @@ and each needle is counted in the added and removed lines).
 
 The plug-in tools/corpus/<fs>/plugin.py is optional (a spec-only format needs none): load_plugin returns an empty namespace without
 it, and each tool falls back to its documented defaults. Only tools that ask release questions (change-points.py) need `TREES`
-(need_trees); the cut-off of each tree comes from catalog/<fs>/checkpoints.json (`cutoff.<tree>`) when present, else the plug-in.
+(need_trees); the cut-off of each tree comes from catalog/<fs>/sources.json (`survey.cutoff.<tree>`) when present, else the plug-in.
+
+Work files (regenerated each run, git-ignored) live in <repo>/.corpus-work/<fs>/, the repository being two levels above
+catalog/<fs>: work_dir and lists_dir give the paths, list_files the lists of one kind (on-disk, recipe, invariant).
 """
 import importlib.util
 import json
@@ -76,6 +79,34 @@ def read_sources(catalog):
     return data.get("sources", data) if isinstance(data, dict) else data
 
 
+def read_survey(catalog):
+    """The `survey` object of catalog/<fs>/sources.json ({"cutoff": {tree: tag}, "releases": [...]}), or {}."""
+    path = Path(catalog) / "sources.json"
+    data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+    survey = data.get("survey") if isinstance(data, dict) else None
+    return survey if isinstance(survey, dict) else {}
+
+
+def work_dir(catalog):
+    """<repo>/.corpus-work/<fs> for catalog/<fs> (the repository is two levels above the catalog folder)."""
+    c = Path(catalog).resolve()
+    return c.parent.parent / ".corpus-work" / c.name
+
+
+def lists_dir(catalog, kind):
+    """The folder of the anchor or invariant lists of one kind: on-disk, recipe or invariant."""
+    return work_dir(catalog) / "lists" / kind
+
+
+def list_files(folder):
+    """The *.tsv lists in folder; Fail when there are none (they are regenerated each run, not committed)."""
+    folder = Path(folder)
+    files = sorted(folder.glob("*.tsv")) if folder.is_dir() else []
+    if not files:
+        raise Fail(f"{folder}: no lists; run the extract scripts first")
+    return files
+
+
 def run(repo, *args, data=None):
     return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, input=data)
 
@@ -127,9 +158,8 @@ class Git:
         self.plugin = plugin
         self.root = Path(src_root) if src_root else corpus_root()
         self.trees = {t: dict(c) for t, c in plugin.TREES.items()}
-        if catalog and (Path(catalog) / "checkpoints.json").is_file():
-            cps = json.loads((Path(catalog) / "checkpoints.json").read_text(encoding="utf-8"))
-            for t, c in (cps.get("cutoff") or {}).items():
+        if catalog:
+            for t, c in (read_survey(catalog).get("cutoff") or {}).items():
                 if t in self.trees and isinstance(c, str):
                     self.trees[t]["cutoff"] = c
         self._repo, self._batch, self._tags, self._ranges, self._first, self._text = {}, {}, {}, {}, {}, {}
@@ -357,7 +387,7 @@ def read_jsonl(path):
     return out
 
 
-# ---- anchor and invariant lists (catalog/<fs>/anchors/on-disk, anchors/recipe, invariants)
+# ---- anchor and invariant lists (.corpus-work/<fs>/lists/on-disk, recipe, invariant)
 def read_list(path):
     """(header, [(line number, {column: value})]) of one list; every list has item, group, value and key, and key is the full
     `item|group|value` the maps and checks join on."""

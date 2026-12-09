@@ -1940,3 +1940,21 @@ no record depends on a payload's contents or names another catalog's IDs. Existi
 `README.md` is the catalog's one living document, with sections Format, Current as of, State, Known gaps, For the next phase,
 Features (the feature registry) and See also; sections 1 to 5 stay under about 150 lines. Each skill that changes the catalog
 (discover, invariants, version survey, prove-case, plan, build, describe) updates the sections it owns before it finishes.
+## SI-094: The catalog commits work files and nests folders it does not need
+
+**Skill:** conventions sections 1 and 3; corpus-discover, corpus-invariants, corpus-version-survey, corpus-pipeline; templates; the
+common tools
+**Source:** review of the Phase 1 layout, 9 December 2026
+
+**Observed.** `catalog/<fs>/` had 18 entries, three of them folders of extracted lists that scripts regenerate from the pinned
+sources; two maps with the same columns; `writers.tsv` repeating the writers of `sources.json`; `checkpoints.json` holding the
+version cut-off apart from the sources; `ledger-candidates.jsonl`, the version survey's working input.
+
+**Decision (user, 9 December 2026):** "Definitely reduce what we don't need to keep around. We can also reduce some of the nesting of
+folders ... We should use git for history, if we f.ex. want to compare a generated file over time.. but not if we're just using it
+for work, and always generate/handle it from scratch."
+
+**Applied.** `catalog/<fs>/` is flat with 11 files: README, rules, sources (now with `writers` and `survey`), cases, invariants,
+writer recipes, ledger, variation, `map.tsv` (both maps), duplicate decisions, skipped sources. Extracted lists go to
+`.corpus-work/<fs>/lists/{on-disk,recipe,invariant}/` and ledger candidates to `.corpus-work/<fs>/`, regenerated each run.
+Conventions section 1 states the rule for what is committed. Existing catalogs are converted at their next run.

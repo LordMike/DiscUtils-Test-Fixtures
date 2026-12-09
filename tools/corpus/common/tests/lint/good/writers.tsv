@@ -1,5 +1,0 @@
-writer	option	role	era	pointer
-ext4 driver		reference-writer	v2.6.28	fs/ext4/
-mke2fs	-O	reference-writer	v1.41	misc/mke2fs.c:100
-ext3 driver		reference-writer	v2.6.12	fs/ext3/
-quotacheck		foreign-creator	v3.0	quota/quotacheck.c:1

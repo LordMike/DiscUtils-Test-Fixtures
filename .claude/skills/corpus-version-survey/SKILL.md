@@ -6,14 +6,14 @@ description: Survey how a filesystem's or disk format's on-disk form changed acr
 # Version survey: past forms, back to a cut-off
 
 `corpus-discover` works off "now": the newest driver. Along the way it records past forms that today's code mentions ("in the past
-we did X") and version-dependent items in `ledger-candidates.jsonl`. This skill takes those back in time: it finds the releases worth
+we did X") and version-dependent items in `.corpus-work/<fs>/ledger-candidates.jsonl`. This skill takes those back in time: it finds the releases worth
 reading, reads them for the changes already identified, adds the past forms as cases, and decides for each change which writer Phase 2
 needs to build the past form.
 
 The point is buildability, not exact dating: a past form needs to say which older writer, roughly which era, builds it. Phase 2
 builds it on that writer and observes.
 
-Output: new cases in `cases.jsonl` (past forms with an older `build.era` and `superseded_by` links), `catalog/<fs>/checkpoints.json`,
+Output: new cases in `cases.jsonl` (past forms with an older `build.era` and `superseded_by` links), `survey` in `catalog/<fs>/sources.json`,
 and `catalog/<fs>/ledger.jsonl`. Read [../_shared/conventions.md](../_shared/conventions.md) first.
 
 ## Workers
@@ -22,9 +22,9 @@ You are the orchestrator: you record the cut-off, write briefs, run the queue (c
 
 | Step | Unit (kind) | Writes (worker output under `.corpus-work/<fs>/version/`) | Model |
 |---|---|---|---|
-| 1. Cut-off | (orchestrator) | `catalog/<fs>/checkpoints.json` (`cutoff`) | - |
+| 1. Cut-off | (orchestrator) | `catalog/<fs>/sources.json` (`survey.cutoff`) | - |
 | 2. Change points | script unit `change-points.py` | `change-points/out.jsonl` | Haiku |
-| 3. Checkpoints | script unit `checkpoints.py` | `catalog/<fs>/checkpoints.json` (`releases`) | Haiku |
+| 3. Checkpoints | script unit `checkpoints.py` | `catalog/<fs>/sources.json` (`survey.releases`) | Haiku |
 | 4. Read checkpoints | one produce unit per checkpoint release | `<release>/out.jsonl` (past-form cases) | Sonnet |
 | 5. Decide | one produce unit per about 8 change points | `decide-<batch>/out.jsonl` | Sonnet |
 | Review | per produce unit: the pipeline of conventions section 0; script unit `packets.py` per batch | `<step>/<unit>.review-<i>/out.jsonl` | Haiku, Sonnet to settle |
@@ -41,7 +41,7 @@ with neither release tags nor dated documentation (registry hives, SquashFS, VMD
 ## 1. The cut-off
 
 By default the cut-off is the first release that could write the format (conventions section 7, item 7). A later cut-off is a user
-decision taken at pre-flight; if the user set one, it is in `rules.md`. Record it as `cutoff` in `checkpoints.json`, with who decided.
+decision taken at pre-flight; if the user set one, it is in `rules.md`. Record it as `survey.cutoff` in `sources.json`, with who decided.
 A form that predates it is out of scope.
 
 ## 2. Collect the change points
@@ -50,7 +50,7 @@ A change point is a change in the on-disk form of something already in scope, so
 `change-points.py` collects them from what discover recorded:
 
 - every past-form case (`superseded_by` set, or a `build.era` starting `older:`)
-- every line in `ledger-candidates.jsonl` that describes a changed form, meaning or default (not merely "introduced in")
+- every line in `.corpus-work/<fs>/ledger-candidates.jsonl` that describes a changed form, meaning or default (not merely "introduced in")
 
 A feature that is merely new is **not** a change point: older releases did not write it at all, and its `build.era` already says
 which writer builds it.
@@ -63,7 +63,7 @@ changed, the releases, the cases involved, and the range of releases that wrote 
 
 Each change point needs one release inside the range that wrote its older form. Choose the smallest set of releases that has one in
 every range (sort ranges by end; take each range's last release unless a chosen release already falls inside it), preferring
-long-term releases. Add the cut-off release. `checkpoints.py` computes it and writes it to `checkpoints.json` with the change points
+long-term releases. Add the cut-off release. `checkpoints.py` computes it for `survey.releases` in `sources.json` with the change points
 each covers. If the list approaches one release per change point, new features have been counted as change points.
 
 ## 4. Read each checkpoint for the identified changes

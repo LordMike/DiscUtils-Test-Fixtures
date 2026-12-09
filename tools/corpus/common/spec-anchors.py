@@ -8,17 +8,17 @@ Usage:
 Reads the text files of a document source of catalog/<fs>/sources.json (the `paths` of the revision --version names, else the
 source's `version`, else its last revision; files under <src-root>/<cache name>/<version>/) and writes two lists in the shape of
 the other lists (`item<TAB>group<TAB>value<TAB>key<TAB>ref<TAB>how<TAB>notes`, key = `item|group|value`). No plug-in is used.
-  catalog/<fs>/anchors/on-disk/spec-layout.tsv
+  .corpus-work/<fs>/lists/on-disk/spec-layout.tsv
         one row per layout-table row written `Name (N bytes): text` or `Name (N bits): text`: item = field name, group = the
         numbered section it is in, value = `<offset>:<size>` in bytes (`b<bit offset>:<bits>` for bit fields), the offset summed
         over the rows above it in the same section (a section whose rows do not start at offset 0, or that mixes structures, needs
         a reader's check; rows after a size that is not a number get offset `?`); notes = the row's text
-  catalog/<fs>/invariants/spec-rules.tsv
+  .corpus-work/<fs>/lists/invariant/spec-rules.tsv
         one row per sentence that uses MUST (NOT), SHALL (NOT), SHOULD (NOT) or MAY in capitals: item = `<section>#<n>` (n-th rule
         sentence of the section), group = the section, value = the keyword, notes = the sentence verbatim. The RFC 2119
         definition sentences (glossary) are left out.
 ref = `<source>:<file>:<line>`; how = `text`. Section = the nearest numbered heading above (`2.2.1 Header`), `(front)` before the
-first. These are recall lists: layout rows map in anchor-map.tsv, rule sentences in invariant-map.tsv (unmapped-anchors.py). MUST and
+first. These are recall lists, regenerated each run and not committed; their rows map in catalog/<fs>/map.tsv (unmapped-anchors.py). MUST and
 SHALL sentences are rules; SHOULD and MAY sentences are leads (they may define a permitted variant: a class, not an invariant).
 Exit 1 when no row is found (nothing is written), 2 on bad input. Python 3.9+, stdlib only.
 """
@@ -27,6 +27,9 @@ import json
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gitrel  # noqa: E402
 
 HEAD = re.compile(r"^(\d+(?:\.\d+)*)\s+([A-Z][^\t]{1,120})$")
 FIELD = re.compile(r"^([A-Z][A-Za-z0-9_ /-]{0,60}?)\s*\((\d+|[A-Za-z]+)\s+(bytes?|bits?)\)\s*(?::\s*(.*))?$")
@@ -103,12 +106,13 @@ def main():
         print(f"error: no layout row and no rule sentence in {len(files)} file(s) of {a.source} {version}; nothing written",
               file=sys.stderr)
         return 1
-    for out, rows in ((catalog / "anchors" / "on-disk" / "spec-layout.tsv", layout), (catalog / "invariants" / "spec-rules.tsv", rules)):
+    for out, rows in ((gitrel.lists_dir(catalog, "on-disk") / "spec-layout.tsv", layout),
+                      (gitrel.lists_dir(catalog, "invariant") / "spec-rules.tsv", rules)):
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text("item\tgroup\tvalue\tkey\tref\thow\tnotes\n" + "".join(
             "\t".join(c.replace("\t", " ") for c in r[:3] + ("|".join(r[:3]).replace("\t", " "),) + r[3:]) + "\n" for r in rows),
             encoding="utf-8", newline="\n")
-    print(f"{len(layout)} layout row(s), {len(rules)} rule sentence(s) from {len(files)} file(s) of {a.source} {version} -> {catalog}",
+    print(f"{len(layout)} layout row(s), {len(rules)} rule sentence(s) from {len(files)} file(s) of {a.source} {version} -> {gitrel.work_dir(catalog) / 'lists'}",
           file=sys.stderr)
     return 0
 

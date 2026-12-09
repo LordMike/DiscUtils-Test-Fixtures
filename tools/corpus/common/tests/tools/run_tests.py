@@ -60,17 +60,19 @@ for i, tag in enumerate(["v1.0", "v1.1", "v1.2", "v1.3"]):
     git(drv, "tag", tag)
 put(SRC / "spec" / "2.0" / "spec.txt", "1 Intro\nThe file MUST start with a signature. Readers MAY ignore x.\n"
     "2.1 Header\nSignature (8 bytes): the bytes vhdxfile.\nFlags (4 bytes): flags.\n")
-put(CAT / "sources.json", json.dumps([
+put(CAT / "sources.json", json.dumps({"sources": [
     {"name": "drv", "kind": "git", "repo": "https://x/drv.git", "tag": "v1.3", "paths": ["fs/"]},
-    {"name": "spec", "kind": "document", "version": "2.0", "paths": ["spec.txt"]}]))
-put(CAT / "anchors" / "on-disk" / "structs.tsv", "item\tgroup\tvalue\tkey\tref\thow\tnotes\n"
+    {"name": "spec", "kind": "document", "version": "2.0", "paths": ["spec.txt"]}],
+    "survey": {"cutoff": {"drv": "v1.0"}, "releases": []}}))
+W = REPO / ".corpus-work" / "t"
+LISTS = W / "lists"
+put(LISTS / "on-disk" / "structs.tsv", "item\tgroup\tvalue\tkey\tref\thow\tnotes\n"
     "dx_root.a\tdx_root\t0:4\tdx_root.a|dx_root|0:4\tdrv:fs/dir.h:1\tparsed\t\n"
     "dx_root.b\tdx_root\t4:4\tdx_root.b|dx_root|4:4\tdrv:fs/dir.h:1\tparsed\t\n")
-put(CAT / "anchors" / "recipe" / "options.tsv", "item\tgroup\tvalue\tkey\tref\thow\tnotes\nmkfs:-O\topt\tx\tmkfs:-O|opt|x\t\t\t\n")
-put(CAT / "invariants" / "codes.tsv", "item\tgroup\tvalue\tkey\tref\thow\tnotes\nPR_1\tp1\t1\tPR_1|p1|1\t\t\t\n")
-put(CAT / "anchor-map.tsv", "list\tkey\tcases\tnot_relevant_reason\nstructs\tdx_root.a|dx_root|0:4\tT-DIR-001\t\n"
-    "structs\tdx_root.a|dx_root\tT-DIR-001\t\n")
-put(CAT / "invariant-map.tsv", "list\tkey\tcases\tnot_relevant_reason\ncodes\tPR_1|p1|1\tT-DIR-001\t\n")
+put(LISTS / "recipe" / "options.tsv", "item\tgroup\tvalue\tkey\tref\thow\tnotes\nmkfs:-O\topt\tx\tmkfs:-O|opt|x\t\t\t\n")
+put(LISTS / "invariant" / "codes.tsv", "item\tgroup\tvalue\tkey\tref\thow\tnotes\nPR_1\tp1\t1\tPR_1|p1|1\t\t\t\n")
+put(CAT / "map.tsv", "list\tkey\tcases\tnot_relevant_reason\nstructs\tdx_root.a|dx_root|0:4\tT-DIR-001\t\n"
+    "structs\tdx_root.a|dx_root\tT-DIR-001\t\ncodes\tPR_1|p1|1\tT-DIR-001\t\nnolist\tA|b|c\tT-DIR-001\t\n")
 cases = [{"id": "T-DIR-001", "feature": "T-DIR", "scenario": "Hashed directory with one index level", "status": "hypothesis",
           "pointers": ["drv:fs/dir.c:3", "drv:fs/dir.c:5"], "superseded_by": "T-DIR-002"},
          {"id": "T-DIR-002", "feature": "T-DIR", "scenario": "Hashed directory, newer form", "status": "hypothesis",
@@ -86,15 +88,20 @@ put(CAT / "invariants.jsonl", jl([{"id": "T-INV-DIR-001", "rule": "rec_len stays
 p = run("unmapped-anchors.py", "--fs", "t")
 check(p.returncode == 1 and "UNMAPPED structs dx_root.b|dx_root|4:4" in p.stdout and "Traceback" not in p.stderr,
       "unmapped-anchors runs with no plug-in and reports an unmapped on-disk key", p)
-check("BAD-ROW anchor-map.tsv:3: no row dx_root.a|dx_root" in p.stdout, "a map row whose key is not the full key is a BAD-ROW", p)
+check("BAD-ROW map.tsv:3: no row dx_root.a|dx_root" in p.stdout, "a map row whose key is not the full key is a BAD-ROW", p)
 check("options" not in p.stdout, "recipe lists are never mapped")
-p = run("unmapped-anchors.py", "--fs", "t", "--lists-dir", CAT / "invariants", "--map", CAT / "invariant-map.tsv")
-check("UNKNOWN-ID codes PR_1|p1|1 T-DIR-001" in p.stdout, "--lists-dir/--map: an invariant map must name invariant IDs", p)
-put(CAT / "anchors" / "on-disk" / "bad.tsv", "item\tgroup\tvalue\tkey\nA\tg\t1\tA|g\n")
+check("codes" not in p.stdout and "BAD-ROW map.tsv:5: no row A|b|c in list nolist" in p.stdout,
+      "map rows of another lists folder are left to its run; a row of no list is a BAD-ROW", p)
+p = run("unmapped-anchors.py", "--fs", "t", "--lists-dir", LISTS / "invariant")
+check("UNKNOWN-ID codes PR_1|p1|1 T-DIR-001" in p.stdout and "structs" not in p.stdout,
+      "--lists-dir: invariant list keys are checked against the same map.tsv and must name invariant IDs", p)
+put(LISTS / "on-disk" / "bad.tsv", "item\tgroup\tvalue\tkey\nA\tg\t1\tA|g\n")
 p = run("unmapped-anchors.py", "--fs", "t")
 check(p.returncode == 1 and "is not item|group|value" in p.stderr and "Traceback" not in p.stderr,
       "a key column that is not item|group|value fails with one line", p)
-(CAT / "anchors" / "on-disk" / "bad.tsv").unlink()
+(LISTS / "on-disk" / "bad.tsv").unlink()
+p = run("unmapped-anchors.py", "--fs", "t", "--lists-dir", LISTS / "none")
+check(p.returncode == 1 and "run the extract scripts first" in p.stderr, "no lists: says to run the extract scripts", p)
 put(PLUG / "t" / "plugin.py", "raise RuntimeError('boom')\n")
 p = run("coverage.py", "--fs", "t")
 check(p.returncode == 1 and "cannot load" in p.stderr and "Traceback" not in p.stderr, "a broken plug-in is a one-line error", p)
@@ -102,11 +109,11 @@ check(p.returncode == 1 and "cannot load" in p.stderr and "Traceback" not in p.s
 
 # ---- spec-anchors (no plug-in)
 p = run("spec-anchors.py", "--fs", "t", "--source", "spec", "--src-root", SRC)
-lay = (CAT / "anchors" / "on-disk" / "spec-layout.tsv").read_text(encoding="utf-8").splitlines()
-rules = (CAT / "invariants" / "spec-rules.tsv").read_text(encoding="utf-8").splitlines()
+lay = (LISTS / "on-disk" / "spec-layout.tsv").read_text(encoding="utf-8").splitlines()
+rules = (LISTS / "invariant" / "spec-rules.tsv").read_text(encoding="utf-8").splitlines()
 check(p.returncode == 0 and lay[0].startswith("item\tgroup\tvalue\tkey") and "Flags\t2.1 Header\t8:4\tFlags|2.1 Header|8:4" in lay[2]
       and len(rules) == 3 and "\tMUST\t" in rules[1], "spec-anchors writes layout rows and rule sentences, with keys, to their homes", p)
-(CAT / "anchors" / "on-disk" / "spec-layout.tsv").unlink()
+(LISTS / "on-disk" / "spec-layout.tsv").unlink()
 
 # ---- coverage: pointed by pointer and anchor ref, read by log line, skipped, uncovered
 put(REPO / ".corpus-work" / "t" / "dir" / "a" / "log.md", "READ drv:fs/read.c\nRUN x\nREAD drv:fs/nope.c\nRECORDS 1\n")
@@ -149,7 +156,6 @@ check(run("set-open.py", T / "c.jsonl", "--questions", T / "q2.tsv", "--kind", "
       "set-open refuses an unknown ID")
 
 # ---- merge: count check, placeholders, resumable, lint after
-W = REPO / ".corpus-work" / "t"
 put(W / "elab" / "u1" / "out.jsonl", jl([{"id": "T-DIR-004", "scenario": "x", "interacts_with": ["ref:xa/hashed dir"]}]))
 put(W / "elab" / "u1" / "log.md", "READ drv:fs/dir.c\nRECORDS 2\n")
 put(W / "xref" / "xa-001" / "resolved.tsv", "ref:xa/hashed dir\tT-XA-001\n")
@@ -206,8 +212,9 @@ p = run("variation.py", "--fs", "t", "--done")
 check(p.returncode == 0, "a complete object passes, its struct a member once", p)
 
 # ---- change-points and checkpoints (plug-in with TREES)
-put(PLUG / "t" / "plugin.py", "TREES = {'drv': {'re': r'^v1\\.\\d+$', 'cutoff': 'v1.0', 'prefix': ''}}\n")
-put(CAT / "ledger-candidates.jsonl", jl([{"case": "T-DIR-002", "what": "hash was signed before v1.2", "pointers": ["fs/dir.c:1"]}]))
+# the plug-in's cut-off v1.1 is overridden by survey.cutoff (v1.0) in sources.json
+put(PLUG / "t" / "plugin.py", "TREES = {'drv': {'re': r'^v1\\.\\d+$', 'cutoff': 'v1.1', 'prefix': ''}}\n")
+put(W / "ledger-candidates.jsonl", jl([{"case": "T-DIR-002", "what": "hash was signed before v1.2", "pointers": ["fs/dir.c:1"]}]))
 p = run("change-points.py", "--fs", "t", "--list-candidates")
 h = p.stdout.split("\t")[0]
 check(p.returncode == 0 and "\tM\t" in p.stdout, "change-points lists candidates with their change marker", p)
@@ -222,7 +229,8 @@ p = run("change-points.py", "--fs", "t", "--keys", T / "keys.json", "--out", T /
 cp = json.loads((T / "cp" / "out.jsonl").read_text().splitlines()[0]) if p.returncode == 0 else {}
 check(p.returncode == 0 and cp["older_form"]["drv"]["needs_release_in"] == [{"from": "v1.0", "to": "v1.1", "writers": ["drv driver"]},
       {"from": "v1.1", "to": "v1.1", "writers": ["drv driver"]}] and not cp["discrepancies"],
-      "change-points: ranges from the older: era and the keys file, release order from the plug-in's TREES", p)
+      "change-points: ranges from the older: era and the keys file, release order from the plug-in's TREES, "
+      "cut-off from survey.cutoff", p)
 p = run("checkpoints.py", "--change-points", T / "cp", "--out", T / "checkpoints.json", "--src", SRC)
 ck = json.loads((T / "checkpoints.json").read_text()) if p.returncode == 0 else {}
 check(p.returncode == 0 and [r["release"] for r in ck["releases"]] == ["v1.0", "v1.1"] and ck["to_fetch"] == [{"source": "drv", "tag": "v1.0"}, {"source": "drv", "tag": "v1.1"}],
