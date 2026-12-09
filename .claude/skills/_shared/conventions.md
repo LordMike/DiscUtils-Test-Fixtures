@@ -1,7 +1,7 @@
 # Corpus conventions
 
 Shared by all `corpus-*` skills. `<fs>` is the lowercase format name (`ext4`, `btrfs`, `xfs`, `ntfs`, `vhdx`, ...), `<FS>` its
-uppercase form in IDs.
+uppercase form in IDs. Every term used here is defined in [glossary.md](glossary.md).
 
 **What the corpus is.** A reader test plan for disk formats, not an encyclopedia. Phase 1 discovers the scenarios a reader can meet,
 with enough structure for Phase 2 to build each one. Phase 2 builds every scenario with the official programs on a running system and

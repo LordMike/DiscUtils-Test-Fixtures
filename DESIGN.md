@@ -25,16 +25,8 @@ The approach is meant to work for any filesystem: ext2, ext3, ext4, Btrfs, XFS, 
 
 ### Terms used in this document
 
-| Term | Meaning |
-| --- | --- |
-| Origin driver | The authoritative implementation of a filesystem: the Linux kernel for ext4, Btrfs and XFS; Windows for NTFS |
-| Feature | A capability of the filesystem, e.g. extents, inline data, alternate data streams |
-| Case | One specific, testable form of a feature, e.g. "extent tree of depth 2 or more". The unit of coverage |
-| State | A condition the filesystem can be in, e.g. clean, mid-transaction, with orphaned inodes |
-| Recipe | The script that builds an image on the origin driver |
-| Manifest | The description of what an image holds, produced without the parser under test |
-| Oracle | A tool that reports what is in an image and is independent of the parser under test |
-| Deviation | A recorded, known difference between a parser's output and the manifest |
+All terms (case, invariant, image, image plan, writer, reader, recipe and the rest) are defined in one place:
+[.claude/skills/_shared/glossary.md](.claude/skills/_shared/glossary.md). This document uses them with those meanings.
 
 ## Principles
 
