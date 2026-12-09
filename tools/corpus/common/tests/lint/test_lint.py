@@ -29,6 +29,15 @@ def case(i, **kw):
     return f
 
 
+def inv_retired(**kw):
+    """Retire invariant 2 (nothing may link to it, so drop the also_breaks link from invariant 1)."""
+    def f(recs):
+        recs[0]["break"].pop("also_breaks", None)
+        recs[1].update(status="retired", **kw)
+        return recs
+    return f
+
+
 def build_edit(**kw):
     def f(recs):
         recs[3]["build"]["edits"][0].update(kw)
@@ -152,6 +161,27 @@ CASES = [
     ("sources.json", lambda t: t.replace('"name": "linux", "class"', '"name": "bsd", "class"'), [], ["sources"]),
     ("sources.json", lambda t: t.replace(', "commit": "abc"', ""), ["--done"], ["sources"]),
     ("sources.json", lambda t: t.replace(', "commit": "abc"', ""), [], []),
+    # retirement links: duplicate keeps the same kind; moved-to-invariant / moved-to-case cross over; out-of-scope names a recipe or nothing
+    ("cases.jsonl", case(2, moved_to="T-INV-DIR-001"), [], ["link-kind"]),
+    ("cases.jsonl", case(2, moved_to="T-R-001"), [], ["link-kind"]),
+    ("cases.jsonl", case(2, moved_to="T-DIR-777"), [], ["link-missing"]),
+    ("cases.jsonl", case(2, retired_reason="moved-to-invariant", moved_to="T-INV-DIR-001"), [], []),
+    ("cases.jsonl", case(2, retired_reason="moved-to-invariant", moved_to="T-DIR-001"), [], ["link-kind"]),
+    ("cases.jsonl", case(2, retired_reason="moved-to-case", moved_to="T-DIR-001"), [], ["retired"]),
+    ("cases.jsonl", case(2, retired_reason="out-of-scope", moved_to="T-R-001"), [], []),
+    ("cases.jsonl", case(2, retired_reason="out-of-scope", moved_to="<del>"), [], []),
+    ("cases.jsonl", case(2, retired_reason="out-of-scope", moved_to="T-DIR-001"), [], ["link-kind"]),
+    ("cases.jsonl", case(2, retired_reason="out-of-scope", moved_to="T-R-009"), [], ["link-missing"]),
+    ("invariants.jsonl", inv_retired(retired_reason="duplicate", moved_to="T-INV-DIR-001"), [], []),
+    ("invariants.jsonl", inv_retired(retired_reason="duplicate", moved_to="T-DIR-001"), [], ["link-kind"]),
+    ("invariants.jsonl", inv_retired(retired_reason="duplicate", moved_to="T-INV-DIR-009"), [], ["link-missing"]),
+    ("invariants.jsonl", inv_retired(retired_reason="duplicate"), [], ["retired"]),
+    ("invariants.jsonl", inv_retired(retired_reason="moved-to-case", moved_to="T-DIR-001"), [], []),
+    ("invariants.jsonl", inv_retired(retired_reason="moved-to-case", moved_to="T-INV-DIR-001"), [], ["link-kind"]),
+    ("invariants.jsonl", inv_retired(retired_reason="out-of-scope", moved_to="T-R-001"), [], []),
+    ("invariants.jsonl", inv_retired(retired_reason="out-of-scope"), [], []),
+    ("invariants.jsonl", inv_retired(retired_reason="out-of-scope", moved_to="T-DIR-001"), [], ["link-kind"]),
+    ("writer-recipes.jsonl", case(0, status="retired", retired_reason="out-of-scope", moved_to="T-DIR-001"), [], ["link-kind"]),
 ]
 
 
@@ -175,6 +205,18 @@ def main():
             if rules != sorted(expect) or (code == 0) != (not expect):
                 failures += 1
                 print(f"FAIL #{n} {name} {flags}: expected {expect}, got {rules} (exit {code})\n{out}")
+    # out-of-scope pointing at a well-formed recipe ID while writer-recipes.jsonl is absent: accepted, not resolvable
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp) / "c"
+        shutil.copytree(HERE / "good", folder)
+        (folder / "writer-recipes.jsonl").unlink()
+        path = folder / "cases.jsonl"
+        path.write_text(mutate_jsonl(path.read_text(encoding="utf-8"), case(2, retired_reason="out-of-scope", moved_to="T-R-001")),
+                        encoding="utf-8")
+        code, rules, out = run(folder, "cases.jsonl")
+        if code != 0:
+            failures += 1
+            print("FAIL out-of-scope recipe without writer-recipes.jsonl", rules, out)
     # --fix-symmetric
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp) / "c"
@@ -192,7 +234,7 @@ def main():
                 and got["T-DIR-001"]["superseded_by"] == "T-DIR-002"):
             failures += 1
             print("FAIL --fix-symmetric", before, fixed, after)
-    print(f"{len(CASES) + 10} checks, {failures} failure(s)")
+    print(f"{len(CASES) + 11} checks, {failures} failure(s)")
     sys.exit(1 if failures else 0)
 
 

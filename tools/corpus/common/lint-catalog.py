@@ -247,21 +247,26 @@ class Rec:
         if self.ctx.done and entries:
             self.err("open-entry", "open", f"{len(entries)} unresolved: {str(entries[0].get('question') if isinstance(entries[0], dict) else entries[0])[:70]}")
 
-    def retirement(self, rec):
+    def retirement(self, rec, own=None):
+        """own: the kind of record being checked ("case", "invariant" or "recipe"); decides what moved_to may name."""
         status, reason, moved = rec.get("status"), rec.get("retired_reason"), rec.get("moved_to")
         if status != "retired":
             for field in ("retired_reason", "moved_to"):
                 if rec.get(field) is not None:
                     self.err("retired", field, f"only a retired record has {field}")
             return
-        if reason not in RETIRED_REASONS:
-            return self.err("retired", "retired_reason", f"{json.dumps(reason)} is not one of {', '.join(RETIRED_REASONS)}")
+        allowed = RETIRED_REASONS + (("moved-to-case",) if own == "invariant" else ())
+        if reason not in allowed:
+            return self.err("retired", "retired_reason", f"{json.dumps(reason)} is not one of {', '.join(allowed)}")
         if moved is None:
-            if reason in ("duplicate", "moved-to-invariant"):
+            if reason in ("duplicate", "moved-to-invariant", "moved-to-case"):
                 self.err("retired", "moved_to", f"retired as {reason} without moved_to")
             return
-        kinds = {"duplicate": ("case",), "moved-to-invariant": ("invariant",), "out-of-scope": ("recipe", "case", "invariant"),
-                 "wrong": ("case", "invariant", "recipe")}[reason]
+        # duplicate: the record kept, of the same kind; moved-to-invariant / moved-to-case: the other kind; out-of-scope: a writer recipe
+        kinds = {"duplicate": (own,) if own in ("case", "invariant") else ("case", "invariant"), "moved-to-invariant": ("invariant",),
+                 "moved-to-case": ("case",), "out-of-scope": ("recipe",), "wrong": ("case", "invariant", "recipe")}[reason]
+        if kinds == ("recipe",) and not self.ctx.present.get("recipes") and is_str(moved) and id_kind(moved) == "recipe":
+            return  # the recipe ID is well formed; writer-recipes.jsonl is not beside this file, so it cannot be resolved
         saved, self.live = self.live, False
         self.link("moved_to", moved, kinds)
         self.live = saved
@@ -359,7 +364,7 @@ def lint_case(rec, ctx, r, done, proved):
         r.vocab("status", rec["status"], STATUSES)
     if "confidence" in rec:
         r.vocab("confidence", rec["confidence"], CONFIDENCE)
-    r.retirement(rec)
+    r.retirement(rec, "case")
     r.pointers(rec)
     r.open_field(rec)
     if "build" in rec and live:
@@ -489,7 +494,7 @@ def lint_invariant(rec, ctx, r, done):
         r.vocab("status", rec["status"], STATUSES)
     if "confidence" in rec:
         r.vocab("confidence", rec["confidence"], CONFIDENCE)
-    r.retirement(rec)
+    r.retirement(rec, "invariant")
     r.pointers(rec)
     r.open_field(rec)
     if "examples" in rec:
@@ -569,7 +574,7 @@ def lint_recipe(rec, ctx, r, done):
         r.vocab("status", rec["status"], STATUSES)
     if "confidence" in rec:
         r.vocab("confidence", rec["confidence"], CONFIDENCE)
-    r.retirement(rec)
+    r.retirement(rec, "recipe")
     r.pointers(rec)
     if "forms" in rec:
         r.links("forms", rec["forms"], ("case",))
