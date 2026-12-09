@@ -55,7 +55,7 @@ document needs more detail it points here and adds it, it does not redefine. A t
 | Term | Meaning |
 |---|---|
 | Catalog | `catalog/<fs>/`: cases, invariants, writer recipes, ledger, variation table, writers, rules, sources. The output of Phase 1 |
-| Catalog README | `catalog/<fs>/README.md`, the entrypoint: what the format is, "Current as of", one line per feature prefix and invariant area |
+| Catalog README | `catalog/<fs>/README.md`, the catalog's one living document: format, Current as of, State, Known gaps, For the next phase, and the feature registry (one line per feature prefix and invariant area). Every skill that changes the catalog updates its sections |
 | Current as of | The source versions a catalog is complete for, in its README. Phase 1 is never finished for good; this line is what "done" means, and IDs are permanent from the first one |
 | Rules file | `catalog/<fs>/rules.md`: the frozen scope and placement rulings for one format |
 | Ledger | Version-survey records: format changes over time and what each decides (e.g. "older driver needed") |

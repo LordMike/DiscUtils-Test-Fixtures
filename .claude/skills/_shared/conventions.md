@@ -165,8 +165,8 @@ reviewers catch) improve the skills, with the result in `IMPROVEMENTS.md`. A run
 ## 1. Repository layout and sources
 
 ```
-catalog/<fs>/                 the committed result: structured files, a README and one short report, text only
-  README.md                   the entrypoint: what the format is, what the catalog is current as of, one line per feature
+catalog/<fs>/                 the committed result: structured files and one README, text only
+  README.md                   the entrypoint and living state: format, current as of, state, known gaps, feature registry
   sources.json                the sources read, the authority, the writers with their roles
   rules.md                    the run's frozen rules file, with its version history
   writers.tsv                 one row per writer, plus option rows where an era matters (section 3, "Writers")
@@ -184,7 +184,6 @@ catalog/<fs>/                 the committed result: structured files, a README a
   checkpoints.json            the cut-off and the releases read by the version survey
   ledger.jsonl                version ledger, one change per line
   sources-skipped.tsv         files under the source paths set aside by triage, with the reason
-  report.md                   the catalog's current state: counts, known gaps, notes for Phase 2; rewritten, never appended
   -- added by Phase 2, absent until it starts --
   observations/               transcripts of official programs run on a recorded OS build
   plan.json                   image plan
@@ -217,24 +216,38 @@ dataset/<fs>/
 ```
 
 `catalog/<fs>/` holds only the files listed. Every `.jsonl` file there is sorted by ID. Questions for the user are not committed:
-they are answered first, and the answers land in the records, in `rules.md` or in `report.md`.
+they are answered first, and the answers land in the records, in `rules.md` or in `README.md`.
 
-**Phase 1's product is a workable catalog, not a ledger.** Someone opening `catalog/<fs>/` cold reads `README.md`, then
-`report.md`, and can start Phase 2 from the records without reading any history. Every run leaves `README.md` and `report.md`
-describing the catalog as it is now; history is in git, never in these files (no "Round 3" or "Amendment" sections).
+**A catalog is a workable product, not a ledger.** Someone opening `catalog/<fs>/` cold reads `README.md` and can start
+the next phase from the records without reading any history. `README.md` always describes the catalog as it is now; history is in
+git, never in the README (no "Round 3" or "Amendment" sections).
 
-**`README.md`**, written at the end of every Phase 1 run (corpus-discover "Report"):
+**`README.md`** is the catalog's one living document, and the only prose file besides `rules.md`. Every skill that changes the
+catalog updates the sections it owns before it finishes, and rewrites them rather than appending. Sections, in this order:
 
-1. One paragraph: what the format is, the authority (`sources.json`), and that the cases are the forms a reader must handle.
+1. **Format.** One paragraph: what the format is, the authority (`sources.json`), and that the cases are the forms a reader must
+   handle. Phase 1 (corpus-discover).
 2. **Current as of.** The source versions the catalog covers, as `sources.json` pins them (name and tag per source, the
    specification revision for a document), and the date of the run. Phase 1 is never finished for good: a format gains releases,
    and a later run against newer tags brings the catalog up to date. This line is what "done" means: the catalog is complete for
    these versions. It is written only when the run's checks pass (corpus-pipeline, "Work out the state"); a paused run leaves the
-   previous line and says so in `report.md`.
-3. **Features.** One line per case feature prefix (`EXT4-SYMLINK`) and per invariant area (`EXT4-INV-DIR`): the area that owns it
-   and what it covers, in a few words. No counts, no file list: those change every run and are in `report.md` and section 1.
-4. Links to `report.md`, `rules.md`, the glossary and these conventions.
+   previous line and says so under Known gaps. Phase 1 (corpus-discover).
+3. **State.** Counts as they are now: cases by status and confidence, invariants by area and by expected reader action, objects and
+   classes in `variation.tsv`, anchor keys mapped and not-relevant, ledger rows; the `rules.md` version in force (one line, the
+   rulings stay in `rules.md`); from Phase 2 on, cases proven and could-not-trigger, and images planned, built and described.
+   Each skill rewrites the counts it changes.
+4. **Known gaps.** What the catalog does not yet cover for the versions in "Current as of", and for a paused run what is left, in
+   enough detail to resume from the repository alone (`.corpus-work/` may be gone). Stated per class, not per record ("21
+   superblock cases still one per value", not 21 lines); the detail is in the records' `open` and `notes`. Each skill rewrites what
+   it left and removes what it closed.
+5. **For the next phase.** Build environments and older writers needed, foreign-creator tools, images to keep before a migrating
+   mount, the writer recipes, rules whose behaviour depends on a mount option or setting; the cut-off and the checkpoints from the
+   version survey. Phase 1 writes it; Phase 2 removes what it has done.
+6. **Features.** The feature registry: one line per case feature prefix (`EXT4-SYMLINK`) and per invariant area (`EXT4-INV-DIR`),
+   with the area that owns it and what it covers in a few words. A run that adds a prefix adds its line. No counts and no file list.
+7. **See also.** Links to `rules.md`, the glossary and these conventions.
 
+Sections 1 to 5 together stay under about 150 lines; a section that grows past that is listing records instead of classes.
 **Which scripts are kept.** Fetch, extractors, the common tools and the plug-in are committed: a later run reruns them on a new
 release (extract, diff against `anchor-map.tsv`, and the difference is the features with no case yet). Helpers tied to one run stay in
 `.corpus-work/`. A format-specific copy of a common tool is not kept: the difference goes into the plug-in. A change to a common tool

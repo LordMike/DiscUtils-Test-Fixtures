@@ -229,14 +229,9 @@ A step that reached its budget first is not done: the report says so, with what 
 
 ## Report
 
-At the end of every run, write `catalog/<fs>/README.md` (conventions section 1) and rewrite `catalog/<fs>/report.md` whole. Both
-describe the catalog as it is now; neither keeps earlier runs, rounds or amendments (git has them). `report.md`, short:
-
-- **Counts:** cases by status and confidence, invariants by area, objects and classes in `variation.tsv`, anchor keys mapped and
-  not-relevant.
-- **Rules in force:** the `rules.md` version, in one line; the rulings themselves stay in `rules.md`.
-- **Known gaps:** what this catalog does not yet cover, for the versions in the README's "Current as of" line, and, for a paused run,
-  what is left to do, in enough detail to resume from the repository alone (`.corpus-work/` may be gone).
-- **Notes for Phase 2:** build environments and older writers needed, images to keep before a migrating mount, the writer recipes.
+Before the run ends, paused or not, bring `catalog/<fs>/README.md` up to date (conventions section 1): Format, Current as of (only
+when the checks pass), State, Known gaps, For the next phase, and a Features line for every case feature prefix. Rewrite the
+sections, never append; no earlier runs, rounds or amendments (git has them). A run that cannot finish still updates State and
+Known gaps, so the next run can resume from the repository alone.
 
 Questions for the user go to the user as soon as they arise, not into the repository.

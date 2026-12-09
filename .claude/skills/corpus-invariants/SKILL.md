@@ -112,6 +112,7 @@ in `notes`. `confidence` and `pointers` are as in conventions section 3.
 
 ## Report
 
-In `catalog/<fs>/report.md` (current state, rewritten, never appended; corpus-discover "Report"): invariants by area and by expected
-reader action, and any rule whose behaviour depends on a mount option or setting. Each invariant area gets its line in `README.md`.
+Update `catalog/<fs>/README.md` (conventions section 1; rewrite, never append): invariants by area and by expected reader action
+under State, what is left under Known gaps, any rule whose behaviour depends on a mount option or setting under For the next phase,
+and a Features line for every invariant area.
 Items set aside go to the user in your message.

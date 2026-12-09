@@ -122,5 +122,5 @@ the old writer, then written by the new); a **migrated volume** (keep before and
 
 ## Report
 
-In `catalog/<fs>/report.md` (current state, rewritten, never appended; corpus-discover "Report"): the cut-off and who decided it; the checkpoints and what each covers; the older writers and tool
+Update `catalog/<fs>/README.md` (conventions section 1; rewrite, never append): ledger rows under State, and under For the next phase the cut-off and who decided it; the checkpoints and what each covers; the older writers and tool
 versions Phase 2 will have to build (and any build flags they need).

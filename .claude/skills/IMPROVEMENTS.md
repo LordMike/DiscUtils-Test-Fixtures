@@ -1936,3 +1936,7 @@ cross-catalog stuff ... VHDX is just a container."
 pass; IDs are permanent from the first one), one line per feature prefix and invariant area. `report.md` is the current state,
 rewritten each run, with known gaps detailed enough to resume without `.corpus-work/`. Phase 2 files are listed apart. Section 7:
 no record depends on a payload's contents or names another catalog's IDs. Existing catalogs get a README at their next run.
+**Follow-up (user, 9 December 2026): "Fold report into readme then. Ensure the skills keep it updated."** `report.md` is gone:
+`README.md` is the catalog's one living document, with sections Format, Current as of, State, Known gaps, For the next phase,
+Features (the feature registry) and See also; sections 1 to 5 stay under about 150 lines. Each skill that changes the catalog
+(discover, invariants, version survey, prove-case, plan, build, describe) updates the sections it owns before it finishes.
