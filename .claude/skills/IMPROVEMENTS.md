@@ -1914,3 +1914,25 @@ alone); the true offset is 28, as `structure-extra.tsv` has it.
 
 **Proposal.** Add `moved-to-case` to the vocabulary and lint; add `set-open.py --clear <record> <question>`; fix the VHDX anchor
 script for bit-field words and rerun it.
+**Applied in part (9 December 2026):** `moved-to-case` is in the vocabulary and the lint (ported from ext4-attempt-2). `set-open.py
+--clear` and the VHDX anchor fix are still open.
+
+## SI-093: Phase 1 leaves no entrypoint, no "done" line, and a report that reads as a log
+
+**Skill:** conventions sections 1, 2 and 7; corpus-discover, corpus-invariants, corpus-version-survey and corpus-pipeline "Report"
+**Source:** review of the finished ext4 and VHDX catalogs, 9 December 2026
+
+**Observed.** A catalog folder has no entrypoint: its feature prefixes (35 in ext4) are explained nowhere. Nothing records that
+Phase 1 is done, though ID permanence hangs on it. `report.md` grew by prepending rounds and amendments, so the current counts must be
+dug out. Pending work lived only in git-ignored `.corpus-work/` and was lost when the worktree was removed. Conventions listed Phase 2
+files among the catalog files.
+
+**Decisions (user, 9 December 2026):** a README with "a line per feature", not a line per file ("that's maintenance"). Phase 1 is
+"potentially never done, although it may be done for years at a time": track which source versions it is done for. "We definitely
+need phase 1's product to be a workable output, not a ledger of things to read through." Containers: "we should avoid at all costs
+cross-catalog stuff ... VHDX is just a container."
+
+**Applied.** `catalog/<fs>/README.md`: format, "Current as of" (source versions from `sources.json`; written only when the checks
+pass; IDs are permanent from the first one), one line per feature prefix and invariant area. `report.md` is the current state,
+rewritten each run, with known gaps detailed enough to resume without `.corpus-work/`. Phase 2 files are listed apart. Section 7:
+no record depends on a payload's contents or names another catalog's IDs. Existing catalogs get a README at their next run.

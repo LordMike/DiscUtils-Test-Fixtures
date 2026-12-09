@@ -53,7 +53,7 @@ once, then one frozen rules file.
 | Variation table | `catalog/<fs>/variation.tsv`, `variation.py` | Objects without their rows, and classes without a case, are holes in the catalog |
 | Anchor mapping | `catalog/<fs>/anchors/`, `anchor-map.tsv`, `unmapped-anchors.py` | Unmapped on-disk anchor keys are holes in the catalog |
 | Cases | `catalog/<fs>/cases.jsonl` | Count by `status` and by `confidence` |
-| Lint and pointers | `lint-catalog.py --done`, `check-citations.py` | Phase 1 is not done while either reports anything |
+| Lint and pointers | `lint-catalog.py --done`, `check-citations.py` | No "Current as of" line is written while either reports anything |
 | Coverage (recall aid) | `coverage.py` | Source files not yet triaged |
 | Invariants | `catalog/<fs>/invariants.jsonl` | Count, and invariant list items not mapped |
 | Version ledger | `catalog/<fs>/ledger.jsonl` | Change points without a row |
@@ -81,7 +81,9 @@ Take the first line that applies:
 7. Evidence shows a case not present in its image: back to `corpus-build` for that image.
 8. Everything above is clean: `corpus-consume`, in the parser's own repository.
 
-Phase 2 may start on an area as soon as Phase 1 is done for it; Phase 1 does not wait for perfect records, only for the scenarios.
+Phase 1 is never finished for good: `README.md`'s "Current as of" line says which source versions the catalog is complete for, and a
+later run against newer tags updates it. Phase 2 may start on an area as soon as its Phase 1 checks above pass; Phase 1 does not wait
+for perfect records, only for the scenarios.
 
 ## Things only a person decides
 

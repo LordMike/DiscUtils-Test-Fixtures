@@ -165,7 +165,8 @@ reviewers catch) improve the skills, with the result in `IMPROVEMENTS.md`. A run
 ## 1. Repository layout and sources
 
 ```
-catalog/<fs>/                 the committed result: structured files and one short report, text only
+catalog/<fs>/                 the committed result: structured files, a README and one short report, text only
+  README.md                   the entrypoint: what the format is, what the catalog is current as of, one line per feature
   sources.json                the sources read, the authority, the writers with their roles
   rules.md                    the run's frozen rules file, with its version history
   writers.tsv                 one row per writer, plus option rows where an era matters (section 3, "Writers")
@@ -183,10 +184,11 @@ catalog/<fs>/                 the committed result: structured files and one sho
   checkpoints.json            the cut-off and the releases read by the version survey
   ledger.jsonl                version ledger, one change per line
   sources-skipped.tsv         files under the source paths set aside by triage, with the reason
-  observations/               transcripts of official programs run on a recorded OS build (Phase 2)
-  report.md                   short: counts, decisions applied, budget used, notes for Phase 2
-  plan.json                   image plan (Phase 2)
-  not-covered.md              cases deliberately left out of the plan, with reasons (Phase 2)
+  report.md                   the catalog's current state: counts, known gaps, notes for Phase 2; rewritten, never appended
+  -- added by Phase 2, absent until it starts --
+  observations/               transcripts of official programs run on a recorded OS build
+  plan.json                   image plan
+  not-covered.md              cases deliberately left out of the plan, with reasons
 tools/corpus/
   README.md                   setup on a fresh machine, and every tool with what it checks
   requirements.txt            Python packages for every kept script
@@ -216,6 +218,22 @@ dataset/<fs>/
 
 `catalog/<fs>/` holds only the files listed. Every `.jsonl` file there is sorted by ID. Questions for the user are not committed:
 they are answered first, and the answers land in the records, in `rules.md` or in `report.md`.
+
+**Phase 1's product is a workable catalog, not a ledger.** Someone opening `catalog/<fs>/` cold reads `README.md`, then
+`report.md`, and can start Phase 2 from the records without reading any history. Every run leaves `README.md` and `report.md`
+describing the catalog as it is now; history is in git, never in these files (no "Round 3" or "Amendment" sections).
+
+**`README.md`**, written at the end of every Phase 1 run (corpus-discover "Report"):
+
+1. One paragraph: what the format is, the authority (`sources.json`), and that the cases are the forms a reader must handle.
+2. **Current as of.** The source versions the catalog covers, as `sources.json` pins them (name and tag per source, the
+   specification revision for a document), and the date of the run. Phase 1 is never finished for good: a format gains releases,
+   and a later run against newer tags brings the catalog up to date. This line is what "done" means: the catalog is complete for
+   these versions. It is written only when the run's checks pass (corpus-pipeline, "Work out the state"); a paused run leaves the
+   previous line and says so in `report.md`.
+3. **Features.** One line per case feature prefix (`EXT4-SYMLINK`) and per invariant area (`EXT4-INV-DIR`): the area that owns it
+   and what it covers, in a few words. No counts, no file list: those change every run and are in `report.md` and section 1.
+4. Links to `report.md`, `rules.md`, the glossary and these conventions.
 
 **Which scripts are kept.** Fetch, extractors, the common tools and the plug-in are committed: a later run reruns them on a new
 release (extract, diff against `anchor-map.tsv`, and the difference is the features with no case yet). Helpers tied to one run stay in
@@ -270,8 +288,9 @@ official programs has side effects. Observing the official programs is Phase 2's
 - Writer recipe: `<FS>-R-<NNN>`.
 
 Enumeration passes write provisional keys (`P1-<n>`, `P2-<n>`); `union.py` allocates the IDs (corpus-discover step 3), and
-elaboration allocates none. IDs may be renumbered until Phase 1 is done for the format (user: "Nothing is settled"). From then on
-they are permanent: never renumber, never reuse; a wrong or obsolete record gets `status: retired` and keeps its ID.
+elaboration allocates none. IDs may be renumbered until the catalog's first "Current as of" line is written (section 1; user: "Nothing is
+settled"). From then on they are permanent: never renumber, never reuse; a wrong or obsolete record gets `status: retired` and keeps
+its ID, and a later run against newer sources only appends.
 
 **Format families.** One catalog per format. A family shares one catalog only when its members are really similar (FAT12, FAT16 and
 FAT32 are one catalog if their structures differ only in a few fields). A format keeps its own extensions (ISO 9660 with Joliet, Rock
@@ -326,7 +345,7 @@ A record is structured where a script or Phase 2 consumes it, and prose everywhe
 | `pointers` | Where the scenario comes from: a lead for Phase 2 and the reviewer, not a proof; `check-citations.py` checks only that it exists. Each is one word, then free text (the symbol): `[source:]path:line[-line][@tag]` (the source name from `sources.json` when the path is ambiguous; `@tag` for a past form at an older tag), a spec section `<source> <section-number>` (a numbered heading of that source's text), a commit, or an anchor key. Paths with spaces are not supported. Empty only for `confidence: hypothesis`, which may point at the structure it reasons from |
 | `retired_reason`, `moved_to` | For `retired`: `wrong`, `duplicate` (`moved_to` the record kept, of the same kind), `out-of-scope` (outside section 7 or `rules.md`; an operation moved to `writer-recipes.jsonl` names the recipe in `moved_to`), `moved-to-invariant` (a case; `moved_to` the invariant), `moved-to-case` (an invariant; `moved_to` the case). Never for lack of a writer |
 | `notes` | Prose: rationale, history, the release that introduced it, what a reader gets wrong |
-| `open` | Only while something is unresolved: `[{"question": "<text>", "kind": "user" or "dispute", "unit": "<unit that raised it>"}]`, written by `set-open.py`. Removed when answered; Phase 1 is not done while any record has one |
+| `open` | Only while something is unresolved: `[{"question": "<text>", "kind": "user" or "dispute", "unit": "<unit that raised it>"}]`, written by `set-open.py`. Removed when answered; no "Current as of" line is written while any record has one |
 
 Phase 2 writes `trigger`, `proof`, `producible_by` and `expected.observed` into the same record. Everything a later phase needs is in
 the record, never only in a worker's reply or a message to the user.
@@ -476,7 +495,8 @@ recorded in `rules.md`.
 2. **In:** volumes migrated or converted from an older version of the same format.
 3. **Out:** any other format that wraps or carries this one (qcow2, e2image, Android sparse, a container holding a filesystem). Each
    is its own run. A format's payload is opaque blocks: a VHDX holding NTFS, or an ext4 file that is itself a VHDX, is catalogued for
-   its own structures only.
+   its own structures only. A container is just a container: no case or invariant depends on what the payload holds (a filesystem,
+   an image file, any bytes), and no record names another catalog's IDs. Catalogs never reference each other.
 4. **Out as cases:** writer behaviour a reader cannot observe on disk (allocation policy, ordering, timing) and operations (resize,
    compact, convert). They go to `writer-recipes.jsonl` for Phase 2.
 5. **Cases come from on-disk meaning** (section 3); tool, mount and configuration options are build recipes, and options with no

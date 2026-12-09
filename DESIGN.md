@@ -139,7 +139,7 @@ As an illustration, the extents feature would break down into cases such as:
 
 ### IDs are permanent
 
-Once Phase 1 is done for a format, a case ID is never renumbered and never reused (until then the enumeration union may renumber). A case that turns out to be wrong or obsolete is retired with a status, and its ID stays reserved. Plans, recipes, manifests and deviation lists all reference these IDs, so stability matters more than tidiness.
+Phase 1 is never finished for good: each catalog's README says which source versions it is complete for ("Current as of"), and a later run against newer releases updates it. Once that line is first written, a case ID is never renumbered and never reused (until then the enumeration union may renumber). A case that turns out to be wrong or obsolete is retired with a status, and its ID stays reserved. Plans, recipes, manifests and deviation lists all reference these IDs, so stability matters more than tidiness.
 
 ### What each case records
 

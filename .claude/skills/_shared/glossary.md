@@ -8,7 +8,7 @@ document needs more detail it points here and adds it, it does not redefine. A t
 
 | Term | Meaning |
 |---|---|
-| Phase 1: Discover | Read the sources; write the catalog (cases, invariants, writer recipes, ledger, variation table). Spends its effort on recall |
+| Phase 1: Discover | Read the sources; write the catalog (cases, invariants, writer recipes, ledger, variation table). Spends its effort on recall. Rerun against newer source versions; never finished for good |
 | Phase 2: Construct, observe and plan | Build each case on a scratch image with the official programs, prove it, observe the reference reader and checker; then pack the built cases into images (the image plan). Where truth is established |
 | Phase 3: Build images | Run each image recipe on the origin driver; produce the corpus image and its build record |
 | Phase 4: Describe | Write each image's manifest from oracles and check that every planned case is in it (evidence) |
@@ -55,6 +55,8 @@ document needs more detail it points here and adds it, it does not redefine. A t
 | Term | Meaning |
 |---|---|
 | Catalog | `catalog/<fs>/`: cases, invariants, writer recipes, ledger, variation table, writers, rules, sources. The output of Phase 1 |
+| Catalog README | `catalog/<fs>/README.md`, the entrypoint: what the format is, "Current as of", one line per feature prefix and invariant area |
+| Current as of | The source versions a catalog is complete for, in its README. Phase 1 is never finished for good; this line is what "done" means, and IDs are permanent from the first one |
 | Rules file | `catalog/<fs>/rules.md`: the frozen scope and placement rulings for one format |
 | Ledger | Version-survey records: format changes over time and what each decides (e.g. "older driver needed") |
 | Scratch image | A throwaway image made in Phase 2 to build and prove one case. Never shipped |
@@ -90,4 +92,4 @@ document needs more detail it points here and adds it, it does not redefine. A t
 | Worker | A subagent with one bounded unit, its brief and its own folder |
 | Unit | One bounded piece of work for one worker |
 | Round | One pass of produce, review and fix over a set of units |
-| Open entry | A question on a record (`open`) that only the user or a dispute settles; Phase 1 is not done while any remain |
+| Open entry | A question on a record (`open`) that only the user or a dispute settles; no "Current as of" line is written while any remain |

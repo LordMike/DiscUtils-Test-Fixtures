@@ -112,5 +112,6 @@ in `notes`. `confidence` and `pointers` are as in conventions section 3.
 
 ## Report
 
-Add to `catalog/<fs>/report.md`: invariants by area and by expected reader action, the stubs only one pass found, the scenarios the
-reviews added, and any rule whose behaviour depends on a mount option or setting. Items set aside go to the user in your message.
+In `catalog/<fs>/report.md` (current state, rewritten, never appended; corpus-discover "Report"): invariants by area and by expected
+reader action, and any rule whose behaviour depends on a mount option or setting. Each invariant area gets its line in `README.md`.
+Items set aside go to the user in your message.

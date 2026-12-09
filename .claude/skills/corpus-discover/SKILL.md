@@ -225,17 +225,18 @@ A step that reached its budget first is not done: the report says so, with what 
 1. Update `sources.json`; run `fetch-sources.sh`, `follow-includes.py` and the anchor scripts, and diff the lists against
    `anchor-map.tsv` by key. One worker checks `writers.tsv` against the new sources.
 2. Enumerate stubs for the unmapped keys and for the areas whose source changed; elaborate and review them as above.
-3. Append new cases with new IDs. Once Phase 1 is done, never renumber; retire what is wrong.
+3. Append new cases with new IDs. Once the catalog has a "Current as of" line, never renumber; retire what is wrong.
 
 ## Report
 
-`catalog/<fs>/report.md`, short:
+At the end of every run, write `catalog/<fs>/README.md` (conventions section 1) and rewrite `catalog/<fs>/report.md` whole. Both
+describe the catalog as it is now; neither keeps earlier runs, rounds or amendments (git has them). `report.md`, short:
 
-- **Summary:** cases by status and confidence, objects and classes in `variation.tsv`, anchor keys mapped and not-relevant, stubs
-  only one enumeration pass found (recall), scenarios the variation step, coverage and the reviews added, records with an `open`
-  dispute.
-- **Decisions applied:** the `rules.md` version and its changes.
-- **Budget:** per step, budget and use; any step that hit it, and what is left.
+- **Counts:** cases by status and confidence, invariants by area, objects and classes in `variation.tsv`, anchor keys mapped and
+  not-relevant.
+- **Rules in force:** the `rules.md` version, in one line; the rulings themselves stay in `rules.md`.
+- **Known gaps:** what this catalog does not yet cover, for the versions in the README's "Current as of" line, and, for a paused run,
+  what is left to do, in enough detail to resume from the repository alone (`.corpus-work/` may be gone).
 - **Notes for Phase 2:** build environments and older writers needed, images to keep before a migrating mount, the writer recipes.
 
 Questions for the user go to the user as soon as they arise, not into the repository.
