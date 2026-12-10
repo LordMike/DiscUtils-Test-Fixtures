@@ -165,12 +165,17 @@ class Ctx:
         self.present = {}
         for name, key in FILES.items():
             if key in KINDS:
-                path = Path(own_path) if key == own_kind else self.folder / name
-                self.present[key] = path.is_file()
-                if path.is_file():
-                    for _, rec, _ in read_jsonl(path):
-                        if rec and isinstance(rec.get("id"), str):
-                            self.recs[KINDS[key]].setdefault(rec["id"], rec)
+                # the file being linted first, then the catalog's own file of that kind: a fix unit's out.jsonl links to
+                # records it does not carry (audit wave 2 saw 52 false link-missing errors without this)
+                paths = [self.folder / name]
+                if key == own_kind:
+                    paths = [Path(own_path)] + ([] if Path(own_path).resolve() == paths[0].resolve() else paths)
+                self.present[key] = any(p.is_file() for p in paths)
+                for path in paths:
+                    if path.is_file():
+                        for _, rec, _ in read_jsonl(path):
+                            if rec and isinstance(rec.get("id"), str):
+                                self.recs[KINDS[key]].setdefault(rec["id"], rec)
         sources = Path(own_path) if own_kind == "sources" else self.folder / "sources.json"
         self.writers = None
         try:

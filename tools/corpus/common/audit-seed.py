@@ -43,6 +43,7 @@ import random
 import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 NAMES = """Abel Ada Agnes Alma Amos Anna Arne Astrid Bao Bea Bjorn Carmen Cyrus Dagny Dara Edda Elias Emeka Enzo Esther Ezra Farah
@@ -327,8 +328,11 @@ def main():
         aid = f"a{i + 1:02d}"
         if a.noise != "mix":
             mode = a.noise
-        elif "twin_of" in au:  # a twin never shares its primary's mode, so twin overlap compares modes
-            mode = modes[(modes.index(auditors[au["twin_of"]]["mode"]) + 1 + rng.randrange(2)) % 3]
+        elif "twin_of" in au:  # a twin never shares its primary's mode, so twin overlap compares modes; of the other two, the
+            used = Counter(x.get("mode") for x in auditors[:i])  # one used least so far, to keep the modes balanced
+            other = [m for m in modes if m != auditors[au["twin_of"]]["mode"]]
+            rng.shuffle(other)
+            mode = min(other, key=lambda m: used[m])
         else:
             mode = modes[i % 3]
         au["mode"] = mode
