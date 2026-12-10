@@ -9,16 +9,15 @@ every valid volume obeys, with the edit that breaks it.
 
 ## Current as of
 
-Not yet complete. The catalog is being built against linux `v7.3` (c03c1a14507d) and e2fsprogs `v1.47.4` (7ee1d505ef3b), with the
-version cut-off at linux v2.6.28 and e2fsprogs v1.41.0. The remaining work is under Known gaps; until this line names the versions
-as complete, IDs may still be renumbered.
+linux `v7.3` (c03c1a14507d) and e2fsprogs `v1.47.4` (7ee1d505ef3b), as `sources.json` pins them, with the version cut-off at linux
+v2.6.28 and e2fsprogs v1.41.0. Checks passed on 2026-12-10. IDs are permanent from here on: a later run appends and retires.
 
 ## State
 
 Counts from the records (`rules.md` version 3 in force).
 
-- **Cases:** 1438 records. Live 986: 899 `hypothesis`, 87 `reader-only`; confidence `sourced` 855, `hypothesis` 131; 79 live
-  past forms. Retired 452: out-of-scope 190, duplicate 174, moved-to-invariant 84, wrong 4. Build recipes: 1403 by a writer, 252
+- **Cases:** 1439 records. Live 945: 837 `hypothesis`, 108 `reader-only`; confidence `sourced` 815, `hypothesis` 130; 79 live
+  past forms. Retired 494: duplicate 216, out-of-scope 190, moved-to-invariant 84, wrong 4. Build recipes: 1406 by a writer, 252
   by a field edit. No record has an `open` entry.
 - **Invariants:** 458 records. Live 314: ALLOC 22, BLOCKMAP 4, CONVERT 1, CRYPT 13, CSUM 5, DIR 21, EXTENTS 23, FASTCOMMIT 8,
   HTREE 24, INLINE 9, INODES 24, JOURNAL 35, LAYOUT 32, LINKS 11, MMP 5, OWNER 1, QUOTA 15, STATE 15, SUPERBLOCK 11, VERITY 8,
@@ -26,34 +25,26 @@ Counts from the records (`rules.md` version 3 in force).
   - Reader actions (entries of live invariants): error-on-access 228, not-detected 169, refuse-mount 86, warn-continue 39,
     remount-ro 24, mount-ro-only 13, unobserved 4, reads-as-valid 2.
   - Checker actions: fix-no-loss 182, fix-discards-data 130, not-detected 47, abort 40, report-only 17, unobserved 4.
-- **Writer recipes:** 96 (`writer-recipes.jsonl`).
-- **Ledger:** 86 rows; recorded as latest-tools-option 42, older-driver 29, none 8, latest-driver 7.
-- **Variation:** 1613 rows over 14 objects (superblock 269, directory 159, file mapping 158, journal 153, inode 152, xattr set 116,
-  allocation 108, encryption 88, file name 86, fast commit 83, orphan 73, quota 68, verity 55, mmp 45). 66 live cases are named in
-  no row.
-- **Map:** 3254 rows over 10 lists. On-disk lists (6): 1510 keys, 1337 to records, 173 not-relevant. Invariant lists (4): 1744
-  keys, 885 to records, 859 not-relevant. Recipe lists are not mapped.
-- **Decisions:** 1019 duplicate pairs decided (`dups-decided.tsv`); 142 source files set aside (`sources-skipped.tsv`).
+- **Writer recipes:** 97 (`writer-recipes.jsonl`).
+- **Ledger:** 87 rows; recorded as latest-tools-option 42, older-driver 29, latest-driver 8, none 8.
+- **Variation:** 1659 rows over 14 objects (superblock 277, directory 165, inode 159, file mapping 158, journal 156, xattr set 121,
+  allocation 112, encryption 89, fast commit 89, file name 88, orphan 73, quota 69, verity 57, mmp 46). Every live case is named
+  in a row.
+- **Map:** 3252 rows over 10 lists. On-disk lists (6): 1510 keys, 1337 to records, 173 not-relevant. Invariant lists (4): 1742
+  keys, 885 to records, 857 not-relevant. Recipe lists are not mapped.
+- **Decisions:** 1061 duplicate pairs decided (`dups-decided.tsv`); 142 source files set aside (`sources-skipped.tsv`).
 
 ## Known gaps
 
-The catalog is in a fix round (round F) after `rules.md` version 3. Steps 1 (debugfs re-placement) and 2 (placement and
-correctness fixes from the review) are done. Steps 3 to 7 remain, in this order:
-
-- **Step 3, missing classes.** Three classes have no record yet: a device longer than the volume; an ext3-written inode with
-  `i_extra_isize` 4; the page-size claim in the 64 KiB block recipes, to be checked and stated.
-- **Step 4, dilution.** Superblock cases still split one per value; INODE-021 to INODE-033 the same; apply the writer policy (a
-  second writer or option is a second `build` recipe, not a case, conventions section 3); decide the duplicates that leaves.
-- **Step 5, build hygiene.** About 449 "(attempt 2)" history residues in records (with stale mentions of `writers.tsv`, `anchors/`
-  and `ledger-candidates`); options per recipe; `status` that follows the build; placeholders in field edits and their checksums;
-  `build.era` values (some carry prose or ranges instead of a coarse era).
-- **Step 6, variation table closed.** Every live case named in some `variation.tsv` row (66 are in none today).
-- **Step 7, done checks.** Run the checks below, then write "Current as of" above.
-
-Known limits that stay after round F unless a later run takes them up:
+Known limits for the versions above, for a later run to take up:
 
 - `sources.json`: the per-source `writer_notes` still describe debugfs as a writer (pre-version-3 text); the top-level `writers`
-  entries carry `paths` (and `until` for the ext3 driver), which `lint-catalog.py` does not accept yet.
+  entries carry `paths` (and `until` for the ext3 driver).
+- Tooling: `variation.py --check --done` and `lint-catalog.py` do not report a live case named in no `variation.tsv` row; this
+  catalog was checked for it by a script of its own (none left).
+- Not re-checked: whether the invariants beside four forms placed as cases in the variation table (EXT4-FC-6158, EXT4-DIR-6015,
+  EXT4-BG-6205, EXT4-BG-6208) describe the same bytes and need narrowing; and the checker result of the depth-5 extent trees at
+  1 KiB blocks (EXT4-EXTENTS-010, EXT4-JOURNAL-2404 give the 4 KiB repair).
 - Release dating: `since_recheck.py` left lines on 176 cases and 26 invariants. 21 are citation errors: SB-001, -007, -013, -015,
   -018, -019, -020, -033, -034, -035, -038, -039, -043, -061, -065, -066, -067, -069, -070, -081, -089 cite commits 3839e6572377,
   50e1e10fa0ac or f3db3566b5e1 `at v1.40`, first in `E2FSPROGS-0_5B`. 19 cases (BLOCKMAP-001..007, FILESIZE-008/009,
@@ -63,21 +54,22 @@ Known limits that stay after round F unless a later run takes them up:
   were "cannot tell" at re-review.
 - Review error rate: first-pass confirmed rates were above 1% in most areas; the catalog does not claim to be below 1%.
 - Not established: the VFS meaning of a `security.capability` value (`security/commoncap.c` is outside the source paths).
-- Questions for the user, not yet answered: reserved fields only a byte edit can set (`s_reserved` tail, `s_reserved_pad`,
-  `bg_reserved`, jbd2 reserved fields: not-relevant map rows or reader-only cases); whether any container format (e2image, qcow2,
-  Android sparse) is in scope.
+- Settled scope, for the record: reserved fields only a byte edit can set follow `rules.md` section 1 (one record per field group,
+  a case where driver and e2fsck ignore them, an invariant where either refuses or repairs); container formats (e2image, qcow2,
+  Android sparse) are out (conventions section 7 item 3).
 
-Checks for step 7: `lint-catalog.py --done` on every structured file, `unmapped-anchors.py --fs ext4` (also with `--lists-dir
-.corpus-work/ext4/lists/invariant`), `check-citations.py` on the `.jsonl` files, `find-dups.py --done --decisions dups-decided.tsv`
-on cases and invariants. Regenerate the lists first with the scripts in `tools/corpus/ext4/anchors/` and `invariants/`.
+The checks behind "Current as of": `lint-catalog.py --done` on every structured file and on this README, `variation.py --fs ext4
+--check --done`, `unmapped-anchors.py --fs ext4` (also with `--lists-dir .corpus-work/ext4/lists/invariant`), `check-citations.py`
+on the `.jsonl` files, `find-dups.py --done --decisions dups-decided.tsv` on cases and invariants, after regenerating the lists
+with the scripts in `tools/corpus/ext4/anchors/` and `invariants/`.
 
 ## For the next phase
 
 - **Writers** (`writers` in `sources.json`): the ext4 driver (reference writer and reader), the ext3 driver up to v4.3, mke2fs,
   tune2fs, e2fsck, resize2fs, e2fsdroid, fuse2fs, e4defrag, e2undo. debugfs and byte editors are build methods, never writers.
 - **Foreign creator:** quota-tools `quotacheck` makes the starting quota files of the QUOTA reader-only cases.
-- **Older writers:** 79 live past forms name an `older:` era: ext4 driver releases from v2.6.28 to v6.19, the ext3 driver (v4.2,
-  12 cases), and mke2fs, tune2fs, e2fsck, resize2fs and fuse2fs releases from v1.41.0 to v1.47.3. The ledger's `driver_needed`
+- **Older writers:** 79 live past forms name an `older:` era: ext4 driver releases from v2.6.28 to v6.19, the ext3 driver (v2.6.28
+  and v4.2, 13 cases), and mke2fs, tune2fs, e2fsck, resize2fs and fuse2fs releases from v1.41.0 to v1.47.3. The ledger's `driver_needed`
   names linux v2.6.28, v2.6.30, v2.6.39, v3.1, v3.6, v4.0, v4.3, v4.19, v5.15, v6.1, v6.12, v6.19 and e2fsprogs v1.41.6,
   v1.42.4, v1.42.11, v1.42.13, v1.43.9, v1.44.2, v1.45.4, v1.45.5, v1.45.7, v1.46.3.
 - **Version survey** (`survey` in `sources.json`): cut-off linux v2.6.28, e2fsprogs v1.41.0; checkpoints linux v3.1, v3.16,
@@ -88,7 +80,9 @@ on cases and invariants. Regenerate the lists first with the scripts in `tools/c
 - **Build notes:** debugfs (v1.43 to v1.47.4) copies the journal UUID with the wrong stride (`debugfs/do_journal.c:355-357`), so it
   cannot write the journal-v3 UUID form (JOURNAL-027); the orphan-file clamp is 8 blocks, not 8 MiB (unparenthesised macros).
   The CRYPT-002 break needs the patched debugfs of `tests/f_bad_encryption/mkimage.sh`. EXTENTS-030 is refused from v4.8: read it
-  with an older kernel. JOURNAL-024/026 may need `open -w -f` for journal_dev images.
+  with an older kernel. JOURNAL-024/026 may need `open -w -f` for journal_dev images. Blocks above the host page size (8 KiB to 64 KiB on a 4 KiB page
+  host) mount from linux v6.19 with CONFIG_TRANSPARENT_HUGEPAGE, never with encrypt; older kernels need a 64 KiB page host
+  (EXT4-R-101).
 - **Writer recipes** (`writer-recipes.jsonl`): operations (resize, convert, defragment, undo, populate) whose resulting forms are
   cases.
 
