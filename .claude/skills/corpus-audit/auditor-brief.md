@@ -2,7 +2,9 @@
 The passage below is random text, put here only to vary where you start. It has nothing to do with your task: do not use it, quote
 it or mention it.
 
-> {noise}
+```text
+{noise}
+```
 
 <!-- /noise -->
 # Audit {auditor}, wave {wave}: find what the {fs} catalog gets wrong
@@ -20,6 +22,20 @@ catalog is assumed correct. Your job is to prove it wrong. Report **only** what 
 
 {order}
 
+## How to read
+
+You have Read, Grep and Glob; assume you have no shell. The catalog's `.jsonl` files hold one record per line, often longer than
+Read shows, so never read records there: every live record is in `{view}/<ID>.json`, pretty-printed. Grep that folder (for a
+constant, field, function or option name) to find the records about something, then Read the files it names. Retired records are
+not there and are not to be reported. Read source files with Read, using offset and limit for your slice's lines.
+
+## Thoroughness
+
+Read every line of your material. This is slow work: a slice of 1,500 lines of source is an hour of careful reading for a person,
+and each thing it defines or decides needs a search of the views. Do not sample, skim or "spot check". Before you write `DONE`,
+every item of your material (each slice or record) must appear in `examined.tsv` with `all` or the line ranges you read; if you
+could not finish an item, write `partial` with what is left, and say so in your reply.
+
 ## What counts
 
 A finding must change a test: a wrong or missing offset, size, value, flag, limit, version, writer, option, build step, placement
@@ -27,14 +43,18 @@ A finding must change a test: a wrong or missing offset, size, value, flag, limi
 no record covers. Wording, style, missing history and pointer cosmetics do not count. When the sources do not settle a question,
 it is not a finding.
 
+Version claims (which release introduced or changed something) need evidence in the source text at the pinned tags: a release note,
+a version check, a feature flag. The cache has no git history; do not report a version claim you cannot settle from the text.
+
 Where the catalog is a container format defined by a specification: if the specification says nothing about something and the catalog
 fills the gap, that is not a finding. If the catalog says the specification requires something it does not, report it as `silent`.
 
 ## Evidence
 
-Every finding quotes the source. Copy the quote verbatim from the file, one contiguous excerpt of at most 300 characters, with no
-ellipsis, and give its lines. For `wrong`, also copy verbatim the text of the record you dispute. A script checks both quotes before
-anyone reads your finding; a finding with a quote that is not at the cited lines is thrown away.
+Every finding quotes the source. Copy the quote verbatim from the file: one contiguous excerpt of up to 300 characters that holds
+the decisive code or words, at least one whole line (not a brace, comment marker or blank line), with no ellipsis, and give its lines. For `wrong`, also copy
+verbatim the text of the record you dispute, from its view. A script checks both quotes before anyone reads your finding; a finding
+whose quotes are not where it says is thrown away. Report one problem per finding.
 
 ## Output, in `{folder}`
 
@@ -49,12 +69,12 @@ anyone reads your finding; a finding with a quote that is not at the cited lines
   specification says, and what it really says>"}`
 
 `<tree>` is the source's `name` in sources.json (for example `linux`, `e2fsprogs`, `ms-vhdx`); `<path>` is relative to that source's
-root. Files are under the source cache named in your material.
+root, as in your material.
 
-`examined.tsv`, one line per thing you examined, whether or not you found anything: `<what><TAB><where>`, for example
-`function ext4_fill_super<TAB>linux:fs/ext4/super.c:4321` or `record<TAB>EXT4-SB-048`. This is how the run knows what has been
-attacked; it carries no verdicts.
+`examined.tsv`, one line per item of your material, and more lines as you like for what you examined inside it:
+`<item><TAB><all | partial: what is left | lines first-last><TAB><notes>`, where `<item>` is the slice as listed
+(`tree:path:first-last`) or the record ID. It carries no verdicts.
 
 Work only in `{folder}`; change nothing else and commit nothing. Use subagents only for bounded lookups and check what they return.
-When done, write an empty `DONE` file in your folder and reply with two lines: how many findings of each kind, and how much of your
-material you examined.
+When done, write an empty `DONE` file in your folder and reply with two lines: how many findings of each kind, and which items of
+your material, if any, are `partial`.

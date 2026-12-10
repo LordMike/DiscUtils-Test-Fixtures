@@ -14,24 +14,30 @@ and checks each finding by script, before any judge sees it:
   - `record` exists in the catalog (required for `wrong`), and `catalog_says` occurs in that record (whitespace and case ignored);
   - `source` (`tree:path:line` or `tree:path:first-last`) names a file of a source in sources.json, and `quote` occurs in those lines,
     three lines of slack either side (whitespace ignored; no ellipsis).
+  - the quote has at least 8 characters and a word of three letters or more (a brace or comment marker matches anywhere), and the record is not retired.
 A finding that fails is dropped with its reason. The rest are grouped: `wrong` and `silent` by record and top-level field, `missing` by
-source file and 60-line window. Writes checked.jsonl (every finding with id, status, reason, group), groups.jsonl (one line per group
-with its findings) and judge/batch-<j>.jsonl (groups in batches of --batch for the judges).
+source file and cited first line. Writes checked.jsonl (every finding with id, status, reason, group), groups.jsonl (one line per
+group with its findings), judge/batch-<j>.jsonl (balanced batches of at most --batch groups) and judge/second-batch.jsonl (10% of
+the groups, at least 5, drawn from the wave's seed, for the blind second judge, who writes judge/second-verdicts.jsonl). Each
+auditor's examined.tsv is compared with its material: an item not marked `all` is reported and goes back into the slice pool.
 
 Stats mode adds the judges' answers, judge/verdicts-<j>.jsonl (`{"group", "verdict": "confirmed"|"rejected"|"spec-silent",
 "severity": "major"|"minor"|null, "why", "evidence"}`), and prints the wave's numbers: findings raw, dropped by check, groups,
-confirmed (major, minor), rejected, spec-silent; confirmed per auditor kind and per lens; and, over twin pairs, the confirmed groups
-each twin found and both found, with the Chapman estimate of confirmed problems in those slices that neither found. Appends the
+confirmed (major, minor), rejected, spec-silent; confirmed per auditor kind, lens, noise mode and error type; material examined in
+full per auditor; the second judge's agreement; and, over twin pairs, the confirmed groups each twin found and both found, with the
+Chapman estimate of confirmed problems in those slices that neither found. Appends the
 line to .corpus-work/<fs>/audit/waves.tsv. Exit 1 while a group has no verdict.
 """
 import argparse
 import json
 import os
+import random
 import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+MIN_QUOTE = 8  # a short code line is real evidence (`if (!journal)`); a brace or comment marker is not
 SRC = re.compile(r"^([^:]+):(.+?):(\d+)(?:-(\d+))?$")
 KEYS = {"wrong": ("record", "field", "catalog_says", "source", "quote", "problem", "test_impact"),
         "missing": ("source", "quote", "problem", "test_impact"),
@@ -99,6 +105,8 @@ def check(a):
             rec = f.get("record")
             if not reason and rec and rec not in records:
                 reason = f"no record {rec}"
+            if not reason and rec and records[rec].get("status") == "retired":
+                reason = "record retired"
             if not reason and kind == "wrong" and norm(f["catalog_says"]) not in norm(json.dumps(records[rec], ensure_ascii=False)):
                 reason = "catalog_says not in record"
             if not reason:
@@ -118,13 +126,15 @@ def check(a):
                         q = norm(f["quote"])
                         if "..." in q or "…" in q or not q or q not in window:
                             reason = "quote not at the cited lines"
+                        elif len(q) < MIN_QUOTE or not re.search(r"[a-z_][a-z0-9_]{2,}", q):
+                            reason = f"quote too short or without a word (under {MIN_QUOTE} characters)"
                         f["_file"], f["_line"] = f"{m.group(1)}:{m.group(2)}", s
             if reason:
                 f["status"], f["reason"] = "dropped", reason
             else:
                 f["status"] = "kept"
-                if kind == "missing":
-                    f["group"] = f"missing|{f['_file']}|{f['_line'] // 60}"
+                if kind == "missing":  # the same cited line; judges mark other duplicates
+                    f["group"] = f"missing|{f['_file']}|{f['_line']}"
                 else:
                     field = re.split(r"[.\[]", str(f.get("field") or "-"))[0]
                     f["group"] = f"{kind}|{rec}|{field}"
@@ -142,16 +152,55 @@ def check(a):
     jd.mkdir(exist_ok=True)
     for old in jd.glob("batch-*.jsonl"):
         old.unlink()
-    for j in range(0, len(glines), a.batch):
-        (jd / f"batch-{j // a.batch + 1}.jsonl").write_text(
-            "".join(json.dumps(g, ensure_ascii=False) + "\n" for g in glines[j:j + a.batch]), encoding="utf-8")
+    nb = max(1, -(-len(glines) // a.batch))  # batches of at most --batch groups, balanced
+    for j in range(nb):
+        part = glines[j::nb]
+        if part:
+            (jd / f"batch-{j + 1}.jsonl").write_text("".join(json.dumps(g, ensure_ascii=False) + "\n" for g in part),
+                                                    encoding="utf-8")
+    # coverage: every item of an auditor's material must be in its examined.tsv as `all`
+    counts_path = wave_dir.parent / "slices.tsv"
+    counts = {}
+    if counts_path.exists():
+        for ln in counts_path.read_text(encoding="utf-8").splitlines()[1:]:
+            k, c = ln.rsplit("\t", 1)
+            counts[k] = int(c)
+    short = []
+    for au in manifest["auditors"]:
+        items = au.get("slices") or au.get("records") or []
+        ex = {}
+        p = wave_dir / au["auditor"] / "examined.tsv"
+        if p.exists():
+            for ln in p.read_text(encoding="utf-8").splitlines():
+                parts = ln.split("\t")
+                if len(parts) >= 2:
+                    ex[parts[0].strip().strip("`")] = parts[1].strip().lower()
+        done = [i for i in items if ex.get(i, "").startswith("all")]
+        first = "covered" not in au  # return items to the pool once, however often the check runs
+        au["covered"] = f"{len(done)}/{len(items)}"
+        if len(done) < len(items):
+            short.append(f"{au['auditor']} {len(done)}/{len(items)}")
+            for i in items:  # an item not examined in full goes back to the pool
+                if first and i in counts and i not in done:
+                    counts[i] = max(0, counts[i] - 1)
+    if counts_path.exists():
+        counts_path.write_text("slice\tattacked\n" + "".join(f"{k}\t{v}\n" for k, v in sorted(counts.items())), encoding="utf-8")
+    (wave_dir / "wave.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     reasons = Counter(f["reason"] for f in checked if f["status"] == "dropped")
     print(f"wave {a.wave}: {len(checked)} findings from {len(manifest['auditors']) - len(not_done)} auditors; "
-          f"{sum(reasons.values())} dropped by check; {len(glines)} groups in {(len(glines) + a.batch - 1) // a.batch} judge batches")
+          f"{sum(reasons.values())} dropped by check; {len(glines)} groups in {nb if glines else 0} judge batches")
     for r, c in reasons.most_common():
         print(f"  dropped {c}: {r}")
     if not_done:
         print("not done (skipped): " + " ".join(not_done))
+    if short:
+        print("material not examined in full (items back in the pool): " + ", ".join(short))
+    # the blind second judge's sample: 10% of the groups, at least 5, drawn from the wave's seed
+    rng = random.Random(manifest["seed"])
+    k = min(len(glines), max(5, -(-len(glines) // 10)))
+    second = rng.sample(glines, k) if glines else []
+    (jd / "second-batch.jsonl").write_text("".join(json.dumps(g, ensure_ascii=False) + "\n" for g in second), encoding="utf-8")
+    print(f"second judge: {k} groups in judge/second-batch.jsonl; its answers go to judge/second-verdicts.jsonl")
 
 
 def chapman(n1, n2, m):
@@ -169,6 +218,7 @@ def stats(a):
     for p in sorted((wave_dir / "judge").glob("verdicts-*.jsonl")):
         for v in load_jsonl(p):
             verdicts[v["group"]] = v
+    verdicts = {g: v for g, v in verdicts.items() if g in groups}  # rulings on groups a later check no longer has are ignored
     missing = [g for g in groups if g not in verdicts]
     conf = {g for g, v in verdicts.items() if v.get("verdict") == "confirmed"}
     sev = Counter(verdicts[g].get("severity") for g in conf)
@@ -198,16 +248,34 @@ def stats(a):
     # per noise mode: findings written, dropped by check, confirmed groups found (major), per auditor
     mode_of = {au["auditor"]: au.get("noise_mode", manifest.get("noise")) for au in manifest["auditors"]}
     per = defaultdict(lambda: [0, 0, 0, 0, 0])  # auditors, findings, dropped, confirmed, major
-    for au, m in mode_of.items():
-        per[m][0] += 1
-        per[m][3] += len(found_by[au])
-        per[m][4] += sum(1 for g in found_by[au] if verdicts[g].get("severity") == "major")
+    for au, mode in mode_of.items():
+        per[mode][0] += 1
+        per[mode][3] += len(found_by[au])
+        per[mode][4] += sum(1 for g in found_by[au] if verdicts[g].get("severity") == "major")
     for f in checked:
         per[mode_of[f["auditor"]]][1] += 1
         per[mode_of[f["auditor"]]][2] += f["status"] == "dropped"
-    for m, (n, fi, dr, co, ma) in sorted(per.items()):
-        print(f"noise {m}: {n} auditors, {fi} findings ({dr} dropped by check), {co} confirmed ({ma} major), "
+    for mode, (n, fi, dr, co, ma) in sorted(per.items()):
+        print(f"noise {mode}: {n} auditors, {fi} findings ({dr} dropped by check), {co} confirmed ({ma} major), "
               f"{co / n:.1f} confirmed per auditor")
+    cov = [au.get("covered") for au in manifest["auditors"] if au.get("covered")]
+    if cov:
+        print("material examined in full: " + ", ".join(f"{au['auditor']} {au['covered']}" for au in manifest["auditors"]
+                                                         if au.get("covered")))
+    # what kind of error, among confirmed groups; the skill maps each to the Phase 1 step that should have caught it
+    et = Counter((verdicts[g].get("error_type") or "?", verdicts[g].get("severity")) for g in conf)
+    if et:
+        print("confirmed by error type: " + ", ".join(f"{t} {s} {c}" for (t, s), c in sorted(et.items())))
+    # the blind second judge
+    sv = {v["group"]: v for v in load_jsonl(wave_dir / "judge" / "second-verdicts.jsonl")}
+    if sv:
+        agree = sum(1 for g, v in sv.items() if g in verdicts and
+                    (v.get("verdict"), v.get("severity")) == (verdicts[g].get("verdict"), verdicts[g].get("severity")))
+        same_verdict = sum(1 for g, v in sv.items() if g in verdicts and v.get("verdict") == verdicts[g].get("verdict"))
+        print(f"second judge: same verdict {same_verdict}/{len(sv)}, same verdict and severity {agree}/{len(sv)}"
+              + ("; more than one in five differ in verdict: a third judge rules on those batches"
+                 if (len(sv) - same_verdict) * 5 > len(sv) else ""))
+        line += f"\tsecond {same_verdict}/{len(sv)}"
     if n1 or n2:
         est = chapman(n1, n2, m)
         union = n1 + n2 - m
