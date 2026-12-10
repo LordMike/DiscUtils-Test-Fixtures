@@ -307,6 +307,7 @@ def main():
         auditors.append({"kind": "source", "slices": got})
     for i in range(min(n_twin, len(auditors))):
         auditors.append({"kind": "source", "slices": auditors[i]["slices"], "twin_of": i})
+    n_rec += a.auditors - n_rec - len(auditors)  # slices ran out (a targeted wave): the rest attack records
     for i in range(n_rec):
         got = records[ri:ri + a.records_per_auditor]
         ri += a.records_per_auditor

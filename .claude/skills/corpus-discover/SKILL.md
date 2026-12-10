@@ -28,7 +28,7 @@ You do not read the source yourself, and you make no rulings: a question the rul
 | 3. Enumerate | two produce units per area, sliced differently | `enumerate-<pass>/<area>/out.jsonl` (stubs, provisional keys) | Sonnet |
 | 3. Union | script unit: `union.py`, then `find-dups.py --decisions`; one produce unit per area decides the pairs | IDs, `catalog/<fs>/dups-decided.tsv` | Haiku / Sonnet |
 | 4. Elaborate | one produce unit per 10-15 stubs | `elaborate/<unit>/out.jsonl` | Sonnet |
-| 4b. Trace builds | one trace unit per tool area; one check unit per 10-15 cases | `catalog/<fs>/traces/<tool>.md`; `trace-check/<unit>/out.jsonl` | Sonnet |
+| 4b. Trace builds | one trace unit per tool area and per reader area; one check unit per 10-15 records | `catalog/<fs>/traces/<tool>.md`; `trace-check/<unit>/out.jsonl` | Sonnet |
 | 5. Variation | one produce unit per object; script unit `variation.py` | `variation/<object>/rows.tsv`, then `catalog/<fs>/variation.tsv` | Sonnet / Haiku |
 | 6. Interactions | one produce unit per shared resource | `interactions/<resource>/out.jsonl` | Sonnet |
 | 7. Map | script unit `unmapped-anchors.py`; one produce unit per list with unmapped keys | `map/<list>/out.tsv` | Haiku |
@@ -164,7 +164,8 @@ build left out, a parameter not allowed in that mode, a base image whose size or
 edit that breaks a second rule. Elaboration writes builds from what an option is for; this step reads what the tool's code does.
 
 **Trace units** (Sonnet, one per tool area: a tool and the options the area's builds use). For each option or operation, read its
-code from the entry point to the write and record in `catalog/<fs>/traces/<tool>.md`, with a pointer for every claim:
+code from the entry point to the write and record in `<unit>/trace.md` (the orchestrator copies it to
+`catalog/<fs>/traces/<tool>.md`), with a pointer for every claim:
 - the path from the option to the write: the functions on the way;
 - every **guard** on that path (a refusal, an early return, a silent skip, a fallback, a clamp) and the condition that triggers it;
 - every **default** it takes from elsewhere (a configuration profile, another option, the image size, the block size);
@@ -176,16 +177,33 @@ behaviour nothing states is marked `unobserved` for Phase 2.
 
 **Base layouts.** For every base a field edit starts from (a case ID or a fresh image with named options), the trace of its writer
 gives the layout: each structure with offset, size and checksum, and the file length. Record it in the tool's trace under the base.
+"A fresh image" without a named writer and options is not a base: name them. When the only writer of a base is closed and its layout
+is `unobserved`, rebase the edit on an open writer's traced base where the form allows it; otherwise state each offset as an
+expression of named fields of the base (rules section 4), never as a literal.
 
-**Check units** (Sonnet, 10-15 cases of one area, after the traces of their tools). For each `build` entry of each case:
-- **writer route:** every guard and parameter rule on the route holds for this case's options, `requires`, `variants` and the
-  defaults they pull in; the result is the form the case names, not a neighbour (one extent where the case wants an empty root);
+**Reader traces** (Sonnet, one per reader area: the reader code the area's `expected` results and invariant checks rely on). Audits
+found that after the builds, the largest class of error is what the reader does. For an open reader (the reference reader, or an
+open common reader where the reference is closed), trace branch by branch every check, refusal, repair and choice the area's records
+state an outcome for, into `traces/<reader>.md` like a writer trace. For a closed reference reader, the trace is the specification's
+reader rules (what a reader MUST, SHOULD or MAY do, and its footnotes); what neither states is `unobserved`.
+
+**Check units** (`fix` units, Sonnet, 10-15 records of one area, after the traces they need). The set is the area's live cases and
+invariants (an invariant's break is a build) plus every base they start from, whatever its area. Order the units so a base is checked
+before the records built on it, or give each unit the bases finished units changed. For each record:
+- **every step of every route**, the parent and base creation steps included and prose steps too: each guard, default and
+  parameter rule holds for this record's options, `requires`, `variants` and the defaults they pull in; the result is the form the
+  record names, not a neighbour (one extent where the case wants an empty root);
 - **field edit:** work out the layout after the edits, starting from the base layout, and check it against every layout rule of the
-  format (no overlap, alignment, bounds, file length, checksums to recompute), not only the rule the case is about;
-- the `expected` result follows from the exact branch the built image takes through the reader and checker.
-A build that fails is fixed in the unit's `out.jsonl` (changed or replaced route, added `requires`, moved edit) with the trace
-pointer, or, if no tool can make the form, turned into a field-edit build. The unit's summary lists, per case, `ok`, `fixed` or
-`unbuildable: <why>`. The review asks the same questions of the same traces.
+  format (no overlap, alignment, bounds, file length, checksums to recompute), not only the rule the record is about;
+- **every number** the record states (in `how`, `notes`, `also_breaks` too) against the base layout and the defaults, and every value
+  it leaves open ("any multiple of 1 MB", "below L") against the layout rules' bounds;
+- **`expected`** follows, branch by branch, from the reader traces for the image this build makes; a claim the traces cannot settle
+  is `unobserved`, not guessed.
+A record that fails is fixed in the unit's `out.jsonl` (changed or replaced route, added `requires`, moved edit, corrected
+`expected`) with the trace pointer, or, if no tool can make the form, turned into a field-edit build. A form the reader trace shows
+and no record covers goes in the summary as a lead (step 4). The unit's summary lists, per record, `ok`, `fixed` or
+`unbuildable: <why>`. The review asks the same questions of the same traces, on Sonnet, with each record's before and after side by
+side; a re-review's correction is applied as unfinished work of the same unit, not opened as a dispute.
 
 ## 5. Partition each object's variation (one unit per object)
 
