@@ -494,3 +494,298 @@ The region is adjacent: BAT end 3145728 == metadata start 3145728 (BAT Length 1 
 Options and operations traced: 6 creation options/aspects (size, block_size, log_size, subformat, block_state_zero, differencing) + 4 writer structure groups (file id, headers, region tables, metadata, BAT) + open + log replay + data write = 13 sections.
 Bases laid out: 6 full (1G default, log_size=2M, fixed, block_size=1M, 4M, REGION-009/META-007/META-008) + 3 short.
 Claims marked `unobserved`: QEMU_VERSION, front-end option parsing and `-b`, protocol `has_zero_init`, `MiB` constant width, random values/checksums, big-endian creator string, size 0 behaviour, error texts.
+
+# Round 2 additions (appended; sections above are unchanged)
+
+Sources added this round: qemu@v11.1.4 `block/vhdx.c`, `block/vhdx.h`, `block/vhdx-log.c`, `qapi/block-core.json`, `docs/tools/qemu-img.rst`,
+`docs/system/qemu-block-drivers.rst.inc`. `qemu-img.c`, `qemu-io-cmds.c`, `block.c`, `block/io.c` and `block/file-posix.c` are still not in the
+sources: every front-end claim below (what `convert`, `resize`, `-b`, `qemu-io write -z`, `discard` do before the driver is called) is `unobserved`
+and the driver-side claim is what is given. Records matched: the 15 records of `builds-nonpilot.jsonl` that name qemu-img (VHDX-BAT-033, BAT-035,
+BAT-042, BAT-043, BAT-070, BLOCK-010, BLOCK-020, HEADER-017, LAYOUT-008, PARAM-020, PARAM-026, PARAM-027, SIZE-005, SIZE-008, USERMETA-006) plus the
+non-pilot records whose base is a qemu-built case (VHDX-HEADER-010 on LOG-001; INV-LAYOUT-013, 014, 015, 016, 018, 019, 020, 023, 024, 100, 101,
+102, 103 on REGION-001, REGION-003, REGION-004). No non-pilot build uses qemu-io, `convert`, `resize`, `discard` or `write -z`; the data-write and
+other-operation sections below serve the pilot record VHDX-LOG-002 (whose build is `qemu-img create` + `qemu-io write`, in `w1-cases-4.jsonl`) and
+say what the driver can and cannot do, so Phase 2 does not plan a build qemu cannot produce.
+
+## BAT entry layout as qemu computes it (every create section)
+
+- Path: `vhdx_create_new_region_table` fills a scratch `BDRVVHDXState` (`chunk_ratio`, `sectors_per_block`, `virtual_disk_size`, `block_size`,
+  shift bits) [qemu:block/vhdx.c:1831-1841 vhdx_create_new_region_table] -> `vhdx_calc_bat_entries` [vhdx.c:890-904] -> BAT region Length
+  [vhdx.c:1860] -> `vhdx_create_bat` fills payload entries only through `vhdx_block_translate` [vhdx.c:1779-1788; 1142-1183 vhdx_block_translate].
+- Defaults / formulas (non-differencing; `s->parent_entries` is 0 so the second branch of [vhdx.c:897-902] is never taken by qemu-img):
+  - `chunk_ratio = 2^23 * 512 / block_size` (logical sector 512 always) [vhdx.c:1833-1834]; `chunk_ratio_bits = log2(chunk_ratio)`
+    [vhdx.c:277 vhdx_set_shift_bits; body `unobserved` here, power of two by construction].
+  - `blocks = DIV_ROUND_UP(size, block_size)` (a partial last block counts) [vhdx.c:894]; `bat_entries = blocks + ((blocks-1) >> chunk_ratio_bits)`
+    [vhdx.c:900-901]. There is NO trailing sector bitmap entry after the last payload block, and none when `blocks <= chunk_ratio`.
+  - Index of payload block n: `n + (n >> chunk_ratio_bits)` [vhdx.c:1147, 1154]; file offset of its entry: `BATOffset + 8 * index`.
+  - Index of sector bitmap entry of chunk c: `(c+1) * chunk_ratio + c` (the only indices not produced by the payload formula) [derived from vhdx.c:1154];
+    there are `(blocks-1) >> chunk_ratio_bits` of them. Entry 0 is always payload block 0; first bitmap entry is at index `chunk_ratio`.
+  - BAT region Length = `ROUND_UP(bat_entries * 8, 1 MiB)` [vhdx.c:1860], stored in a `uint32_t` field; offset `ROUND_UP(1 MiB + log_size, 1 MiB)`
+    [vhdx.c:1861]; the whole Length is written (not just the used bytes) when the BAT is written [vhdx.c:1789].
+  - Entry value for a payload block, written at create: `((file_offset) | state)` as one little-endian u64, `file_offset` forced to 0 for states
+    ZERO, UNDEFINED, NOT_PRESENT, UNMAPPED [vhdx.c:1319-1332]; the FileOffsetMB field is bits 20..63 (mask `0xFFFFFFFFFFF00000`), the state bits 0..2
+    (mask 0x07) [vhdx.h:240-241]. So the u64 of a FULLY_PRESENT block at byte offset X (a multiple of 1 MiB) is `X | 6`.
+- Guards: `assert(sinfo->bat_idx < s->bat_entries)` in the translate [vhdx.c:1167] (holds by construction). `s->bat = g_try_malloc0(length)` fails ->
+  "Failed to allocate memory for the BAT", -ENOMEM [vhdx.c:1769-1774]: relevant for the 513 MiB BAT of a 64 TiB / 1 MiB-block image. A BAT write
+  failure -> "Failed to write the BAT" [vhdx.c:1789-1793].
+- Writes: see the per-base table "BAT layout by base" below. Sector bitmap entries, and every payload entry beyond the last block, stay 0.
+- Unobserved: whether `blk_co_pwrite` accepts one request of the BAT Length (537,919,488 bytes for 64 TiB / 1 MiB blocks; below INT_MAX, derived).
+
+### BAT layout by base (qemu computes; all "chunk ratio" values from the formula above)
+
+| base (qemu-img options, size) | block | blocks | ratio | bat_entries | BAT used bytes | BAT Length | bitmap entry indices | block n entry index | cited by |
+|---|---|---|---|---|---|---|---|---|---|
+| default, 1G | 8 MiB | 128 | 512 | 128 | 1024 | 1048576 | none | n | BLOCK-010, LAYOUT-008, LOG-001 |
+| default, 10G | 16 MiB | 640 | 256 | 642 | 5136 | 1048576 | 256, 513 | n (n<256), n+1 (256..511), n+2 (512..639) | REGION-009 |
+| `block_size=1M`, 1G | 1 MiB | 1024 | 4096 | 1024 | 8192 | 1048576 | none | n | PARAM-026 |
+| `block_size=1M`, 3M | 1 MiB | 3 | 4096 | 3 | 24 | 1048576 | none | n | BAT-033 |
+| `block_size=32M`, 100M | 32 MiB | 4 (last 4 MiB) | 128 | 4 | 32 | 1048576 | none | n | BAT-035, BAT-070 |
+| `block_size=256M`, 1G | 256 MiB | 4 | 16 | 4 | 32 | 1048576 | none | n | PARAM-027 |
+| `block_size=1M`, 131041M | 1 MiB | 131041 | 4096 | 131072 | 1048576 | 1048576 | 4096, 8193, ..., 127006 (31 entries: `(c+1)*4096+c`, c=0..30) | n + (n>>12) | BAT-043 |
+| `block_size=1M`, 64T | 1 MiB | 67108864 | 4096 | 67125247 | 537001976 | 537919488 (513 MiB) | 4096, 8193, 12290, ... (16383 entries) | n + (n>>12) | BAT-042 |
+| `subformat=fixed,block_state_zero=off,block_size=32M`, 100M | 32 MiB | 4 | 128 | 4 | 32 | 1048576 | none | n | BAT-035 first build |
+
+  Notes: BAT-043: 131041 blocks give `(131040 >> 12) = 31` bitmap entries and exactly 131072 entries = 1048576 bytes: qemu's region Length is exactly 1 MiB with
+  no spare entry (the entry count is a multiple of 8 bytes * 131072 = 1 MiB, `ROUND_UP` does nothing) [vhdx.c:1860]; the last payload block 131040 sits at
+  index 131071, the last entry of the region. BAT-042: 67,108,864 payload entries all written (state 2, default `block_state_zero`) means 513 MiB of
+  non-zero BAT bytes are physically written at create (the zero BAT shortcut applies only to dynamic + `block_state_zero=off`) [vhdx.c:1765-1789];
+  the file is 545259520 bytes (520 MiB) long. Phase 2 needs about 513 MiB of RAM and disk for this one build.
+- Pointer: qemu:block/vhdx.c:890-904 vhdx_calc_bat_entries; qemu:block/vhdx.c:1860-1861.
+
+## Size not a multiple of the block size, with `subformat=fixed,block_state_zero=off` (VHDX-BAT-035 first build)
+
+- Path: `vhdx_create_bat` fixed branch: `blk_co_truncate(data_file_offset + image_size)` [vhdx.c:1750-1751], then the entry loop `while (sector_num < total_sectors)`
+  with `sector_num += sectors_per_block` [vhdx.c:1779-1788].
+- Guards: none refuse a partial last block. The last block gets an entry although only `size - (blocks-1)*block_size` bytes of it exist in the file.
+- Defaults: `use_zero_blocks` false only when `block_state_zero=off` is given [vhdx.c:1970-1974]; without it (default on) the entries are ZERO and
+  the form (FULLY_PRESENT entry whose block ends past the file) does NOT arise (see `block_state_zero` above).
+- Writes: entry k = `(data_file_offset + k * block_size) | 6` [vhdx.c:1781-1785] with `data_file_offset = 8388608` for log 1 MiB; for 100M/32M:
+  0x800006, 0x2800006, 0x4800006, 0x6800006; file length 8 MiB + 100 MiB = 113246208, block 3 = bytes 109051904..142606335 with only 109051904..113246207
+  (4 MiB) in the file.
+- Parameter rules: `subformat=fixed` + `block_state_zero=off` + `block_size=32M` all legal together (32 MiB is a power of two multiple of 1 MiB) [vhdx.c:2007-2019].
+- Reader side: qemu accepts it: `block_length = MIN(32 MiB, 100 MiB - 3*32 MiB) = 4 MiB` for entry index 3, `offset + 4 MiB = file length` so the end test passes
+  [vhdx.c:929-931, 956-966]; the region test uses the full `block_size` against registered regions (log, BAT, metadata: all end below 5 MiB) and passes [vhdx.c:975].
+  The tolerance holds only while the entry INDEX i satisfies `i * block_size <= size` (see Corrections: it is computed from the entry index, not the payload index).
+- Unobserved: Windows' reaction to a block extending past the end of file.
+
+## Allocating a block in a dynamic image by hand (VHDX-BAT-033, BAT-035 second build, BAT-070): what qemu will say about the result
+
+These builds start from a qemu dynamic image and field-edit one BAT entry to FULLY_PRESENT. The form qemu itself would write is the same, so the edit has to
+match what `vhdx_allocate_block` + `vhdx_update_bat_table_entry` produce (below) to be a form qemu could have made. Checked against the open path:
+
+- Base for BAT-035 (second build) and BAT-070: `-o block_size=32M x.vhdx 100M` dynamic, file length L = 8388608 (8 MiB) [BAT layout by base; vhdx.c:1738, 1744].
+  Entry 3 is at BAT FileOffset + 24 = 2097176 [vhdx.c:1335 `s->bat_offset + idx*8`]. `N = L/1 MiB = 8`, so the entry is `(8 << 20) | 6` = 0x800006 = 8388614.
+  - BAT-035 (second build): append 4 MiB -> file length 12582912 (12 MiB); block 3 = 8388608.. +32 MiB, 4 MiB in the file. Passes `vhdx_check_bat_entries`
+    (`block_length` 4 MiB, `offset + 4 MiB == file length`) [vhdx.c:956].
+  - BAT-070: append 32 MiB -> file length 41943040 (40 MiB); block 3 ends at 40 MiB, 28 MiB past the virtual disk's end, which is allowed
+    (`block_length` is 4 MiB, the block is wholly in the file) [vhdx.c:929-931]. qemu never writes a block of this size for entry 3: its own allocation of block 3 extends
+    the file by `block_size` (32 MiB) as well [vhdx.c:1305-1306], so the form is the one qemu's allocator leaves (file ends at `offset + block_size`).
+- BAT-033: base `-o block_size=1M x.vhdx 3M` dynamic; 3 blocks, entries 0..2; file length 8388608. Entry 0 = 0x100006 = 1048582 (offset 1 MiB, State 6) with the log moved
+  to a 1 MiB-aligned offset (a choice: 8388608 gives a 9 MiB file). qemu checks: LogOffset multiple of 1 MiB and >= 1 MiB [vhdx-log.c:777-781]; the header-section is NOT a registered
+  region, so a payload block at 1 MiB passes the region check as long as the (moved) log, BAT and metadata regions do not overlap it: block [1 MiB, 2 MiB) against BAT [2 MiB, 3 MiB)
+  (`end <= start`: no overlap) [vhdx.c:239; 975]. qemu would never place a payload block at 1 MiB itself (allocation starts at `ROUND_UP(file length, 1 MiB)` >= 8 MiB) [vhdx.c:1286-1289].
+- Pointer: qemu:block/vhdx.c:1286-1307 vhdx_allocate_block; 1312-1337 vhdx_update_bat_table_entry.
+
+## Sector bitmap blocks and bitmap BAT entries: qemu never writes them
+
+- Path: none. `vhdx_update_bat_table_entry` is called only with `sinfo->bat_idx` from `vhdx_block_translate` (a payload index) at create [vhdx.c:1784] and in `vhdx_co_writev`
+  [vhdx.c:1414, 1513]; no function allocates a sector bitmap block or writes an entry at a bitmap index. The reader loop leaves a comment "Once differencing files are supported, verify
+  sector bitmap blocks here" [vhdx.c:983-988].
+- Writes: every bitmap entry is 0 (SB_BLOCK_NOT_PRESENT) in every qemu image; the states qemu ever writes to a BAT are 0 (NOT_PRESENT), 2 (ZERO) and 6 (FULLY_PRESENT) only
+  [vhdx.c:1775-1777, 1416; vhdx.h:224-230]. States 1, 3, 5 (defined, read as zero) and 7 (PARTIALLY_PRESENT) cannot come from qemu-img; neither can a non-zero FileOffsetMB with state 0/1/2/3.
+- Guards (reader): a state-6 entry at a bitmap index is not recognised as a bitmap entry. The check loop counts state-6 entries only: `payblocks` starts at `chunk_ratio` and decrements per FULLY_PRESENT entry
+  examined, not per index [vhdx.c:911, 972-984]; the (ratio+1)-th state-6 entry is the first one treated as "sector bitmap" and skipped by the region check. So qemu region-checks a
+  state-6 entry at a bitmap index like a payload block (offset, end-of-file and overlap tests apply) unless `chunk_ratio` state-6 entries precede it [derived].
+- Unobserved: what the Windows reader does with sector bitmap state 6 in a non-differencing disk.
+
+## Data writes: block states left by `qemu-io write` / any write through the driver (pilot record VHDX-LOG-002 and the "blocks" forms)
+
+- Path: any write -> `vhdx_co_writev(sector_num, nb_sectors)` [vhdx.c:1352] (the sector-granular callback; front-end conversion `unobserved`) -> `vhdx_user_visible_write` once per open session
+  [1373] -> loop per payload block [1378-1504]: `vhdx_block_translate` [1386] -> switch on state [1392].
+- Guards, per block state [vhdx.c:1392-1486]:
+  - NOT_PRESENT, UNDEFINED, UNMAPPED, UNMAPPED_v095: allocate (new block at the end of the file), data written, BAT entry -> FULLY_PRESENT through the log.
+  - ZERO: the same, plus `use_zero_buffers = true`: the rest of the block must read as zero [1393-1398].
+  - FULLY_PRESENT: no allocation, no BAT change, no log entry: the data is written in place at `BAT offset + block_offset` [1457-1478]. If that address is < 1 MiB -> -EFAULT [1460-1463].
+  - PARTIALLY_PRESENT or any other value -> -EIO [1479-1485]. HasParent -> -ENOTSUP [1381-1384].
+- Defaults / Writes (allocation), `vhdx_allocate_block(need_zero)` [vhdx.c:1275-1307]:
+  - New block offset = `ROUND_UP(current file length, 1 MiB)`; new file length = offset + `block_size`, always (the whole block is reserved, also for the last partial block).
+    With `need_zero` (old state ZERO) the file is truncated with `BDRV_REQ_ZERO_WRITE`; if the protocol returns anything but -ENOTSUP the new space is zero and no padding is written
+    [1294-1302]; if -ENOTSUP, `vhdx_co_writev` writes zero padding itself (front `block_offset` bytes, back `block_size - (bytes_avail + block_offset)` bytes) around the data in one request
+    starting at the block start [1426-1454]. Which of the two paths a given protocol layer takes is `unobserved` (file-posix / file-win32 not in the sources); the resulting file bytes are the same.
+  - For a NOT_PRESENT block (dynamic, `block_state_zero=off`) there is no zero request: the file is extended without the zero flag [1305-1306] and the untouched part of the block is not written
+    (reads zero because the extension is zero; protocol detail `unobserved`).
+  - BAT entry written: `new_offset | 6` (block START, not the byte written) [vhdx.c:1329-1332; the offset is `sinfo.file_offset` before `+= block_offset` at 1427].
+  - Partial write inside a block (e.g. 4 KiB at byte 4096 of block 0): the block is still allocated whole and becomes FULLY_PRESENT; qemu has no PARTIALLY_PRESENT state for non-differencing images; the bytes
+    before and after the written range read zero.
+  - A write spanning two blocks loops: each block is allocated in turn at the then-current end of file (block j+1 directly after block j when both are new), each with its own log entry and flush [1488-1497].
+  - Allocation order = write order: the k-th block ever allocated is at `ROUND_UP(L0 + (k-1) * block_size, 1 MiB)` with L0 the file length before the first one, regardless of its virtual position.
+    On a default 1G dynamic image (L0 = 8 MiB, block 8 MiB) block j allocated first is at 8 MiB; the second at 16 MiB; the entry values are 0x800006, 0x1000006, ... (see "After data writes" below).
+  - On a `subformat=fixed` image with default `block_state_zero` (entries ZERO) the first allocated block goes to the END of the file (`data_file_offset + image_size`, ROUND_UP 1 MiB), not into the reserved area: for 1G,
+    8 MiB + 1 GiB = 1082130432, entry 0x40800006, file length 1090519040 afterwards [derived from vhdx.c:1286-1306]. On a fixed image with `block_state_zero=off` (entries FULLY_PRESENT) the write is in place:
+    no allocation, no BAT entry change, no log entry; only the header update of the first visible write happens.
+- Writes (log, headers): per allocation one 8192-byte log entry, as in the "Writing data through qemu" section above. Details not stated there, from [vhdx-log.c:915-1000]:
+  the BAT entry at index 0 (sector offset 0) takes the TRAILING branch (aligned_length 8, trailing_length 8: sector read from the file, first 8 bytes replaced); an entry at index >= 1 takes the LEADING branch
+  (`sector_offset = 8*idx`, whole sector read, 8 bytes replaced at that offset). Both produce one descriptor and one data sector; the descriptor's `leading_bytes` are bytes 0-7 of the merged 4096-byte BAT sector,
+  `trailing_bytes` its bytes 4092-4095, the data sector bytes 8..4091 [vhdx-log.c:846-852]. For a 1G default image the merged sector therefore starts with the new entry 0 (`06 00 80 00 00 00 00 00`),
+  then 127 bytes-groups `02 00 00 00 00 00 00 00` (entries 1..127 = ZERO), then zeros.
+- Log position over several allocations in ONE session: entry m (m = 1, 2, ...) is at log offset `(m-1) * 8192`, SequenceNumber m, Tail = 0 for the first and `(m-1)*8192` afterwards (`s->log.tail = s->log.write`
+  after each write, and `s->log = logs.log` keeps it) [vhdx-log.c:945-948, 1037-1039, 1082]; a new random LogGuid per entry (the LogGuid is zero again before each write) [vhdx-log.c:899-902]. The ring wraps to 0 after
+  `LogLength / 4096` sectors (128 entries in a 1 MiB log) [vhdx-log.c:99-107, 196]. Each NEW process (each `qemu-io` or `qemu-img` invocation) starts with `s->log` zero (open does not seed it when LogGuid is zero:
+  `vhdx_parse_log` returns at 791-793 after setting only offset and length), so its first entry is again at log offset 0 with SequenceNumber 1 and Tail 0, overwriting the previous process's stale entry.
+- Parameter rules: a read-only open cannot write; opening a dirty-log file read-write replays the log first (see Log section above).
+- Unobserved: front-end (`qemu-io -c 'write -P 0xa5 0 4k'`), whether `file-posix` truncate honours `BDRV_REQ_ZERO_WRITE`, the request-splitting of the block layer for large writes.
+
+## Zero writes, discard, map (qemu-io `write -z`, `discard`, `qemu-img map`, `qemu-img convert` zero detection)
+
+- Path: none in this driver. `bdrv_vhdx` has `bdrv_co_readv`, `bdrv_co_writev`, `bdrv_co_create`, `bdrv_co_create_opts`, `bdrv_co_get_info`, `bdrv_co_check`, `bdrv_has_zero_init` and nothing else
+  [qemu:block/vhdx.c:2264-2282 bdrv_vhdx]: no `bdrv_co_pdiscard`, no `bdrv_co_pwrite_zeroes`, no `bdrv_co_block_status`, no `bdrv_co_truncate`, no `bdrv_co_amend`, no backing-file support.
+- Guards: what the generic layer does for a driver without these callbacks (discard ignored, zero write turned into a data write of zeros, `map` reporting everything as data) is in `block/io.c`, not in the
+  sources: `unobserved`. If the fallback is a data write, `write -z` on a ZERO or NOT_PRESENT block allocates it FULLY_PRESENT with zero contents (the path above); `discard` leaves the BAT untouched.
+- Writes: qemu therefore never produces state UNMAPPED (3), never changes a FULLY_PRESENT block back to ZERO or NOT_PRESENT (the only state restoration is the in-memory error path [vhdx.c:1508-1515]),
+  and never reuses a block. A discarded or zero-written block form (ZERO or UNMAPPED over a previously allocated offset, an offset left behind) cannot be built with qemu-img.
+- `vhdx_has_zero_init`: returns 1 when `bat_entries == 0`, or when entry 0 is not FULLY_PRESENT (dynamic, and fixed with ZERO entries); otherwise the protocol layer's value [vhdx.c:2201-2223].
+  Used by `qemu-img convert` to decide whether it may skip zero source clusters (front end `unobserved`).
+- Unobserved: all front-end behaviour.
+
+## `qemu-img convert` into VHDX, `qemu-img resize`, `qemu-img amend`, `qemu-img check`
+
+- convert: the target is created by the create path above (same options `-o subformat=... block_size=...` apply; the size is the source's virtual size, ROUNDed up to 512 [vhdx.c:2150-2151]), then the data is
+  written through `vhdx_co_writev`. Result = a create section's base + the allocation rule above (one FULLY_PRESENT block per written block, in write order; zero blocks skipped only if the front end skips them).
+  The option help says "Do not set to 'off' when using 'qemu-img convert' with subformat=dynamic" [vhdx.c:2256-2258; docs/system/qemu-block-drivers.rst.inc:356-362]; the reason is not stated in the sources: `unobserved`.
+  The code has no refusal for it (NOT_PRESENT blocks take the normal allocation path [vhdx.c:1399-1405]).
+- resize: no `bdrv_co_truncate` in the driver table [vhdx.c:2264-2282]; no function rewrites the VirtualDiskSize item, the BAT Length or the region table after create. The front-end message is `unobserved`
+  (`block/io.c`); a resize form (VirtualDiskSize changed, BAT region extended) cannot be built with qemu-img.
+- amend: no `bdrv_co_amend` -> not supported. snapshot / commit / rebase: no backing support, no snapshot callbacks.
+- check: `vhdx_co_check` only (a) counts `corruptions_fixed++` when a log was replayed on open and (b) runs `vhdx_check_bat_entries(bs, &result->corruptions)`, which keeps going and counts every failing entry;
+  it returns 0 and never repairs anything (the `fix` argument is unused) [vhdx.c:2186-2199]. The checks are exactly the three tests of `vhdx_check_bat_entries` (offset overflow, start after EOF, end after EOF, region overlap of a
+  FULLY_PRESENT block) and nothing else: no header, region table, metadata or log check beyond what `vhdx_open` does. With `BDRV_O_CHECK` set `vhdx_open` skips its own BAT check [vhdx.c:1107-1112].
+- Unobserved: process exit codes and message text.
+
+## Creating a differencing file (`qemu-img create -b parent`, a VHDX with HasParent)
+
+- Covered above under "Differencing (parent) file creation"; additions from this round: the `bdrv_vhdx` table has no backing-file member [vhdx.c:2264-2282]; `BlockdevCreateOptionsVhdx` has `file`, `size`, `log-size`,
+  `block-size`, `subformat`, `block-state-zero` and nothing else [qemu:qapi/block-core.json:5489-5495 BlockdevCreateOptionsVhdx]; `vhdx_co_create` never sets bit 1 of File Parameters, never writes item
+  A8D35F2D-B30B-454D-ABF7-D3D84834AB0C, and `vhdx_create_new_metadata` always writes `entry_count = 5` [vhdx.c:1645]. So an invocation with `-b` either is refused before the driver (front end: `unobserved`) or the driver ignores
+  it and creates a plain image; in neither case is any HasParent / Parent Locator / sector-bitmap form produced. No non-pilot build in this unit asks qemu for one (the differencing records use Windows).
+- Reader: a HasParent file is refused at open (-ENOTSUP with a locator, -EINVAL without) [vhdx.c:783-794], so qemu cannot be the oracle for any differencing form.
+
+## Metadata region size (VHDX-USERMETA-006, VHDX-SIZE-005, VHDX-SIZE-008 build text "1 MB in files from qemu-img")
+
+- Path: `vhdx_create_new_region_table` sets the metadata region Length to 1 MiB, fixed, for every size and option [vhdx.c:1867]; the written bytes are the 64 KiB table plus 40 bytes of items [vhdx.c:1692, 1697].
+- Guards: no option changes it. A 1 MiB region cannot hold the 64 KiB table plus a 1 MiB user item (1,114,112 bytes) [VHDX-USERMETA-006 build text]; qemu-img cannot make a 2 MiB metadata region.
+- Writes: on every qemu base the bytes right after the metadata region are free: metadata [3 MiB, 4 MiB), slack [4 MiB, 8 MiB) (file length 8 MiB for 1G default), nothing registered later. So growing the region in place to 2 MiB
+  (Length field of entry 1 in both region tables: table offset 48 + 24 = 72, i.e. file offsets 196680 and 262216, 4 bytes, value 2097152; both table checksums recomputed) keeps it inside the file and free of overlaps
+  [derived from the layout]. qemu then opens it (Length multiple of 1 MiB, no overlap) and ignores the content of any unknown user item (IsUser not tested, IsRequired -> -ENOTSUP) [vhdx.c:573-577, 750-755].
+- Defaults: the logical and physical sector size items are 512 / 512 on every qemu image, so the 4096 variant of VHDX-SIZE-008 cannot come from qemu-img (no option) [vhdx.c:2066, 2074].
+- Unobserved: whether the Windows stack accepts a metadata region grown by hand.
+
+## Corrections
+
+- line 284-285: "a last block that is only partially in the file is tolerated when the file reaches the end of the virtual disk" holds only for entry indices i with `i * block_size <= virtual size`: `block_length`
+  is `MIN(block_size, total_sectors*512 - i*block_size)` where `i` is the BAT ENTRY index (uint64_t) not the payload index, so when bitmap entries precede the entry (payload index >= chunk_ratio, index shifted by the
+  bitmap entry count) and `i*block_size` exceeds the disk size, the unsigned subtraction wraps, MIN returns `block_size`, and a partial last block is refused [qemu:block/vhdx.c:912, 929-930 vhdx_check_bat_entries;
+  C unsigned arithmetic: `i` is declared uint64_t at 912]. Not visible for any build in this unit (all have entry index 3 or less when partial); runtime behaviour `unobserved`.
+- line 288: no error; read it together with line 295-296: a non-6 state with a bad offset passes the open check but `vhdx_co_readv` returns -EIO for states 4 and 7+ when that block is read [qemu:block/vhdx.c:1244-1250].
+
+## Base layouts (round 2)
+
+Notation as above: M = 1048576. Common prefix (offsets 0 to 1 MiB: file identifier, Header 1 at 65536, Header 2 at 131072 active, Region Tables 196608 and 262144, reserved) as in the table at line 376-384; only Log, BAT,
+metadata and tail rows are repeated. Random values are `unobserved` (size and place given).
+
+### Dynamic bases the non-pilot builds start from (all log_size 1 MiB, `block_state_zero` on)
+
+| base | BAT offset / Length | entries written | metadata table / items | file length | pointer |
+|---|---|---|---|---|---|
+| `-o block_size=1M x.vhdx 3M` (BAT-033) | 2097152 / 1048576 | 0..2 = 2 (ZERO) [24 bytes], rest of Length zero | 3145728 / 3211264 (BlockSize 1048576, VirtualDiskSize 3145728, Flags 0) | 8388608 | vhdx.c:1738, 1777, 1629, 1637 |
+| `-o block_size=32M x.vhdx 100M` (BAT-070, BAT-035 second build) | 2097152 / 1048576 | 0..3 = 2 [32 bytes] | 3145728 / 3211264 (BlockSize 33554432, VirtualDiskSize 104857600) | 8388608 | same |
+| `-o block_size=256M x.vhdx 1G` (PARAM-027) | 2097152 / 1048576 | 0..3 = 2 | 3145728 / 3211264 (BlockSize 268435456, VirtualDiskSize 1073741824) | 8388608 | same |
+| `-o block_size=1M x.vhdx 131041M` (BAT-043) | 2097152 / 1048576 | entries 0..4095, 4097..8192, ... = 2; 31 bitmap indices (4096, 8193, ...) = 0; all 131072 entries inside the Length | 3145728 / 3211264 (BlockSize 1048576, VirtualDiskSize 137406447616) | 8388608 | vhdx.c:1860, 1865 |
+| `-o block_size=1M x.vhdx 64T` (BAT-042) | 2097152 / 537919488 | payload indices = 2 (67,108,864 of them), 16383 bitmap indices = 0, last 114,689 entry slots (index 67125247..67239935) zero | 540016640 / 540082176 (BlockSize 1048576, VirtualDiskSize 70368744177664) | 545259520 (520 MiB) | vhdx.c:1738, 1860-1868 |
+
+Tail of each: metadata region [meta, meta + 1 MiB) with only the first 64 KiB table and 40 item bytes written; then 4 MiB of slack to the file end (the "5 MiB" buffer minus the metadata's 1 MiB), all zero. For the 64T base the BAT bytes
+are physically written non-zero (see BAT section), the rest of the file reads zero.
+
+### Fixed bases and fixed + `block_state_zero=off` bases
+
+| base | BAT | file length | pointer |
+|---|---|---|---|
+| `-o subformat=fixed x.vhdx 1G` (BLOCK-020, PARAM-020, LAYOUT-008 variant) | at 2097152 / 1048576, 128 entries = 2 (ZERO, offset 0) | 1082130432 | table at line 417-428 (unchanged); `data_file_offset` 8388608..1082130431 is sparse zero, referenced by no entry |
+| `-o subformat=fixed,block_state_zero=off,block_size=32M x.vhdx 100M` (BAT-035 first build) | 2097152 / 1048576, entries 0..3 = 0x800006, 0x2800006, 0x4800006, 0x6800006 | 113246208 | vhdx.c:1750, 1781-1785 |
+| `-o subformat=fixed,block_size=256M x.vhdx 1G` (variant of PARAM-027, if built fixed) | entries 0..3 = 2; with `block_state_zero=off` = (8 MiB + k*256 MiB) \| 6 = 0x800006, 0x10800006, 0x20800006, 0x30800006 | 1082130432 | vhdx.c:1750 |
+
+### Bases built by field edit on a qemu image (the qemu-built case IDs)
+
+- VHDX-LOG-001 = fresh `qemu-img create -f vhdx x.vhdx 1G`: layout and file length 8388608 at line 386-401 (unchanged). Used by VHDX-HEADER-010.
+- VHDX-REGION-001 = VHDX-REGION-009 (10G base at line 455-468) with Required = 1 on both region entries of both tables, checksums recomputed:
+
+| structure | offset | size | value / checksum | pointer or `unobserved` |
+|---|---|---|---|---|
+| File identifier, Header 1, Header 2 | 0, 65536, 131072 | 64 KiB each | as the common prefix; LogLength 1048576, LogOffset 1048576 | line 378-380 |
+| Region Table 1 | 196608 | 65536 | `regi`, EntryCount 2; entry 0 BAT: FileOffset 2097152, Length 1048576, Required 1; entry 1 metadata: FileOffset 3145728, Length 1048576, Required 1; CRC-32C recomputed (value `unobserved`, deterministic) | line 192-202; edit per VHDX-REGION-001 record |
+| Region Table 2 | 262144 | 65536 | byte-identical to Table 1 | vhdx.c:1897 |
+| Log | 1048576 | 1048576 | zero | |
+| BAT | 2097152 | 1048576 | 642 entries: payload indices 0..255, 257..512, 514..641 = 2; 256 and 513 = 0 | line 461 |
+| Metadata table / items | 3145728 / 3211264 | 65536 / 40 | BlockSize 16777216, VirtualDiskSize 10737418240 | line 462-463 |
+| Slack | 4194304 | 4194304 | zero | |
+
+  File length 8388608. qemu opens it unchanged: the Required bit on the known regions is not inspected [vhdx.c:611-616].
+- VHDX-REGION-003 = REGION-001 + a third region at 4194304 (1 MiB of 0xA5 there) with an unknown GUID, Required 0, in both tables (EntryCount 3, entry 2 at table offset 80):
+
+| structure | offset | size | value | pointer |
+|---|---|---|---|---|
+| (as REGION-001 up to the metadata) | 0 .. 4194303 | | EntryCount 3 in both tables | |
+| Region 3 body | 4194304 | 1048576 | fill 0xA5 | VHDX-REGION-003 record |
+| Slack | 5242880 | 3145728 | zero | |
+
+  File length 8388608 (the new region ends at 5242880, inside the file). qemu: unknown GUID, Required 0 -> accepted, registered for the overlap check; region [4194304, 5242880) touches metadata end 4194304: no overlap
+  [vhdx.c:239, 586, 611]. A region at 4 MiB would be overwritten by nothing qemu writes (the first payload block is allocated at ROUND_UP(file length) = 8 MiB) [vhdx.c:1286-1289].
+- VHDX-REGION-004 = REGION-001 + 2045 more regions: entries 2..2046 at table offsets 80..65519, region k at 4194304 + k*1048576 (k = 0..2044), the last ending at 2148532224 = 2049 MiB:
+
+| structure | offset | size | value | pointer |
+|---|---|---|---|---|
+| (as REGION-001 up to the metadata) | 0 .. 4194303 | | EntryCount 2047 in both tables; table bytes 65520..65535 zero | |
+| Region bodies | 4194304 .. 2148532223 | 2045 x 1048576 | sparse zero | VHDX-REGION-004 record |
+
+  File length 2148532224 (sparse extension). qemu: EntryCount 2047 is the largest it accepts (`> 2047` refused) [vhdx.c:558-561]; 2045 unknown non-required regions, each registered; none overlaps another [vhdx.c:573-584].
+
+### After data writes (pilot record VHDX-LOG-002 and any build that opens a qemu image read-write once)
+
+Base: `-o` defaults 1G dynamic (line 386-401), then one `qemu-io -c 'write -P 0xa5 0 4k'` (4096 bytes at virtual offset 0), one process:
+
+| structure | offset | size | value after the write | pointer or `unobserved` |
+|---|---|---|---|---|
+| Header 1 | 65536 | 80 used | SequenceNumber r+6, LogGuid zero, FileWriteGuid = session guid, DataWriteGuid g1; checksum recomputed (`unobserved` value) | vhdx.c:356-417 (six `vhdx_update_header` calls); line 366-367 |
+| Header 2 (active) | 131072 | 80 used | SequenceNumber r+7, LogGuid zero, FileWriteGuid = session guid, DataWriteGuid g2 (g1 != g2) | same |
+| Region tables | 196608, 262144 | | unchanged (byte-identical, Required 0) | not written |
+| Log | 1048576 | 1048576 | bytes 0..8191 = the stale entry: header `loge`, EntryLength 8192, Tail 0, SequenceNumber 1, DescriptorCount 1, LogGuid = the (now cleared) session log guid, FlushedFileOffset = LastFileOffset = 16777216; descriptor `desc` at entry offset 64: leading_bytes 0x0000000000800006, trailing_bytes 0, file_offset 2097152, sequence 1; data sector at 4096: `data` signature, sequence 1, 4084 bytes = entries 1..127 (`02 00 ...`) then zeros; rest of the log zero | vhdx-log.c:945-960, 976-1017 |
+| BAT | 2097152 | 1048576 | entry 0 = 0x0000000000800006 (FULLY_PRESENT, offset 8 MiB); entries 1..127 = 2 | vhdx.c:1329-1332; vhdx-log.c:494-592 (replay writes the sector) |
+| Metadata | 3145728 | | unchanged | |
+| Slack | 4194304 | 4194304 | zero | |
+| Payload block 0 | 8388608 | 8388608 | bytes 0..4095 = 0xA5, bytes 4096..8388607 zero (either by `BDRV_REQ_ZERO_WRITE` truncation or explicit zero padding) | vhdx.c:1294-1302, 1426-1454 |
+
+File length 16777216 (16 MiB). With a second write into another block in the same process: block 1 at 16777216, new length 25165824, BAT entry 1 = 0x1000006, a second 8192-byte entry at log offset 8192
+(SequenceNumber 2, Tail 8192, a new LogGuid), Header sequence numbers up by six more. Two separate processes: the second process's entry overwrites log offset 0 (SequenceNumber 1) and the first block
+stays where it is. Random values `r`, g1, g2, session guid, LogGuid and the header checksums are `unobserved` (random); the header-sequence arithmetic assumes the six update calls of the three phases (visible write,
+log guid set, log guid clear) [vhdx.c:407-417; vhdx-log.c:899-902, 586].
+
+## Record matching (round 2)
+
+| record | qemu behaviour traced | note |
+|---|---|---|
+| VHDX-BLOCK-010 | default create, ZERO entries | matches `block_state_zero` section |
+| VHDX-BLOCK-020 | fixed + ZERO entries, file length 1082130432 | matches |
+| VHDX-PARAM-020 | fixed, LeaveBlocksAllocated | matches (File Parameters Flags 1, HasParent 0) |
+| VHDX-PARAM-026 / PARAM-027 | block_size 1M / 256M (1G) | matches; 512M is clamped to 256M, 3M is refused (not a power of two) |
+| VHDX-LAYOUT-008 | 4 MiB tail (dynamic), +virtual size (fixed) | matches: file length minus end of metadata region |
+| VHDX-BAT-035, BAT-070, BAT-033 | field-edit on a qemu dynamic base; first build of BAT-035 (fixed, off, 32M, 100M) | matches; see allocation section |
+| VHDX-BAT-042, BAT-043 | 64T / 1 MiB blocks; 131041M / 1 MiB blocks | matches; BAT-042 needs a 513 MiB BAT written |
+| VHDX-INV-LAYOUT-013..024, 100..103, REGION bases | REGION-001/003/004 layouts | qemu opens each (see "Bases built by field edit") |
+| VHDX-HEADER-010 | base LOG-001 | matches |
+| VHDX-HEADER-017 | Disk2vhd route; field-edit on a Windows base | no qemu build; qemu only documents the form and accepts it [vhdx.c:494-503] |
+| VHDX-SIZE-005, SIZE-008, USERMETA-006 | qemu appears only in the "1 MB metadata region" remark | New-VHD bases; qemu cannot give the 4096 sector variant or a 2 MiB metadata region (grow in place: see metadata section) |
+
+## Counts (round 2)
+Sections added: BAT entry layout (with a by-base table of 9 bases), size-not-multiple fixed/off, hand-allocated blocks (3 builds), sector bitmap, data writes (states, allocation, partial, spanning, fixed in place, log position,
+multi-session), zero/discard/map, convert/resize/amend/check, differencing creation, metadata region size = 10 sections; 1 correction (+1 reading note); 8 new base tables plus 5 field-edit bases and one after-write layout.
+Claims marked `unobserved`: front ends (qemu-img.c, qemu-io-cmds.c), block/io.c fallbacks for discard / write -z / truncate, protocol zero-write truncate, request size of a 513 MiB write, Windows reactions, random values.
+Records with no qemu build route: none of the 15 qemu-img records is unmatched; three need something qemu-img cannot make (USERMETA-006 metadata region of 2 MiB, SIZE-008 4096-byte sectors, HEADER-017 Disk2vhd capture).

@@ -200,3 +200,195 @@ File length: `unobserved`; spec bounds as the dynamic base. Notes: used by VHDX-
 
 ## Questions the rules file does not answer
 - None blocking. Two reading choices worth a ruling: (a) rules section 0 calls these cmdlets "options of" the one writer; the catalog's "fresh image" bases do not name the writer, so a builder reading "fresh image" gets three different layouts (Windows here, qemu-img, Disk2vhd). Per-writer base layouts are given above; the field-edit builds of VHDX-LOG-003/004/010/011 hard-code Windows-style values (LogOffset 1048576, file 4194304) that no document supports and that differ from other writers. (b) The brief names `windowsserverdocs` "diskpart create vdisk"; the checkout has no `create-vdisk.md` (attach, compact, detach, detail, expand, merge, select only), so `create vdisk` is untraced.
+
+---
+
+# Round 2 (second trace round): every non-pilot build of the catalog
+
+Conventions added for this part (the ones of the first part still hold): "H:" = `windows-sdk-virtdisk:virtdisk.h`. "CVD:" = `sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-createvirtualdisk.md`. "WSD:" = `windowsserverdocs:` (WindowsServerDocs/administration/windows-commands/). "Q:" = `qemu:block/vhdx.c`. "ms-vhdx N" = ms-vhdx@8.0 section N (line numbers of `ms-vhdx.txt`, as in the first part). Writer for every section: `Windows virtual disk stack`, except the section on Disk2vhd (writer `Disk2vhd`).
+Scope read: every record of `.corpus-work/vhdx/tc2-in/builds-nonpilot.jsonl` whose build names New-VHD, Mount-VHD, Dismount-VHD, Optimize-VHD, Set-VHD, Disk2vhd or writes through an attached disk. No non-pilot build names Resize-VHD, Convert-VHD or Get-VHD (checked by text search of every build, break, requires and variants field); their sections above stay as they are and their parameter sets are in the table below for the check units.
+
+## Round 2 findings (details below)
+1. The first part's reading of `-SizeBytes` on a differencing disk (optional, by the syntax block) is contradicted by the same page's parameter table, which gives `-SizeBytes` only to DynamicWithoutSource and FixedWithoutSource [P new-vhd.txt:360-374]. VHDX-SBM-016 passes `-SizeBytes 64TB` together with `-ParentPath`; the three documents (syntax block, parameter table, SDK "must be zero") disagree, so the call may be refused by parameter binding (`unobserved`).
+2. The CreateVirtualDisk remarks list ERROR_INVALID_PARAMETER for any BlockSizeInBytes other than 0, 512 KB or 2 MB, with no VHDX exception, while the structure page allows "a multiple of 1 MB between 1 and 256 MB" for VHDX [CVD:132-134; SDK ns-virtdisk-create_virtual_disk_parameters.md:225-226]. Every build that passes a `-BlockSizeBytes` other than 2 MB relies on the second reading (list below). The first part omitted the remark.
+3. No document gives the default block size of New-VHD for VHDX (the API default is 2 MB "subject to change" [H:227]; the cmdlet default is "None" [P new-vhd.txt:134]). Builds that state "the New-VHD default, 32 MB" (VHDX-BLOCK-035, VHDX-PARAM-005) have no document behind 32 MB: no source in `sources.json` contains it (search of learn-snapshots, win32, sdk-api, windowsserverdocs, windows-sdk-virtdisk, ms-vhdx@8.0 for "32 MB", "33554432").
+4. Twenty field-edit records assume the Windows base is laid out "header section 0-1 MB, log 1 MB at 1 MB, BAT at 2 MB, metadata region at 3 MB, file 4 MB long". No document states any of it (see Base layouts, round 2). The spec bounds are given there.
+5. The set `DiskIdentifier` of Set-VHD (`-ResetDiskIdentifier`, `-Force`) was missing from the first part; no build uses it (see table).
+6. Five builds name a base or sibling that is not a live record (list at the end).
+
+## Parameter sets (round 2)
+Pointers: P = `learn-snapshots:powershell__module__hyper-v__<cmdlet>.txt`. "Mand." = `Mandatory: True` in that set's row of the parameter's table. Common parameters of every set, all optional: `-CimSession`, `-ComputerName`, `-Credential` (`-WhatIf`/`-Confirm` on all except Get-VHD; `-AsJob` on New-VHD, Resize-VHD, Optimize-VHD, Convert-VHD). Set selection when several fit: PowerShell parameter binding (`inferred`; no page describes it).
+
+| cmdlet | parameter set | mandatory | allowed (optional) | not in this set (refused when given alone with the set's mandatory ones: `inferred`) | pointers |
+|---|---|---|---|---|---|
+| New-VHD | DynamicWithoutSource (default) | `-Path` (pos 0), `-SizeBytes` (pos 1) | `-Dynamic`, `-BlockSizeBytes`, `-LogicalSectorSizeBytes` (512, 4096), `-PhysicalSectorSizeBytes` (512, 4096) | `-ParentPath`, `-Differencing`, `-Fixed`, `-SourceDisk` | P new-vhd.txt:21-35, 226-241, 265-288, 321-351, 352-374 |
+| New-VHD | Differencing | `-Path`, `-ParentPath` (pos 1) | `-Differencing`, `-BlockSizeBytes`, `-PhysicalSectorSizeBytes`; `-SizeBytes` only in the syntax block (conflict, finding 1) | `-LogicalSectorSizeBytes`, `-Dynamic`, `-Fixed`, `-SourceDisk` | P new-vhd.txt:36-50, 210-225, 289-304, 330-344, 360-374 |
+| New-VHD | FixedWithoutSource | `-Path`, `-SizeBytes`, `-Fixed` | `-BlockSizeBytes`, `-LogicalSectorSizeBytes`, `-PhysicalSectorSizeBytes` | `-ParentPath`, `-Differencing`, `-Dynamic`, `-SourceDisk` | P new-vhd.txt:51-65, 242-264, 274-288, 330-351, 360-374 |
+| New-VHD | FixedWithSource | `-Path`, `-SourceDisk`, `-Fixed` | `-BlockSizeBytes` | `-SizeBytes`, `-LogicalSectorSizeBytes`, `-PhysicalSectorSizeBytes`, `-ParentPath` (Example 3 passes `-SizeBytes` with `-SourceDisk`: contradiction, first part line 41) | P new-vhd.txt:66-78, 250-264, 375-398 |
+| New-VHD | DynamicWithSource | `-Path`, `-SourceDisk` | `-BlockSizeBytes`; `-Dynamic` only in the syntax block (its parameter table names only DynamicWithoutSource) | `-SizeBytes`, `-LogicalSectorSizeBytes`, `-PhysicalSectorSizeBytes`, `-ParentPath` | P new-vhd.txt:79-91, 226-241, 384-398 |
+| Mount-VHD | Default (only) | `-Path` (pos 0) | `-NoDriveLetter`, `-ReadOnly`, `-SnapshotId` (Guid), `-Passthru` | (no `-DiskNumber`) | P mount-vhd.txt:21-33, 112-189 |
+| Dismount-VHD | Path (default) | `-Path` (pos 0) | `-SnapshotId`, `-Passthru` | `-DiskNumber` | P dismount-vhd.txt:21-31, 150-181 |
+| Dismount-VHD | Disk | `-DiskNumber` (pos 0) | `-Passthru` | `-Path`, `-SnapshotId` | P dismount-vhd.txt:32-41, 117-148 |
+| Resize-VHD | Size (default) | `-Path`, `-SizeBytes` | `-AsJob`, `-Passthru` | `-ToMinimumSize` | P resize-vhd.txt:21-32, 168-190 |
+| Resize-VHD | MinimumSize | `-Path`, `-ToMinimumSize` | `-AsJob`, `-Passthru` | `-SizeBytes` | P resize-vhd.txt:33-44, 191-206 |
+| Optimize-VHD | Default (only) | `-Path` | `-Mode` (Full, Quick, Retrim, Pretrimmed, Prezeroed), `-AsJob`, `-Passthru` | | P optimize-vhd.txt:21-32, 129-147, 167-182 |
+| Set-VHD | Parent (default) | `-Path` (a single String), `-ParentPath` | `-LeafPath`, `-IgnoreIdMismatch`, `-Passthru` | `-PhysicalSectorSizeBytes`, `-ResetDiskIdentifier`, `-Force` | P set-vhd.txt:21-33, 154-199, 218-231 |
+| Set-VHD | PhysicalSectorSize | `-Path`, `-PhysicalSectorSizeBytes` (512, 4096) | `-Passthru` | `-ParentPath`, `-LeafPath`, `-IgnoreIdMismatch`, `-ResetDiskIdentifier` | P set-vhd.txt:34-44, 235-251 |
+| Set-VHD | DiskIdentifier | `-Path`, `-ResetDiskIdentifier` | `-Force`, `-Passthru` | `-ParentPath`, `-PhysicalSectorSizeBytes` | P set-vhd.txt:45-56, 138-153, 252-267 |
+| Convert-VHD | Default (only) | `-Path` (pos 0), `-DestinationPath` (pos 1) | `-VHDType` (Unknown, Fixed, Dynamic, Differencing), `-ParentPath`, `-BlockSizeBytes`, `-DeleteSource`, `-AsJob`, `-Passthru` | | P convert-vhd.txt:21-36, 63-75, 144-238 |
+| Get-VHD | Path (default) | `-Path` (pos 0) | | `-DiskNumber`, `-VMId`, `-Passthru`, `-WhatIf` | P get-vhd.txt:21-27, 128-144 |
+| Get-VHD | Disk | `-DiskNumber` (pos 0) | | `-Path`, `-VMId` | P get-vhd.txt:28-34, 111-127 |
+| Get-VHD | VMId | `-VMId` (Guid[], pos 0) | | `-Path`, `-DiskNumber` | P get-vhd.txt:35-41, 145-159 |
+| Disk2vhd | none documented | `unobserved` | `unobserved` | | no source in `sources.json` documents its command line (see its section) |
+
+Notes on the table. (a) A call with `-Path` and `-SizeBytes` and no type switch binds DynamicWithoutSource: it is the only set without a mandatory switch in which both are mandatory (`inferred`). (b) `-Path` is mandatory in every New-VHD set [P new-vhd.txt:313-320]: a build line `New-VHD -ParentPath ... -Differencing` with no `-Path` (VHDX-USERMETA-008, VHDX-USERMETA-009: "New-VHD -ParentPath ... -Differencing from that VHDX") is not a complete call; the ellipsis must stand for a `-Path`. (c) `-SizeBytes` cannot be given in any Differencing call if the parameter table is right; if the syntax block is right it is optional (finding 1).
+
+## New-VHD -SizeBytes (bounds, rounding, the 3 MB floor), round 2
+- Path: `-SizeBytes` is the maximum size [P new-vhd.txt:353]. API counterpart `MaximumSize` [SDK ns-virtdisk-create_virtual_disk_parameters.md:213-221].
+- Guards: documented refusal conditions of CreateVirtualDisk (ERROR_INVALID_PARAMETER): `MaximumSize` less than 3 MB; `MaximumSize` not aligned with `SectorSizeInBytes` [CVD:135-138]. So 3 MB itself is allowed (VHDX-SIZE-001, VHDX-SIZE-008, VHDX-BAT-041, VHDX-BAT-060 use exactly 3 MB) and 3 MB is a multiple of both 512 and 4096 (3145728 = 6144 x 512 = 768 x 4096). Whether New-VHD maps the cmdlet value onto that API with those checks, or enforces the same floor: `unobserved` (the cmdlet page states no range [P new-vhd.txt:352-358]). Ceiling: the spec says at most 64 TB [ms-vhdx 2.6.2.2 line 520]; no document says what New-VHD does above 64 TB (VHDX-SIZE-002, VHDX-SBM-016, VHDX-BAT-042 use exactly 64 TB: the spec bound is inclusive).
+- Defaults: none (mandatory in the sets that have it).
+- Writes: Virtual Disk Size item [ms-vhdx 2.6.2.2]; BAT entry count by the spec formulas [ms-vhdx 2.5 lines 370-375]. Size not a multiple of the block size (VHDX-BAT-009: 100 MB with 32 MB blocks; VHDX-BAT-041/VHDX-BAT-060: 3 MB with 4 MB blocks, a size below one block): legal for the file [ms-vhdx 2.5 line 372, Ceil]; whether New-VHD rounds the size up to a block multiple: `unobserved` (WMI rounds only to the sector size [W msvm-virtualharddisksettingdata.md:250]).
+- Parameter rules: in DynamicWithoutSource and FixedWithoutSource only (finding 1).
+- Unobserved: refusal text, rounding, behaviour at 64 TB + 1 sector; whether a 64 TB / 1 MB-block file is created sparse (BAT region about 513 MiB, see Base layouts, round 2).
+
+## New-VHD -BlockSizeBytes, round 2 (the conflicting documents)
+- Path: UInt32, "block size, in bytes" [P new-vhd.txt:129-133]; present in all five sets [P new-vhd.txt:26, 42, 56, 71, 84, 137-144].
+- Guards (three documents): (1) VHDX: "a multiple of 1 MB between 1 and 256 MB" [SDK ns-virtdisk-create_virtual_disk_parameters.md:225-226]; (2) CreateVirtualDisk remarks: ERROR_INVALID_PARAMETER if BlockSizeInBytes is not 0, 0x80000 or 0x200000 [CVD:132-134], with no mention of VHDX; (3) spec: at least 1 MB, at most 256 MB, a power of 2 [ms-vhdx 2.6.2.1 line 511]. The intersection of (1) and (3) is the power-of-two sizes 1, 2, 4, 8, 16, 32, 64, 128, 256 MB; (2) would refuse all of these except 2 MB. Which holds for New-VHD on a `.vhdx`: `unobserved`. Example 4 of the cmdlet page passes 128 MB [P new-vhd.txt:105-106]: a document of the cmdlet itself supports reading (1).
+- Defaults / Writes: as the first part (File Parameters BlockSize [ms-vhdx 2.6.2.1]). Default for VHDX: `unobserved` (finding 3).
+- Records whose build passes a `-BlockSizeBytes` other than 2 MB (all rest on reading (1)): VHDX-BAT-002, 003, 004, 006, 007, 008, 009, 011, 033, 035, 041, 042, 043, 044, 060, 070; VHDX-BLOCK-002, 003; VHDX-PARAM-005, 006, 025, 026, 027; VHDX-SBM-001, 005, 006, 007, 014, 015, 016, 019, 020, 021, 028 (bases of the field edits VHDX-SBM-012, 013, 018, 022, 023, 024, 025, 027 and VHDX-INV-BAT-006, 009, 060, 061, 062 inherit it); VHDX-SIZE-002.
+- Unobserved: all of the above where marked.
+
+## New-VHD -Fixed with -BlockSizeBytes (and the fixed variants of the BAT builds)
+- Path: FixedWithoutSource accepts `-BlockSizeBytes` [P new-vhd.txt:51-58, 137-144]. API: for fixed VHDs "0 is the only valid value since block size is N/A" [H:226]; the structure page says the same only for fixed VHD 1 [SDK ns-virtdisk-create_virtual_disk_parameters.md:241-242].
+- Guards: whether `-Fixed -BlockSizeBytes <non-zero>` on a `.vhdx` is accepted: `unobserved`. A fixed VHDX has a BlockSize item (the spec has no fixed exception) [ms-vhdx 2.6.2.1 line 511], so a non-zero value is meaningful on disk; whether the Windows stack lets it be chosen: `unobserved`.
+- Records: fixed variants of VHDX-BAT-002, 003, 004 (`-Fixed -SizeBytes S -BlockSizeBytes B`), the fixed variant of VHDX-BAT-041 (4 MB blocks) and of VHDX-SBM-001 (256 MB blocks). VHDX-BAT-001, VHDX-BAT-012, VHDX-BLOCK-006, VHDX-PARAM-002 use `-Fixed -SizeBytes S` without a block size (valid by the set; BAT-012 needs 8 GB of free space: allocation `inferred` from the FULL_PHYSICAL_ALLOCATION flag [SDK ne-virtdisk-create_virtual_disk_flag.md:64-66]).
+- Unobserved: whether the fixed variants exist at all.
+
+## New-VHD -LogicalSectorSizeBytes / -PhysicalSectorSizeBytes (the pairs), round 2
+- Path: `-LogicalSectorSizeBytes` is in DynamicWithoutSource and FixedWithoutSource only [P new-vhd.txt:274-288]; `-PhysicalSectorSizeBytes` additionally in Differencing [P new-vhd.txt:330-344]. API: SectorSizeInBytes for VHDX "must be set to 512 or 4096" [SDK ns-virtdisk-create_virtual_disk_parameters.md:272-273]; `PhysicalSectorSizeInBytes` has no description on the page (the heading at line 275 is followed directly by the next field), so no document states its rule or default.
+- Guards: the four pairs of VHDX-PARAM-011 (512/512, 512/4096, 4096/512, 4096/4096) are each accepted by the parameter sets (both values are in {512, 4096}) [P new-vhd.txt:266-271, 322-327]; any relation between them (physical not below logical): not stated by the cmdlet, the API or the spec [ms-vhdx 2.6.2.4 line 533, 2.6.2.5 line 538]: `unobserved` which pairs the stack accepts. The "4096 logical then Set-VHD 512" route: Set-VHD PhysicalSectorSize set [P set-vhd.txt:34-44, 235-251], file detached, VHDX [P set-vhd.txt:236].
+- Sizes: `-SizeBytes` must be a multiple of the logical size [ms-vhdx 2.6.2.2 line 520; CVD:137-138]: VHDX-SIZE-008 (3 MB, 4096), VHDX-PARAM-025 (33 GB, 4096), VHDX-SIZE-002 (64 TB, 4096) comply.
+- Child disks: no build passes `-LogicalSectorSizeBytes` with `-ParentPath` (VHDX-SBM-010 and VHDX-SBM-015 put it on the parent, as the set requires; VHDX-SBM-004's variant 4096 must therefore be built from a 4096 parent). The child's logical size is the parent's [ms-vhdx 2.6.2.4 line 533].
+
+## New-VHD -Differencing: -BlockSizeBytes, -SizeBytes and the parent steps, round 2
+- Path/Guards: `-ParentPath` mandatory; `-BlockSizeBytes` and `-PhysicalSectorSizeBytes` in the set [P new-vhd.txt:36-50]. API: block size 0 "causes the parent VHD's block size to be used" [H:228]; spec: no rule that the child's block size equals the parent's [ms-vhdx 2.6.2.1 line 511].
+- `-BlockSizeBytes` on a child: VHDX-SBM-014, 015, 016, 019, 020, 021, 028 repeat the parent's explicit block size (32 MB, 32 MB, 1 MB): consistent with every reading. VHDX-SBM-005, 006, 007 pass `-BlockSizeBytes 32MB` over a parent (the VHDX-DIFF-001 parent) whose block size the build does not state; if the Windows default is not 32 MB (finding 3), the child's block size either differs from the parent's (allowed by the spec, `unobserved` for the cmdlet) or the call is refused. Bound: `unobserved`.
+- Records that rely on "the child takes the parent's size": VHDX-BAT-060, VHDX-SBM-014, 019, 020, 021, 028 (no `-SizeBytes`): supported by the SDK ("this value must be zero", which means the size is taken from the parent: `inferred`, not stated) [SDK ns-virtdisk-create_virtual_disk_parameters.md:217].
+- VHDX-SBM-016: `-SizeBytes 64TB` on a differencing call: see finding 1; refused or ignored or equal-to-parent accepted: `unobserved`.
+- Parent states: every non-pilot child build uses an unattached, closed, VHDX parent on the same volume; New-VHD on a parent that is attached or has been written through an attached disk (VHDX-SBM-003 family builds children whose parents are fresh): `unobserved`.
+
+## Mount-VHD / Dismount-VHD, round 2 (parameters used by the builds)
+- Path: `Mount-VHD -Path <file>` (read-write): VHDX-HEADER-001/002/014, VHDX-BLOCK-002/003/007, VHDX-SBM-003/004/007/008/011/014/015/016/019/020/021/028 (children), VHDX-BAT-001, VHDX-BLOCK-014/017. `Mount-VHD -Path <file> -ReadOnly`: VHDX-BLOCK-002, 003, 012 (before Optimize-VHD). `Dismount-VHD -Path <file>`: VHDX-HEADER-001/002/014, VHDX-BLOCK-002 [P dismount-vhd.txt:21-31]. No build uses `-NoDriveLetter`, `-SnapshotId` ("the unique ID of a VHD set snapshot" [P dismount-vhd.txt:168]) or `-Passthru` or `Dismount-VHD -DiskNumber`; they are in the table.
+- Guards: `-Path` is a `String[]`, mandatory, position 0 [P mount-vhd.txt:144-157]; Dismount-VHD's `-Path` also takes pipeline input by property name [P dismount-vhd.txt:150-166]. `New-VHD ... | Mount-VHD -Passthru` is documented in Example 5 [P new-vhd.txt:110]. Mount of a differencing disk: needs its parent: `unobserved` (the pages state nothing; the WMI Attach page lists no parent condition [W attachvirtualharddisk-msvm-imagemanagementservice.md:20-66]). Mount-VHD without `-ReadOnly` on a file whose log is not empty or whose headers are bad: first part, Mount-VHD section. Two consecutive read-write sessions on one file (VHDX-HEADER-001: "after creation and after each session"): no restriction documented.
+- Dismount: "Dismounts an attached virtual hard disk" [P dismount-vhd.txt:47]; diskpart `detach vdisk` "When a VHD is detached, you can copy it to other locations" [WSD:detach-vdisk.md:14] (the only sentence that a detached file is complete: it does not say the log is empty or the headers final). Whether dismount flushes the headers, zeroes LogGuid or leaves an entry: `unobserved` (first part, Mount-VHD section).
+- Writes (the builds' "write sectors through the attached disk"): no cmdlet page describes how to write a sector. Example 5 initializes and formats the disk [P new-vhd.txt:110]; the builds use "the raw disk device" (VHDX-SBM-014/015/016/019/020/021/028: "write the stated 512-byte sector of non-zero data at the stated virtual offset through the raw disk device"). The mechanism, the privileges, whether Windows allows a raw write to a disk that is online with no partition table, and whether a 512-byte write to a 4096-byte logical sector disk (VHDX-SBM-015 writes 4096): `unobserved`.
+- Unobserved: everything about the file's bytes between Mount and Dismount.
+
+## Writes through an attached differencing disk (VHDX-SBM-003/004/007/008/011/014-016/019-021/028)
+- Path: write k sectors (less than a whole payload block) on the attached child; expected result by the catalog: payload entry PARTIALLY_PRESENT (7), sector bitmap entry PRESENT (6), bitmap block allocated, written sectors' bits 1.
+- Guards (spec, not Windows): PARTIALLY_PRESENT is valid only for differencing files; the sector bitmap block MUST be allocated and valid when a payload entry is PARTIALLY_PRESENT; the sector bitmap entry MUST be SB_BLOCK_PRESENT when any payload entry of the chunk is PARTIALLY_PRESENT; a bitmap entry in NOT_PRESENT MUST NOT coexist with a PARTIALLY_PRESENT payload entry [ms-vhdx 2.5.1.1 lines 394, 434-438; 2.5.1.2 lines 445, 450, 455]. These bound what a correct writer may leave; none says a partial write must leave PARTIALLY_PRESENT: a writer that copies the parent's block into the child and marks it FULLY_PRESENT (6, valid for differencing) is also spec-valid [ms-vhdx 2.5.1.1 lines 393, 431-433]. Which one the Windows stack does: `unobserved`.
+- Writes: bit i of byte j in the bitmap block describes virtual sector 8j + i of the chunk; a set bit means "read from this file" [ms-vhdx 2.4 line 362]. Chunk = 2^23 sectors [ms-vhdx 2.4 line 363]. Where the bitmap block and the payload block land (end of file, before or after each other, the order VHDX-SBM-005/012/025 assume): `unobserved`.
+- Records whose offsets presuppose the write sequence: VHDX-SBM-028 (last sector of chunk 0, bit 7 of byte 1048575), VHDX-SBM-014/019/020 (virtual offset 4 GiB = first sector of chunk 1 at 512-byte sectors and 32 MB blocks: chunk size 2^23 * 512 = 4 GiB [ms-vhdx 2.4 line 363], consistent), VHDX-SBM-015 (4096-byte sectors: chunk 32 GiB, a 64 GB disk has two chunks, consistent), VHDX-SBM-016 (1 MB blocks: chunk ratio 4096, bitmap index 4096, consistent).
+- Unobserved: block state after a partial write, state of bits beyond the written sectors, whether the parent's data is copied.
+
+## Optimize-VHD, round 2 (builds that name it)
+- Records: VHDX-BLOCK-002, 003 (`Optimize-VHD -Path x.vhdx -Mode Quick` after `Mount-VHD -ReadOnly`), VHDX-BLOCK-012 (`-Mode Quick`, `Full` or `Retrim` after a read-only mount), VHDX-BLOCK-014, 017 (a differencing child, no mode named: default).
+- Path/Guards: as the first part (Optimize-VHD -Mode). Set: Default, `-Path` mandatory [P optimize-vhd.txt:167-182]. `-Mode Quick/Full/Retrim` are "allowable only if mounted read-only" [P optimize-vhd.txt:131, 134-135]: the three builds that mount read-only first satisfy it. VHDX-BLOCK-014/017 name no mode: the VHDX default is Quick [P optimize-vhd.txt:130], so the call needs a prior read-only mount (the build does not say it has one: when the child is attached read-write, or not attached, Quick falls to Pretrimmed per Example 3 [P optimize-vhd.txt:46]).
+- Differencing disks: the cmdlet works on "dynamic or differencing" files [P optimize-vhd.txt:19, 34]; the WMI method lists differencing VHDX [W compactvirtualharddisk-msvm-imagemanagementservice.md:153-159]. diskpart `compact vdisk` names dynamic VHDs only [WSD:compact-vdisk.md:13, 25] (the first part's pointers): so the diskpart route in VHDX-BLOCK-012 for the child is unsupported, the cmdlet route is documented.
+- Writes: no page says Optimize-VHD sets any BAT state; the states the BLOCK-012/013/015/016 forms need (UNDEFINED, ZERO, UNMAPPED with FileOffsetMB zero or nonzero) are named by the catalog as candidates only; no document names the program that leaves them (the catalog's own text). `unobserved`.
+
+## Set-VHD, round 2
+- The first part covers the Parent and PhysicalSectorSize sets. The third set, DiskIdentifier (`Set-VHD -Path -ResetDiskIdentifier [-Force]`), "-ResetDiskIdentifier": resets the disk identifier [P set-vhd.txt:252-264]; WMI: `ResetDiskIdentifier` is VHDX only per the first part [P set-vhd.txt:252-253; W msvm-virtualharddisksettingdata.md:419]. No build uses it. A new identifier would change the Virtual Disk ID item (and what a child's `parent_linkage` compares, `inferred`): `unobserved`; a check unit may use it as the only documented way to change Virtual Disk ID of an existing file.
+- Used by VHDX-PARAM-011 only: `Set-VHD -Path x.vhdx -PhysicalSectorSizeBytes 512` on a detached file made with 4096 logical [P set-vhd.txt:70-71, 236].
+
+## Resize-VHD, Convert-VHD, Get-VHD (no non-pilot build)
+- No section beyond the first part. Their sets are in the table. `Get-VHD` is the documented way to read a property back (BlockSize, LogicalSectorSize, PhysicalSectorSize, VirtualDiskId, ParentPath: Msvm_VirtualHardDiskSettingData [W msvm-virtualharddisksettingdata.md:46-66]); the builds that say "read BlockSize from the File Parameters item to confirm" read the bytes instead.
+
+## Disk2vhd (VHDX-HEADER-017)
+- Sources: the only text in `sources.json` that names the tool is the comment at `qemu:block/vhdx.c:495-497` ("The Microsoft Disk2VHD tool will create 2 identical headers, with identical sequence numbers. If the headers are identical, don't consider the file corrupt"), and the code that acts on it [Q:498-502]. No document in the sources describes Disk2vhd's command line, options, defaults or what it writes beyond that comment. The Sysinternals Disk2vhd page is not among the sources (named in the summary).
+- Path: `unobserved` (command line, GUI, `-h` options, whether it calls CreateVirtualDisk). Defaults: `unobserved`. Guards: `unobserved` (it needs a source volume; whether it refuses a target on the source volume: `unobserved`).
+- Writes (qemu comment, a code comment about the tool, not a Microsoft document): header 1 and header 2 byte-identical with equal SequenceNumber [Q:495-498]; qemu then treats header 0 as current [Q:499]. Every other field (block size, layout, type, log, VHD or VHDX output): `unobserved`.
+- Parameter rules: none documented. VHDX-HEADER-017's own build is therefore a `field-edit` route (copy 4096 bytes at 65536 over 131072) with the writer route kept as an observe entry; the writer route cannot be tested against any parameter set.
+- Unobserved: all except the one claim above. Spec bound for the file Disk2vhd writes: any valid VHDX (rules in the first part's fresh-image table), plus equal SequenceNumbers, which the spec's header-selection rule does not define (it speaks of "the greater SequenceNumber" [ms-vhdx 2.2.2 line 195]).
+
+## Base layouts (round 2)
+
+Every base below is a file made by New-VHD (the writer `Windows virtual disk stack`) or by a case ID built by New-VHD. Structure sizes and offsets known from the spec apply to all (file type identifier 0 to 64 KiB, headers at 65536 and 131072, region tables at 196608 and 262144, header section 1 MiB [ms-vhdx 2.1 line 143, 2.2 line 147, 2.2.2, 2.2.3]). Everything below that is `unobserved` for the Windows stack, with the bounds the spec allows:
+
+| structure | spec bound (MS-VHDX) | Windows value |
+|---|---|---|
+| LogOffset, LogLength | each a multiple of 1 MiB; log not overlapping another structure; LogLength 32 bits [ms-vhdx 2.2.2 lines 201-202] | `unobserved` (the builds assume 1048576 and 1048576) |
+| BAT region offset / length | offset multiple of 1 MiB and at least 1 MiB; length multiple of 1 MiB, 32 bits; length at least entries x 8 [ms-vhdx 2.2.3.2 lines 240-241; 2.5 line 370] | `unobserved` (the builds assume offset 2097152) |
+| Metadata region offset / length | same alignment; at least the 64 KiB table plus items, so at least 1 MiB; EntryCount at most 2047 [ms-vhdx 2.6 line 457; 2.2.3.2 lines 240-241] | `unobserved` (the builds assume offset 3145728) |
+| order of log, BAT, metadata | any, non-overlapping [ms-vhdx 2.1 lines 143-144] | `unobserved` |
+| file length | at least the end of the last structure; "approximately" the virtual size for a fixed disk [ms-vhdx 1.3 line 111] | `unobserved` (the builds assume 4194304 for a dynamic image) |
+| BlockSize | power of 2, 1 MiB to 256 MiB [ms-vhdx 2.6.2.1 line 511] | `unobserved` when no `-BlockSizeBytes`; the given value otherwise (reading 1, above) |
+| LeaveBlockAllocated | 0 or 1; ignored with HasParent [ms-vhdx 2.6.2.1 lines 512-513] | `unobserved` |
+| Physical Sector Size | 512 or 4096 [ms-vhdx 2.6.2.5 line 538] | `unobserved` when not given |
+
+Computed BAT sizes (Python, the spec formulas of ms-vhdx 2.4-2.5 lines 363-375; "dyn" = dynamic or fixed entry count, "diff" = differencing entry count, region length = entries x 8 rounded up to 1 MiB; all fit in one 1 MiB region except where marked):
+
+| base (S, L, B) | payload blocks | chunk ratio | bitmap blocks | dyn / diff entries | BAT region minimum |
+|---|---|---|---|---|---|
+| 10 GB, 512, B unobserved: 1 MB | 10240 | 4096 | 3 | 10242 / 12291 | 1 MiB |
+| 10 GB, 512, 256 MB (largest) | 40 | 16 | 3 | 42 / 51 | 1 MiB |
+| 10 GB, 512, 2 MB (API default) | 5120 | 2048 | 3 | 5122 / 6147 | 1 MiB |
+| 10 GB, 512, 32 MB | 320 | 128 | 3 | 322 / 387 | 1 MiB |
+| 1 GB, 512, 2 MB / 32 MB / 1 MB / 256 MB | 512 / 32 / 1024 / 4 | 2048 / 128 / 4096 / 16 | 1 | 512 / 32 / 1024 / 4; diff 2049 / 129 / 4097 / 17 | 1 MiB |
+| 3 MB, 512, 4 MB (VHDX-BAT-041, 060) | 1 | 1024 | 1 | 1 / 1025 | 1 MiB |
+| 3 MB, 512, 1 MB; 3 MB, 4096, 1 MB (SIZE-001/008) | 3 | 4096; 32768 | 1 | 3 / 4097; 3 / 32769 | 1 MiB |
+| 100 MB, 512, 32 MB (BAT-009, 035, 070) | 4 | 128 | 1 | 4 / 129 | 1 MiB |
+| 4 GB / 1 GB, 512, 256 MB (BAT-002, 006, 007, 008) | 16 / 4 | 16 | 1 | 16 / 17 and 4 / 17 | 1 MiB |
+| 4352 MB, 512, 256 MB (SBM-001, BAT-003) | 17 | 16 | 2 | 18 / 34 | 1 MiB |
+| 8 GB, 512, 256 MB (BAT-004 uses 8 GB) | 32 | 16 | 2 | 33 / 34 | 1 MiB |
+| 5 GB, 512, 256 MB (BAT-044) | 20 | 16 | 2 | 21 / 34 | 1 MiB |
+| 8 GB, 512, 32 MB (SBM-014, 019, 021, 028) | 256 | 128 | 2 | 257 / 258 (bitmap entries at 128, 257 in the child) | 1 MiB |
+| 12 GB, 512, 32 MB (SBM-020) | 384 | 128 | 3 | 386 / 387 | 1 MiB |
+| 64 GB, 4096, 32 MB (SBM-015) | 2048 | 1024 | 2 | 2049 / 2050 | 1 MiB |
+| 33 GB, 4096, 1 MB (PARAM-025) | 33792 | 32768 | 2 | 33793 / 65538 | 1 MiB |
+| 131041 MB, 512, 1 MB (BAT-043) | 131041 | 4096 | 32 | 131072 / 131104 | exactly 1 MiB for dynamic (131072 x 8 = 1048576); 2 MiB for differencing (131104 x 8) |
+| 64 TB, 512, 1 MB (BAT-042, SBM-016) | 67108864 | 4096 | 16384 | 67125247 / 67125248 | 513 MiB (537001976 bytes dynamic; 537001984 differencing) |
+| 64 TB, 512, 256 MB (SIZE-002) | 262144 | 16 | 16384 | 278527 / 278528 | 3 MiB |
+| 64 TB, 4096, 1 MB; 4096, 256 MB (SIZE-002) | 67108864; 262144 | 32768; 128 | 2048 | 67110911 / 67110912; 264191 / 264192 | 513 MiB; 3 MiB |
+
+Bases by record (each repeats: header section as above, log, BAT, metadata, no payload block for a dynamic disk until written; Windows values `unobserved`):
+
+### fresh image: New-VHD -Path x.vhdx -SizeBytes 10GB (dynamic, default block size)
+Used by VHDX-HEADER-001..011, 014, 015, VHDX-IDENT-001..006, VHDX-LAYOUT-001..006, 008, VHDX-PARAM-001, 029, VHDX-BLOCK-004/007 (as base) and the file of VHDX-BAT-010. Fields: the first part's "fresh image: New-VHD dynamic" table, with BlockSize `unobserved` (power of 2, 1 to 256 MiB; entry counts in the table above for 1, 2, 32, 256 MiB). BLOCK-004's "every payload entry is a new block" is the spec's default state [ms-vhdx 2.5.1.1 line 398]. The "assumed layout" (log 1 MiB at 1 MiB, BAT at 2 MiB, metadata at 3 MiB, 4 MiB long) is used by VHDX-HEADER-003, 004, 005, 006, 007, 009, VHDX-IDENT-003, VHDX-LAYOUT-003 (append at 4194304), VHDX-BLOCK-011, 013, 015, 016 (BAT at 2097152, first block at 4 MiB) and VHDX-PLOC-002, 003, 004, 006, 011, 040 (metadata at 3145728, file 4 MiB, 6291456 after the edit), VHDX-SBM-005, 006 (child file 4 MiB). All of these are inside the spec bounds (1 MiB header + 1 MiB log + 1 MiB BAT + 1 MiB metadata = 4 MiB) and none is documented for Windows: `unobserved`. If the real file differs, those builds' fixed offsets (2097152, 3145728, 4194304) are wrong; each of these records says it checks the layout in Phase 2 before the edit, except VHDX-HEADER-003..009 and VHDX-LAYOUT-003 (their text states the layout as fact).
+
+### fresh image: New-VHD -Path x.vhdx -Dynamic -SizeBytes 1GB / 3MB (VHDX-PARAM-020, VHDX-SIZE-005, VHDX-SIZE-008, VHDX-USERMETA-015; parents of VHDX-PLOC-*, VHDX-SBM-008)
+Same structures; BlockSize `unobserved`; Virtual Disk Size 1073741824 or 3145728 [ms-vhdx 2.6.2.2]; Logical Sector Size 512 (4096 with `-LogicalSectorSizeBytes 4096` in the SIZE-008 variant); metadata region at least 1 MiB (the qemu-img comparison "1 MB in files from qemu-img" in the builds does not apply to Windows).
+
+### New-VHD with an explicit block size (BAT-002/003/004/006/007/008/009/011/033/035/041/042/043/044/060/070, BLOCK-002/003, PARAM-005/006/025/026/027, SBM-001, SIZE-002)
+Fields: as the dynamic table; BlockSize as given (reading 1, finding 2), Virtual Disk Size as given; BAT entries per the computed table above. The BAT region must hold at least the computed entries [ms-vhdx 2.5 line 370]; the exact region length (exactly 1 MiB for BAT-043's 131072 entries, 513 MiB for BAT-042, SBM-016) and whether Windows adds spare entries: `unobserved` (BAT-043 asks exactly this). VirtualDiskSize 64 TB is the spec maximum [ms-vhdx 2.6.2.2 line 520]; the BAT of a 64 TB, 1 MB-block disk is 513 MiB and fits the 32-bit region Length [ms-vhdx 2.2.3.2 line 241] (a 4 GiB or larger BAT region cannot be described: no build approaches it).
+
+### fresh image: New-VHD -Path x.vhdx -Fixed -SizeBytes S (BAT-001, 012, BLOCK-006, PARAM-002; BLOCK-018's base)
+As the first part's "-Fixed" table: payload entries FULLY_PRESENT with unique FileOffsetMB, blocks after the header section, last entry locates the last block [ms-vhdx 2.5 line 373; 2.5.1 line 384]. For S = 8 GB (BAT-012): payload blocks 8192 (1 MB blocks) to 32 (256 MB blocks); BAT entries 8193 to 33 (see table). File length at least S plus metadata overhead: `unobserved`. BlockSize and LeaveBlockAllocated `unobserved`.
+
+### fresh image: New-VHD child.vhdx -ParentPath parent.vhdx -Differencing (parent steps of every SBM/BAT/PLOC/BLOCK child)
+As the first part's differencing table. Round 2 additions: parent steps are New-VHD dynamic with the options listed per record (8 GB/32 MB, 12 GB/32 MB, 64 GB/4096/32 MB, 64 TB/1 MB, 1 GB, 4 GB or 1 GB / 256 MB); the child's Virtual Disk Size, block size (when `-BlockSizeBytes` is not given), logical and physical sector size and Virtual Disk ID derive from the parent (SDK and spec rules in the first part, line 47); BAT entries are the "diff" column. The parent locator (VHDX-PLOC-*) holds `parent_linkage` and at least one path key [ms-vhdx 2.6.2.6.3 lines 576-577]; offset and content of the locator inside the metadata region `unobserved` (VHDX-PLOC-002..004, 006, 011, 040 assume metadata at 3145728 and a 4 MiB file).
+
+## Records whose build the documents refuse, conflict with, or do not support
+
+Parameter combinations the parameter sets refuse or whose documents disagree:
+- VHDX-SBM-016: `New-VHD -Differencing -ParentPath -SizeBytes 64TB -BlockSizeBytes 1MB`: `-SizeBytes` is outside the parameter table's Differencing set and the SDK requires zero with a parent (finding 1).
+- VHDX-USERMETA-008, VHDX-USERMETA-009: `New-VHD -ParentPath ... -Differencing` is written without `-Path`, mandatory in every set.
+- VHDX-BAT-002, 003, 004 (fixed variants), VHDX-BAT-041 (fixed variant), VHDX-SBM-001 (fixed variant): `-Fixed` with a non-zero `-BlockSizeBytes`: accepted by the syntax, contradicted for fixed VHD 1 by the API text; `unobserved` for VHDX.
+- Every record in the `-BlockSizeBytes` list above: allowed by the structure page and the spec, refused by a literal reading of the CreateVirtualDisk remarks (finding 2).
+- VHDX-SBM-005, 006, 007: child `-BlockSizeBytes 32MB` over a parent of unstated block size (see Differencing section).
+
+Routes no document supports (the document gives the form but no step reaches it, or the step cannot be checked):
+- VHDX-BLOCK-012, 013, 016, 017 (UNMAPPED/UNDEFINED forms), VHDX-BLOCK-014 (child compaction), VHDX-SBM-009 (a bitmap entry PRESENT with no PARTIALLY_PRESENT block): the catalog's own builds say no page names the program that leaves them; Optimize-VHD's documented effect is "reclaims unused blocks as well as rearranges", not a BAT state.
+- VHDX-BLOCK-002, 003: "writes in non-sequential order" and "Optimize-VHD -Mode Quick rearranges blocks": the second is the only documented effect that could reorder; the first is a property of the stack's allocator: `unobserved`.
+- VHDX-HEADER-001, 002: "keep a file whose current header is the one at 64 KB (128 KB)": a selection among captures, no document controls which header a session leaves current.
+- VHDX-HEADER-017: the Disk2vhd writer route (only a qemu comment describes its output).
+- VHDX-PLOC-025, 027: paths over 259 characters need the machine's long-path setting; VHDX-PLOC-033, 024, 032: a volume GUID path and moving the file: environment steps, no cmdlet page.
+- Writes through an attached disk (VHDX-SBM-003/004/007/008/011/014/015/016/019/020/021/028, VHDX-BAT-001, VHDX-BLOCK-007): the raw-write mechanism is undocumented, and the resulting block states are `unobserved` (section above).
+
+Builds that name a base or sibling that is not a live record: VHDX-BLOCK-018 (VHDX-BAT-014), VHDX-BLOCK-035 and VHDX-INV-BAT-062 (VHDX-BAT-013), VHDX-SBM-003 and VHDX-SBM-011 (VHDX-BLOCK-009). VHDX-BLOCK-035 also states the "New-VHD default 32 MB" block size that no document gives (finding 3); VHDX-PARAM-005 states "the block size the dispatch gives for a dynamic VHDX from the Windows stack" is 32 MB, also without a document (it keeps a second run without `-BlockSizeBytes` to observe it).
+
+## Corrections
+line 11 (finding 4), line 45 and line 47: "the Differencing set lists an optional `-SizeBytes`" -> true of the syntax block only; the `-SizeBytes` parameter table lists DynamicWithoutSource and FixedWithoutSource only (both mandatory), so the page contradicts itself [P new-vhd.txt:40, 360-374].
+line 21 and line 34: "`-Dynamic` belongs to DynamicWithoutSource and DynamicWithSource [P new-vhd.txt:234-236, 392-398]" -> the `-Dynamic` parameter table names only DynamicWithoutSource [P new-vhd.txt:226-241]; DynamicWithSource has `[-Dynamic]` only in the syntax block [P new-vhd.txt:83]; lines 392-398 are the `-SourceDisk` table, not `-Dynamic`'s.
+line 26: the list of API block-size rules omits the CreateVirtualDisk remark that rejects any BlockSizeInBytes other than 0, 512 KB, 2 MB [CVD:132-134]; the statement "the API says ... multiple of 1 MB between 1 and 256 MB" is true of the structure page only.
+lines 89-103 (Set-VHD sections): the cmdlet has a third parameter set, DiskIdentifier (`-ResetDiskIdentifier`, `-Force`) [P set-vhd.txt:45-56, 252-264]; the sections' "Parameter rules" lines (94, 102) name only two.

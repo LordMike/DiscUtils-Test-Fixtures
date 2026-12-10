@@ -614,3 +614,305 @@ items are `unobserved`.
   1. VHDX-PLOC-005 variants (two-key locators) cannot come from `CreateVirtualDisk` by the documents; is a record whose main build is a writer and whose variants need a field edit one record with two build
      entries (conventions allow a list of recipes) or two cases?
   2. VHDX-USERMETA-007: if the API refuses a system GUID, may the build be only the field-edit recipe, with the writer attempt kept as `could-not-trigger` evidence? Rules section 4 does not say.
+
+=================================================================================================================================
+ROUND 2 (non-pilot builds: BAT, BLOCK, HEADER, PARAM, PLOC, SBM, SIZE, USERMETA). Sections below are appended; nothing above is changed.
+Sources added: `sdk-api` pages `ns-virtdisk-set_virtual_disk_info.md`, `nf-virtdisk-expandvirtualdisk.md`, `nf-virtdisk-setvirtualdiskmetadata.md`
+(re-read for limits), `ns-virtdisk-attach_virtual_disk_parameters.md`; `ms-vhdx` 2.4, 2.5.1.1, 2.5.1.2, 2.6.1, 2.6.2 and footnotes 6 to 9.
+=================================================================================================================================
+
+## Round 2: which non-pilot builds use which virtdisk route (index)
+Records whose `build` names a virtdisk function, or a front end of one (Mount-VHD = OpenVirtualDisk + AttachVirtualDisk; Optimize-VHD and
+`compact vdisk` = CompactVirtualDisk), and the section that covers each:
+| record | route in the build | section below |
+|---|---|---|
+| VHDX-BAT-002, -003, -004 | CreateVirtualDisk, `FULL_PHYSICAL_ALLOCATION` (fixed), 256 MB block, 512 B sectors | CreateVirtualDisk fixed VHDX with a large block size; Base: fixed 256 MB |
+| VHDX-BLOCK-006, VHDX-PARAM-002 | CreateVirtualDisk with `FULL_PHYSICAL_ALLOCATION` | same |
+| VHDX-SIZE-001 | CreateVirtualDisk `MaximumSize` 3 MB (dynamic and fixed) | CreateVirtualDisk MaximumSize at the 3 MB floor; Base: 3 MB |
+| VHDX-PARAM-010, -025 | CreateVirtualDisk Version2 `SectorSizeInBytes` 512 / 4096 | CreateVirtualDisk Version2 with 4096-byte sectors; Base: 4096 / 1 MB / 33 GB |
+| VHDX-PARAM-011 | SetVirtualDiskInformation `PHYSICAL_SECTOR_SIZE` | SetVirtualDiskInformation (round 2) |
+| VHDX-PLOC-001, -005 | CreateVirtualDisk with `ParentPath` | covered in round 1 (ParentPath section, bases PLOC-001 and PLOC-005); parent-locator rewrite below |
+| VHDX-USERMETA-001, -002, -004, -005, -006, -007, -008, -009, -015 | SetVirtualDiskMetadata (Get, Enumerate) | SetVirtualDiskMetadata (round 2) per record |
+| VHDX-BLOCK-012, -014, -017 | CompactVirtualDisk (candidate) | CompactVirtualDisk and block states (round 2) |
+| VHDX-BLOCK-002, -003, -007, VHDX-HEADER-001, -002, -014, VHDX-SBM-007, -008, -011, -014, -019, -020, -021, -028 | OpenVirtualDisk + AttachVirtualDisk read-write, writes through the attached disk, detach | AttachVirtualDisk read-write sessions (round 2) |
+No non-pilot build names ResizeVirtualDisk, ExpandVirtualDisk, MergeVirtualDisk, MirrorVirtualDisk, GetVirtualDiskInformation,
+DeleteVirtualDiskMetadata or EnumerateVirtualDiskMetadata as a step except USERMETA-001/-002 (Enumerate and Get as read-back); those sections of round 1 stand.
+
+## Round 2: CreateVirtualDisk fixed VHDX with a large block size (BAT-002, -003, -004, BLOCK-006, PARAM-002)
+- Path: Version2 parameters, `Flags` = `CREATE_VIRTUAL_DISK_FLAG_FULL_PHYSICAL_ALLOCATION` (0x1), mask 0, `ParentPath` and `SourcePath` NULL,
+  `BlockSizeInBytes` 268435456 (256 MB), `SectorSizeInBytes` 0 or 512. The flag is "used for the creation of a fixed VHD"; the page names no
+  VHDX exception. sdk-api:sdk-api-src/content/virtdisk/ne-virtdisk-create_virtual_disk_flag.md:64 FULL_PHYSICAL_ALLOCATION
+  sdk-api:sdk-api-src/content/virtdisk/ne-virtdisk-create_virtual_disk_flag.md:102 fixed
+- Guards: the invalid-parameter list in the create page allows a block size only of 0, 0x80000, 0x200000, which excludes 256 MB;
+  the Version2 field text for VHDX allows "a multiple of 1 MB between 1 and 256 MB". The two sentences disagree for 256 MB (round 1 shows
+  both). Which one the stack applies to a VHDX with Version2: `unobserved`. If the page's list wins, builds BAT-002/-003/-004 (256 MB blocks) fail
+  with `ERROR_INVALID_PARAMETER`. sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-createvirtualdisk.md:132
+  sdk-api:sdk-api-src/content/virtdisk/ns-virtdisk-create_virtual_disk_parameters.md:223 Version2.BlockSizeInBytes
+- Defaults: the sentence "0 is the only valid value" for fixed disks is the VHD 1 rule (Version2 text), not stated for VHDX.
+  sdk-api:sdk-api-src/content/virtdisk/ns-virtdisk-create_virtual_disk_parameters.md:223 Version2.BlockSizeInBytes
+  windows-sdk-virtdisk:virtdisk.h:224 default block size comment (fixed VHDs: block size N/A)
+  So for a fixed VHDX, a nonzero block size is neither documented as honoured nor refused: `unobserved`. A fixed VHDX still has a File Parameters
+  BlockSize (it is MUST at least 1 MB, power of 2). ms-vhdx:ms-vhdx.txt:511 BlockSize
+- Writes (documents): File Parameters BlockSize = the block size; BAT with one entry per payload block plus interleaved sector bitmap entries;
+  payload entries FULLY_PRESENT (6) with unique nonzero FileOffsetMB; sector bitmap entries NOT_PRESENT (0), the only state valid for fixed files.
+  ms-vhdx:ms-vhdx.txt:393 PAYLOAD_BLOCK_FULLY_PRESENT valid for all types
+  ms-vhdx:ms-vhdx.txt:449 fixed and dynamic sector bitmap entries MUST be NOT_PRESENT
+  ms-vhdx:ms-vhdx.txt:373 last BAT entry MUST locate the last payload block
+  ms-vhdx:ms-vhdx.txt:384 FileOffsetMB unique
+- Entry counts for the three BAT builds (formula of ms-vhdx:ms-vhdx.txt:374, chunk ratio = 2^23 * 512 / 2^28 = 16, ms-vhdx:ms-vhdx.txt:363):
+  | record | MaximumSize | payload blocks | BAT entries | sector bitmap entries (NOT_PRESENT) |
+  |---|---|---|---|---|
+  | VHDX-BAT-002 | 4 GiB (4294967296) | 16 | 16 + Fl(15/16) = 16 | 0 |
+  | VHDX-BAT-003 | 4352 MiB | 17 | 17 + Fl(16/16) = 18 | 1 (after payload entry 15) |
+  | VHDX-BAT-004 | 8 GiB | 32 | 32 + Fl(31/16) = 33 | 1 (after payload entry 15) |
+  The three sizes are multiples of 512 and at least 3 MB (guards above hold).
+- Parameter rules: `FULL_PHYSICAL_ALLOCATION` with `ParentPath` is outside the recommended combinations (round 1). The flag with `MaximumSize` of
+  8 GiB allocates the file: the file length is at least the sum of the payload blocks (8 GiB) plus structures; `unobserved` exactly.
+  sdk-api:sdk-api-src/content/virtdisk/ne-virtdisk-create_virtual_disk_flag.md:64 pre-allocate all physical space
+- LeaveBlockAllocated for the flag: `unobserved` (round 1). BLOCK-006 and PARAM-002 ("fixed VHDX has LeaveBlockAllocated"?) depend on it: the spec says the bit "is intended to be
+  used to create a fixed VHDX file that is fully provisioned", not that every fixed file has it. ms-vhdx:ms-vhdx.txt:512 LeaveBlockAllocated
+- Unobserved: whether the stack accepts 256 MB for a fixed VHDX; whether a fixed VHDX created by the API is zero-filled (block contents "can contain arbitrary data" for
+  fixed per the state text only for NOT_PRESENT; the allocated blocks are FULLY_PRESENT); FileOffsetMB values; file length; the order of BAT, metadata and payload.
+
+## Round 2: CreateVirtualDisk MaximumSize at the 3 MB floor (VHDX-SIZE-001)
+- Path: `MaximumSize` = 3145728 (3 MiB), Version2, flags 0 (dynamic) or `FULL_PHYSICAL_ALLOCATION` (fixed).
+- Guards: "less than 3 MB" is the refusal; 3 MB itself is not refused by that sentence. `MaximumSize` must be a multiple of `SectorSizeInBytes` (3145728 is a multiple of
+  512 and 4096). sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-createvirtualdisk.md:135 below 3 MB
+  sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-createvirtualdisk.md:137 alignment
+- Writes: VirtualDiskSize = 3145728. Payload blocks = Ceil(3 MiB / BlockSize): 2 for a 2 MiB block (the documented default; `unobserved` for VHDX), 3 for a 1 MiB block, 1 for a
+  4 MiB or larger block. Chunk ratio at 512 B: 2^23 * 512 / 2^21 = 2048; one chunk. Dynamic: BAT entries = payload blocks (no bitmap entry, because Fl((n-1)/2048) = 0).
+  ms-vhdx:ms-vhdx.txt:372 payload block count
+  ms-vhdx:ms-vhdx.txt:374 BAT entry count for dynamic and fixed
+- Unobserved: the 3 MB boundary itself (documented only as "less than 3 MB" refused; whether 3 MB passes is stated by the sentence's negation, not by an example); fixed variant file length.
+- Boundary note: the SIZE catalog records that sit just below 3 MB (2,999,999 or 2,097,152) cannot be built by the API: the documented refusal leaves no file. The page states no refusal for sizes
+  between 3 MB and the first block multiple. sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-createvirtualdisk.md:135
+
+## Round 2: CreateVirtualDisk Version2 with 4096-byte sectors (PARAM-010, PARAM-025)
+- Path: Version2, `SectorSizeInBytes` 4096, `PhysicalSectorSizeInBytes` 0 or 4096, `BlockSizeInBytes` 1048576 (PARAM-025), `MaximumSize` 33 GiB (35433480192), flags 0.
+- Guards: for VHDX "must be set to 512 (0x200) or 4096 (0x1000)"; `MaximumSize` aligned with 4096 (33 GiB is); 1 MiB is "a multiple of 1 MB between 1 and 256 MB" for Version2 and a power
+  of two, but absent from the create page's invalid-parameter list (0, 0x80000, 0x200000): the same disagreement as for 256 MB. Version1 cannot be used (512 only).
+  sdk-api:sdk-api-src/content/virtdisk/ns-virtdisk-create_virtual_disk_parameters.md:270 Version2.SectorSizeInBytes
+  sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-createvirtualdisk.md:132 block size list
+  sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-createvirtualdisk.md:137 alignment
+- Writes: Logical Sector Size item 4096; Physical Sector Size item `unobserved` when 0 (round 1); BAT: payload blocks = 33 * 1024 = 33792; chunk ratio = 2^23 * 4096 / 2^20 = 32768;
+  entries = 33792 + Fl(33791 / 32768) = 33793; the one sector bitmap entry (NOT_PRESENT) sits after payload entry 32767 (index 32768).
+  ms-vhdx:ms-vhdx.txt:363 chunk ratio and chunk size
+  ms-vhdx:ms-vhdx.txt:374 BAT entry count
+  ms-vhdx:ms-vhdx.txt:449 dynamic sector bitmap entries NOT_PRESENT
+  The BAT region needs 33793 * 8 = 270,344 bytes: one 1 MB region is enough (region Length a multiple of 1 MB, ms-vhdx:ms-vhdx.txt:241); the region size the stack picks: `unobserved`.
+- Unobserved: all offsets, the default Physical Sector Size item for 4096 logical, whether the stack refuses 1 MiB (see the disagreement).
+- PARAM-010 (512 and 4096 once each, 10 GB): the same section with `MaximumSize` 10 GiB: 512 B / 2 MiB block gives 5120 payload blocks, ratio 2048, entries 5120 + Fl(5119/2048) = 5122
+  (block size by default `unobserved`; shown for the documented 2 MiB); 4096 B / 2 MiB: ratio 16384, entries 5120 + Fl(5119/16384) = 5120.
+
+## Round 2: SetVirtualDiskInformation (PARAM-011) and the other set versions
+- Path: handle from `OpenVirtualDisk` with `VIRTUAL_DISK_ACCESS_METAOPS` (round 1); `SET_VIRTUAL_DISK_INFO` Version 4 (`SET_VIRTUAL_DISK_INFO_PHYSICAL_SECTOR_SIZE`), field `VhdPhysicalSectorSize` (ULONG);
+  "Sets the physical sector size reported by the VHD"; Windows 8 and later.
+  sdk-api:sdk-api-src/content/virtdisk/ns-virtdisk-set_virtual_disk_info.md:94 VhdPhysicalSectorSize
+  windows-sdk-virtdisk:virtdisk.h:866 VhdPhysicalSectorSize
+- Guards: the structure page states no allowed values and no rule against a physical size smaller than the logical size: `unobserved` for 512 physical on a 4096-logical file, and for any value other than
+  512 and 4096 (file format: PhysicalSectorSize "MUST be 512 or 4096"; ms-vhdx:ms-vhdx.txt:538 PhysicalSectorSize). Round 1 guards (not attached, caller READ|WRITE) stand.
+- Writes: the Physical Sector Size item (4 bytes) in place; DataWriteGuid changes if the change is user-visible (a reported sector size is observable: sector size changes are named as user-visible
+  in the spec header text "disk size or sector size", ms-vhdx:ms-vhdx.txt:207 request that could affect user-visible metadata such as the disk size or sector size). Whether the stack changes
+  DataWriteGuid: `unobserved`. Logical Sector Size, BAT, BlockSize unchanged by the call (the call names the physical field only; the chunk ratio uses the logical size only,
+  ms-vhdx:ms-vhdx.txt:363).
+- Other versions the catalog's builds do not use but whose pages are now read: 1 PARENT_PATH, 3 PARENT_PATH_WITH_DEPTH (`ChildDepth`, `ParentFilePath`), 2 IDENTIFIER, 5 VIRTUAL_DISK_ID (Windows 8.1),
+  6 CHANGE_TRACKING_STATE (Windows 10; `ChangeTrackingEnabled`), 7 PARENT_LOCATOR (`LinkageId` + `ParentFilePath`, Windows 10).
+  sdk-api:sdk-api-src/content/virtdisk/ns-virtdisk-set_virtual_disk_info.md:79 ParentPathWithDepthInfo
+  sdk-api:sdk-api-src/content/virtdisk/ns-virtdisk-set_virtual_disk_info.md:99 VirtualDiskId
+  sdk-api:sdk-api-src/content/virtdisk/ns-virtdisk-set_virtual_disk_info.md:106 ChangeTrackingEnabled
+  sdk-api:sdk-api-src/content/virtdisk/ns-virtdisk-set_virtual_disk_info.md:113 ParentLocator
+  windows-sdk-virtdisk:virtdisk.h:844 SET_VIRTUAL_DISK_INFO_PARENT_LOCATOR
+  Version 7 is the documented API route to a locator whose `parent_linkage` the caller chooses (round 1): which keys it writes (`relative_path`, `volume_path`, `absolute_win32_path`) and whether it
+  removes the other keys: `unobserved`. The version-5 route sets the Virtual Disk ID item (the Virtual Disk ID item is IsVirtualDisk True, ms-vhdx:ms-vhdx.txt:502 known items).
+- Unobserved: the file bytes for all versions.
+
+## Round 2: ExpandVirtualDisk (page now read; round 1 line 380 said not read)
+- Path: `ExpandVirtualDisk(handle, Flags, Parameters, Overlapped)`; handle opened with `VIRTUAL_DISK_ACCESS_METAOPS`; `Flags` must be `EXPAND_VIRTUAL_DISK_FLAG_NONE` per the page (header adds
+  NOTIFY_CHANGE 0x1); `EXPAND_VIRTUAL_DISK_PARAMETERS` Version1 `NewSize`.
+  sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-expandvirtualdisk.md:59 METAOPS handle
+  sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-expandvirtualdisk.md:63 flags NONE
+  windows-sdk-virtdisk:virtdisk.h:1095 EXPAND_VIRTUAL_DISK_FLAG_NOTIFY_CHANGE
+- Guards: "valid only for fixed and expandable virtual disks and will invalidate a differencing virtual disk chain"; the disk must be detached; READ|WRITE on the backing store.
+  sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-expandvirtualdisk.md:85 invalidates chain
+  sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-expandvirtualdisk.md:87 detached
+  sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-expandvirtualdisk.md:89 READ|WRITE
+- Writes: "in-place"; for an expandable disk "may not result in a larger file". By the spec: Virtual Disk Size item changes, DataWriteGuid changes; new blocks of a dynamic file start NOT_PRESENT.
+  sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-expandvirtualdisk.md:83 in place
+  sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-expandvirtualdisk.md:91 file may not grow
+  ms-vhdx:ms-vhdx.txt:398 new blocks NOT_PRESENT
+- Unobserved: everything on disk; whether the BAT moves.
+
+## Round 2: SetVirtualDiskMetadata (USERMETA-001, -002, -004, -005, -006, -007, -008, -009, -015)
+Common facts (all nine records start from a fresh dynamic image; the `requires` chain is USERMETA-001 <- META-001):
+- Path: `OpenVirtualDisk(DeviceId 3)` with an access mask (`unobserved` which: the four metadata pages name none) -> `SetVirtualDiskMetadata(handle, &Item, MetaDataSize, MetaData)` -> close.
+  The header declares `MetaDataSize` as a ULONG passed by value; the page text says "Address of a ULONG" (stale: the page and the prototype differ; the prototype decides what a caller compiles).
+  windows-sdk-virtdisk:virtdisk.h:911 SetVirtualDiskMetadata
+  windows-sdk-virtdisk:virtdisk.h:916 MetaDataSize ULONG by value
+  sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-setvirtualdiskmetadata.md:65 MetaDataSize (describes an address)
+- Guards (all that any document states): `Item` not the NULL GUID. sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-setvirtualdiskmetadata.md:63 Item
+  The page's only other statement: "Specific VHD file types have a maximum size per metadata element ... a maximum number of total metadata entries and total metadata size" with no numbers.
+  sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-setvirtualdiskmetadata.md:69 limits
+  No failure code is named on the page; `ERROR_INSUFFICIENT_BUFFER` is documented for Get and Enumerate only (round 1).
+- Metadata region bounds that hold for every record below (MS-VHDX): table 64 KB at region start (32-byte header, 32-byte entries); EntryCount at most 2,047; each item Offset at least 65,536 relative to
+  the region start, entirely inside the region, non-overlapping, Length at most 1,048,576; at most 1,024 entries with IsUser; (ItemId, IsUser) unique. The region Length is a multiple of 1 MB and at
+  least 1 MB. ms-vhdx:ms-vhdx.txt:457 region layout; ms-vhdx:ms-vhdx.txt:475 EntryCount; ms-vhdx:ms-vhdx.txt:488 (ItemId, IsUser) unique; ms-vhdx:ms-vhdx.txt:489 Offset; ms-vhdx:ms-vhdx.txt:490 Length;
+  ms-vhdx:ms-vhdx.txt:491 IsUser limit; ms-vhdx:ms-vhdx.txt:241 region Length multiple of 1 MB
+- The five system items in a fresh dynamic file are 8 + 8 + 16 + 4 + 4 = 40 bytes (File Parameters 8, Virtual Disk Size 8, Virtual Disk ID 16, Logical 4, Physical 4;
+  Parent Locator is absent), none with IsUser: so a 1 MB region has 1,048,576 - 65,536 = 983,040 bytes for items, of which 40 are taken.
+  ms-vhdx:ms-vhdx.txt:499 known items; ms-vhdx:ms-vhdx.txt:509 File Parameters 8 bytes; ms-vhdx:ms-vhdx.txt:518 Virtual Disk Size 8 bytes
+  (item lengths for Virtual Disk ID, Logical and Physical Sector Size are 16, 4 and 4: ms-vhdx:ms-vhdx.txt:528 Virtual Disk ID, ms-vhdx:ms-vhdx.txt:533 LogicalSectorSize, ms-vhdx:ms-vhdx.txt:538 PhysicalSectorSize)
+- What the call writes: `unobserved` by every document (round 1). The flags the stack gives the new entry (IsUser 1, IsVirtualDisk 0 or 1, IsRequired 0 or 1) are `unobserved`; no page states
+  `IsUser`. A caller cannot pass the flags: the call has no flag parameter, so the three bits are the stack's choice for every record below. Item placement (offset), whether the item area is
+  rewritten in place on a second set of the same GUID: `unobserved`. The edit goes through the log by the spec rule for metadata updates (round 1): `unobserved` for the stack.
+Per record:
+- VHDX-USERMETA-001 (one item, small buffer): supported route (the call exists, Item not NULL). Expected writes by the spec: EntryCount 5 -> 6, one new entry, one item of `MetaDataSize` bytes at Offset >= 65,536.
+  Read-back by Get and Enumerate: documented functions (round 1); that Enumerate lists the GUID: documented only as "enumerates the metadata" in outline, whether system items are also listed is `unobserved`.
+  sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-enumeratevirtualdiskmetadata.md:61 NumberOfItems
+- VHDX-USERMETA-002 (two or more GUIDs): same, EntryCount 5 + n. No document limits n except the file format's 1,024 IsUser entries and the 2,047 table entries.
+- VHDX-USERMETA-004 (1,024 GUIDs): the count is the spec's maximum for IsUser entries (1,024); the table then holds 1,029 entries, inside the 2,047 limit. Items must fit the region:
+  with a 1 MB region the 1,024 items total at most 983,040 - 40 = 983,000 bytes, so at most 959 bytes each on average (983,000 / 1,024 = 959.96); the build's payload size is a free choice and
+  a payload of 1 to 16 bytes always fits. The 1,025th IsUser entry would make the table invalid: whether the API refuses it, and with which code: `unobserved`.
+  ms-vhdx:ms-vhdx.txt:491 IsUser limit
+- VHDX-USERMETA-005 (`MetaDataSize` 0): the spec allows Length 0 with Offset 0 ("present but empty"); whether the API accepts 0 bytes, or refuses with `ERROR_INVALID_PARAMETER`: `unobserved`.
+  The header annotation `_In_reads_bytes_(MetaDataSize)` allows a zero count. ms-vhdx:ms-vhdx.txt:490 Length zero; windows-sdk-virtdisk:virtdisk.h:917 _In_reads_bytes_(MetaDataSize)
+- VHDX-USERMETA-006 (1 MiB item): the file format allows Length 1,048,576 (maximum). The API's own limit is `unobserved`. A 1 MiB item needs 65,536 + 1,048,576 + 40 = 1,114,152 bytes: the metadata region
+  must be 2 MiB or more (region Length multiple of 1 MB). Whether a fresh image has such a region: `unobserved`; the 1 MB regions that qemu-img writes (and those documented for New-VHD in the catalog
+  build text) do not fit it. The documents give no way to ask CreateVirtualDisk for a larger metadata region (no parameter in Version1 to Version4 names one, windows-sdk-virtdisk:virtdisk.h:252 Version1
+  to windows-sdk-virtdisk:virtdisk.h:294 Version4). So this build, as written (a writer-only route on a fresh image), has no documented way to the form; the field-edit fallback is the only way
+  the documents support and is outside this unit.
+- VHDX-USERMETA-007 (Item equals a system ItemID, e.g. 2FA54224-CD1B-4876-B211-5DBED83BF4B8): no document says refuse or allow; the form (ItemId, IsUser 1) beside (ItemId, IsUser 0) is valid by the
+  uniqueness rule (ms-vhdx:ms-vhdx.txt:488). The stack's behaviour: `unobserved`. Round 1 marked this the build most likely to fail; unchanged.
+- VHDX-USERMETA-008 (`IsVirtualDisk` set, copy to a fork) and VHDX-USERMETA-009 (clear, not copied): the build is conditional ("if the written entry has ..."); the call has no flag parameter, so a Phase 2
+  run can show only the one the stack writes, never both. A forked child (CreateVirtualDisk with `ParentPath`, no `DO_NOT_COPY_METADATA_FROM_PARENT`) copies items with IsVirtualDisk set per the spec;
+  the flag 0x4 skips the copy ("do not copy initial virtual disk metadata ... from the parent").
+  ms-vhdx:ms-vhdx.txt:492 fork copies IsVirtualDisk items
+  sdk-api:sdk-api-src/content/virtdisk/ne-virtdisk-create_virtual_disk_flag.md:80 DO_NOT_COPY_METADATA_FROM_PARENT
+  Whether the stack copies user items by this rule (the spec says MUST for IsVirtualDisk items): `unobserved` for a flag value the API chooses. Only one of the two records can come from the API;
+  the other needs a hex edit of the flag bit (bit 1 of the 32-bit flag word, flag word at entry offset 24; ms-vhdx:ms-vhdx.txt:486).
+- VHDX-USERMETA-015 (one-byte item): Length 1 is the smallest nonzero length; the item sits at Offset >= 65,536 and, being unaligned, may start at any byte. Supported by the documents as a
+  call; the stack's acceptance of 1 byte is `unobserved` (no minimum is stated).
+- Parameter rules: no relation to `OpenVirtualDisk` flags or `CreateVirtualDisk` parameters is documented. Whether the set needs the disk detached: `unobserved` (not stated by the four pages;
+  the same pages state no access mask).
+
+## Round 2: CompactVirtualDisk and block states (BLOCK-012, -014, -017)
+- Path: `OpenVirtualDisk` with METAOPS (and ATTACH_RO for the file-system-aware kind), `CompactVirtualDisk(handle, COMPACT_VIRTUAL_DISK_FLAG_NONE, NULL or parameters, NULL)` (round 1).
+  The Optimize-VHD cmdlet and `compact vdisk` are other front ends (not this unit).
+- Guards: dynamic or differencing only (page line 93); `compact vdisk` is documented for dynamically expanding VHDs only (the catalog build text points at the diskpart pages).
+  sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-compactvirtualdisk.md:93 dynamic or differencing
+- Writes (documents): "reduces the size of a VHD backing store file"; no page names a block state. The spec says UNMAPPED is the state of a block whose sectors were all issued an UNMAP command
+  (a guest-issued command), ZERO is a state a block may be in "defined to be zero", and NOT_PRESENT with FileOffsetMB reserved: so BLOCK-012 (FileOffsetMB zero) could be any of NOT_PRESENT (reserved
+  offset), ZERO (reserved offset), UNDEFINED or UNMAPPED with the field set to zero (ms-vhdx options at 2.5.1.1). Which of them Compact writes is `unobserved`; a document-supported route to
+  UNMAPPED is the guest trim, not Compact.
+  ms-vhdx:ms-vhdx.txt:405 NOT_PRESENT FileOffsetMB reserved
+  ms-vhdx:ms-vhdx.txt:408 UNDEFINED FileOffsetMB options
+  ms-vhdx:ms-vhdx.txt:418 ZERO FileOffsetMB reserved
+  ms-vhdx:ms-vhdx.txt:420 UNMAPPED
+  ms-vhdx:ms-vhdx.txt:128 UNMAP command optimises the file size
+- Differencing: a differencing child may be compacted per the page (line 93), but its PARTIALLY_PRESENT blocks and the sector bitmap blocks are not mentioned: `unobserved` for BLOCK-014 and -017.
+- Unobserved: the resulting BAT states, offsets and file length; whether the log is used; whether a fixed disk is refused (round 1 says the page limits the call to dynamic or differencing).
+
+## Round 2: AttachVirtualDisk read-write sessions (BLOCK-002, -003, -007, HEADER-001, -002, -014, SBM-007, -008, -011, -014, -019, -020, -021, -028)
+- Path: `OpenVirtualDisk(ATTACH_RW)`, `AttachVirtualDisk(handle, NULL, flags 0, 0, NULL, NULL)`, guest writes to the attached disk, `DetachVirtualDisk` or close handle (round 1 for the guards). Mount-VHD is the
+  cmdlet front end. Needs `SE_MANAGE_VOLUME_PRIVILEGE` (elevation): Phase 2 only.
+  sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-attachvirtualdisk.md:126 privilege
+  sdk-api:sdk-api-src/content/virtdisk/ns-virtdisk-attach_virtual_disk_parameters.md:64 Version
+- Writes by the document set (spec rules binding on any implementation, applied to the SBM builds):
+  - First write after the open: headers updated first, new FileWriteGuid; the first user-visible change gives a new DataWriteGuid. ms-vhdx:ms-vhdx.txt:196 FileWriteGuid; ms-vhdx:ms-vhdx.txt:197 DataWriteGuid;
+    ms-vhdx:ms-vhdx.txt:206 headers updated first.
+  - Which of the two headers becomes current: the spec's procedure is that the out-of-date header is overwritten with the higher SequenceNumber, so the current header alternates between updates;
+    "can follow", not MUST. ms-vhdx:ms-vhdx.txt:208 procedure; ms-vhdx:ms-vhdx.txt:195 SequenceNumber. HEADER-001 (current at 64 KB) and HEADER-002 (current at 128 KB): both come from the number
+    of header updates (odd or even), which no document gives for the Windows stack across create, open and close: `unobserved`; Phase 2 keeps whichever session count gives each.
+  - A guest write into a payload block of a differencing file: the entry becomes PARTIALLY_PRESENT with the sector bitmap block allocated and the covering bits set to 1 (bit 0 of byte 0 is the first
+    sector of the chunk), or FULLY_PRESENT. ms-vhdx:ms-vhdx.txt:362 bitmap bits; ms-vhdx:ms-vhdx.txt:436 PARTIALLY_PRESENT needs the bitmap allocated and valid;
+    ms-vhdx:ms-vhdx.txt:455 bitmap entry PRESENT when any block is PARTIALLY_PRESENT. The spec does not say which a write that fills a whole block, or part of one, produces: the choice is the stack's.
+    SBM-007 ("all sectors of block 1") and SBM-028 ("last sector of chunk 0"): the resulting states (FULLY_PRESENT vs PARTIALLY_PRESENT with an all-ones bitmap) are `unobserved`.
+  - Chunk position of the writes: chunk size = 2^23 * logical sector size = 4 GiB at 512 B (ms-vhdx:ms-vhdx.txt:363), so virtual offset 4294967296 is the first sector of chunk 1 and 4294966784 is the last
+    sector (2^23 - 1) of chunk 0, as the builds state. A differencing parent smaller than one chunk (SBM-008) has one chunk: one sector bitmap entry (formula at ms-vhdx:ms-vhdx.txt:375).
+  - New blocks of a dynamic file: NOT_PRESENT until written; the written block goes FULLY_PRESENT. ms-vhdx:ms-vhdx.txt:398 default state; ms-vhdx:ms-vhdx.txt:393 FULLY_PRESENT valid for dynamic.
+  - Payload offsets and the order in which blocks are appended: `unobserved`. BLOCK-002 and BLOCK-003 (blocks written out of order or rearranged) need the offsets to be non-monotonic in the BAT: no
+    document says the stack appends the new block at the end of the file rather than reusing free space: `unobserved`.
+- Not documented: the raw-device write of non-zero data the SBM builds describe is a guest operation outside virtdisk.
+- Unobserved: every byte listed above.
+
+## Round 2: parent locator rewrites and ParentPath bases (PLOC-001, PLOC-005)
+- PLOC-001: the supported route stands (round 1): `ParentPath` fully qualified, `MaximumSize` 0, Version2. The locator's exact bytes are `unobserved`.
+- PLOC-005 (all three path keys): not supported (round 1). The nearest documented route is `SetVirtualDiskInformation` Version 7 (`LinkageId`, `ParentFilePath`), which names one path and so cannot be shown to write three keys.
+  sdk-api:sdk-api-src/content/virtdisk/ns-virtdisk-set_virtual_disk_info.md:113 ParentLocator
+- Bounds on the locator the spec fixes (for a checker): LocatorType 16 bytes, Reserved 2, KeyValueCount 2, entries 12 bytes each, offsets relative to the item start, strings UTF-16 without NUL.
+  ms-vhdx:ms-vhdx.txt:543 item layout; ms-vhdx:ms-vhdx.txt:551 entry layout; ms-vhdx:ms-vhdx.txt:577 path keys
+
+=================================================================================================================================
+
+## Base layouts (round 2)
+
+### fresh image: CreateVirtualDisk VHDX fixed, 256 MB blocks, 512 B sectors (BAT-002, -003, -004; the base of BLOCK-006 and PARAM-002 with the block size changed)
+Options: Version2; mask 0; `Flags` 0x1; `BlockSizeInBytes` 268435456; `SectorSizeInBytes` 0 or 512; `MaximumSize` 4 GiB / 4352 MiB / 8 GiB; `ParentPath`, `SourcePath` NULL.
+| structure | offset | size | value / checksum | pointer or `unobserved` |
+|---|---|---|---|---|
+| header section | 0 | 1,048,576 | as the round 1 table | ms-vhdx:ms-vhdx.txt:147 |
+| File Parameters item | `unobserved` | 8 | BlockSize 268,435,456 if the stack honours it for a fixed VHDX (else `unobserved`); LeaveBlockAllocated `unobserved`; HasParent 0 | ms-vhdx:ms-vhdx.txt:511 |
+| Virtual Disk Size item | `unobserved` | 8 | 4,294,967,296 / 4,563,402,752 / 8,589,934,592 | ms-vhdx:ms-vhdx.txt:520 |
+| Logical, Physical Sector Size items | `unobserved` | 4, 4 | 512; physical `unobserved` | ms-vhdx:ms-vhdx.txt:533 |
+| BAT | BAT region | 8 * entries | 16 / 18 / 33 entries; payload entries 6; the one sector bitmap entry (BAT-003 index 16, BAT-004 index 16) 0 | ms-vhdx:ms-vhdx.txt:374; ms-vhdx:ms-vhdx.txt:393; ms-vhdx:ms-vhdx.txt:449 |
+| BAT region length | `unobserved` | multiple of 1 MB, at least 1 MB (a few hundred bytes of entries) | | ms-vhdx:ms-vhdx.txt:241 |
+| payload blocks | `unobserved`, each at a 1 MB multiple | 256 MB each, 16 / 17 / 32 of them | FileOffsetMB unique; all present | ms-vhdx:ms-vhdx.txt:384 |
+File length: `unobserved`. Bounds: header section 1 MB + BAT region >= 1 MB + metadata region >= 1 MB + (log >= 1 MB if present) + payload 4,294,967,296 / 4,563,402,752 / 8,589,934,592 bytes: at least
+payload + 3 MB (4 MB with a log), a multiple of 1 MB. Notes: bases BAT-002, BAT-003, BAT-004; if the stack refuses 256 MB for a fixed VHDX these three have no virtdisk build.
+
+### fresh image: CreateVirtualDisk VHDX dynamic or fixed, MaximumSize 3 MiB (VHDX-SIZE-001)
+| structure | offset | size | value / checksum | pointer or `unobserved` |
+|---|---|---|---|---|
+| Virtual Disk Size item | `unobserved` | 8 | 3,145,728 | ms-vhdx:ms-vhdx.txt:520 |
+| BAT | BAT region | 8 * entries | dynamic with the documented 2 MiB block: 2 entries, both NOT_PRESENT; with 1 MiB: 3; fixed: all FULLY_PRESENT | ms-vhdx:ms-vhdx.txt:374; ms-vhdx:ms-vhdx.txt:398 |
+| other structures | | | as the round 1 dynamic base | |
+File length: dynamic `unobserved` (bounds: at least 3 MB, a multiple of 1 MB; "initially around 2 MB" for a 2 GB disk is the spec's glossary example, ms-vhdx:ms-vhdx.txt:112); fixed: at least 3 MiB payload
+(rounded up to the block) + 3 MB of structures. Notes: SIZE-001 variants (dynamic and fixed).
+
+### fresh image: CreateVirtualDisk VHDX dynamic, 4096 B sectors, 1 MiB blocks, 33 GiB (PARAM-025)
+| structure | offset | size | value / checksum | pointer or `unobserved` |
+|---|---|---|---|---|
+| Virtual Disk Size item | `unobserved` | 8 | 35,433,480,192 | ms-vhdx:ms-vhdx.txt:520 |
+| Logical Sector Size item | `unobserved` | 4 | 4096 | ms-vhdx:ms-vhdx.txt:533 |
+| Physical Sector Size item | `unobserved` | 4 | the call's `PhysicalSectorSizeInBytes` (0 gives `unobserved`; 4096 if given) | ms-vhdx:ms-vhdx.txt:538 |
+| File Parameters item | `unobserved` | 8 | BlockSize 1,048,576 (the lower bound; the API page's invalid-parameter list conflicts, see the section above) | ms-vhdx:ms-vhdx.txt:511 |
+| BAT | BAT region | 33,793 * 8 = 270,344 | payload entries 0 (33,792), one sector bitmap entry 0 at index 32,768 | ms-vhdx:ms-vhdx.txt:374; ms-vhdx:ms-vhdx.txt:449 |
+| BAT region length | `unobserved` | 1 MB at least (270,344 rounds up to 1,048,576) | | ms-vhdx:ms-vhdx.txt:241 |
+File length: `unobserved`, a multiple of 1 MB, at least 3 MB. Notes: PARAM-025; the file stays small because dynamic.
+
+### fresh image: SetVirtualDiskMetadata items on a dynamic base (USERMETA-001, -002, -004, -005, -006, -007, -008, -009, -015)
+| structure | offset | size | value / checksum | pointer or `unobserved` |
+|---|---|---|---|---|
+| base | as the round 1 dynamic base | | EntryCount 5 | |
+| user entries | in the metadata table after the system entries or at any free slot (order `unobserved`) | 32 each | ItemID = the GUID given; Offset >= 65,536; Length = `MetaDataSize`; flags IsUser (`unobserved` if 1), IsVirtualDisk and IsRequired `unobserved`; Reserved and Reserved2 0 | ms-vhdx:ms-vhdx.txt:488; ms-vhdx:ms-vhdx.txt:489; ms-vhdx:ms-vhdx.txt:490; ms-vhdx:ms-vhdx.txt:486 |
+| user items | `unobserved` | 1 (015), 0 (005, Offset 0), any (001, 002), 1,048,576 (006) | the buffer bytes | ms-vhdx:ms-vhdx.txt:490 |
+| EntryCount | metadata table header offset 10 | 2 | 6 (001, 005, 006, 007, 008, 009, 015), 5 + n (002), 1,029 (004) | ms-vhdx:ms-vhdx.txt:475 |
+Region bounds per record: 001, 002, 005, 007, 008, 009, 015 fit a 1 MB region; 004 fits a 1 MB region only if the item sizes sum to at most 983,000 bytes; 006 needs a region of at least 2 MB (1,114,152 bytes
+of table and items, rounded to 2,097,152). The region size the stack creates: `unobserved`. File length: `unobserved`; for 006 at least 1 MB more than the dynamic base if the region is 2 MB.
+
+### Bases named by case ID that are virtdisk-created (round 2 additions)
+- VHDX-BLOCK-004 (dynamic image, nothing written): base = the round 1 dynamic base; every payload BAT entry NOT_PRESENT; no payload block in the file. ms-vhdx:ms-vhdx.txt:398
+- VHDX-META-001 (`New-VHD -SizeBytes 10GB` default dynamic): base = the round 1 dynamic base at 10 GiB: payload blocks with the documented 2 MiB block 5120, ratio 2048, entries 5120 + Fl(5119/2048) = 5122;
+  with a 32 MiB block (the Windows default is `unobserved`) 320 blocks, ratio 128, entries 320 + Fl(319/128) = 322. ms-vhdx:ms-vhdx.txt:374
+- VHDX-USERMETA-001 / -002: the section above (EntryCount 6 / 5 + n).
+- VHDX-DIFF-001: round 1 (the with-ParentPath base); VHDX-DIFF-002: three files, round 1.
+
+## Corrections
+line 380: "Its page was not read for this trace." -> the ExpandVirtualDisk page was read in round 2: METAOPS handle, flags NONE, detached, READ|WRITE, valid for fixed and expandable disks only, invalidates a differencing chain
+[sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-expandvirtualdisk.md:59 ExpandVirtualDisk METAOPS; sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-expandvirtualdisk.md:85 invalidates chain]
+line 310: "`SetVirtualDiskMetadata(handle, const GUID *Item, ULONG MetaDataSize, ...)`": right by the header; the page describes `MetaDataSize` as "Address of a ULONG" (the page is stale)
+[windows-sdk-virtdisk:virtdisk.h:916 MetaDataSize; sdk-api:sdk-api-src/content/virtdisk/nf-virtdisk-setvirtualdiskmetadata.md:65 MetaDataSize]
+
+## Round 2: counts and records using a route no document supports
+- Sections added: 11 (the index, fixed VHDX with a large block, 3 MB floor, 4096 sector sizes, SetVirtualDiskInformation, ExpandVirtualDisk, SetVirtualDiskMetadata per record, Compact and block states, attach
+  sessions, parent locator); bases laid out: 4 fresh images + 5 case bases.
+- Records whose build uses a route no document supports (the document set does not say the stack produces the stated form):
+  - VHDX-BAT-002, VHDX-BAT-003, VHDX-BAT-004: 256 MB block size on a fixed VHDX through the API (the create page's list and the Version2 text disagree; fixed disks "block size N/A").
+  - VHDX-PLOC-005: three path keys from `CreateVirtualDisk`.
+  - VHDX-USERMETA-006: a 1 MiB item on a fresh image (no documented way to a 2 MiB metadata region).
+  - VHDX-USERMETA-007: a system ItemID through `SetVirtualDiskMetadata` (no statement).
+  - VHDX-USERMETA-005: size 0 (no statement); VHDX-USERMETA-008 and VHDX-USERMETA-009: only one of the pair can come from the API (the flag is not a parameter); VHDX-USERMETA-004: the 1,025th entry (not in the build, but the bound is not documented).
+  - VHDX-BLOCK-012, VHDX-BLOCK-014, VHDX-BLOCK-017: no document says that Compact, Optimize or a guest trim leaves the stated BAT state (UNMAPPED / ZERO with FileOffsetMB zero); for -014 and -017 the `compact vdisk`
+    route is documented for non-differencing disks only.
+  - VHDX-SBM-007, -008, -011, -014, -019, -020, -021, -028: the block states after a guest write (PARTIALLY_PRESENT with bitmap bits vs FULLY_PRESENT) are the stack's choice; no document fixes them.
+  - VHDX-HEADER-001, VHDX-HEADER-002: which header is current after a count of sessions.
+  - VHDX-BLOCK-002, VHDX-BLOCK-003: out-of-order block offsets from guest writes.
