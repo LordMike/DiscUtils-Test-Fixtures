@@ -98,3 +98,6 @@ nobody had listed, add it as a new `hypothesis` case; do not bend the current on
 ## Report
 
 One line per case: ID, outcome, attempts used, and the one thing learned that was not in the catalog before.
+
+Then update `catalog/<fs>/README.md` (conventions section 1; rewrite, never append): cases proven and could-not-trigger under State,
+what is still unbuilt under Known gaps, and remove from For the next phase what this batch has done.

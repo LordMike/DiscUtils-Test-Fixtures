@@ -108,4 +108,5 @@ this recipe does, but one built on a reused disk may carry old data in free spac
 ## Report
 
 Finish with: images built, their sizes and hashes, anything that had to deviate from the plan, and then run `corpus-describe`. A build
-is not finished until the evidence report says its cases are present.
+is not finished until the evidence report says its cases are present. Update images built under State in `catalog/<fs>/README.md`
+(conventions section 1).

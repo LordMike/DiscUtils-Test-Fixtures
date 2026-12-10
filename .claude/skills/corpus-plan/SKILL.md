@@ -99,3 +99,6 @@ produce, costs an image of its own and is not worth it within the budget. A pers
 
 Finish with: the number of images by kind, cases covered out of cases proven, what the last image added (so the budget can be
 reconsidered), and the not-covered list.
+
+Then update `catalog/<fs>/README.md` (conventions section 1; rewrite, never append): images planned by kind and cases covered under
+State, and the not-covered count under Known gaps (the list itself is `not-covered.md`).

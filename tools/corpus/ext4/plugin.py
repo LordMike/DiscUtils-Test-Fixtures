@@ -4,7 +4,7 @@ The common tools load this file with gitrel.load_plugin("ext4") and look up the 
 uses and its default when one is missing.
 
   TREES               trees, release-tag regex, prefix written before a tag in a release string ("" = the primary tree, here linux),
-                      default cut-off (catalog/ext4/checkpoints.json overrides it), name-rev ref globs   (gitrel.py, change-points.py)
+                      default cut-off (survey.cutoff in catalog/ext4/sources.json overrides it), name-rev ref globs   (gitrel.py, change-points.py)
   BLOCK_IO            regex of block-I/O calls                                    (coverage.py --presort, triage-uncovered.py)
   derived_names(item, group)  prose spellings of an anchor item (feature name of a feature macro, a field without its struct)
                                                                                                            (triage-uncovered.py)

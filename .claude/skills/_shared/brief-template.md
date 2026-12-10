@@ -25,8 +25,8 @@ not in the sources: name it in your summary.
 machine you run on (format, repair or disk tools, cmdlets and their help, registry, installed SDK headers). Never run anything that
 needs elevation or an interactive answer.
 
-**Writers.** Writers are the rows of `catalog/<fs>/writers.tsv`, with their roles: `<writers and roles>`. Spell each as the table
-does.
+**Writers.** Writers are the entries of `writers` in `catalog/<fs>/sources.json`, with their roles: `<writers and roles>`. Spell each exactly as
+there.
 
 **Scripts you write** take the source root and the repository root as arguments (no machine paths), say in their header how to run
 them, and exit non-zero on anything they cannot do: never print an empty result in place of an error.

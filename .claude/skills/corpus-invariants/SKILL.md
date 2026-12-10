@@ -33,7 +33,7 @@ Write what the sources say, with a pointer to the check site or the document; `u
 
 ## Where the rules come from
 
-Lists extracted by script into `catalog/<fs>/invariants/*.tsv`, each row with a `key` column (`item|group|value`), so the catalog
+Lists extracted by script into `.corpus-work/<fs>/lists/invariant/*.tsv`, each row with a `key` column (`item|group|value`), so the catalog
 can be mapped for completeness:
 
 - **The checker's problem table.** For ext4, `e2fsck/problem.c`: every inconsistency e2fsck knows. Each code maps to an invariant or
@@ -41,7 +41,7 @@ can be mapped for completeness:
 - **The reader's own checks.** Every site that reports corruption (`ext4_error`, `-EFSCORRUPTED`, `-EFSBADCRC`) and every validation
   function. A closed driver's documented error codes and event messages take their place.
 - **Specification requirements.** For a specification, `spec-anchors.py` writes the MUST, SHOULD and MAY sentences to
-  `invariants/spec-rules.tsv` (and the layout rows, which give the break offsets, to `anchors/on-disk/spec-layout.tsv`). A MUST or
+  `lists/invariant/spec-rules.tsv` (and the layout rows, which give the break offsets, to `lists/on-disk/spec-layout.tsv`). A MUST or
   SHALL sentence about stored bytes maps to an invariant; SHOULD and MAY are leads (rules file section 7).
 - **Checksums and redundant copies.** Every checksummed structure is an invariant ("checksum matches"); every duplicated structure
   (backup header, second region table, footer copy) gives "the copies agree" and "one copy is bad", where `uses-redundant-copy` is the
@@ -58,13 +58,13 @@ The extractors follow corpus-discover step 2.
 
 | Step | Unit (kind) | Writes (worker output under `.corpus-work/<fs>/invariants/`) | Model |
 |---|---|---|---|
-| 1. Lists | one script unit per source list above | its extractor (in `tools/corpus/<fs>/invariants/`), its TSV in `catalog/<fs>/invariants/` | Sonnet |
+| 1. Lists | one script unit per source list above | its extractor (in `tools/corpus/<fs>/invariants/`), its TSV in `.corpus-work/<fs>/lists/invariant/` | Sonnet |
 | 2. Enumerate | two produce units per area: by list item and by structure | `enumerate-<pass>/<area>/out.jsonl` (stubs, provisional keys) | Sonnet |
 | 2. Union | script unit: `union.py`, then `find-dups.py --decisions`; one produce unit per area decides the pairs | IDs, `dups-decided.tsv` | Haiku / Sonnet |
 | 3. Elaborate | one produce unit per 10-15 stubs | `elaborate/<unit>/out.jsonl` | Sonnet |
-| 4. Map | script unit `unmapped-anchors.py --fs <fs> --lists-dir catalog/<fs>/invariants --map catalog/<fs>/invariant-map.tsv`; one produce unit per list with unmapped keys | `map-<list>/out.tsv` | Haiku |
+| 4. Map | script unit `unmapped-anchors.py --fs <fs> --lists-dir .corpus-work/<fs>/lists/invariant`; one produce unit per list with unmapped keys | `map-<list>/out.tsv` | Haiku |
 | Review | per produce unit: the pipeline of conventions section 0; script unit `packets.py` per batch. The reviewer asks which broken rules are missing and whether each break can be built as written | `<step>/<unit>.review-<i>/out.jsonl` | Haiku, Sonnet to settle |
-| Merge | script unit `merge.py`; `set-open.py` for disputes and user questions | `invariants.jsonl`, `invariant-map.tsv` | Haiku |
+| Merge | script unit `merge.py`; `set-open.py` for disputes and user questions | `invariants.jsonl`, `map.tsv` | Haiku |
 
 Enumeration works as in corpus-discover step 3: a stub is a provisional key, the rule in one line, its list keys and one pointer;
 `union.py` matches the two passes, reports the stubs only one pass found (recall) and allocates the IDs. Use the same areas as
@@ -104,13 +104,15 @@ in `notes`. `confidence` and `pointers` are as in conventions section 3.
 
 - `lint-catalog.py catalog/<fs>/invariants.jsonl --done` reports nothing: schema and action vocabulary, links resolve, no duplicate
   ID, every live invariant has a `rule`, a `break` with exact edits, and at least one `expected.reader` entry; no `open` entry
-- `check-citations.py` finds every pointer, in `invariants.jsonl` and in every list in `catalog/<fs>/invariants/`
-- `unmapped-anchors.py --fs <fs> --lists-dir catalog/<fs>/invariants --map catalog/<fs>/invariant-map.tsv` reports nothing:
+- `check-citations.py` finds every pointer, in `invariants.jsonl` and in every list in `.corpus-work/<fs>/lists/invariant/`
+- `unmapped-anchors.py --fs <fs> --lists-dir .corpus-work/<fs>/lists/invariant` reports nothing:
   every key of every list from step 1 maps to an invariant or a reason
 - `find-dups.py --decisions catalog/<fs>/dups-decided.tsv --done` exits 0
 - `driver.py status` shows no open unit, and every settle and fix unit passed `check-fix-scope.py`
 
 ## Report
 
-Add to `catalog/<fs>/report.md`: invariants by area and by expected reader action, the stubs only one pass found, the scenarios the
-reviews added, and any rule whose behaviour depends on a mount option or setting. Items set aside go to the user in your message.
+Update `catalog/<fs>/README.md` (conventions section 1; rewrite, never append): invariants by area and by expected reader action
+under State, what is left under Known gaps, any rule whose behaviour depends on a mount option or setting under For the next phase,
+and a Features line for every invariant area.
+Items set aside go to the user in your message.

@@ -128,4 +128,5 @@ stays consistent.
 ## Report
 
 Finish with: the evidence figure, oracle disagreements found and how each was resolved, the checker's verdict, and confirmation that
-the original image's hash is unchanged.
+the original image's hash is unchanged. Update images described, and the cases proven in a built image, under State in
+`catalog/<fs>/README.md` (conventions section 1); a case not present in its image goes under Known gaps until it is rebuilt.
