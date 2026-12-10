@@ -270,7 +270,8 @@ def stats(a):
             f"confirmed {len(conf)} (major {sev.get('major', 0)}, minor {sev.get('minor', 0)})\trejected {vc.get('rejected', 0)}\t"
             f"spec-silent {vc.get('spec-silent', 0)}\tunjudged {len(missing)}")
     print(line.replace("\t", "; "))
-    print("confirmed by auditor kind: " + ", ".join(f"{k} {c}" for k, c in by_kind.most_common()))
+    print("confirmed groups by auditor kind (a group found by both kinds counts in each): "
+          + ", ".join(f"{k} {c}" for k, c in by_kind.most_common()))
     for l, c in by_lens.most_common():
         print(f"  lens {c}: {l}")
     # per noise mode: findings written, dropped by check, confirmed groups found (major), per auditor
@@ -284,8 +285,8 @@ def stats(a):
         per[mode_of[f["auditor"]]][1] += 1
         per[mode_of[f["auditor"]]][2] += f["status"] == "dropped"
     for mode, (n, fi, dr, co, ma) in sorted(per.items()):
-        print(f"noise {mode}: {n} auditors, {fi} findings ({dr} dropped by check), {co} confirmed ({ma} major), "
-              f"{co / n:.1f} confirmed per auditor")
+        print(f"noise {mode}: {n} auditors, {fi} findings ({dr} dropped by check), {co} confirmed ({ma} major) summed over its "
+              f"auditors (a group two of them found counts twice), {co / n:.1f} confirmed per auditor")
     cov = [au.get("covered") for au in manifest["auditors"] if au.get("covered")]
     if cov:
         print("material examined in full: " + ", ".join(f"{au['auditor']} {au['covered']}" for au in manifest["auditors"]
@@ -300,7 +301,8 @@ def stats(a):
         agree = sum(1 for g, v in sv.items() if g in verdicts and
                     (v.get("verdict"), v.get("severity")) == (verdicts[g].get("verdict"), verdicts[g].get("severity")))
         same_verdict = sum(1 for g, v in sv.items() if g in verdicts and v.get("verdict") == verdicts[g].get("verdict"))
-        differ = [g for g, v in sv.items() if g in verdicts and v.get("verdict") != verdicts[g].get("verdict")]
+        differ = [g for g, v in sv.items() if g in verdicts and
+                  (v.get("verdict"), v.get("severity")) != (verdicts[g].get("verdict"), verdicts[g].get("severity"))]
         print(f"second judge: same verdict {same_verdict}/{len(sv)}, same verdict and severity {agree}/{len(sv)}"
               + (f"; a third judge rules on {', '.join(differ)}" if differ else ""))
         line += f"\tsecond {same_verdict}/{len(sv)}"
