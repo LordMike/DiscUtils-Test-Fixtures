@@ -3,7 +3,7 @@
 
 Run (Git Bash, from anywhere):
     ~/.venvs/corpus/Scripts/python tools/corpus/ext4/invariants/checksums.py \
-        [--src-root DIR] [--linux-tag v7.3] [--e2fsprogs-tag v1.47.4] --out catalog/ext4/invariants/checksums.tsv
+        [--src-root DIR] [--linux-tag v7.3] [--e2fsprogs-tag v1.47.4] --out .corpus-work/ext4/lists/invariant/checksums.tsv
 
 Needs: Python 3 with libclang (`pip install libclang`), and git when a tag is not checked out under
 <src-root>/<name>/<tag> (then the files are read with `git show <tag>:<path>` from any checkout of that source
@@ -378,7 +378,7 @@ def main():
     ap.add_argument("--src-root", default=os.environ.get("CORPUS_SRC") or os.path.expanduser("~/.cache/corpus-src"))
     ap.add_argument("--linux-tag", default="v7.3")
     ap.add_argument("--e2fsprogs-tag", default="v1.47.4")
-    ap.add_argument("--out")
+    ap.add_argument("--out", default=".corpus-work/ext4/lists/invariant/checksums.tsv")
     ap.add_argument("--at-tag", action="append", default=[], metavar="NAME=TAG",
                     help="pin a source tag: linux=TAG or e2fsprogs=TAG (repeatable; overrides --linux-tag/--e2fsprogs-tag)")
     ap.add_argument("--worker")
@@ -529,6 +529,7 @@ def main():
 
     rows = sorted(set(rows), key=lambda r: (r[1], r[0], r[2], r[3], r[5]))
     rows = keyed_rows(rows, lambda m: (_ for _ in ()).throw(Fail(m)))
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         f.write(HEADER)
         for r in rows:

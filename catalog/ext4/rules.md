@@ -20,7 +20,7 @@ A rule marked (user, date) is a user decision and is not reopened by a worker, r
   the same trees for past forms, `@tag` in the pointer). Authority: `linux`, class `reference-implementation`.
 - Cut-off: linux v2.6.28 (first ext4 release) and e2fsprogs v1.41.0 (user, 2026-12-05). The ext3 driver (until v4.3) is a
   predecessor reference writer: its forms are in, from the eras it shares with ext4.
-- Writers and roles: `catalog/ext4/writers.tsv`.
+- Writers and roles: `writers` in `catalog/ext4/sources.json`.
 - Areas (the `area` field) and the features they own:
   superblock (SB, GEOM, BG, MMP, STATE, RESIZE, BIGALLOC, SPECIAL); inode (INODE, TIME, OWNER, HURD, FILESIZE, SPECIALFILE);
   mapping (EXTENTS, BLOCKMAP, SPARSE, INLINE); directory (DIR, HTREE, NAME, CASEFOLD, LINK, SYMLINK); xattr (XATTR, ACL);
@@ -58,7 +58,7 @@ Format-specific exceptions (from the pilot, each answered by the user):
 
 ## 3. Writers and placement
 
-- Writers are the rows of `writers.tsv`, spelled as there, with their roles (conventions section 3, "Writers"). A component a page
+- Writers are the entries of `writers` in `sources.json`, spelled as there, with their roles (conventions section 3, "Writers"). A component a page
   merely mentions (a library, a parser) is not a writer.
 - Version 3 (user, 2026-12-08): debugfs is never a writer, whichever command is used (write, mkdir, link, journal_write, set_*);
   it is a build method, like a field edit. A form only debugfs makes counts as "no writer produces it" and is placed by the
@@ -87,7 +87,7 @@ Format-specific exceptions (from the pilot, each answered by the user):
 - `requires` lists only options without which the form cannot arise; such an option stays even when it is the tool's default (the
   builder passes it explicitly). (user, ext4 run) A probe value or a size that only makes the form fit a small image goes in
   `build.how`, labelled as a choice.
-- Option keys come from the lists in `anchors/recipe/`. Never free text in `requires` or `excludes`. A record's option maps to a
+- Option keys come from the lists in `.corpus-work/ext4/lists/recipe/`. Never free text in `requires` or `excludes`. A record's option maps to a
   list key as `{"option": "mkfs.ext4:-O", "value": "bigalloc"}` -> `mkfs.ext4|-O|bigalloc` (`^name` -> the row for `name`; a
   getopt letter without a named value, such as `-I`, -> `mkfs.ext4|-I|` with the value in the record); other tools the same
   (`tune2fs|-O|^has_journal`, `e2fsck|-E|<value>`, `debugfs|command|<name>`); mke2fs.conf keys `mke2fs.conf|<key>|`; environment
@@ -116,7 +116,7 @@ Format-specific exceptions (from the pilot, each answered by the user):
 - One record per rule, not per check site, problem code or test. A rule two areas both state is one record under the area that owns
   the structure.
 - `rule` is one sentence a test can break: the structure, the field, the condition. For a specification, rules come from the MUST
-  and SHALL sentences of `invariants/spec-rules.tsv`. SHOULD and MAY sentences are leads: one may define a permitted variant, which is
+  and SHALL sentences of `.corpus-work/<fs>/lists/invariant/spec-rules.tsv`. SHOULD and MAY sentences are leads: one may define a permitted variant, which is
   a class in `variation.tsv` (section 10), not an invariant.
 - Not invariants: a rule about a program's behaviour rather than stored bytes, an evaluation order, a state the text permits.
 - `break` is one field edit on a named base form, exact as in section 4. List in `also_breaks` the other invariants the edit breaks
@@ -152,7 +152,7 @@ standing); it goes to the user (conventions section 0, "Disputes").
 `catalog/ext4/variation.tsv` is the completeness table (corpus-discover step 5), with columns `object dimension class kind basis
 ids`.
 
-**ext4 objects** (each struct of `anchors/on-disk/` goes to exactly one; the variation unit of the object lists its members):
+**ext4 objects** (each struct of `.corpus-work/ext4/lists/on-disk/` goes to exactly one; the variation unit of the object lists its members):
 superblock (superblock, group descriptors, backup copies, feature words), mmp, allocation (block and inode bitmaps, flex groups,
 bigalloc clusters), inode (the inode record, its size and extra fields, flags, timestamps, ownership, special files), file mapping
 (extent tree, block map, inline data of files, holes and unwritten extents), directory (linear, htree, inline directories, dirent
@@ -164,7 +164,7 @@ quota file format).
 **Objects.** One section per object a reader resolves, not per struct. ext4: superblock and group descriptors, inode, file mapping,
 directory, file name, xattr set, journal, quota, ... VHDX: file identifier and headers, region table, log, BAT, metadata, parent
 locator and chain, sector bitmap. An object's first rows name its member structs (dimension `members`, the structs comma-separated
-in `class`, kind `n/a`). Every struct of `anchors/on-disk/` belongs to exactly one object; the lint checks it.
+in `class`, kind `n/a`). Every struct of `.corpus-work/ext4/lists/on-disk/` belongs to exactly one object; the lint checks it.
 
 **Dimensions.** Every object has rows for each of these slugs: its classes, or one `n/a` row whose basis gives the reason ("not
 considered" is not a reason).

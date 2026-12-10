@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Anchor list: format-time options of mke2fs (e2fsprogs misc/mke2fs.c).
 
-Run:   python tool_options_mke2fs.py --out catalog/ext4/anchors/tool-options-mke2fs.tsv
+Run:   python tool_options_mke2fs.py --out .corpus-work/ext4/lists/recipe/tool-options-mke2fs.tsv
        [--src-root DIR] [--e2fsprogs-tag v1.47.4] [--linux-tag v7.3]
 Needs: Python 3.8+ and git (git only when the tree <root>/e2fsprogs/<tag> is absent).
        No third-party packages: mke2fs.c is read with a comment/string-aware scanner
@@ -733,7 +733,7 @@ def main():
     ap.add_argument("--e2fsprogs-tag", default="v1.47.4")
     ap.add_argument("--at-tag", default=None,
                     help="run at this e2fsprogs tag (a v1.* tag, or e2fsprogs=TAG); overrides --e2fsprogs-tag")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out", default=".corpus-work/ext4/lists/recipe/tool-options-mke2fs.tsv")
     a = ap.parse_args()
     if a.at_tag:
         try:

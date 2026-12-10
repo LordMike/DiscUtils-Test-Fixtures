@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tool_options_other.py - anchor list "tool-options-other" for the ext4 corpus.
 
-Run:    python tool_options_other.py --out catalog/ext4/anchors/tool-options-other.tsv \
+Run:    python tool_options_other.py --out .corpus-work/ext4/lists/recipe/tool-options-other.tsv \
             [--src-root DIR] [--linux-tag v7.3] [--e2fsprogs-tag v1.47.4]
 Needs:  Python 3.8+, standard library only; git on PATH only when the tree at
         <src-root>/<name>/<tag> does not exist (then `git show <tag>:<path>` is run in any
@@ -1216,7 +1216,7 @@ def main():
     ap.add_argument("--e2fsprogs-tag", default=DEFAULT_E2_TAG)
     ap.add_argument("--at-tag", default=None,
                     help="run at this e2fsprogs tag (a v1.* tag, or e2fsprogs=TAG); overrides --e2fsprogs-tag")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out", default=".corpus-work/ext4/lists/recipe/tool-options-other.tsv")
     a = ap.parse_args()
     if a.at_tag:
         try:

@@ -219,7 +219,7 @@ def main():
     ap.add_argument('--src-root', default=os.environ.get('CORPUS_SRC') or os.path.expanduser('~/.cache/corpus-src'))
     ap.add_argument('--linux-tag', default='v7.3')
     ap.add_argument('--e2fsprogs-tag', default='v1.47.4')
-    ap.add_argument('--out', required=True)
+    ap.add_argument('--out', default='.corpus-work/ext4/lists/invariant/problem-codes.tsv')
     ap.add_argument('--at-tag', action='append', default=[], metavar='NAME=TAG',
                     help='pin a source tag: linux=TAG or e2fsprogs=TAG (repeatable; overrides --linux-tag/--e2fsprogs-tag)')
     a = ap.parse_args()

@@ -569,7 +569,7 @@ def main():
     ap.add_argument("--linux-tag", default=PINNED["linux"])
     ap.add_argument("--e2fsprogs-tag", default=PINNED["e2fsprogs"])
     ap.add_argument("--at-tag", help="TAG, or NAME=TAG[,NAME=TAG] (NAME linux or e2fsprogs): run at that release")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out", default=".corpus-work/ext4/lists/on-disk/enums.tsv")
     a = ap.parse_args()
 
     try:

@@ -5,7 +5,7 @@ validates on-disk data, every validation function, and the EXT4_ERR_* error code
 Run (Git Bash, from the repository root):
     ~/.venvs/corpus/Scripts/python tools/corpus/ext4/invariants/check_sites.py \
         [--src-root DIR] [--linux-tag v7.3] [--e2fsprogs-tag v1.47.4] \
-        --out catalog/ext4/invariants/check-sites.tsv
+        --out .corpus-work/ext4/lists/invariant/check-sites.tsv
 
 Needs: Python 3.8+ and `git` when the tag is not
 a directory under <src-root>/<name>/<tag> (then files are read with `git show <tag>:<path>` from any
@@ -579,7 +579,7 @@ def main():
                     or os.path.join(os.path.expanduser("~"), ".cache", "corpus-src"))
     ap.add_argument("--linux-tag", default=SOURCES["linux"])
     ap.add_argument("--e2fsprogs-tag", default=SOURCES["e2fsprogs"])
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out", default=".corpus-work/ext4/lists/invariant/check-sites.tsv")
     ap.add_argument("--at-tag", action="append", default=[], metavar="NAME=TAG",
                     help="pin a source tag: linux=TAG or e2fsprogs=TAG (repeatable; overrides --linux-tag/--e2fsprogs-tag)")
     ap.add_argument("--stats", help="optional file for counts/self-check detail (text)")

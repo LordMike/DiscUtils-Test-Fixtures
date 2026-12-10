@@ -2,7 +2,7 @@
 """List every e2fsprogs test (one directory per test under tests/) as a TSV.
 
 Run:   python -I e2fsprogs_tests.py [--src-root DIR] [--e2fsprogs-tag v1.47.4]
-                                    [--linux-tag v7.3] --out catalog/ext4/invariants/e2fsprogs-tests.tsv
+                                    [--linux-tag v7.3] --out .corpus-work/ext4/lists/invariant/e2fsprogs-tests.tsv
 Needs: Python 3 and, only when <root>/e2fsprogs/<tag> is not a directory, git
        plus any git checkout of e2fsprogs under <root>/e2fsprogs/*.
 --src-root defaults to $CORPUS_SRC, else ~/.cache/corpus-src. --linux-tag is
@@ -130,7 +130,7 @@ def main():
     ap.add_argument("--src-root", default=os.environ.get("CORPUS_SRC") or os.path.join(os.path.expanduser("~"), ".cache", "corpus-src"))
     ap.add_argument("--linux-tag", default="v7.3")
     ap.add_argument("--e2fsprogs-tag", default="v1.47.4")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out", default=".corpus-work/ext4/lists/invariant/e2fsprogs-tests.tsv")
     ap.add_argument("--at-tag", action="append", default=[], metavar="NAME=TAG",
                     help="pin a source tag: linux=TAG or e2fsprogs=TAG (repeatable; overrides --linux-tag/--e2fsprogs-tag)")
     a = ap.parse_args()
@@ -171,6 +171,7 @@ def main():
         if "name" in e or "script" in e:
             die("helper directory %s holds a name or script file" % d)
 
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         f.write(HEADER)
         for r in rows:

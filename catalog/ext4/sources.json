@@ -65,32 +65,6 @@
     "fs/dcache.c",
     "block/bdev.c"
    ],
-   "writers": [
-    {
-     "writer": "ext4 driver",
-     "role": "reference-writer",
-     "paths": [
-      "fs/ext4/",
-      "fs/jbd2/"
-     ]
-    },
-    {
-     "writer": "ext4 driver",
-     "role": "reference-reader",
-     "paths": [
-      "fs/ext4/",
-      "fs/jbd2/"
-     ]
-    },
-    {
-     "writer": "ext3 driver",
-     "role": "reference-writer",
-     "paths": [
-      "fs/ext3/"
-     ],
-     "until": "v4.3"
-    }
-   ],
    "writer_notes": [
     "ext4 driver (fs/ext4/)",
     "jbd2 journal layer used by the ext4 driver (fs/jbd2/)",
@@ -119,71 +93,6 @@
     "doc/RelNotes/",
     "contrib/android/"
    ],
-   "writers": [
-    {
-     "writer": "mke2fs",
-     "role": "reference-writer",
-     "paths": [
-      "misc/"
-     ]
-    },
-    {
-     "writer": "tune2fs",
-     "role": "reference-writer",
-     "paths": [
-      "misc/"
-     ]
-    },
-    {
-     "writer": "e2fsck",
-     "role": "reference-writer",
-     "paths": [
-      "e2fsck/"
-     ]
-    },
-    {
-     "writer": "resize2fs",
-     "role": "reference-writer",
-     "paths": [
-      "resize/"
-     ]
-    },
-    {
-     "writer": "debugfs",
-     "role": "reference-writer",
-     "paths": [
-      "debugfs/"
-     ]
-    },
-    {
-     "writer": "e2fsdroid",
-     "role": "reference-writer",
-     "paths": [
-      "contrib/android/"
-     ]
-    },
-    {
-     "writer": "fuse2fs",
-     "role": "reference-writer",
-     "paths": [
-      "misc/"
-     ]
-    },
-    {
-     "writer": "e4defrag",
-     "role": "reference-writer",
-     "paths": [
-      "misc/"
-     ]
-    },
-    {
-     "writer": "e2undo",
-     "role": "reference-writer",
-     "paths": [
-      "misc/"
-     ]
-    }
-   ],
    "writer_notes": [
     "mke2fs / mkfs.ext4 (misc/mke2fs.c)",
     "tune2fs (misc/tune2fs.c)",
@@ -195,5 +104,362 @@
     "e2fsdroid (contrib/android/e2fsdroid.c, the Android image tool in the e2fsprogs tree; first release e2fsprogs v1.44.0), decided by the user 2026-12-06 (\"Include it.\"): it writes the image through libext2fs, so these count as writers: populate from a source directory (-f src_dir, the same populate_fs2 as mke2fs -d), block allocation from a base image (-d basefs_in, with -f), the Android configure pass (-T fixed timestamp or source-file mtimes, -C fs_config uid/gid/mode/capabilities, -S file_contexts SELinux labels, -p product_out, -a mountpoint, -u and -g id mapping) and shared data blocks (-s, which sets shared_blocks, from e2fsprogs v1.44.3). -B block_list and -D basefs_out write text files, not the image, and do not count; ext2simg (contrib/android/ext2simg.c) opens the image read-only and writes an Android sparse file, and is not a writer"
    ]
   }
- ]
+ ],
+ "writers": [
+  {
+   "writer": "ext4 driver",
+   "option": "",
+   "role": "reference-writer",
+   "era": "v2.6.28",
+   "pointer": "linux:fs/ext4/super.c:7543 ext4_fs_type",
+   "paths": [
+    "fs/ext4/",
+    "fs/jbd2/"
+   ]
+  },
+  {
+   "writer": "ext4 driver",
+   "option": "reader",
+   "role": "reference-reader",
+   "era": "v2.6.28",
+   "pointer": "linux:fs/ext4/super.c:5845 ext4_fill_super",
+   "paths": [
+    "fs/ext4/",
+    "fs/jbd2/"
+   ]
+  },
+  {
+   "writer": "ext3 driver",
+   "option": "",
+   "role": "reference-writer",
+   "era": "v2.4.15",
+   "pointer": "linux:fs/ext3/super.c:3126@v4.2 ext3_fs_type",
+   "paths": [
+    "fs/ext3/"
+   ],
+   "until": "v4.3"
+  },
+  {
+   "writer": "mke2fs",
+   "option": "",
+   "role": "reference-writer",
+   "era": "E2FSPROGS-0_5B",
+   "pointer": "e2fsprogs:misc/mke2fs.c:3204 main",
+   "paths": [
+    "misc/"
+   ]
+  },
+  {
+   "writer": "tune2fs",
+   "option": "",
+   "role": "reference-writer",
+   "era": "E2FSPROGS-0_5B",
+   "pointer": "e2fsprogs:misc/tune2fs.c:3177 tune2fs_main",
+   "paths": [
+    "misc/"
+   ]
+  },
+  {
+   "writer": "e2fsck",
+   "option": "",
+   "role": "reference-writer",
+   "era": "E2FSPROGS-0_5B",
+   "pointer": "e2fsprogs:e2fsck/unix.c:1400 main",
+   "paths": [
+    "e2fsck/"
+   ]
+  },
+  {
+   "writer": "resize2fs",
+   "option": "",
+   "role": "reference-writer",
+   "era": "E2FSPROGS-1_11",
+   "pointer": "e2fsprogs:resize/main.c:247 main",
+   "paths": [
+    "resize/"
+   ]
+  },
+  {
+   "writer": "e2fsdroid",
+   "option": "",
+   "role": "reference-writer",
+   "era": "v1.44.0",
+   "pointer": "e2fsprogs:contrib/android/e2fsdroid.c:203 main",
+   "paths": [
+    "contrib/android/"
+   ]
+  },
+  {
+   "writer": "fuse2fs",
+   "option": "",
+   "role": "reference-writer",
+   "era": "v1.43",
+   "pointer": "e2fsprogs:misc/fuse2fs.c:4680 main",
+   "paths": [
+    "misc/"
+   ]
+  },
+  {
+   "writer": "e4defrag",
+   "option": "",
+   "role": "reference-writer",
+   "era": "v1.42",
+   "pointer": "e2fsprogs:misc/e4defrag.c:1671 main",
+   "paths": [
+    "misc/"
+   ]
+  },
+  {
+   "writer": "e2undo",
+   "option": "",
+   "role": "reference-writer",
+   "era": "v1.41.0",
+   "pointer": "e2fsprogs:misc/e2undo.c:301 main",
+   "paths": [
+    "misc/"
+   ]
+  }
+ ],
+ "survey": {
+  "cutoff": {
+   "linux": "v2.6.28",
+   "e2fsprogs": "v1.41.0",
+   "decided_by": "the user (repository owner), 2026-12-05",
+   "reason": "ext4 declared stable in v2.6.28; covers the whole history of ext4 as a separate driver. e2fsprogs v1.41.0 is the first 1.41 release, chosen to cover every 1.41.x form."
+  },
+  "releases": [
+   {
+    "source": "e2fsprogs",
+    "release": "v1.41.0",
+    "why": [
+     "cutoff"
+    ],
+    "long_term": false,
+    "cutoff": true,
+    "covers": [
+     "EXT4-CP-002",
+     "EXT4-CP-007",
+     "EXT4-CP-008",
+     "EXT4-CP-009",
+     "EXT4-CP-010",
+     "EXT4-CP-016",
+     "EXT4-CP-021",
+     "EXT4-CP-023",
+     "EXT4-CP-024",
+     "EXT4-CP-032",
+     "EXT4-CP-035",
+     "EXT4-CP-040",
+     "EXT4-CP-041",
+     "EXT4-CP-051",
+     "EXT4-CP-052",
+     "EXT4-CP-053",
+     "EXT4-CP-055",
+     "EXT4-CP-056",
+     "EXT4-CP-060",
+     "EXT4-CP-064",
+     "EXT4-CP-065"
+    ],
+    "in_source_cache": false
+   },
+   {
+    "source": "e2fsprogs",
+    "release": "v1.42.4",
+    "why": [
+     "last release of the range of a change point"
+    ],
+    "long_term": false,
+    "cutoff": false,
+    "covers": [
+     "EXT4-CP-002",
+     "EXT4-CP-008",
+     "EXT4-CP-009",
+     "EXT4-CP-010",
+     "EXT4-CP-023",
+     "EXT4-CP-024",
+     "EXT4-CP-032",
+     "EXT4-CP-035",
+     "EXT4-CP-037",
+     "EXT4-CP-039",
+     "EXT4-CP-041",
+     "EXT4-CP-051",
+     "EXT4-CP-053",
+     "EXT4-CP-054",
+     "EXT4-CP-056",
+     "EXT4-CP-057",
+     "EXT4-CP-060"
+    ],
+    "in_source_cache": false
+   },
+   {
+    "source": "e2fsprogs",
+    "release": "v1.43.3",
+    "why": [
+     "last release of the range of a change point"
+    ],
+    "long_term": false,
+    "cutoff": false,
+    "covers": [
+     "EXT4-CP-001",
+     "EXT4-CP-002",
+     "EXT4-CP-009",
+     "EXT4-CP-036",
+     "EXT4-CP-038",
+     "EXT4-CP-041",
+     "EXT4-CP-045",
+     "EXT4-CP-054",
+     "EXT4-CP-056",
+     "EXT4-CP-057",
+     "EXT4-CP-058",
+     "EXT4-CP-059"
+    ],
+    "in_source_cache": false
+   },
+   {
+    "source": "e2fsprogs",
+    "release": "v1.47.3",
+    "why": [
+     "last release of the range of a change point"
+    ],
+    "long_term": false,
+    "cutoff": false,
+    "covers": [
+     "EXT4-CP-047"
+    ],
+    "in_source_cache": false
+   },
+   {
+    "source": "linux",
+    "release": "v2.6.28",
+    "why": [
+     "cutoff"
+    ],
+    "long_term": false,
+    "cutoff": true,
+    "covers": [
+     "EXT4-CP-002",
+     "EXT4-CP-003",
+     "EXT4-CP-004",
+     "EXT4-CP-005",
+     "EXT4-CP-006",
+     "EXT4-CP-015",
+     "EXT4-CP-017",
+     "EXT4-CP-018",
+     "EXT4-CP-021",
+     "EXT4-CP-022",
+     "EXT4-CP-023",
+     "EXT4-CP-025",
+     "EXT4-CP-026",
+     "EXT4-CP-029",
+     "EXT4-CP-031",
+     "EXT4-CP-043",
+     "EXT4-CP-044",
+     "EXT4-CP-045",
+     "EXT4-CP-048",
+     "EXT4-CP-050",
+     "EXT4-CP-061",
+     "EXT4-CP-062",
+     "EXT4-CP-063",
+     "EXT4-CP-066"
+    ],
+    "in_source_cache": false
+   },
+   {
+    "source": "linux",
+    "release": "v3.1",
+    "why": [
+     "last release of the range of a change point"
+    ],
+    "long_term": false,
+    "cutoff": false,
+    "covers": [
+     "EXT4-CP-002",
+     "EXT4-CP-003",
+     "EXT4-CP-004",
+     "EXT4-CP-005",
+     "EXT4-CP-015",
+     "EXT4-CP-017",
+     "EXT4-CP-022",
+     "EXT4-CP-023",
+     "EXT4-CP-029",
+     "EXT4-CP-031",
+     "EXT4-CP-033",
+     "EXT4-CP-034",
+     "EXT4-CP-043",
+     "EXT4-CP-044",
+     "EXT4-CP-045",
+     "EXT4-CP-048",
+     "EXT4-CP-049",
+     "EXT4-CP-050",
+     "EXT4-CP-061"
+    ],
+    "in_source_cache": false
+   },
+   {
+    "source": "linux",
+    "release": "v3.16",
+    "why": [
+     "last release of the range of a change point"
+    ],
+    "long_term": false,
+    "cutoff": false,
+    "covers": [
+     "EXT4-CP-002",
+     "EXT4-CP-003",
+     "EXT4-CP-015",
+     "EXT4-CP-017",
+     "EXT4-CP-023",
+     "EXT4-CP-030",
+     "EXT4-CP-031",
+     "EXT4-CP-033",
+     "EXT4-CP-042",
+     "EXT4-CP-043",
+     "EXT4-CP-044",
+     "EXT4-CP-045",
+     "EXT4-CP-049"
+    ],
+    "in_source_cache": false
+   },
+   {
+    "source": "linux",
+    "release": "v5.2",
+    "why": [
+     "last release of the range of a change point"
+    ],
+    "long_term": false,
+    "cutoff": false,
+    "covers": [
+     "EXT4-CP-002",
+     "EXT4-CP-012",
+     "EXT4-CP-015",
+     "EXT4-CP-017",
+     "EXT4-CP-027",
+     "EXT4-CP-031",
+     "EXT4-CP-042",
+     "EXT4-CP-044",
+     "EXT4-CP-045",
+     "EXT4-CP-049"
+    ],
+    "in_source_cache": false
+   },
+   {
+    "source": "linux",
+    "release": "v5.15",
+    "why": [
+     "last release of the range of a change point"
+    ],
+    "long_term": false,
+    "cutoff": false,
+    "covers": [
+     "EXT4-CP-002",
+     "EXT4-CP-017",
+     "EXT4-CP-019",
+     "EXT4-CP-020",
+     "EXT4-CP-031",
+     "EXT4-CP-042",
+     "EXT4-CP-045"
+    ],
+    "in_source_cache": false
+   }
+  ]
+ }
 }

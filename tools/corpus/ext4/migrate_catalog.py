@@ -21,7 +21,7 @@ Run (from the repository root, Python 3.9+, stdlib only; git must be on PATH):
                  sources.json (linux v7.3, e2fsprogs v1.47.4): used to decide which pointer paths need a `linux:` or
                  `e2fsprogs:` prefix (one `git cat-file --batch-check` process per tree) and to read debugfs/set_fields.c.
   --repo-root    repository root (default: the current folder); the struct-field anchor lists are read from
-                 <repo-root>/catalog/ext4/anchors/struct-fields-*.tsv unless --anchors names another folder, and the vocabulary
+                 <repo-root>/.corpus-work/ext4/lists/on-disk/struct-fields-*.tsv unless --anchors names another folder, and the vocabulary
                  of tools/corpus/common/lint-catalog.py is read from <repo-root> to check the mapping tables.
 
 It exits non-zero (and writes nothing) on anything it cannot do: unreadable or malformed input, an unknown feature, a decision
@@ -1568,7 +1568,7 @@ def main(argv=None):
 
     trees = Trees(a.src_root, old_sources)
     pointers = Pointers(trees, collect_refs([old_cases, old_invs, old_ledger]))
-    anchors = a.anchors or str(Path(a.repo_root) / "catalog" / "ext4" / "anchors")
+    anchors = a.anchors or str(Path(a.repo_root) / ".corpus-work" / "ext4" / "lists" / "on-disk")
     tables = FieldTables(trees.dirs["e2fsprogs"], anchors)
     ctx = BuildContext(tables, problems)
 

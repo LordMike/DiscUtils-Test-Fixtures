@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ext4 anchor list: ioctls (corpus-discover step 2).
 
-Writes catalog/ext4/anchors/ioctls.tsv with the groups
+Writes .corpus-work/ext4/lists/recipe/ioctls.tsv with the groups
   handled          one row per `case` label of the cmd switch in __ext4_ioctl and ext4_compat_ioctl
                    (libclang token stream of each function; no semantic analysis, the kernel headers are not present)
   handled          also the FS_IOC_{GET,SET}FLAGS, FS_IOC_FS{GET,SET}XATTR labels of do_vfs_ioctl in fs/ioctl.c that call the
@@ -14,7 +14,7 @@ Writes catalog/ext4/anchors/ioctls.tsv with the groups
 
 Run (Git Bash or any shell):
   ~/.venvs/corpus/Scripts/python tools/corpus/ext4/anchors/ioctls.py \
-      [--src-root DIR] [--linux-tag v7.3] [--e2fsprogs-tag v1.47.4] --out catalog/ext4/anchors/ioctls.tsv
+      [--src-root DIR] [--linux-tag v7.3] [--e2fsprogs-tag v1.47.4] --out .corpus-work/ext4/lists/recipe/ioctls.tsv
 
 Needs: Python 3.8+, the `libclang` package (clang.cindex), git on PATH (only for tags with no checked-out tree).
 --src-root defaults to $CORPUS_SRC or ~/.cache/corpus-src; the tree is <root>/linux/<tag>. If that directory does
@@ -428,7 +428,7 @@ def main():
     ap.add_argument('--at-tag', default=None,
                     help='run at this tag: TAG (a v1.* tag is e2fsprogs, any other linux) or linux=TAG,e2fsprogs=TAG; '
                          'overrides --linux-tag / --e2fsprogs-tag')
-    ap.add_argument('--out', required=True)
+    ap.add_argument('--out', default='.corpus-work/ext4/lists/recipe/ioctls.tsv')
     ap.add_argument('--git-fallback', action='store_true')
     a = ap.parse_args()
     if a.at_tag:

@@ -736,7 +736,7 @@ def main():
     ap.add_argument("--at-tag", default=None,
                     help="run at this tag: TAG (a v1.* tag is e2fsprogs, any other linux) or linux=TAG,e2fsprogs=TAG; "
                          "overrides --linux-tag / --e2fsprogs-tag")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out", default=".corpus-work/ext4/lists/recipe/mount-options.tsv")
     a = ap.parse_args()
     if a.at_tag:
         try:

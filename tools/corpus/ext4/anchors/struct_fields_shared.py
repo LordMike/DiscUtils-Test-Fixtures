@@ -739,7 +739,7 @@ def main():
     ap.add_argument("--linux-tag", default=PINNED["linux"])
     ap.add_argument("--e2fsprogs-tag", default=PINNED["e2fsprogs"])
     ap.add_argument("--at-tag", help="TAG, or NAME=TAG[,NAME=TAG] (NAME linux or e2fsprogs): run at that release")
-    ap.add_argument("--out")
+    ap.add_argument("--out", default=".corpus-work/ext4/lists/on-disk/struct-fields-shared.tsv")
     ap.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     args = ap.parse_args()
     if not args.worker and not args.out:
