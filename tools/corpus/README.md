@@ -19,10 +19,10 @@ default when one is missing. Only `change-points.py` needs one (`TREES`, the rel
 
 | Tool | Purpose |
 |---|---|
-| `common/driver.py` | The run's queue: unit kinds produce, fix, settle, xref, script; folder locks; per-step gates and review batches from `run-plan.json`; the fixed produce-gate-review-settle-gate-re-review pipeline; disputes into a dispute unit; `retry-gate`; budgets; reaping a unit's processes at `done`; a concurrency suggestion from unit times |
-| `common/merge.py` | Merges finished units' `out.jsonl` into a catalog file under a lock, resumably, with the `RECORDS <n>` count check and the xref units' placeholder resolutions; ends with `lint-catalog.py --fix-symmetric` |
+| `common/driver.py` | The run's queue: unit kinds produce, fix, settle, xref, script; folder locks; per-step gates and review batches from `run-plan.json`; the fixed produce-gate-review-settle-gate-re-review pipeline; gates run with the queue lock released; review batches and their packets built by the driver; disputes into a dispute unit; `retry-gate`; budgets; reaping a unit's processes at `done`; a concurrency suggestion from unit times |
+| `common/merge.py` | Merges finished units' `out.jsonl` into a catalog file under a lock, resumably, with the `RECORDS <n>` count check and the xref units' placeholder resolutions; refused while a unit of the merged units' step (or an xref unit) is open; ends with `lint-catalog.py --fix-symmetric` |
 | `common/union.py` | Union of the two enumeration passes: matched, only-pass-1, only-pass-2 (recall), and the final IDs |
-| `common/packets.py` | Reviewer packets: records, anchor and variation rows, pointed-to source excerpts once each, split at 1,500 lines |
+| `common/packets.py` | Reviewer packets: records, anchor and variation rows, pointed-to source excerpts once each, split at 1,500 lines. `driver.py` builds them itself for each review batch; the command line is for manual use |
 | `common/variation.py` | Assembles `variation.tsv` from the variation units' rows and checks it |
 | `common/set-open.py` | Appends `open` entries (kind dispute or user) to records from an `ID<TAB>question` file |
 | `common/lint-catalog.py` | Catalog files are well formed: schema, vocabulary, links, sort order, variation table rules |
