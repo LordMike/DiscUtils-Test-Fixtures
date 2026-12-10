@@ -108,7 +108,8 @@ a dispatch without one inherits Opus by accident.
 | Writing and debugging scripts: fetchers, extractors, triggers, proofs, walkers | Sonnet |
 | Review batches; coverage skims; map gap filling; script units that only run a shipped tool | Haiku |
 
-Never dispatch an Opus worker; a unit that seems to need one is too large or too vague. A worker that ran short of room has its unit
+Never dispatch an Opus worker; a unit that seems to need one is too large or too vague. The one exception is corpus-audit's judges,
+whose rulings on auditors' findings are the quality gate of Phase 1 (auditors there are Sonnet). A worker that ran short of room has its unit
 split and the rest rerun. Report units per model in each step's summary.
 
 ### The rules file

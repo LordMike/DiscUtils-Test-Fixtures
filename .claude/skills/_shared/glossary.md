@@ -93,3 +93,21 @@ document needs more detail it points here and adds it, it does not redefine. A t
 | Unit | One bounded piece of work for one worker |
 | Round | One pass of produce, review and fix over a set of units |
 | Open entry | A question on a record (`open`) that only the user or a dispute settles; no "Current as of" line is written while any remain |
+
+## Auditing
+
+| Term | Meaning |
+|---|---|
+| Audit | Phase 1's last step (corpus-audit): independent agents attack the finished catalog from the sources and report only what is wrong or missing |
+| Auditor | A worker of one wave with one starting point; reports findings, never fixes |
+| Wave | One round of auditors seeded together, checked, judged and fixed before the next |
+| Starting point | What makes auditors differ: their material (source slices or records), lens, reading order, name and noise |
+| Slice | A piece of one source file (up to about 1,500 lines, cut at a heading or blank line) given to a source auditor |
+| Lens | The angle an auditor attacks from (a fuzzer author, a historian of versions, an image-builder) |
+| Noise | Unrelated text put before an auditor's task, marked as irrelevant, to vary where the model starts |
+| Twin | An auditor given exactly another's slices with a different starting point; twins' overlap estimates what auditors miss |
+| Finding | One claim that the catalog is wrong (`wrong`), lacks a form (`missing`) or misstates a specification (`silent`), with a verbatim source quote |
+| Group | Findings of several auditors about the same problem, judged once |
+| Judge | The Opus worker that rules on a group: confirmed (major or minor), rejected, or spec-silent |
+| Major finding | One that would change a test: offset, size, value, version, placement, writer, option, build or expected behaviour wrong, or a form missing |
+| Sampled audit | A judge's verdicts on a random, stratified sample of one round's changes, giving the round's error rate with an interval |

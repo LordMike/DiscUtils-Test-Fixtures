@@ -1,0 +1,295 @@
+#!/usr/bin/env python3
+"""Seed one wave of adversarial auditors for a catalog (corpus-audit): slices, starting points and one brief per auditor.
+
+Usage, from the repository root:
+    python tools/corpus/common/audit-seed.py --fs <fs> --wave <n> --auditors <k> [--seed <int>] [--twins 0.2]
+        [--record-share 0.3] [--lines-per-auditor 2500] [--slice-lines 1500] [--records-per-auditor 25]
+        [--noise none|name|passage] [--noise-file FILE ...] [--noise-lines 30] [--model sonnet]
+        [--include-skipped] [--repo-root .] [--src-root "${CORPUS_SRC:-$HOME/.cache/corpus-src}"]
+        [--template .claude/skills/corpus-audit/auditor-brief.md]
+
+Python 3.9+, stdlib only; runs coverage.py once (git sources need git).
+
+Two kinds of auditor:
+  source  gets slices of the sources: every file coverage.py lists for the catalog (not the ones only in sources-skipped.tsv unless
+          --include-skipped), cut into slices of at most --slice-lines lines (at numbered headings for document sources, at blank
+          lines for code), and asked what in them the catalog gets wrong or lacks. Slices attacked least in earlier waves come first
+          (.corpus-work/<fs>/audit/slices.tsv keeps the count), so waves spread over the sources before they repeat.
+  records gets --records-per-auditor live records drawn at random from cases, invariants and writer recipes, and asked to prove each
+          wrong from the sources. --record-share of the auditors are of this kind.
+--twins of the source auditors are twins: they get exactly the slices of another auditor of the wave, with a different starting point.
+How often twins find the same problem estimates how much the auditors miss (audit-check.py --stats).
+
+Starting points: every auditor gets a seeded random name, a lens (the angle it attacks from), a reading order and, with --noise passage,
+a passage of --noise-lines consecutive lines from a random --noise-file (any text with no bearing on the task, for example a
+public-domain book), framed as irrelevant. --noise name gives the name only; none gives neither name nor passage; mix (the default)
+gives the auditors of a wave the three modes in turn, and a twin always a different mode from its primary, so one wave compares them. Lens and order are
+always given: they are the part of the starting point that does work.
+
+Writes .corpus-work/<fs>/audit/wave-<n>/wave.json (the seed and every auditor's assignment) and, per auditor,
+.corpus-work/<fs>/audit/wave-<n>/<auditor>/brief.md from --template, whose {placeholders} are filled: {auditor} {name} {fs} {wave}
+{lens} {order} {noise} {assignment} {folder} {kind_rules}. Refuses an existing wave folder. Exit 2 on bad input.
+"""
+import argparse
+import json
+import os
+import random
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+NAMES = """Abel Ada Agnes Alma Amos Anna Arne Astrid Bao Bea Bjorn Carmen Cyrus Dagny Dara Edda Elias Emeka Enzo Esther Ezra Farah
+Femi Freya Gaspard Greta Hana Hiro Idris Ilse Ines Ivo Jonah Juno Kaito Kari Leif Lena Levi Lior Luca Mads Maren Mila Mina Nadia
+Nils Noor Oda Omar Orla Pavel Pia Quinn Rafael Rhea Rumi Saga Selma Sigrid Soren Tariq Thea Tove Ulla Vera Wanjiru Yara Yusuf Zora""".split()
+
+LENSES = [
+    "a fuzzer author looking for the byte values the catalog never mentions",
+    "a forensic examiner who meets volumes that were cut off, half-written or interrupted mid-update",
+    "an implementer writing a second, independent reader from the catalog alone, who notices every claim that would mislead them",
+    "the maintainer of the checker, who knows every problem it reports and repairs",
+    "someone porting the reader to a big-endian machine, checking every size, offset, byte order and bit position",
+    "a historian of the format, checking which release introduced, changed or dropped each form",
+    "an image-builder who must produce each case with the stated tools and options, and finds the steps that cannot work",
+    "a reviewer who distrusts every boundary: zero, one, the maximum, one past the maximum, and the largest supported size",
+    "someone who reads only the error paths: every check that rejects, warns, clamps or repairs",
+    "someone who reads only the structure definitions and flag lists, field by field",
+    "a writer of a competing implementation who knows where the official tools disagree with each other",
+    "an engineer migrating old volumes, looking at upgrades, conversions, feature toggles and mixed-version states",
+]
+
+ORDERS = [
+    "Read your material from the top down.",
+    "Read your material from the bottom up: start with the last part and work backwards.",
+    "Start in the middle of your material, work to the end, then go back to the start.",
+    "Start with the definitions (structures, constants, flags, tables), then read the code or text that uses them.",
+    "Start with the checks and error paths, then read what they protect.",
+    "Start with whatever looks least important, and leave the obvious parts for last.",
+]
+
+HEADING_DOC = re.compile(r"^\s*\d+(\.\d+)*\.?\s+\S")
+
+
+def die(msg):
+    print(msg, file=sys.stderr)
+    sys.exit(2)
+
+
+def source_roots(sources, src_root):
+    roots = {}
+    for s in sources.get("sources", []):
+        name = s.get("name")
+        for ver in (s.get("tag"), s.get("version"), s.get("commit")):
+            if name and ver and (src_root / name / str(ver)).is_dir():
+                roots[name] = (src_root / name / str(ver), s.get("kind"))
+                break
+    return roots
+
+
+def cut(lines, limit, document):
+    """Split a file's lines into (start, end) 1-based slices of at most `limit` lines, at headings or blank lines."""
+    out, start, n = [], 1, len(lines)
+    while start <= n:
+        end = min(n, start + limit - 1)
+        if end < n:
+            for i in range(end, start + limit // 2, -1):
+                ln = lines[i - 1]
+                if (document and HEADING_DOC.match(ln)) or (not document and not ln.strip()):
+                    end = i - 1 if document else i
+                    break
+        out.append((start, end))
+        start = end + 1
+    return out
+
+
+def coverage_files(repo, fs, src_root, include_skipped):
+    rep = repo / ".corpus-work" / fs / "audit" / "coverage.tsv"
+    rep.parent.mkdir(parents=True, exist_ok=True)
+    p = subprocess.run([sys.executable, "-X", "utf8", str(Path(__file__).resolve().parent / "coverage.py"), "--fs", fs,
+                        "--repo-root", str(repo), "--src-root", str(src_root), "--report-out", str(rep)],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if not rep.exists():
+        die("coverage.py wrote no report:\n" + p.stderr[-2000:])
+    files = []
+    for ln in rep.read_text(encoding="utf-8").splitlines()[1:]:
+        tree, path, status = ln.split("\t")
+        if "skipped" in status.split(",") and not include_skipped:
+            continue
+        files.append((tree, path))
+    return files
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--fs", required=True)
+    ap.add_argument("--wave", type=int, required=True)
+    ap.add_argument("--auditors", type=int, required=True)
+    ap.add_argument("--seed", type=int)
+    ap.add_argument("--twins", type=float, default=0.2)
+    ap.add_argument("--record-share", type=float, default=0.3)
+    ap.add_argument("--lines-per-auditor", type=int, default=2500)
+    ap.add_argument("--slice-lines", type=int, default=1500)
+    ap.add_argument("--records-per-auditor", type=int, default=25)
+    ap.add_argument("--noise", choices=["none", "name", "passage", "mix"], default="mix")
+    ap.add_argument("--noise-file", nargs="*", default=[])
+    ap.add_argument("--noise-lines", type=int, default=30)
+    ap.add_argument("--model", default="sonnet")
+    ap.add_argument("--include-skipped", action="store_true")
+    ap.add_argument("--repo-root", default=".")
+    ap.add_argument("--src-root", default=os.environ.get("CORPUS_SRC", str(Path.home() / ".cache/corpus-src")))
+    ap.add_argument("--template", default=".claude/skills/corpus-audit/auditor-brief.md")
+    a = ap.parse_args()
+
+    repo, src_root = Path(a.repo_root).resolve(), Path(a.src_root)
+    cat = repo / "catalog" / a.fs
+    work = repo / ".corpus-work" / a.fs / "audit"
+    wave_dir = work / f"wave-{a.wave}"
+    if wave_dir.exists():
+        die(f"{wave_dir} exists; waves are not reseeded")
+    tpl_path = repo / a.template
+    if not tpl_path.exists():
+        die(f"no template {tpl_path}")
+    if a.noise in ("passage", "mix") and not a.noise_file:
+        die("--noise passage and mix need --noise-file (or use --noise name)")
+    noise_texts = []
+    for f in a.noise_file:
+        t = Path(f).read_text(encoding="utf-8", errors="replace").splitlines()
+        if len(t) < a.noise_lines:
+            die(f"{f} has fewer than {a.noise_lines} lines")
+        noise_texts.append(t)
+
+    seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 31)
+    rng = random.Random(seed)
+    sources = json.loads((cat / "sources.json").read_text(encoding="utf-8"))
+    roots = source_roots(sources, src_root)
+
+    # slices of the sources, least attacked first
+    counts_path = work / "slices.tsv"
+    counts = {}
+    if counts_path.exists():
+        for ln in counts_path.read_text(encoding="utf-8").splitlines()[1:]:
+            k, c = ln.rsplit("\t", 1)
+            counts[k] = int(c)
+    by_file = []
+    for tree, path in coverage_files(repo, a.fs, src_root, a.include_skipped):
+        if tree not in roots:
+            continue
+        root, kind = roots[tree]
+        f = root / path
+        if not f.is_file():
+            continue
+        lines = f.read_text(encoding="utf-8", errors="replace").splitlines()
+        by_file.append([{"key": f"{tree}:{path}:{s}-{e}", "path": str(f), "lines": e - s + 1}
+                        for s, e in cut(lines, a.slice_lines, kind == "document")])
+    if not by_file:
+        die("no source slices found; check --src-root and sources.json")
+    # files in random order, each file's slices together, least attacked first (the sort is stable)
+    rng.shuffle(by_file)
+    slices = [x for f in by_file for x in f]
+    slices.sort(key=lambda x: counts.get(x["key"], 0))
+
+    # live records for record auditors
+    records = []
+    for fn in ("cases.jsonl", "invariants.jsonl", "writer-recipes.jsonl"):
+        p = cat / fn
+        if p.exists():
+            for ln in p.read_text(encoding="utf-8").splitlines():
+                if ln.strip():
+                    r = json.loads(ln)
+                    if r.get("status") != "retired":
+                        records.append(r["id"])
+    rng.shuffle(records)
+
+    n_rec = round(a.auditors * a.record_share) if records else 0
+    n_src = a.auditors - n_rec
+    n_twin = min(n_src // 2, round(n_src * a.twins))
+    n_primary = n_src - n_twin
+    names = rng.sample(NAMES, min(len(NAMES), a.auditors)) + [f"Auditor{i}" for i in range(max(0, a.auditors - len(NAMES)))]
+
+    auditors, si, ri = [], 0, 0
+    for i in range(n_primary):
+        got, total = [], 0
+        while total < a.lines_per_auditor and si < len(slices):
+            got.append(slices[si])
+            total += slices[si]["lines"]
+            si += 1
+        if not got:
+            break
+        auditors.append({"kind": "source", "slices": got})
+    for i in range(min(n_twin, len(auditors))):
+        auditors.append({"kind": "source", "slices": auditors[i]["slices"], "twin_of": i})
+    for i in range(n_rec):
+        got = records[ri:ri + a.records_per_auditor]
+        ri += a.records_per_auditor
+        if not got:
+            break
+        auditors.append({"kind": "records", "records": got})
+
+    tpl = tpl_path.read_text(encoding="utf-8")
+    kind_rules = {
+        "source": "You start from the sources. For each thing your material defines or decides that a reader of the format can meet "
+                  "on disk (a field, flag, value, limit, layout, check, repair, version difference), find what the catalog says "
+                  "about it (search catalog/{fs}/ by name, offset or constant) and report where the catalog is wrong or silent.",
+        "records": "You start from the records. For each record ID listed, read the record, then the sources it points to and any "
+                   "others that decide the same thing, and try to prove it wrong: offsets, sizes, values, versions, placement "
+                   "(case or invariant), writers, options and build steps, expected reader and checker behaviour.",
+    }
+    wave_dir.mkdir(parents=True)
+    manifest = {"fs": a.fs, "wave": a.wave, "seed": seed, "noise": a.noise, "noise_files": a.noise_file,
+                "model": a.model, "auditors": []}
+    modes = ["none", "name", "passage"]
+    for i, au in enumerate(auditors):
+        aid = f"a{i + 1:02d}"
+        if a.noise != "mix":
+            mode = a.noise
+        elif "twin_of" in au:  # a twin never shares its primary's mode, so twin overlap compares modes
+            mode = modes[(modes.index(auditors[au["twin_of"]]["mode"]) + 1 + rng.randrange(2)) % 3]
+        else:
+            mode = modes[i % 3]
+        au["mode"] = mode
+        name = names[i] if mode != "none" else aid
+        lens, order = rng.choice(LENSES), rng.choice(ORDERS)
+        noise = ""
+        if mode == "passage":
+            t = rng.choice(noise_texts)
+            s = rng.randrange(0, len(t) - a.noise_lines + 1)
+            noise = "\n".join(t[s:s + a.noise_lines])
+        if au["kind"] == "source":
+            assignment = "Your material (source slices, `tree:path:first-last` and the file on disk):\n" + "\n".join(
+                f"- `{x['key']}` ({x['path']})" for x in au["slices"])
+            if "twin_of" in au:
+                assignment += "\n\n(Another auditor has the same material; work independently.)"
+        else:
+            assignment = "Your records:\n" + "\n".join(f"- {r}" for r in au["records"])
+        folder = wave_dir / aid
+        folder.mkdir()
+        brief = tpl
+        for k, v in {"auditor": aid, "name": name, "fs": a.fs, "wave": str(a.wave), "lens": lens, "order": order,
+                     "noise": noise, "assignment": assignment, "folder": str(folder),
+                     "kind_rules": kind_rules[au["kind"]].replace("{fs}", a.fs)}.items():
+            brief = brief.replace("{" + k + "}", v)
+        if not noise:
+            brief = re.sub(r"<!-- noise -->.*?<!-- /noise -->\n?", "", brief, flags=re.S)
+        (folder / "brief.md").write_text(brief, encoding="utf-8")
+        entry = {"auditor": aid, "name": name, "noise_mode": mode, "kind": au["kind"], "lens": lens, "order": order, "model": a.model,
+                 "brief": str(folder / "brief.md")}
+        if au["kind"] == "source":
+            entry["slices"] = [x["key"] for x in au["slices"]]
+            if "twin_of" in au:
+                entry["twin_of"] = f"a{au['twin_of'] + 1:02d}"
+            for x in au["slices"]:
+                counts[x["key"]] = counts.get(x["key"], 0) + 1
+        else:
+            entry["records"] = au["records"]
+        manifest["auditors"].append(entry)
+    (wave_dir / "wave.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    counts_path.write_text("slice\tattacked\n" + "".join(f"{k}\t{v}\n" for k, v in sorted(counts.items())), encoding="utf-8")
+    attacked = sum(1 for x in slices if counts.get(x["key"], 0) > 0)
+    print(f"wave {a.wave}: {len(manifest['auditors'])} auditors ({sum(1 for x in manifest['auditors'] if x['kind'] == 'source')} "
+          f"source, {n_twin} of them twins; {sum(1 for x in manifest['auditors'] if x['kind'] == 'records')} records), seed {seed}; "
+          f"slices attacked so far {attacked}/{len(slices)}; source lines {sum(x['lines'] for x in slices)}, "
+          f"lines not yet attacked {sum(x['lines'] for x in slices if not counts.get(x['key']))}")
+
+
+if __name__ == "__main__":
+    main()

@@ -2000,3 +2000,28 @@ README's sections or feature registry.
   it is. `set-open.py --clear ID QUESTION` removes one open entry (SI-092). `lint-catalog.py README.md` checks the sections of
   conventions section 1 and that Features names exactly the case feature prefixes and invariant areas in use; it is in the done
   checks.
+
+## SI-096: Nothing measures whether the catalog is true, and nobody can read it all
+
+**Skill:** new `corpus-audit` (with `auditor-brief.md`, `judge-brief.md`, `sample-brief.md`); corpus-pipeline (phase table, state
+table, next step 2a); corpus-discover ("Done means"); conventions section 0 (models); glossary ("Auditing");
+`audit-seed.py`, `audit-check.py`, `audit-sample.py`
+**Source:** ext4 round F and its sampled audit, and the user, 10 December 2026
+
+**Observed.** Every Phase 1 check is structural: lint, pointers resolve, anchors mapped, variation closed, no undecided duplicates.
+None says whether a record is true or whether a form is missing, and the user cannot verify a catalog of a thousand records by
+reading it, nor find outside experts who could. Round F ran lean (one Opus coordinator, Sonnet subagents, no review pipeline) and
+passed every check; an independent sampled audit of 176 of its 1,421 changes then found 23 errors, 2 major: about 5.3% weighted
+(95% interval 3.5 to 7.2%), major about 0.6%. Prose cleanup was clean (0 of 78); build, status and field-edit changes were wrong in
+12 of 35. A brief that only says "use the skills" is not enough: two delegated workers had the skills loaded and never invoked them.
+
+**Applied.** Phase 1 ends with an adversarial audit. Waves of Sonnet auditors, each with its own starting point (source slices or
+random records, a lens, a reading order, a name and optional unrelated noise text; about 20% twins), report only what is wrong or
+missing, with verbatim quotes. `audit-check.py` drops findings whose quotes are not at the cited lines and groups the rest; Opus
+judges rule (the one Opus worker, conventions section 0), with a blind second judge on 10%. Confirmed findings become fix units or
+new records. Waves stop when every slice has been attacked and two waves of at least 10 auditors confirm no major finding; the
+README's State carries the numbers. A round that changed more than about 50 records gets a sampled audit (`audit-sample.py`): a
+weighted error rate with an interval, and a full review of any kind of change above about 10%.
+
+**Open.** Whether noise text adds diversity beyond material, lens and order is untested; the skill says how to measure it (twins'
+overlap and confirmed findings per auditor, one wave each way). The stopping rule's numbers are first guesses for the pilot.
