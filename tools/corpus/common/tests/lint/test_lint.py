@@ -201,12 +201,23 @@ CASES = [
     ("invariants.jsonl", inv_retired(retired_reason="out-of-scope"), [], []),
     ("invariants.jsonl", inv_retired(retired_reason="out-of-scope", moved_to="T-DIR-001"), [], ["link-kind"]),
     ("writer-recipes.jsonl", case(0, status="retired", retired_reason="out-of-scope", moved_to="T-DIR-001"), [], ["link-kind"]),
+    # writers: optional via (prose) and paths (source paths)
+    ("sources.json", text_edit('"via": "through the quota library"', '"via": ""'), [], ["sources"]),
+    ("sources.json", text_edit('"paths": ["quota/quotacheck.c"]', '"paths": "quota/quotacheck.c"'), [], ["sources"]),
+    ("sources.json", text_edit('"via": "through the quota library"', '"through": "the quota library"'), [], ["sources"]),
+    # README.md: the sections of conventions section 1 in order; Features names exactly the prefixes and areas in use
+    ("README.md", text_edit("- `T-OPS` (ops): operations.\n", ""), [], ["readme"]),
+    ("README.md", text_edit("- `T-OPS` (ops): operations.\n", "- `T-OPS` (ops): operations.\n- `T-XA` (xattr): attributes.\n"), [],
+     ["readme"]),
+    ("README.md", text_edit("## Known gaps", "## Gaps"), [], ["readme"]),
+    ("README.md", text_edit("## State\n\n4 cases, 2 invariants.\n\n## Known gaps", "## Known gaps\n\nNone.\n\n## State"), [], ["readme"]),
 ]
 
 
 def main():
     failures, checks = 0, 0
-    good_files = ("cases.jsonl", "invariants.jsonl", "writer-recipes.jsonl", "ledger.jsonl", "variation.tsv", "map.tsv", "sources.json")
+    good_files = ("cases.jsonl", "invariants.jsonl", "writer-recipes.jsonl", "ledger.jsonl", "variation.tsv", "map.tsv", "sources.json",
+                  "README.md")
     with tempfile.TemporaryDirectory() as tmp:
         folder = make_repo(tmp)
         for name in good_files:

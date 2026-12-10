@@ -1914,8 +1914,8 @@ alone); the true offset is 28, as `structure-extra.tsv` has it.
 
 **Proposal.** Add `moved-to-case` to the vocabulary and lint; add `set-open.py --clear <record> <question>`; fix the VHDX anchor
 script for bit-field words and rerun it.
-**Applied in part (9 December 2026):** `moved-to-case` is in the vocabulary and the lint (ported from ext4-attempt-2). `set-open.py
---clear` and the VHDX anchor fix are still open.
+**Applied in part (9 December 2026):** `moved-to-case` is in the vocabulary and the lint (ported from ext4-attempt-2). The VHDX anchor fix is still open; `set-open.py
+--clear` is in (SI-095).
 
 ## SI-093: Phase 1 leaves no entrypoint, no "done" line, and a report that reads as a log
 
@@ -1958,3 +1958,45 @@ for work, and always generate/handle it from scratch."
 writer recipes, ledger, variation, `map.tsv` (both maps), duplicate decisions, skipped sources. Extracted lists go to
 `.corpus-work/<fs>/lists/{on-disk,recipe,invariant}/` and ledger candidates to `.corpus-work/<fs>/`, regenerated each run.
 Conventions section 1 states the rule for what is committed. Existing catalogs are converted at their next run.
+
+## SI-095: The corpus tools scale badly and the driver can lose a write
+
+**Skill:** conventions section 0 ("Review rounds") and section 3 ("Writers"); corpus-discover, corpus-invariants and
+corpus-version-survey (step tables, "Done means"); `union.py`, `find-dups.py`, `driver.py`, `merge.py`, `packets.py`, `gitrel.py`,
+`coverage.py`, `variation.py`, `set-open.py`, `lint-catalog.py`
+**Source:** review of the corpus tools, 10 December 2026
+
+**Observed.** `union.py` scored every pass-1 stub against every pass-2 stub with a full difflib ratio before the anchor test (14.4 s
+for 500 x 500 stubs). `find-dups.py` scored all pairs and dropped same-area pairs only afterwards (about 8 s for 2,000 records), with
+no way to check one unit against the catalog. `driver.py next` ran gates while holding `driver.lock`, which another call deleted as
+stale after 120 s: a long gate let a second caller in and a state write could be lost. Every call rewrote `state.json`, `status`
+included, and `next` rescanned all units per candidate for the budget. `merge.py` asked `merge-ready` without a step, so only open
+xref units blocked a merge. A Haiku unit per review batch only ran `packets.py`, which re-read a source file per pointer, keyed
+excerpts by whole file text and rescanned `variation.tsv` per record. `coverage.py` scanned every skipped row per file;
+`prev_release` re-sorted all tags per call. A `writers` entry could not say how a writer reaches the format; a committed
+`variation.tsv` could not be checked without the row files; an `open` entry could not be removed by script; nothing checked the
+README's sections or feature registry.
+
+**Applied.**
+- `union.py`: pass-2 stubs indexed by anchor key, only pairs sharing a key scored; anchorless stubs compared only with anchorless
+  ones; real_quick_ratio and quick_ratio before ratio, one SequenceMatcher per pass-2 stub. Same matches; 14.4 s to 0.22 s.
+- `find-dups.py`: same-area pairs skipped before scoring; candidates from an inverted index (prefix filtering at half the smaller
+  word set, which is lossless for the 0.7 word test; plus pairs sharing a rare word up to a one-letter edit, and records with no rare
+  word against all). The text-ratio part is not provably lossless, so `--exhaustive` keeps the old all-pairs scoring. Same output
+  on the tests and on synthetic 2,000-record catalogs; about 8 s to 1 s. `--new FILE` compares only a unit's records with the
+  catalog and each other (0.2 s), for a per-unit gate.
+- `driver.py`: gates are marked running and saved, the lock is released while their commands run, and the result is recorded only
+  if the gate is still that run; a gate whose runner died is taken by `retry-gate`. `driver.lock` holds the holder's pid and is stale
+  only when that process is gone or after an hour. `state.json` is written only when it changed, never by `status` or
+  `merge-ready`; budget counts are computed once per `next`.
+- `driver.py` builds the review packets when it queues the reviews: the output is split into the step's `review_batches`, and each
+  review folder gets `batch.jsonl` and `packet-<n>.md`, handed out as `batch_records` and `packets` (or `packets_error`). No packets
+  unit any more; `packets.py` stays for manual use, with source text cached per (source, tag, path), lists and `variation.tsv` read
+  once and indexed by record ID (300 records: 1.57 s to 0.19 s, same packets).
+- `merge.py` passes the step of the merged units to `merge-ready --step` (or `--step`), so an open unit of the step refuses it.
+- `coverage.py` looks skipped rows up by exact path and by each parent directory; `gitrel.py` sorts release tags once per tree.
+  Unused in the tools: `Git.pickaxe`, `first_releases`, `log_info`, `added_files`, `commits_touching` (kept).
+- `writers` entries may carry `via` and `paths` (lint, conventions section 3). `variation.py --check` checks the committed table as
+  it is. `set-open.py --clear ID QUESTION` removes one open entry (SI-092). `lint-catalog.py README.md` checks the sections of
+  conventions section 1 and that Features names exactly the case feature prefixes and invariant areas in use; it is in the done
+  checks.

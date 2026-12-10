@@ -137,9 +137,11 @@ case), **and can each record be built** from what it says. It does not ask wheth
 says; Phase 2 finds that out by building and observing. Every output goes through one fixed pipeline, so a step has an end:
 
 1. **Produce.** A worker writes its unit.
-2. **Gates, by script:** the step's `gates`, normally `lint-catalog.py`, `check-citations.py` and `find-dups.py`. A unit that fails
-   a gate is fixed, then `driver.py retry-gate`.
-3. **One review** (Haiku, batches of about 20 records). `packets.py` builds each batch's packet: the records, the area's anchor
+2. **Gates, by script:** the step's `gates`, normally `lint-catalog.py`, `check-citations.py` and `find-dups.py`; as a per-unit gate,
+   `find-dups.py catalog/<fs>/cases.jsonl --new {out}` compares only the unit's records with the catalog and each other. A unit
+   that fails a gate is fixed, then `driver.py retry-gate`.
+3. **One review** (Haiku, batches of about 20 records). The driver builds each batch's packet when it queues the review (`batch.jsonl` and `packet-<n>.md` in the review unit's folder;
+`next` hands them out as `batch_records` and `packets`; on a failure `packets_error`, and `packets.py` can be run by hand): the records, the area's anchor
    slice, the pointed-to source excerpts (one copy per excerpt, split beyond 1,500 lines) and the objects' rows of `variation.tsv`;
    not the worker's log. Answers as in the rules file, section 8.
 4. **One settle** (Sonnet), as in the rules file, section 9.
@@ -389,7 +391,8 @@ and is placed by the table below. An environment variable or configuration file 
 an option of it. Outside open-source implementations the work is best effort: discover the cases, build the images, observe.
 
 **The writers**, `writers` in `catalog/<fs>/sources.json`, are few and written by one worker (corpus-discover step 2b), no script.
-One object per entry with keys `writer option role era pointer`: one per writer (empty `option`), plus an option row only where a form needs an older writer or
+One object per entry with keys `writer option role era pointer`, and optionally `via` (prose: how the writer reaches the format,
+for example through a library) and `paths` (the writer's source paths): one per writer (empty `option`), plus an option row only where a form needs an older writer or
 an option from a specific era. `era` is coarse: the first release or format version that has it, enough to choose a build
 environment; formats without release tags use the on-disk format version (`format-version:4.0`). Records spell writers as the list
 does; `lint-catalog.py` checks the header and that every writer a build recipe names is in it.

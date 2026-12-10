@@ -3,6 +3,7 @@
 
 Usage, from the repository root:
     python tools/corpus/common/merge.py --fs <fs> --into catalog/<fs>/cases.jsonl UNIT_DIR [UNIT_DIR ...] [--work .corpus-work/<fs>]
+           [--step S]
 
 UNIT_DIR is a unit folder (.corpus-work/<fs>/<step>/<unit>), merged in the order given: a later unit's version of a record replaces an
 earlier one, so give produce units before their settle, fix and dispute units. For each unit:
@@ -12,8 +13,9 @@ earlier one, so give produce units before their settle, fix and dispute units. F
 Every `ref:<area>/<description>` placeholder that an xref unit resolved (<work>/xref/*/resolved.tsv, `<placeholder><TAB><ID>`) is
 replaced by its ID, in the merged and in the existing records. The file is written sorted by ID through a temporary file and a
 replace (retried while another process holds it open), then each unit gets its MERGED file, then `lint-catalog.py --fix-symmetric`
-runs on the file. Refused while another merge holds <work>/merge.lock, or while driver.py reports an open xref unit (when the
-queue exists). Exit: lint's exit code once merged; 1 when refused or a count disagrees; 2 on bad input. Python 3.9+, stdlib only.
+runs on the file. Refused while another merge holds <work>/merge.lock, or (when the queue exists) while `driver.py merge-ready
+--step S` reports an open unit of the step or an open xref unit; S is --step, else the step folder of each UNIT_DIR, and a UNIT_DIR
+outside <work>/<step>/ needs --step (SI-095). Exit: lint's exit code once merged; 1 when refused or a count disagrees; 2 on bad input. Python 3.9+, stdlib only.
 """
 import argparse
 import json
@@ -38,6 +40,15 @@ def read_jsonl(path):
         fail(f"{path}: {e}", 2)
 
 
+def step_of(unit, work):
+    """the step of a unit folder <work>/<step>/<unit>, or None"""
+    try:
+        rel = Path(unit).resolve().relative_to(work.resolve()).parts
+    except ValueError:
+        return None
+    return rel[0] if len(rel) == 2 else None
+
+
 def replace_refs(value, table):
     if isinstance(value, str):
         return table.get(value, value)
@@ -53,13 +64,19 @@ def main():
     ap.add_argument("--fs", required=True)
     ap.add_argument("--into", required=True)
     ap.add_argument("--work")
+    ap.add_argument("--step")
     ap.add_argument("units", nargs="+")
     a = ap.parse_args()
     work = Path(a.work or f".corpus-work/{a.fs}")
     if (work / "driver" / "state.json").is_file():
-        p = subprocess.run([sys.executable, str(HERE / "driver.py"), "--work", str(work), "merge-ready"], capture_output=True, text=True)
-        if p.returncode:
-            fail(p.stderr.strip())
+        steps = [a.step] if a.step else sorted({step_of(u, work) for u in a.units})
+        if None in steps:
+            fail("give --step: a unit folder is not <work>/<step>/<unit>", 2)
+        for step in steps:
+            p = subprocess.run([sys.executable, str(HERE / "driver.py"), "--work", str(work), "merge-ready", "--step", step],
+                               capture_output=True, text=True)
+            if p.returncode:
+                fail(p.stderr.strip())
     lock = work / "merge.lock"
     work.mkdir(parents=True, exist_ok=True)
     try:
