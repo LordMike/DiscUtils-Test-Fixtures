@@ -32,7 +32,7 @@ You do not read the source yourself, and you make no rulings: a question the rul
 | 6. Interactions | one produce unit per shared resource | `interactions/<resource>/out.jsonl` | Sonnet |
 | 7. Map | script unit `unmapped-anchors.py`; one produce unit per list with unmapped keys | `map/<list>/out.tsv` | Haiku |
 | 8. Coverage | script units `coverage.py`, `triage-uncovered.py`; a skim per directory; one reading unit per flagged group | `coverage/...` | Haiku / Sonnet |
-| Review | per produce unit: the pipeline of conventions section 0; script unit `packets.py` per batch | `<step>/<unit>.review-<i>/out.jsonl` | Haiku, Sonnet to settle |
+| Review | per produce unit: the pipeline of conventions section 0; the driver writes each batch's packets (no unit) | `<step>/<unit>.review-<i>/out.jsonl` | Haiku, Sonnet to settle |
 | Merge | script unit `merge.py` per finished step; `set-open.py` for disputes and user questions | the catalog files | Haiku |
 
 Every brief starts from [../_shared/brief-template.md](../_shared/brief-template.md).
@@ -208,9 +208,11 @@ case). The rest is checked by script:
 - `lint-catalog.py catalog/<fs>/cases.jsonl --done` reports nothing: schema and vocabulary, every link resolves and is mirrored, no
   duplicate ID, writer names from `sources.json` `writers`, every live case has a `build` and an `expected.reader`, no `open` entry
 - `lint-catalog.py` on `variation.tsv` reports nothing: every ID exists, every on-disk struct belongs to exactly one object, every
-  object has every dimension; `variation.py` reports nothing missing
+  object has every dimension; `variation.py --check --done` reports nothing on the committed table (no row files needed)
 - `check-citations.py` finds every pointer in `cases.jsonl` and every anchor TSV
 - `find-dups.py --decisions catalog/<fs>/dups-decided.tsv --done` exits 0
+- `lint-catalog.py catalog/<fs>/README.md` reports nothing: the sections of conventions section 1 in order, and a Features line
+  for every case feature prefix and invariant area in use, none for one that is not
 - `unmapped-anchors.py` reports nothing
 - `coverage.py` reports every file under `paths` triaged: read, or in `sources-skipped.tsv` with a reason
 - `driver.py status` shows no open unit, and every settle and fix unit passed `check-fix-scope.py`

@@ -20,7 +20,7 @@ W = Path(tempfile.mkdtemp(prefix="driver-test-"))
 
 
 def drv(*args, ok=True):
-    p = subprocess.run([sys.executable, str(DRIVER), "--fs", "t", "--work", str(W), *args], capture_output=True, text=True)
+    p = subprocess.run([sys.executable, str(DRIVER), "--fs", "t", "--work", str(W), *args], capture_output=True, text=True, cwd=W)
     if ok is not None and (p.returncode == 0) != ok:
         sys.exit(f"FAIL: driver {' '.join(args)} -> {p.returncode}\n{p.stdout}\n{p.stderr}")
     return p
@@ -54,8 +54,11 @@ def run_through(uid):
 
 
 gate = f'"{sys.executable}" "{GATE}" {{out}}'
+slow = f'"{sys.executable}" -c "import time; time.sleep(6)"'
 plan = {"concurrency": 4, "steps": {"research": {"units": 7, "gates": [gate], "review_batches": 2},
-                                    "fix": {"gates": [gate]}}}
+                                    "fix": {"gates": [gate]}, "slow": {"gates": [slow]}}}
+(W / "catalog" / "t").mkdir(parents=True)                 # the driver runs from the repository root; packets read sources.json
+(W / "catalog" / "t" / "sources.json").write_text('{"sources": []}', encoding="utf-8")
 check("no run plan" in drv("init", ok=False).stderr, "init refuses without <work>/run-plan.json")
 (W / "run-plan.json").write_text(json.dumps(plan), encoding="utf-8")
 drv("init")
@@ -83,6 +86,11 @@ check(units()["research/alloc.gate-produce"]["status"] == "done", "the step's ga
 reviews = [u["id"] for u in got if u["kind"] == "review"]
 check(reviews == ["research/alloc.review-1", "research/alloc.review-2"], "review_batches of the step: two review units")
 check(len(got) <= 3, "next respects the concurrency (4, one running)")
+r1 = next(u for u in got if u["id"] == "research/alloc.review-1")
+check([json.loads(l)["id"] for l in Path(r1["batch_records"]).read_text().splitlines()] == ["T-ALLOC-001"]
+      and r1["packets"] == [str(W / "research" / "alloc.review-1" / "packet-1.md")] and "## T-ALLOC-001" in
+      Path(r1["packets"][0]).read_text() and "## T-ALLOC-002" in (W / "research" / "alloc.review-2" / "packet-1.md").read_text()
+      and "packets_error" not in r1, "the driver splits the output into the review batches and writes each batch's packets")
 for r in reviews:
     drv("start", r)
 drv("done", reviews[0])
@@ -179,6 +187,12 @@ drv("start", xid)
 check("resolved.tsv" in drv("done", xid, ok=False).stderr, "an xref unit is not done without its resolved.tsv line")
 (W / xid / "resolved.tsv").write_text("ref:dir/htree leaf block\tT-DIR-001\n", encoding="utf-8")
 drv("done", xid)
+check(drv("merge-ready").returncode == 0 and "research/inode" in drv("merge-ready", "--step", "research", ok=False).stderr,
+      "merge-ready --step refuses while a unit of the step is open")
+m = subprocess.run([sys.executable, str(DRIVER.parent / "merge.py"), "--fs", "t", "--work", str(W), "--into", str(W / "m.jsonl"),
+                    str(W / "research" / "alloc")], capture_output=True, text=True, cwd=W)
+check(m.returncode == 1 and "not merge-ready" in m.stderr and "research/inode" in m.stderr and not (W / "m.jsonl").exists(),
+      "merge.py passes the units' step: a merge is refused while another unit of the step is open")
 drv("fail", "research/inode", "--reason", "simulated")
 check(drv("merge-ready").returncode == 0, "merge-ready once no xref unit is open")
 
@@ -215,6 +229,38 @@ drv("add", "--kind", "script", "--step", "anchors", "--area", "x", "--unit", "ex
 check(any(u["id"] == "anchors/extract" for u in nxt()), "a script unit is handed out")
 run_through("anchors/extract")
 check(not any(k.startswith("anchors/extract.") for k in units()), "a script unit gets no gate and no review")
+
+# --- a gate's commands run with driver.lock released; a stale lock of a dead process is taken over
+drv("add", "--kind", "produce", "--step", "slow", "--area", "s", "--unit", "s")
+nxt()
+drv("start", "slow/s")
+write("slow/s", [{"id": "T-S-001", "scenario": "s"}])
+drv("done", "slow/s")
+bg = subprocess.Popen([sys.executable, str(DRIVER), "--fs", "t", "--work", str(W), "next"], cwd=W, stdout=subprocess.PIPE,
+                      stderr=subprocess.PIPE, text=True)
+for _ in range(100):
+    if units()["slow/s.gate-produce"]["status"] == "running":
+        break
+    time.sleep(0.1)
+t0 = time.time()
+drv("question", "slow/s", "asked while the gate sleeps")
+drv("status")
+check(time.time() - t0 < 4 and bg.poll() is None and units()["slow/s.gate-produce"]["status"] == "running",
+      "another driver call succeeds while a gate's command sleeps")
+bg.communicate(timeout=60)
+s = state()
+check(s["units"]["slow/s.gate-produce"]["status"] == "done" and any(x["text"] == "asked while the gate sleeps" for x in s["questions"]),
+      "the gate's result and the other call's write are both kept")
+mt = (W / "driver" / "state.json").stat().st_mtime_ns
+drv("status")
+drv("merge-ready", "--step", "anchors")
+check((W / "driver" / "state.json").stat().st_mtime_ns == mt, "status and merge-ready do not rewrite state.json")
+dead = subprocess.Popen([sys.executable, "-c", "pass"])
+dead.wait()
+(W / "driver" / "driver.lock").write_text(str(dead.pid), encoding="utf-8")
+t0 = time.time()
+drv("status")
+check(time.time() - t0 < 10 and not (W / "driver" / "driver.lock").exists(), "a lock whose pid is dead is stale and taken over")
 
 # --- concurrency from unit wall time measured by the driver
 st = state()

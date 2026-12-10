@@ -21,6 +21,7 @@ import difflib
 import json
 import re
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 
@@ -74,12 +75,29 @@ def main():
                   file=sys.stderr)
             return 2
     pairs = []
-    for x in p1:
-        for y in p2:
-            ratio = difflib.SequenceMatcher(None, x["scenario"].lower(), y["scenario"].lower()).ratio()
-            shared = anchors(x) & anchors(y)
-            if (shared and ratio >= a.ratio) or (not anchors(x) and not anchors(y) and ratio >= 0.9):
-                pairs.append((-len(shared), -ratio, x["id"], y["id"]))
+    an1, an2 = [anchors(x) for x in p1], [anchors(y) for y in p2]
+    t1, t2 = [x["scenario"].lower() for x in p1], [y["scenario"].lower() for y in p2]
+    by_key = defaultdict(set)                    # anchor key -> pass-1 indexes; only pairs that share a key are scored
+    for i, ks in enumerate(an1):
+        for k in ks:
+            by_key[k].add(i)
+    bare1 = [i for i, ks in enumerate(an1) if not ks]
+    sm = difflib.SequenceMatcher(None)           # seq2 (the pass-2 stub) is set once per y: difflib caches its index
+    for j, y in enumerate(p2):
+        if an2[j]:
+            cands, need = sorted(set().union(*(by_key.get(k, ()) for k in an2[j]))), a.ratio
+        else:
+            cands, need = bare1, 0.9             # anchorless pairs: near-equal text only
+        if not cands:
+            continue
+        sm.set_seq2(t2[j])
+        for i in cands:
+            sm.set_seq1(t1[i])
+            if sm.real_quick_ratio() < need or sm.quick_ratio() < need:
+                continue
+            ratio = sm.ratio()
+            if ratio >= need:
+                pairs.append((-len(an1[i] & an2[j]), -ratio, p1[i]["id"], y["id"]))
     used1, used2, match = set(), set(), {}
     for _, _, i, j in sorted(pairs):
         if i not in used1 and j not in used2:

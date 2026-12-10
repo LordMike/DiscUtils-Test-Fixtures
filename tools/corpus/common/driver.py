@@ -7,6 +7,7 @@ Usage (from the repository root; every command takes --fs <fs> and --work <dir>,
     driver.py add      --kind produce|fix|settle|xref|script --step S --area A --unit U [--brief B] [--model M]
                        [--fix-list L] [--before X] [--ref PLACEHOLDER] [--after UNIT ...]
     driver.py next     [--max N]        ready units up to the concurrency, one JSON object per line; runs ready gates itself
+                                        (with driver.lock released while their commands run) and builds review packets
     driver.py start    ID [--pid P ...] lock the unit folder (a second writer is refused); record PIDs the unit starts
     driver.py done     ID [--disputes-file F]
     driver.py fail     ID --reason TEXT
@@ -33,7 +34,13 @@ the unit on a change outside its list; the changed IDs (changed.txt) go to the r
 settle: `done` of a re-review takes --disputes-file (`ID<TAB>question` per line) and creates a dispute unit (kind fix) whose only
 allowed change is appending `open` entries of kind dispute to those IDs; `next` gives the set-open.py command (`run`) that writes its
 out.jsonl, and its `done` ends the output. Disputes are listed under `open` in the state and counted by status.
-A gate that fails fails its gate unit and stops that output; fix the output and run `retry-gate`.
+A gate that fails fails its gate unit and stops that output; fix the output and run `retry-gate`. Gates run with driver.lock released:
+the gate is marked running and saved, its commands run, and the result is recorded only if the gate is still that run; a gate left
+running by a driver call that died is taken by `retry-gate`. When a produce output passes its gate, the driver splits its records
+into the step's review_batches (in order, equal parts) and writes each review unit's batch.jsonl and packet-<n>.md (packets.py, from
+the current folder as the repository root); `next` hands a review out with `batch_records` and `packets` (or `packets_error`).
+driver.lock holds the pid of its holder; it is stale when that process is gone or the lock is older than an hour.
+state.json is written only when a command changed it; `status` and `merge-ready` never write it.
 `done` and `fail` kill the processes recorded with `start --pid` that are still alive (logged as reap).
 Budgets: `next` hands out no unit of a step whose started units or summed hours reached its budget (gates and dispute units do not
 count); status reports the step as stopped and what is left.
@@ -58,6 +65,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OPEN = ("queued", "ready", "running")
+LOCK_MAX_AGE = 3600            # seconds; a lock whose pid is alive is still stale past this (a hung driver call)
 REF = re.compile(r"ref:[A-Za-z0-9_-]+/[^\"\\,;\]\t\n]+")
 
 
@@ -71,7 +79,8 @@ def ids_in(path):
 
 def pid_alive(pid):
     if os.name == "nt":
-        return str(pid) in subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True).stdout
+        out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True).stdout
+        return str(pid) in out.split()
     try:
         os.kill(pid, 0)
         return True
@@ -79,41 +88,76 @@ def pid_alive(pid):
         return False
 
 
+def lock_stale(lock):
+    """a driver.lock whose writer is gone: its pid is not alive, or it is older than LOCK_MAX_AGE (a hung driver)"""
+    try:
+        age = time.time() - lock.stat().st_mtime
+        pid = lock.read_text(encoding="utf-8", errors="replace").strip()
+    except OSError:
+        return False
+    if age > LOCK_MAX_AGE:
+        return True
+    if not pid.isdigit():
+        return age > 5                         # created but its pid not written yet
+    return not pid_alive(int(pid))
+
+
 class Driver:
-    def __init__(self, work):
+    def __init__(self, work, readonly=False):
         self.work = Path(work)
         self.dir = self.work / "driver"
         self.state_file = self.dir / "state.json"
+        self.readonly = readonly
+        self.saved, self.held = None, False
 
-    def __enter__(self):
+    def acquire(self):
+        """take driver.lock (waiting up to 20 s) and load the state"""
         self.dir.mkdir(parents=True, exist_ok=True)
         lock = self.dir / "driver.lock"
-        for _ in range(200):
+        for n in range(200):
             try:
                 fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
                 os.write(fd, str(os.getpid()).encode())
                 os.close(fd)
                 break
             except FileExistsError:
-                if time.time() - lock.stat().st_mtime > 120:
+                if n % 10 == 0 and lock_stale(lock):
                     lock.unlink(missing_ok=True)       # a driver that died holding it
+                    self.log("stale-lock")
+                    continue
                 time.sleep(0.1)
         else:
             raise Refused("driver.lock is held by another driver call")
-        self.s = json.loads(self.state_file.read_text(encoding="utf-8")) if self.state_file.is_file() else None
+        self.held = True
+        self.saved = self.state_file.read_text(encoding="utf-8") if self.state_file.is_file() else None
+        self.s = json.loads(self.saved) if self.saved is not None else None
+
+    def release(self, save=True):
+        """write the state if it changed (never for a read-only command), then drop driver.lock"""
+        if not self.held:
+            return
+        self.held = False
+        try:
+            text = json.dumps(self.s, indent=1, sort_keys=True) if save and self.s is not None and not self.readonly else None
+            if text is not None and text != self.saved:
+                tmp = self.state_file.with_suffix(".new")
+                tmp.write_text(text, encoding="utf-8")
+                for _ in range(50):
+                    try:
+                        os.replace(tmp, self.state_file)
+                        break
+                    except PermissionError:
+                        time.sleep(0.1)
+                self.saved = text
+        finally:
+            (self.dir / "driver.lock").unlink(missing_ok=True)
+
+    def __enter__(self):
+        self.acquire()
         return self
 
     def __exit__(self, *exc):
-        if self.s is not None and (exc[0] is None or exc[0] is Refused):
-            tmp = self.state_file.with_suffix(".new")
-            tmp.write_text(json.dumps(self.s, indent=1, sort_keys=True), encoding="utf-8")
-            for _ in range(50):
-                try:
-                    os.replace(tmp, self.state_file)
-                    break
-                except PermissionError:
-                    time.sleep(0.1)
-        (self.dir / "driver.lock").unlink(missing_ok=True)
+        self.release(save=exc[0] is None or exc[0] is Refused)
 
     def log(self, event, **kw):
         kw.update(t=round(time.time(), 1), event=event)
@@ -155,11 +199,19 @@ class Driver:
         (self.folder(u) / "fix-list.txt").write_text("".join(f"{i}\n" for i in fix_ids), encoding="utf-8")
         u["before"], u["fix_list"] = str(self.folder(u) / "given.jsonl"), str(self.folder(u) / "fix-list.txt")
 
-    def budget_left(self, step):
+    def step_counts(self):
+        """{step: [started units, hours]} of the units a budget counts (not gates, not dispute units), in one pass"""
+        now, c = time.time(), {}
+        for u in self.s["units"].values():
+            if u["started"] and u["kind"] != "gate" and not u.get("disputes_of"):
+                x = c.setdefault(u["step"], [0, 0.0])
+                x[0] += 1
+                x[1] += ((u["ended"] or now) - u["started"]) / 3600
+        return c
+
+    def budget_left(self, step, counts=None):
         b = self.step_plan(step)
-        us = [u for u in self.s["units"].values() if u["step"] == step and u["kind"] != "gate" and not u.get("disputes_of")]
-        started = sum(1 for u in us if u["started"])
-        hours = sum(((u["ended"] or time.time()) - u["started"]) / 3600 for u in us if u["started"])
+        started, hours = (counts if counts is not None else self.step_counts()).get(step, (0, 0.0))
         over = (b.get("units") is not None and started >= b["units"]) or (b.get("hours") is not None and hours >= b["hours"])
         return not over, started, hours, b
 
@@ -171,7 +223,7 @@ class Driver:
         return self.new("gate", u["step"], u["area"], f"{u['root_unit']}.gate-{u['kind']}", deps=[u["id"]], root=u["root"],
                         root_unit=u["root_unit"], then=then, out=str(self.folder(u) / "out.jsonl"), changed=changed)
 
-    def advance(self, u, disputes=None):
+    def advance(self, u, disputes=None, packets=None):
         """queue what follows u in its output's fixed pipeline"""
         k = u["kind"]
         if k == "produce":
@@ -183,8 +235,12 @@ class Driver:
         elif k == "gate" and u["then"] == "review":
             n = max(1, int(self.step_plan(u["step"]).get("review_batches", 1)))
             for i in range(1, n + 1):
-                self.new("review", u["step"], u["area"], f"{u['root_unit']}.review-{i}", deps=[u["id"]], root=u["root"],
-                         root_unit=u["root_unit"], batch=i, of=n, records=u["out"])
+                batch_records, pks, err = packets[i - 1] if packets and len(packets) == n else (None, None, None)
+                r = self.new("review", u["step"], u["area"], f"{u['root_unit']}.review-{i}", deps=[u["id"]], root=u["root"],
+                             root_unit=u["root_unit"], batch=i, of=n, records=u["out"], batch_records=batch_records,
+                             packets=pks, packets_error=err)
+                if err:
+                    self.log("packets-failed", id=r["id"], error=err)
         elif k == "gate":
             if not Path(u["changed"]).read_text(encoding="utf-8").split():
                 return self.finish(u, "no changed records to re-review")
@@ -215,23 +271,75 @@ class Driver:
         self.s["finished"].append(dict(output=u["root"], why=why, t=time.time()))
         self.log("output-finished", id=u["root"], why=why)
 
-    def run_gate(self, g):
-        g["status"], g["started"] = "running", time.time()
-        res = []
-        for c in self.step_plan(g["step"]).get("gates", []):
-            cmd = c.format(out=g["out"], unit=str(self.folder(g)), fs=self.s["fs"], work=str(self.work))
-            t0 = time.time()
-            p = subprocess.run(cmd if os.name == "nt" else shlex.split(cmd), capture_output=True, text=True, encoding="utf-8",
-                               errors="replace")
-            res.append(dict(cmd=cmd, rc=p.returncode, s=round(time.time() - t0, 1)))
-            with (self.folder(g) / "gates.log").open("a", encoding="utf-8") as fh:
-                fh.write(f"$ {cmd}\nexit {p.returncode}\n{p.stdout[-4000:]}{p.stderr[-4000:]}\n")
-        g["ended"], g["gates"] = time.time(), res
-        g["status"] = "failed" if any(r["rc"] for r in res) else "done"
-        self.log("gate-" + g["status"], id=g["id"], results=res)
-        if g["status"] == "done":
-            self.advance(g)
-        return g["status"] == "done"
+    def run_gates(self, gates):
+        """run gate units with driver.lock released (SI-095): mark them running and save, release, run the commands, take the
+        lock again and record each result if the gate is still the run this call started. {gate id: passed} for those recorded."""
+        jobs = []
+        for g in gates:
+            g["status"], g["started"], g["ended"], g["runner"] = "running", time.time(), None, os.getpid()
+            cmds = [c.format(out=g["out"], unit=str(self.folder(g)), fs=self.s["fs"], work=str(self.work))
+                    for c in self.step_plan(g["step"]).get("gates", [])]
+            n = max(1, int(self.step_plan(g["step"]).get("review_batches", 1))) if g["then"] == "review" else 0
+            jobs.append((g["id"], g["started"], cmds, g["out"], self.folder(g), n))
+        self.release()
+        results = []
+        try:
+            for gid, started, cmds, out, folder, n in jobs:
+                res = []
+                for cmd in cmds:
+                    t0 = time.time()
+                    p = subprocess.run(cmd if os.name == "nt" else shlex.split(cmd), capture_output=True, text=True,
+                                       encoding="utf-8", errors="replace")
+                    res.append(dict(cmd=cmd, rc=p.returncode, s=round(time.time() - t0, 1)))
+                    with (folder / "gates.log").open("a", encoding="utf-8") as fh:
+                        fh.write(f"$ {cmd}\nexit {p.returncode}\n{p.stdout[-4000:]}{p.stderr[-4000:]}\n")
+                pk = self.review_packets(gid, out, n) if n and not any(r["rc"] for r in res) else None
+                results.append((gid, started, res, pk))
+        finally:
+            self.acquire()
+        passed = {}
+        for gid, started, res, pk in results:
+            g = self.s["units"].get(gid)
+            if g is None or g["status"] != "running" or g["started"] != started:
+                self.log("gate-result-dropped", id=gid, why="the gate was changed while its commands ran")
+                continue
+            g["ended"], g["gates"] = time.time(), res
+            g["status"] = "failed" if any(r["rc"] for r in res) else "done"
+            g.pop("runner", None)
+            self.log("gate-" + g["status"], id=gid, results=res)
+            if g["status"] == "done":
+                self.advance(g, packets=pk)
+            passed[gid] = g["status"] == "done"
+        return passed
+
+    def review_packets(self, gid, out, n):
+        """split a passed output into its n review batches and build each batch's packets in the review unit's folder
+        (packets.py, from the current folder as the repository root). [(batch file, [packet files], error or None)]"""
+        import packets
+        g = self.s["units"][gid]
+        lines = [l for l in Path(out).read_text(encoding="utf-8").splitlines() if l.strip()]
+        size = -(-len(lines) // n) if lines else 0
+        got, ctx = [], None
+        try:
+            for i in range(1, n + 1):
+                folder = self.work / g["step"] / f"{g['root_unit']}.review-{i}"
+                folder.mkdir(parents=True, exist_ok=True)
+                for old in folder.glob("packet-*.md"):
+                    old.unlink()
+                part = lines[(i - 1) * size:i * size]
+                (folder / "batch.jsonl").write_text("".join(l + "\n" for l in part), encoding="utf-8", newline="\n")
+                err = None
+                try:
+                    ctx = ctx or packets.Context(self.s["fs"])
+                    packets.build(ctx, [json.loads(l) for l in part], folder)
+                except (packets.G.Fail, OSError, ValueError) as e:
+                    err = f"packets.py: {e}"
+                pks = sorted(folder.glob("packet-*.md"), key=lambda p: int(p.stem.split("-")[1]))
+                got.append((str(folder / "batch.jsonl"), [str(p) for p in pks], err))
+        finally:
+            if ctx:
+                ctx.close()
+        return got
 
     def xrefs(self, u):
         out = self.folder(u) / "out.jsonl"
@@ -321,25 +429,26 @@ def cmd_add(d, a):
 
 
 def cmd_next(d, a):
+    d.need()
+    while True:                        # gates are scripts: run them here (lock released), which may make more units ready
+        gates = sorted((u for u in d.s["units"].values() if u["kind"] == "gate" and d.ready(u)), key=lambda x: x["created"])
+        if not gates:
+            break
+        d.run_gates(gates)
     s = d.need()
-    progress = True
-    while progress:                    # gates are scripts: run them here, which may make more units ready
-        progress = False
-        for u in sorted(s["units"].values(), key=lambda x: x["created"]):
-            if u["kind"] == "gate" and d.ready(u):
-                d.run_gate(u)
-                progress = True
     busy = sum(1 for u in s["units"].values() if u["status"] in ("running", "ready") and u["kind"] != "gate")
     slots = max(0, min(a.max or s["concurrency"], s["concurrency"] - busy))
     order = ("re-review", "settle", "fix", "review", "xref", "produce", "script")
+    counts = d.step_counts()           # handing out does not start a unit: the counts hold for the whole loop
     for u in sorted(s["units"].values(), key=lambda x: (order.index(x["kind"]) if x["kind"] in order else 9, x["created"])):
         if slots <= 0:
             break
-        if u["kind"] == "gate" or not d.ready(u) or not (u.get("disputes_of") or d.budget_left(u["step"])[0]):
+        if u["kind"] == "gate" or not d.ready(u) or not (u.get("disputes_of") or d.budget_left(u["step"], counts)[0]):
             continue
         u["status"] = "ready"
         slots -= 1
-        keys = ("brief", "model", "before", "fix_list", "changed", "records", "reviews", "batch", "ref", "run")
+        keys = ("brief", "model", "before", "fix_list", "changed", "records", "reviews", "batch", "batch_records", "packets",
+                "packets_error", "ref", "run")
         print(json.dumps(dict(id=u["id"], kind=u["kind"], area=u["area"], folder=str(d.folder(u)),
                               **{k: u[k] for k in keys if u.get(k) is not None})))
         d.log("handed-out", id=u["id"])
@@ -423,12 +532,15 @@ def cmd_fail(d, a):
 def cmd_retry_gate(d, a):
     u = d.unit(a.id)
     gates = [u] if u["kind"] == "gate" else [g for g in d.s["units"].values() if g["kind"] == "gate" and a.id in g["deps"]]
-    g = next((x for x in sorted(gates, key=lambda x: -x["created"]) if x["status"] == "failed"), None)
+    def orphaned(x):                   # left running by a driver call that died while its commands ran
+        return x["status"] == "running" and not (x.get("runner") and pid_alive(x["runner"]))
+    g = next((x for x in sorted(gates, key=lambda x: -x["created"]) if x["status"] == "failed" or orphaned(x)), None)
     if g is None:
         raise Refused(f"no failed gate of {a.id}")
-    if not d.run_gate(g):
-        raise Refused(f"{g['id']} failed again, see {d.folder(g) / 'gates.log'}")
-    print(f"{g['id']} passed")
+    gid, folder = g["id"], d.folder(g)
+    if not d.run_gates([g]).get(gid):
+        raise Refused(f"{gid} failed again, see {folder / 'gates.log'}")
+    print(f"{gid} passed")
 
 
 def cmd_question(d, a):
@@ -442,10 +554,12 @@ def cmd_status(d, a):
     print(f"concurrency {s['concurrency']}; questions {len(s['questions'])}; outputs finished {len(s['finished'])}; "
           f"open disputes {sum(len(o['ids']) for o in s['open'])} in {len(s['open'])} output(s)")
     print("step\tqueued\tready\trunning\tdone\tfailed\tunits/budget\thours/budget\tstate")
-    for st in sorted({u["step"] for u in s["units"].values()}):
-        us = [u for u in s["units"].values() if u["step"] == st]
+    counts, by_step = d.step_counts(), {}
+    for u in s["units"].values():
+        by_step.setdefault(u["step"], []).append(u)
+    for st, us in sorted(by_step.items()):
         c = {k: sum(1 for u in us if u["status"] == k) for k in ("queued", "ready", "running", "done", "failed")}
-        ok, started, hours, b = d.budget_left(st)
+        ok, started, hours, b = d.budget_left(st, counts)
         print(f"{st}\t{c['queued']}\t{c['ready']}\t{c['running']}\t{c['done']}\t{c['failed']}\t{started}/{b.get('units', '-')}\t"
               f"{hours:.2f}/{b.get('hours', '-')}\t{'open' if ok else 'STOPPED at budget'}")
         if not ok:
@@ -519,7 +633,7 @@ def main(argv=None):
         print("error: --fs or --work is required", file=sys.stderr)
         return 2
     try:
-        with Driver(a.work or f".corpus-work/{a.fs}") as d:
+        with Driver(a.work or f".corpus-work/{a.fs}", readonly=a.cmd in ("status", "merge-ready")) as d:
             globals()["cmd_" + a.cmd.replace("-", "_")](d, a)
     except Refused as e:
         print(f"refused: {e}", file=sys.stderr)

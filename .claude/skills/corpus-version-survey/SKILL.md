@@ -27,7 +27,7 @@ You are the orchestrator: you record the cut-off, write briefs, run the queue (c
 | 3. Checkpoints | script unit `checkpoints.py` | `catalog/<fs>/sources.json` (`survey.releases`) | Haiku |
 | 4. Read checkpoints | one produce unit per checkpoint release | `<release>/out.jsonl` (past-form cases) | Sonnet |
 | 5. Decide | one produce unit per about 8 change points | `decide-<batch>/out.jsonl` | Sonnet |
-| Review | per produce unit: the pipeline of conventions section 0; script unit `packets.py` per batch | `<step>/<unit>.review-<i>/out.jsonl` | Haiku, Sonnet to settle |
+| Review | per produce unit: the pipeline of conventions section 0; the driver writes each batch's packets (no unit) | `<step>/<unit>.review-<i>/out.jsonl` | Haiku, Sonnet to settle |
 | Merge | script unit `merge.py`; `set-open.py` for disputes and user questions | `cases.jsonl`, `ledger.jsonl` | Haiku |
 
 Every brief starts from [../_shared/brief-template.md](../_shared/brief-template.md).

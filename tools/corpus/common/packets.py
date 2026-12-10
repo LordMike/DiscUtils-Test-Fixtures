@@ -14,6 +14,8 @@ read at the pinned tag (or @tag): documents from <src-root>/<name>/<version>/, g
 checkout. A pointer whose text cannot be read is listed as `MISSING` in the packet (check-citations.py is the gate for that).
 Records are packed in input order into DIR/packet-<n>.md of at most --max-lines lines; a record whose own part is larger gets a
 packet to itself (warned). Exit 2 on bad input. Python 3.9+, git.
+driver.py builds the packets of every review batch itself (Context and build below, SI-095); this command line is for manual use.
+Source text is read once per (source, tag, path); the lists and variation.tsv once per run, variation rows indexed by record ID.
 """
 import argparse
 import json
@@ -29,15 +31,17 @@ HEAD = re.compile(r"^\s*(\d+(?:\.\d+)*)\.?\s+[A-Za-z(\[]")
 
 def excerpts(rec, texts, ctx):
     """{(label): [lines]} of the record's pointers; file pointers into one file are joined when they overlap"""
-    spans, out = {}, {}
+    spans, body_of, out = {}, {}, {}
     for p in rec.get("pointers") or []:
         ptr = G.parse_pointer(p if isinstance(p, str) else "")
         if ptr["kind"] == "file":
             srcs = texts.named(ptr["source"]) if ptr["source"] else texts.sources
             for s in srcs:
-                text = texts.text(s, ptr["path"], ptr["tag"])
-                if text is not None:
-                    spans.setdefault((s["name"], ptr["path"], ptr["tag"] or G.pinned(s), text), []).append((ptr["first"], ptr["last"]))
+                lines = texts.lines(s, ptr["path"], ptr["tag"])
+                if lines is not None:
+                    k = (s["name"], ptr["path"], ptr["tag"] or G.pinned(s))
+                    body_of[k] = lines
+                    spans.setdefault(k, []).append((ptr["first"], ptr["last"]))
                     break
             else:
                 out[f"MISSING {p}"] = []
@@ -48,15 +52,15 @@ def excerpts(rec, texts, ctx):
                 continue
             body = []
             for path in G.source_paths(src[0]):
-                lines = (texts.text(src[0], path) or "").splitlines()
+                lines = texts.lines(src[0], path) or []
                 at = next((i for i, l in enumerate(lines) if HEAD.match(l) and HEAD.match(l).group(1) == word[1].rstrip(".")), None)
                 if at is not None:
                     end = next((i for i in range(at + 1, len(lines)) if HEAD.match(lines[i])), len(lines))
                     body = [f"{path}:{i + 1}: {lines[i]}" for i in range(at, min(end, at + 120))]
                     break
             out[f"{src[0]['name']} {word[1]}" if body else f"MISSING {p}"] = body
-    for (name, path, tag, text), rngs in spans.items():
-        lines = text.splitlines()
+    for (name, path, tag), rngs in spans.items():
+        lines = body_of[(name, path, tag)]
         merged = []
         for a, b in sorted((max(1, a - ctx), min(len(lines), b + ctx)) for a, b in rngs):
             if merged and a <= merged[-1][1] + 1:
@@ -68,45 +72,48 @@ def excerpts(rec, texts, ctx):
     return out
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--fs", required=True)
-    ap.add_argument("--records", nargs="+", required=True)
-    ap.add_argument("--out-dir", required=True)
-    ap.add_argument("--max-lines", type=int, default=1500)
-    ap.add_argument("--context", type=int, default=5)
-    ap.add_argument("--repo-root", default=".")
-    ap.add_argument("--src-root")
-    a = ap.parse_args()
-    catalog = Path(a.repo_root) / "catalog" / a.fs
-    try:
-        recs = [r for f in a.records for r in G.read_jsonl(f)]
-        texts = G.SourceText(G.read_sources(catalog), a.src_root)
-        anchor_rows = {}
-        named = any(r.get("anchors") or r.get("anchor_keys") for r in recs)
-        for f in G.list_files(G.lists_dir(catalog, "on-disk")) if named else []:
-            header, rows = G.read_list(f)
-            for _, row in rows:
-                anchor_rows.setdefault(row["key"], []).append(f"{f.stem}\t" + "\t".join(row[h] for h in header))
-    except (G.Fail, OSError, json.JSONDecodeError) as e:
-        print(f"error: {e}", file=sys.stderr)
-        return 2
-    var = []
-    vfile = catalog / "variation.tsv"
-    if vfile.is_file():
-        var = [l.split("\t") for l in vfile.read_text(encoding="utf-8").splitlines()[1:] if l.strip()]
+class Context:
+    """What every batch of one run shares, loaded once: the source text cache, the on-disk anchor rows by key, and the rows of
+    variation.tsv by object with the objects of each record ID (SI-095)."""
+
+    def __init__(self, fs, repo_root=".", src_root=None):
+        self.catalog = Path(repo_root) / "catalog" / fs
+        self.texts = G.SourceText(G.read_sources(self.catalog), src_root)
+        self._anchor_rows = None
+        self.var_rows, self.objs_of = {}, {}
+        vfile = self.catalog / "variation.tsv"
+        for n, v in enumerate([l.split("\t") for l in vfile.read_text(encoding="utf-8").splitlines()[1:] if l.strip()]
+                              if vfile.is_file() else []):
+            self.var_rows.setdefault(v[0], []).append((n, "\t".join(v)))
+            for rid in re.split(r"[,;\s]+", v[5]) if len(v) > 5 else []:
+                self.objs_of.setdefault(rid, set()).add(v[0])
+
+    def anchor_rows(self):
+        """{key: [list-name<TAB>row]}, read on first use (a batch naming no anchor key does not need the lists)"""
+        if self._anchor_rows is None:
+            self._anchor_rows = {}
+            for f in G.list_files(G.lists_dir(self.catalog, "on-disk")):
+                header, rows = G.read_list(f)
+                for _, row in rows:
+                    self._anchor_rows.setdefault(row["key"], []).append(f"{f.stem}\t" + "\t".join(row[h] for h in header))
+        return self._anchor_rows
+
+    def close(self):
+        self.texts.close()
+
+
+def build(ctx, recs, out_dir, max_lines=1500, context=5):
+    """write out_dir/packet-<n>.md for the records; returns the number of packets. Raises G.Fail, OSError."""
     parts = []
     for r in recs:
         rid = r.get("id", "?")
-        objs = {v[0] for v in var if len(v) > 5 and rid in re.split(r"[,;\s]+", v[5])}
         block = [f"## {rid}", "", json.dumps(r, ensure_ascii=False), ""]
         keys = r.get("anchors") or r.get("anchor_keys") or []
-        rows = [row for k in keys for row in anchor_rows.get(k, [f"(no anchor row {k})"])]
-        vrows = ["\t".join(v) for v in var if v and v[0] in objs]
+        rows = [row for k in keys for row in ctx.anchor_rows().get(k, [f"(no anchor row {k})"])] if keys else []
+        vrows = [row for _, row in sorted(x for o in ctx.objs_of.get(rid, ()) for x in ctx.var_rows[o])]
         block += (["Anchors:", "```"] + rows + ["```", ""] if rows else []) + (["Variation:", "```"] + vrows + ["```", ""] if vrows else [])
-        parts.append((block, excerpts(r, texts, a.context)))
-    texts.close()
-    out = Path(a.out_dir)
+        parts.append((block, excerpts(r, ctx.texts, context)))
+    out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     def label(k):
         return k if isinstance(k, str) else f"{k[0]}:{k[1]}:{k[3]}-{k[4]}@{k[2]}"
@@ -119,12 +126,12 @@ def main():
     packets, cur, seen, size = [], [], [], 0
     for block, ex in parts:
         add = len(block) + sum(len(v) + 4 for k, v in ex.items() if not shown(k, seen))
-        if cur and size + add > a.max_lines:
+        if cur and size + add > max_lines:
             packets.append(cur)
             cur, seen, size = [], [], 0
             add = len(block) + sum(len(v) + 4 for v in ex.values())
-        if add > a.max_lines:
-            print(f"warning: {block[0][3:]} alone is {add} lines (cap {a.max_lines})", file=sys.stderr)
+        if add > max_lines:
+            print(f"warning: {block[0][3:]} alone is {add} lines (cap {max_lines})", file=sys.stderr)
         lines = list(block)
         for k, v in ex.items():
             if shown(k, seen):
@@ -138,7 +145,30 @@ def main():
         packets.append(cur)
     for i, p in enumerate(packets, 1):
         (out / f"packet-{i}.md").write_text("\n".join(p) + "\n", encoding="utf-8", newline="\n")
-    print(f"{len(recs)} record(s) in {len(packets)} packet(s) under {out}", file=sys.stderr)
+    return len(packets)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--fs", required=True)
+    ap.add_argument("--records", nargs="+", required=True)
+    ap.add_argument("--out-dir", required=True)
+    ap.add_argument("--max-lines", type=int, default=1500)
+    ap.add_argument("--context", type=int, default=5)
+    ap.add_argument("--repo-root", default=".")
+    ap.add_argument("--src-root")
+    a = ap.parse_args()
+    try:
+        recs = [r for f in a.records for r in G.read_jsonl(f)]
+        ctx = Context(a.fs, a.repo_root, a.src_root)
+        try:
+            n = build(ctx, recs, a.out_dir, a.max_lines, a.context)
+        finally:
+            ctx.close()
+    except (G.Fail, OSError, json.JSONDecodeError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    print(f"{len(recs)} record(s) in {n} packet(s) under {a.out_dir}", file=sys.stderr)
     return 0
 
 

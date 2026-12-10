@@ -63,7 +63,7 @@ The extractors follow corpus-discover step 2.
 | 2. Union | script unit: `union.py`, then `find-dups.py --decisions`; one produce unit per area decides the pairs | IDs, `dups-decided.tsv` | Haiku / Sonnet |
 | 3. Elaborate | one produce unit per 10-15 stubs | `elaborate/<unit>/out.jsonl` | Sonnet |
 | 4. Map | script unit `unmapped-anchors.py --fs <fs> --lists-dir .corpus-work/<fs>/lists/invariant`; one produce unit per list with unmapped keys | `map-<list>/out.tsv` | Haiku |
-| Review | per produce unit: the pipeline of conventions section 0; script unit `packets.py` per batch. The reviewer asks which broken rules are missing and whether each break can be built as written | `<step>/<unit>.review-<i>/out.jsonl` | Haiku, Sonnet to settle |
+| Review | per produce unit: the pipeline of conventions section 0; the driver writes each batch's packets (no unit). The reviewer asks which broken rules are missing and whether each break can be built as written | `<step>/<unit>.review-<i>/out.jsonl` | Haiku, Sonnet to settle |
 | Merge | script unit `merge.py`; `set-open.py` for disputes and user questions | `invariants.jsonl`, `map.tsv` | Haiku |
 
 Enumeration works as in corpus-discover step 3: a stub is a provisional key, the rule in one line, its list keys and one pointer;
@@ -108,6 +108,8 @@ in `notes`. `confidence` and `pointers` are as in conventions section 3.
 - `unmapped-anchors.py --fs <fs> --lists-dir .corpus-work/<fs>/lists/invariant` reports nothing:
   every key of every list from step 1 maps to an invariant or a reason
 - `find-dups.py --decisions catalog/<fs>/dups-decided.tsv --done` exits 0
+- `lint-catalog.py catalog/<fs>/README.md` reports nothing: the sections of conventions section 1 in order, and a Features line
+  for every case feature prefix and invariant area in use, none for one that is not
 - `driver.py status` shows no open unit, and every settle and fix unit passed `check-fix-scope.py`
 
 ## Report

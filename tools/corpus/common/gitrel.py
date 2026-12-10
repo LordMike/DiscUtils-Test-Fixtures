@@ -162,7 +162,7 @@ class Git:
             for t, c in (read_survey(catalog).get("cutoff") or {}).items():
                 if t in self.trees and isinstance(c, str):
                     self.trees[t]["cutoff"] = c
-        self._repo, self._batch, self._tags, self._ranges, self._first, self._text = {}, {}, {}, {}, {}, {}
+        self._repo, self._batch, self._tags, self._ranges, self._first, self._text, self._rel = {}, {}, {}, {}, {}, {}, {}
 
     def repo(self, tree):
         if tree not in self._repo:
@@ -214,8 +214,12 @@ class Git:
         return self._tags[tree]
 
     def releases(self, tree):
-        rx = re.compile(self.trees[tree]["re"])
-        return sorted((t for t in self.tag_info(tree) if rx.match(t)), key=vkey)
+        """the release tags in version order (sorted once per tree; a copy, so callers may change it)"""
+        if tree not in self._rel:
+            rx = re.compile(self.trees[tree]["re"])
+            rel = sorted((t for t in self.tag_info(tree) if rx.match(t)), key=vkey)
+            self._rel[tree] = (rel, {t: i for i, t in enumerate(rel)})
+        return list(self._rel[tree][0])
 
     def cutoff(self, tree):
         return self.trees[tree]["cutoff"]
@@ -230,8 +234,9 @@ class Git:
         return p + tag
 
     def prev_release(self, tree, tag):
-        rel = self.releases(tree)
-        i = rel.index(tag)
+        self.releases(tree)
+        rel, at = self._rel[tree]
+        i = at[tag]                      # KeyError where list.index raised ValueError: not a release tag
         return rel[i - 1] if i else None
 
     def _range(self, tree, tag):
@@ -450,14 +455,29 @@ class SourceText:
     def __init__(self, sources, root=None):
         self.sources = [s for s in sources if isinstance(s, dict) and s.get("name") and s.get("kind") != "observed"]
         self.root = Path(root) if root else corpus_root()
-        self.batches = {}
+        self.batches, self._text, self._lines = {}, {}, {}
 
     def named(self, name):
         return [s for s in self.sources if name and name.lower() in (s["name"].lower(), cache_name(s).lower())]
 
     def text(self, source, path, tag=None):
+        """the file's text, or None; cached per (source, tag, path), so many pointers into one file read it once"""
         tag = str(tag or pinned(source))
-        base = self.root / cache_name(source)
+        k = (cache_name(source), tag, path)
+        if k not in self._text:
+            self._text[k] = self._read(k[0], tag, path)
+        return self._text[k]
+
+    def lines(self, source, path, tag=None):
+        """text(...).splitlines(), cached the same way, or None"""
+        k = (cache_name(source), str(tag or pinned(source)), path)
+        if k not in self._lines:
+            text = self.text(source, path, tag)
+            self._lines[k] = None if text is None else text.splitlines()
+        return self._lines[k]
+
+    def _read(self, name, tag, path):
+        base = self.root / name
         direct = base / tag / path
         if direct.is_file():
             return direct.read_text(encoding="utf-8", errors="replace")
