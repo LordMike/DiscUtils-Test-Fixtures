@@ -207,7 +207,7 @@ def check(a):
         first = "covered" not in au  # return items to the pool once, however often the check runs
         au["covered"] = f"{len(done)}/{len(items)}"
         if len(done) < len(items):
-            short.append(f"{au['auditor']} {len(done)}/{len(items)}")
+            short.append(f"{au['auditor']} {len(items) - len(done)} of {len(items)}")
             for i in items:  # an item not examined in full goes back to the pool
                 if first and i in counts and i not in done:
                     counts[i] = max(0, counts[i] - 1)

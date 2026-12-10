@@ -2059,5 +2059,14 @@ specification's reader rules); check units cover every step of a route, every nu
 bases from other areas, run bases first, derive `expected` from the reader traces; "a fresh image" must name its writer; a closed
 writer's unobserved base layout means rebase or offsets as expressions; re-reviews on Sonnet with before and after side by side.
 
+**Pilot, ext4 (1e3da7f, 10 December 2026).** Quotas and extents: 121 records, 77 fixed. Blind measure: 8 of 10 confirmed wave-2
+findings caught (every build one); missed a prose edit target and a rule text. The targeted wave confirmed 16 majors, of which 5
+were written by the check units themselves (route arithmetic, "no writer" inferred from a trace gap, a trace not applied) and passed
+a Haiku re-review; 4 were reader paths no trace covered (a compile-time check, a helper outside the source paths). Step 4b was
+changed again: worked numbers for every added route and their recomputation in review; a trace gap is `unobserved`, never "no
+writer"; exact edit targets, no ranges; writes followed to the on-disk value; reader traces with compile-time switches and the
+checker; `older:` builds traced at their tag; any trace surprise goes to stub leads; check units queued with only their records.
+Open for the user: `requires` is record-wide, while routes that reach a feature later (tune2fs) need it off at creation (11 of the
+pilot's 25 disputes).
 **Open.** Whether traces should be structured: the VHDX pilot suggests a JSONL of parameter sets and mandatory options per tool, so a
 script can catch a missing mandatory option in a sub-step; layouts and guards stay prose.
