@@ -219,6 +219,8 @@ case). The rest is checked by script:
 - `rules.md` is frozen and every record was written under its current version
 - `catalog/<fs>/` holds only the files listed in conventions section 1; kept scripts run from a fresh shell with only `CORPUS_SRC` set
 - nothing a later phase needs exists only in a reply
+- corpus-audit's stopping rule is met for the catalog as it is (every slice attacked, two waves in a row with no confirmed major
+  finding); it runs after corpus-invariants and corpus-version-survey, and its fixes go back through this skill's gates
 
 A step that reached its budget first is not done: the report says so, with what is left.
 
