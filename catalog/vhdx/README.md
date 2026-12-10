@@ -1,0 +1,113 @@
+# VHDX catalog
+
+## Format
+
+VHDX (Virtual Hard Disk v2) is Microsoft's virtual disk file format: a 1 MB header section (file type identifier, two headers,
+two region table copies), a log, the block allocation table (BAT) with its sector bitmap blocks, a metadata region and, for a
+differencing disk, a parent locator that links it to its parent. The authority is the specification [MS-VHDX] (`sources.json`
+`authority`, class `specification`): the official driver, the Windows virtual disk stack, is closed. VHDX is treated as a
+container only: the catalog covers the file's own structures, never the virtual disk's contents (payload is opaque bytes), and VHD
+Set (`.vhds`) files are out of scope. The cases are the on-disk forms a VHDX reader must handle; the invariants are the rules every
+valid file obeys, each with the edit that breaks it.
+
+## Current as of
+
+Complete for these sources, run finished 2026-12-08:
+
+- ms-vhdx: [MS-VHDX] revision 8.0 (2024-04-23), with revisions v1.00 (2012-08-25) to 7.0 and the [MS-WINERRATA] errata of
+  2023-04-28 read for the version survey
+- windows-sdk-virtdisk: `virtdisk.h` from NuGet Microsoft.Windows.SDK.CPP 10.0.26100.9457
+- sdk-api at 656e9656bfae, win32 at bc82a65f74ef, windowsserverdocs at cadbfed605b5 (MicrosoftDocs repositories, pinned commits)
+- learn-snapshots: learn.microsoft.com pages without a public repository, snapshot of 2026-12-06
+- ms-dtyp: [MS-DTYP] revision 42.0 (2024-11-19), for the GUID byte layout only
+- rfc3720: RFC 3720 section 12.1, for the CRC-32C term only
+- qemu at v11.1.4 (a common writer and an open reader; a pointer, never the authority)
+- windows: observed source, no builds recorded yet (Phase 2)
+
+IDs are permanent from this line on: never renumbered or reused.
+
+## State
+
+- Cases: 366 records. Live 263: 226 `hypothesis` (138 confidence sourced, 88 hypothesis) and 37 `reader-only` (23 sourced, 14
+  hypothesis). Retired 103: 46 out-of-scope (operations moved to writer recipes), 44 duplicate, 13 moved-to-invariant.
+- Live cases per area: header 28, region 20, log 57, metadata 41, bat 36, sbm 26, chain 55.
+- Build routes of live cases: 156 field edits, 131 by the Windows virtual disk stack, 15 by qemu-img, 1 by Disk2vhd; every writer
+  route is era `latest` (no past form needs an older writer).
+- Invariants: 129 records. Live 103 (82 sourced, 21 hypothesis), all `hypothesis` status. Retired 26: 13 moved-to-case, 10
+  moved-to-invariant, 3 out-of-scope.
+- Live invariants per area: INV-BAT 14, INV-DIFF 18, INV-LAYOUT 22, INV-LOG 28, INV-META 21.
+- Expected reader action of live invariants: 96 `unobserved` on every path; 3 `refuses-attach`; 3 `refuses-attach` on mount with
+  other paths `unobserved`; 1 `refuse-mount`. Every checker action (Test-VHD, Msvm ValidateVirtualHardDisk) is `unobserved`.
+- Writer recipes: 43 (`writer-recipes.jsonl`): compact, convert, mirror, resize, merge, state changes and writer behaviour.
+- Version ledger: 27 rows (recorded_as none 25, latest-driver 1, latest-tools-option 1).
+- `variation.tsv`: 529 rows over 7 objects (BAT, file identifier and headers, log, metadata, parent locator and chain, region
+  table, sector bitmap), 9 dimensions each plus `members`; 519 classes (368 case, 124 invariant, 18 out-of-limit, 9 n/a).
+- `map.tsv`: 384 keys from 6 lists, 290 mapped and 94 not-relevant (on-disk: constants, spec-layout, structure-extra; invariant:
+  spec-rules, error-codes, checker-outcomes). Recipe lists are vocabulary and not mapped.
+- `dups-decided.tsv`: 4,725 decided candidate pairs. `sources-skipped.tsv`: 80 files set aside.
+- No record has an `open` entry. `rules.md` version 2 (frozen 2026-12-08) is in force.
+
+## Known gaps
+
+- Coverage (`coverage.py`, `unmapped-anchors.py`) is checked against the [MS-VHDX] 8.0 text only. The older revisions were diffed
+  against 8.0 for the ledger (stored-form changes) but their anchor lists are not mapped.
+- The closed driver's behaviour is undocumented: almost every expected reader and checker action is `unobserved`, and 88 live
+  cases and 21 live invariants rest on inference (`confidence: hypothesis`). Self-contradicting specification text (for example
+  parent_linkage2) is recorded both ways as hypotheses; Phase 2 observation decides.
+- The spec-layout list (`spec-anchors.py`) counts a bit field from bit 0 of its own word, so the field after it gets a wrong offset
+  (Metadata Table Entry Reserved2 at 24:4, truly 28); `structure-extra` holds the right offsets (SI-092, still open).
+- `rules.md` and some record notes still name the files from before the flat layout: `writers.tsv` is now `sources.json`
+  `writers`, `checkpoints.json` is `sources.json` `survey`, and `anchors/...` lists are regenerated into
+  `.corpus-work/vhdx/lists/`.
+
+## For the next phase
+
+- Writers (`sources.json` `writers`): Windows virtual disk stack (reference writer and reader, from Windows 8; options
+  `SectorSizeInBytes=4096` from Windows 8, `DataAlignment` from Windows 10 version 1709); qemu-img (common writer, from QEMU 1.7;
+  options `subformat=fixed`, `block_state_zero=off`, `block_size`, `log_size`); Disk2vhd (common writer of the identical-headers
+  form, era `latest`). No case needs an older writer.
+- Version survey: cut-off Windows 8 / Windows Server 2012 with [MS-VHDX] v1.00 (2012-08-25), decided by the user. Checkpoints:
+  v1.00 (Windows 8 / Server 2012) and revision 1.0 (2016-07-14, assumed in use, not dated further by user decision); the ledger
+  rows each covers are in `sources.json` `survey.releases`.
+- Field edits: 156 live cases and every invariant break are built by exact field edits. Their bases assume the 4 MB New-VHD
+  layout, the first block at 4 MB and a 32 MB block size; Phase 2 checks these preconditions before editing.
+- Observations: every invariant needs what Windows (attach, read, write) and Test-VHD / ValidateVirtualHardDisk do with it.
+  VHDX-INV-BAT-062 (FileOffsetMB nonzero where reserved) stays an invariant for Phase 2; VHDX-INV-BAT-063 (padding entries of a
+  differencing BAT) stays an invariant and moves to a case if Windows ignores the padding entries.
+- Writer recipes (43) are the operations Phase 2 runs to produce their `forms`. Observing Windows needs an environment with a
+  recorded build.
+
+## Features
+
+Cases:
+
+- VHDX-IDENT (header): file type identifier: signature and Creator string forms, reserved space.
+- VHDX-HEADER (header): the two headers: which is current, SequenceNumber, log GUID and version fields.
+- VHDX-LAYOUT (header): header section slots, structure placement, alignment, free and trailing space.
+- VHDX-REGION (region): region table copies, entry counts, region offsets and lengths.
+- VHDX-LOG (log): log region, entries, descriptors, sequences, ring wrap and replay states.
+- VHDX-BAT (bat): BAT entry encoding, size and padding, chunk ratio, last-block and end-of-file forms.
+- VHDX-BLOCK (bat): payload block states and their offsets in dynamic, fixed and differencing files.
+- VHDX-SBM (sbm): sector bitmap entries and blocks: states, bit order, placement.
+- VHDX-META (metadata): metadata table and known items: order, alignment, flags, unknown items.
+- VHDX-PARAM (metadata): File Parameters: block size, LeaveBlockAllocated, HasParent, sector sizes, reserved bits.
+- VHDX-SIZE (metadata): virtual disk size limits: zero, one sector, minimum, 64 TB maximum.
+- VHDX-USERMETA (metadata): user metadata items: count, length, ItemID sharing, flags.
+- VHDX-DIFF (chain): differencing disks: linkage to the parent, chain depth, block reads through the chain.
+- VHDX-PLOC (chain): parent locator: keys, path and GUID value forms, stale and resolving paths.
+- VHDX-COMPACT, VHDX-CONVERT, VHDX-MIRROR, VHDX-RESIZE, VHDX-STATE, VHDX-TYPE (all retired): operations moved to writer recipes
+  or merged into the features above.
+
+Invariants:
+
+- VHDX-INV-LAYOUT (header, region): signatures, header and region table checksums and agreement, region entries, overlap.
+- VHDX-INV-LOG (log): log entry and descriptor fields, sequence validity, alignment, no overlap.
+- VHDX-INV-BAT (bat): BAT entry states and offsets, uniqueness, no overlap, sector bitmap entries, BAT region size.
+- VHDX-INV-META (metadata, chain): metadata table and item fields, known and required items, sizes and their relations.
+- VHDX-INV-DIFF (chain): parent locator entries and keys, linkage values, chain without cycles.
+
+## See also
+
+- [`rules.md`](rules.md): the frozen scope and placement rulings for these records.
+- [Glossary](../../.claude/skills/_shared/glossary.md) and [conventions](../../.claude/skills/_shared/conventions.md) (record
+  shapes, layout, writers, retirement reasons).
