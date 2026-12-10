@@ -23,9 +23,9 @@ default when one is missing. Only `change-points.py` needs one (`TREES`, the rel
 | `common/merge.py` | Merges finished units' `out.jsonl` into a catalog file under a lock, resumably, with the `RECORDS <n>` count check and the xref units' placeholder resolutions; refused while a unit of the merged units' step (or an xref unit) is open; ends with `lint-catalog.py --fix-symmetric` |
 | `common/union.py` | Union of the two enumeration passes: matched, only-pass-1, only-pass-2 (recall), and the final IDs |
 | `common/packets.py` | Reviewer packets: records, anchor and variation rows, pointed-to source excerpts once each, split at 1,500 lines. `driver.py` builds them itself for each review batch; the command line is for manual use |
-| `common/variation.py` | Assembles `variation.tsv` from the variation units' rows and checks it |
-| `common/set-open.py` | Appends `open` entries (kind dispute or user) to records from an `ID<TAB>question` file |
-| `common/lint-catalog.py` | Catalog files are well formed: schema, vocabulary, links, sort order, variation table rules |
+| `common/variation.py` | Assembles `variation.tsv` from the variation units' rows and checks it; `--check` checks the committed table as it is, without the row files |
+| `common/set-open.py` | Appends `open` entries (kind dispute or user) to records from an `ID<TAB>question` file; `--clear ID QUESTION` removes one |
+| `common/lint-catalog.py` | Catalog files are well formed: schema, vocabulary, links, sort order, variation table rules; `README.md` has the sections of conventions section 1 in order and its Features section names exactly the feature prefixes and invariant areas in use |
 | `common/check-citations.py` | Every pointer's file and line (or spec section) exists at its tag |
 | `common/check-fix-scope.py` | A settle or fix unit changed only the records it was given (record IDs only); writes the changed IDs for the re-review |
 | `common/find-dups.py` | Duplicate candidates: similar scenario or rule text, or overlapping pointers; `--decisions dups-decided.tsv`, `--done`; `--new <out.jsonl>` compares only a unit's records with the catalog and each other (a per-unit gate); `--exhaustive` scores every pair instead of the candidates |
@@ -65,7 +65,8 @@ From the repository root, with nothing else set but `CORPUS_SRC`:
 ```sh
 python3 tools/corpus/common/lint-catalog.py catalog/ext4/cases.jsonl --done
 python3 tools/corpus/common/lint-catalog.py catalog/ext4/invariants.jsonl --done
-python3 tools/corpus/common/lint-catalog.py catalog/ext4/sources.json catalog/ext4/map.tsv --done
+python3 tools/corpus/common/lint-catalog.py catalog/ext4/sources.json catalog/ext4/map.tsv catalog/ext4/README.md --done
+python3 tools/corpus/common/variation.py --fs ext4 --check --done
 python3 tools/corpus/common/check-citations.py catalog/ext4/cases.jsonl catalog/ext4/invariants.jsonl catalog/ext4/sources.json
 python3 tools/corpus/common/check-citations.py .corpus-work/ext4/lists --sources catalog/ext4/sources.json
 python3 tools/corpus/common/unmapped-anchors.py --fs ext4
