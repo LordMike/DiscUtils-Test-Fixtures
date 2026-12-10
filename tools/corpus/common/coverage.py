@@ -177,12 +177,17 @@ def main():
             if line.strip():
                 skipped_rows.append((cols[0], cols[1]))
 
+    first = {}                                 # (tree, path or directory/) -> its first row's index: exact paths and prefixes
+    for i, row in enumerate(skipped_rows):
+        first.setdefault(row, i)
+
     def skipped(tree, path):
-        for row in skipped_rows:
-            if row[0] == tree and (path == row[1] or (row[1].endswith("/") and path.startswith(row[1]))):
-                used.add(row)
-                return True
-        return False
+        """the first row (in file order) naming the file or one of its parent directories, marked used"""
+        parts = path.split("/")
+        hits = [first[k] for k in [(tree, path)] + [(tree, "/".join(parts[:n]) + "/") for n in range(1, len(parts))] if k in first]
+        if hits:
+            used.add(skipped_rows[min(hits)])
+        return bool(hits)
 
     status = {}
     for t in trees:

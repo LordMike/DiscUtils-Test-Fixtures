@@ -8,6 +8,10 @@ Q.tsv has one `ID<TAB>question` per line (the --disputes-file of `driver.py done
 becomes `{"question", "kind", "unit"}` appended to the record's `open` list, unless the same question is already there. Every ID must
 be in one of the record files. The files are rewritten in place (sorted by ID, through a temporary file and a replace), or, with one
 input file, written to --out (the dispute unit's out.jsonl). Exit 1 on an unknown ID, 2 on bad input. Python 3.9+, stdlib only.
+    python tools/corpus/common/set-open.py RECORDS.jsonl [MORE.jsonl ...] --clear ID QUESTION [--out F]
+removes one open entry from record ID (SI-092, SI-095): the entry whose question is QUESTION, else, when QUESTION is a number N, the
+N-th entry (from 1); the `open` field goes when it is empty. The file holding ID is written as above. Exit 1 when the ID or the
+entry is not found.
 """
 import argparse
 import json
@@ -30,17 +34,52 @@ def write(path, recs):
     raise SystemExit(f"error: cannot replace {path}: still open in another process")
 
 
+def clear(a):
+    """--clear ID QUESTION: remove one open entry (the one whose question is QUESTION, else the QUESTION-th, from 1)"""
+    rid, which = a.clear
+    for f in a.files:
+        try:
+            recs = [json.loads(l) for l in Path(f).read_text(encoding="utf-8").splitlines() if l.strip()]
+        except (OSError, json.JSONDecodeError) as e:
+            print(f"error: {f}: {e}", file=sys.stderr)
+            return 2
+        rec = next((r for r in recs if r.get("id") == rid), None)
+        if rec is None:
+            continue
+        lst = rec.get("open") or []
+        at = next((i for i, e in enumerate(lst) if isinstance(e, dict) and e.get("question") == which), None)
+        if at is None and which.isdigit() and 1 <= int(which) <= len(lst):
+            at = int(which) - 1
+        if at is None:
+            print(f"error: {rid} has no open entry {which!r} ({len(lst)} entr{'y' if len(lst) == 1 else 'ies'})", file=sys.stderr)
+            return 1
+        del lst[at]
+        if not lst:
+            rec.pop("open", None)
+        write(a.out or f, recs)
+        print(f"1 open entry removed from {rid}, {len(lst)} left", file=sys.stderr)
+        return 0
+    print(f"error: not in {', '.join(a.files)}: {rid}", file=sys.stderr)
+    return 1
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("files", nargs="+")
-    ap.add_argument("--questions", required=True)
-    ap.add_argument("--kind", required=True, choices=["dispute", "user"])
-    ap.add_argument("--unit", required=True)
+    ap.add_argument("--questions")
+    ap.add_argument("--kind", choices=["dispute", "user"])
+    ap.add_argument("--unit")
+    ap.add_argument("--clear", nargs=2, metavar=("ID", "QUESTION"))
     ap.add_argument("--out")
     a = ap.parse_args()
     if a.out and len(a.files) != 1:
         print("error: --out takes one input file", file=sys.stderr)
         return 2
+    if bool(a.clear) == bool(a.questions or a.kind or a.unit) or not (a.clear or (a.questions and a.kind and a.unit)):
+        print("error: give --questions, --kind and --unit, or --clear ID QUESTION", file=sys.stderr)
+        return 2
+    if a.clear:
+        return clear(a)
     questions = []
     for n, line in enumerate(Path(a.questions).read_text(encoding="utf-8").splitlines(), 1):
         if line.strip():

@@ -124,6 +124,14 @@ check(p.returncode == 1 and p.stdout.strip() == "UNCOVERED drv:fs/other.c" and "
       and "drv\tfs/dir.h\tpointed" in rep and "drv\tfs/read.c\tread" in rep and "spec\tspec.txt\tpointed,skipped" in rep
       and "nope.c matches no file" in p.stderr, "coverage: pointers, anchor refs, READ log lines and set-asides", p)
 check("CITATION" not in p.stdout, "coverage reports no citation problems")
+put(CAT / "sources-skipped.tsv", "tree\tpath\treason\nspec\tspec.txt\tread whole\ndrv\tfs/\tthe whole folder\n"
+    "drv\tlib/\tnot under the paths\n")
+p = run("coverage.py", "--fs", "t", "--report-out", T / "cov2.tsv")
+rep = (T / "cov2.tsv").read_text(encoding="utf-8")
+check(p.returncode == 0 and "drv\tfs/other.c\tskipped" in rep and "drv\tfs/dir.c\tpointed,skipped" in rep
+      and "row drv:lib/ matches no file" in p.stderr and "row drv:fs/" not in p.stderr,
+      "coverage: a skipped directory covers every file under it; an unused row is warned", p)
+put(CAT / "sources-skipped.tsv", "tree\tpath\treason\nspec\tspec.txt\tread whole by the spec unit\n")
 
 # ---- triage-uncovered and follow-includes, no plug-in
 put(REPO / "unc.txt", "UNCOVERED drv:fs/other.c\nUNCOVERED drv:fs/dir.c\n")
@@ -169,6 +177,16 @@ check(p.returncode == 0 and inv["open"] == [{"question": "Does e2fsck repair it?
 put(T / "q2.tsv", "T-NOPE-001\tq\n")
 check(run("set-open.py", T / "c.jsonl", "--questions", T / "q2.tsv", "--kind", "user", "--unit", "u").returncode == 1,
       "set-open refuses an unknown ID")
+put(T / "q3.tsv", "T-DIR-003\tWhich era?\n")
+run("set-open.py", T / "c.jsonl", "--questions", T / "q3.tsv", "--kind", "user", "--unit", "u")
+p = run("set-open.py", T / "c.jsonl", T / "i.jsonl", "--clear", "T-DIR-003", "1")
+d3 = {json.loads(l)["id"]: json.loads(l) for l in (T / "c.jsonl").read_text().splitlines()}["T-DIR-003"]
+check(p.returncode == 0 and [e["question"] for e in d3["open"]] == ["Which era?"], "set-open --clear removes the N-th open entry", p)
+p = run("set-open.py", T / "c.jsonl", T / "i.jsonl", "--clear", "T-DIR-003", "Which era?")
+d3 = {json.loads(l)["id"]: json.loads(l) for l in (T / "c.jsonl").read_text().splitlines()}["T-DIR-003"]
+check(p.returncode == 0 and "open" not in d3, "set-open --clear by question text drops the emptied `open` field", p)
+check(run("set-open.py", T / "c.jsonl", "--clear", "T-DIR-003", "Which era?").returncode == 1,
+      "set-open --clear of an entry that is not there exits 1")
 
 # ---- merge: count check, placeholders, resumable, lint after
 put(W / "elab" / "u1" / "out.jsonl", jl([{"id": "T-DIR-004", "scenario": "x", "interacts_with": ["ref:xa/hashed dir"]}]))
@@ -233,6 +251,16 @@ check(p.returncode == 1 and "n/a needs a reason" in p.stdout, "variation reports
 put(W / "variation" / "directory" / "rows.tsv", rows + "directory\tdamage-interrupted\tn/a\tn/a\tno damage form\t\n")
 p = run("variation.py", "--fs", "t", "--done")
 check(p.returncode == 0, "a complete object passes, its struct a member once", p)
+shutil.rmtree(W / "variation")
+p = run("variation.py", "--fs", "t", "--check", "--done")
+check(p.returncode == 0, "variation --check passes the committed table without the row files", p)
+vt = (CAT / "variation.tsv").read_text(encoding="utf-8")
+bad = "".join(l + "\n" for l in vt.splitlines() if "damage-interrupted" not in l)
+put(CAT / "variation.tsv", bad + "directory\tlength-count\ttypical: x\tcase\tdrv driver\tT-DIR-001\n")
+p = run("variation.py", "--fs", "t", "--check")
+check(p.returncode == 1 and "damage-interrupted: no row for this dimension" in p.stdout and "is also on line" in p.stdout
+      and (CAT / "variation.tsv").read_text(encoding="utf-8") == bad + "directory\tlength-count\ttypical: x\tcase\tdrv driver\tT-DIR-001\n",
+      "variation --check reports the lint's problems and a repeated row, and leaves the table as it is", p)
 
 # ---- change-points and checkpoints (plug-in with TREES)
 # the plug-in's cut-off v1.1 is overridden by survey.cutoff (v1.0) in sources.json
