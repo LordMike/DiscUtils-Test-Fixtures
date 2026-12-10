@@ -16,7 +16,7 @@ the record and the default scope.
 
 | Phase | Skills | What it does | Artefact |
 |---|---|---|---|
-| 1. Discover | `corpus-discover`, `corpus-invariants`, `corpus-version-survey` | Find every scenario a reader can meet, from the sources, with enough structure to build each one | `catalog/<fs>/`: cases, invariants, version ledger |
+| 1. Discover | `corpus-discover`, `corpus-invariants`, `corpus-version-survey`, then `corpus-audit` | Find every scenario a reader can meet, from the sources, with enough structure to build each one; then attack the catalog in waves until it stops breaking | `catalog/<fs>/`: cases, invariants, version ledger; audit numbers in the README |
 | 2. Construct and observe | `corpus-prove-case`, `corpus-plan` | **The building part.** Build each scenario with the official programs on a running system, observe what the official reader and checker do, record the result; then pack the built cases into as few images as possible | Cases `proven` or `could-not-trigger` with triggers, proofs and observed behaviour; `plan.json` |
 | 3. Build images | `corpus-build` | Assemble the proven triggers into the planned images on the official driver | Images and build records |
 | 4. Describe | `corpus-describe` | Dump each image with independent oracles and check every planned case is present | Manifests and evidence |
@@ -55,6 +55,7 @@ once, then one frozen rules file.
 | Anchor mapping | `catalog/<fs>/map.tsv`, `unmapped-anchors.py` | Unmapped on-disk anchor keys are holes in the catalog |
 | Cases | `catalog/<fs>/cases.jsonl` | Count by `status` and by `confidence` |
 | Lint and pointers | `lint-catalog.py --done`, `check-citations.py` | No "Current as of" line is written while either reports anything |
+| Audit | README State, `.corpus-work/<fs>/audit/waves.tsv` | Waves run and their confirmed findings; no "Current as of" line until the stopping rule is met |
 | Coverage (recall aid) | `coverage.py` | Source files not yet triaged |
 | Invariants | `catalog/<fs>/invariants.jsonl` | Count, and invariant list items not mapped |
 | Version ledger | `catalog/<fs>/ledger.jsonl` | Change points without a row |
@@ -75,6 +76,9 @@ Take the first line that applies:
    anchor keys, source files not yet triaged, or an open discover unit: `corpus-discover`.
 2. No ledger, or change points without a row: `corpus-version-survey`. No `invariants.jsonl`, or unmapped invariant list items:
    `corpus-invariants`. The two can run at once.
+2a. Steps 1 and 2 clean but the audit's stopping rule not met for the catalog as it is (no waves, slices never attacked, a recent
+   wave with a confirmed major finding, or more than about 50 records changed since the last wave): `corpus-audit`. A round of fixes
+   that changed more than about 50 records also gets its sampled audit there.
 3. Cases in `hypothesis` or `reader-only`: `corpus-prove-case`, one worker per case, in parallel.
 4. Proven cases not in the plan: `corpus-plan`.
 5. Planned images not built: `corpus-build`.

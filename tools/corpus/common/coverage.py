@@ -55,10 +55,13 @@ class Tree:
             base = Path(root) / self.name
             repos = sorted((d for d in base.iterdir() if (d / ".git").exists()), key=lambda d: d.name != self.version) \
                 if base.is_dir() else []
+            # a release tag, or a bare commit for sources pinned by commit (documentation repositories)
             self.repo = next((r for r in repos if git(r, "rev-parse", "-q", "--verify",
-                                                      f"refs/tags/{self.version}^{{commit}}").returncode == 0), None)
+                                                      f"refs/tags/{self.version}^{{commit}}").returncode == 0), None) or \
+                next((r for r in repos if re.fullmatch(r"[0-9a-f]{40}", self.version) and git(
+                    r, "rev-parse", "-q", "--verify", f"{self.version}^{{commit}}").returncode == 0), None)
             if self.repo is None:
-                raise Fail(f"no checkout of {self.name} under {base} has tag {self.version}")
+                raise Fail(f"no checkout of {self.name} under {base} has tag or commit {self.version}")
             for path in self.paths:
                 run = git(self.repo, "ls-tree", "-r", "-z", "--name-only", self.version, "--", path)
                 found = [p for p in run.stdout.decode("utf-8", "replace").split("\0") if p]
