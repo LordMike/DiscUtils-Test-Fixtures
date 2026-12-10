@@ -18,7 +18,7 @@ Counts from the records (`rules.md` version 3 in force).
 
 - **Cases:** 1439 records. Live 945: 837 `hypothesis`, 108 `reader-only`; confidence `sourced` 815, `hypothesis` 130; 79 live
   past forms. Retired 494: duplicate 216, out-of-scope 190, moved-to-invariant 84, wrong 4. Build recipes: 1406 by a writer, 252
-  by a field edit. No record has an `open` entry.
+  by a field edit. 23 cases and 2 invariants carry an `open` dispute (below).
 - **Invariants:** 458 records. Live 314: ALLOC 22, BLOCKMAP 4, CONVERT 1, CRYPT 13, CSUM 5, DIR 21, EXTENTS 23, FASTCOMMIT 8,
   HTREE 24, INLINE 9, INODES 24, JOURNAL 35, LAYOUT 32, LINKS 11, MMP 5, OWNER 1, QUOTA 15, STATE 15, SUPERBLOCK 11, VERITY 8,
   XATTR 27. Retired 144: duplicate 70, moved-to-case 67, out-of-scope 5, wrong 2.
@@ -37,6 +37,15 @@ Counts from the records (`rules.md` version 3 in force).
 ## Known gaps
 
 Known limits for the versions above, for a later run to take up:
+
+- Build traces (corpus-discover step 4b) exist only for the quota and extents areas: `traces/` holds mke2fs, tune2fs, e2fsck,
+  fuse2fs (with e2fsdroid), debugfs, and the ext4 driver's quota and extent paths. The other areas' builds are not yet checked
+  against traced code. 25 quota and extents records carry an `open` dispute from the check's re-review, so the "Current as of"
+  line above holds for everything else. Most of these disputes (QUOTA-016, -017, -018, -020, -022, -024, -025, -027, -030, -031,
+  -034) need one user decision: whether `requires` applies to every build recipe of a record or only to one. Today it applies
+  to the whole record, and a tune2fs or visible-quota-file route needs the volume made without `-O quota`. The others are listed
+  in each record's `open` entry. The traces could not follow older e2fsprogs (v1.41 to v1.46.3) or linux (v2.6.39, v3.6, v3.9)
+  trees, which are not fetched, nor quota-tools (`quotacheck`, `quotaon`, `setquota`).
 
 - `sources.json`: the per-source `writer_notes` still describe debugfs as a writer (pre-version-3 text); the top-level `writers`
   entries carry `paths` (and `until` for the ext3 driver).
