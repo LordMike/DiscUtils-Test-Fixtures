@@ -25,6 +25,7 @@ allocation	length-count	volume of one block group: first group is also the last	
 allocation	encoding-case	n/a	n/a	bitmaps are raw bit arrays (bit n of byte b, least significant bit first): no character data, case or code page	
 allocation	representation	BLOCK_UNINIT group on a bigalloc volume: overhead counted in clusters, shared cluster counted once	case	fs/ext4/balloc.c ext4_num_overhead_clusters	EXT4-ALLOC-1022
 allocation	representation	BLOCK_UNINIT group on a meta_bg volume: base metadata is the descriptor block copy, no reserved GDT	case	fs/ext4/balloc.c ext4_num_base_meta_blocks	EXT4-ALLOC-1019
+allocation	representation	BLOCK_UNINIT group that hosts the tail of another group's flex_bg inode table (e2fsck clears BLOCK_UNINIT)	invariant	e2fsprogs:e2fsck/pass5.c PR_5_BLOCK_UNINIT	EXT4-INV-ALLOC-8020
 allocation	representation	BLOCK_UNINIT group: bitmap block not read, synthesized from the group's base metadata	case	fs/ext4/balloc.c ext4_init_block_bitmap	EXT4-ALLOC-006
 allocation	representation	INODE_UNINIT group: inode bitmap not read, all inodes free	case	lib/ext2fs/initialize.c ext2fs_initialize	EXT4-BG-014
 allocation	representation	bigalloc at the largest cluster the driver accepts (256 MiB, s_log_cluster_size 18)	case	fs/ext4/ext4.h EXT4_MAX_CLUSTER_LOG_SIZE	EXT4-BIGALLOC-924
@@ -33,7 +34,6 @@ allocation	representation	bigalloc: bitmaps and tables of several groups share o
 allocation	representation	bigalloc: one bit per cluster, any cluster size from the block size (ratio 1) up to below the maximum (default 16 blocks)	case	mke2fs -O bigalloc	EXT4-ALLOC-002, EXT4-BIGALLOC-001, EXT4-BIGALLOC-005, EXT4-BIGALLOC-921
 allocation	representation	bitmap location above 2^32 through the hi words of the descriptor (64bit)	case	fs/ext4/ext4.h ext4_block_bitmap	EXT4-BG-1028
 allocation	representation	flex_bg inode table straddling the end of a group (bitmap host group clipped at its end)	case	fs/ext4/balloc.c ext4_num_overhead_clusters	EXT4-BG-1001
-allocation	representation	BLOCK_UNINIT group that hosts the tail of another group's flex_bg inode table (e2fsck clears BLOCK_UNINIT)	invariant	e2fsprogs:e2fsck/pass5.c PR_5_BLOCK_UNINIT	EXT4-INV-ALLOC-8020
 allocation	representation	flex_bg together with meta_bg	case	mke2fs -O flex_bg,meta_bg	EXT4-BG-992
 allocation	representation	flex_bg: bitmaps and tables of a flex group packed at the start of its first group	case	lib/ext2fs/alloc_tables.c flexbg_offset	EXT4-BG-008
 allocation	representation	inode bitmap block stored on disk, bit n is inode n+1 of the group	case	mke2fs	EXT4-ALLOC-011
@@ -720,7 +720,6 @@ inode	encoding-case	device inode, new 32-bit number: i_block[0] = 0, minor above
 inode	encoding-case	device inode, old 16-bit number: i_block[0] nonzero = major*256 + minor, i_block[1] = 0; a nonzero i_block[1] beside it is ignored (only i_block[0] is decoded)	case	linux:fs/ext4/inode.c:5656 old_decode_dev	EXT4-SPECIALFILE-001
 inode	encoding-case	dtime of a deleted inode: seconds since the epoch, low 32 bits, kept at or above s_inodes_count	case	ext4 driver	EXT4-TIME-015, EXT4-TIME-016
 inode	encoding-case	i_faddr nonzero (obsolete field)	invariant	debugfs	EXT4-INV-INODES-030
-inode	encoding-case	reserved bytes nonzero: l_i_reserved (126 to 127) and the extra area past the last defined field (driver and e2fsck ignore them; rules v2)	case	fs/ext4/ext4.h l_i_reserved	EXT4-INODE-971
 inode	encoding-case	i_flags attribute bits that change no layout: SECRM, UNRM, SYNC, NODUMP, NOATIME, NOTAIL, DIRSYNC, TOPDIR, DAX (as variants)	case	linux:fs/ext4/ext4.h:516 EXT4_FL_USER_MODIFIABLE	EXT4-INODE-1083
 inode	encoding-case	i_flags carries a bit no inode of that type may hold (IMMUTABLE or APPEND on a symlink as the current driver reads it; kernels up to v2.6.29 wrote it, see EXT4-INODE-038)	invariant	linux:fs/ext4/inode.c:5609 __ext4_iget	EXT4-INV-INODES-019
 inode	encoding-case	i_flags with COMPR set (compression requested)	case	e2fsprogs:lib/e2p/pf.c:39 EXT2_COMPR_FL	EXT4-INODE-023
@@ -736,6 +735,7 @@ inode	encoding-case	nanosecond field of 10^9 or more: normalised into the second
 inode	encoding-case	nonzero nanoseconds in an extended timestamp, up to 999999999	case	linux:fs/ext4/ext4.h:902 ext4_decode_extra_time	EXT4-TIME-010
 inode	encoding-case	past form: i_flags bit 0x800 as ECOMPR (compression error), stored and not acted on by kernels before v4.1, where it became ENCRYPT_FL (EXT4-CRYPT-005 is the current form)	case	ext4 driver (era older:ext4 driver v4.1)	EXT4-INODE-034
 inode	encoding-case	plain data fields: i_generation nonzero or zero (counter or random value), i_projid nonzero	case	ext4 driver	EXT4-INODE-015, EXT4-INODE-016, EXT4-INODE-017
+inode	encoding-case	reserved bytes nonzero: l_i_reserved (126 to 127) and the extra area past the last defined field (driver and e2fsck ignore them; rules v2)	case	fs/ext4/ext4.h l_i_reserved	EXT4-INODE-971
 inode	encoding-case	timestamp before 1970 (epoch bits 0, negative seconds), smallest value 1901-12-13 (INT32_MIN)	case	linux:fs/ext4/ext4.h:855 EXT4_EPOCH_BITS	EXT4-TIME-002, EXT4-TIME-018
 inode	encoding-case	timestamp of 2038 to 2446 (epoch bits 1 to 3, positive and negative seconds as variants), largest value 2446-05-10	case	linux:fs/ext4/ext4.h:2172 EXT4_EXTRA_TIMESTAMP_MAX	EXT4-TIME-004, EXT4-TIME-006, EXT4-TIME-008, EXT4-TIME-017
 inode	encoding-case	typical: timestamps in epoch 0 of the signed 32-bit seconds (1970 to 2038, nanoseconds zero), uid and gid below 65536 with both high halves 0	case	ext4 driver	EXT4-TIME-003, EXT4-OWNER-001
@@ -1205,10 +1205,9 @@ superblock	length-count	group descriptors larger than 64 bytes (s_desc_size 128 
 superblock	length-count	group descriptors of 32 bytes (no 64bit)	case	mke2fs	EXT4-GEOM-006
 superblock	length-count	group descriptors of 64 bytes (64bit, hi words present)	case	mke2fs -O 64bit	EXT4-GEOM-007
 superblock	length-count	inodes per group at the maximum, 8 times the block size (every bit of the inode bitmap block is an inode)	case	mke2fs -N	EXT4-GEOM-3050
-superblock	length-count	inodes per group held at the mke2fs cap EXT2_MAX_INODES_PER_GROUP (65536 minus the inodes of one block) for block sizes of 8 KiB and above	case	e2fsprogs:lib/ext2fs/initialize.c ext2fs_initialize	EXT4-SB-7201
-superblock	length-count	s_inodes_count at the 32-bit ceiling (mke2fs caps the inode count at 2^32-1 on a 64bit volume)	case	e2fsprogs:misc/mke2fs.c MAX_32_NUM	EXT4-INODE-009
 superblock	length-count	inodes per group at the stated minimum: the inodes of one inode-table block	case	mke2fs -N	EXT4-ALLOC-3400, EXT4-INODE-007
 superblock	length-count	inodes per group below the inodes of one table block or above the bitmap capacity	out-of-limit	linux:fs/ext4/super.c:5336 ext4_block_group_meta_init	EXT4-INV-LAYOUT-007
+superblock	length-count	inodes per group held at the mke2fs cap EXT2_MAX_INODES_PER_GROUP (65536 minus the inodes of one block) for block sizes of 8 KiB and above	case	e2fsprogs:lib/ext2fs/initialize.c ext2fs_initialize	EXT4-SB-7201
 superblock	length-count	inodes per group not a multiple of 8 or of the inodes per block	invariant	linux:fs/ext4/super.c:5338 ext4_block_group_meta_init	EXT4-INV-LAYOUT-008
 superblock	length-count	last block group shorter than blocks per group	case	mke2fs	EXT4-GEOM-004
 superblock	length-count	no reserved GDT blocks: resize_inode off, s_reserved_gdt_blocks 0	case	mke2fs -O ^resize_inode	EXT4-RESIZE-003
@@ -1221,6 +1220,7 @@ superblock	length-count	s_first_ino below 11 on a revision 1 volume	invariant	li
 superblock	length-count	s_free_blocks_count above the block count or s_free_inodes_count above the inode count	out-of-limit	e2fsprogs:e2fsck/super.c:1212 ext2fs_free_blocks_count(sb) > ext2fs_blocks_count(sb)	EXT4-INV-ALLOC-015
 superblock	length-count	s_free_blocks_count_hi nonzero (2^32 or more free blocks)	case	mke2fs -O 64bit	EXT4-ALLOC-021
 superblock	length-count	s_inode_size not a power of two from 128 up to the block size	invariant	linux:fs/ext4/super.c:2085@v2.6.28 ext4_fill_super	EXT4-INV-SUPERBLOCK-008
+superblock	length-count	s_inodes_count at the 32-bit ceiling (mke2fs caps the inode count at 2^32-1 on a 64bit volume)	case	e2fsprogs:misc/mke2fs.c MAX_32_NUM	EXT4-INODE-009
 superblock	length-count	s_kbytes_written 0 after mke2fs, or nonzero advanced by mounted writes (variants)	case	mke2fs; ext4 driver	EXT4-SB-078, EXT4-SB-079
 superblock	length-count	s_last_mounted a NUL-terminated path string	case	ext4 driver	EXT4-SB-030
 superblock	length-count	s_last_mounted all zero (never mounted read-write)	case	mke2fs	EXT4-SB-029
