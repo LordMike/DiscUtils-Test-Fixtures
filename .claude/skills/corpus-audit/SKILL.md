@@ -80,7 +80,7 @@ use it alone. Record the result in `IMPROVEMENTS.md`.
    full goes back into the pool. Resume an auditor with several such items before judging, or let the next wave take them.
 4. **Judge.** One judge per `judge/batch-<j>.jsonl`, with [judge-brief.md](judge-brief.md) (fill `{fs}`, `{batch}` and
    `{verdicts}` = `judge/verdicts-<j>.jsonl`). Then one second judge, blind to the first rulings, on `judge/second-batch.jsonl`
-   (`{verdicts}` = `judge/second-verdicts.jsonl`). On every group where the two differ in verdict (the stats name them), or agree
+   (`{verdicts}` = `judge/second-verdicts.jsonl`). On every group where the two differ in verdict or severity (the stats name them), or agree
    but give `fix` texts that contradict each other, a third judge rules again, and its ruling replaces the first's in that batch's
    verdicts file. `check` keeps groups on one record family, and `missing` groups on one source file, in one batch, so one
    mechanism gets one ruling.

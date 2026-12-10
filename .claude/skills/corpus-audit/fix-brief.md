@@ -11,6 +11,8 @@ cache folders are in `catalog/{fs}/sources.json`; placement and building rules a
 **1. Apply each ruling in full.** Read the evidence lines yourself before you change anything. A ruling's `fix` may touch several
 fields (`build`, `expected`, `variants`, `notes`, `requires`): change every one it names, and any other field of the same record the
 change makes wrong. If the evidence shows the ruling is itself wrong, change nothing in that record and say why in your notes.
+After changing a build, work out the layout of the image it now makes (structures, sizes, file length) and check it against every
+rule, not only the one the ruling names: a fix can break a second rule.
 
 **2. Look for siblings.** A confirmed fault is usually a mechanism, not a typo: a writer option with a precondition, a base image
 whose features changed, a constant misread. Search the catalog (`Grep` over `catalog/{fs}/*.jsonl`) for other records that use the

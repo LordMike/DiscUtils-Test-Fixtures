@@ -36,4 +36,6 @@ none fits, and say why in `why`.
 Write `{verdicts}`, one line per group: `{"group": "<group>", "verdict": "confirmed" | "rejected" | "spec-silent", "severity":
 "major" | "minor" | null, "error_type": "<type or null>", "why": "<one or two sentences>", "evidence": "<tree:path:line or record
 ID>", "fix": "<for confirmed: the change the record needs, as exactly as you can>"}`. Write lines as you go. Change nothing else.
+A `fix` that changes a build must leave the image valid apart from the one intended difference: work out the resulting layout
+(regions, structures, sizes, file length) and check it against every rule, not only the one the finding is about.
 Reply with the counts per verdict.
