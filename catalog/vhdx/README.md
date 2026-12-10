@@ -31,8 +31,11 @@ IDs are permanent from this line on: never renumbered or reused.
 - Cases: 366 records. Live 263: 226 `hypothesis` (138 confidence sourced, 88 hypothesis) and 37 `reader-only` (23 sourced, 14
   hypothesis). Retired 103: 46 out-of-scope (operations moved to writer recipes), 44 duplicate, 13 moved-to-invariant.
 - Live cases per area: header 28, region 20, log 57, metadata 41, bat 36, sbm 26, chain 55.
-- Build routes of live cases: 156 field edits, 131 by the Windows virtual disk stack, 15 by qemu-img, 1 by Disk2vhd; every writer
+- Build routes of live cases: 165 field edits, 110 by the Windows virtual disk stack, 18 by qemu-img, 1 by Disk2vhd; every writer
   route is era `latest` (no past form needs an older writer).
+- Builds traced (corpus-discover step 4b) for the region, log, metadata and differencing areas and their invariants only:
+  `traces/new-vhd.md`, `traces/createvirtualdisk.md` (closed writer, from documentation) and `traces/qemu-img.md` (qemu
+  `block/vhdx*.c`), with base layouts. The other areas' builds are not traced yet.
 - Invariants: 129 records. Live 103 (82 sourced, 21 hypothesis), all `hypothesis` status. Retired 26: 13 moved-to-case, 10
   moved-to-invariant, 3 out-of-scope.
 - Live invariants per area: INV-BAT 14, INV-DIFF 18, INV-LAYOUT 22, INV-LOG 28, INV-META 21.
@@ -69,8 +72,11 @@ IDs are permanent from this line on: never renumbered or reused.
 - Version survey: cut-off Windows 8 / Windows Server 2012 with [MS-VHDX] v1.00 (2012-08-25), decided by the user. Checkpoints:
   v1.00 (Windows 8 / Server 2012) and revision 1.0 (2016-07-14, assumed in use, not dated further by user decision); the ledger
   rows each covers are in `sources.json` `survey.releases`.
-- Field edits: 156 live cases and every invariant break are built by exact field edits. Their bases assume the 4 MB New-VHD
-  layout, the first block at 4 MB and a 32 MB block size; Phase 2 checks these preconditions before editing.
+- Field edits: 165 live cases and every invariant break are built by exact field edits. No document gives the layout of a fresh
+  Windows file (`traces/new-vhd.md`), so traced areas put their edits on the qemu-img bases `traces/qemu-img.md` lays out (8 MiB
+  file, log at 1 MiB, BAT at 2 MiB, metadata at 3 MiB, Required 0 in the region table), or state offsets as expressions of named
+  fields of a Windows base (differencing forms, which qemu cannot create). Untraced areas still assume the 4 MB New-VHD layout;
+  Phase 2 checks these preconditions before editing.
 - Observations: every invariant needs what Windows (attach, read, write) and Test-VHD / ValidateVirtualHardDisk do with it.
   VHDX-INV-BAT-062 (FileOffsetMB nonzero where reserved) stays an invariant for Phase 2; VHDX-INV-BAT-063 (padding entries of a
   differencing BAT) stays an invariant and moves to a case if Windows ignores the padding entries.
