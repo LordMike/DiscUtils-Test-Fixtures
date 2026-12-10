@@ -698,7 +698,7 @@ inode	length-count	inode count at the 32-bit limit on a 64bit volume	case	mke2fs
 inode	length-count	large record whose i_extra_isize is 0 (extra region unused): there is no in-inode xattr area even when bytes are left in the record, because EXT4_INODE_HAS_XATTR_SPACE requires a nonzero i_extra_isize	case	debugfs; linux:fs/ext4/xattr.h:107 EXT4_INODE_HAS_XATTR_SPACE	EXT4-INODE-004, EXT4-CSUM-014
 inode	length-count	large record whose i_extra_isize leaves under 8 bytes before the end of the record: no in-inode xattr area	case	linux:fs/ext4/xattr.h:107 EXT4_INODE_HAS_XATTR_SPACE	EXT4-INODE-856
 inode	length-count	large record with i_extra_isize 20 (i_crtime present, i_crtime_extra absent) and 24 (i_crtime_extra present, i_version_hi absent)	case	linux:fs/ext4/ext4.h:869 EXT4_FITS_IN_INODE	EXT4-INODE-853, EXT4-INODE-854
-inode	length-count	large record with i_extra_isize 4: only i_extra_isize and i_checksum_hi, 32-bit timestamps, no creation time	case	linux:fs/ext4/ext4.h:869 EXT4_FITS_IN_INODE	EXT4-INODE-851, EXT4-TIME-014
+inode	length-count	large record with i_extra_isize 4: only i_extra_isize and i_checksum_hi, 32-bit timestamps, no creation time (the ext3 driver's form for new inodes on large-inode volumes)	case	linux:fs/ext4/ext4.h:869 EXT4_FITS_IN_INODE	EXT4-INODE-851, EXT4-TIME-014
 inode	length-count	large record with i_extra_isize 8, 12 or 16 (some of the ctime, mtime and atime extension words present, as variants)	case	linux:fs/ext4/ext4.h:869 EXT4_FITS_IN_INODE	EXT4-INODE-852
 inode	length-count	large record with i_extra_isize above 32: extra area longer than the known fields, in-inode xattr area starts later	case	linux:fs/ext4/inode.c:5547 __ext4_iget	EXT4-INODE-855
 inode	length-count	largest file the mapping format allows (block map and extent tree, huge_file on and off, block sizes as variants)	case	linux:fs/ext4/ext4.h:3570 ext4_get_maxbytes	EXT4-FILESIZE-001, EXT4-FILESIZE-002, EXT4-FILESIZE-003, EXT4-FILESIZE-004, EXT4-FILESIZE-010
@@ -1194,6 +1194,7 @@ superblock	length-count	block size above 64 KiB (s_log_block_size above 6)	out-o
 superblock	length-count	blocks or clusters per group above 8 times the block size (bitmap does not fit one block)	out-of-limit	linux:fs/ext4/super.c:4493 ext4_handle_clustersize	EXT4-INV-LAYOUT-001
 superblock	length-count	blocks per group held at the mke2fs cap EXT2_MAX_BLOCKS_PER_GROUP (65528) for block sizes of 8 KiB and above	case	mke2fs	EXT4-GEOM-4000
 superblock	length-count	cluster smaller than the block, or a cluster size without bigalloc other than the block size	invariant	linux:fs/ext4/super.c:4480 ext4_handle_clustersize	EXT4-INV-LAYOUT-004
+superblock	length-count	device longer than the volume: s_blocks_count ends before the end of the device or image, the tail belongs to no group	case	mke2fs (blocks-count argument); resize2fs	EXT4-GEOM-014
 superblock	length-count	error information all zero (no error recorded)	case	mke2fs	EXT4-SB-081
 superblock	length-count	errors recorded (s_error_count nonzero): one error with first and last fields equal, several with the last fields overwritten (variants)	case	ext4 driver	EXT4-STATE-006, EXT4-STATE-007
 superblock	length-count	flex_bg with s_log_groups_per_flex 0 (every group holds its own tables)	case	tune2fs -O flex_bg	EXT4-CONVERT-018
