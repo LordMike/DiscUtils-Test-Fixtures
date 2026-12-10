@@ -82,7 +82,8 @@ use it alone. Record the result in `IMPROVEMENTS.md`.
    `{verdicts}` = `judge/verdicts-<j>.jsonl`). Then one second judge, blind to the first rulings, on `judge/second-batch.jsonl`
    (`{verdicts}` = `judge/second-verdicts.jsonl`). On every group where the two differ in verdict or severity (the stats name them), or agree
    but give `fix` texts that contradict each other, a third judge rules again, and its ruling replaces the first's in that batch's
-   verdicts file. `check` keeps groups on one record family, and `missing` groups on one source file, in one batch, so one
+   verdicts file. Copy each verdicts file to `verdicts-<j>.first.jsonl` before replacing: the stats then report the second judge's
+   agreement with the first rulings, which measures the judges, not the replacement. `check` keeps groups on one record family, and `missing` groups on one source file, in one batch, so one
    mechanism gets one ruling.
 5. **Count.** `audit-check.py --fs <fs> --wave <n> --stats` prints the wave's numbers and appends them to
    `.corpus-work/<fs>/audit/waves.tsv`.
@@ -107,7 +108,7 @@ tree:path>`. Source auditors get only matching slices and record auditors only m
 |---|---|
 | `missing-form` | corpus-discover: anchor extraction (step 2) when the source construct is in no list; enumeration (step 3) when it is |
 | `wrong-layout` | corpus-discover elaboration (step 4) and its review |
-| `wrong-behaviour` | corpus-discover elaboration for `expected`; corpus-invariants for checks, repairs and breaks |
+| `wrong-behaviour` | corpus-discover step 4b (the reader trace, or the check unit not deriving `expected` from it); corpus-invariants for checks, repairs and breaks |
 | `unbuildable` | corpus-discover step 4b: the tool's trace (a guard, default or parameter rule missed) or the check unit (a trace not applied, a layout not worked out); Phase 2 would also catch it, later and dearer |
 | `wrong-version` | corpus-version-survey |
 | `wrong-placement` | the rules file and corpus-discover pre-flight (step 2c) |

@@ -2050,4 +2050,14 @@ targeted audit wave on those areas at once (to find any new class of error to in
 Alternative considered: leave builds to Phase 2, where building the image proves them; rejected by the user, who wants Phase 1 as
 close to done as possible.
 
-**Open.** Whether traces should be structured (a JSONL with guards per option) so a script can check builds; decided after the pilot.
+**Pilot, VHDX (a14c6a7, 10 December 2026).** Four areas: 117 cases (94 fixed) and 67 invariants (26 fixed); the main error was
+literal field-edit offsets on a Windows base whose layout no document gives. Blind measure: 10 of the 13 confirmed wave-2 findings
+in the areas caught; missed a prose sub-step, a reader claim and an open bound. The targeted wave after it confirmed 4 majors
+(11 before) and showed one class 4b did not address: **reader behaviour** (7 of 12 confirmed), mostly qemu's, where the reference
+reader is closed. Step 4b was changed: reader traces (open readers branch by branch; a closed reference reader from the
+specification's reader rules); check units cover every step of a route, every number in prose and every open bound, include the
+bases from other areas, run bases first, derive `expected` from the reader traces; "a fresh image" must name its writer; a closed
+writer's unobserved base layout means rebase or offsets as expressions; re-reviews on Sonnet with before and after side by side.
+
+**Open.** Whether traces should be structured: the VHDX pilot suggests a JSONL of parameter sets and mandatory options per tool, so a
+script can catch a missing mandatory option in a sub-step; layouts and guards stay prose.
