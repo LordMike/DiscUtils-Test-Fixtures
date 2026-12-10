@@ -176,6 +176,7 @@ catalog/<fs>/                 the committed catalog, flat, text only
   cases.jsonl                 the cases: one on-disk form a reader must handle per line
   invariants.jsonl            the invariants: one rule every valid image obeys per line, with its break (corpus-invariants)
   writer-recipes.jsonl        operations and writer behaviour that are not on-disk forms, kept for Phase 2 (section 3)
+  traces/<tool>.md            what each tool's code does per option: guards, defaults, writes, base layouts (corpus-discover 4b)
   ledger.jsonl                format changes over time, one per line, with what each decides
   variation.tsv               per object, dimension and class: the case or invariant IDs (the completeness table)
   map.tsv                     list, key, cases, not_relevant_reason: every extracted list item to record IDs or a reason

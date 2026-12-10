@@ -98,12 +98,17 @@ use it alone. Record the result in `IMPROVEMENTS.md`.
    The audit is a check on the process; the records it fixes are its by-product.
 8. **Next wave or stop.**
 
+**Targeted wave.** After a fix round or a new Phase 1 step on some areas, attack those areas at once to see whether the change left a
+class of error the next round must include: `audit-seed.py ... --records-match <regex on IDs> --sources-match <regex on
+tree:path>`. Source auditors get only matching slices and record auditors only matching records; the traces in
+`catalog/<fs>/traces/` are part of what they attack. A targeted wave does not count toward the stop rule.
+
 | Error type | Step that should have caught it |
 |---|---|
 | `missing-form` | corpus-discover: anchor extraction (step 2) when the source construct is in no list; enumeration (step 3) when it is |
 | `wrong-layout` | corpus-discover elaboration (step 4) and its review |
 | `wrong-behaviour` | corpus-discover elaboration for `expected`; corpus-invariants for checks, repairs and breaks |
-| `unbuildable` | the writer recipes (corpus-discover step 2b) and each case's `build`; Phase 2 would also catch it, later and dearer |
+| `unbuildable` | corpus-discover step 4b: the tool's trace (a guard, default or parameter rule missed) or the check unit (a trace not applied, a layout not worked out); Phase 2 would also catch it, later and dearer |
 | `wrong-version` | corpus-version-survey |
 | `wrong-placement` | the rules file and corpus-discover pre-flight (step 2c) |
 | `wrong-pointer` | the review rounds; `check-citations.py` checks only that the line exists |

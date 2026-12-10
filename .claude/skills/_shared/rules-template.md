@@ -70,6 +70,8 @@ Format-specific exceptions (from the pilot, each answered by the user):
   `build.how`, labelled as a choice.
 - Option keys come from the recipe lists. Never free text in `requires` or `excludes`.
 - A form that needs a feature another tool sets first names that tool in `build.how`.
+- Every build is checked against the trace of its tool (`traces/<tool>.md`, corpus-discover step 4b): its guards, defaults and
+  parameter rules for a writer route; the base layout and every layout rule for a field edit.
 
 ## 5. Expected result
 
