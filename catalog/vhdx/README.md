@@ -95,7 +95,6 @@ Cases:
 - VHDX-USERMETA (metadata): user metadata items: count, length, ItemID sharing, flags.
 - VHDX-DIFF (chain): differencing disks: linkage to the parent, chain depth, block reads through the chain.
 - VHDX-PLOC (chain): parent locator: keys, path and GUID value forms, stale and resolving paths.
-- VHDX-COMPACT, VHDX-CONVERT, VHDX-MIRROR, VHDX-RESIZE, VHDX-STATE, VHDX-TYPE (all retired): operations moved to writer recipes
   or merged into the features above.
 
 Invariants:
