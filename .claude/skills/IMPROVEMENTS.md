@@ -99,6 +99,7 @@ Status values: `open` (not applied), `decided` (user decision recorded, not yet 
 | SI-090 | corpus-pipeline (Phase 2 idea) | No objective measure of Phase 1 completeness | deferred (idea, noted in corpus-pipeline) |
 | SI-091 | corpus-discover (anchors, on-disk lists) | Anchor lists give field layouts but not how to find each structure | deferred (idea) |
 | SI-092 | conventions (retired_reason), lint-catalog.py, set-open.py, spec-anchors | Tools cannot record an invariant moved to a case or clear an open entry | open |
+| SI-097 | corpus-discover (new step 4b), conventions (layout), rules-template (build recipe), corpus-audit (error table, targeted wave, briefs), audit-seed.py | Builds are written from what an option is for, not from what the tool's code does | applied (pilot pending) |
 
 ---
 
@@ -2025,3 +2026,28 @@ weighted error rate with an interval, and a full review of any kind of change ab
 
 **Open.** Whether noise text adds diversity beyond material, lens and order is untested; the skill says how to measure it (twins'
 overlap and confirmed findings per auditor, one wave each way). The stopping rule's numbers are first guesses for the pilot.
+
+## SI-097: Builds are written from what an option is for, not from what the tool's code does
+
+**Skill:** corpus-discover (new step 4b "Trace the builds", workers table); conventions section 2 layout (`traces/<tool>.md`);
+rules-template section 4; corpus-audit (error-type table, targeted wave, auditor brief); `audit-seed.py` (`--records-match`,
+`--sources-match`)
+**Source:** audit waves 1 and 2 on ext4 and VHDX, 10 December 2026; decision (user, 10 December 2026)
+
+**Observed.** Of the confirmed major findings, `unbuildable` was 4 of 7 (ext4 wave 1), 14 of 28 (ext4 wave 2), 2 of 2 (VHDX wave
+1) and 5 of 13 (VHDX wave 2), with layout errors from wrong base images on top (VHDX wave 2: 5 builds assume a 4 MB qemu-img base,
+qemu makes 8 MiB). Every one names a tool and option that exist and nominally do the thing, but the code has a guard the build left
+out (a journal, a v2 policy, metadata_csum, a mode's parameter set, a quota format), or a field edit breaks a second layout rule.
+Step 2b only lists writers; elaboration writes `build` from man pages and option tables; the review asks whether the build can be
+made "from what it says"; no step reads the tool's code. A wave of 10 auditors keeps finding 13 to 28 majors, so waves alone will
+not converge.
+
+**Applied.** Step 4b: trace units read each tool's code per option, from entry to write (guards, defaults, writes, parameter
+rules, resulting layout) into `catalog/<fs>/traces/<tool>.md`, with the layout of every field-edit base; check units then test every
+case's `build` against the traces (writer route: guards hold; field edit: the layout after the edits against every layout rule) and
+the `expected` result against the branch the built image takes. Order of the run: a pilot on the areas with the most findings, a
+targeted audit wave on those areas at once (to find any new class of error to include), then the whole catalog, then audit waves.
+Alternative considered: leave builds to Phase 2, where building the image proves them; rejected by the user, who wants Phase 1 as
+close to done as possible.
+
+**Open.** Whether traces should be structured (a JSONL with guards per option) so a script can check builds; decided after the pilot.

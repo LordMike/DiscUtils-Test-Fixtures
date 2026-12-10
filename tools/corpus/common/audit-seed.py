@@ -4,6 +4,7 @@
 Usage, from the repository root:
     python tools/corpus/common/audit-seed.py --fs <fs> --wave <n> --auditors <k> [--seed <int>] [--twins 0.2]
         [--record-share 0.3] [--lines-per-auditor 2500] [--slice-lines 1500] [--records-per-auditor 25]
+        [--records-match REGEX] [--sources-match REGEX]   (a targeted wave on chosen areas)
         [--noise none|name|passage] [--noise-file FILE ...] [--noise-lines 30] [--model sonnet]
         [--include-skipped] [--repo-root .] [--src-root "${CORPUS_SRC:-$HOME/.cache/corpus-src}"]
         [--template .claude/skills/corpus-audit/auditor-brief.md]
@@ -190,6 +191,8 @@ def main():
     ap.add_argument("--slice-lines", type=int, default=1500)
     ap.add_argument("--min-file-lines", type=int, default=20)
     ap.add_argument("--authority-passes", type=int, default=3)
+    ap.add_argument("--records-match", help="targeted wave: only record IDs matching this regex")
+    ap.add_argument("--sources-match", help="targeted wave: only source slices whose tree:path matches this regex")
     ap.add_argument("--records-per-auditor", type=int, default=25)
     ap.add_argument("--noise", choices=["none", "name", "passage", "mix"], default="mix")
     ap.add_argument("--noise-file", nargs="*", default=[])
@@ -254,9 +257,12 @@ def main():
     definition_only = {s["name"] for s in sources.get("sources", []) if s.get("authority")}
     rng.shuffle(by_file)
     slices = []
+    src_re = re.compile(a.sources_match) if a.sources_match else None
     for f in by_file:
         for x in f:
             tree, path, rng_s = x["key"].split(":", 2)
+            if src_re and not src_re.search(f"{tree}:{path}"):
+                continue
             s, e = map(int, rng_s.split("-"))
             n = sum(1 for (t, ln) in cites.get(path, ()) if s <= ln <= e and t in (None, tree))
             if not n and tree in definition_only:
@@ -277,8 +283,10 @@ def main():
             for ln in p.read_text(encoding="utf-8").splitlines():
                 if ln.strip():
                     r = json.loads(ln)
-                    if r.get("status") != "retired":
+                    if r.get("status") != "retired" and (not a.records_match or re.search(a.records_match, r["id"])):
                         records.append(r["id"])
+    if not slices:
+        die("no source slices left; check --sources-match")
     rng.shuffle(records)
 
     n_rec = round(a.auditors * a.record_share) if records else 0
