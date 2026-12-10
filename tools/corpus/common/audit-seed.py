@@ -22,7 +22,8 @@ How often twins find the same problem estimates how much the auditors miss (audi
 
 Starting points: every auditor gets a seeded random name, a lens (the angle it attacks from), a reading order and, with --noise passage,
 a passage of --noise-lines consecutive lines from a random --noise-file (any text with no bearing on the task, for example a
-public-domain book), framed as irrelevant. --noise name gives the name only; none gives neither name nor passage. Lens and order are
+public-domain book), framed as irrelevant. --noise name gives the name only; none gives neither name nor passage; mix (the default)
+gives the auditors of a wave the three modes in turn, and a twin always a different mode from its primary, so one wave compares them. Lens and order are
 always given: they are the part of the starting point that does work.
 
 Writes .corpus-work/<fs>/audit/wave-<n>/wave.json (the seed and every auditor's assignment) and, per auditor,
@@ -129,7 +130,7 @@ def main():
     ap.add_argument("--lines-per-auditor", type=int, default=2500)
     ap.add_argument("--slice-lines", type=int, default=1500)
     ap.add_argument("--records-per-auditor", type=int, default=25)
-    ap.add_argument("--noise", choices=["none", "name", "passage"], default="passage")
+    ap.add_argument("--noise", choices=["none", "name", "passage", "mix"], default="mix")
     ap.add_argument("--noise-file", nargs="*", default=[])
     ap.add_argument("--noise-lines", type=int, default=30)
     ap.add_argument("--model", default="sonnet")
@@ -148,8 +149,8 @@ def main():
     tpl_path = repo / a.template
     if not tpl_path.exists():
         die(f"no template {tpl_path}")
-    if a.noise == "passage" and not a.noise_file:
-        die("--noise passage needs --noise-file (or use --noise name)")
+    if a.noise in ("passage", "mix") and not a.noise_file:
+        die("--noise passage and mix need --noise-file (or use --noise name)")
     noise_texts = []
     for f in a.noise_file:
         t = Path(f).read_text(encoding="utf-8", errors="replace").splitlines()
@@ -236,12 +237,20 @@ def main():
     wave_dir.mkdir(parents=True)
     manifest = {"fs": a.fs, "wave": a.wave, "seed": seed, "noise": a.noise, "noise_files": a.noise_file,
                 "model": a.model, "auditors": []}
+    modes = ["none", "name", "passage"]
     for i, au in enumerate(auditors):
         aid = f"a{i + 1:02d}"
-        name = names[i] if a.noise != "none" else aid
+        if a.noise != "mix":
+            mode = a.noise
+        elif "twin_of" in au:  # a twin never shares its primary's mode, so twin overlap compares modes
+            mode = modes[(modes.index(auditors[au["twin_of"]]["mode"]) + 1 + rng.randrange(2)) % 3]
+        else:
+            mode = modes[i % 3]
+        au["mode"] = mode
+        name = names[i] if mode != "none" else aid
         lens, order = rng.choice(LENSES), rng.choice(ORDERS)
         noise = ""
-        if a.noise == "passage":
+        if mode == "passage":
             t = rng.choice(noise_texts)
             s = rng.randrange(0, len(t) - a.noise_lines + 1)
             noise = "\n".join(t[s:s + a.noise_lines])
@@ -262,7 +271,7 @@ def main():
         if not noise:
             brief = re.sub(r"<!-- noise -->.*?<!-- /noise -->\n?", "", brief, flags=re.S)
         (folder / "brief.md").write_text(brief, encoding="utf-8")
-        entry = {"auditor": aid, "name": name, "kind": au["kind"], "lens": lens, "order": order, "model": a.model,
+        entry = {"auditor": aid, "name": name, "noise_mode": mode, "kind": au["kind"], "lens": lens, "order": order, "model": a.model,
                  "brief": str(folder / "brief.md")}
         if au["kind"] == "source":
             entry["slices"] = [x["key"] for x in au["slices"]]

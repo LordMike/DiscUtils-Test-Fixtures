@@ -59,9 +59,10 @@ Auditors that start from the same place find the same things. Every auditor of a
 - **Twins.** About 20% of source auditors get exactly another auditor's slices with a different lens, order, name and noise. How
   often twins find the same problem estimates how much the auditors miss.
 
-To test whether noise helps: run one wave with `--noise name` and one with `--noise passage` of the same size over fresh slices, and
-compare the twins' overlap (lower overlap with the same confirmed count means more diversity) and confirmed findings per auditor.
-Record the result in `IMPROVEMENTS.md`.
+To test whether noise helps: `--noise mix` (the default) gives a wave's auditors none, name and passage in turn, and a twin always a
+different mode from its primary. `audit-check.py --stats` prints findings, drops and confirmed findings per auditor for each mode;
+compare them over several waves (a single wave of 10 is too small to decide), and the twins' overlap. Once a mode is clearly best,
+use it alone. Record the result in `IMPROVEMENTS.md`.
 
 ## A wave
 

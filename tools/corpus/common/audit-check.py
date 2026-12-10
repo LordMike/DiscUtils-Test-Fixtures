@@ -195,6 +195,19 @@ def stats(a):
     print("confirmed by auditor kind: " + ", ".join(f"{k} {c}" for k, c in by_kind.most_common()))
     for l, c in by_lens.most_common():
         print(f"  lens {c}: {l}")
+    # per noise mode: findings written, dropped by check, confirmed groups found (major), per auditor
+    mode_of = {au["auditor"]: au.get("noise_mode", manifest.get("noise")) for au in manifest["auditors"]}
+    per = defaultdict(lambda: [0, 0, 0, 0, 0])  # auditors, findings, dropped, confirmed, major
+    for au, m in mode_of.items():
+        per[m][0] += 1
+        per[m][3] += len(found_by[au])
+        per[m][4] += sum(1 for g in found_by[au] if verdicts[g].get("severity") == "major")
+    for f in checked:
+        per[mode_of[f["auditor"]]][1] += 1
+        per[mode_of[f["auditor"]]][2] += f["status"] == "dropped"
+    for m, (n, fi, dr, co, ma) in sorted(per.items()):
+        print(f"noise {m}: {n} auditors, {fi} findings ({dr} dropped by check), {co} confirmed ({ma} major), "
+              f"{co / n:.1f} confirmed per auditor")
     if n1 or n2:
         est = chapman(n1, n2, m)
         union = n1 + n2 - m
