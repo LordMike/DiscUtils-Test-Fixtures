@@ -141,6 +141,21 @@ def check(a):
             f.pop("_file", None)
             f.pop("_line", None)
             checked.append(f)
+    # `missing` findings within NEAR lines of each other in one file are one claim (wave 2: recovery.c:540 and :542 were judged
+    # apart, one major and one minor)
+    NEAR = 5
+    by_file = defaultdict(list)
+    for f in checked:
+        if f["status"] == "kept" and f["group"].startswith("missing|"):
+            _, fl, ln = f["group"].rsplit("|", 2)
+            by_file[fl].append((int(ln), f))
+    for fl, items in by_file.items():
+        items.sort(key=lambda x: x[0])
+        head = None
+        for ln, f in items:
+            if head is None or ln - head > NEAR:
+                head = ln
+            f["group"] = f"missing|{fl}|{head}"
     groups = defaultdict(list)
     for f in checked:
         if f["status"] == "kept":
@@ -152,9 +167,22 @@ def check(a):
     jd.mkdir(exist_ok=True)
     for old in jd.glob("batch-*.jsonl"):
         old.unlink()
-    nb = max(1, -(-len(glines) // a.batch))  # batches of at most --batch groups, balanced
-    for j in range(nb):
-        part = glines[j::nb]
+    # Batches of about --batch groups. Related groups go to one judge, so one mechanism gets one ruling (wave 2: five QUOTA findings
+    # resting on one claim went to three judges, who ruled them both ways): groups on records of one family (ID without its
+    # number) and `missing` groups on one source file are kept together.
+    def family(g):
+        kind, rest = g["group"].split("|", 1)
+        if kind == "missing":
+            return "file:" + rest.rsplit("|", 1)[0]
+        return "fam:" + re.sub(r"-[0-9]+$", "", rest.split("|", 1)[0])
+    clusters = defaultdict(list)
+    for g in glines:
+        clusters[family(g)].append(g)
+    nb = max(1, -(-len(glines) // a.batch))
+    bins = [[] for _ in range(nb)]
+    for c in sorted(clusters.values(), key=len, reverse=True):  # largest first, each to the emptiest batch
+        min(bins, key=len).extend(c)
+    for j, part in enumerate(bins):
         if part:
             (jd / f"batch-{j + 1}.jsonl").write_text("".join(json.dumps(g, ensure_ascii=False) + "\n" for g in part),
                                                     encoding="utf-8")
@@ -272,9 +300,9 @@ def stats(a):
         agree = sum(1 for g, v in sv.items() if g in verdicts and
                     (v.get("verdict"), v.get("severity")) == (verdicts[g].get("verdict"), verdicts[g].get("severity")))
         same_verdict = sum(1 for g, v in sv.items() if g in verdicts and v.get("verdict") == verdicts[g].get("verdict"))
+        differ = [g for g, v in sv.items() if g in verdicts and v.get("verdict") != verdicts[g].get("verdict")]
         print(f"second judge: same verdict {same_verdict}/{len(sv)}, same verdict and severity {agree}/{len(sv)}"
-              + ("; more than one in five differ in verdict: a third judge rules on those batches"
-                 if (len(sv) - same_verdict) * 5 > len(sv) else ""))
+              + (f"; a third judge rules on {', '.join(differ)}" if differ else ""))
         line += f"\tsecond {same_verdict}/{len(sv)}"
     if n1 or n2:
         est = chapman(n1, n2, m)
