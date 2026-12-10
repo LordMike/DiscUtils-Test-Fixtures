@@ -5,21 +5,31 @@ their quotes are where they say. Your rulings decide what gets fixed, and they a
 auditors' confidence. Auditors were told to find errors, so expect many of their claims not to hold.
 
 **Input.** `{batch}`: one JSON line per group. A group is one claimed problem, with the findings of every auditor who reported it
-(`kind`, `record`, `field`, `catalog_says`, `source`, `quote`, `problem`, `test_impact`).
+(`kind`, `record`, `field`, `catalog_says`, `source`, `quote`, `problem`, `test_impact`). If the findings of one group make
+different claims, rule on the main one and say in `why` what you did with the others.
 
-**How to rule.** For each group, read the record (if any) in `catalog/{fs}/`, the cited source lines and as much around them as you
-need, and any other source that decides the same thing (sources and their cache folders are in `catalog/{fs}/sources.json`; the
-rules for placement and building are `catalog/{fs}/rules.md` and `.claude/skills/_shared/conventions.md` section 3). Then:
+**How to read.** Records are pretty-printed one per file in `.corpus-work/{fs}/audit/view/<ID>.json`; the catalog's `.jsonl` lines
+are too long to read whole. Sources and their cache folders are in `catalog/{fs}/sources.json`; the rules for placement and
+building are `catalog/{fs}/rules.md` and `.claude/skills/_shared/conventions.md` section 3. Read the cited lines, as much around
+them as you need, and any other source that decides the same thing.
 
-- `confirmed`: the catalog is wrong or lacks the form, and a test built from it would be wrong. Severity `major` if it changes an
-  offset, size, value, flag, version, writer, option, build step, placement or expected behaviour, makes a build impossible, or is a
-  missing form; `minor` if the claim is right but would not change a test (an imprecise note, a weaker pointer).
+**Verdict.**
+- `confirmed`: the catalog is wrong, or lacks the form, as claimed.
 - `rejected`: the catalog is right, the sources do not settle it, the problem is wording only, or another record already covers it
-  (name it).
-- `spec-silent`: the specification says nothing on the point and the catalog says it does, or the question is one only observation
-  of the reference reader can settle.
+  (name it in `why`). A group that repeats another group of your batch is rejected as `duplicate of <group>`.
+- `spec-silent`: the specification says nothing on the point and the catalog says it does, or only observing the reference reader
+  can settle it.
 
-Write `{verdicts}`, one line per group, in the order given: `{"group": "<group>", "verdict": "confirmed" | "rejected" |
-"spec-silent", "severity": "major" | "minor" | null, "why": "<one or two sentences>", "evidence": "<tree:path:line or record ID>",
-"fix": "<for confirmed: the change the record needs, as exactly as you can>"}`. Write lines as you go. Change nothing else.
+**Severity**, for confirmed only: `major` if a test built from the catalog would be wrong (an offset, size, value, flag, version,
+writer, option, build step, placement or expected behaviour is wrong; a build cannot produce the form; a form is missing); `minor`
+if the catalog is wrong but no test would change (an imprecise note, a weaker pointer, an extra route that is not needed).
+
+**Error type**, for confirmed only, one of: `missing-form` (no record covers a form a reader can meet), `wrong-layout` (offset,
+size, value, flag or structure), `wrong-behaviour` (what the reference reader or checker does), `unbuildable` (a writer, option or
+step that cannot produce the form, or a field edit that is wrong), `wrong-version` (release or era), `wrong-placement` (case or
+invariant, or scope), `wrong-pointer` (the pointer does not show what the record claims), `other`.
+
+Write `{verdicts}`, one line per group: `{"group": "<group>", "verdict": "confirmed" | "rejected" | "spec-silent", "severity":
+"major" | "minor" | null, "error_type": "<type or null>", "why": "<one or two sentences>", "evidence": "<tree:path:line or record
+ID>", "fix": "<for confirmed: the change the record needs, as exactly as you can>"}`. Write lines as you go. Change nothing else.
 Reply with the counts per verdict.
