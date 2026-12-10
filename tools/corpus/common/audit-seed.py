@@ -49,7 +49,8 @@ LENSES = [
     "an implementer writing a second, independent reader from the catalog alone, who notices every claim that would mislead them",
     "the maintainer of the checker, who knows every problem it reports and repairs",
     "someone porting the reader to a big-endian machine, checking every size, offset, byte order and bit position",
-    "a historian of the format, checking which release introduced, changed or dropped each form",
+    "a historian of the format, checking the version claims your material can settle (release notes, version checks, feature "
+    "flags with their compat class) and leaving alone those it cannot",
     "an image-builder who must produce each case with the stated tools and options, and finds the steps that cannot work",
     "a reviewer who distrusts every boundary: zero, one, the maximum, one past the maximum, and the largest supported size",
     "someone who reads only the error paths: every check that rejects, warns, clamps or repairs",
@@ -115,8 +116,33 @@ def coverage_files(repo, fs, src_root, include_skipped):
         tree, path, status = ln.split("\t")
         if "skipped" in status.split(",") and not include_skipped:
             continue
+        if BUILD_FILE.search(path.rsplit("/", 1)[-1]):
+            continue
         files.append((tree, path))
     return files
+
+
+BUILD_FILE = re.compile(r"^(Android\.bp|Android\.mk|Makefile.*|.*\.am|.*\.mk|CMakeLists\.txt|configure.*|Kconfig.*|.*\.gitignore|"
+                        r".*\.results?|.*\.expect.*|.*\.cfg|.*\.mod)$", re.I)
+
+
+def write_view(cat, view):
+    """One pretty-printed file per live record, so auditors without a shell can Grep and Read a record whole."""
+    view.mkdir(parents=True, exist_ok=True)
+    for old in view.glob("*.json"):
+        old.unlink()
+    n = 0
+    for fn in ("cases.jsonl", "invariants.jsonl", "writer-recipes.jsonl", "ledger.jsonl"):
+        p = cat / fn
+        if not p.exists():
+            continue
+        for ln in p.read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                r = json.loads(ln)
+                if r.get("status") != "retired":
+                    (view / f"{r['id']}.json").write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+                    n += 1
+    return n
 
 
 def main():
@@ -129,6 +155,7 @@ def main():
     ap.add_argument("--record-share", type=float, default=0.3)
     ap.add_argument("--lines-per-auditor", type=int, default=2500)
     ap.add_argument("--slice-lines", type=int, default=1500)
+    ap.add_argument("--min-file-lines", type=int, default=20)
     ap.add_argument("--records-per-auditor", type=int, default=25)
     ap.add_argument("--noise", choices=["none", "name", "passage", "mix"], default="mix")
     ap.add_argument("--noise-file", nargs="*", default=[])
@@ -179,6 +206,8 @@ def main():
         if not f.is_file():
             continue
         lines = f.read_text(encoding="utf-8", errors="replace").splitlines()
+        if len(lines) < a.min_file_lines:
+            continue
         by_file.append([{"key": f"{tree}:{path}:{s}-{e}", "path": str(f), "lines": e - s + 1}
                         for s, e in cut(lines, a.slice_lines, kind == "document")])
     if not by_file:
@@ -225,14 +254,19 @@ def main():
             break
         auditors.append({"kind": "records", "records": got})
 
+    view = work / "view"
+    n_view = write_view(cat, view)
+    attacked_before = sum(1 for x in slices if counts.get(x["key"], 0) > 0)
     tpl = tpl_path.read_text(encoding="utf-8")
     kind_rules = {
         "source": "You start from the sources. For each thing your material defines or decides that a reader of the format can meet "
                   "on disk (a field, flag, value, limit, layout, check, repair, version difference), find what the catalog says "
-                  "about it (search catalog/{fs}/ by name, offset or constant) and report where the catalog is wrong or silent.",
-        "records": "You start from the records. For each record ID listed, read the record, then the sources it points to and any "
-                   "others that decide the same thing, and try to prove it wrong: offsets, sizes, values, versions, placement "
-                   "(case or invariant), writers, options and build steps, expected reader and checker behaviour.",
+                  "about it (Grep the record views in {view} by name, offset or constant) and report where the catalog is wrong "
+                  "or silent.",
+        "records": "You start from the records. For each record ID listed, read its view `{view}/<ID>.json`, then the sources it "
+                   "points to and any others that decide the same thing, and try to prove it wrong: offsets, sizes, values, "
+                   "versions, placement (case or invariant), writers, options and build steps, expected reader and checker "
+                   "behaviour.",
     }
     wave_dir.mkdir(parents=True)
     manifest = {"fs": a.fs, "wave": a.wave, "seed": seed, "noise": a.noise, "noise_files": a.noise_file,
@@ -265,8 +299,8 @@ def main():
         folder.mkdir()
         brief = tpl
         for k, v in {"auditor": aid, "name": name, "fs": a.fs, "wave": str(a.wave), "lens": lens, "order": order,
-                     "noise": noise, "assignment": assignment, "folder": str(folder),
-                     "kind_rules": kind_rules[au["kind"]].replace("{fs}", a.fs)}.items():
+                     "noise": noise, "assignment": assignment, "folder": str(folder), "view": str(view),
+                     "kind_rules": kind_rules[au["kind"]].replace("{view}", str(view))}.items():
             brief = brief.replace("{" + k + "}", v)
         if not noise:
             brief = re.sub(r"<!-- noise -->.*?<!-- /noise -->\n?", "", brief, flags=re.S)
@@ -284,11 +318,11 @@ def main():
         manifest["auditors"].append(entry)
     (wave_dir / "wave.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     counts_path.write_text("slice\tattacked\n" + "".join(f"{k}\t{v}\n" for k, v in sorted(counts.items())), encoding="utf-8")
-    attacked = sum(1 for x in slices if counts.get(x["key"], 0) > 0)
     print(f"wave {a.wave}: {len(manifest['auditors'])} auditors ({sum(1 for x in manifest['auditors'] if x['kind'] == 'source')} "
           f"source, {n_twin} of them twins; {sum(1 for x in manifest['auditors'] if x['kind'] == 'records')} records), seed {seed}; "
-          f"slices attacked so far {attacked}/{len(slices)}; source lines {sum(x['lines'] for x in slices)}, "
-          f"lines not yet attacked {sum(x['lines'] for x in slices if not counts.get(x['key']))}")
+          f"{n_view} record views; slices attacked before this wave {attacked_before}/{len(slices)}, after it "
+          f"{sum(1 for x in slices if counts.get(x['key'], 0) > 0)}; source lines {sum(x['lines'] for x in slices)}, "
+          f"not yet assigned {sum(x['lines'] for x in slices if not counts.get(x['key']))}")
 
 
 if __name__ == "__main__":

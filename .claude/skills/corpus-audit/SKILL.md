@@ -66,24 +66,43 @@ use it alone. Record the result in `IMPROVEMENTS.md`.
 
 ## A wave
 
-1. **Seed.** `python tools/corpus/common/audit-seed.py --fs <fs> --wave <n> --auditors <k> [--noise passage --noise-file <f>]`.
-   Start with 10 to 15 auditors; later waves may be larger once the false-claim rate and the cost per auditor are known.
+1. **Seed.** `python tools/corpus/common/audit-seed.py --fs <fs> --wave <n> --auditors <k> --noise-file <f> [...]`. It also writes
+   one pretty-printed file per live record to `.corpus-work/<fs>/audit/view/`: auditors and judges read records there, because the
+   catalog's lines are longer than the Read tool shows and subagents may have no shell. Start with 10 to 15 auditors; later waves
+   may be larger once the false-claim rate and the cost per auditor are known.
 2. **Attack.** Dispatch one Agent per auditor with the model in `wave.json` and the prompt "Read and follow `<brief>`. Your folder
    is `<folder>`." Run them in parallel. Each ends with a `DONE` file and a summary of two lines; do not read their findings yourself.
+   An auditor that finishes a slice of 1,500 lines in a few minutes has skimmed it: resume it with its brief's Thoroughness section.
 3. **Check by script.** `python tools/corpus/common/audit-check.py --fs <fs> --wave <n>`: drops every finding whose quote is not at
-   the cited lines, whose `catalog_says` is not in the record, or that is malformed, and groups the rest (several auditors reporting
-   the same problem become one group). An auditor whose findings are mostly dropped is noted in the report, and its slices go back
-   into the pool.
+   the cited lines, is shorter than 8 characters or has no word, whose `catalog_says` is not in the record, that names a retired
+   record, or that is malformed; groups the rest (several auditors reporting the same problem become one group); balances the judge
+   batches; draws the second judge's sample; and compares each auditor's `examined.tsv` with its material. An item not examined in
+   full goes back into the pool. Resume an auditor with several such items before judging, or let the next wave take them.
 4. **Judge.** One judge per `judge/batch-<j>.jsonl`, with [judge-brief.md](judge-brief.md) (fill `{fs}`, `{batch}` and
-   `{verdicts}` = `judge/verdicts-<j>.jsonl`).
-   Then one second judge rules blind on a random 10% of all groups (at least 5); if it disagrees with the first on more than one in
-   five, the batches it disagreed in are judged again by a third judge, whose ruling stands.
+   `{verdicts}` = `judge/verdicts-<j>.jsonl`). Then one second judge, blind to the first rulings, on `judge/second-batch.jsonl`
+   (`{verdicts}` = `judge/second-verdicts.jsonl`). If the two differ in verdict on more than one group in five, a third judge rules
+   again on every group of the first judge's batches that the second judge disagreed in, and its ruling replaces the first's in that
+   batch's verdicts file.
 5. **Count.** `audit-check.py --fs <fs> --wave <n> --stats` prints the wave's numbers and appends them to
    `.corpus-work/<fs>/audit/waves.tsv`.
 6. **Fix.** Confirmed `wrong` findings become fix units with the records in `fix-list.txt`; confirmed `missing` findings become new
    records through the step that owns them (corpus-discover elaboration, corpus-invariants, corpus-version-survey). Both go through
    the gates and the one review of conventions section 0. `spec-silent` findings go to the README's For the next phase.
-7. **Next wave or stop.**
+7. **Learn.** Count the confirmed findings by error type (the stats print them) and read them as faults of the Phase 1 step that
+   should have caught them (table below). A type that recurs across waves, or one that is more than a third of a wave's major
+   findings, is a process fault: say which step misses it and why, change that step's skill, and record it in `IMPROVEMENTS.md`.
+   The audit is a check on the process; the records it fixes are its by-product.
+8. **Next wave or stop.**
+
+| Error type | Step that should have caught it |
+|---|---|
+| `missing-form` | corpus-discover: anchor extraction (step 2) when the source construct is in no list; enumeration (step 3) when it is |
+| `wrong-layout` | corpus-discover elaboration (step 4) and its review |
+| `wrong-behaviour` | corpus-discover elaboration for `expected`; corpus-invariants for checks, repairs and breaks |
+| `unbuildable` | the writer recipes (corpus-discover step 2b) and each case's `build`; Phase 2 would also catch it, later and dearer |
+| `wrong-version` | corpus-version-survey |
+| `wrong-placement` | the rules file and corpus-discover pre-flight (step 2c) |
+| `wrong-pointer` | the review rounds; `check-citations.py` checks only that the line exists |
 
 **Stop** when every slice has been attacked at least once and two waves in a row, each of at least 10 auditors, confirm no major
 finding. A major finding is one that changes a test: a wrong offset, size, value, version, placement, writer, option or expected
