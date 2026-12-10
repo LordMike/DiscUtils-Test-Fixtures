@@ -4,8 +4,8 @@
 Run:   PYTHONUTF8=1 python tools/corpus/vhdx/anchors/structure_fields.py --version 8.0 [--src DIR] [--repo-root DIR] [--out FILE]
 Needs: Python 3.8+, the MS-VHDX text at <src>/ms-vhdx/<ver>/ms-vhdx.txt (src default: $CORPUS_SRC or ~/.cache/corpus-src;
        ver default: newest revision of the ms-vhdx source in catalog/vhdx/sources.json; --version aliases --at-version, --at-tag;
-       repo root default: the checkout this script is in; out default: <repo-root>/catalog/vhdx/anchors/on-disk/structure-extra.tsv)
-       and <repo-root>/catalog/vhdx/anchors/on-disk/spec-layout.tsv (run spec-anchors.py first).
+       repo root default: the checkout this script is in; out default: <repo-root>/.corpus-work/vhdx/lists/on-disk/structure-extra.tsv)
+       and <repo-root>/.corpus-work/vhdx/lists/on-disk/spec-layout.tsv (run spec-anchors.py first).
 Exit:  0 = TSV written and self-check passed; non-zero = a section/table is missing or a check failed (nothing is written).
 Output columns: item, group, value, key, ref, how, notes (key = item|group|value; group = "<section> <structure>"; value = `<offset>:<size>`
 in bytes, `b<bit offset>:<bits>` for bit fields, offsets from the start of the structure; `-:variable` for the parent locator keys).
@@ -282,7 +282,7 @@ def main():
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     repo = Path(a.repo_root)
-    a.out = a.out or str(repo / "catalog/vhdx/anchors/on-disk/structure-extra.tsv")
+    a.out = a.out or str(repo / ".corpus-work/vhdx/lists/on-disk/structure-extra.tsv")
     problems = []
     try:
         ver = a.at_version or default_version()
@@ -308,7 +308,7 @@ def main():
     except (Fail, OSError, StopIteration, ValueError) as e:
         print(f"FAIL: {e}", file=sys.stderr)
         return 2
-    layout = repo / "catalog/vhdx/anchors/on-disk/spec-layout.tsv"
+    layout = repo / ".corpus-work/vhdx/lists/on-disk/spec-layout.tsv"
     if not layout.is_file():
         print(f"FAIL: {layout} missing (run spec-anchors.py first)", file=sys.stderr)
         return 2

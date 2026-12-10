@@ -448,7 +448,6 @@
    "paths": [
     "ms-vhdx.txt"
    ],
-   "writers": [],
    "version": "8.0"
   },
   {
@@ -464,8 +463,7 @@
    "member_sha256": "b920639bce6e101c9a29f99d2d1bb5c36c9c36e9a2c665e20eb23b452b81996a",
    "paths": [
     "virtdisk.h"
-   ],
-   "writers": []
+   ]
   },
   {
    "name": "sdk-api",
@@ -557,13 +555,6 @@
     "sdk-api-src/content/virtdisk/ns-virtdisk-take_snapshot_vhdset_parameters.md",
     "sdk-api-src/content/virtdisk/ns-virtdisk-virtual_disk_progress.md",
     "sdk-api-src/content/virtdisk/ns-virtdisk-virtual_storage_type.md"
-   ],
-   "writers": [
-    {
-     "writer": "Windows virtual disk stack",
-     "role": "reference-writer",
-     "via": "Virtual Disk API (virtdisk.dll)"
-    }
    ],
    "pages": [
     {
@@ -932,7 +923,6 @@
     "desktop-src/HyperV_v2/validatevirtualharddisk-msvm-imagemanagementservice.md",
     "desktop-src/VStor/about-vhd.md"
    ],
-   "writers": [],
    "pages": [
     {
      "url": "https://learn.microsoft.com/en-us/windows/win32/hyperv_v2/attachvirtualharddisk-msvm-imagemanagementservice",
@@ -1066,7 +1056,6 @@
     "WindowsServerDocs/virtualization/hyper-v/checkpoints.md",
     "WindowsServerDocs/virtualization/hyper-v/manage/Create-VHDSet-file.md"
    ],
-   "writers": [],
    "pages": [
     {
      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/attach-vdisk",
@@ -1457,8 +1446,7 @@
       "lines": 299
      }
     }
-   ],
-   "writers": []
+   ]
   },
   {
    "name": "ms-dtyp",
@@ -1495,7 +1483,6 @@
    "paths": [
     "ms-dtyp.txt"
    ],
-   "writers": [],
    "authority": {
     "name": "ms-dtyp",
     "class": "specification",
@@ -1516,7 +1503,6 @@
    "paths": [
     "rfc3720.txt"
    ],
-   "writers": [],
    "authority": {
     "name": "rfc3720",
     "class": "specification",
@@ -1528,16 +1514,6 @@
    "name": "windows",
    "kind": "observed",
    "builds": [],
-   "writers": [
-    {
-     "writer": "Windows virtual disk stack",
-     "role": "reference-writer"
-    },
-    {
-     "writer": "Windows virtual disk stack",
-     "role": "reference-reader"
-    }
-   ],
    "programs": [
     "vhdmp.sys (VHD parser)",
     "Virtual Disk API (virtdisk.dll)",
@@ -1572,20 +1548,138 @@
     "qapi/block-core.json",
     "docs/system/qemu-block-drivers.rst.inc",
     "docs/tools/qemu-img.rst"
-   ],
-   "writers": [
-    {
-     "writer": "qemu-img",
-     "role": "common-writer",
-     "via": "qemu-img create/convert -f vhdx; qemu-system block layer (also an open reader: a pointer, never the authority)",
-     "paths": [
-      "block/vhdx.c",
-      "block/vhdx-log.c",
-      "block/vhdx-endian.c",
-      "block/vhdx.h"
-     ]
-    }
    ]
   }
- ]
+ ],
+ "writers": [
+  {
+   "writer": "Windows virtual disk stack",
+   "option": "",
+   "role": "reference-writer",
+   "era": "Windows 8",
+   "pointer": "ms-vhdx:ms-vhdx.txt:588@8.0 Appendix A: Product Behavior"
+  },
+  {
+   "writer": "Windows virtual disk stack",
+   "option": "(reader)",
+   "role": "reference-reader",
+   "era": "Windows 8",
+   "pointer": "ms-vhdx:ms-vhdx.txt:588@8.0 Appendix A: Product Behavior"
+  },
+  {
+   "writer": "Windows virtual disk stack",
+   "option": "SectorSizeInBytes=4096",
+   "role": "reference-writer",
+   "era": "Windows 8",
+   "pointer": "sdk-api:sdk-api-src/content/virtdisk/ns-virtdisk-create_virtual_disk_parameters.md:270 Version2.SectorSizeInBytes"
+  },
+  {
+   "writer": "Windows virtual disk stack",
+   "option": "DataAlignment",
+   "role": "reference-writer",
+   "era": "Windows 10 version 1709",
+   "pointer": "win32:desktop-src/HyperV_v2/msvm-virtualharddisksettingdata.md:107 DataAlignment"
+  },
+  {
+   "writer": "qemu-img",
+   "option": "",
+   "role": "common-writer",
+   "era": "QEMU 1.7",
+   "pointer": "qemu:block/vhdx.c:2264 bdrv_vhdx"
+  },
+  {
+   "writer": "qemu-img",
+   "option": "subformat=fixed",
+   "role": "common-writer",
+   "era": "QEMU 1.7",
+   "pointer": "qemu:docs/system/qemu-block-drivers.rst.inc:351 subformat"
+  },
+  {
+   "writer": "qemu-img",
+   "option": "block_state_zero=off",
+   "role": "common-writer",
+   "era": "QEMU 1.7",
+   "pointer": "qemu:docs/system/qemu-block-drivers.rst.inc:356 block_state_zero"
+  },
+  {
+   "writer": "qemu-img",
+   "option": "block_size",
+   "role": "common-writer",
+   "era": "QEMU 1.7",
+   "pointer": "qemu:docs/system/qemu-block-drivers.rst.inc:364 block_size"
+  },
+  {
+   "writer": "qemu-img",
+   "option": "log_size",
+   "role": "common-writer",
+   "era": "QEMU 1.7",
+   "pointer": "qemu:docs/system/qemu-block-drivers.rst.inc:369 log_size"
+  },
+  {
+   "writer": "Disk2vhd",
+   "option": "",
+   "role": "common-writer",
+   "era": "latest",
+   "pointer": "qemu:block/vhdx.c:495 vhdx_parse_header Disk2VHD comment"
+  }
+ ],
+ "survey": {
+  "cutoff": {
+   "release": "Windows 8 / Windows Server 2012",
+   "document": "VHDX Format Specification v1.00, 2012-08-25 (ms-vhdx revision v1.00)",
+   "decided_by": "user (relayed by the starting session, 2026-12-06)",
+   "reason": "VHDX first shipped with Windows 8 / Windows Server 2012; no VHDX form predates it"
+  },
+  "releases": [
+   {
+    "revision": "v1.00",
+    "document": "[MS-VHDX] VHDX Format Specification v1.00 (2012-08-25)",
+    "covers": [
+     "VHDX-V-002",
+     "VHDX-V-003",
+     "VHDX-V-004",
+     "VHDX-V-005",
+     "VHDX-V-006",
+     "VHDX-V-007",
+     "VHDX-V-008",
+     "VHDX-V-014",
+     "VHDX-V-016",
+     "VHDX-V-019",
+     "VHDX-V-020",
+     "VHDX-V-021",
+     "VHDX-V-022",
+     "VHDX-V-023",
+     "VHDX-V-024",
+     "VHDX-V-025"
+    ],
+    "incomplete": [],
+    "release": "Windows 8 / Windows Server 2012",
+    "release_basis": "cut-off decided by the user (catalog/vhdx/sources.json survey.cutoff); [MS-VHDX] 8.0 Appendix A lists Windows 8 and Windows Server 2012 first; v1.00 names no Windows release (searched in the redo)"
+   },
+   {
+    "revision": "1.0",
+    "document": "[MS-VHDX] revision 1.0 (2016-07-14)",
+    "covers": [
+     "VHDX-V-009",
+     "VHDX-V-010",
+     "VHDX-V-011",
+     "VHDX-V-015",
+     "VHDX-V-016",
+     "VHDX-V-017",
+     "VHDX-V-019",
+     "VHDX-V-020",
+     "VHDX-V-021",
+     "VHDX-V-022",
+     "VHDX-V-023",
+     "VHDX-V-024",
+     "VHDX-V-025",
+     "VHDX-V-026"
+    ],
+    "incomplete": [],
+    "release": "[MS-VHDX] revision 1.0",
+    "release_basis": "No revision text names a Windows release for [MS-VHDX] revision 1.0. The user decided (2026-12-06) to assume it is a release in use and not to date it further.",
+    "decided_by": "user (2026-12-06)"
+   }
+  ]
+ }
 }

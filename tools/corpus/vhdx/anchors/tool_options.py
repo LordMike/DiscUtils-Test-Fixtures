@@ -13,7 +13,7 @@ Run (from any shell; needs Python 3.8+, no packages):
   --version     (aliases --at-version, --at-tag) version of the learn-snapshots document set (default: the version in sources.json).
                 The documents here are pinned once (git commits and one dated snapshot set); they do
                 not follow the MS-VHDX revisions, so any other value exits non-zero (4).
-  --out         TSV to write (default: <repo>/catalog/vhdx/anchors/recipe/tool-options.tsv).
+  --out         TSV to write (default: <repo>/.corpus-work/vhdx/lists/recipe/tool-options.tsv).
 
 Output: a TSV with a header row; one row per option. Columns: item, group, value, key, ref, how, notes
   item         the option
@@ -23,7 +23,7 @@ Output: a TSV with a header row; one row per option. Columns: item, group, value
   how          `parsed` (from a syntax block, parameter table or MOF member) or `text-only` (regex on prose)
   ref          <source>:<file>:<line>; source is learn-snapshots, win32 or windowsserverdocs (from sources.json)
   notes        default, source version, parameter sets and the page's own words, as `name: text` parts
-This is a recipe list (anchors/recipe/): build vocabulary, never mapped.
+This is a recipe list (lists/recipe/): build vocabulary, never mapped.
 No quoting is used; tabs and newlines inside cells are replaced by spaces.
 
 Exit codes: 0 ok; 2 self-check failed; 3 an expected file/section/table is missing or unparsable;
@@ -788,7 +788,7 @@ def main():
         if checks:
             sys.stderr.write("SELF-CHECK FAILED:\n  " + "\n  ".join(checks) + "\n")
             return 2
-        out = a.out or os.path.join(repo, "catalog", "vhdx", "anchors", "recipe", "tool-options.tsv")
+        out = a.out or os.path.join(repo, ".corpus-work", "vhdx", "lists", "recipe", "tool-options.tsv")
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         with open(out, "w", encoding="utf-8", newline="\n") as f:
             f.write("\t".join(OUT_COLS) + "\n")

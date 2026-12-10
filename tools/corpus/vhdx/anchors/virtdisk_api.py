@@ -3,7 +3,7 @@
 
 Extracts, from virtdisk.h of the NuGet package Microsoft.Windows.SDK.CPP (sources.json entry
 `windows-sdk-virtdisk`), every enum member, every #define, every struct/union field and every function
-declaration, and writes catalog/vhdx/anchors/recipe/virtdisk-api.tsv.  Also writes virtdisk-api-docs.tsv: the
+declaration, and writes .corpus-work/vhdx/lists/recipe/virtdisk-api.tsv.  Also writes virtdisk-api-docs.tsv: the
 virtdisk doc pages of the `sdk-api` source (functions, enums, structs) against the header.
 
 Needs:   Python 3.9+, the `libclang` pip package (tools/corpus/requirements.txt), the source cache.
@@ -11,7 +11,7 @@ Run:     PYTHONUTF8=1 python tools/corpus/vhdx/anchors/virtdisk_api.py [--src DI
          --src         source root, default $CORPUS_SRC or ~/.cache/corpus-src
          --repo        repository root, default: the checkout this script is in
          --version     (aliases --at-version, --at-tag) NuGet package version of the header, default: the `windows-sdk-virtdisk` version in sources.json
-         --out-dir     where the two TSV files go, default <repo>/catalog/vhdx/anchors/recipe
+         --out-dir     where the two TSV files go, default <repo>/.corpus-work/vhdx/lists/recipe
 Columns: item, group, value, key, ref, how, notes (key = item|group|value; ref = windows-sdk-virtdisk:virtdisk.h:<line>, or
          sdk-api:<page>:1 for a doc page the header does not declare).
          virtdisk-api.tsv:      item = name, group = <kind> <container>, value = value or type
@@ -552,7 +552,7 @@ def run(args):
     if args.out_dir:
         outdir = Path(args.out_dir)
     else:
-        outdir = repo / "catalog" / "vhdx" / "anchors" / "recipe"
+        outdir = repo / ".corpus-work" / "vhdx" / "lists" / "recipe"
     outdir.mkdir(parents=True, exist_ok=True)
     order = {"enum-member": 0, "define": 1, "struct-field": 2, "function": 3}
     rows.sort(key=lambda r: (order[r[0]], r[4], r[1], r[2]))

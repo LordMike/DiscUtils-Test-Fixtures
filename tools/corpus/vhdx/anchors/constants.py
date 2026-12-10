@@ -7,7 +7,7 @@ Usage:
         --version     MS-VHDX revision directory (aliases --at-version, --at-tag; default: the newest revision of the ms-vhdx
                       source in catalog/vhdx/sources.json)
         --repo-root   repository root holding catalog/vhdx/sources.json (default: the git checkout this script is in)
-        --out         TSV to write (default: <repo-root>/catalog/vhdx/anchors/on-disk/constants.tsv)
+        --out         TSV to write (default: <repo-root>/.corpus-work/vhdx/lists/on-disk/constants.tsv)
         --survey      for other revisions: a bit-layout mismatch or a failed self-check is reported on stderr, the TSV is
                       still written, and the exit status is 3 (never 0) so the deviation is visible. Without it any such
                       problem is exit 1 and nothing is written. Missing sections, tables or patterns are exit 1 in both modes.
@@ -437,7 +437,7 @@ def main():
         sys.exit(1)
 
     # ---- write -------------------------------------------------------------------------------------------------------------
-    out = a.out or os.path.join(repo, "catalog", "vhdx", "anchors", "on-disk", "constants.tsv")
+    out = a.out or os.path.join(repo, ".corpus-work", "vhdx", "lists", "on-disk", "constants.tsv")
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="\n") as f:
         f.write("item\tgroup\tvalue\tkey\tref\thow\tnotes\n")

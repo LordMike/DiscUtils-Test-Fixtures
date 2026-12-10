@@ -5,8 +5,8 @@ Run:   PYTHONUTF8=1 python tools/corpus/vhdx/invariants/error_codes.py SRC_ROOT 
 Needs: Python 3.8+. SRC_ROOT holds the fetched trees named in catalog/vhdx/sources.json, each at
        SRC_ROOT/<name>/<tag-or-version>/ (sdk-api, win32, windowsserverdocs, learn-snapshots,
        windows-sdk-virtdisk). The tag is read from REPO_ROOT/catalog/vhdx/sources.json.
-Writes REPO_ROOT/catalog/vhdx/invariants/error-codes.tsv      (item group value key ref how notes)
-       REPO_ROOT/catalog/vhdx/invariants/checker-outcomes.tsv (item group value key ref how notes)
+Writes REPO_ROOT/.corpus-work/vhdx/lists/invariant/error-codes.tsv      (item group value key ref how notes)
+       REPO_ROOT/.corpus-work/vhdx/lists/invariant/checker-outcomes.tsv (item group value key ref how notes)
   error-codes:      item = error name, group = the documentation page (file stem), value = the code as the page gives it
   checker-outcomes: item = outcome, group = tool, value = empty
   key = item|group|value; ref = <source>:<path>:<line>; how = text; notes = meaning; quote; commit or version read
@@ -168,7 +168,7 @@ def newrow(item, group, value, ref, meaning, quote, at):
 def stem(ref):
     return ref.rsplit(":", 1)[0].rsplit("/", 1)[-1].rsplit(".", 1)[0]
 
-OUT = os.path.join(REPO, "catalog", "vhdx", "invariants")
+OUT = os.path.join(REPO, ".corpus-work", "vhdx", "lists", "invariant")
 COLS = ["item", "group", "value", "key", "ref", "how", "notes"]
 out_rows = [newrow(r[1], stem(r[3]), r[0], r[3], r[2], r[5], r[4]) for r in rows]
 out_crow = [newrow(r[1], r[0], "", r[3], r[2], r[5], r[4]) for r in crow]

@@ -7,7 +7,7 @@ Run (from the repository root):
 
   --src-root   source cache root (folder holding qemu/<tag>/); default $CORPUS_SRC or ~/.cache/corpus-src.
   --repo-root  repository root (needs catalog/vhdx/sources.json).
-  --out        TSV to write (default <repo-root>/catalog/vhdx/anchors/recipe/qemu-img.tsv).
+  --out        TSV to write (default <repo-root>/.corpus-work/vhdx/lists/recipe/qemu-img.tsv).
 
 Columns: item, group, value, key, ref, how, notes.  key = item|group|value; ref = qemu:path:line; how = parsed.
 Groups: `qemu vhdx create option` (QemuOptsList vhdx_create_opts, block/vhdx.c), `qemu vhdx create option (qapi)`
@@ -54,7 +54,7 @@ def main():
     ap.add_argument("--out")
     a = ap.parse_args()
     repo = find_repo(a.repo_root)
-    out = a.out or os.path.join(repo, "catalog", "vhdx", "anchors", "recipe", "qemu-img.tsv")
+    out = a.out or os.path.join(repo, ".corpus-work", "vhdx", "lists", "recipe", "qemu-img.tsv")
     try:
         with open(os.path.join(repo, "catalog", "vhdx", "sources.json"), encoding="utf-8") as f:
             srcs = json.load(f)

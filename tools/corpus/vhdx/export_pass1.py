@@ -6,7 +6,7 @@ Usage (from the repository root):
 
 One stub per record of catalog/vhdx/cases.jsonl and invariants.jsonl whose `area` is one of the --area values and whose status is
 not `retired`: {id P1-<n>, catalog_id, feature (invariants: VHDX-INV-<AREA>), area, kind case|invariant, scenario (scenario or rule),
-anchors (keys of catalog/vhdx/anchor-map.tsv rows whose `cases` column names the ID), pointers}. Exit 1 on any problem.
+anchors (keys of catalog/vhdx/map.tsv rows whose `cases` column names the ID), pointers}. Exit 1 on any problem.
 """
 import argparse
 import csv
@@ -29,7 +29,7 @@ def main():
             if ar not in AREA_CODE:
                 raise ValueError(f"no invariant feature code known for area {ar!r}")
         amap = {}
-        with open(cat / "anchor-map.tsv", encoding="utf-8", newline="") as f:
+        with open(cat / "map.tsv", encoding="utf-8", newline="") as f:
             for row in csv.DictReader(f, delimiter="\t"):
                 for cid in (row.get("cases") or "").split(","):
                     if cid.strip():
