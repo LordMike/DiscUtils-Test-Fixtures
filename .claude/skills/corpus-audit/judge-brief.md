@@ -11,7 +11,9 @@ different claims, rule on the main one and say in `why` what you did with the ot
 **How to read.** Records are pretty-printed one per file in `.corpus-work/{fs}/audit/view/<ID>.json`; the catalog's `.jsonl` lines
 are too long to read whole. Sources and their cache folders are in `catalog/{fs}/sources.json`; the rules for placement and
 building are `catalog/{fs}/rules.md` and `.claude/skills/_shared/conventions.md` section 3. Read the cited lines, as much around
-them as you need, and any other source that decides the same thing.
+them as you need, and any other source that decides the same thing. Use Read, Grep and Glob; assume you have no shell.
+Evidence must be text you have read in the cached sources: never a commit, mailing-list post or release you remember but cannot
+open. A finding that only such evidence would settle is `rejected` with why "cannot be settled from the cache".
 
 **Verdict.**
 - `confirmed`: the catalog is wrong, or lacks the form, as claimed.
@@ -27,7 +29,9 @@ if the catalog is wrong but no test would change (an imprecise note, a weaker po
 **Error type**, for confirmed only, one of: `missing-form` (no record covers a form a reader can meet), `wrong-layout` (offset,
 size, value, flag or structure), `wrong-behaviour` (what the reference reader or checker does), `unbuildable` (a writer, option or
 step that cannot produce the form, or a field edit that is wrong), `wrong-version` (release or era), `wrong-placement` (case or
-invariant, or scope), `wrong-pointer` (the pointer does not show what the record claims), `other`.
+invariant, or scope), `wrong-pointer` (the pointer does not show what the record claims), `other`. A claim about what a writer
+tool does or refuses is `unbuildable`, even in `notes`; one about the reader or checker is `wrong-behaviour`. Use `other` only when
+none fits, and say why in `why`.
 
 Write `{verdicts}`, one line per group: `{"group": "<group>", "verdict": "confirmed" | "rejected" | "spec-silent", "severity":
 "major" | "minor" | null, "error_type": "<type or null>", "why": "<one or two sentences>", "evidence": "<tree:path:line or record

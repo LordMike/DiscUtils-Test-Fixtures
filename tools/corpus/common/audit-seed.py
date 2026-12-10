@@ -12,9 +12,15 @@ Python 3.9+, stdlib only; runs coverage.py once (git sources need git).
 
 Two kinds of auditor:
   source  gets slices of the sources: every file coverage.py lists for the catalog (not the ones only in sources-skipped.tsv unless
-          --include-skipped), cut into slices of at most --slice-lines lines (at numbered headings for document sources, at blank
-          lines for code), and asked what in them the catalog gets wrong or lacks. Slices attacked least in earlier waves come first
-          (.corpus-work/<fs>/audit/slices.tsv keeps the count), so waves spread over the sources before they repeat.
+          --include-skipped; not build-system files or files under --min-file-lines), cut into slices of at most --slice-lines lines
+          (at numbered headings for document sources, at blank lines for code), and asked what in them the catalog gets wrong or
+          lacks. Slices attacked least in earlier waves come first (.corpus-work/<fs>/audit/slices.tsv keeps the count), so waves
+          spread over the sources before they repeat; among equals, the slices the catalog cites most (citations over the square root
+          of the slice's length), with the authority
+          source (sources.json `authority`) counted double. Uncited slices of a definition-only source (one with its own
+          `authority` entry, such as an RFC cited for one checksum) are left out. The authority's slices count as attacked only
+          every --authority-passes (default 3) times, so they lead the first waves again with new lenses. Slice size is measured
+          in reading lines of 40 characters, so a specification of long paragraphs is cut as finely as code.
   records gets --records-per-auditor live records drawn at random from cases, invariants and writer recipes, and asked to prove each
           wrong from the sources. --record-share of the auditors are of this kind.
 --twins of the source auditors are twins: they get exactly the slices of another auditor of the wave, with a different starting point.
@@ -37,6 +43,7 @@ import random
 import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 NAMES = """Abel Ada Agnes Alma Amos Anna Arne Astrid Bao Bea Bjorn Carmen Cyrus Dagny Dara Edda Elias Emeka Enzo Esther Ezra Farah
@@ -87,13 +94,25 @@ def source_roots(sources, src_root):
     return roots
 
 
+LINE_CHARS = 40  # a "line" of reading: long paragraph lines (a specification) count as several
+
+
+def weight(lines):
+    return sum(max(1.0, len(ln) / LINE_CHARS) for ln in lines)
+
+
 def cut(lines, limit, document):
-    """Split a file's lines into (start, end) 1-based slices of at most `limit` lines, at headings or blank lines."""
+    """Split a file's lines into (start, end) 1-based slices of at most `limit` reading lines (weight), at headings or blank
+    lines: a specification of long paragraph lines is cut as finely as code of the same length in characters."""
     out, start, n = [], 1, len(lines)
     while start <= n:
-        end = min(n, start + limit - 1)
+        end, w = start - 1, 0.0
+        while end < n and (w + max(1.0, len(lines[end]) / LINE_CHARS) <= limit or end < start):
+            w += max(1.0, len(lines[end]) / LINE_CHARS)
+            end += 1
         if end < n:
-            for i in range(end, start + limit // 2, -1):
+            half = start + (end - start) // 2
+            for i in range(end, half, -1):
                 ln = lines[i - 1]
                 if (document and HEADING_DOC.match(ln)) or (not document and not ln.strip()):
                     end = i - 1 if document else i
@@ -126,6 +145,20 @@ BUILD_FILE = re.compile(r"^(Android\.bp|Android\.mk|Makefile.*|.*\.am|.*\.mk|CMa
                         r".*\.results?|.*\.expect.*|.*\.cfg|.*\.mod)$", re.I)
 
 
+PTR = re.compile(r"(?:\b([a-z0-9][\w.-]*):)?((?:[\w.+-]+/)*[\w.+-]+\.\w+):(\d+)")
+
+
+def cited_lines(cat):
+    """path -> [(tree or None, line)] for every `[tree:]path:line` pointer in the catalog's records."""
+    out = {}
+    for fn in ("cases.jsonl", "invariants.jsonl", "writer-recipes.jsonl", "ledger.jsonl"):
+        p = cat / fn
+        if p.exists():
+            for tree, path, line in PTR.findall(p.read_text(encoding="utf-8")):
+                out.setdefault(path, []).append((tree or None, int(line)))
+    return out
+
+
 def write_view(cat, view):
     """One pretty-printed file per live record, so auditors without a shell can Grep and Read a record whole."""
     view.mkdir(parents=True, exist_ok=True)
@@ -156,6 +189,7 @@ def main():
     ap.add_argument("--lines-per-auditor", type=int, default=2500)
     ap.add_argument("--slice-lines", type=int, default=1500)
     ap.add_argument("--min-file-lines", type=int, default=20)
+    ap.add_argument("--authority-passes", type=int, default=3)
     ap.add_argument("--records-per-auditor", type=int, default=25)
     ap.add_argument("--noise", choices=["none", "name", "passage", "mix"], default="mix")
     ap.add_argument("--noise-file", nargs="*", default=[])
@@ -208,14 +242,32 @@ def main():
         lines = f.read_text(encoding="utf-8", errors="replace").splitlines()
         if len(lines) < a.min_file_lines:
             continue
-        by_file.append([{"key": f"{tree}:{path}:{s}-{e}", "path": str(f), "lines": e - s + 1}
+        by_file.append([{"key": f"{tree}:{path}:{s}-{e}", "path": str(f), "lines": round(weight(lines[s - 1:e]))}
                         for s, e in cut(lines, a.slice_lines, kind == "document")])
     if not by_file:
         die("no source slices found; check --src-root and sources.json")
-    # files in random order, each file's slices together, least attacked first (the sort is stable)
+    # Relevance: how densely the catalog cites a slice, doubled for the format's authority source. Uncited slices of a
+    # definition-only source (one with its own `authority` entry, e.g. an RFC cited for one checksum) are left out; other
+    # uncited slices come last, the authority's before the rest. Order: least attacked, then most relevant.
+    cites = cited_lines(cat)
+    auth = (sources.get("authority") or {}).get("name")
+    definition_only = {s["name"] for s in sources.get("sources", []) if s.get("authority")}
     rng.shuffle(by_file)
-    slices = [x for f in by_file for x in f]
-    slices.sort(key=lambda x: counts.get(x["key"], 0))
+    slices = []
+    for f in by_file:
+        for x in f:
+            tree, path, rng_s = x["key"].split(":", 2)
+            s, e = map(int, rng_s.split("-"))
+            n = sum(1 for (t, ln) in cites.get(path, ()) if s <= ln <= e and t in (None, tree))
+            if not n and tree in definition_only:
+                continue
+            x["cites"] = n
+            # citations over the square root of the length: a heavily cited long slice beats a short page with a few pointers
+            x["score"] = (n / x["lines"] ** 0.5 if n else (0.001 if tree == auth else 0)) * (2 if tree == auth else 1)
+            slices.append(x)
+    # the authority's slices are wanted --authority-passes times before other slices are attacked a second time
+    slices.sort(key=lambda x: ((counts.get(x["key"], 0) // a.authority_passes) if x["key"].split(":", 1)[0] == auth
+                               else counts.get(x["key"], 0), -x["score"]))
 
     # live records for record auditors
     records = []
@@ -276,8 +328,11 @@ def main():
         aid = f"a{i + 1:02d}"
         if a.noise != "mix":
             mode = a.noise
-        elif "twin_of" in au:  # a twin never shares its primary's mode, so twin overlap compares modes
-            mode = modes[(modes.index(auditors[au["twin_of"]]["mode"]) + 1 + rng.randrange(2)) % 3]
+        elif "twin_of" in au:  # a twin never shares its primary's mode, so twin overlap compares modes; of the other two, the
+            used = Counter(x.get("mode") for x in auditors[:i])  # one used least so far, to keep the modes balanced
+            other = [m for m in modes if m != auditors[au["twin_of"]]["mode"]]
+            rng.shuffle(other)
+            mode = min(other, key=lambda m: used[m])
         else:
             mode = modes[i % 3]
         au["mode"] = mode

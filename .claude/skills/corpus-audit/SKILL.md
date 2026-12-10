@@ -80,14 +80,18 @@ use it alone. Record the result in `IMPROVEMENTS.md`.
    full goes back into the pool. Resume an auditor with several such items before judging, or let the next wave take them.
 4. **Judge.** One judge per `judge/batch-<j>.jsonl`, with [judge-brief.md](judge-brief.md) (fill `{fs}`, `{batch}` and
    `{verdicts}` = `judge/verdicts-<j>.jsonl`). Then one second judge, blind to the first rulings, on `judge/second-batch.jsonl`
-   (`{verdicts}` = `judge/second-verdicts.jsonl`). If the two differ in verdict on more than one group in five, a third judge rules
-   again on every group of the first judge's batches that the second judge disagreed in, and its ruling replaces the first's in that
-   batch's verdicts file.
+   (`{verdicts}` = `judge/second-verdicts.jsonl`). On every group where the two differ in verdict (the stats name them), or agree
+   but give `fix` texts that contradict each other, a third judge rules again, and its ruling replaces the first's in that batch's
+   verdicts file. `check` keeps groups on one record family, and `missing` groups on one source file, in one batch, so one
+   mechanism gets one ruling.
 5. **Count.** `audit-check.py --fs <fs> --wave <n> --stats` prints the wave's numbers and appends them to
    `.corpus-work/<fs>/audit/waves.tsv`.
 6. **Fix.** Confirmed `wrong` findings become fix units with the records in `fix-list.txt`; confirmed `missing` findings become new
    records through the step that owns them (corpus-discover elaboration, corpus-invariants, corpus-version-survey). Both go through
    the gates and the one review of conventions section 0. `spec-silent` findings go to the README's For the next phase.
+   Brief each fix unit with [fix-brief.md](fix-brief.md): it applies the ruling in full, then searches the catalog for siblings
+   with the same fault (same writer, option, mechanism or base) and fixes or lists them. Its re-review checks that each ruling is
+   applied in full; a ruling applied only in part goes back to the same unit once, as unfinished work, not as a dispute.
 7. **Learn.** Count the confirmed findings by error type (the stats print them) and read them as faults of the Phase 1 step that
    should have caught them (table below). A type that recurs across waves, or one that is more than a third of a wave's major
    findings, is a process fault: say which step misses it and why, change that step's skill, and record it in `IMPROVEMENTS.md`.
