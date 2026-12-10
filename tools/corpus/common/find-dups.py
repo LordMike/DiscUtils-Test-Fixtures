@@ -3,7 +3,7 @@
 
 Usage:
     python tools/corpus/common/find-dups.py catalog/<fs>/cases.jsonl [more.jsonl ...] [--text-ratio 0.80] [--pointer-overlap 0.5]
-           [--all-areas] [--include-retired] [--decisions catalog/<fs>/dups-decided.tsv] [--done]
+           [--all-areas] [--include-retired] [--decisions catalog/<fs>/dups-decided.tsv] [--done] [--new FILE] [--exhaustive]
 
 The text of a record is its `scenario` (cases) or `rule` (invariants); a record with no text gets no text signal. Two signals,
 either one makes a candidate:
@@ -16,12 +16,19 @@ By default only pairs from different areas (`feature`, else `area`, else the ID 
 pairs inside an area too. Retired records are left out unless --include-retired.
 --decisions FILE (header `a<TAB>b<TAB>decision`, decision free text such as `keep-apart` or `merged into <ID>`): decided pairs, in
 either order, are left out of the output. --done exits 1 while any candidate is undecided.
+--new FILE (SI-095): only pairs with at least one record of FILE (a unit's output) against the files given and each other, for a
+per-unit gate; a record of FILE replaces a record with its ID in the files.
+Speed (SI-095): pairs of one area are skipped before scoring (unless --all-areas), and only candidate pairs are scored. The word test
+is exact (prefix filtering on an inverted index); the text ratio is scored for pairs sharing half the smaller word set, or a rare
+word (in at most max(25, n/20) records) up to a one-letter edit, or where either record has no rare word. That is not provably
+lossless (a pair can reach the ratio while every rare word differs by more than one letter); --exhaustive scores every pair.
 Output, tab separated with a header: id_a, id_b, signals, text_ratio, shared_pointers, text_a, text_b; strongest first. Summary on
 stderr. Exit 0 (a candidate is a question, not an error) unless --done finds an undecided pair; 2 on bad input. Python 3.9+, stdlib.
 """
 import argparse
 import difflib
 import json
+import math
 import re
 import sys
 from collections import defaultdict
@@ -54,6 +61,72 @@ def words(text):
     return {w for w in re.findall(r"[a-z0-9_]+", text.lower()) if len(w) >= 3}
 
 
+CAND_SHARE = 0.5      # candidates share at least this part of the smaller word set (below the 0.7 of the word test)
+
+
+def need(m, share):
+    """the fewest shared words k with k / m >= share, as the float division decides it"""
+    k = max(1, math.ceil(share * m) - 1)
+    while k / m < share:
+        k += 1
+    return k
+
+
+def word_ok(wx, wy):
+    return bool(wx and wy) and min(len(wx), len(wy)) >= 2 and len(wx & wy) / min(len(wx), len(wy)) >= 0.7
+
+
+def text_pairs(ids, info, a, new, decided):
+    """(x, y) with x < y on the text signal; only candidates are scored (SI-095). A candidate pair shares at least CAND_SHARE of
+    the smaller word set, found by prefix filtering: a record's rarest len-need+1 words hold a word of every record it shares need
+    words with, so the word test (0.7) loses nothing. The text ratio is scored on the same candidates plus pairs sharing a rare
+    word up to a one-letter edit and pairs where either record has no rare word: not provably lossless; --exhaustive scores
+    every pair."""
+    full, pre = defaultdict(list), defaultdict(list)
+    for i in ids:
+        for w in info[i][2]:
+            full[w].append(i)
+    df = {w: len(v) for w, v in full.items()}
+    rare_max = max(25, len(ids) // 20)
+    prefix, norare, rkeys, by_rkey = {}, set(), {}, defaultdict(list)
+    for i in ids:
+        ws = sorted(info[i][2], key=lambda w: (df[w], w))
+        prefix[i] = ws[:len(ws) - need(len(ws), CAND_SHARE) + 1] if ws else []
+        for w in prefix[i]:
+            pre[w].append(i)
+        if not ws or df[ws[0]] > rare_max:
+            norare.add(i)
+        rare = [w for w in ws if df[w] <= rare_max]   # a rare word, or it with one character left out (a one-letter edit)
+        rkeys[i] = set(rare).union(*({w[:k] + w[k + 1:] for k in range(len(w))} for w in rare if len(w) >= 4))
+        for k in rkeys[i]:
+            by_rkey[k].append(i)
+    rank = {i: n for n, i in enumerate(ids)}
+    sm, sm2 = difflib.SequenceMatcher(autojunk=False), difflib.SequenceMatcher(autojunk=False)
+    for x in ids if new is None else [i for i in ids if i in new]:
+        wx = info[x][2]
+        if a.exhaustive or x in norare:
+            cands = ids
+        else:
+            cands = set(norare).union(*(by_rkey[k] for k in rkeys[x]), *(full[w] for w in prefix[x]),
+                                      *(pre.get(w, ()) for w in wx))
+        sm.set_seq2(info[x][1])
+        for y in cands:
+            if y == x or (rank[y] < rank[x] and (new is None or y in new)):
+                continue                     # each pair once: from its first id, or from its first new id under --new
+            lo, hi = (x, y) if rank[x] < rank[y] else (y, x)
+            if (lo, hi) in decided or (not a.all_areas and area(info[x][0]) == area(info[y][0])):
+                continue
+            ok = word_ok(wx, info[y][2])
+            if not ok:
+                m = sm if lo == x else sm2
+                if m is sm2:
+                    sm2.set_seq2(info[lo][1])
+                m.set_seq1(info[hi][1])
+                ok = m.real_quick_ratio() >= a.text_ratio and m.quick_ratio() >= a.text_ratio and m.ratio() >= a.text_ratio
+            if ok:
+                yield lo, hi
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("files", nargs="+")
@@ -63,14 +136,19 @@ def main():
     ap.add_argument("--include-retired", action="store_true")
     ap.add_argument("--decisions")
     ap.add_argument("--done", action="store_true")
+    ap.add_argument("--new")
+    ap.add_argument("--exhaustive", action="store_true")
     a = ap.parse_args()
-    recs = []
-    for f in a.files:
+    recs, new = [], None
+    for n, f in enumerate(a.files + ([a.new] if a.new else [])):
         try:
-            recs += [json.loads(l) for l in open(f, encoding="utf-8") if l.strip()]
+            got = [json.loads(l) for l in open(f, encoding="utf-8") if l.strip()]
         except (OSError, json.JSONDecodeError) as e:
             print(f"error: {f}: {e}", file=sys.stderr)
             return 2
+        recs += got
+        if n == len(a.files):
+            new = {r["id"] for r in got if isinstance(r, dict) and r.get("id")}
     decided = set()
     if a.decisions:
         try:
@@ -121,20 +199,13 @@ def main():
         if len(keys) >= 2 and len(keys) >= a.pointer_overlap * max(1, min(nx, ny)):
             rows[(x, y)] = {"pointers"}
     ids = sorted(i for i in info if info[i][1])
-    sm = difflib.SequenceMatcher(autojunk=False)
-    for i, x in enumerate(ids):
-        sm.set_seq2(info[x][1])
-        for y in ids[i + 1:]:
-            wx, wy = info[x][2], info[y][2]
-            ok = bool(wx and wy) and min(len(wx), len(wy)) >= 2 and len(wx & wy) / min(len(wx), len(wy)) >= 0.7
-            if not ok:
-                sm.set_seq1(info[y][1])
-                ok = sm.real_quick_ratio() >= a.text_ratio and sm.quick_ratio() >= a.text_ratio and sm.ratio() >= a.text_ratio
-            if ok:
-                rows.setdefault((x, y), set()).add("text")
+    for x, y in text_pairs(ids, info, a, new, decided):
+        rows.setdefault((x, y), set()).add("text")
     out = []
     for (x, y), sig in rows.items():
         if (x, y) in decided or (not a.all_areas and area(info[x][0]) == area(info[y][0])):
+            continue
+        if new is not None and x not in new and y not in new:
             continue
         ratio = difflib.SequenceMatcher(None, info[x][1], info[y][1]).ratio()
         out.append((len(sig), len(shared.get((x, y), ())), ratio, x, y, "+".join(sorted(sig)), text_of(info[x][0]), text_of(info[y][0])))

@@ -28,7 +28,7 @@ default when one is missing. Only `change-points.py` needs one (`TREES`, the rel
 | `common/lint-catalog.py` | Catalog files are well formed: schema, vocabulary, links, sort order, variation table rules |
 | `common/check-citations.py` | Every pointer's file and line (or spec section) exists at its tag |
 | `common/check-fix-scope.py` | A settle or fix unit changed only the records it was given (record IDs only); writes the changed IDs for the re-review |
-| `common/find-dups.py` | Duplicate candidates: similar scenario or rule text, or overlapping pointers; `--decisions dups-decided.tsv`, `--done` |
+| `common/find-dups.py` | Duplicate candidates: similar scenario or rule text, or overlapping pointers; `--decisions dups-decided.tsv`, `--done`; `--new <out.jsonl>` compares only a unit's records with the catalog and each other (a per-unit gate); `--exhaustive` scores every pair instead of the candidates |
 | `common/unmapped-anchors.py` | Every on-disk anchor key (or invariant list key, with `--lists-dir .corpus-work/<fs>/lists/invariant`) maps in `map.tsv` to a record or a not-relevant reason |
 | `common/coverage.py` | Every file under the `paths` of `sources.json` is pointed to, read (`READ` lines of the worker logs) or set aside; `--presort` |
 | `common/triage-uncovered.py` | Flags uncovered files that name on-disk structures, call the format library, run a writer, or are samples |

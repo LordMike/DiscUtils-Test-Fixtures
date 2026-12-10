@@ -141,6 +141,21 @@ check(run("find-dups.py", CAT / "cases.jsonl", "--decisions", CAT / "dups-decide
 put(CAT / "dups-decided.tsv", "a\tb\tdecision\nT-XA-001\tT-DIR-001\tkeep-apart\n")
 p = run("find-dups.py", CAT / "cases.jsonl", "--decisions", CAT / "dups-decided.tsv", "--done")
 check(p.returncode == 0 and "T-XA-001" not in p.stdout, "a decided pair (either order) is left out and --done passes", p)
+put(T / "fd.jsonl", jl([{"id": "T-A-001", "feature": "T-A", "scenario": "Sparse file with a hole at the end"},
+                        {"id": "T-A-002", "feature": "T-A", "scenario": "Sparse file with a hole at the end."},
+                        {"id": "T-B-001", "feature": "T-B", "scenario": "Sparse file with a hole at the start"},
+                        {"id": "T-C-001", "feature": "T-C", "scenario": "Journal checksum v3 in the superblock"}]))
+p = run("find-dups.py", T / "fd.jsonl")
+pairs = [l.split("\t")[:2] for l in p.stdout.splitlines()[1:]]
+check(["T-A-001", "T-A-002"] not in pairs and ["T-A-001", "T-B-001"] in pairs and ["T-A-002", "T-B-001"] in pairs and len(pairs) == 2,
+      "find-dups skips a same-area pair before scoring and keeps the cross-area ones", p)
+check(run("find-dups.py", T / "fd.jsonl", "--all-areas").stdout == run("find-dups.py", T / "fd.jsonl", "--all-areas",
+      "--exhaustive").stdout and "T-A-001\tT-A-002" in run("find-dups.py", T / "fd.jsonl", "--all-areas").stdout,
+      "--all-areas lists the same-area pair; the candidate filter equals --exhaustive")
+put(T / "fd-new.jsonl", jl([{"id": "T-C-002", "feature": "T-C2", "scenario": "Journal checksum v3 in the super block"}]))
+p = run("find-dups.py", T / "fd.jsonl", "--new", T / "fd-new.jsonl")
+check(p.returncode == 0 and [l.split("\t")[:2] for l in p.stdout.splitlines()[1:]] == [["T-C-001", "T-C-002"]],
+      "find-dups --new lists only pairs with a record of the new file", p)
 
 # ---- set-open
 put(T / "q.tsv", "T-DIR-003\tWhich writer?\nT-INV-DIR-001\tDoes e2fsck repair it?\n")
@@ -185,6 +200,14 @@ u = {json.loads(l)["id"]: json.loads(l) for l in (T / "u.jsonl").read_text().spl
 check(sorted(u) == ["T-DIR-004", "T-DIR-005", "T-DIR-006"] and u["T-DIR-004"]["anchors"] == ["a|b|c", "x|y|z"]
       and u["T-DIR-005"]["interacts_with"] == ["T-DIR-004"] and "matched 1, only-pass-1 1, only-pass-2 1" in p.stderr,
       "union matches by anchor key and text, counts recall, allocates IDs after the existing ones", p)
+put(T / "p1b.jsonl", jl([{"id": "P1-1", "feature": "T-DIR", "scenario": "Directory with a deleted entry"},
+                         {"id": "P1-2", "feature": "T-DIR", "scenario": "Directory with a deleted entry", "anchors": ["a|b|c"]}]))
+put(T / "p2b.jsonl", jl([{"id": "P2-1", "feature": "T-DIR", "scenario": "Directory with a deleted entry."},
+                         {"id": "P2-2", "feature": "T-DIR", "scenario": "Directory with one deleted entry", "anchors": ["q|r|s"]}]))
+p = run("union.py", "--fs", "t", "--pass1", T / "p1b.jsonl", "--pass2", T / "p2b.jsonl", "--out", T / "ub.jsonl", "--report", T / "ub.tsv")
+rep = (T / "ub.tsv").read_text().splitlines()
+check(p.returncode == 0 and "matched\tP1-1\tP2-1\tT-DIR-001" in rep[1] and "matched 1, only-pass-1 1, only-pass-2 1" in p.stderr,
+      "union matches an anchorless pair on near-equal text only, never an anchored stub without a shared key", p)
 
 # ---- packets
 put(T / "batch.jsonl", jl([cases[0], cases[3], {"id": "T-S-001", "scenario": "s", "pointers": ["spec 2.1"], "anchors": ["dx_root.a|dx_root|0:4"]}]))
