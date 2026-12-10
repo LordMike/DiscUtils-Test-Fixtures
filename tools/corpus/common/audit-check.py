@@ -207,7 +207,7 @@ def check(a):
         first = "covered" not in au  # return items to the pool once, however often the check runs
         au["covered"] = f"{len(done)}/{len(items)}"
         if len(done) < len(items):
-            short.append(f"{au['auditor']} {len(done)}/{len(items)}")
+            short.append(f"{au['auditor']} {len(items) - len(done)} of {len(items)}")
             for i in items:  # an item not examined in full goes back to the pool
                 if first and i in counts and i not in done:
                     counts[i] = max(0, counts[i] - 1)
@@ -244,6 +244,8 @@ def stats(a):
     groups = {g["group"]: g for g in load_jsonl(wave_dir / "groups.jsonl")}
     verdicts = {}
     for p in sorted((wave_dir / "judge").glob("verdicts-*.jsonl")):
+        if p.name.endswith(".first.jsonl"):
+            continue
         for v in load_jsonl(p):
             verdicts[v["group"]] = v
     verdicts = {g: v for g, v in verdicts.items() if g in groups}  # rulings on groups a later check no longer has are ignored
@@ -297,6 +299,14 @@ def stats(a):
         print("confirmed by error type: " + ", ".join(f"{t} {s} {c}" for (t, s), c in sorted(et.items())))
     # the blind second judge
     sv = {v["group"]: v for v in load_jsonl(wave_dir / "judge" / "second-verdicts.jsonl")}
+    first = {}  # the first judges' rulings as made, if a third judge replaced some (verdicts-<j>.first.jsonl)
+    for p in sorted((wave_dir / "judge").glob("verdicts-*.first.jsonl")):
+        for v in load_jsonl(p):
+            first[v["group"]] = v
+    if sv and first:
+        same_first = sum(1 for g, v in sv.items() if g in first and
+                         (v.get("verdict"), v.get("severity")) == (first[g].get("verdict"), first[g].get("severity")))
+        print(f"second judge against the first rulings as made: same verdict and severity {same_first}/{len(sv)}")
     if sv:
         agree = sum(1 for g, v in sv.items() if g in verdicts and
                     (v.get("verdict"), v.get("severity")) == (verdicts[g].get("verdict"), verdicts[g].get("severity")))
