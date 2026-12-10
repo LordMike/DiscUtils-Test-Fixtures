@@ -3,11 +3,12 @@
 
 Usage:
     python tools/corpus/common/check-citations.py FILE_OR_DIR... [--sources catalog/<fs>/sources.json] [--src-root DIR]
-    e.g. catalog/<fs>/cases.jsonl catalog/<fs>/invariants.jsonl catalog/<fs>/anchors catalog/<fs>/invariants
+    e.g. catalog/<fs> .corpus-work/<fs>/lists --sources catalog/<fs>/sources.json
 
 Needs Python 3.8 or later and git. FILE is a .jsonl catalog file (the `pointers` list of each record: cases, invariants,
-writer-recipes, ledger) or a .tsv list (the `ref` column of an anchor or invariant list, the `pointer` column of writers.tsv); a
-folder stands for its .jsonl and .tsv files, recursively. --sources defaults to sources.json in the first file's folder or a parent.
+writer-recipes, ledger), a .tsv list (the `ref` column of an anchor or invariant list) or sources.json (the `pointer` of each entry
+of its top-level `writers`); a folder stands for its .jsonl, .tsv and sources.json files, recursively. --sources defaults to
+sources.json in the first file's folder or a parent (the lists in .corpus-work/<fs>/lists/ need --sources).
 Source trees are read from ${CORPUS_SRC:-$HOME/.cache/corpus-src}/<name>/<tag>/ (as fetched by tools/corpus/<fs>/fetch-sources.sh);
 a tag with no folder of its own is read from any checkout of the same source with `git cat-file`. Each checkout is read through one
 long-running `git cat-file --batch` process, never one git process per pointer. Run from the repository root.
@@ -220,7 +221,7 @@ def collect(paths):
     for p in paths:
         p = Path(p)
         if p.is_dir():
-            files += sorted(list(p.rglob("*.jsonl")) + list(p.rglob("*.tsv")))
+            files += sorted(list(p.rglob("*.jsonl")) + list(p.rglob("*.tsv")) + list(p.rglob("sources.json")))
         elif p.is_file():
             files.append(p)
         else:
@@ -231,6 +232,17 @@ def collect(paths):
 def pointers_of(path, problems):
     """Yield (line, id, where, pointer) for every pointer of a file; bad lines are reported, not fatal."""
     text = path.read_text(encoding="utf-8-sig")
+    if path.suffix == ".json":
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError as error:
+            problems.append(f"{path.name}:1: not JSON ({error})")
+            return
+        writers = data.get("writers") if isinstance(data, dict) else None
+        for i, wr in enumerate(writers if isinstance(writers, list) else []):
+            if isinstance(wr, dict) and wr.get("pointer"):
+                yield 1, wr.get("writer", "?"), f"writers[{i}].pointer", str(wr["pointer"])
+        return
     if path.suffix == ".tsv":
         rows = [(n, l.rstrip("\r").split("\t")) for n, l in enumerate(text.split("\n"), 1) if l.strip()]
         header = rows[0][1] if rows else []

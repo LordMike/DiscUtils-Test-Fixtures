@@ -1,7 +1,7 @@
 # Corpus conventions
 
 Shared by all `corpus-*` skills. `<fs>` is the lowercase format name (`ext4`, `btrfs`, `xfs`, `ntfs`, `vhdx`, ...), `<FS>` its
-uppercase form in IDs.
+uppercase form in IDs. Every term used here is defined in [glossary.md](glossary.md).
 
 **What the corpus is.** A reader test plan for disk formats, not an encyclopedia. Phase 1 discovers the scenarios a reader can meet,
 with enough structure for Phase 2 to build each one. Phase 2 builds every scenario with the official programs on a running system and
@@ -106,7 +106,7 @@ a dispatch without one inherits Opus by accident.
 | Coordinating: pre-flight, briefs, the rules file, questions to the user, the report | Opus (the orchestrator only) |
 | Enumerating and elaborating scenarios; the variation step; settling; fix units | Sonnet |
 | Writing and debugging scripts: fetchers, extractors, triggers, proofs, walkers | Sonnet |
-| Review batches; coverage skims; anchor-map gap filling; script units that only run a shipped tool | Haiku |
+| Review batches; coverage skims; map gap filling; script units that only run a shipped tool | Haiku |
 
 Never dispatch an Opus worker; a unit that seems to need one is too large or too vague. A worker that ran short of room has its unit
 split and the rest rerun. Report units per model in each step's summary.
@@ -165,29 +165,23 @@ reviewers catch) improve the skills, with the result in `IMPROVEMENTS.md`. A run
 ## 1. Repository layout and sources
 
 ```
-catalog/<fs>/                 the committed result: structured files and one short report, text only
-  sources.json                the sources read, the authority, the writers with their roles
-  rules.md                    the run's frozen rules file, with its version history
-  writers.tsv                 one row per writer, plus option rows where an era matters (section 3, "Writers")
-  anchors/on-disk/*.tsv       on-disk anchor lists, by script: structs, fields, flags, enums, spec layout rows
-  anchors/recipe/*.tsv        recipe anchor lists, by script: tool options, config keys, environment, mount options, ioctls
-  anchor-map.tsv              list, key, cases, not_relevant_reason: every on-disk anchor key to case IDs or a reason
+catalog/<fs>/                 the committed catalog, flat, text only
+  README.md                   the entrypoint and living state: format, current as of, state, known gaps, feature registry
+  rules.md                    the frozen scope and placement rulings, with version history
+  sources.json                sources at pinned versions and the authority; `writers` (section 3, "Writers"); `survey`, the
+                              version cut-off and the releases the version survey read
+  cases.jsonl                 the cases: one on-disk form a reader must handle per line
+  invariants.jsonl            the invariants: one rule every valid image obeys per line, with its break (corpus-invariants)
+  writer-recipes.jsonl        operations and writer behaviour that are not on-disk forms, kept for Phase 2 (section 3)
+  ledger.jsonl                format changes over time, one per line, with what each decides
   variation.tsv               per object, dimension and class: the case or invariant IDs (the completeness table)
-  cases.jsonl                 one scenario per line
-  invariants.jsonl            failure scenarios: one broken rule per line (corpus-invariants)
-  invariants/*.tsv            the lists invariants are mapped against (checker problem codes, check sites, spec-rules.tsv)
-  invariant-map.tsv           the same map and columns for the invariant lists; `cases` holds invariant IDs
-  writer-recipes.jsonl        operations and writer behaviour that is not an on-disk form, kept for Phase 2 (section 3)
+  map.tsv                     list, key, cases, not_relevant_reason: every extracted list item to record IDs or a reason
   dups-decided.tsv            a, b, decision: duplicate candidates find-dups.py proposed, as decided
-  ledger-candidates.jsonl     version-dependent items seen during discovery, input to the version survey
-  checkpoints.json            the cut-off and the releases read by the version survey
-  ledger.jsonl                version ledger, one change per line
   sources-skipped.tsv         files under the source paths set aside by triage, with the reason
-  observations/               transcripts of official programs run on a recorded OS build (Phase 2)
-  report.md                   short: counts, decisions applied, budget used, notes for Phase 2
-  plan.json                   image plan (Phase 2)
-  not-covered.md              cases deliberately left out of the plan, with reasons (Phase 2)
-tools/corpus/
+  -- added by Phase 2, absent until it starts --
+  observations/               transcripts of official programs run on a recorded OS build
+  plan.json                   image plan
+  not-covered.md              cases deliberately left out of the plan, with reasonstools/corpus/
   README.md                   setup on a fresh machine, and every tool with what it checks
   requirements.txt            Python packages for every kept script
   common/                     format-independent tools. Queue and assembly: driver.py, merge.py, union.py, packets.py,
@@ -212,13 +206,49 @@ dataset/<fs>/
   <image>.evidence.json       proof result per planned case
   manifest.json               the provider inventory the existing loader expects (see section 6)
 .corpus-work/<fs>/            git-ignored: run plan, briefs, worker outputs and logs, review rounds, driver files, scratch images
+  lists/{on-disk,recipe,invariant}/<list>.tsv   extracted lists, regenerated by the extract scripts each run
+  ledger-candidates.jsonl     version-dependent items seen during discovery, input to the version survey
 ```
 
 `catalog/<fs>/` holds only the files listed. Every `.jsonl` file there is sorted by ID. Questions for the user are not committed:
-they are answered first, and the answers land in the records, in `rules.md` or in `report.md`.
+they are answered first, and the answers land in the records, in `rules.md` or in `README.md`.
+**What is committed.** A file is committed when it is the product, or when comparing it over time in git is useful: the records,
+the map, the variation table and the decisions a rerun must not ask again. A file used only for work (extracted lists, candidates,
+briefs, worker output) is regenerated from scratch each run in `.corpus-work/<fs>/` and never committed: the scripts that make it
+are committed instead, and the pinned versions in `sources.json` make it reproducible.
 
+**A catalog is a workable product, not a ledger.** Someone opening `catalog/<fs>/` cold reads `README.md` and can start
+the next phase from the records without reading any history. `README.md` always describes the catalog as it is now; history is in
+git, never in the README (no "Round 3" or "Amendment" sections).
+
+**`README.md`** is the catalog's one living document, and the only prose file besides `rules.md`. Every skill that changes the
+catalog updates the sections it owns before it finishes, and rewrites them rather than appending. Sections, in this order:
+
+1. **Format.** One paragraph: what the format is, the authority (`sources.json`), and that the cases are the forms a reader must
+   handle. Phase 1 (corpus-discover).
+2. **Current as of.** The source versions the catalog covers, as `sources.json` pins them (name and tag per source, the
+   specification revision for a document), and the date of the run. Phase 1 is never finished for good: a format gains releases,
+   and a later run against newer tags brings the catalog up to date. This line is what "done" means: the catalog is complete for
+   these versions. It is written only when the run's checks pass (corpus-pipeline, "Work out the state"); a paused run leaves the
+   previous line and says so under Known gaps. Phase 1 (corpus-discover).
+3. **State.** Counts as they are now: cases by status and confidence, invariants by area and by expected reader action, objects and
+   classes in `variation.tsv`, anchor keys mapped and not-relevant, ledger rows; the `rules.md` version in force (one line, the
+   rulings stay in `rules.md`); from Phase 2 on, cases proven and could-not-trigger, and images planned, built and described.
+   Each skill rewrites the counts it changes.
+4. **Known gaps.** What the catalog does not yet cover for the versions in "Current as of", and for a paused run what is left, in
+   enough detail to resume from the repository alone (`.corpus-work/` may be gone). Stated per class, not per record ("21
+   superblock cases still one per value", not 21 lines); the detail is in the records' `open` and `notes`. Each skill rewrites what
+   it left and removes what it closed.
+5. **For the next phase.** Build environments and older writers needed, foreign-creator tools, images to keep before a migrating
+   mount, the writer recipes, rules whose behaviour depends on a mount option or setting; the cut-off and the checkpoints from the
+   version survey. Phase 1 writes it; Phase 2 removes what it has done.
+6. **Features.** The feature registry: one line per case feature prefix (`EXT4-SYMLINK`) and per invariant area (`EXT4-INV-DIR`),
+   with the area that owns it and what it covers in a few words. A run that adds a prefix adds its line. No counts and no file list.
+7. **See also.** Links to `rules.md`, the glossary and these conventions.
+
+Sections 1 to 5 together stay under about 150 lines; a section that grows past that is listing records instead of classes.
 **Which scripts are kept.** Fetch, extractors, the common tools and the plug-in are committed: a later run reruns them on a new
-release (extract, diff against `anchor-map.tsv`, and the difference is the features with no case yet). Helpers tied to one run stay in
+release (extract, diff against `map.tsv`, and the difference is the features with no case yet). Helpers tied to one run stay in
 `.corpus-work/`. A format-specific copy of a common tool is not kept: the difference goes into the plug-in. A change to a common tool
 is its own unit, tested on the formats already in the repository.
 
@@ -270,8 +300,9 @@ official programs has side effects. Observing the official programs is Phase 2's
 - Writer recipe: `<FS>-R-<NNN>`.
 
 Enumeration passes write provisional keys (`P1-<n>`, `P2-<n>`); `union.py` allocates the IDs (corpus-discover step 3), and
-elaboration allocates none. IDs may be renumbered until Phase 1 is done for the format (user: "Nothing is settled"). From then on
-they are permanent: never renumber, never reuse; a wrong or obsolete record gets `status: retired` and keeps its ID.
+elaboration allocates none. IDs may be renumbered until the catalog's first "Current as of" line is written (section 1; user: "Nothing is
+settled"). From then on they are permanent: never renumber, never reuse; a wrong or obsolete record gets `status: retired` and keeps
+its ID, and a later run against newer sources only appends.
 
 **Format families.** One catalog per format. A family shares one catalog only when its members are really similar (FAT12, FAT16 and
 FAT32 are one catalog if their structures differ only in a few fields). A format keeps its own extensions (ISO 9660 with Joliet, Rock
@@ -312,8 +343,8 @@ A record is structured where a script or Phase 2 consumes it, and prose everywhe
 | `scenario` | One line: the on-disk form a reader meets. A case names an on-disk form; an operation is not a case (below) |
 | `status` | `hypothesis` (not yet built; every record leaves Phase 1 so, or as `reader-only`), `reader-only` (no writer produces it, or none creates it; built by a field edit), `proven`, `could-not-trigger`, `not-relevant`, `retired`. Phase 2 sets the others |
 | `confidence` | How the scenario is known: `observed` (seen on a running system; Phase 2 sets it), `sourced` (a pointed-to source states it), `hypothesis` (inferred: from structure, from a reader's needs, from analogy). All three are welcome in Phase 1; the label just has to be honest |
-| `build` | How Phase 2 builds it. `{"by": "writer", "writer", "options", "era", "how"}`: the writer as `writers.tsv` spells it, its options (elements free: strings or objects, as the writer takes them), its era (`latest`, or `older:<writer> <release or era>` when the latest no longer writes it), and the steps in prose. Or `{"by": "field-edit", "base": "<case ID or 'fresh image'>", "edits": [{"structure", "field", "offset", "size", "value"}], "checksum": "recompute" or "leave-stale", "how"}`, with `checksum` when the edited structure has one. A field edit's offsets and sizes are exact and pointed to a layout table or struct: Phase 2 cannot guess them. When several writers or options reach the same form, `build` is a list of such recipes: a second option adds a recipe, not a case |
-| `requires` / `excludes` | Packed by script in Phase 2. Each entry is a format option `{"option": "<tool>:<option>", "value": "<value>"}` with the key from a list in `anchors/recipe/`, a mount option `{"mount": "<option>"}`, or a case of the same catalog `{"case": "<CASE-ID>"}`. Never free text, never another format's case |
+| `build` | How Phase 2 builds it. `{"by": "writer", "writer", "options", "era", "how"}`: the writer as `sources.json` `writers` spells it, its options (elements free: strings or objects, as the writer takes them), its era (`latest`, or `older:<writer> <release or era>` when the latest no longer writes it), and the steps in prose. Or `{"by": "field-edit", "base": "<case ID or 'fresh image'>", "edits": [{"structure", "field", "offset", "size", "value"}], "checksum": "recompute" or "leave-stale", "how"}`, with `checksum` when the edited structure has one. A field edit's offsets and sizes are exact and pointed to a layout table or struct: Phase 2 cannot guess them. When several writers or options reach the same form, `build` is a list of such recipes: a second option adds a recipe, not a case |
+| `requires` / `excludes` | Packed by script in Phase 2. Each entry is a format option `{"option": "<tool>:<option>", "value": "<value>"}` with the key from a recipe list (`.corpus-work/<fs>/lists/recipe/`), a mount option `{"mount": "<option>"}`, or a case of the same catalog `{"case": "<CASE-ID>"}`. Never free text, never another format's case |
 | `expected` | What the reference reader and checker do, in the fixed vocabulary, plus prose: `{"reader": "<action>", "checker": "<action>", "logical_effect": "<prose>"}`. Reader actions: `reads-as-valid`, `refuse-mount`, `mount-ro-only`, `error-on-access`, `remount-ro`, `warn-continue`, `uses-redundant-copy`, `refuses-attach`, `attaches-read-only`, `read-range-fails`, `not-detected`, `unobserved`. Checker actions: `no-change`, `fix-no-loss`, `fix-discards-data`, `report-only`, `abort`, `not-detected`, `unobserved`. Soft in Phase 1: use `unobserved` when the sources do not say. Phase 2 puts what it observed in `expected.observed` (an object); Phase 1 never writes it. Timestamps in `logical_effect` are raw, as stored |
 | `files` | Only when the image is more than one file: `[{"role": "image"}, {"role": "parent", "case": "VHDX-DIFF-001"}]`. Roles: `image`, `descriptor`, `extent`, `parent`, `log`, `journal`, or one the format names. Absent means one file, role `image` |
 | `device` | Only when where a structure sits depends on the device: `{"sector_size": 4096, "length": "<bytes, or 'grown by 1 MiB after creation'>"}` |
@@ -324,9 +355,9 @@ A record is structured where a script or Phase 2 consumes it, and prose everywhe
 | `interacts_with` | Cases whose form or reading logic changes in combination (a shared field or space). Mirrored by script |
 | `supersedes` / `superseded_by` | One ID each: a past form and the form that replaced it; the newer `supersedes` the older. Both get built. Mirrored by script. A **past form** is a record with `superseded_by` set or a `build.era` starting `older:` |
 | `pointers` | Where the scenario comes from: a lead for Phase 2 and the reviewer, not a proof; `check-citations.py` checks only that it exists. Each is one word, then free text (the symbol): `[source:]path:line[-line][@tag]` (the source name from `sources.json` when the path is ambiguous; `@tag` for a past form at an older tag), a spec section `<source> <section-number>` (a numbered heading of that source's text), a commit, or an anchor key. Paths with spaces are not supported. Empty only for `confidence: hypothesis`, which may point at the structure it reasons from |
-| `retired_reason`, `moved_to` | For `retired`: `wrong`, `duplicate` (`moved_to` the case kept), `out-of-scope` (outside section 7 or `rules.md`; an operation moved to `writer-recipes.jsonl` names the recipe in `moved_to`), `moved-to-invariant`. Never for lack of a writer |
+| `retired_reason`, `moved_to` | For `retired`: `wrong`, `duplicate` (`moved_to` the record kept, of the same kind), `out-of-scope` (outside section 7 or `rules.md`; an operation moved to `writer-recipes.jsonl` names the recipe in `moved_to`), `moved-to-invariant` (a case; `moved_to` the invariant), `moved-to-case` (an invariant; `moved_to` the case). Never for lack of a writer |
 | `notes` | Prose: rationale, history, the release that introduced it, what a reader gets wrong |
-| `open` | Only while something is unresolved: `[{"question": "<text>", "kind": "user" or "dispute", "unit": "<unit that raised it>"}]`, written by `set-open.py`. Removed when answered; Phase 1 is not done while any record has one |
+| `open` | Only while something is unresolved: `[{"question": "<text>", "kind": "user" or "dispute", "unit": "<unit that raised it>"}]`, written by `set-open.py`. Removed when answered; no "Current as of" line is written while any record has one |
 
 Phase 2 writes `trigger`, `proof`, `producible_by` and `expected.observed` into the same record. Everything a later phase needs is in
 the record, never only in a worker's reply or a message to the user.
@@ -342,7 +373,7 @@ forms it leaves on disk are cases.
 
 ### Writers
 
-`writers` in `sources.json` and `writers.tsv` is a ranked set, with a role per entry:
+`writers` in `sources.json` is a ranked set, with a role per entry:
 
 | Role | What it is | What it decides |
 |---|---|---|
@@ -357,10 +388,10 @@ edit (user, 2026-12-08: "Maybe debugfs is a horrible writer"). A form only a deb
 and is placed by the table below. An environment variable or configuration file of a writer counts as
 an option of it. Outside open-source implementations the work is best effort: discover the cases, build the images, observe.
 
-**The writers table**, `catalog/<fs>/writers.tsv`, is small and written by one worker (corpus-discover step 2b), no script. Columns
-`writer option role era pointer`: one row per writer (empty `option`), plus an option row only where a form needs an older writer or
+**The writers**, `writers` in `catalog/<fs>/sources.json`, are few and written by one worker (corpus-discover step 2b), no script.
+One object per entry with keys `writer option role era pointer`: one per writer (empty `option`), plus an option row only where a form needs an older writer or
 an option from a specific era. `era` is coarse: the first release or format version that has it, enough to choose a build
-environment; formats without release tags use the on-disk format version (`format-version:4.0`). Records spell writers as the table
+environment; formats without release tags use the on-disk format version (`format-version:4.0`). Records spell writers as the list
 does; `lint-catalog.py` checks the header and that every writer a build recipe names is in it.
 
 ### Where a form goes
@@ -445,8 +476,8 @@ A proof must exit 0 on `subject` and 1 on `control`. A proof that passes on both
   count that disagrees with its self-check. It never prints an empty result in place of an error. The one explicit absence is an
   extractor's "not present at <tag>" row for an input it declares as required only from a later tag.
 - **Anchor lists come from scripts.** Never retype a flag list from memory. Every anchor row has a `key` column holding the full
-  `item|group|value` (empty parts allowed), and the maps and every check join on it. Only the lists in `anchors/on-disk/` must have
-  every key mapped to a case or set aside with a reason; the lists in `anchors/recipe/` are recall hints and build-recipe vocabulary.
+  `item|group|value` (empty parts allowed), and the maps and every check join on it. Only the on-disk lists must have
+  every key mapped to a case or set aside with a reason; the recipe lists are recall hints and build-recipe vocabulary.
 - **Source coverage is a recall aid, not the measure of completeness** (the variation table is: see the top of this file).
   `coverage.py` (corpus-discover step 8) finds structures and meanings not yet listed; every file is triaged once, with set-aside
   reasons in `sources-skipped.tsv`.
@@ -476,7 +507,8 @@ recorded in `rules.md`.
 2. **In:** volumes migrated or converted from an older version of the same format.
 3. **Out:** any other format that wraps or carries this one (qcow2, e2image, Android sparse, a container holding a filesystem). Each
    is its own run. A format's payload is opaque blocks: a VHDX holding NTFS, or an ext4 file that is itself a VHDX, is catalogued for
-   its own structures only.
+   its own structures only. A container is just a container: no case or invariant depends on what the payload holds (a filesystem,
+   an image file, any bytes), and no record names another catalog's IDs. Catalogs never reference each other.
 4. **Out as cases:** writer behaviour a reader cannot observe on disk (allocation policy, ordering, timing) and operations (resize,
    compact, convert). They go to `writer-recipes.jsonl` for Phase 2.
 5. **Cases come from on-disk meaning** (section 3); tool, mount and configuration options are build recipes, and options with no

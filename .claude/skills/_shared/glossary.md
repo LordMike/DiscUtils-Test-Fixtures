@@ -1,0 +1,95 @@
+# Corpus glossary
+
+The one place the corpus's words are defined. `DESIGN.md`, `conventions.md` and every `corpus-*` skill use these meanings; where a
+document needs more detail it points here and adds it, it does not redefine. A term with two meanings in use today is marked
+**Open** with both meanings until the user decides.
+
+## Phases
+
+| Term | Meaning |
+|---|---|
+| Phase 1: Discover | Read the sources; write the catalog (cases, invariants, writer recipes, ledger, variation table). Spends its effort on recall. Rerun against newer source versions; never finished for good |
+| Phase 2: Construct, observe and plan | Build each case on a scratch image with the official programs, prove it, observe the reference reader and checker; then pack the built cases into images (the image plan). Where truth is established |
+| Phase 3: Build images | Run each image recipe on the origin driver; produce the corpus image and its build record |
+| Phase 4: Describe | Write each image's manifest from oracles and check that every planned case is in it (evidence) |
+| Phase 5: Consume | Run a parser (DiscUtils) against the images and manifests; record deviations. The only parser-specific phase |
+
+## What is tested
+
+| Term | Meaning |
+|---|---|
+| Feature | A capability of the format: extents, inline data, a differencing disk. Groups cases; not itself tested |
+| Case | One on-disk form a reader must handle, with an ID (`EXT4-SYMLINK-004`). The unit of coverage. Names a form, never an operation |
+| Form | What a case describes: the bytes and structures as they sit on disk. "Scenario" is the one-line text of a case's form (the `scenario` field); in prose, use case or form |
+| Past form | A form the latest writer no longer produces (`superseded_by` set, or `build.era` starting `older:`). Still a case, still built |
+| State | A condition a whole image is in: clean, dirty journal, orphans present, mid-migration. An image holds exactly one |
+| Invariant | A rule every valid image obeys (a field range, a checksum, a non-overlap). A form that breaks one and that no writer produces is an invariant, not a case |
+| Break | The one targeted edit that violates an invariant, applied to a copy of a base form; how Phase 2 makes the failure image |
+| Variation | The ways an object can differ (name length, casing, directory format). `variation.tsv` lists them per object with the cases that cover each value; completeness is judged against it |
+| Variant | A volume-wide setting whose every value must appear in some image (`variants` field: hash signedness) |
+| Reserved group | The reserved or unused fields of one structure, taken together: one record per group |
+
+## Who acts
+
+| Term | Meaning |
+|---|---|
+| Origin driver | The authoritative implementation of the format: the Linux kernel for ext4, Windows for NTFS and VHDX |
+| Writer | A program that produces forms. Roles: reference writer (the format's own driver and tools, and their predecessors), common writer (a peer a reader will meet, e.g. Disk2vhd), foreign creator (a tool outside the format that creates a form a reference writer then maintains). A debugging tool (debugfs, xfs_db) is never a writer; it is a build method |
+| Reader | A program that reads images. The reference reader decides where a form nobody writes goes (case or invariant) |
+| Checker | The format's consistency checker (e2fsck, xfs_repair). Its verdict counts with the reader's for placement |
+| Parser under test | The reader being tested in Phase 5 (DiscUtils). Never a source of truth |
+| Oracle | A tool independent of the parser under test that reports what an image holds; used for proofs and manifests |
+| Era | When a form appeared or stopped: `latest`, or the older writer and release that still produces it |
+
+## How things are placed
+
+| Term | Meaning |
+|---|---|
+| Placement | Deciding whether a form is a case or an invariant (conventions section 3, "Where a form goes") |
+| Tolerated | The reference reader and checker both accept a form; it is a case, and a reader must accept it too |
+| Reader-only | A case no writer produces (or none creates); built by a field edit |
+| Invariant by transitivity | A form that fails only below the format (e.g. at the block device); still an invariant |
+
+## What is made
+
+| Term | Meaning |
+|---|---|
+| Catalog | `catalog/<fs>/`: cases, invariants, writer recipes, ledger, variation table, writers, rules, sources. The output of Phase 1 |
+| Catalog README | `catalog/<fs>/README.md`, the catalog's one living document: format, Current as of, State, Known gaps, For the next phase, and the feature registry (one line per feature prefix and invariant area). Every skill that changes the catalog updates its sections |
+| Current as of | The source versions a catalog is complete for, in its README. Phase 1 is never finished for good; this line is what "done" means, and IDs are permanent from the first one |
+| Rules file | `catalog/<fs>/rules.md`: the frozen scope and placement rulings for one format |
+| Ledger | Version-survey records: format changes over time and what each decides (e.g. "older driver needed") |
+| Scratch image | A throwaway image made in Phase 2 to build and prove one case. Never shipped |
+| Subject / control | The scratch image with the case, and the nearest ordinary image without it; the proof must pass on one and fail on the other |
+| Trigger | The script that creates a case's form (`triggers/<CASE-ID>.sh`) |
+| Proof | The script that shows the form is on disk, from a dump, not from side effects (`proofs/<CASE-ID>.sh`) |
+| Proven | Status of a case whose trigger and proof both worked. Other statuses: `hypothesis`, `reader-only`, `could-not-trigger`, `not-relevant`, `retired` |
+| Image | A corpus image: one built in Phase 3 from the image plan, holding many cases. Unqualified, "image" means this |
+| Image plan | The Phase 2 table of which image covers which case IDs, under which format configuration; plus the not-covered list and the image count |
+| Format configuration | One set of format-time options (block size, feature flags). Chosen by pairwise covering |
+| Kitchen-sink image | An image holding every case that can coexist under one configuration |
+| Micro-image | The smallest image showing one state or one mutually exclusive case |
+| Metadata-only image | An image of a huge geometry with file data dropped (`e2image`, `xfs_metadump`) |
+| Build record | How an image was made: plan entry, recipe with case IDs per step, versions, hash |
+| Manifest | What an image holds, from oracles, and how it was made. The contract a parser is tested against |
+| Evidence | Per image, each planned case's proof run against the built image |
+| Deviation | A recorded, known difference between the parser under test and the manifest |
+
+## Recipe and build
+
+| Term | Meaning |
+|---|---|
+| Build method | How a case is made: by a writer, or by a field edit (debugging tools included) |
+| Field edit | A build that writes exact bytes at exact offsets into a base form, with the checksum recomputed or left stale |
+| **Open: recipe** | Used three ways today: (1) a case's `build` entry ("a second option adds a recipe, not a case"); (2) a **writer recipe**, an operation that is not a case (resize, convert) kept in `writer-recipes.jsonl`; (3) the Phase 3 script that builds an image (`recipes/<image>.sh`). Until decided, always qualify: build entry, writer recipe, image recipe |
+| **Open: build** | Used two ways: building one case on a scratch image (Phase 2, the `build` field) and building a corpus image (Phase 3, `corpus-build`). Until decided, say "build a case" or "build an image" |
+
+## Running the work
+
+| Term | Meaning |
+|---|---|
+| Orchestrator | The session that runs a `corpus-*` skill: writes briefs, runs the queue, asks the user; never rules and never reads raw sources |
+| Worker | A subagent with one bounded unit, its brief and its own folder |
+| Unit | One bounded piece of work for one worker |
+| Round | One pass of produce, review and fix over a set of units |
+| Open entry | A question on a record (`open`) that only the user or a dispute settles; no "Current as of" line is written while any remain |

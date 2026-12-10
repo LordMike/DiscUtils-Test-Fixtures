@@ -4,6 +4,15 @@ Scripts used by the `corpus-*` skills (`.claude/skills/`). Only the scripts a la
 the assemblers, the recall and coverage aids, the version-survey scripts and the catalog checks. Working scripts of a single run stay
 in the git-ignored `.corpus-work/` folder.
 
+A generated file is committed in `catalog/<fs>/` only when comparing it over time in git is useful. Anything used only for the work
+is regenerated from scratch each run in the git-ignored `.corpus-work/<fs>/`:
+
+| Where | What |
+|---|---|
+| `catalog/<fs>/` | `README.md`, `rules.md`, `sources.json` (the sources, the authority, the top-level `writers` and the version-survey `survey` with `cutoff` and `releases`), `cases.jsonl`, `invariants.jsonl`, `writer-recipes.jsonl`, `ledger.jsonl`, `variation.tsv`, `map.tsv` (one map for every on-disk and invariant list: `list key cases not_relevant_reason`), `dups-decided.tsv`, `sources-skipped.tsv` |
+| `.corpus-work/<fs>/lists/on-disk/`, `lists/recipe/`, `lists/invariant/` | The anchor and invariant lists, written by the extract scripts (`spec-anchors.py` among them). A tool that needs them fails until they are extracted; `lint-catalog.py` skips the checks that need them |
+| `.corpus-work/<fs>/ledger-candidates.jsonl` | Ledger candidates for `change-points.py` |
+
 Every tool is in `common/` and works for any format. What differs per format is in an optional plug-in, `<fs>/plugin.py`; a
 spec-only format needs none. Each script's header says how to run it, what it reads, and which plug-in names it uses with the
 default when one is missing. Only `change-points.py` needs one (`TREES`, the release tags of the git trees).
@@ -20,14 +29,14 @@ default when one is missing. Only `change-points.py` needs one (`TREES`, the rel
 | `common/check-citations.py` | Every pointer's file and line (or spec section) exists at its tag |
 | `common/check-fix-scope.py` | A settle or fix unit changed only the records it was given (record IDs only); writes the changed IDs for the re-review |
 | `common/find-dups.py` | Duplicate candidates: similar scenario or rule text, or overlapping pointers; `--decisions dups-decided.tsv`, `--done` |
-| `common/unmapped-anchors.py` | Every on-disk anchor key (or invariant list key, with `--lists-dir`/`--map`) maps to a record or a not-relevant reason |
+| `common/unmapped-anchors.py` | Every on-disk anchor key (or invariant list key, with `--lists-dir .corpus-work/<fs>/lists/invariant`) maps in `map.tsv` to a record or a not-relevant reason |
 | `common/coverage.py` | Every file under the `paths` of `sources.json` is pointed to, read (`READ` lines of the worker logs) or set aside; `--presort` |
 | `common/triage-uncovered.py` | Flags uncovered files that name on-disk structures, call the format library, run a writer, or are samples |
 | `common/follow-includes.py` | Project headers the sources include (one level) that `sources.json` does not fetch yet |
-| `common/spec-anchors.py` | From specification text: layout rows to `anchors/on-disk/spec-layout.tsv`, MUST/SHALL/SHOULD/MAY sentences to `invariants/spec-rules.tsv` |
+| `common/spec-anchors.py` | From specification text: layout rows to `.corpus-work/<fs>/lists/on-disk/spec-layout.tsv`, MUST/SHALL/SHOULD/MAY sentences to `lists/invariant/spec-rules.tsv` |
 | `common/change-points.py` | Version survey: the change points from past-form cases, ledger candidates and the keys file, with the release ranges of older forms |
-| `common/checkpoints.py` | Version survey: the smallest set of releases with one inside every range, plus the cut-off |
-| `common/gitrel.py` | Library: optional plug-in loading, batched git (one `cat-file --batch` per checkout, bulk `name-rev`, one `log -p` for many needles), anchor lists, pointers, source text |
+| `common/checkpoints.py` | Version survey: the smallest set of releases with one inside every range, plus the cut-off; its `releases` go into `survey.releases` of `sources.json` |
+| `common/gitrel.py` | Library: optional plug-in loading, batched git (one `cat-file --batch` per checkout, bulk `name-rev`, one `log -p` for many needles), the `.corpus-work/<fs>/` paths and lists, pointers, source text |
 | `common/tests/` | `d/run_test.py` (driver), `lint/test_lint.py` and `lint/test_citations.py`, `tools/run_tests.py` (the other tools) |
 | `ext4/plugin.py` | ext4 plug-in: trees and release tags, block-I/O, writer-command, library and sample patterns, prose names of anchors, include roots |
 
@@ -56,10 +65,11 @@ From the repository root, with nothing else set but `CORPUS_SRC`:
 ```sh
 python3 tools/corpus/common/lint-catalog.py catalog/ext4/cases.jsonl --done
 python3 tools/corpus/common/lint-catalog.py catalog/ext4/invariants.jsonl --done
-python3 tools/corpus/common/check-citations.py catalog/ext4/cases.jsonl catalog/ext4/invariants.jsonl
-python3 tools/corpus/common/check-citations.py catalog/ext4/anchors catalog/ext4/invariants --sources catalog/ext4/sources.json
+python3 tools/corpus/common/lint-catalog.py catalog/ext4/sources.json catalog/ext4/map.tsv --done
+python3 tools/corpus/common/check-citations.py catalog/ext4/cases.jsonl catalog/ext4/invariants.jsonl catalog/ext4/sources.json
+python3 tools/corpus/common/check-citations.py .corpus-work/ext4/lists --sources catalog/ext4/sources.json
 python3 tools/corpus/common/unmapped-anchors.py --fs ext4
-python3 tools/corpus/common/unmapped-anchors.py --fs ext4 --lists-dir catalog/ext4/invariants --map catalog/ext4/invariant-map.tsv
+python3 tools/corpus/common/unmapped-anchors.py --fs ext4 --lists-dir .corpus-work/ext4/lists/invariant
 python3 tools/corpus/common/lint-catalog.py catalog/ext4/variation.tsv --done
 python3 tools/corpus/common/find-dups.py catalog/ext4/cases.jsonl --decisions catalog/ext4/dups-decided.tsv --done
 python3 tools/corpus/common/coverage.py --fs ext4

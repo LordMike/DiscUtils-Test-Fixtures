@@ -5,12 +5,12 @@ pointers exist, Phase 2 builds and observes).
 
 Usage, from the repository root:
     python tools/corpus/common/change-points.py --fs <fs> --keys <change-keys.json> --out <folder>
-           [--candidates catalog/<fs>/ledger-candidates.jsonl ...] [--repo-root .] [--src-root "${CORPUS_SRC:-...}"]
+           [--candidates .corpus-work/<fs>/ledger-candidates.jsonl ...] [--repo-root .] [--src-root "${CORPUS_SRC:-...}"]
     python tools/corpus/common/change-points.py --fs <fs> --list-candidates [--candidates ...]
 
 Needs TREES in tools/corpus/<fs>/plugin.py (release-tag regex and prefix per git tree; formats without release tags use format
 versions and do not run this script) and git. Release lists come from one `git for-each-ref` per tree (gitrel.Git); the cut-off per
-tree from catalog/<fs>/checkpoints.json (`cutoff.<tree>`) or the plug-in; the latest release is the pinned tag of the tree's source in
+tree from catalog/<fs>/sources.json (`survey.cutoff.<tree>`) or the plug-in; the latest release is the pinned tag of the tree's source in
 sources.json. A release is written `<prefix><tag>` (the primary tree has no prefix), or `<= <prefix><cut-off>`.
 
 Inputs: catalog/<fs>/cases.jsonl, the candidate files (lines {"case", "what", "pointers"}; a candidate is named by a hash of case and
@@ -134,7 +134,7 @@ def main():
     a = ap.parse_args()
     catalog = Path(a.repo_root) / "catalog" / a.fs
     cfiles = a.candidates if a.candidates is not None else \
-        [p for p in [catalog / "ledger-candidates.jsonl"] if p.is_file()]
+        [p for p in [G.work_dir(catalog) / "ledger-candidates.jsonl"] if p.is_file()]
     cands = load_candidates(cfiles)
     if a.list_candidates:
         for c in cands:

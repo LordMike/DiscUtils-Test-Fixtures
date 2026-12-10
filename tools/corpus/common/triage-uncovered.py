@@ -11,7 +11,7 @@ Input: the output of coverage.py (`UNCOVERED <tree>:<path>` lines), its --presor
 checkout (document sources from <src-root>/<name>/<version>/).
 
 Signals per file (each counts once per distinct name):
-  anchor     an `item` of an on-disk list in catalog/<fs>/anchors/on-disk/*.tsv (recipe lists are left out: SI-084) (C identifier,
+  anchor     an `item` of an on-disk list in .corpus-work/<fs>/lists/on-disk/*.tsv (recipe lists are left out: SI-084) (C identifier,
              whole word), or a part of a dotted item (struct.field: both),
              when the name is distinctive (function distinctive: an underscore or digit, or an all-capitals macro; not a plain word)
   prose      a prose spelling of an item from the plug-in's derived_names(item, group): a feature macro's feature name (dir_index),
@@ -62,9 +62,7 @@ def read_uncovered(path):
 
 def anchor_names(catalog, plugin):
     ident, prose = set(), set()
-    files = sorted((Path(catalog) / "anchors" / "on-disk").glob("*.tsv"))
-    if not files:
-        raise G.Fail(f"{catalog}/anchors/on-disk: no anchor lists")
+    files = G.list_files(G.lists_dir(catalog, "on-disk"))
     derive = getattr(plugin, "derived_names", lambda item, group: set())
     for f in files:
         for _, row in G.read_list(f)[1]:

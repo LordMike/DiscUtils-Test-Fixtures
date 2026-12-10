@@ -1914,3 +1914,47 @@ alone); the true offset is 28, as `structure-extra.tsv` has it.
 
 **Proposal.** Add `moved-to-case` to the vocabulary and lint; add `set-open.py --clear <record> <question>`; fix the VHDX anchor
 script for bit-field words and rerun it.
+**Applied in part (9 December 2026):** `moved-to-case` is in the vocabulary and the lint (ported from ext4-attempt-2). `set-open.py
+--clear` and the VHDX anchor fix are still open.
+
+## SI-093: Phase 1 leaves no entrypoint, no "done" line, and a report that reads as a log
+
+**Skill:** conventions sections 1, 2 and 7; corpus-discover, corpus-invariants, corpus-version-survey and corpus-pipeline "Report"
+**Source:** review of the finished ext4 and VHDX catalogs, 9 December 2026
+
+**Observed.** A catalog folder has no entrypoint: its feature prefixes (35 in ext4) are explained nowhere. Nothing records that
+Phase 1 is done, though ID permanence hangs on it. `report.md` grew by prepending rounds and amendments, so the current counts must be
+dug out. Pending work lived only in git-ignored `.corpus-work/` and was lost when the worktree was removed. Conventions listed Phase 2
+files among the catalog files.
+
+**Decisions (user, 9 December 2026):** a README with "a line per feature", not a line per file ("that's maintenance"). Phase 1 is
+"potentially never done, although it may be done for years at a time": track which source versions it is done for. "We definitely
+need phase 1's product to be a workable output, not a ledger of things to read through." Containers: "we should avoid at all costs
+cross-catalog stuff ... VHDX is just a container."
+
+**Applied.** `catalog/<fs>/README.md`: format, "Current as of" (source versions from `sources.json`; written only when the checks
+pass; IDs are permanent from the first one), one line per feature prefix and invariant area. `report.md` is the current state,
+rewritten each run, with known gaps detailed enough to resume without `.corpus-work/`. Phase 2 files are listed apart. Section 7:
+no record depends on a payload's contents or names another catalog's IDs. Existing catalogs get a README at their next run.
+**Follow-up (user, 9 December 2026): "Fold report into readme then. Ensure the skills keep it updated."** `report.md` is gone:
+`README.md` is the catalog's one living document, with sections Format, Current as of, State, Known gaps, For the next phase,
+Features (the feature registry) and See also; sections 1 to 5 stay under about 150 lines. Each skill that changes the catalog
+(discover, invariants, version survey, prove-case, plan, build, describe) updates the sections it owns before it finishes.
+## SI-094: The catalog commits work files and nests folders it does not need
+
+**Skill:** conventions sections 1 and 3; corpus-discover, corpus-invariants, corpus-version-survey, corpus-pipeline; templates; the
+common tools
+**Source:** review of the Phase 1 layout, 9 December 2026
+
+**Observed.** `catalog/<fs>/` had 18 entries, three of them folders of extracted lists that scripts regenerate from the pinned
+sources; two maps with the same columns; `writers.tsv` repeating the writers of `sources.json`; `checkpoints.json` holding the
+version cut-off apart from the sources; `ledger-candidates.jsonl`, the version survey's working input.
+
+**Decision (user, 9 December 2026):** "Definitely reduce what we don't need to keep around. We can also reduce some of the nesting of
+folders ... We should use git for history, if we f.ex. want to compare a generated file over time.. but not if we're just using it
+for work, and always generate/handle it from scratch."
+
+**Applied.** `catalog/<fs>/` is flat with 11 files: README, rules, sources (now with `writers` and `survey`), cases, invariants,
+writer recipes, ledger, variation, `map.tsv` (both maps), duplicate decisions, skipped sources. Extracted lists go to
+`.corpus-work/<fs>/lists/{on-disk,recipe,invariant}/` and ledger candidates to `.corpus-work/<fs>/`, regenerated each run.
+Conventions section 1 states the rule for what is committed. Existing catalogs are converted at their next run.
