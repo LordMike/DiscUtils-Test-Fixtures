@@ -392,7 +392,7 @@ an option of it. Outside open-source implementations the work is best effort: di
 
 **The writers**, `writers` in `catalog/<fs>/sources.json`, are few and written by one worker (corpus-discover step 2b), no script.
 One object per entry with keys `writer option role era pointer`, and optionally `via` (prose: how the writer reaches the format,
-for example through a library) and `paths` (the writer's source paths): one per writer (empty `option`), plus an option row only where a form needs an older writer or
+for example through a library), `paths` (the writer's source paths) and `until` (the last release that has a predecessor writer): one per writer (empty `option`), plus an option row only where a form needs an older writer or
 an option from a specific era. `era` is coarse: the first release or format version that has it, enough to choose a build
 environment; formats without release tags use the on-disk format version (`format-version:4.0`). Records spell writers as the list
 does; `lint-catalog.py` checks the header and that every writer a build recipe names is in it.

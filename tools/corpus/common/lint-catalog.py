@@ -19,7 +19,7 @@ slug (classes, or `n/a` with a reason in `basis`), each dimension with classes h
 names IDs of its kind. map.tsv (the rows of every on-disk and invariant list): each row names records or `not-relevant` with a
 reason; a row of an invariant list (its `list` is a stem in .corpus-work/<fs>/lists/invariant/) names invariant IDs only.
 sources.json: the sources, the authority, and the top-level `writers` (objects with the strings writer, option, role, era, pointer,
-option "" on a writer's own row, and optionally `via`, prose on how the writer reaches the format, and `paths`, the writer's source
+option "" on a writer's own row, and optionally `via`, prose on how the writer reaches the format, `until`, the last release that has it, and `paths`, the writer's source
 paths), whose writer names are the ones records may use.
 README.md (SI-095): its `##` sections are those of conventions section 1 in order (Format, Current as of, State, Known gaps, For the
 next phase, Features, See also), and Features names every case feature prefix and invariant area of the live records, and no other.
@@ -89,7 +89,7 @@ KINDS = {"cases": "case", "invariants": "invariant", "recipes": "recipe", "ledge
 FILES = {"cases.jsonl": "cases", "invariants.jsonl": "invariants", "writer-recipes.jsonl": "recipes", "ledger.jsonl": "ledger",
          "variation.tsv": "variation", "map.tsv": "map", "sources.json": "sources", "README.md": "readme"}
 WRITER_KEYS = ("writer", "option", "role", "era", "pointer")
-WRITER_OPTIONAL = ("via", "paths")       # via: how the writer reaches the format (prose); paths: the writer's source paths
+WRITER_OPTIONAL = ("via", "paths", "until")  # via: how the writer reaches the format (prose); paths: the writer's source paths; until: the last release that has it (a predecessor driver)
 README_SECTIONS = ("Format", "Current as of", "State", "Known gaps", "For the next phase", "Features", "See also")
 PREFIX_TOKEN = re.compile(r"(?<![A-Za-z0-9_-])[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+(?![A-Za-z0-9_-])")
 
@@ -878,7 +878,7 @@ def lint_sources(path, ctx, done, report):
             r.err("sources", f"{w}.paths", "must be a non-empty list")
     writers = data.get("writers") if isinstance(data, dict) else None
     if writers is not None and not isinstance(writers, list):
-        r.err("sources", "writers", "must be a list of {writer, option, role, era, pointer[, via, paths]}")
+        r.err("sources", "writers", "must be a list of {writer, option, role, era, pointer[, via, paths, until]}")
     seen = {}
     for j, wr in enumerate(writers if isinstance(writers, list) else []):
         w = f"writers[{j}]"
@@ -891,6 +891,8 @@ def lint_sources(path, ctx, done, report):
             r.err("sources", f"{w}.via", "must be a non-empty string: how the writer reaches the format")
         if "paths" in wr and not (isinstance(wr["paths"], list) and wr["paths"] and all(is_str(p) for p in wr["paths"])):
             r.err("sources", f"{w}.paths", "must be a non-empty list of source paths")
+        if "until" in wr and not is_str(wr["until"]):
+            r.err("sources", f"{w}.until", "must be a non-empty string: the last release that has the writer")
         wr = {k: wr[k].strip() for k in WRITER_KEYS}
         rw = Rec(report, name, 1, f"{wr['writer']}|{wr['option']}", ctx, True)
         key = (wr["writer"], wr["option"])
