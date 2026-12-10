@@ -720,9 +720,8 @@ inode	encoding-case	device inode, new 32-bit number: i_block[0] = 0, minor above
 inode	encoding-case	device inode, old 16-bit number: i_block[0] nonzero = major*256 + minor, i_block[1] = 0; a nonzero i_block[1] beside it is ignored (only i_block[0] is decoded)	case	linux:fs/ext4/inode.c:5656 old_decode_dev	EXT4-SPECIALFILE-001
 inode	encoding-case	dtime of a deleted inode: seconds since the epoch, low 32 bits, kept at or above s_inodes_count	case	ext4 driver	EXT4-TIME-015, EXT4-TIME-016
 inode	encoding-case	i_faddr nonzero (obsolete field)	invariant	debugfs	EXT4-INV-INODES-030
-inode	encoding-case	i_flags attribute bits that change no layout: SECRM, UNRM, SYNC, NODUMP, NOATIME, NOTAIL, DIRSYNC, TOPDIR, DAX (as variants)	case	linux:fs/ext4/ext4.h:516 EXT4_FL_USER_MODIFIABLE	EXT4-INODE-1083
+inode	encoding-case	i_flags attribute bits that change no layout: SECRM, UNRM, COMPR, SYNC, NODUMP, NOATIME, NOTAIL, DIRSYNC, TOPDIR, DAX (as variants)	case	linux:fs/ext4/ext4.h:516 EXT4_FL_USER_MODIFIABLE	EXT4-INODE-1083
 inode	encoding-case	i_flags carries a bit no inode of that type may hold (IMMUTABLE or APPEND on a symlink as the current driver reads it; kernels up to v2.6.29 wrote it, see EXT4-INODE-038)	invariant	linux:fs/ext4/inode.c:5609 __ext4_iget	EXT4-INV-INODES-019
-inode	encoding-case	i_flags with COMPR set (compression requested)	case	e2fsprogs:lib/e2p/pf.c:39 EXT2_COMPR_FL	EXT4-INODE-023
 inode	encoding-case	i_flags with IMAGIC (0x2000, AFS directory) set	case	debugfs	EXT4-INODE-035
 inode	encoding-case	i_flags with IMMUTABLE or APPEND set (as variants): changes what a reader may do	case	linux:fs/ext4/inode.c:5609 __ext4_iget	EXT4-INODE-025
 inode	encoding-case	i_flags with JOURNAL_DATA set: file data goes through the journal	case	ext4 driver	EXT4-INODE-029
@@ -1176,11 +1175,11 @@ superblock	members	e2fsprogs:ext4_group_desc	n/a	struct anchors: the e2fsprogs s
 superblock	members	ext4_group_desc, e2fsprogs:ext2_group_desc	n/a	struct anchors	
 superblock	members	ext4_super_block, e2fsprogs:ext2_super_block	n/a	struct anchors	
 superblock	length-count	64bit volume with 2^32 blocks or more: s_blocks_count_hi nonzero	case	mke2fs -O 64bit	EXT4-SB-901
-superblock	length-count	RAID stride or stripe width nonzero in the superblock	case	mke2fs -E stride	EXT4-SB-094, EXT4-SB-095
+superblock	length-count	RAID stride or stripe width nonzero in the superblock	case	mke2fs -E stride	EXT4-SB-094
 superblock	length-count	a single block group (the only group is first and last, no backup superblock or descriptor)	case	mke2fs	EXT4-GEOM-087
-superblock	length-count	backup superblock in a group number above 65535: s_block_group_nr capped (e2fsprogs) or truncated (kernel resize)	case	mke2fs	EXT4-SB-087, EXT4-SB-088
+superblock	length-count	backup superblock in a group number above 65535: s_block_group_nr capped (e2fsprogs) or truncated (kernel resize)	case	mke2fs	EXT4-SB-087
 superblock	length-count	bigalloc cluster of 128 MiB or more: clusters per group held at (block size - 1) * 8	case	mke2fs -O bigalloc -C	EXT4-BIGALLOC-940
-superblock	length-count	bigalloc cluster of 16 blocks (the mke2fs default)	case	mke2fs -O bigalloc	EXT4-BIGALLOC-001, EXT4-BIGALLOC-003
+superblock	length-count	bigalloc cluster of 16 blocks (the mke2fs default)	case	mke2fs -O bigalloc	EXT4-BIGALLOC-001
 superblock	length-count	bigalloc cluster of 256 MiB (largest the kernel accepts, s_log_cluster_size 18)	case	mke2fs -O bigalloc -C	EXT4-BIGALLOC-924
 superblock	length-count	bigalloc cluster size other than the default (variants: 2 blocks and up)	case	mke2fs -O bigalloc -C	EXT4-BIGALLOC-005
 superblock	length-count	bigalloc volume whose block count is not a multiple of the cluster ratio (partial last cluster)	case	mke2fs -O bigalloc	EXT4-ALLOC-1069
@@ -1196,7 +1195,7 @@ superblock	length-count	blocks per group held at the mke2fs cap EXT2_MAX_BLOCKS_
 superblock	length-count	cluster smaller than the block, or a cluster size without bigalloc other than the block size	invariant	linux:fs/ext4/super.c:4480 ext4_handle_clustersize	EXT4-INV-LAYOUT-004
 superblock	length-count	device longer than the volume: s_blocks_count ends before the end of the device or image, the tail belongs to no group	case	mke2fs (blocks-count argument); resize2fs	EXT4-GEOM-014
 superblock	length-count	error information all zero (no error recorded)	case	mke2fs	EXT4-SB-081
-superblock	length-count	errors recorded (s_error_count nonzero): one error with first and last fields equal, several with the last fields overwritten (variants)	case	ext4 driver	EXT4-STATE-006, EXT4-STATE-007
+superblock	length-count	errors recorded (s_error_count nonzero): one error with first and last fields equal, several with the last fields overwritten (variants)	case	ext4 driver	EXT4-STATE-006
 superblock	length-count	flex_bg with s_log_groups_per_flex 0 (every group holds its own tables)	case	tune2fs -O flex_bg	EXT4-CONVERT-018
 superblock	length-count	flex_bg with s_log_groups_per_flex 31 (largest accepted: the whole volume one flex group)	case	mke2fs -G	EXT4-BG-997
 superblock	length-count	flex_bg with the default flex group of 16 groups (other values 1 to 30 share this layout: variants)	case	mke2fs -O flex_bg	EXT4-BG-008
@@ -1222,7 +1221,7 @@ superblock	length-count	s_free_blocks_count above the block count or s_free_inod
 superblock	length-count	s_free_blocks_count_hi nonzero (2^32 or more free blocks)	case	mke2fs -O 64bit	EXT4-ALLOC-021
 superblock	length-count	s_inode_size not a power of two from 128 up to the block size	invariant	linux:fs/ext4/super.c:2085@v2.6.28 ext4_fill_super	EXT4-INV-SUPERBLOCK-008
 superblock	length-count	s_inodes_count at the 32-bit ceiling (mke2fs caps the inode count at 2^32-1 on a 64bit volume)	case	e2fsprogs:misc/mke2fs.c MAX_32_NUM	EXT4-INODE-009
-superblock	length-count	s_kbytes_written 0 after mke2fs, or nonzero advanced by mounted writes (variants)	case	mke2fs; ext4 driver	EXT4-SB-078, EXT4-SB-079
+superblock	length-count	s_kbytes_written 0 after mke2fs, or nonzero advanced by mounted writes (variants)	case	mke2fs; ext4 driver	EXT4-SB-078
 superblock	length-count	s_last_mounted a NUL-terminated path string	case	ext4 driver	EXT4-SB-030
 superblock	length-count	s_last_mounted all zero (never mounted read-write)	case	mke2fs	EXT4-SB-029
 superblock	length-count	s_last_mounted of exactly 64 bytes with no NUL	case	tune2fs -M	EXT4-SB-031
@@ -1230,16 +1229,16 @@ superblock	length-count	s_log_cluster_size past the accepted maximum (19 or more
 superblock	length-count	s_log_groups_per_flex above 31 (kernel disables flex_bg grouping, e2fsck rejects)	out-of-limit	linux:fs/ext4/mballoc.c:3548 ext4_mb_init_backend	EXT4-INV-LAYOUT-030
 superblock	length-count	s_max_mnt_count -1 and s_checkinterval 0 (periodic checks off)	case	mke2fs	EXT4-SB-033
 superblock	length-count	s_max_mnt_count 0 (as ext2fs_initialize leaves it)	case	mke2fs	EXT4-SB-1139
-superblock	length-count	s_max_mnt_count positive and s_checkinterval nonzero (tune2fs -c -i; the 20-plus-jitter and 180-day values older mke2fs wrote are variants)	case	tune2fs -c -i; mke2fs (older e2fsprogs)	EXT4-SB-035, EXT4-SB-039
+superblock	length-count	s_max_mnt_count positive and s_checkinterval nonzero (tune2fs -c -i; the 20-plus-jitter and 180-day values older mke2fs wrote are variants)	case	tune2fs -c -i; mke2fs (older e2fsprogs)	EXT4-SB-035
 superblock	length-count	s_min_extra_isize or s_want_extra_isize above s_inode_size minus 128	out-of-limit	linux:fs/ext4/super.c:2378@v2.6.28 ext4_fill_super	EXT4-INV-SUPERBLOCK-009
 superblock	length-count	s_mnt_count 0xFFFF, the 16-bit maximum (wraps to 0 at the next read-write mount)	case	ext4 driver	EXT4-STATE-664
 superblock	length-count	s_mnt_count at or above s_max_mnt_count (check due by count)	case	tune2fs -C	EXT4-SB-038
-superblock	length-count	s_mnt_count below s_max_mnt_count: 0 after mke2fs, nonzero after read-write mounts (variants)	case	mke2fs; ext4 driver	EXT4-SB-036, EXT4-SB-037
-superblock	length-count	s_mount_opts a NUL-terminated string of up to 63 characters	case	tune2fs -E mount_opts	EXT4-SB-062, EXT4-SB-063
+superblock	length-count	s_mnt_count below s_max_mnt_count: 0 after mke2fs, nonzero after read-write mounts (variants)	case	mke2fs; ext4 driver	EXT4-SB-036
+superblock	length-count	s_mount_opts a NUL-terminated string of up to 63 characters	case	tune2fs -E mount_opts	EXT4-SB-062
 superblock	length-count	s_mount_opts all zero	case	mke2fs	EXT4-SB-061
 superblock	length-count	s_mount_opts not NUL-terminated within 64 bytes	invariant	linux:fs/ext4/super.c:2548 parse_apply_sb_mount_options	EXT4-INV-SUPERBLOCK-013
 superblock	length-count	s_r_blocks_count at the maximum, half the block count	case	tune2fs -r	EXT4-SB-067
-superblock	length-count	s_r_blocks_count below the limit: 5 percent of the block count (mke2fs default), 0 (mke2fs -m 0), or another value (variants)	case	mke2fs	EXT4-SB-065, EXT4-SB-066
+superblock	length-count	s_r_blocks_count below the limit: 5 percent of the block count (mke2fs default), 0 (mke2fs -m 0), or another value (variants)	case	mke2fs	EXT4-SB-065
 superblock	length-count	s_r_blocks_count_hi nonzero (2^32 or more reserved blocks)	case	tune2fs -r	EXT4-SB-068
 superblock	length-count	s_reserved_gdt_blocks above block size / 4	out-of-limit	linux:fs/ext4/super.c:4851 ext4_check_geometry	EXT4-INV-LAYOUT-010
 superblock	length-count	s_reserved_gdt_blocks at its maximum, block size / 4	case	mke2fs -E resize	EXT4-RESIZE-925
@@ -1250,7 +1249,7 @@ superblock	length-count	s_volume_name of exactly 16 bytes with no NUL	case	tune2
 superblock	length-count	s_volume_name shorter than 16 bytes, NUL padded	case	tune2fs -L	EXT4-SB-022
 superblock	length-count	s_want_extra_isize and s_min_extra_isize 0 (128-byte inodes)	case	mke2fs -I 128	EXT4-SB-076
 superblock	length-count	s_want_extra_isize and s_min_extra_isize 28 (written before struct ext2_inode_large gained i_projid)	case	mke2fs (older e2fsprogs)	EXT4-SB-075
-superblock	length-count	s_want_extra_isize and s_min_extra_isize 32 (inode size 256 or more), or another multiple of 4 up to inode size minus 128 (variants)	case	mke2fs; tune2fs -E	EXT4-SB-074, EXT4-SB-077
+superblock	length-count	s_want_extra_isize and s_min_extra_isize 32 (inode size 256 or more), or another multiple of 4 up to inode size minus 128 (variants)	case	mke2fs; tune2fs -E	EXT4-SB-074
 superblock	length-count	sparse_super2 with 0, 1 or 2 backup groups in s_backup_bgs (clamped for small group counts)	case	mke2fs -O sparse_super2	EXT4-BG-004
 superblock	length-count	typical: several block groups, blocks per group 8 times the block size (32768 at 4 KiB)	case	mke2fs	EXT4-GEOM-003
 superblock	encoding-case	casefold on: s_encoding utf8-12.1 with s_encoding_flags 0, the strict-mode bit or the no-compat-fallback bit (variants)	case	mke2fs -O casefold; tune2fs -E encoding_flags	EXT4-CASEFOLD-001, EXT4-CASEFOLD-002, EXT4-CASEFOLD-003
@@ -1287,15 +1286,14 @@ superblock	representation	packed_meta_blocks: all bitmaps and inode tables at th
 superblock	representation	primary superblock at byte 1024 of the volume, s_magic 0xEF53 at offset 0x38	case	mke2fs	EXT4-SB-001
 superblock	representation	resize_inode on sparse_super2: reserved blocks only in group 0 and the s_backup_bgs groups	case	mke2fs -O sparse_super2	EXT4-RESIZE-920
 superblock	representation	resize_inode: reserved GDT blocks repeated after the descriptors in every backup group	case	mke2fs	EXT4-RESIZE-004, EXT4-RESIZE-001
-superblock	representation	s_def_resuid and s_def_resgid 0, or set to 16-bit ids, or with the _hi halves nonzero (variants)	case	tune2fs -u -g	EXT4-SB-069,EXT4-SB-071
+superblock	representation	s_def_resuid and s_def_resgid 0, or set to 16-bit ids, or with the _hi halves nonzero (variants)	case	tune2fs -u -g	EXT4-SB-069
 superblock	representation	s_default_mount_opts with a bit not in the name table	case	debugfs	EXT4-SB-060
-superblock	representation	s_default_mount_opts: 0, the mke2fs default acl and user_xattr (0xC), or other defined bits (variants: debug, bsdgroups, uid16, journal modes, nobarrier, block_validity, discard, nodelalloc)	case	tune2fs -o; mke2fs	EXT4-SB-048, EXT4-SB-049, EXT4-SB-050, EXT4-SB-051, EXT4-SB-052, EXT4-SB-053, EXT4-SB-054, EXT4-SB-055, EXT4-SB-056, EXT4-SB-057, EXT4-SB-058, EXT4-SB-059
+superblock	representation	s_default_mount_opts: 0, the mke2fs default acl and user_xattr (0xC), or other defined bits (variants: debug, bsdgroups, uid16, journal modes, nobarrier, block_validity, discard, nodelalloc)	case	tune2fs -o; mke2fs	EXT4-SB-048
 superblock	representation	s_journal_dev holding the 32-bit device number of an external journal (st_rdev by e2fsprogs, kernel encoding differs)	case	mke2fs -J device=	EXT4-SB-902
 superblock	representation	s_uuid all zero	case	tune2fs -U clear	EXT4-SB-027
 superblock	representation	s_uuid of any version (random, time-based or explicit)	case	tune2fs -U	EXT4-SB-025
 superblock	representation	sparse_super2: backups only in the two groups of s_backup_bgs	case	mke2fs -O sparse_super2	EXT4-BG-003
-superblock	representation	superblock times with a nonzero _hi byte: the 2-bit epoch written by e2fsprogs or the 8-bit byte of the 40-bit timestamps written by the kernel (variants); the error-time _hi bytes share this encoding	case	mke2fs; ext4 driver	EXT4-SB-046, EXT4-SB-047
-superblock	representation	superblock times with the 8-bit _hi byte written by the kernel (40-bit timestamps)	case	ext4 driver	EXT4-SB-047
+superblock	representation	superblock times with a nonzero _hi byte: the 2-bit epoch written by e2fsprogs or the 8-bit byte of the 40-bit timestamps written by the kernel (variants); the error-time _hi bytes share this encoding	case	mke2fs; ext4 driver	EXT4-SB-046
 superblock	representation	typical: classic descriptor table after the primary superblock, backups in groups 0, 1 and powers of 3, 5 and 7 (sparse_super)	case	mke2fs	EXT4-BG-001
 superblock	nesting-depth	n/a	n/a	the superblock and the group descriptor table are a flat structure: one superblock and a linear array of descriptors, no tree level or chain of parents (the resize inode's indirect tree is a file mapping, the backup copies are under redundancy)	
 superblock	ordering	a group's bitmaps and inode table outside the group (or the volume with flex_bg) or before s_first_data_block	invariant	linux:fs/ext4/super.c:3383 ext4_check_descriptors	EXT4-INV-LAYOUT-019
@@ -1306,9 +1304,9 @@ superblock	ordering	current form: the last short flex group's tables contiguous	
 superblock	ordering	flex_bg inode table straddling the boundary between two groups	case	mke2fs -O flex_bg	EXT4-BG-1001
 superblock	ordering	flex_bg: all block bitmaps, then all inode bitmaps, then all inode tables of a flex group	case	mke2fs -O flex_bg	EXT4-BG-008
 superblock	ordering	past form: the last short flex group's tables not contiguous	case	mke2fs (older e2fsprogs)	EXT4-BG-010
-superblock	ordering	s_lastcheck equal to s_mkfs_time at creation, or later after e2fsck or tune2fs -T (variants)	case	mke2fs; e2fsck	EXT4-SB-040, EXT4-SB-044
-superblock	ordering	s_mtime 0 (never mounted), or set with s_wtime by the kernel at read-write mounts and writes (variants)	case	mke2fs; ext4 driver	EXT4-SB-041, EXT4-SB-042, EXT4-SB-043
-superblock	ordering	s_mtime or s_wtime later than the current time	case	e2fsprogs:e2fsck/super.c:804@v1.41.0 check_super_block	EXT4-SB-042
+superblock	ordering	s_lastcheck equal to s_mkfs_time at creation, or later after e2fsck or tune2fs -T (variants)	case	mke2fs; e2fsck	EXT4-SB-040
+superblock	ordering	s_mtime 0 (never mounted), or set with s_wtime by the kernel at read-write mounts and writes (variants)	case	mke2fs; ext4 driver	EXT4-SB-041
+superblock	ordering	s_mtime or s_wtime later than the current time	case	e2fsprogs:e2fsck/super.c:804@v1.41.0 check_super_block	EXT4-SB-041
 superblock	ordering	typical: block bitmap, inode bitmap and inode table in that order inside each group (no flex_bg)	case	mke2fs -O ^flex_bg	EXT4-BG-009
 superblock	holes-sparse	BLOCK_UNINIT on group 0 or on the last group	invariant	linux:fs/ext4/balloc.c:167 num_clusters_in_group	EXT4-INV-LAYOUT-024, EXT4-INV-LAYOUT-028
 superblock	holes-sparse	INODE_ZEROED set and the whole inode table zeroed (mke2fs lazy_itable_init=0, or the kernel lazy-init thread after mount)	case	mke2fs -E lazy_itable_init=0; ext4 driver	EXT4-ALLOC-1049
@@ -1334,7 +1332,7 @@ superblock	version-feature	64bit on: 64-byte descriptors, hi words of counts	cas
 superblock	version-feature	64bit or bigalloc without the extents feature	invariant	e2fsprogs:e2fsck/problem.c:479 PR_0_64BIT_WITHOUT_EXTENTS	EXT4-INV-LAYOUT-015, EXT4-INV-LAYOUT-016
 superblock	version-feature	Hurd creator with the 64bit or ea_inode feature	case	linux:fs/ext4/super.c:4752 ext4_check_feature_compatibility	EXT4-SB-6200
 superblock	version-feature	Hurd-creator volume with 256-byte inodes and huge_file	case	mke2fs -o hurd	EXT4-HURD-950, EXT4-HURD-951
-superblock	version-feature	compat feature bit the kernel does not act on: obsolete dir_prealloc, imagic_inodes, lazy_bg, snapshot_bitmap, or one unknown to the reader (variants); the kernel ignores it, e2fsck refuses those outside its set	case	debugfs	EXT4-SB-801, EXT4-SB-802
+superblock	version-feature	compat feature bit the kernel does not act on: obsolete dir_prealloc, imagic_inodes, lazy_bg, snapshot_bitmap, or one unknown to the reader (variants); the kernel ignores it, e2fsck refuses those outside its set	case	debugfs	EXT4-SB-801
 superblock	version-feature	compat feature bit the kernel does not act on: obsolete dir_prealloc, imagic_inodes, lazy_bg, snapshot_bitmap, or one unknown to the reader (variants); the kernel ignores it, e2fsck refuses those outside its set (as an invariant)	invariant	debugfs	EXT4-INV-SUPERBLOCK-801
 superblock	version-feature	current form: s_overhead_clusters stored by mke2fs	case	mke2fs	EXT4-GEOM-010
 superblock	version-feature	encrypt feature set through the kernel ioctl, s_encrypt_algos left 0	case	ext4 driver	EXT4-CRYPT-002
@@ -1371,12 +1369,12 @@ superblock	version-feature	s_checksum_type 1 (crc32c) on a metadata_csum volume	
 superblock	version-feature	s_checksum_type other than 1 on a metadata_csum volume	out-of-limit	linux:fs/ext4/super.c:296 ext4_verify_csum_type	EXT4-INV-CSUM-002
 superblock	version-feature	s_creator_os 0 (Linux)	case	mke2fs	EXT4-SB-007
 superblock	version-feature	s_creator_os 1 (Hurd): filetype cleared, HURD_COMPAT mode	case	mke2fs -o hurd	EXT4-SB-008
-superblock	version-feature	s_creator_os other than 0 and 1: 2, 3 or 4 (Masix, FreeBSD, Lites) or above the table (5 and higher), read as non-Linux, non-Hurd (variants)	case	mke2fs -o; debugfs	EXT4-SB-010, EXT4-SB-012
+superblock	version-feature	s_creator_os other than 0 and 1: 2, 3 or 4 (Masix, FreeBSD, Lites) or above the table (5 and higher), read as non-Linux, non-Hurd (variants)	case	mke2fs -o; debugfs	EXT4-SB-010
 superblock	version-feature	s_def_hash_version above 5	out-of-limit	linux:fs/ext4/super.c:5270 ext4_hash_info_init	EXT4-INV-HTREE-019
-superblock	version-feature	s_def_hash_version legacy, half_md4 or tea (0 to 2), or the unsigned numbers 3, 4 and 5 the mount check accepts (variants), on a dir_index volume	case	mke2fs -O dir_index; debugfs	EXT4-SB-1145, EXT4-SB-3101
+superblock	version-feature	s_def_hash_version legacy, half_md4 or tea (0 to 2), or the unsigned numbers 3, 4 and 5 the mount check accepts (variants), on a dir_index volume	case	mke2fs -O dir_index; debugfs	EXT4-SB-1145
 superblock	version-feature	s_desc_size of 64 or more on a volume without 64bit (ignored)	case	debugfs	EXT4-SB-804
 superblock	version-feature	s_errors 0 (unset)	case	debugfs	EXT4-SB-021
-superblock	version-feature	s_errors 1, 2 or 3 (continue, remount read-only, panic: variants)	case	tune2fs -e	EXT4-SB-018, EXT4-SB-019, EXT4-SB-020
+superblock	version-feature	s_errors 1, 2 or 3 (continue, remount read-only, panic: variants)	case	tune2fs -e	EXT4-SB-018
 superblock	version-feature	s_feature_incompat bit outside the supported set	out-of-limit	linux:fs/ext4/super.c:2008@v2.6.28 ext4_fill_super	EXT4-INV-SUPERBLOCK-004
 superblock	version-feature	s_feature_ro_compat bit outside the supported set	out-of-limit	linux:fs/ext4/super.c:2014@v2.6.28 ext4_fill_super	EXT4-INV-SUPERBLOCK-005
 superblock	version-feature	s_flags with TEST_FILESYS	case	tune2fs -f	EXT4-SB-064
@@ -1395,7 +1393,7 @@ superblock	redundancy	a backup superblock's s_checksum or a backup descriptor's 
 superblock	redundancy	a backup superblock's s_checksum or a backup descriptor's bg_checksum not matching while the primary copies are intact (the form a writer leaves or both programs tolerate)	case	e2fsprogs:lib/ext2fs/closefs.c:435 ext2fs_flush2	EXT4-CSUM-8201
 superblock	redundancy	backup superblock and descriptors newer than the primary (mounted read-write at the backup with sb=)	case	ext4 driver	EXT4-SB-920
 superblock	redundancy	backup superblock copied from the live primary by the kernel online resize (needs_recovery and state as of the resize)	case	ext4 driver	EXT4-SB-091
-superblock	redundancy	backup superblock written by e2fsprogs with VALID_FS cleared and without needs_recovery	case	mke2fs	EXT4-SB-089, EXT4-SB-090
+superblock	redundancy	backup superblock written by e2fsprogs with VALID_FS cleared and without needs_recovery	case	mke2fs	EXT4-SB-089
 superblock	redundancy	backups keep an older feature set than the primary (features added at run time reach only the primary)	case	ext4 driver	EXT4-SB-092
 superblock	redundancy	bg_free_blocks_count, bg_free_inodes_count or bg_used_dirs_count different from the bitmaps and directory count on a cleanly unmounted volume	invariant	linux:fs/ext4/mballoc.c:1313 ext4_mb_generate_buddy	EXT4-INV-ALLOC-015, EXT4-INV-ALLOC-016, EXT4-INV-ALLOC-017
 superblock	redundancy	block bitmaps mark backup superblocks and descriptors in exactly the groups sparse_super selects, other than after tune2fs -O sparse_super on an existing volume	invariant	linux:fs/ext4/balloc.c:870 ext4_bg_has_super	EXT4-INV-CONVERT-002
@@ -1481,7 +1479,7 @@ verity	holes-sparse	i_size not a multiple of 65536: unallocated gap between the 
 verity	holes-sparse	typical: data area fully allocated, tree and descriptor follow	case	ext4 driver	EXT4-VERITY-002
 verity	holes-sparse	unwritten (fallocate'd, never written) extent inside the data area: reads as zeros, the tree covers it as zero blocks	case	linux:fs/verity/enable.c:68 build_merkle_tree	EXT4-VERITY-4241
 verity	version-feature	Verity flag on an inode of a volume without the verity feature (reader-only: no writer produces it, the driver reads it as valid)	invariant	linux:fs/ext4/inode.c:5169 ext4_set_inode_flags	EXT4-INV-VERITY-002
-verity	version-feature	Verity flag together with the DAX flag	case	linux:fs/ext4/verity.c ext4_begin_enable_verity	EXT4-INODE-033
+verity	version-feature	Verity flag together with the DAX flag	case	linux:fs/ext4/verity.c ext4_begin_enable_verity	EXT4-INODE-1083
 verity	version-feature	built-in signature in the descriptor (sig_size nonzero)	case	linux:fs/verity/signature.c fsverity_verify_signature	EXT4-VERITY-015
 verity	version-feature	descriptor version other than 1	invariant	linux:fs/verity/open.c:279 validate_fsverity_descriptor	EXT4-INV-VERITY-003
 verity	version-feature	typical: verity feature on, unsigned descriptor, plain volume	case	ext4 driver	EXT4-VERITY-002
