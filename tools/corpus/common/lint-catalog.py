@@ -76,7 +76,8 @@ RECIPE_FIELDS = {"id", "what", "writer", "options", "pointers", "forms", "area",
                  "moved_to", "notes"}
 LEDGER_FIELDS = ("id", "change_key", "cases", "recorded_as", "driver_needed", "migration", "pointers", "notes")
 EDIT_KEYS = {"structure", "field", "offset", "size", "value"}
-BUILD_KEYS = {"writer": {"by", "writer", "options", "era", "how"}, "field-edit": {"by", "base", "edits", "how", "checksum"}}
+BUILD_KEYS = {"writer": {"by", "writer", "options", "era", "how", "requires", "excludes"},
+              "field-edit": {"by", "base", "edits", "how", "checksum", "requires", "excludes"}}
 
 HEDGES = re.compile(r"\b(may|maybe|might|possibly|likely|unlikely|probably|presumably|perhaps|seems?|appears? to|unclear|uncertain|"
                     r"unsure|not sure|tbd|todo|to be determined|could be|unverified)\b", re.IGNORECASE)
@@ -363,6 +364,35 @@ class Rec:
             self.err("writer", where, "no writers in a sources.json beside this file")
 
 
+def requires_lists(r, holder, own_id, prefix=""):
+    """`requires` and `excludes` of a case, or of one of its build routes (which then replace the case's for that route)."""
+    for key in ("requires", "excludes"):
+        if key not in holder:
+            continue
+        if not isinstance(holder[key], list):
+            r.err("requires", prefix + key, "must be a list")
+            continue
+        for i, entry in enumerate(holder[key]):
+            w = f"{prefix}{key}[{i}]"
+            if not isinstance(entry, dict):
+                r.err("requires", w, "must be an object")
+            elif set(entry) == {"option", "value"}:
+                opt = entry["option"]
+                if not (is_str(opt) and re.match(r"^[^:\s]+:\S+", opt)):
+                    r.err("requires", w, f"option must be '<tool>:<option>', got {json.dumps(opt)[:40]}")
+                if not isinstance(entry["value"], str):
+                    r.err("requires", w, "value must be a string")
+            elif set(entry) == {"mount"}:
+                if not is_str(entry["mount"]):
+                    r.err("requires", w, "mount must be a string")
+            elif set(entry) == {"case"}:
+                r.link(f"{w}.case", entry["case"], ("case",))
+                if entry["case"] == own_id:
+                    r.err("link-self", w, "requires the case itself")
+            else:
+                r.err("requires", w, f"not machine-readable: {json.dumps(entry)[:80]}")
+
+
 def lint_case(rec, ctx, r, done, proved):
     live = r.live
     if id_kind(str(rec.get("id"))) != "case":
@@ -400,31 +430,11 @@ def lint_case(rec, ctx, r, done, proved):
                 r.recipe(f"build[{i}]", recipe)
         else:
             r.recipe("build", build)
-    for key in ("requires", "excludes"):
-        if key not in rec:
-            continue
-        if not isinstance(rec[key], list):
-            r.err("requires", key, "must be a list")
-            continue
-        for i, entry in enumerate(rec[key]):
-            w = f"{key}[{i}]"
-            if not isinstance(entry, dict):
-                r.err("requires", w, "must be an object")
-            elif set(entry) == {"option", "value"}:
-                opt = entry["option"]
-                if not (is_str(opt) and re.match(r"^[^:\s]+:\S+", opt)):
-                    r.err("requires", w, f"option must be '<tool>:<option>', got {json.dumps(opt)[:40]}")
-                if not isinstance(entry["value"], str):
-                    r.err("requires", w, "value must be a string")
-            elif set(entry) == {"mount"}:
-                if not is_str(entry["mount"]):
-                    r.err("requires", w, "mount must be a string")
-            elif set(entry) == {"case"}:
-                r.link(f"{w}.case", entry["case"], ("case",))
-                if entry["case"] == rec.get("id"):
-                    r.err("link-self", w, "requires the case itself")
-            else:
-                r.err("requires", w, f"not machine-readable: {json.dumps(entry)[:80]}")
+    requires_lists(r, rec, rec.get("id"))
+    # a build route may carry its own requires/excludes, replacing the case's for that route (user, 2026-12-11)
+    for i, recipe in enumerate(rec.get("build") if isinstance(rec.get("build"), list) else [rec.get("build")]):
+        if isinstance(recipe, dict):
+            requires_lists(r, recipe, rec.get("id"), f"build[{i}]." if isinstance(rec.get("build"), list) else "build.")
     if "expected" in rec:
         exp = rec["expected"]
         if not isinstance(exp, dict):
