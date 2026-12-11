@@ -12,7 +12,7 @@ valid file obeys, each with the edit that breaks it.
 
 ## Current as of
 
-Not current: the audit's stopping rule is not met (wave 5, 2026-12-11, confirmed 2 major findings, not yet fixed). The catalog
+Not current: the audit's stopping rule is not met (wave 7, 2026-12-11, confirmed 1 major finding, fixed). The catalog
 was last declared complete on 2026-12-08 for these sources:
 
 - ms-vhdx: [MS-VHDX] revision 8.0 (2024-04-23), with revisions v1.00 (2012-08-25) to 7.0 and the [MS-WINERRATA] errata of
@@ -29,9 +29,9 @@ IDs are permanent from this line on: never renumbered or reused.
 
 ## State
 
-- Cases: 371 records. Live 267: 225 `hypothesis` and 42 `reader-only`. Retired 104: 46 out-of-scope (operations moved to writer
+- Cases: 372 records. Live 268: 225 `hypothesis` and 43 `reader-only`. Retired 104: 46 out-of-scope (operations moved to writer
   recipes), 44 duplicate, 14 moved-to-invariant.
-- Live cases per area: header 27, region 20, log 62, metadata 41, bat 36, sbm 26, chain 55.
+- Live cases per area: header 27, region 20, log 63, metadata 41, bat 36, sbm 26, chain 55.
 - Build routes of live cases: most forms are exact field edits on a traced qemu-img base, many with a Windows virtual disk stack
   route beside them; every writer route is era `latest` (no past form needs an older writer).
 - Builds and readers traced (corpus-discover step 4b) for every live case and invariant: writer traces `traces/new-vhd.md` (with
@@ -39,24 +39,26 @@ IDs are permanent from this line on: never renumbered or reused.
   `block/vhdx*.c`, with base layouts); reader traces `traces/qemu-reader.md`, `traces/qemu-reader-log.md` (qemu, branch by
   branch) and `traces/ms-vhdx-reader.md` (the specification's reader rules for the closed reference reader). Each trace ends with
   its corrections. Every live record was checked against them and reviewed; `expected` follows the reader traces.
-- Invariants: 132 records. Live 102 (79 sourced, 23 hypothesis), all `hypothesis` status. Retired 30: 17 moved-to-case, 10
+- Invariants: 134 records. Live 104 (81 sourced, 23 hypothesis), all `hypothesis` status. Retired 30: 17 moved-to-case, 10
   moved-to-invariant, 3 out-of-scope.
-- Live invariants per area: INV-BAT 14, INV-DIFF 19, INV-LAYOUT 24, INV-LOG 24, INV-META 21.
+- Live invariants per area: INV-BAT 14, INV-DIFF 19, INV-LAYOUT 24, INV-LOG 26, INV-META 21.
 - Expected reader action (rules version 3): set from a MUST or SHALL reader rule of the specification where one decides the
   image (159 live cases `reads-as-valid`; 26 live invariants with a refusal on some path), otherwise `unobserved` with the rule
-  quoted in `notes` (lines starting `v3:`); qemu's outcome is stated from its code where a record names it. Every checker action
-  (Test-VHD, Msvm ValidateVirtualHardDisk) is `unobserved`.
+  quoted in `notes` (lines starting `v3:`); qemu's outcome is stated from its code where a record names it. Checker actions
+  (Test-VHD, Msvm ValidateVirtualHardDisk) are `unobserved`, except ValidateVirtualHardDisk `report-only` where its page documents
+  the outcome (a broken or cyclic chain: VHDX-DIFF-028, -036, VHDX-PLOC-007, VHDX-INV-DIFF-014; audit wave 6).
 - Writer recipes: 43 (`writer-recipes.jsonl`): compact, convert, mirror, resize, merge, state changes and writer behaviour.
 - Version ledger: 27 rows (recorded_as none 25, latest-driver 1, latest-tools-option 1).
-- `variation.tsv`: 532 rows over 7 objects (BAT, file identifier and headers, log, metadata, parent locator and chain, region
-  table, sector bitmap), 9 dimensions each plus `members`; 522 classes (372 case, 123 invariant, 18 out-of-limit, 9 n/a).
-- `map.tsv`: 384 keys from 6 lists, 290 mapped and 94 not-relevant (on-disk: constants, spec-layout, structure-extra; invariant:
+- `variation.tsv`: 534 rows over 7 objects (BAT, file identifier and headers, log, metadata, parent locator and chain, region
+  table, sector bitmap), 9 dimensions each plus `members`; 524 classes (373 case, 123 invariant, 19 out-of-limit, 9 n/a).
+- `map.tsv`: 384 keys from 6 lists, 291 mapped and 93 not-relevant (on-disk: constants, spec-layout, structure-extra; invariant:
   spec-rules, error-codes, checker-outcomes). Recipe lists are vocabulary and not mapped.
 - `dups-decided.tsv`: 4,725 decided candidate pairs. `sources-skipped.tsv`: 80 files set aside.
-- Audit (corpus-audit attack waves): 5 waves, 53 auditors; confirmed per wave (major/minor): wave 1 2/3, wave 2 13/3, wave 3 4/8,
-  wave 4 4/1, wave 5 2/1. Every source slice has been attacked at least once (84/84 after wave 5). Waves 4 and 5 ran on the whole
-  catalog after the trace round and the version 3 migration (12 auditors each, twins, noise mix); wave 4's findings and 25
-  sibling records are fixed, wave 5's are not. Twins estimate of what is still missed: 1.7 (wave 3; not computed for waves 4-5).
+- Audit (corpus-audit attack waves): 7 waves, 77 auditors; confirmed per wave (major/minor): wave 1 2/3, wave 2 13/3, wave 3 4/8,
+  wave 4 4/1, wave 5 2/1, wave 6 5/3, wave 7 1/1. Every source slice has been attacked at least once (84/84 after wave 5). Waves 4
+  to 7 ran on the whole catalog (12 auditors each, twins, noise mix). Every confirmed finding of waves 1 to 7 is fixed, with the
+  sibling scan after each fix round. Twins estimate of what is still missed: 0.0 (wave 6, 2 problems in the twins' slices, both
+  twins found both).
 - No record carries an `open` entry. `rules.md` version 3 (frozen 2026-12-11) is in force and every record was migrated to it:
   forms the text forbids with no writer are placed by what the reference reader does (VHDX-LOG-091 `reader-only`;
   VHDX-HEADER-009 moved to VHDX-INV-LAYOUT-105; VHDX-INV-LOG-001, -003, -004, -023 moved to VHDX-LOG-127, -128, -129, -126),
@@ -71,10 +73,11 @@ IDs are permanent from this line on: never renumbered or reused.
   parent_linkage2) is recorded both ways as hypotheses; Phase 2 observation decides.
 - The spec-layout list (`spec-anchors.py`) counts a bit field from bit 0 of its own word, so the field after it gets a wrong offset
   (Metadata Table Entry Reserved2 at 24:4, truly 28); `structure-extra` holds the right offsets (SI-092, still open).
-- Wave 5's confirmed findings are not fixed: a log data descriptor aimed at the file type identifier or a header (missing form,
-  major; the trace round's lead was folded into VHDX-LOG-011's notes instead of becoming a record); VHDX-INV-LOG-029's
-  `also_breaks` lacks VHDX-INV-LAYOUT-101 (major); VHDX-INV-META-013's BAT entry counts in `how` (minor). VHDX-INV-LAYOUT-105 was
-  ruled spec-silent: the specification never says a nonzero LogGuid with no entry must be refused (Phase 2 observes).
+- Spec-silent rulings, for Phase 2 to observe: VHDX-INV-LAYOUT-105 (the specification never says a nonzero LogGuid with no entry
+  must be refused; wave 5) and VHDX-INV-LAYOUT-014 (the rule says a region table copy with a bad checksum "is not valid", but the
+  specification defines only the checksum, not validity or which copy a reader uses; wave 7; the rule's wording is not changed).
+- Wave-7 sibling left unchecked: VHDX-R-006 (Convert-VHD) says the destination "has the type form of the source" and lists
+  VHDX-DIFF-001 in `forms`, the claim wave 7 found wrong for a CreateVirtualDisk SourcePath copy.
 - `find-dups.py --done` reports 836 undecided candidate pairs (904 before this round), all on the pointer signal alone (records
   citing the same reader-rule lines); no unit has decided them.
 - VHDX-INV-LOG-002 (entry checksum) is broken on the third entry of three, which reads as valid on both paths like the records moved
