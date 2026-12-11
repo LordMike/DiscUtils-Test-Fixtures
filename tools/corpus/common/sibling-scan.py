@@ -78,7 +78,7 @@ def main():
         if g.returncode == 0:
             old.update(load(g.stdout))
 
-    live = {i: r for i, r in now.items() if not r.get("superseded_by") and r.get("status") != "dropped"}
+    live = {i: r for i, r in now.items() if not r.get("superseded_by") and r.get("status") not in ("dropped", "retired")}
     texts = {i: [(p, norm(s)) for p, s in leaves(r)] for i, r in live.items()}
 
     spans = defaultdict(set)  # span -> records whose fix removed it
