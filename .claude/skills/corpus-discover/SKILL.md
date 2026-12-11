@@ -212,7 +212,9 @@ a lead (step 4). The unit's summary lists, per record, `ok`, `fixed` or
 `unbuildable: <why>`. The review asks the same questions of the same traces, on Sonnet, with each record's before and after side by
 side and the unit's worked numbers to recompute; a re-review's correction is applied as unfinished work of the same unit, not
 opened as a dispute. The driver queues a check unit as `fix` with a `given.jsonl` of its records only, never the whole catalog
-file; the per-record results go to `results.tsv`, which the driver does not overwrite.
+file; the per-record results go to `results.tsv`, which the driver does not overwrite. After each wave of check units is merged,
+`tools/corpus/common/sibling-scan.py catalog/<fs> --since <commit before the wave>` lists records that still carry text a fix
+removed from another; the hits go to the next wave's units (or one unit after the last wave) to fix or clear in one line each.
 
 ## 5. Partition each object's variation (one unit per object)
 

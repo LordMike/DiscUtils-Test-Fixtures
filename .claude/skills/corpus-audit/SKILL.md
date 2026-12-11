@@ -93,6 +93,9 @@ use it alone. Record the result in `IMPROVEMENTS.md`.
    Brief each fix unit with [fix-brief.md](fix-brief.md): it applies the ruling in full, then searches the catalog for siblings
    with the same fault (same writer, option, mechanism or base) and fixes or lists them. Its re-review checks that each ruling is
    applied in full; a ruling applied only in part goes back to the same unit once, as unfinished work, not as a dispute.
+   After the fixes are merged, run `tools/corpus/common/sibling-scan.py catalog/<fs> --since <commit before the fixes>`: it lists
+   records that still carry text a fix removed from another. Hand the hits to one fix unit to check against the same rulings
+   (fix, or say in one line why the text is right there).
 7. **Learn.** Count the confirmed findings by error type (the stats print them) and read them as faults of the Phase 1 step that
    should have caught them (table below). A type that recurs across waves, or one that is more than a third of a wave's major
    findings, is a process fault: say which step misses it and why, change that step's skill, and record it in `IMPROVEMENTS.md`.
