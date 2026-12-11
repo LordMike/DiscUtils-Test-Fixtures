@@ -37,7 +37,9 @@ IDs are permanent from this line on: never renumbered or reused.
 - Builds and readers traced (corpus-discover step 4b) for every live case and invariant: writer traces `traces/new-vhd.md` (with
   the cmdlets' parameter sets), `traces/createvirtualdisk.md` (closed writer, from documentation) and `traces/qemu-img.md` (qemu
   `block/vhdx*.c`, with base layouts); reader traces `traces/qemu-reader.md`, `traces/qemu-reader-log.md` (qemu, branch by
-  branch) and `traces/ms-vhdx-reader.md` (the specification's reader rules for the closed reference reader). Each trace ends with
+  branch), `traces/ms-vhdx-reader.md` (the specification's reader rules for the closed reference reader) and
+  `traces/windows-api-outcomes.md` (the documented outcomes of the closed reader and checker APIs: ValidateVirtualHardDisk,
+  Test-VHD, OpenVirtualDisk, AttachVirtualDisk, GetVirtualDiskInformation; every live record was checked against it). Each trace ends with
   its corrections. Every live record was checked against them and reviewed; `expected` follows the reader traces.
 - Invariants: 134 records. Live 104 (81 sourced, 23 hypothesis), all `hypothesis` status. Retired 30: 17 moved-to-case, 10
   moved-to-invariant, 3 out-of-scope.
@@ -76,6 +78,9 @@ IDs are permanent from this line on: never renumbered or reused.
 - Spec-silent rulings, for Phase 2 to observe: VHDX-INV-LAYOUT-105 (the specification never says a nonzero LogGuid with no entry
   must be refused; wave 5) and VHDX-INV-LAYOUT-014 (the rule says a region table copy with a bad checksum "is not valid", but the
   specification defines only the checksum, not validity or which copy a reader uses; wave 7; the rule's wording is not changed).
+- Question for the user: VHDX-DIFF-028, -036 and VHDX-PLOC-007 keep ValidateVirtualHardDisk `report-only` (audit wave 6
+  rulings), while `traces/windows-api-outcomes.md` marks "a missing parent file is a broken link" as inferred, not stated; and
+  GetVirtualDiskInformation's documented `ParentResolved = FALSE` has no action word in the catalog's checker vocabulary.
 - Wave-7 sibling left unchecked: VHDX-R-006 (Convert-VHD) says the destination "has the type form of the source" and lists
   VHDX-DIFF-001 in `forms`, the claim wave 7 found wrong for a CreateVirtualDisk SourcePath copy.
 - `find-dups.py --done` reports 836 undecided candidate pairs (904 before this round), all on the pointer signal alone (records
