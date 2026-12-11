@@ -1,7 +1,10 @@
 
 # Rules for `vhdx` records
 
-**Version:** 2, frozen 2026-12-08 (version 1 after the pilot: log; metadata with the BAT). **Changes:**
+**Version:** 3, frozen 2026-12-11 (version 1 after the pilot: log; metadata with the BAT). **Changes:**
+- 3, 2026-12-11 (user, after the step 4b pilots): a build route may carry its own `requires` / `excludes`; a form the text
+  forbids, with no writer, is placed by what the reader does; a closed reference reader's MUST or SHALL fills `expected`.
+  Migration: the routes whose preconditions contradict the case's `requires` get their own; re-place forbidden forms by the table.
 - 2, 2026-12-08: Addendum 1 folded in as part of the frozen rules; placement when programs disagree (user answers to the ext4
   open questions, conventions section 3, "How to read the table when the programs disagree"). Migration: re-place every record the
   new reading moves; reserved field groups split into case or invariant per group by the spec's read rule.
@@ -83,7 +86,7 @@ Format-specific exceptions (from the pilot, each answered by the user):
   binary editor (a byte write at an offset) is never a writer, only a build method.
 - Placement follows conventions section 3, "Where a form goes". Never retire a form for lack of a writer; retire only when no reader
   could meet it, and name what absorbed it in `moved_to`.
-- A form the text forbids, with no writer, is an invariant lead.
+- A form the text forbids, with no writer: see the version 3 line below (placed by what the reader does).
 - Version 2 (user, 2026-12-08), conventions section 3 "How to read the table when the programs disagree". The official driver is
   closed, so [MS-VHDX] stands in for reader and checker: a field the spec says a reader ignores is tolerated, and a form with
   non-zero or unknown values there is a case (the reader accepts it); a "must be" with no read rule and no writer producing anything
@@ -98,7 +101,15 @@ Format-specific exceptions (from the pilot, each answered by the user):
   Hyper-V fails to read such a disk (qemu:block/vhdx.c:1323). Marked for Phase 2 to observe on Windows; if Windows accepts it, it
   becomes a case (user, 2026-12-08: "Let's do what we usually do").
 
+- Version 3 (user, 2026-12-11): a form the text forbids (a MUST or MUST NOT), with no writer, is placed by what the reference
+  reader or checker does: an invariant if either refuses or repairs it, a `reader-only` case if it reads as valid; the rule goes in
+  `notes`.
+
 ## 4. The build recipe
+
+- Version 3 (user, 2026-12-11): a build route that reaches the form another way than the default (a feature set later by a tune
+  tool, so off at creation) carries its own `requires` / `excludes`, which replace the case's for that route. The case's lists
+  describe the default route, which Phase 2 packs by.
 
 - `build.by: writer`: the writer and its options as Phase 2 will run them, and `era` (`latest`, or `older:<writer> <release or era>`
   when the latest no longer writes the form). The era is coarse: enough to choose a build environment.
@@ -126,6 +137,9 @@ Format-specific exceptions (from the pilot, each answered by the user):
 - `logical_effect` says what a correct reader should expose, in prose. Timestamps are stated raw, as stored.
 - When the result depends on a mount option, a volume setting or a reader's choice, say which in prose, or put the choice in
   `reader_parameters`.
+
+- Version 3 (user, 2026-12-11): for a closed reference reader, a reader rule of the specification (MUST or SHALL) fills
+  `expected` with `confidence: sourced`; a SHOULD, a MAY or silence is `unobserved`, the rule quoted in `notes`.
 
 ## 6. Pointers and confidence
 
