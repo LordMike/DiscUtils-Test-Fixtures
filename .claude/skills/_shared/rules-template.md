@@ -55,7 +55,9 @@ Format-specific exceptions (from the pilot, each answered by the user):
   binary editor (a byte write at an offset) is never a writer, only a build method.
 - Placement follows conventions section 3, "Where a form goes". Never retire a form for lack of a writer; retire only when no reader
   could meet it, and name what absorbed it in `moved_to`.
-- A form the text forbids, with no writer, is an invariant lead.
+- A form the text forbids (a MUST or MUST NOT), with no writer, is placed by what the reference reader or checker does, as the
+  table says: an invariant if either refuses or repairs it, a `reader-only` case if it reads as valid; the rule it breaks goes in
+  `notes`. (user, 2026-12-11)
 
 ## 4. The build recipe
 
@@ -69,6 +71,8 @@ Format-specific exceptions (from the pilot, each answered by the user):
   builder passes it explicitly). (user, ext4 run) A probe value or a size that only makes the form fit a small image goes in
   `build.how`, labelled as a choice.
 - Option keys come from the recipe lists. Never free text in `requires` or `excludes`.
+- A build route that reaches the form another way than the default (a feature set later by a tune tool, so off at creation) carries
+  its own `requires` / `excludes`, which replace the case's for that route. (user, 2026-12-11)
 - A form that needs a feature another tool sets first names that tool in `build.how`.
 - Every build is checked against the trace of its tool (`traces/<tool>.md`, corpus-discover step 4b): its guards, defaults and
   parameter rules for a writer route; the base layout and every layout rule for a field edit.
@@ -77,6 +81,9 @@ Format-specific exceptions (from the pilot, each answered by the user):
 
 - `expected.reader` and `expected.checker` use the fixed vocabulary of conventions section 3. Write what the sources say the
   reference reader and checker do, or `unobserved` when they do not say. Phase 2 observes and corrects it.
+- For a closed reference reader, a reader rule of the specification (a MUST or SHALL on what a reader does with the image) is what
+  the sources say it does: it fills `expected`, `confidence: sourced`, for Phase 2 to observe. A SHOULD, a MAY or silence is
+  `unobserved`, with the rule quoted in `notes`. (user, 2026-12-11)
 - `logical_effect` says what a correct reader should expose, in prose. Timestamps are stated raw, as stored.
 - When the result depends on a mount option, a volume setting or a reader's choice, say which in prose, or put the choice in
   `reader_parameters`.
