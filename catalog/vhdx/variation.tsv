@@ -20,7 +20,7 @@ BAT	length-count	one payload block (VirtualDiskSize at most BlockSize): single p
 BAT	length-count	typical: fixed or dynamic, more than one chunk, payload block count not a multiple of the chunk ratio (sector bitmap entries interleaved, none after the last payload entry)	case	ms-vhdx 2.5 Total BAT Entries; qemu:block/vhdx.c:890 vhdx_calc_bat_entries	VHDX-BAT-003
 BAT	encoding-case	FileOffsetMB at the smallest value of an allocated block, 1 (the first MB after the header section)	case	ms-vhdx 2.5.1	VHDX-BAT-033
 BAT	encoding-case	FileOffsetMB of 4096 or more (block at 4 GiB or beyond)	case	ms-vhdx 2.5.1 (44-bit field, 1 MB units)	VHDX-BAT-012
-BAT	encoding-case	FileOffsetMB so large that offset plus BlockSize overflows 63 bits or lies past the end of the file	invariant	qemu:block/vhdx.c:935 BAT entry offset overflow	VHDX-INV-BAT-015
+BAT	encoding-case	FileOffsetMB so large that offset plus BlockSize overflows 63 bits or lies past the end of the file	invariant	qemu:block/vhdx.c:934 BAT entry offset overflow	VHDX-INV-BAT-015
 BAT	encoding-case	FileOffsetMB zero or below the end of the header section on an allocated state	invariant	ms-vhdx 2.5.1 must reside after the header section	VHDX-INV-BAT-003
 BAT	encoding-case	Reserved bits 3-19 nonzero	case	ms-vhdx 2.5.1 Reserved MUST be 0; v1.00 line 127 Reserved not validated (rules v2 section 3)	VHDX-BAT-071
 BAT	encoding-case	last allocated block ends exactly at the end of the file (FileOffsetMB * 1 MB + BlockSize equals the file length): valid side of the lies-inside-the-file rule	case	qemu:block/vhdx.c:949 vhdx_check_bat_entries; ms-vhdx 2.5.1	VHDX-BAT-070
@@ -149,6 +149,7 @@ log	length-count	DescriptorCount 254: two descriptor sectors, both full	case	ms-
 log	length-count	DescriptorCount 255: a third descriptor sector holds one descriptor	case	ms-vhdx 2.3.1	VHDX-LOG-016
 log	length-count	EntryLength greater than LogLength	out-of-limit	qemu:block/vhdx-log.c:226 vhdx_log_hdr_is_valid	VHDX-INV-LOG-044
 log	length-count	EntryLength too small for the descriptors and data sectors DescriptorCount implies (includes EntryLength zero and DescriptorCount larger than the descriptor sectors EntryLength holds)	out-of-limit	ms-vhdx 2.3.1.1 EntryLength, DescriptorCount; qemu:block/vhdx-log.c:249 vhdx_log_hdr_is_valid	VHDX-INV-LOG-022
+log	length-count	LastFileOffset at the field maximum multiple of 1 MB (0xFFFFFFFFFFF00000)	case	ms-vhdx 2.3.1.1 LastFileOffset (8 bytes, multiple of 1 MB)	VHDX-LOG-132
 log	length-count	LogLength above 1 MB (ring holds many entries)	case	qemu-img log_size; ms-vhdx 2.2.2 LogLength	VHDX-LOG-032
 log	length-count	LogLength at the 32-bit maximum multiple of 1 MB, 0xFFF00000	case	ms-vhdx 2.2.2 LogLength (4 bytes, multiple of 1 MB)	VHDX-LOG-042
 log	length-count	LogLength not a multiple of 1 MB (below the minimum, or above 0xFFF00000 up to 0xFFFFFFFF)	out-of-limit	ms-vhdx 2.2.2 LogLength; qemu:block/vhdx-log.c:799 vhdx_parse_log	VHDX-INV-LOG-027,VHDX-INV-LOG-073
@@ -170,6 +171,7 @@ log	encoding-case	n/a	n/a	the log holds fixed binary fields only; the four signa
 log	representation	SequenceNumber carry across the 32-bit boundary (0x00000000FFFFFFFF then 0x0000000100000000)	case	ms-vhdx 2.3.1.4 SequenceHigh/SequenceLow	VHDX-LOG-122
 log	representation	SequenceNumber with nonzero upper 32 bits (SequenceHigh of the data sector nonzero)	case	ms-vhdx 2.3.1.4 SequenceHigh	VHDX-LOG-018
 log	representation	descriptor aimed at the file type identifier or a header (the first 192 KB)	case	ms-vhdx 2.2.1 (line 165); 2.2.2 (line 168); 2.3.3	VHDX-LOG-130
+log	representation	descriptor aimed at the log region itself (an entry of the active sequence)	case	ms-vhdx 2.3.3 (line 356); qemu:block/vhdx-log.c:535 entries re-read during replay	VHDX-LOG-131
 log	representation	descriptor writing a payload block data sector (user data, not a metadata structure)	case	ms-vhdx 2.3.1; 2.3.3	VHDX-LOG-091
 log	representation	descriptors updating a region table copy	case	ms-vhdx 2.2.3	VHDX-LOG-025
 log	representation	descriptors updating a sector bitmap block	case	ms-vhdx 2.4	VHDX-LOG-028

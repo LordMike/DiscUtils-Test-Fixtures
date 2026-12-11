@@ -249,6 +249,8 @@ These report properties, not a verdict, but three of them are documented results
   when the child virtual disk was created. Valid only for differencing virtual disks." get_virtual_disk_info_version.md:83-85
 - `Identifier`: "This identifier is persistently stored in the virtual disk and will not change even if the virtual disk file is copied to another
   file." get_virtual_disk_info_version.md:70-73
+- `ProviderSubtype` (`GET_VIRTUAL_DISK_INFO_PROVIDER_SUBTYPE`): "Provider-specific subtype", with the values 2 "Fixed", 3 "Dynamically expandable
+  (sparse)" and 4 "Differencing". sdk-api:virtdisk/ns-virtdisk-get_virtual_disk_info.md:130-171
 - `IsLoaded`: "currently mounted and in use" (get_virtual_disk_info.md:182-184); `FragmentationPercentage`: "The fragmentation level of the virtual disk"
   (get_virtual_disk_info.md:223-227; the enum has the same wording, get_virtual_disk_info_version.md:120-122); `Is4kAligned`
   (get_virtual_disk_info.md:175-178). Fragmentation is a measure of the virtual disk, not a validity result; how it is computed: `unobserved`.
@@ -279,7 +281,12 @@ These report properties, not a verdict, but three of them are documented results
 | ParentLocationBuffer lists the "search list" | the child's locator entries (relative_path, volume_path, absolute_win32_path), in the Windows resolution order of `ms-vhdx-reader.md` C8 | `inferred`: "parent paths present in the search list" is the locator's paths; the page does not name the keys |
 | ParentIdentifier, ParentTimestamp | `parent_linkage` of the locator and the timestamp the child records; a child that is not differencing returns nothing valid | `inferred` for the key (the text says "unique identifier of the parent"); `stated` for "valid only for differencing" |
 | Identifier | the VHDX Virtual Disk Id metadata item | `inferred` (persistently stored, survives copy: matches the item that identifies a disk; the page does not name the item) |
+| ProviderSubtype 2 Fixed, 3 Dynamically expandable (sparse), 4 Differencing (`GET_VIRTUAL_DISK_INFO_PROVIDER_SUBTYPE`, ns-virtdisk-get_virtual_disk_info.md:130-171) | a fixed file (VHDX-BLOCK-006), a dynamic file (for example VHDX-BLOCK-007), a differencing file (VHDX-DIFF-001) | `stated` for the three values; which on-disk field decides the value (File Parameters HasParent for 4; LeaveBlockAllocated or the BAT states for 2 against 3) is `inferred`, no page names it |
 | FragmentationPercentage | a property of file layout; not a corruption outcome | not an image outcome |
+
+Note (wave-8 audit): ProviderSubtype is a documented result of the closed reader that names the type form of a file; VHDX-BLOCK-006 (fixed),
+VHDX-BLOCK-007 and the dynamic bases (dynamic) and VHDX-DIFF-001 (differencing) are the forms it distinguishes. No `expected` value
+changes: the catalog's vocabulary is accept or refuse, and the call reports a property, not a verdict.
 
 ### Not documented (`unobserved`)
 - Any validity, damage or repair result; any code for a file whose headers, log, BAT or metadata are bad.
