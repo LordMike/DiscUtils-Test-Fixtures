@@ -12,7 +12,7 @@ valid file obeys, each with the edit that breaks it.
 
 ## Current as of
 
-Not current: the audit's stopping rule is not met (wave 7, 2026-12-11, confirmed 1 major finding, fixed). The catalog
+Not current: the audit's stopping rule is not met (wave 11, 2026-12-12, confirmed 4 major findings, fixed). The catalog
 was last declared complete on 2026-12-08 for these sources:
 
 - ms-vhdx: [MS-VHDX] revision 8.0 (2024-04-23), with revisions v1.00 (2012-08-25) to 7.0 and the [MS-WINERRATA] errata of
@@ -29,9 +29,12 @@ IDs are permanent from this line on: never renumbered or reused.
 
 ## State
 
-- Cases: 372 records. Live 268: 225 `hypothesis` and 43 `reader-only`. Retired 104: 46 out-of-scope (operations moved to writer
+- Cases: 375 records. Live 271: 225 `hypothesis` and 46 `reader-only`. Retired 104: 46 out-of-scope (operations moved to writer
   recipes), 44 duplicate, 14 moved-to-invariant.
-- Live cases per area: header 27, region 20, log 63, metadata 41, bat 36, sbm 26, chain 55.
+- Live cases per area: header 27, region 20, log 66, metadata 41, bat 36, sbm 26, chain 55.
+- Field edits on a qemu-img base set Required = 1 on the BAT and metadata region table entries (and recompute both table
+  checksums) wherever the record expects `reads-as-valid`: qemu-img writes Required = 0 and the specification does not say what a
+  reader does with it (audit wave 9; reader trace R10).
 - Build routes of live cases: most forms are exact field edits on a traced qemu-img base, many with a Windows virtual disk stack
   route beside them; every writer route is era `latest` (no past form needs an older writer).
 - Builds and readers traced (corpus-discover step 4b) for every live case and invariant: writer traces `traces/new-vhd.md` (with
@@ -51,16 +54,17 @@ IDs are permanent from this line on: never renumbered or reused.
   the outcome (a broken or cyclic chain: VHDX-DIFF-028, -036, VHDX-PLOC-007, VHDX-INV-DIFF-014; audit wave 6).
 - Writer recipes: 43 (`writer-recipes.jsonl`): compact, convert, mirror, resize, merge, state changes and writer behaviour.
 - Version ledger: 27 rows (recorded_as none 25, latest-driver 1, latest-tools-option 1).
-- `variation.tsv`: 534 rows over 7 objects (BAT, file identifier and headers, log, metadata, parent locator and chain, region
-  table, sector bitmap), 9 dimensions each plus `members`; 524 classes (373 case, 123 invariant, 19 out-of-limit, 9 n/a).
+- `variation.tsv`: 537 rows over 7 objects (BAT, file identifier and headers, log, metadata, parent locator and chain, region
+  table, sector bitmap), 9 dimensions each plus `members`; 527 classes (376 case, 123 invariant, 19 out-of-limit, 9 n/a).
 - `map.tsv`: 384 keys from 6 lists, 291 mapped and 93 not-relevant (on-disk: constants, spec-layout, structure-extra; invariant:
   spec-rules, error-codes, checker-outcomes). Recipe lists are vocabulary and not mapped.
 - `dups-decided.tsv`: 4,725 decided candidate pairs. `sources-skipped.tsv`: 80 files set aside.
-- Audit (corpus-audit attack waves): 7 waves, 77 auditors; confirmed per wave (major/minor): wave 1 2/3, wave 2 13/3, wave 3 4/8,
-  wave 4 4/1, wave 5 2/1, wave 6 5/3, wave 7 1/1. Every source slice has been attacked at least once (84/84 after wave 5). Waves 4
-  to 7 ran on the whole catalog (12 auditors each, twins, noise mix). Every confirmed finding of waves 1 to 7 is fixed, with the
-  sibling scan after each fix round. Twins estimate of what is still missed: 0.0 (wave 6, 2 problems in the twins' slices, both
-  twins found both).
+- Audit (corpus-audit attack waves): 11 waves, 125 auditors; confirmed per wave (major/minor): wave 1 2/3, wave 2 13/3, wave 3
+  4/8, wave 4 4/1, wave 5 2/1, wave 6 5/3, wave 7 1/1, wave 8 8/4, wave 9 4/2, wave 10 7/2, wave 11 4/0. Every source slice has
+  been attacked (84/84). Waves 4 to 11 ran on the whole catalog (12 auditors each, twins, noise mix). Every confirmed finding of
+  waves 1 to 11 is fixed, with the sibling scan after each fix round. The run stopped at its wave limit, not the stop rule; why,
+  and the step behind each finding since wave 8, are in `.corpus-work/vhdx/phase1-stop.md`. Twins: in wave 10 the two twins
+  found disjoint problems (0/7), so what is still missed cannot be estimated as small.
 - No record carries an `open` entry. `rules.md` version 3 (frozen 2026-12-11) is in force and every record was migrated to it:
   forms the text forbids with no writer are placed by what the reference reader does (VHDX-LOG-091 `reader-only`;
   VHDX-HEADER-009 moved to VHDX-INV-LAYOUT-105; VHDX-INV-LOG-001, -003, -004, -023 moved to VHDX-LOG-127, -128, -129, -126),
@@ -81,8 +85,9 @@ IDs are permanent from this line on: never renumbered or reused.
 - Question for the user: VHDX-DIFF-028, -036 and VHDX-PLOC-007 keep ValidateVirtualHardDisk `report-only` (audit wave 6
   rulings), while `traces/windows-api-outcomes.md` marks "a missing parent file is a broken link" as inferred, not stated; and
   GetVirtualDiskInformation's documented `ParentResolved = FALSE` has no action word in the catalog's checker vocabulary.
-- Wave-7 sibling left unchecked: VHDX-R-006 (Convert-VHD) says the destination "has the type form of the source" and lists
-  VHDX-DIFF-001 in `forms`, the claim wave 7 found wrong for a CreateVirtualDisk SourcePath copy.
+- Question for the user: edit `offset` is counted from the start of the named structure in some records (VHDX-HEADER-005: 32)
+  and is an absolute file offset in others (VHDX-INV-DIFF-017, VHDX-SBM-027); both are self-consistent, but the catalog needs one
+  convention (audit waves 9 and 10).
 - `find-dups.py --done` reports 836 undecided candidate pairs (904 before this round), all on the pointer signal alone (records
   citing the same reader-rule lines); no unit has decided them.
 - VHDX-INV-LOG-002 (entry checksum) is broken on the third entry of three, which reads as valid on both paths like the records moved
