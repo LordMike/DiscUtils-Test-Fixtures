@@ -1,7 +1,10 @@
 
 # Rules for `ext4` records
 
-**Version:** 3, frozen 2026-12-08. **Changes:**
+**Version:** 4, frozen 2026-12-11. **Changes:**
+- 4, 2026-12-11 (user, after the step 4b pilots): a build route may carry its own `requires` / `excludes`; a form the text
+  forbids, with no writer, is placed by what the reader does; a closed reference reader's MUST or SHALL fills `expected`.
+  Migration: the routes whose preconditions contradict the case's `requires` get their own; re-place forbidden forms by the table.
 - 3, 2026-12-08: debugfs is never a writer (user, after the Fable review: debugfs-made corruption sat beside invariants for the
   same state). Migration: re-place every case whose only writer is debugfs by the conventions table.
 - 2, 2026-12-08: placement when programs disagree (user answers to the six open questions; conventions section 3, "How to read
@@ -66,7 +69,7 @@ Format-specific exceptions (from the pilot, each answered by the user):
   A binary editor (a byte write at an offset) is never a writer, only a build method.
 - Placement follows conventions section 3, "Where a form goes". Never retire a form for lack of a writer; retire only when no reader
   could meet it, and name what absorbed it in `moved_to`.
-- A form the text forbids, with no writer, is an invariant lead.
+- A form the text forbids, with no writer: see the version 4 line below (placed by what the reader does).
 - Version 2 (user, 2026-12-08), conventions section 3 "How to read the table when the programs disagree":
   - an e2fsck abort or refusal on a form no writer produces makes it an invariant, even when the driver mounts it
     (EXT4-INV-SUPERBLOCK-010, EXT4-INV-LAYOUT-5000);
@@ -76,7 +79,15 @@ Format-specific exceptions (from the pilot, each answered by the user):
   - the getxattr 64 KiB call limit is not a driver refusal: an EA-inode value up to EXT4_XATTR_SIZE_MAX is a case and the reader
     returns it whole (EXT4-XATTR-3850).
 
+- Version 4 (user, 2026-12-11): a form the text forbids (a MUST or MUST NOT), with no writer, is placed by what the reference
+  reader or checker does: an invariant if either refuses or repairs it, a `reader-only` case if it reads as valid; the rule goes in
+  `notes`.
+
 ## 4. The build recipe
+
+- Version 4 (user, 2026-12-11): a build route that reaches the form another way than the default (a feature set later by a tune
+  tool, so off at creation) carries its own `requires` / `excludes`, which replace the case's for that route. The case's lists
+  describe the default route, which Phase 2 packs by.
 
 - `build.by: writer`: the writer and its options as Phase 2 will run them, and `era` (`latest`, or `older:<writer> <release or era>`
   when the latest no longer writes the form). The era is coarse: enough to choose a build environment.
@@ -101,6 +112,9 @@ Format-specific exceptions (from the pilot, each answered by the user):
 - `logical_effect` says what a correct reader should expose, in prose. Timestamps are stated raw, as stored.
 - When the result depends on a mount option, a volume setting or a reader's choice, say which in prose, or put the choice in
   `reader_parameters`.
+
+- Version 4 (user, 2026-12-11): for a closed reference reader, a reader rule of the specification (MUST or SHALL) fills
+  `expected` with `confidence: sourced`; a SHOULD, a MAY or silence is `unobserved`, the rule quoted in `notes`.
 
 ## 6. Pointers and confidence
 
