@@ -12,7 +12,8 @@ valid file obeys, each with the edit that breaks it.
 
 ## Current as of
 
-Complete for these sources, run finished 2026-12-08:
+Not current: the audit's stopping rule is not met (wave 5, 2026-12-11, confirmed 2 major findings, not yet fixed). The catalog
+was last declared complete on 2026-12-08 for these sources:
 
 - ms-vhdx: [MS-VHDX] revision 8.0 (2024-04-23), with revisions v1.00 (2012-08-25) to 7.0 and the [MS-WINERRATA] errata of
   2023-04-28 read for the version survey
@@ -52,6 +53,10 @@ IDs are permanent from this line on: never renumbered or reused.
 - `map.tsv`: 384 keys from 6 lists, 290 mapped and 94 not-relevant (on-disk: constants, spec-layout, structure-extra; invariant:
   spec-rules, error-codes, checker-outcomes). Recipe lists are vocabulary and not mapped.
 - `dups-decided.tsv`: 4,725 decided candidate pairs. `sources-skipped.tsv`: 80 files set aside.
+- Audit (corpus-audit attack waves): 5 waves, 53 auditors; confirmed per wave (major/minor): wave 1 2/3, wave 2 13/3, wave 3 4/8,
+  wave 4 4/1, wave 5 2/1. Every source slice has been attacked at least once (84/84 after wave 5). Waves 4 and 5 ran on the whole
+  catalog after the trace round and the version 3 migration (12 auditors each, twins, noise mix); wave 4's findings and 25
+  sibling records are fixed, wave 5's are not. Twins estimate of what is still missed: 1.7 (wave 3; not computed for waves 4-5).
 - No record carries an `open` entry. `rules.md` version 3 (frozen 2026-12-11) is in force and every record was migrated to it:
   forms the text forbids with no writer are placed by what the reference reader does (VHDX-LOG-091 `reader-only`;
   VHDX-HEADER-009 moved to VHDX-INV-LAYOUT-105; VHDX-INV-LOG-001, -003, -004, -023 moved to VHDX-LOG-127, -128, -129, -126),
@@ -66,6 +71,10 @@ IDs are permanent from this line on: never renumbered or reused.
   parent_linkage2) is recorded both ways as hypotheses; Phase 2 observation decides.
 - The spec-layout list (`spec-anchors.py`) counts a bit field from bit 0 of its own word, so the field after it gets a wrong offset
   (Metadata Table Entry Reserved2 at 24:4, truly 28); `structure-extra` holds the right offsets (SI-092, still open).
+- Wave 5's confirmed findings are not fixed: a log data descriptor aimed at the file type identifier or a header (missing form,
+  major; the trace round's lead was folded into VHDX-LOG-011's notes instead of becoming a record); VHDX-INV-LOG-029's
+  `also_breaks` lacks VHDX-INV-LAYOUT-101 (major); VHDX-INV-META-013's BAT entry counts in `how` (minor). VHDX-INV-LAYOUT-105 was
+  ruled spec-silent: the specification never says a nonzero LogGuid with no entry must be refused (Phase 2 observes).
 - `find-dups.py --done` reports 836 undecided candidate pairs (904 before this round), all on the pointer signal alone (records
   citing the same reader-rule lines); no unit has decided them.
 - VHDX-INV-LOG-002 (entry checksum) is broken on the third entry of three, which reads as valid on both paths like the records moved
