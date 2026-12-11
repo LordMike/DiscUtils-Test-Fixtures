@@ -12,8 +12,10 @@ valid file obeys, each with the edit that breaks it.
 
 ## Current as of
 
-Not current: the audit's stopping rule is not met (wave 11, 2026-12-12, confirmed 4 major findings, fixed). The catalog
-was last declared complete on 2026-12-08 for these sources:
+Accepted for Phase 2 by the user on 2026-12-11, at the audit's wave limit. The stopping rule is not met: wave 11 confirmed 4
+major findings, all fixed, and waves 8-11 confirmed 4-8 majors each. Phase 2's builds and observations are left to catch the
+residual errors; `.corpus-work/vhdx/phase1-stop.md` (local) lists the weak spots: qemu helpers, base fields, parent links and
+field maxima. The catalog was last declared complete on 2026-12-08 for these sources:
 
 - ms-vhdx: [MS-VHDX] revision 8.0 (2024-04-23), with revisions v1.00 (2012-08-25) to 7.0 and the [MS-WINERRATA] errata of
   2023-04-28 read for the version survey
