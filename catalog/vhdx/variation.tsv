@@ -169,6 +169,7 @@ log	length-count	zero descriptor with ZeroLength 0	case	ms-vhdx 2.3.1.2 ZeroLeng
 log	encoding-case	n/a	n/a	the log holds fixed binary fields only; the four signatures are fixed ASCII constants whose violations are VHDX-INV-LOG-001, -012, -017 and -020; there is no text, case or code page	
 log	representation	SequenceNumber carry across the 32-bit boundary (0x00000000FFFFFFFF then 0x0000000100000000)	case	ms-vhdx 2.3.1.4 SequenceHigh/SequenceLow	VHDX-LOG-122
 log	representation	SequenceNumber with nonzero upper 32 bits (SequenceHigh of the data sector nonzero)	case	ms-vhdx 2.3.1.4 SequenceHigh	VHDX-LOG-018
+log	representation	descriptor aimed at the file type identifier or a header (the first 192 KB)	case	ms-vhdx 2.2.1 (line 165); 2.2.2 (line 168); 2.3.3	VHDX-LOG-130
 log	representation	descriptor writing a payload block data sector (user data, not a metadata structure)	case	ms-vhdx 2.3.1; 2.3.3	VHDX-LOG-091
 log	representation	descriptors updating a region table copy	case	ms-vhdx 2.2.3	VHDX-LOG-025
 log	representation	descriptors updating a sector bitmap block	case	ms-vhdx 2.4	VHDX-LOG-028
