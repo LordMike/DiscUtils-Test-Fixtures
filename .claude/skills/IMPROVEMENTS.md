@@ -2084,3 +2084,16 @@ writes `changed-ids.txt`, no longer `fix-list.txt`, which is the driver's scope 
 granularity); an `also_breaks` missing a second rule that the edited offset breaks (a script could pair edited offsets with the
 structures other invariants protect); BAT counts in prose (4b prose numbers). The step 7 record of the VHDX worker could not be
 written here (headless permissions); this entry carries it.
+
+### SI-099: does the process beat blind scenarios? (open)
+User, 11 December 2026: deferred until Phase 1 is done. Have a model with no catalog write about 50 ext4 and 50 VHDX DiscUtils
+scenarios. Judges sort each one: covered by the catalog, a catalog gap, unbuildable, or wrong expected result. In Phase 2, count
+which DiscUtils bugs came from records a blind list would also have had.
+
+### SI-100: speed up the pipeline for the next filesystem (open)
+User, 11 December 2026: evaluate before starting a third format. Candidates:
+- Trace the builds (step 4b) before elaboration, not as a whole-catalog fix round afterwards (304 of 366 VHDX records needed fixes).
+- Fewer orchestration layers.
+- Close the driver gaps the workers bypassed: `init --force` to add steps, unit budgets, the merge queue.
+- Workers ending their turn early at a usage limit.
+- How many audit waves are really needed.
