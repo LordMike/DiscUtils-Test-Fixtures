@@ -761,7 +761,7 @@ Conventions: `-t ext4` is meant wherever a record says "mkfs.ext4"; sizes are th
 | EXT4-SB-003 (`-E revision=0`, `-j=1`) | `-E revision=0` | rev 0 superblock: no feature words, `s_first_ino 11`, `s_inode_size 128`, 128-byte inodes, no resize inode (feature zeroed after parse, but `s_reserved_gdt_blocks` was set from `-E resize` only) ; `-j` with it exits 1 |
 | EXT4-SB-065/067/068 (`-m`) | `-m 0`, `-m 50` | `s_r_blocks_count = 0` / `blocks/2` (tune2fs `-r` is not mke2fs `-r`) |
 | EXT4-SB-022/023/4000 (`-L`), -031 (`-M`) | see section 15 | 16 bytes without NUL at exactly 16; label bytes verbatim |
-| EXT4-SPECIAL-002 (`-l file`) | bad-block list | inode 1: block-mapped, `i_blocks = (bad + indirect blocks) * BS/512`, `i_size = bad_count * BS`; bad blocks marked used before tables |
+| EXT4-SPECIAL-002 (`-l file`) | bad-block list | inode 1: block-mapped, `i_blocks = bad_count * BS/512` (data blocks only; indirect blocks are not counted: `ext2fs_iblk_set(bad_block_count)`, `lib/ext2fs/bb_inode.c:132, 225-231`; corrected in the trace round, w0-special-1), `i_size = bad_count * BS`; bad blocks marked used before tables |
 | EXT4-SPECIAL-003, EXT4-OWNER-005, EXT4-HURD-002 (`-E root_owner`, `root_perms`) | | root inode 2 rewritten: `i_uid/i_gid` with high halves (`4294967295:4294967295` fits both), mode `S_IFDIR | perms` |
 | EXT4-XATTR-028 (`-E root_selinux`) | | root inode xattr in-inode (256-byte) or EA block between root dir and lost+found (128-byte) |
 | EXT4-JOURNAL-007/960/1081 (`journal_dev`) | `-O journal_dev [-b 1024] [,metadata_csum]` | section 19: superblock at byte 1024, jsb at block 2 (BS 1024) / block 1, whole device zeroed |
