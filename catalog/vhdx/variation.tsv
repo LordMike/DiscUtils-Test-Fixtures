@@ -164,6 +164,7 @@ log	length-count	ring full to one sector short	case	qemu:block/vhdx-log.c:197 vh
 log	length-count	several entries filling the whole ring, no free sector	case	ms-vhdx 2.3; 2.3.3 step 6	VHDX-LOG-088
 log	length-count	several entries in one sequence	case	ms-vhdx 2.3.2	VHDX-LOG-004
 log	length-count	typical: log region of 1 MB (smallest valid LogLength, 1 MB-aligned LogOffset) holding no entry	case	ms-vhdx 2.2.2 LogLength; qemu:block/vhdx.h:22 DEFAULT_LOG_SIZE	VHDX-LOG-031
+log	length-count	zero descriptor ZeroLength at the field maximum (largest 4 KB multiple)	case	ms-vhdx 2.3.1.2 ZeroLength (8 bytes, multiple of 4 KB); qemu:block/vhdx-log.c:476	VHDX-LOG-133
 log	length-count	zero descriptor covering exactly one 4 KB sector	case	ms-vhdx 2.3.1.2 ZeroLength	VHDX-LOG-010
 log	length-count	zero descriptor covering more than one sector	case	ms-vhdx 2.3.1.2 ZeroLength	VHDX-LOG-022
 log	length-count	zero descriptor with ZeroLength 0	case	ms-vhdx 2.3.1.2 ZeroLength	VHDX-LOG-061
