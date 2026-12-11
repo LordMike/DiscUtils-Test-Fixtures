@@ -28,19 +28,22 @@ IDs are permanent from this line on: never renumbered or reused.
 
 ## State
 
-- Cases: 366 records. Live 263: 226 `hypothesis` (138 confidence sourced, 88 hypothesis) and 37 `reader-only` (23 sourced, 14
-  hypothesis). Retired 103: 46 out-of-scope (operations moved to writer recipes), 44 duplicate, 13 moved-to-invariant.
+- Cases: 367 records. Live 264: 227 `hypothesis` and 37 `reader-only`. Retired 103: 46 out-of-scope (operations moved to writer
+  recipes), 44 duplicate, 13 moved-to-invariant.
 - Live cases per area: header 28, region 20, log 57, metadata 41, bat 36, sbm 26, chain 55.
-- Build routes of live cases: 165 field edits, 110 by the Windows virtual disk stack, 18 by qemu-img, 1 by Disk2vhd; every writer
-  route is era `latest` (no past form needs an older writer).
-- Builds traced (corpus-discover step 4b) for the region, log, metadata and differencing areas and their invariants only:
-  `traces/new-vhd.md`, `traces/createvirtualdisk.md` (closed writer, from documentation) and `traces/qemu-img.md` (qemu
-  `block/vhdx*.c`), with base layouts. The other areas' builds are not traced yet.
+- Build routes of live cases: most forms are exact field edits on a traced qemu-img base, many with a Windows virtual disk stack
+  route beside them; every writer route is era `latest` (no past form needs an older writer).
+- Builds and readers traced (corpus-discover step 4b) for every live case and invariant: writer traces `traces/new-vhd.md` (with
+  the cmdlets' parameter sets), `traces/createvirtualdisk.md` (closed writer, from documentation) and `traces/qemu-img.md` (qemu
+  `block/vhdx*.c`, with base layouts); reader traces `traces/qemu-reader.md`, `traces/qemu-reader-log.md` (qemu, branch by
+  branch) and `traces/ms-vhdx-reader.md` (the specification's reader rules for the closed reference reader). Each trace ends with
+  its corrections. Every live record was checked against them and reviewed; `expected` follows the reader traces.
 - Invariants: 129 records. Live 103 (82 sourced, 21 hypothesis), all `hypothesis` status. Retired 26: 13 moved-to-case, 10
   moved-to-invariant, 3 out-of-scope.
 - Live invariants per area: INV-BAT 14, INV-DIFF 18, INV-LAYOUT 22, INV-LOG 28, INV-META 21.
-- Expected reader action of live invariants: 96 `unobserved` on every path; 3 `refuses-attach`; 3 `refuses-attach` on mount with
-  other paths `unobserved`; 1 `refuse-mount`. Every checker action (Test-VHD, Msvm ValidateVirtualHardDisk) is `unobserved`.
+- Expected reader action: decided by the specification's reader rules where a rule decides it, otherwise `unobserved`; qemu's
+  outcome is stated from its code where a record names it. Every checker action (Test-VHD, Msvm ValidateVirtualHardDisk) is
+  `unobserved`.
 - Writer recipes: 43 (`writer-recipes.jsonl`): compact, convert, mirror, resize, merge, state changes and writer behaviour.
 - Version ledger: 27 rows (recorded_as none 25, latest-driver 1, latest-tools-option 1).
 - `variation.tsv`: 529 rows over 7 objects (BAT, file identifier and headers, log, metadata, parent locator and chain, region
@@ -48,7 +51,8 @@ IDs are permanent from this line on: never renumbered or reused.
 - `map.tsv`: 384 keys from 6 lists, 290 mapped and 94 not-relevant (on-disk: constants, spec-layout, structure-extra; invariant:
   spec-rules, error-codes, checker-outcomes). Recipe lists are vocabulary and not mapped.
 - `dups-decided.tsv`: 4,725 decided candidate pairs. `sources-skipped.tsv`: 80 files set aside.
-- No record has an `open` entry. `rules.md` version 2 (frozen 2026-12-08) is in force.
+- Three records carry an `open` entry, each a placement question for the user: VHDX-LOG-091, VHDX-HEADER-009 and
+  VHDX-INV-LOG-023. `rules.md` version 2 (frozen 2026-12-08) is in force.
 
 ## Known gaps
 
@@ -59,6 +63,9 @@ IDs are permanent from this line on: never renumbered or reused.
   parent_linkage2) is recorded both ways as hypotheses; Phase 2 observation decides.
 - The spec-layout list (`spec-anchors.py`) counts a bit field from bit 0 of its own word, so the field after it gets a wrong offset
   (Metadata Table Entry Reserved2 at 24:4, truly 28); `structure-extra` holds the right offsets (SI-092, still open).
+- `rules.md` does not say whether a specification rule counts as the reference reader saying what it does; most records state
+  `reads-as-valid` where a rule decides it, a few still say `unobserved` for the same rule.
+- The audit waves ran before step 4b changed most records; the catalog has not been audited since.
 - `rules.md` and some record notes still name the files from before the flat layout: `writers.tsv` is now `sources.json`
   `writers`, `checkpoints.json` is `sources.json` `survey`, and `anchors/...` lists are regenerated into
   `.corpus-work/vhdx/lists/`.
@@ -72,11 +79,10 @@ IDs are permanent from this line on: never renumbered or reused.
 - Version survey: cut-off Windows 8 / Windows Server 2012 with [MS-VHDX] v1.00 (2012-08-25), decided by the user. Checkpoints:
   v1.00 (Windows 8 / Server 2012) and revision 1.0 (2016-07-14, assumed in use, not dated further by user decision); the ledger
   rows each covers are in `sources.json` `survey.releases`.
-- Field edits: 165 live cases and every invariant break are built by exact field edits. No document gives the layout of a fresh
-  Windows file (`traces/new-vhd.md`), so traced areas put their edits on the qemu-img bases `traces/qemu-img.md` lays out (8 MiB
-  file, log at 1 MiB, BAT at 2 MiB, metadata at 3 MiB, Required 0 in the region table), or state offsets as expressions of named
-  fields of a Windows base (differencing forms, which qemu cannot create). Untraced areas still assume the 4 MB New-VHD layout;
-  Phase 2 checks these preconditions before editing.
+- Field edits: most live cases and every invariant break are built by exact field edits. No document gives the layout of a fresh
+  Windows file (`traces/new-vhd.md`), so edits sit on the qemu-img bases `traces/qemu-img.md` lays out (8 MiB file, log at 1 MiB,
+  BAT at 2 MiB, metadata at 3 MiB, Required 0 in the region table), or state offsets as expressions of named fields of a Windows
+  base (differencing forms, which qemu cannot create); Phase 2 reads those fields from the built file before editing.
 - Observations: every invariant needs what Windows (attach, read, write) and Test-VHD / ValidateVirtualHardDisk do with it.
   VHDX-INV-BAT-062 (FileOffsetMB nonzero where reserved) stays an invariant for Phase 2; VHDX-INV-BAT-063 (padding entries of a
   differencing BAT) stays an invariant and moves to a case if Windows ignores the padding entries.
