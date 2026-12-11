@@ -17,10 +17,10 @@ rule, not only the one the ruling names: a fix can break a second rule.
 **2. Look for siblings.** A confirmed fault is usually a mechanism, not a typo: a writer option with a precondition, a base image
 whose features changed, a constant misread. Search the catalog (`Grep` over `catalog/{fs}/*.jsonl`) for other records that use the
 same writer and option, the same base, the same constant or the same claim. Check each against the same evidence. Fix those in your
-`fix-list.txt` scope; list the others (ID, one line why) in your notes for the orchestrator.
+scope (the records of `given.jsonl`); list the others (ID, one line why) in your notes for the orchestrator.
 
 **3. Write.** `{folder}/out.jsonl`: every record of `given.jsonl`, changed or not, one per line in the same order, plus any sibling
-you fixed. `{folder}/fix-list.txt`: one ID per line, each record you changed. `{folder}/notes.md`: per ruling, what you changed or
+you fixed. `{folder}/changed-ids.txt`: one ID per line, each record you changed. `{folder}/notes.md`: per ruling, what you changed or
 why not; the siblings you checked, fixed and listed. Then check your work:
 `python tools/corpus/common/lint-catalog.py {folder}/out.jsonl --kind {kind} --catalog catalog/{fs} --done`. If you have no shell,
 say so in the notes and the orchestrator runs it.

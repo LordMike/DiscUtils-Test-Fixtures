@@ -2070,3 +2070,17 @@ Open for the user: `requires` is record-wide, while routes that reach a feature 
 pilot's 25 disputes).
 **Open.** Whether traces should be structured: the VHDX pilot suggests a JSONL of parameter sets and mandatory options per tool, so a
 script can catch a missing mandatory option in a sub-step; layouts and guards stay prose.
+
+### SI-098: a fix reaches the record judged, not its siblings
+**Found by** VHDX audit waves 4 and 5 (11 December 2026). After the whole-catalog step 4b round, majors fell 13, 4, 4, 2 over waves
+2 to 5. Of wave 4's four majors, two were the same fault left in a sibling of a record already fixed (VHDX-DIFF-025 kept the relative
+`-ParentPath` that VHDX-DIFF-044 lost in the trace round). Fix units are told to search for siblings and did (22 fixed), but a scan
+of the text the fixes removed still found one more (VHDX-INV-BAT-063 describing its base with the old relative path).
+**Change.** `tools/corpus/common/sibling-scan.py catalog/<fs> --since <rev>` word-diffs every changed record against REV and lists
+live records that still carry a removed span (only spans with an option, path, number or field name: plain prose is skipped). Run
+after each merged fix wave (corpus-audit step 6) and each merged wave of check units (step 4b); one unit checks the hits. fix-brief
+writes `changed-ids.txt`, no longer `fix-list.txt`, which is the driver's scope file.
+**Wave 5's remaining classes** (not changed yet): a lead folded into another record's notes instead of a record (step 4
+granularity); an `also_breaks` missing a second rule that the edited offset breaks (a script could pair edited offsets with the
+structures other invariants protect); BAT counts in prose (4b prose numbers). The step 7 record of the VHDX worker could not be
+written here (headless permissions); this entry carries it.
