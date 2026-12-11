@@ -267,8 +267,8 @@ Rules file question not answered by `rules.md`: none that blocks; points for the
   (File Parameters, Virtual Disk Size, Page 83, Logical Sector Size, Physical Sector Size, Parent Locator); an unknown item with IsRequired (bit 2,
   `data_bits & 0x04`) -> -ENOTSUP [750-755]; an unknown item without IsRequired (user or not, IsUser is not tested) is ignored [750]. Known-item flags
   (IsUser, IsVirtualDisk, IsRequired), entry offsets and lengths, and entry reserved words are NOT validated. After the loop: the five known items (all but
-  Parent Locator) must all be present, else -ENOTSUP [758-761] (a missing Page 83 item also refuses). Then reads File Parameters at `entry.offset` [763-768].
-  - File Parameters HasParent (bit 1): Parent Locator present -> -ENOTSUP "temp, until differencing files are supported"; absent -> -EINVAL [783-794]. This
+  Parent Locator) must all be present, else -ENOTSUP [758-761] (a missing Page 83 item also refuses). The test is equality with META_ALL_PRESENT (0x1F, locator bit 0x20 excluded, vhdx.c:125-130), so a Parent Locator entry (bit 0x20 set, present 0x3F) also gives -ENOTSUP here, whatever HasParent says: qemu opens no file that carries a locator entry. Then reads File Parameters at `entry.offset` [763-768].
+  - File Parameters HasParent (bit 1), reached only without a locator entry: absent locator -> -EINVAL [783-794]; with a locator entry the branch at 784-787 returns -ENOTSUP "temp, until differencing files are supported" but is dead code, the open having failed at 758-760. This
     runs BEFORE the size and block-size checks. LeaveBlocksAllocated is read but not acted on (no fixed/dynamic distinction on open).
   - Reads VirtualDiskSize (8), LogicalSectorSize (4), PhysicalSectorSize (4) [799-825]. `virtual_disk_size > 64 TiB` -> -EFBIG [828-831]. `block_size`
     < 1 MiB or > 256 MiB -> -EINVAL [836-840]. `logical_sector_size != 512` -> -ENOTSUP (4096 not supported) [843-846]. Then power-of-two checks

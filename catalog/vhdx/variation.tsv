@@ -151,7 +151,7 @@ log	length-count	EntryLength greater than LogLength	out-of-limit	qemu:block/vhdx
 log	length-count	EntryLength too small for the descriptors and data sectors DescriptorCount implies (includes EntryLength zero and DescriptorCount larger than the descriptor sectors EntryLength holds)	out-of-limit	ms-vhdx 2.3.1.1 EntryLength, DescriptorCount; qemu:block/vhdx-log.c:249 vhdx_log_hdr_is_valid	VHDX-INV-LOG-022
 log	length-count	LogLength above 1 MB (ring holds many entries)	case	qemu-img log_size; ms-vhdx 2.2.2 LogLength	VHDX-LOG-032
 log	length-count	LogLength at the 32-bit maximum multiple of 1 MB, 0xFFF00000	case	ms-vhdx 2.2.2 LogLength (4 bytes, multiple of 1 MB)	VHDX-LOG-042
-log	length-count	LogLength not a multiple of 1 MB (below the minimum, or above 0xFFF00000 up to 0xFFFFFFFF)	out-of-limit	ms-vhdx 2.2.2 LogLength; qemu:block/vhdx-log.c:799 vhdx_parse_log	VHDX-INV-LOG-027
+log	length-count	LogLength not a multiple of 1 MB (below the minimum, or above 0xFFF00000 up to 0xFFFFFFFF)	out-of-limit	ms-vhdx 2.2.2 LogLength; qemu:block/vhdx-log.c:799 vhdx_parse_log	VHDX-INV-LOG-027,VHDX-INV-LOG-048
 log	length-count	LogLength zero with LogGuid zero (no log region)	case	ms-vhdx 2.2.2 LogLength (zero is a multiple of 1 MB); qemu:block/vhdx-log.c:792 vhdx_parse_log	VHDX-LOG-087
 log	length-count	LogLength zero with a nonzero LogGuid (empty candidate sequence: fail to open)	invariant	ms-vhdx 2.3.3; qemu:block/vhdx-log.c:795 vhdx_parse_log (reader choice: skip)	VHDX-INV-LOG-024
 log	length-count	ZeroLength not a multiple of 4 KB	out-of-limit	ms-vhdx 2.3.1.2 ZeroLength	VHDX-INV-LOG-014
@@ -228,6 +228,7 @@ log	damage-interrupted	FlushedFileOffset not a multiple of 1 MB	invariant	ms-vhd
 log	damage-interrupted	LastFileOffset not a multiple of 1 MB	invariant	ms-vhdx 2.3.1.1 LastFileOffset	VHDX-INV-LOG-010
 log	damage-interrupted	LogGuid nonzero and no valid sequence	invariant	ms-vhdx 2.3.3	VHDX-INV-LOG-024
 log	damage-interrupted	LogGuid zero while the region still holds entry bytes (log already replayed)	case	ms-vhdx 2.2.2 LogGuid	VHDX-LOG-002
+log	damage-interrupted	LogOffset below 1 MB (log inside the header section)	out-of-limit	ms-vhdx@4.0 2.2.2 LogOffset MUST be at least 1 MB; qemu:block/vhdx-log.c:777 vhdx_parse_log	VHDX-INV-LOG-047
 log	damage-interrupted	LogOffset not a multiple of 1 MB	invariant	ms-vhdx 2.2.2 LogOffset	VHDX-INV-LOG-028
 log	damage-interrupted	Tail not a multiple of 4 KB	case	ms-vhdx 2.3.1.1 Tail	VHDX-LOG-129
 log	damage-interrupted	data descriptor FileOffset not a multiple of 4 KB	invariant	ms-vhdx 2.3.1.3 FileOffset	VHDX-INV-LOG-018

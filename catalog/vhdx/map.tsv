@@ -257,7 +257,7 @@ error-codes	Status is unknown|validatevirtualharddisk-msvm-imagemanagementservic
 error-codes	System is in use|validatevirtualharddisk-msvm-imagemanagementservice|32774	not-relevant	the page gives the name only; no cited line ties this return value to a structure of the file
 error-codes	System is not available|validatevirtualharddisk-msvm-imagemanagementservice|32777	not-relevant	the page gives the name only; no cited line ties this return value to a structure of the file
 error-codes	Timeout|validatevirtualharddisk-msvm-imagemanagementservice|32772	not-relevant	the page gives the name only; no cited line ties this return value to a structure of the file
-error-codes	Vhd differencing chain cycle detected|validatevirtualharddisk-msvm-imagemanagementservice|32787	not-relevant	the cited line names a chain-cycle detection; no invariant in invariants.jsonl states a rule about cycles or chain shape
+error-codes	Vhd differencing chain cycle detected|validatevirtualharddisk-msvm-imagemanagementservice|32787	VHDX-INV-DIFF-014	
 spec-rules	2#1|2 Structures|MUST	not-relevant	byte-order convention for every field; a swapped field is a changed value, covered by the invariant of that field
 spec-rules	2.2#1|2.2 Header Section|MUST	not-relevant	rule on program behaviour (maintain unsupported structures); the stored-bytes rule is the Required-region invariant VHDX-INV-LAYOUT-019
 spec-rules	2.2#2|2.2 Header Section|MUST	VHDX-INV-LAYOUT-019	
