@@ -162,7 +162,7 @@ spec-layout	LeadingBytes|2.3.1.3 Data Descriptor|8:8	VHDX-LOG-011
 spec-layout	Length|2.2.3.2 Region Table Entry|24:4	VHDX-REGION-001,VHDX-LAYOUT-003	
 spec-layout	Length|2.6.1.2 Metadata Table Entry|20:4	VHDX-USERMETA-005,VHDX-USERMETA-006,VHDX-USERMETA-002	
 spec-layout	LocatorType|2.6.2.6.1 Parent Locator Header|0:16	VHDX-PLOC-001	
-spec-layout	LogGuid|2.2.2 Headers|48:16	VHDX-HEADER-001,VHDX-LOG-001,VHDX-HEADER-009,VHDX-HEADER-014,VHDX-HEADER-005,VHDX-HEADER-010	
+spec-layout	LogGuid|2.2.2 Headers|48:16	VHDX-HEADER-001,VHDX-LOG-001,VHDX-INV-LAYOUT-105,VHDX-HEADER-014,VHDX-HEADER-005,VHDX-HEADER-010	
 spec-layout	LogGuid|2.3.1.1 Entry Header|32:16	VHDX-LOG-003,VHDX-LOG-006	
 spec-layout	LogLength|2.2.2 Headers|68:4	VHDX-HEADER-001,VHDX-LOG-031,VHDX-HEADER-005	
 spec-layout	LogOffset|2.2.2 Headers|72:8	VHDX-HEADER-001,VHDX-LOG-031,VHDX-HEADER-005,VHDX-LAYOUT-004	
@@ -295,8 +295,8 @@ spec-rules	2.3#1|2.3 Log|MUST	not-relevant	describes what the log holds (definit
 spec-rules	2.3#2|2.3 Log|MUST	not-relevant	rule on program behaviour (what the log is used for); retired invariants LOG-025 and LOG-026 moved to recipes VHDX-R-015 and VHDX-R-016
 spec-rules	2.3.1#1|2.3.1 Log Entry|MUST	VHDX-INV-LOG-022	
 spec-rules	2.3.1.1#10|2.3.1.1 Entry Header|SHOULD	not-relevant	SHOULD on the value a writer chooses; no MUST on stored bytes
-spec-rules	2.3.1.1#1|2.3.1.1 Entry Header|MUST	VHDX-INV-LOG-001	
-spec-rules	2.3.1.1#2|2.3.1.1 Entry Header|MUST	VHDX-INV-LOG-003,VHDX-INV-LOG-004	
+spec-rules	2.3.1.1#1|2.3.1.1 Entry Header|MUST		rules v3 (user, 2026-12-11): a break of this MUST reads as valid (the earlier entries stay the active sequence), so the form is the reader-only case VHDX-LOG-127, not an invariant
+spec-rules	2.3.1.1#2|2.3.1.1 Entry Header|MUST		rules v3 (user, 2026-12-11): a break of this MUST reads as valid (the earlier entries stay the active sequence), so the form is the reader-only case VHDX-LOG-128, VHDX-LOG-129, not an invariant
 spec-rules	2.3.1.1#4|2.3.1.1 Entry Header|MUST	not-relevant	Reserved: v1.00 says Reserved contents are not interpreted or validated (rules v2 section 3, user 2026-12-08); nonzero is a reader-only form (VHDX-LOG-123), not a failure
 spec-rules	2.3.1.1#5|2.3.1.1 Entry Header|MUST NOT	VHDX-INV-LOG-008	
 spec-rules	2.3.1.1#6|2.3.1.1 Entry Header|MUST	not-relevant	rule on a writer step (file size at the time of the entry); retired invariant LOG-031 moved to recipe VHDX-R-017
@@ -318,7 +318,7 @@ spec-rules	2.3.1.4#1|2.3.1.4 Data Sector|MUST	VHDX-INV-LOG-020
 spec-rules	2.3.1.4#2|2.3.1.4 Data Sector|MUST	VHDX-INV-LOG-021	
 spec-rules	2.3.1.4#3|2.3.1.4 Data Sector|MUST	VHDX-INV-LOG-030	
 spec-rules	2.3.2#1|2.3.2 Log Sequence|MUST	not-relevant	a rule on what an implementation ensures when it checks a sequence (program behaviour); the stored-byte rules are row:73 and the entry rules
-spec-rules	2.3.2#2|2.3.2 Log Sequence|MUST	VHDX-INV-LOG-008,VHDX-INV-LOG-023	
+spec-rules	2.3.2#2|2.3.2 Log Sequence|MUST	VHDX-INV-LOG-008	
 spec-rules	2.3.3#1|2.3.3 Log Replay|MUST	not-relevant	rule on program behaviour (replay before other I/O); the replay forms are feature cases VHDX-LOG-003 and VHDX-LOG-004
 spec-rules	2.3.3#2|2.3.3 Log Replay|MUST NOT	not-relevant	rule on program behaviour (an implementation without replay does not open the file)
 spec-rules	2.3.3#3|2.3.3 Log Replay|MUST	VHDX-INV-LOG-024	
@@ -377,7 +377,7 @@ spec-rules	2.6.2.6.3#6|2.6.2.6.3 VHDX Parent Locator|MUST	VHDX-INV-DIFF-012
 spec-rules	5#1|5 Appendix A: Product Behavior|SHOULD	not-relevant	generic statement that SHOULD and SHOULD NOT prescriptions are product behaviour; it names no structure and states no rule on stored bytes
 spec-rules	5#2|5 Appendix A: Product Behavior|MAY	not-relevant	generic statement about the term MAY; it names no structure and states no rule on stored bytes
 spec-rules	2.2.2#13|2.2.2 Headers|MUST	VHDX-INV-LOG-027	
-spec-rules	2.3.1.1#3|2.3.1.1 Entry Header|MUST	VHDX-INV-LOG-004	
+spec-rules	2.3.1.1#3|2.3.1.1 Entry Header|MUST		rules v3 (user, 2026-12-11): a break of this MUST reads as valid (the earlier entries stay the active sequence), so the form is the reader-only case VHDX-LOG-129, not an invariant
 spec-rules	2.3.1.1#11|2.3.1.1 Entry Header|MUST	VHDX-INV-LOG-010	
 spec-rules	2.3.1.2#5|2.3.1.2 Zero Descriptor|MUST	VHDX-INV-LOG-015	
 spec-rules	2.6.2.6.2#3|2.6.2.6.2 Parent Locator Entry|MUST	VHDX-INV-DIFF-002	

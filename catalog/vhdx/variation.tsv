@@ -121,7 +121,7 @@ file identifier and headers	version-feature	LogVersion nonzero with LogGuid zero
 file identifier and headers	version-feature	Version other than 1 in the current or only valid header (also beside a valid Version-1 header with lower SequenceNumber)	invariant	ms-vhdx 2.2.2 Version MUST be 1; qemu:block/vhdx.c:455 vhdx_parse_header	VHDX-INV-LAYOUT-009
 file identifier and headers	version-feature	differencing disk with a dirty log (log feature crossed with the disk type)	case	ms-vhdx 2.5.1.1; 2.3.3 (owned by the log object)	VHDX-LOG-082
 file identifier and headers	version-feature	differencing disk: DataWriteGuid is the identity the child's parent_linkage names	invariant	ms-vhdx 2.2.2 DataWriteGuid; 2.6.2.6 (the parent locator, owned by the chain object)	VHDX-INV-DIFF-009
-file identifier and headers	version-feature	log in use: LogGuid nonzero in the current header; or 4096-byte logical (and physical) sectors with a dirty log (log feature crossed with the sector-size feature)	case	ms-vhdx 2.2.2 LogGuid	VHDX-HEADER-009
+file identifier and headers	version-feature	log in use: LogGuid nonzero in the current header; or 4096-byte logical (and physical) sectors with a dirty log (log feature crossed with the sector-size feature)	case	ms-vhdx 2.2.2 LogGuid	VHDX-LOG-003
 file identifier and headers	version-feature	typical: Version 1 and LogVersion 0	case	ms-vhdx 2.2.2 Version, LogVersion	VHDX-HEADER-015
 file identifier and headers	redundancy	both valid; the noncurrent header holds older values (an update interrupted between the two passes, or a stale copy)	case	ms-vhdx 2.2.2.1	VHDX-HEADER-005
 file identifier and headers	redundancy	noncurrent header LogOffset or LogLength differs from the current header (the reader uses the current header only)	case	ms-vhdx 2.2.2.1	VHDX-LOG-121
@@ -133,6 +133,7 @@ file identifier and headers	redundancy	two copies that agree byte for byte, equa
 file identifier and headers	redundancy	two valid copies with equal SequenceNumber and different content (no current header)	invariant	ms-vhdx 2.2.2 SequenceNumber (no current header: corrupt)	VHDX-INV-LAYOUT-004
 file identifier and headers	redundancy	typical: both headers valid and current in content, SequenceNumbers N and N+1 (after the second update pass)	case	ms-vhdx 2.2.2.1	VHDX-HEADER-014
 file identifier and headers	damage-interrupted	LogGuid nonzero and LogLength zero	invariant	ms-vhdx 2.3.3 (empty candidate sequence); qemu:block/vhdx-log.c:795 vhdx_parse_log (the reader skips)	VHDX-INV-LOG-024
+file identifier and headers	damage-interrupted	LogGuid nonzero in the current header with no valid log entry (empty log)	invariant	ms-vhdx 2.2.2 LogGuid; ms-vhdx 2.3.3	VHDX-INV-LAYOUT-105
 file identifier and headers	damage-interrupted	file cut after the header section but inside the log, the BAT region or the metadata region while LogGuid is nonzero or the table names the structure	invariant	ms-vhdx 2.2.2 LogOffset; 2.1; ref:log VHDX-INV-LOG-011 (FlushedFileOffset above the file size)	VHDX-INV-LAYOUT-102
 file identifier and headers	damage-interrupted	file cut inside an allocated payload block (BAT entry places the block past the end of the file)	invariant	qemu:block/vhdx.c:907 vhdx_check_bat_entries	VHDX-INV-BAT-015
 file identifier and headers	damage-interrupted	header checksum wrong: stale after an edit, or computed over fewer than 4096 bytes	invariant	ms-vhdx 2.2.2 Checksum	VHDX-INV-LAYOUT-003
@@ -190,7 +191,7 @@ log	ordering	entry header in the last sector of the log	case	qemu:block/vhdx-log
 log	ordering	equal SequenceNumbers at two offsets	case	ms-vhdx 2.3.3 steps 3 and 5	VHDX-LOG-076
 log	ordering	head Tail naming a position outside the sequence it ends	invariant	ms-vhdx 2.3.1.1 Tail; 2.3.3 step 4	VHDX-INV-LOG-005
 log	ordering	one entry split across the ring end (descriptor sectors at the end, data sectors from offset 0)	case	qemu:block/vhdx-log.c:100 vhdx_log_inc_idx	VHDX-LOG-081
-log	ordering	sequence with a gap in numbers (next entry is not previous+1)	invariant	ms-vhdx 2.3.2	VHDX-INV-LOG-023
+log	ordering	sequence with a gap in numbers (next entry is not previous+1)	case	ms-vhdx 2.3.2	VHDX-LOG-126
 log	ordering	sequence with a gap in space (unwritten sectors between two entries)	case	ms-vhdx 2.3.3 steps 3 and 4	VHDX-LOG-085
 log	ordering	several descriptors write the same file offset (replay order decides)	case	ms-vhdx 2.3.3 (replay in order)	VHDX-LOG-024
 log	ordering	smallest SequenceNumber, 1	case	ms-vhdx 2.3.1.1 SequenceNumber	VHDX-LOG-003
@@ -221,13 +222,13 @@ log	redundancy	noncurrent header's LogGuid differs from the current header's	cas
 log	redundancy	number of data sectors differs from the number of data descriptors	invariant	ms-vhdx 2.3.1	VHDX-INV-LOG-022
 log	redundancy	typical: both headers carry the same LogGuid, LogOffset and LogLength	case	ms-vhdx 2.2.2	VHDX-LOG-031
 log	redundancy	zero descriptor SequenceNumber differs from the entry header's	invariant	ms-vhdx 2.3.1.2 SequenceNumber	VHDX-INV-LOG-016
-log	damage-interrupted	EntryLength not a multiple of 4 KB	invariant	ms-vhdx 2.3.1.1 EntryLength	VHDX-INV-LOG-003
+log	damage-interrupted	EntryLength not a multiple of 4 KB	case	ms-vhdx 2.3.1.1 EntryLength	VHDX-LOG-128
 log	damage-interrupted	FlushedFileOffset not a multiple of 1 MB	invariant	ms-vhdx 2.3.1.1 FlushedFileOffset	VHDX-INV-LOG-009
 log	damage-interrupted	LastFileOffset not a multiple of 1 MB	invariant	ms-vhdx 2.3.1.1 LastFileOffset	VHDX-INV-LOG-010
 log	damage-interrupted	LogGuid nonzero and no valid sequence	invariant	ms-vhdx 2.3.3	VHDX-INV-LOG-024
 log	damage-interrupted	LogGuid zero while the region still holds entry bytes (log already replayed)	case	ms-vhdx 2.2.2 LogGuid	VHDX-LOG-002
 log	damage-interrupted	LogOffset not a multiple of 1 MB	invariant	ms-vhdx 2.2.2 LogOffset	VHDX-INV-LOG-028
-log	damage-interrupted	Tail not a multiple of 4 KB	invariant	ms-vhdx 2.3.1.1 Tail	VHDX-INV-LOG-004
+log	damage-interrupted	Tail not a multiple of 4 KB	case	ms-vhdx 2.3.1.1 Tail	VHDX-LOG-129
 log	damage-interrupted	data descriptor FileOffset not a multiple of 4 KB	invariant	ms-vhdx 2.3.1.3 FileOffset	VHDX-INV-LOG-018
 log	damage-interrupted	data descriptor signature not 'desc'	invariant	ms-vhdx 2.3.1.3 DataSignature	VHDX-INV-LOG-017
 log	damage-interrupted	data sector signature not 'data'	invariant	ms-vhdx 2.3.1.4 DataSignature	VHDX-INV-LOG-020
@@ -235,7 +236,7 @@ log	damage-interrupted	dirty log ends in a torn entry after a valid sequence	cas
 log	damage-interrupted	dirty log in the parent of a differencing child	case	ms-vhdx 2.3.3; owned by area chain	VHDX-DIFF-031
 log	damage-interrupted	dirty log: valid sequence to replay at open	case	ms-vhdx 2.3.3	VHDX-LOG-003
 log	damage-interrupted	entry Checksum does not match	invariant	ms-vhdx 2.3.1.1 Checksum	VHDX-INV-LOG-002
-log	damage-interrupted	entry Signature not 'loge'	invariant	ms-vhdx 2.3.1.1 Signature	VHDX-INV-LOG-001
+log	damage-interrupted	entry Signature not 'loge'	case	ms-vhdx 2.3.1.1 Signature	VHDX-LOG-127
 log	damage-interrupted	entry header Reserved nonzero	case	ms-vhdx 2.3.1.1 Reserved; v1.00 line 127 Reserved not validated (rules v2 section 3)	VHDX-LOG-123
 log	damage-interrupted	file truncated inside the log region (LogOffset+LogLength beyond the end)	invariant	ms-vhdx 2.2.2 LogOffset	VHDX-INV-LOG-040
 log	damage-interrupted	file truncated to less than the head entry's FlushedFileOffset	invariant	ms-vhdx 2.3.3	VHDX-INV-LOG-011
@@ -411,6 +412,7 @@ parent locator and chain	redundancy	typical: parent_linkage equals the parent Da
 parent locator and chain	damage-interrupted	KeyOffset or KeyLength zero	invariant	ms-vhdx 2.6.2.6.2; v1.00 line 541 key values greater than zero	VHDX-INV-DIFF-002
 parent locator and chain	damage-interrupted	KeyOffset or ValueOffset outside the item (or a string extent past its end)	invariant	ms-vhdx 2.6.2.6.2	VHDX-INV-DIFF-003
 parent locator and chain	damage-interrupted	Reserved of the locator header not 0	case	ms-vhdx 2.6.2.6.1; v1.00 line 127 Reserved not validated (rules v2 section 3)	VHDX-PLOC-041
+parent locator and chain	damage-interrupted	ValueOffset or ValueLength zero while the other is not (v1.00 allows both zero together)	invariant	ms-vhdx 2.6.2.6.2 lines 562, 564; v1.00 line 542 (rules addendum 1: both readings in notes)	VHDX-INV-DIFF-020
 parent locator and chain	damage-interrupted	absolute_win32_path without the \\?\ prefix	invariant	ms-vhdx 2.6.2.6.3	VHDX-INV-DIFF-012
 parent locator and chain	damage-interrupted	duplicate keys	invariant	ms-vhdx 2.6.2.6.2	VHDX-INV-DIFF-005
 parent locator and chain	damage-interrupted	no parent_linkage entry (also parent_linkage2 alone)	invariant	ms-vhdx 2.6.2.6.3	VHDX-INV-DIFF-006
@@ -428,6 +430,7 @@ region table	length-count	entry FileOffset below 1 MB (0, or inside the header s
 region table	length-count	entry FileOffset exactly 1 MB, the stated minimum (first structure after the header section)	case	ms-vhdx 2.2.3.2 FileOffset	VHDX-LAYOUT-002
 region table	length-count	entry FileOffset not a multiple of 1 MB	invariant	ms-vhdx 2.2.3.2 FileOffset	VHDX-INV-LAYOUT-017
 region table	length-count	entry Length 0 (the minimum multiple of 1 MB)	case	ms-vhdx 2.2.3.2 Length	VHDX-REGION-013
+region table	length-count	entry Length 0 starting strictly inside another region or the log (the far side of the zero-length boundary from VHDX-REGION-013)	invariant	none: treated as corruption; ms-vhdx 2.2.3.2 (objects non-overlapping); qemu:block/vhdx.c:239 vhdx_region_check	VHDX-INV-LAYOUT-106
 region table	length-count	entry Length 0xFFF00000, the largest multiple of 1 MB in the 32-bit field	case	ms-vhdx 2.2.3.2 Length (32-bit)	VHDX-REGION-012
 region table	length-count	entry Length not a multiple of 1 MB	invariant	ms-vhdx 2.2.3.2 Length	VHDX-INV-LAYOUT-018
 region table	length-count	metadata entry Length exactly 1 MB (minimum non-zero length)	case	ms-vhdx 2.2.3.2 Length; ms-vhdx 2.6	VHDX-REGION-010
