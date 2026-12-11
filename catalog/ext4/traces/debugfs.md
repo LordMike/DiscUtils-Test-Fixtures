@@ -494,3 +494,300 @@ only reads `s_blocks_count`).
 - Kernel read result of an unwritten quota block (`fallocate` output); `ext4_bread` handling of unwritten extents is a driver question.
 - Sequencing of several commands inside one `-f` session (bitmaps are flushed once at the end; cached inode buffer vs `zap_block`).
 - MMP start delay when the `mmp` feature is on.
+
+<!-- trace round 2026-12-11 -->
+# Trace round (whole catalog), 2026-12-11
+
+---
+
+# Round 2 additions (trace round, unit `debugfs`)
+
+Paths: `E:` = `e2fsprogs/v1.47.4`, `L:` = `linux/v7.3`. Marks: `traced` (followed in code), `documented`, `unobserved` (code does not settle it).
+Inputs: `debugfs.jsonl` 387 routes, `debugfs.options.tsv` 83 keys, `bases.jsonl` 333 lines (29 mention debugfs). Commands the routes use that the first
+trace does not cover: `mkdir rmdir rm kill_file mknod symlink link/unlink (new guards) expand_dir ea_set ea_rm journal_open journal_write journal_close
+set_mmp_value dirty set_current_time imap inode_dump punch(truncate) feature(extra names)`; read-only: `stat ex bmap bd htree_dump dx_hash ls ea_list
+logdump stats dump_mmp orphan`. Aliases (`debug_cmds.ct`): `ln unlink mkdir ... expand=expand_dir smmp=set_mmp_value eo=extent_open zap=zap_block bd=bdump=block_dump
+id=idump=inode_dump jo jc jw jr orphan=orphan_inodes truncate=punch features=feature dirty=dirty_filesys` (traced, `debug_cmds.ct`).
+
+## R1. Option keys of `debugfs.options.tsv`: who owns them
+
+| Key (examples) | Owner | Note |
+|---|---|---|
+| `mkfs.ext4:-O/-I/-b/-E/-J/-r/-t`, `mke2fs:*`, `-t ext4`, `-b 1024`, `-I 128/256`, `-O has_journal,^extent`, `-J size=`, `-E lazy_*` | mke2fs trace | not debugfs |
+| `tune2fs:*` | tune2fs trace | not debugfs |
+| `-d`, `-d <dir>`, `-d <directory>` | `mke2fs -d` (populate_fs) | **debugfs `-d` is a different option**: data source of an e2image file, refused unless `-i` ("The -d option is only valid when reading an e2image file") `E:debugfs/debugfs.c:155-161`, `:2596-2597` (traced) |
+| `-D` | `e2fsck -D` (rehash) | in debugfs `-D` = `EXT2_FLAG_DIRECT_IO` `E:debugfs.c:2610-2611` |
+| `-f` | `e2fsck -f` in the records that name it (HTREE-2000.., MMP-838, INODE-3151) | in debugfs `-f <cmdfile>` = command file `:2593-2594`; `open -f` = `EXT2_FLAG_FORCE` `:250-252` |
+| `-y` | `e2fsck -y` | debugfs has no `-y`: getopt string `niwcR:f:b:s:Vd:Dz:` `:2556`, default branch prints usage, exit 1 `:2637-2639` |
+| `-o journal_checksum`, `-o journal_async_commit`, `-o data=journal`, `-o debug_want_extra_isize=<n>`, `mount=*` | kernel mount | not debugfs |
+| `truncate` | debugfs alias of `punch` (`debug_cmds.ct`), see section 9 of the first trace | inode size is NOT changed |
+| `-n`, `-c`, `-w`, `-R`, `-b`, `-s`, `-z`, `-i` | debugfs own (not in the tsv; in `how` texts) | R2 |
+| `e2fsck.conf [options]`, `FS_IOC_SET_ENCRYPTION_POLICY` | e2fsck / kernel ioctl | not debugfs |
+
+## R2. Session options not covered by the first trace
+
+| Option | Effect | Pointer |
+|---|---|---|
+| `-w` | `EXT2_FLAG_RW`; also makes `ext2fs_open` run `ext2fs_mmp_start` on an `mmp` volume (R3) | `E:debugfs.c:2606-2607`; `openfs.c:516-525` traced |
+| `-n` | `EXT2_FLAG_IGNORE_CSUM_ERRORS` on open: superblock csum retry loop skipped, MMP csum, EA block csum, dir block csum, inode csum verify skipped (verify functions test the flag) | `debugfs.c:2602-2603`; `openfs.c:241`; `mmp.c:103`; `ext_attr.c:226`; `dirblock.c:34` traced |
+| `-c` (catastrophic) | adds `SKIP_MMP | IGNORE_SB_ERRORS`; **bitmaps not read** (`current_fs->block_map == NULL`): every command with `CHECK_FS_BITMAPS` fails "Filesystem bitmaps not loaded" (`setb freeb seti freei punch fallocate write mkdir ea_set ea_rm journal_open ...`); `ssv sif set_bg zap_block set_mmp_value feature link unlink` still work | `debugfs.c:170-171,198-205`; `util.c:185-192`; `xattrs.c:282`, `do_journal.c:876` traced |
+| `-s <sb> -b <bs>` | open from a backup superblock; `-s` without `-b` refused ("you must also specify the block size"). With a group-desc-csum fs and `sb > 1`: UNINIT flags cleared, `bg_itable_unused` 0, checksums recomputed, super marked dirty (RW) | `debugfs.c:149-153`; `openfs.c:501-514` traced |
+| `-i` | `EXT2_FLAG_IMAGE_FILE` (e2image file) | out of scope (container) |
+| `-z <undo>` | `undo_io_manager`, prints the `e2undo` command; any setup failure `exit(1)` | `debugfs.c:173-177`, `:121-139` traced |
+| `open -w -f <img>` in a `-f` command file | `EXT2_FLAG_FORCE` skips the unknown-incompat test **and the `journal_dev` refusal** (the journal-device check sits inside `if (!(flags & FORCE))`) | `openfs.c:275-302` traced |
+
+### Refusals of `ext2fs_open` that a multi-edit route can trip (all `traced`, `E:lib/ext2fs/openfs.c`)
+After an `ssv` edit makes one of these true, the NEXT debugfs session cannot open the image (use one `-f` session, put the refused edit last, or use `-f`/`-c`/`-n` as noted).
+| Condition | Result | Bypass |
+|---|---|---|
+| `s_checksum` wrong (metadata_csum) | retried 3x; debugfs then retries once with IGNORE_CSUM_ERRORS (prints "Checksum errors in superblock!  Retrying...") `:241-250`; `debugfs.c:182-187` | automatic |
+| `s_checksum_type != 1` with metadata_csum and valid `s_checksum` | `EXT2_ET_UNKNOWN_CSUM` `:243-244`; debugfs does NOT retry (only `SB_CSUM_INVALID`) | `-n` |
+| `s_magic` != 0xEF53; `s_rev_level` > 1 | `BAD_MAGIC`, `REV_TOO_HIGH` `:262-270` | none |
+| unknown bit in `s_feature_incompat`; (RW) unknown bit in `s_feature_ro_compat`; `journal_dev` | `UNSUPP_FEATURE` / `RO_UNSUPP_FEATURE` `:275-301` | `open -f` / `-f` in open |
+| `log_block_size > 6`, `log_cluster_size > 16-10`... (`> EXT2_MAX_*-MIN`), `log_block_size > log_cluster_size`, `log_groups_per_flex > 31` | `CORRUPT_SUPERBLOCK` `:304-312` | none |
+| `s_log_block_size != s_log_cluster_size` without bigalloc | `CORRUPT_SUPERBLOCK` `:324-328` | none |
+| `s_inode_size` < 128, > blocksize, or not a power of 2 | `CORRUPT_SUPERBLOCK` `:331-336` | none |
+| 64bit and `s_desc_size == 0` (always) or (not IGNORE_SB_ERRORS and > 1024, < 64, not a power of 2) | `BAD_DESC_SIZE` `:339-350` | `-c` relaxes the range part only |
+| `blocks_per_group != clusters_per_group << (log_cluster - log_block)` | `CORRUPT_SUPERBLOCK` `:352-358` | none |
+| `inodes_per_group == 0` | `CORRUPT_SUPERBLOCK` `:384-387` | none |
+| `blocks_per_group < 8`, `> EXT2_MAX_BLOCKS_PER_GROUP`, `inode_blocks_per_group > EXT2_MAX_INODES_PER_GROUP`, `EXT2_DESC_PER_BLOCK == 0`, `first_data_block >= blocks_count`, `groups_cnt >> 32` | `CORRUPT_SUPERBLOCK` `:395-409` | none |
+| `group_desc_count * inodes_per_group != s_inodes_count` | `CORRUPT_SUPERBLOCK` `:411-416` | `-c` |
+| meta_bg and `s_first_meta_bg > desc_blocks` | `CORRUPT_SUPERBLOCK` `:419-424` | `-c` |
+| bigalloc without `EXT2_FLAG_64BITS` | (debugfs always passes 64BITS) | n/a |
+Not checked at open: `blocks_count * blocksize` against the file length, group descriptor contents, group descriptor checksums, `s_first_ino`, `s_reserved_gdt_blocks`, `s_mmp_block` range (checked later by `ext2fs_mmp_read`: `mmp_blk <= s_first_data_block || >= blocks_count` -> `EXT2_ET_MMP_BAD_BLOCK`, `mmp.c:50-52`).
+
+## R3. MMP: what `debugfs -w` does to an `mmp` volume, and `set_mmp_value`
+
+**Open (RW or EXCLUSIVE, no `-c`)**: `ext2fs_open` -> `ext2fs_mmp_start` (`openfs.c:516-525`; failure aborts the open, `Filesystem not open` after). `mmp.c:296-391` (traced):
+| Step | What it does |
+|---|---|
+| read | `ext2fs_mmp_read(s_mmp_block)`: refuses `mmp_blk <= s_first_data_block` or `>= blocks_count` (`MMP_BAD_BLOCK`); reads through its own fd (O_DIRECT unless regular file); csum checked when metadata_csum and not `-n` (`MMP_CSUM_INVALID`); `mmp_magic != 0x004D4D50` -> `MMP_MAGIC_INVALID` (`:44-117`) |
+| check interval | `ci = max(s_mmp_update_interval, 5)` (`:316-318`); `mmp_check_interval` of the block overrides only when the seq is not clean (`:337-338`) |
+| seq CLEAN (0xFF4D4D50) | skip to write |
+| seq FSCK (0xE24D4D50) | `EXT2_ET_MMP_FSCK_ON`, open fails |
+| seq > FSCK (unknown) | `EXT2_ET_MMP_UNKNOWN_SEQ`, open fails |
+| other seq (<= 0xE24D4D4F) | `sleep(min(2*ci+1, ci+60))`, re-read, changed -> `MMP_FAILED` |
+| write | new random seq (`<= SEQ_MAX`), `mmp_nodename` = `gethostname()` (64 bytes, not NUL-guaranteed), `mmp_bdevname` = `strncpy(device_name as typed, 32)`, `mmp_time` = now; `sleep(min(2*ci+1, ci+60))`; re-read; seq must be unchanged; then `mmp_seq = EXT4_MMP_SEQ_FSCK` and write again (`:355-382`) |
+Delay: 11 s at ci 5, 360 s at ci 300 (`min(601, 360)`); an image with a non-clean unknown-but-small seq sleeps twice. Wall time `unobserved` (sleep only).
+**Close**: `ext2fs_close2` -> `ext2fs_mmp_stop` (`closefs.c:514`; `mmp.c:399-431`): skipped when not mmp/RW, `SKIP_MMP` (`-c`), or `mmp_buf`/`mmp_cmp` NULL; else re-reads; if the block differs from `fs->mmp_buf` -> `EXT2_ET_MMP_CHANGE_ABORT` (nothing written, close returns an error); else `mmp_seq = CLEAN`, `ext2fs_mmp_write`.
+**`ext2fs_mmp_write`** (`mmp.c:126-163`): **overwrites `mmp_time` with `gettimeofday` now**, checks `s_mmp_block` in `[first_data_block, blocks_count]`, sets `mmp_checksum` only with metadata_csum (`csum.c:62-73`), writes **1024 bytes** (`sizeof(struct mmp_struct)`) at the start of the block (rest of a larger block untouched).
+Result of a plain `debugfs -w` session (any command) on an mmp volume: block = seq CLEAN, `nodename`/`bdevname` = this host / the path argument (first 32 bytes), `mmp_time` = close time, `mmp_check_interval` unchanged, pad untouched, checksum fresh. `traced`.
+
+| `set_mmp_value <field> <v>` | Effect | Pointer |
+|---|---|---|
+| guards | fs open; `s_mmp_block != 0` ("no MMP block allocated"); RW; args 2-3 (field value); `-l` lists | `set_fields.c:997-1022` |
+| buffer | `fs->mmp_buf` if present (RW open without `-c`), else a local buffer read with `ext2fs_mmp_read` (leaks) | `:1024-1040` |
+| fields | `magic` 4 (parse_uint), `seq` 4, `time` 8, `nodename` 64 (parse_string), `bdevname` 32 (parse_string), `check_interval` 2, `checksum` 4, `clear` | `:292-305` |
+| write | `ext2fs_mmp_write` -> **`time` is replaced by now, `checksum` by the computed one (metadata_csum)**; without metadata_csum `checksum` is stored raw | `:1048-1053`; `mmp.c:134,145` |
+| strings | `parse_string` refuses `strlen >= size` (max 63 / 31 chars), copies with `strcpy`: **old bytes after the NUL stay** | `set_fields.c:572-584` |
+| `clear` | `ext2fs_mmp_clear` -> `mmp_reset`: whole `mmp_buf` zeroed, magic, seq CLEAN, hostname, device_name, `check_interval = max(s_mmp_update_interval,5)`, written once | `:981-994`; `mmp.c:197-251` |
+| no field for | `mmp_pad1` 114:2, `mmp_pad2` 116:904 | `set_fields.c:292-305` |
+| **session end** | in a session without `-c` the close **rewrites seq to CLEAN** (`seq <n>` is lost) and, for `magic <bad>`, `mmp_stop`'s read fails (`MMP_MAGIC_INVALID`) so nothing more is written; with `-c` neither start nor stop run and the edit stays | `mmp.c:399-431`, `:114-117` traced |
+`ssv mmp_interval <n>` sets `s_mmp_update_interval` (358:2); the name `mmp_update_interval` does not exist; `ssv mmp_block <n>` 8 bytes (360:8) `set_fields.c:153-154` (traced). `dump_mmp [blk]` is read-only: reads the block (`-n` for bad checksums), prints; requires only an open fs `debugfs.c:2412-2475`.
+
+## R4. Directory-creating and deleting commands
+
+### R4.1 `mkdir <name>` (`do_mkdir` -> `do_mkdir_internal` -> `ext2fs_mkdir2`)
+Path: `debugfs.c:1828-1841` -> `create_inode.c:378-405` (`strrchr('/')` splits the parent via `ext2fs_namei`) -> `mkdir.c:35-202`.
+| Item | Behaviour (traced) | Pointer |
+|---|---|---|
+| guards | 1 arg; RW; parent lookup; existing name -> `EXT2_ET_DIR_EXISTS` (inode/block accounting rolled back `:195-199`); full parent: `link_append_flag` = `EXT2FS_LINK_EXPAND` so `ext2fs_link` expands the directory (R4.5) | `create_inode.c:51,399-400`; `mkdir.c:161-175` |
+| inline | `inline_data` feature on and (`ino == 0`) -> **inline directory regardless of inode size** (no `s_inode_size` test); `i_flags |= INLINE_DATA_FL`, `i_size = 60`, `i_block[0] = parent ino (LE)`, one empty dirent `inode 0, rec_len 56` at byte 4; `ext2fs_inline_data_init` then creates the empty `system.data` xattr; no data block | `mkdir.c:54-56,86-88,109-112,131-133`; `newdir.c:98-126` |
+| block dir | block from `ext2fs_new_block2(find_inode_goal)`; block = `.` (rec_len 12, file_type 2 only if `filetype`) + `..` (rec_len `blocksize - csum_size - 12`); with metadata_csum the 12-byte tail at `blocksize-12` (inode 0, rec_len 12, name_len 0, file_type 0xDE, csum) | `newdir.c:29-93` |
+| inode | `i_mode = S_IFDIR | (0777 & ~umask)` with `fs->umask = 022` -> **0755**; uid/gid 0; `i_links_count 2`; extents on -> `EXTENTS_FL` and the mapping made by `ext2fs_extent_set_bmap(0)` after the inode write, else `i_block[0] = blk`; `i_size = blocksize`; `i_blocks = 1 block`; times = now (or `fs->now`); large inodes: `i_extra_isize 32`, `i_crtime = now` | `mkdir.c:107-148`; `openfs.c:150`; `inode.c:1038-1074` |
+| flags | `flags = 0` from `do_mkdir_internal(..., 0, root)`: no `i_flags` besides extents/inline | `debugfs.c:1837` |
+| accounting | `ext2fs_block_alloc_stats2(+1)` (bitmap, bg free blocks, sb free blocks, clears BLOCK_UNINIT, descriptor csum), `ext2fs_inode_alloc_stats2(+1, isdir=1)` (bitmap, bg free inodes, `used_dirs_count`, itable_unused, clears INODE_UNINIT, csum), parent `i_links_count++` (read again, 128-byte write keeps extra bytes) | `mkdir.c:153-189` |
+| inode number | `ext2fs_new_inode(parent, ...)`: first free inode `>= max(first_ino, first inode of the parent's group)` | `alloc.c:88-141` |
+| not done | no htree index (`EXT2_INDEX_FL` is set only by e2fsck rehash, `grep` of `E:*.c`: `rehash.c:971`), no `casefold`/`encrypt` flag | traced by search |
+### R4.2 `rmdir`, `rm`, `kill_file`, `unlink`, `undel`
+| Command | Behaviour | Pointer |
+|---|---|---|
+| `rm <file>` | resolve; read inode (csum-verified); directory -> "file is a directory"; `i_links_count--` written; `ext2fs_unlink(dir, basename)`; if count reaches 0 -> `kill_file_by_inode` | `debugfs.c:1893-1925` |
+| `kill_file <ino>` | `i_dtime = max(now, s_inodes_count)` (`fs->now` if set, else `time`); inode written; if the inode has valid blocks: every block through `ext2fs_block_iterate3` -> `block_alloc_stats2(-1)` (one per cluster); `ext2fs_inode_alloc_stats2(-1, isdir)`. **`i_links_count` untouched, dirent untouched, `i_size`/`i_block` untouched** | `:1843-1879,1882-1891`; `ext2fs.h:2400-2411` |
+| `rmdir` | dir must be empty (only `.`/`..`; entries with inode 0 ignored); `i_links_count = 0` written, unlink entry, `kill_file`, parent `i_links_count--` only if `> 1` | `:1932-2010` |
+| `unlink <path>` | `ext2fs_unlink(dir, base, 0, 0)`: the entry at block offset 0 gets `inode = 0` (name and rec_len stay); any other entry is merged into its predecessor (`prev->rec_len += rec_len`); only the first matching entry; not found -> `EXT2_ET_DIR_NO_SPACE`; block rewritten through `ext2fs_write_dir_block4` (dirent/dx csum recomputed, `dir_iterate.c:265,299`); no link-count change | `unlink.c:34-99`; `debugfs.c:1603-1633` |
+| `undel <ino> [name]` | inode must be clear in the bitmap; `i_links_count = 2 (dir) or 1`, `i_dtime = 0`, marks every block (`block_alloc_stats2(+1)`) and the inode; optional link | `:1561-1601` |
+### R4.3 `mknod <name> p | c|b <major> <minor>`
+`debugfs.c:1774-1826` -> `create_inode.c:260-338`. Guards: fs open only (RW enforced by the library: `ext2fs_link` returns `RO_FILSYS`); `major`, `minor` <= 65535 and fully numeric; `p` takes no numbers (`argc == 3`), `c`/`b` take both (`argc == 5`), anything else prints the usage. Inode: `i_mode = file type bits only` (**no permission bits: 0**), uid/gid 0, `i_links_count 1`, times = `fs->now ? fs->now : time` (atime = ctime = mtime), no flags, no blocks. Device number: both `< 256` -> `i_block[0] = major*256 + minor`, `i_block[1] = 0`; else `i_block[0] = 0`, `i_block[1] = (minor & 0xff) | (major << 8) | ((minor & ~0xff) << 12)`. A fifo (`filetype != S_IFIFO` is always true since `filetype` is an `EXT2_FT_*`) takes the same branch with major = minor = 0: `i_block[0..1] = 0`. dirent type 3/4/5. Socket not reachable from the command. traced.
+### R4.4 `symlink <name> <target>` (`create_inode.c:342-375` -> `symlink.c:47-201`)
+`target_len = strnlen`; `>= blocksize` -> `EXT2_ET_INVALID_ARGUMENT`. **fast link**: `target_len < 60`: target + NUL in `i_block`, `i_size = len`, no blocks, no EXTENTS_FL. **otherwise** with `inline_data`: tried as inline data (`INLINE_DATA_FL`, `ext2fs_inline_data_set`; on failure falls back to a block); else one block (target zero padded to the block), `i_blocks` 1 block, `EXTENTS_FL` if extents. `i_mode = S_IFLNK|0777`, links 1, dirent type 7. Full parent: `EXT2_ET_DIR_NO_SPACE` -> `ext2fs_expand_dir`, retry. Existing name -> `EXT2_ET_FILE_EXISTS` (inode and block released). traced.
+### R4.5 `link`, `expand_dir`, directory full / htree behaviour
+| Item | Behaviour | Pointer |
+|---|---|---|
+| `link <src> <dst>` | see Corrections C2: **no expand** for a linear dir; `dst` existing -> entry named after the source basename in that dir | `debugfs.c:1484-1535` |
+| entry insertion | `link_proc` over `DIRENT_FLAG_INCLUDE_EMPTY`: absorbs a following unused entry into the current one when `offset + rec_len < blocksize - (8 + csum_size)`; splits a used entry when `curr_rec_len >= min_rec_len + new_rec_len` (new rec_len = remainder, `inode 0, name_len 0, file_type 0`); reuses an unused entry when it fits; new entry gets the file type only if `filetype`, `name_len` low byte only | `link.c:183-262` |
+| indexed dir | `i_flags & EXT2_INDEX_FL` -> `dx_link`: hash with `s_hash_seed`, root `hash_version` (legacy/half_md4/tea; `+3` if `EXT2_FLAGS_UNSIGNED_HASH`), refuses `indirect_levels >= ext2_dir_htree_level(fs)`; full leaf -> `dx_grow_tree` (needs a free block; `i_size += blocksize`, `ext2fs_fallocate(FORCE_INIT|ZERO_BLOCKS)`, leaf split by hash, parent `dx_entry` inserted, possibly index node split or tree deepened; limit `EXT2_ET_DIR_NO_SPACE`) | `link.c:91-169,356-600` |
+| `expand_dir <dir>` | appends ONE block: `ext2fs_new_dir_block(0,0)` = empty block (one dirent, inode 0, `rec_len = blocksize - csum_size`, plus the csum tail), `i_size += blocksize`, `i_blocks += 1 block`; **not aware of htree**: on an `INDEX_FL` dir the new block is a plain leaf no `dx_entry` points to. Inline dir -> `ext2fs_inline_data_expand` (not followed: `unobserved`). Dir check: `EXT2_ET_NO_DIRECTORY` for non-dirs | `expanddir.c:31-143`; `debugfs.c:2026-2039` |
+| dirent csum | every dir write goes through `ext2fs_write_dir_block4` -> `ext2fs_dir_block_csum_set`: leaf with a tail -> tail csum, else a dx block -> dx csum, else (metadata_csum) `EXT2_ET_DIR_NO_SPACE_FOR_CSUM` unless `-n` | `csum.c:452-466`; `dirblock.c:82` |
+
+## R5. `ea_set`, `ea_rm` (`debugfs/xattrs.c`, `lib/ext2fs/ext_attr.c`)
+| Item | Behaviour | Pointer |
+|---|---|---|
+| syntax | `ea_set [-r] <file> <attr> <value>` or `ea_set -f <valuefile> [-r] <file> <attr>`; the value is `parse_c_string`ed (escapes `\a \b \f \n \t \v \xHH \ooo`; stops at an unescaped `"`); `-f` reads at most **blocksize** bytes; `-r` = raw (no POSIX ACL conversion). `ea_rm <file> <attr>...` | `xattrs.c:239-364`; `cstring.c:16-93` |
+| guards | open, RW, **bitmaps loaded**; `ext2fs_xattrs_open` needs `ext_attr` **or** `inline_data` else `EXT2_ET_MISSING_EA_FEATURE` and **`ea_set` returns silently** (no message) | `xattrs.c:278-291`; `ext_attr.c:1753-1755` |
+| ACL names | `system.posix_acl_access/default` values are converted from POSIX xattr format to the on-disk `ext4_acl` form unless `-r` | `ext_attr.c:581-635,1612-1620` |
+| unchanged value | identical name+value -> no write | `ext_attr.c:1622-1634` |
+| name index | longest prefix in order `gnu.`10 `system.posix_acl_default`3 `system.posix_acl_access`2 `system.richacl`8 `security.`6 `trusted.`4 `system.`7 `user.`1; the stored name is the rest; **a name with no known prefix gets `e_name_index 0` and the full name** | `ext_attr.c:393-428,1467` |
+| placement | in-inode when `needed <= ibody_free` else in the block (`block_free`) else `EXT2_ET_EA_NO_SPACE`; `ibody_free = inode_size - 128 - extra_isize - 8 - used`, `extra_isize` = inode's, or `s_want_extra_isize`, or 4 if the inode has 0; `system.data` only in-inode; with `ea_inode` and value > `blocksize - 56` (`EXT4_XATTR_MIN_LARGE_EA_SIZE` = bs - 20 - 32 - 4, `ext_attr.c:1588-1589`) (or when it does not fit) the value goes to a new EA inode | `ext_attr.c:1453-1567,1591-1701` |
+| order | in-inode entries keep insertion order (new one last); block entries sorted by (name_index, name length, name bytes) | `:1426-1451,1483,1541` |
+| write | `ext2fs_xattrs_write`: reads the full inode; **if `i_extra_isize == 0` on a >128-byte inode: zeroes `extra` bytes after 128 and stores `i_extra_isize = s_want_extra_isize or 4`**; `i_extra_isize & 3` -> `INODE_CORRUPTED`; in-inode region only when `i_extra_isize >= 2` and room; writes magic `0xEA020000` at `128 + extra_isize` then entries; block: new block via `ext2fs_alloc_block2` (goal `find_inode_goal`), `i_file_acl` set, `i_blocks += 1 block`; shrinking to no block frees it (`h_refcount--`, release at 0); whole inode record written with csum | `:744-862,502-562,430-500` |
+| layout written (R10.5) | in-inode: `e_hash = 0`; block: `e_hash` computed, `h_magic 0xEA020000`, `h_refcount 1`, `h_blocks 1`, **`h_hash` stays 0** (the block rehash exists only in tune2fs), `h_checksum` via `ext2fs_write_ext_attr3` | `ext_attr.c:695-742,825-840`; `grep ext_attr_block_rehash`: `tune2fs.c:828` only |
+| EA inode | `ext2fs_new_inode(0,...)`, `i_flags = EA_INODE_FL (|EXTENTS_FL)`, mode `0100600`, links 1; **`i_atime` = crc32c(csum_seed, value) (the hash), `i_ctime` = ref count high, `l_i_version` = ref count low (1)**; value written with `ext2fs_file_write` | `:1275-1324,185-204` |
+| refcount | block with `h_refcount > 1`: copy-on-write (old `h_refcount--`) | `:534-541` |
+| `ea_rm` | removes the entry and rewrites; missing key -> success, nothing written; EA inode refs decremented | `:1703-1727` |
+
+## R6. Journal commands (`debugfs/do_journal.c`, `debugfs/journal.c`)
+### R6.1 `journal_open [-c] [-v 2|3] [-f <extjournal>]` (alias `jo`) — `do_journal_open` `do_journal.c:865-933`
+Guards (in order): fs open; RW; **bitmaps loaded** (`-c` session: no); journal not already open ("Journal is already open."); `has_journal` feature ("Journalling is not enabled on this filesystem."); `ext2fs_open_journal` -> `ext2fs_get_journal` + `ext2fs_journal_load`:
+| Check in `ext2fs_journal_load` | Result | Pointer |
+|---|---|---|
+| `s_journal_uuid` null -> internal: inode `s_journal_inum` read; bad inode/not a regular file/too small (`< 1024` blocks)/last mapped block short -> fall back to `s_jnl_blocks` backup once (`s_jnl_backup_type == 1`) and **rewrite the journal inode from it when RW** | `journal.c:327-379` |
+| non-null uuid -> external: `fs->journal_name` or blkid lookup, else `EXT2_ET_LOAD_EXT_JOURNAL`; ext sb magic, `journal_dev`, uuid and (metadata_csum) csum checked | `journal.c:399-499` |
+| jsb magic `0xC03B3998`; `h_blocktype` 3 (v1) or 4 (v2); v2 with `s_nr_users > 1` -> `JOURNAL_UNSUPP_VERSION`; unknown incompat/ro bits -> `UNSUPP_FEATURE`; csum2 + csum3 together, or csum v2/3 with COMPAT_CHECKSUM -> `CORRUPT_JOURNAL_SB`; csum type != 4 or `s_checksum` wrong -> `CORRUPT_JOURNAL_SB`; `s_blocksize != fs blocksize`; `s_maxlen` > inode length -> corrupt (smaller is clamped) | `journal.c:554-644` |
+| state loaded | `j_tail_sequence = j_transaction_sequence = s_sequence`, `j_tail = s_start`, `j_first = s_first`, `j_last = s_maxlen` | `:637-641` |
+Then, in order: `update_uuid`, `update_64bit_flag`, (`-c`) `update_journal_csum`, `journal_find_head`.
+| Step | Condition and effect (in memory; written by `journal_close`) | Pointer |
+|---|---|---|
+| `update_64bit_flag` | jsb v2, **fs has `64bit`**, journal lacks JBD2 64bit, journal empty (`s_start == 0`) and no `needs_recovery`: **sets `JBD2_FEATURE_INCOMPAT_64BIT`**. Otherwise prints "Journal needs recovery, will not set 64bit." | `do_journal.c:843-863` |
+| `update_uuid` | fs 64bit, journal not 64bit-flagged, empty journal, and (the loop test `z == 0` returns when the first uuid byte is non-zero): copies `fs->s_uuid` into `jsb->s_uuid` | `:811-841` |
+| `-c` `update_journal_csum(ver)` | refused when jsb v1 or journal non-empty or needs_recovery ("Journal needs recovery, will not add csums."). metadata_csum fs: `csum3` (ver 3, default) or `csum2` (`-v 2`) set, the other and COMPAT_CHECKSUM cleared, `s_checksum_type = 4`, `j_csum_seed = crc32c(~0, jsb->s_uuid)`. Without metadata_csum: csum2/3 cleared and **`COMPAT_CHECKSUM` (v1) set** | `:768-809` |
+| `journal_find_head` | when `s_start != 0`: walks descriptor/commit/revoke blocks with the expected sequence, `j_head` = block after the last commit, `j_transaction_sequence` = next tid; a bad magic or sequence ends the walk silently; unknown block type -> error "while examining journal" | `:651-766` |
+`-v` outside 2/3 prints "Unknown journal csum" and uses 3; `-f` sets `fs->journal_name`.
+### R6.2 `journal_write [-b <blocks>] [-r <revoke blocks>] [-c] <datafile>` (alias `jw`) — `do_journal_write` `:537-611`
+| Item | Behaviour (traced) | Pointer |
+|---|---|---|
+| guards | journal open ("Journal not open."); `-b` list with no file -> "Need a file to read blocks from."; list syntax `read_list` (comma list and `a-b` ranges); a block number `>= s_blocks_count` -> `EXT2_ET_BAD_BLOCK_NUM` (data blocks and revoke blocks alike) | `:547-597`; `:225-229,343-347` |
+| `-c` | **do not commit**: descriptor + data (+ revoke) blocks are written, no commit block, `needs_recovery` not set, `journal_close_trans` returns early (tail and head untouched), `s_start` stays 0 | `:526-532,472-473` |
+| feature | `revoke_len > 0` -> `jbd2_set_feature_revoke` on the jsb buffer before the transaction (no version check) | `:508-511` |
+| position | empty journal (`j_tail == 0`): `tid = j_tail_sequence`, `start = j_first`; else `tid = j_transaction_sequence`, `start = j_head`. `ENOSPC` when `start + estimate > j_last`. **No wrap** | `:438-464` |
+| estimate | `1 + revoke*sz/bs + data*tag_bytes/(bs-16) + data` (integer division, `bs` less the 4-byte tail with csum v2/3) | `:413-436` |
+| order | descriptor+data blocks first, then revoke blocks, then the commit block (the kernel writes revoke first) | `:518-527` |
+| close of trans | on commit: first transaction -> `j_tail_sequence = tid`, `j_tail = start`, **`jsb->s_start = start` (memory)**; always `j_head = trans->end + 1` where `end = start + estimate` (**not** the real end), `j_transaction_sequence = tid + 1`; `needs_recovery` set in the fs superblock | `:466-496`, commit `:147-152` |
+Consequence (traced arithmetic): with data blocks AND revoke blocks the estimate omits the revoke block(s) (integer division gives 0), so in one session the next `journal_write` starts at `end + 1`, i.e. **overwrites the previous transaction's commit block**; with data only (`n` blocks, one descriptor) estimate `n+1`, actual `n+2`, `end+1` is exact. A fresh `journal_open` re-finds the head from the real blocks.
+### R6.3 Blocks written (offsets in the journal block; all BE; sizes in bytes)
+| Block | Layout | Checksum |
+|---|---|---|
+| descriptor | header 12 (`h_magic 0xC03B3998`, `h_blocktype 1`, `h_sequence tid`); tags from byte 12; csum v2/3: 4-byte tail `t_checksum` at `blocksize-4` | tail: `crc32c(j_csum_seed, whole block with t_checksum 0)`, `j_csum_seed = crc32c(~0, jsb->s_uuid)` (`journal.c:907-920`) |
+| tag size | `journal_tag_bytes`: csum3 -> 16; else 12 (+2 with csum2), minus 4 when no JBD2 64bit: **8 (plain 32-bit), 12 (64bit), 10 (csum2), 14 (csum2+64bit), 16 (csum3, 64bit or not)** | `kernel-jbd.h:386-402` |
+| tag | `t_blocknr 0:4` (low 32 bits), `t_checksum 4:2` (csum2 only), `t_flags 6:2` (csum3: the 32-bit flags at 4:4, same low half), `t_blocknr_high 8:4` (written only with JBD2 64bit); csum3: `t_checksum 12:4` | `kernel-jbd.h:139-153`; `do_journal.c:350-369` |
+| tag flags | `SAME_UUID 2` on every tag except the first of each descriptor block; `LAST_TAG 8` only on the tag of the LAST block of the whole list (`i == block_len-1`), so a full earlier descriptor has no LAST_TAG; `ESCAPE 1` when the data block's first 4 bytes equal the magic (those 4 bytes are zeroed in the journal copy) | `do_journal.c:352-365` |
+| tag checksum | `crc32c(j_csum_seed, tid BE32)` then `crc32c(.., data block as written, i.e. after escaping)`; stored low 16 bits (csum2) or 32 bits (csum3) | `journal.c:922-940` |
+| **UUID after the first tag (bug)** | `memcpy(jdbt + tag_bytes, jsb->s_uuid, 16)` with `jdbt` a `journal_block_tag_t *` (12 bytes): the 16 bytes land at **descriptor + 12 + 12*tag_bytes** (8 -> byte 108, 12 -> 156, 10 -> 132, 14 -> 180, 16 -> 204), not right after the tag; `tag_bytes += 16` only advances the next tag position (tag 1 at `12 + tag_bytes + 16`, then `+ tag_bytes` each). Bytes right after tag 0 stay 0 (fresh `getblk` buffer); later tags may overwrite the misplaced UUID (8-byte tags: tag 9 at 108) | `do_journal.c:354-358,386` |
+| second and later descriptors | the buffer is **reused without clearing**: tags of the previous descriptor stay behind the new ones; the first tag of each descriptor again has no SAME_UUID and gets the misplaced UUID | `:300-341` |
+| data block | the host file's blocks in order (`fread` of `blocksize` each; a short file -> error after earlier blocks were written, no commit) at `trans->block` after its descriptor | `:313-385` |
+| revoke | header 16 (`h_blocktype 5`, `r_count` BE32 at 12 = bytes used **including the 16-byte header**), records BE32 (BE64 with JBD2 64bit); csum v2/3 tail; one reused buffer, restarted at offset 16 **without clearing** so a later revoke block keeps earlier records after its `r_count`; always written at the end (`offset > 0` always true) | `:160-262` |
+| commit | `h_magic`, `h_blocktype 2`, `h_sequence`; `h_chksum_type 12:1`, `h_chksum_size 13:1`, `h_chksum[8] 16:32`, `h_commit_sec 48:8`, `h_commit_nsec 56:4`. csum v2/3: type/size 0, `h_chksum[0]` = `crc32c(j_csum_seed, whole block)` with `h_chksum[0]` 0. COMPAT_CHECKSUM (v1): type 1, size 4, `h_chksum[0] = crc32_be(~0, every journal block from the transaction start to the block before the commit)`. None: all 0. `h_commit_sec = cpu_to_be32(tv_sec)` assigned to the 64-bit field: on a little-endian host bytes 48..51 = tv_sec big-endian, 52..55 = 0 (reads as `tv_sec << 32` BE64); `h_commit_nsec = be32(usec*1000)`; time comes from `gettimeofday`, not `fs->now` | `:67-158`; `journal.c:886-900` |
+| journal sb | `journal_close` -> `ext2fs_journal_release`: `s_sequence = j_tail_sequence`, jsb csum set (csum2/3: `crc32c(~0, 1024 bytes with s_checksum 0)`, BE at 0xFC, **seed ~0 not the uuid seed**), buffer written. `s_start`, feature words changed earlier in memory are only written here | `journal.c:646-678,47-94,873-884` |
+**If the session ends without `journal_close`** (`close_filesystem` does not close the journal, `debugfs.c:324-344`): the journal superblock is never written (no `s_start`, no new feature bits, no `s_sequence`), the log blocks stay, and the fs superblock carries `needs_recovery` (set by the commit and flushed). `traced` (`current_journal` is file-static, no reference at exit).
+`journal_close` (`jc`): "Journal not open." when not open. `journal_run` (`jr`): requires RW, bitmaps, journal closed; `ext2fs_run_ext3_journal`: flush, replay (`recover`), reopen the fs (**MMP and open rules apply again**), then `needs_recovery` cleared by the caller; replay needs a valid chain (`journal.c:802-871`, `do_journal.c:948-972`). `logdump`, `orphan` are read-only.
+
+## R7. Other commands used by the routes
+| Command | Behaviour | Pointer |
+|---|---|---|
+| `dirty [-clean]` | RW; `s_state &= ~EXT2_VALID_FS` (or `|= VALID_FS` with `-clean`), super dirty. Flush keeps the in-memory state for the primary (`fs_state` restored) | `debugfs.c:533-548`; `closefs.c:301,327,428` |
+| `set_current_time <t>` | `current_fs->now = t` (formats of `string_to_time`: `now`, `@N`, `YYYYMMDD[HHMM[SS]]`, integer). Affects: new-inode times (`write`, `mknod`, `write_new_inode`), `s_wtime`, `kill_file` dtime. Does **not** affect `gettimeofday` users: journal commit time, MMP time. Does not set `USE_FAKE_TIME` | `debugfs.c:2231-2251`; `create_inode.c:313,826`; `ext2fs.h:2404-2410` (`ext2fsP_get_time`: `assumed`) |
+| `imap <file>` | read-only: group, block (`itable + (ino-1)%ipg*isize / bs`), offset | `debugfs.c:2128-2158` |
+| `inode_dump [-b|-e|-x] <file>` | read-only hexdump of the record / `i_block` / bytes after `128 + extra_isize` | `:2160-2228` |
+| `ffb`, `bmap`, `stat`, `ex`, `bd`, `htree_dump`, `dx_hash`, `ls`, `ea_list`, `stats`, `logdump`, `dump_mmp`, `orphan` | read-only (do not set the dirty flags). Exceptions: `ffb` (first trace), `bmap -a` | first trace sections 5, 13 |
+| `init_filesys`, `lsdel`, `mi` | not used by any route (`mi` is interactive) | grep of the `how` texts |
+
+## R8. Field tables not in the first trace
+### R8.1 `ssv` / `set_super_value` (`set_fields.c:89-194`; one name = one field, `s_` prefix optional, `_lo`/`_hi` pick a half; arrays `name[i]`)
+| Name | Offset:size | Parser | Notes |
+|---|---|---|---|
+| `def_hash_version` | 252:1 (0xFC) | `parse_hashalg` | **only `legacy`, `half_md4`, `tea` (case-insensitive) or `HASHALG_<0..255>`; a plain number (`3`) is rejected: "Invalid hash algorithm"** (`hashstr.c:26-71`) |
+| `hash_seed`, `uuid`, `journal_uuid`, `encrypt_pw_salt` | 236:16, 104:16, 208:16, 600:16 | `parse_uuid` | `null`/`clear`, `time`, `random`, or a UUID string; `random` is not reproducible |
+| `flags` | 352:4 | uint | `s_flags` (signed/unsigned hash 1/2, ...) |
+| `min_extra_isize`, `want_extra_isize` | 348:2, 350:2 | uint | no check against `s_inode_size` |
+| `mmp_interval`, `mmp_block` | 358:2, 360:8 | uint | name is `mmp_interval` |
+| `log_groups_per_flex`, `checksum_type`, `encryption_level` | 372:1, 373:1, 374:1 | uint | |
+| `kbytes_written` | 376:8 | uint | re-added to at close when non-zero |
+| `last_orphan`, `orphan_file_inum`, `usr_quota_inum` .. | 232:4, 640:4, 576:4 | uint | no validity check |
+| `checksum_seed`, `checksum`, `lpf_ino`, `overhead_clusters`, `backup_bgs[0..1]`, `encrypt_algos[0..3]`, `jnl_blocks[0..16]` | 624:4, 1020:4, 616:4, 584:4, 588+4i, 596+i, 268+4i | uint | `checksum` is overwritten at flush with metadata_csum; with `checksum_seed` changed, the NEXT open derives a different `csum_seed` (`csum.c:33-41`) |
+| times `mtime wtime lastcheck mkfs_time first_error_time last_error_time` | 4 bytes + `_hi` byte | `parse_sb_time` | value via `string_to_time`; `_hi` byte holds the 2 epoch bits (`EXT4_EPOCH_MASK`); the plain name writes both; `wtime` is overwritten at flush anyway |
+| `encoding` | 636:2 | `parse_encoding` | name or number |
+| **not settable by name** | `s_magic` 56, `s_encoding_flags` 638, `s_first_error_errcode`/`s_last_error_errcode` 634/635, `s_reserved[94]`, `s_reserved_pad` 375 | | need `zap_block` on the superblock block |
+Value limit: `limit` from `info->size`, doubled when a second pointer exists (so `blocks_count`, `free_blocks_count`, `r_blocks_count` accept 64 bits and write the high half to the `_hi` word whether or not `64bit` is on). Superblock offsets (hex comments `ext2_fs.h:653-779`): `s_inodes_count 0, s_blocks_count 4, s_r_blocks 8, s_free_blocks 12, s_free_inodes 16, s_first_data_block 20, s_log_block_size 24, s_log_cluster_size 28, s_blocks_per_group 32, s_clusters_per_group 36, s_inodes_per_group 40, s_mtime 44, s_wtime 48, s_mnt_count 52, s_max_mnt_count 54, s_magic 56, s_state 58, s_errors 60, s_minor_rev 62, s_lastcheck 64, s_creator_os 72, s_rev_level 76, s_first_ino 84, s_inode_size 88, s_block_group_nr 90, features 92/96/100, s_uuid 104, s_volume_name 120, s_last_mounted 136, s_journal_inum 224, s_journal_dev 228, s_last_orphan 232, s_hash_seed 236, s_def_hash_version 252, s_jnl_backup_type 253, s_desc_size 254, s_default_mount_opts 256, s_first_meta_bg 260, s_mkfs_time 264, s_jnl_blocks 268, s_blocks_count_hi 336, s_r_blocks_hi 340, s_free_blocks_hi 344`. (The first trace's list is consistent; `traced` against the struct.)
+### R8.2 `sif` fields the first trace does not list
+`translator` 36:4 (Hurd alias of version), `frag` 116:1, `fsize` 117:1, `author` 124:4 (Hurd aliases; `FLAG_ALIAS`: share bytes with `blocks_hi`/`file_acl_high`/`uid_high`... — writing one changes the Linux field), `ctime_extra` 132:4, `mtime_extra` 136:4, `atime_extra` 140:4, `crtime_extra` 148:4, `version_hi` 152:4, `bmap[n]` (allocating `ext2fs_bmap2(BMAP_ALLOC|BMAP_SET)` through the in-memory copy; extents or block map by `EXTENTS_FL`). `block[IND|DIND|TIND]` 88/92/96. time names write the low 32 bits and the `_extra` word (`__encode_extra_time(t, 0)`: epoch bits, nsec 0), so a plain `mtime` edit zeroes `mtime_extra`'s nsec; `dtime` has no extra. `size_hi` selects `i_size_high` 108. (`set_fields.c:196-251,615-641`, traced)
+### R8.3 `set_bg` fields not listed
+ext4 table (desc size >= 64): `block_bitmap`/`inode_bitmap`/`inode_table` (4+4 hi), `free_blocks_count`/`free_inodes_count`/`used_dirs_count`/`itable_unused` (2+2 hi), `flags`, `exclude_bitmap` (4+4), `block_bitmap_csum`, `inode_bitmap_csum` (2+2 hi), `checksum` (`calc`). ext2 table (32-byte descriptors): the same without `_hi`, no `exclude_bitmap`, no `*_csum`. **A descriptor of 32 bytes with metadata_csum cannot have its bitmap csums edited by name** (`set_fields.c:253-290`). Descriptors larger than 64: only the first 64 bytes are nameable (`:930-946`).
+
+## R9. Checksums and defaults added to the matrix
+| Structure | Recomputed by | Not recomputed by | Pointer |
+|---|---|---|---|
+| dir leaf tail, dx block | every `ext2fs_write_dir_block4` (link, unlink, mkdir, symlink, expand_dir, dx split, `write`) | `zap_block` | `dirblock.c:82`; `csum.c:452-466` |
+| xattr block `h_checksum` | `ext2fs_write_ext_attr3` (`ea_set`, `ea_rm`, refcount change) | `zap_block` | `ext_attr.c:251-278` |
+| MMP block | `ext2fs_mmp_write` (open start, stop, `set_mmp_value`) | `zap_block` | `mmp.c:126-163` |
+| journal sb, descriptor, revoke, commit, tags | `journal_write`/`journal_close` as in R6.3 | `zap_block` on a journal block | `journal.c` |
+| orphan file block | not written by any debugfs command (`lib/ext2fs/orphan.c` is used by mke2fs/tune2fs/resize2fs) | `zap_block` | `orphan.c:122-217` |
+Defaults: `fs->umask` 022 (`openfs.c:150`); `fs->now` from `SOURCE_DATE_EPOCH` (also sets USE_FAKE_TIME) or `E2FSPROGS_FAKE_TIME` (`openfs.c:152-160`); `link_append_flag` = `EXT2FS_LINK_EXPAND` (`create_inode.c:51`); new large inodes `i_extra_isize 32`, `i_crtime = now`, bytes 160..`s_inode_size` zero (`inode.c:1062-1069`); inode allocation start group = parent's (`alloc.c:104-109`).
+
+## R10. Layout rules the edits must keep (structures not in section 12 of the first trace)
+### R10.1 jbd2 superblock (`kernel-jbd.h:183-233`, BE, in journal block 0 = first block of the journal inode / ext journal block `sb+1`)
+`s_header 0:12` (`h_magic 0xC03B3998`, `h_blocktype` 3 or 4, `h_sequence`), `s_blocksize 12:4`, `s_maxlen 16:4`, `s_first 20:4`, `s_sequence 24:4`, `s_start 28:4`, `s_errno 32:4`, `s_feature_compat 36:4` (COMPAT_CHECKSUM 1), `s_feature_incompat 40:4` (REVOKE 1, 64BIT 2, ASYNC_COMMIT 4, CSUM_V2 8, CSUM_V3 0x10, FAST_COMMIT 0x20), `s_feature_ro_compat 44:4`, `s_uuid 48:16`, `s_nr_users 64:4`, `s_dynsuper 68:4`, `s_max_transaction 72:4`, `s_max_trans_data 76:4`, `s_checksum_type 80:1` (4 = crc32c), `s_padding2 81:3`, `s_num_fc_blks 84:4`, `s_padding 88:164`, `s_checksum 252:4`, `s_users 256:768`; struct size 1024. Checksum: `crc32c(~0, 1024 bytes, s_checksum 0)`. Feature rules the loader enforces: csum2 and csum3 exclusive; csum2/3 with COMPAT_CHECKSUM refused; unknown bits refused (`journal.c:604-620`). v1 superblock (`h_blocktype 3`): bytes `>= 0x24` are cleared when any feature/`nr_users` set (`clear_v2_journal_fields`, `:543-551,572-577`). `s_first` >= 1 (log starts at block `s_first`, `j_first`).
+### R10.2 Descriptor / revoke / commit / tags: R6.3. Escape rule and tag sizes there; kernel reader skips a 16-byte UUID after every tag lacking SAME_UUID (`count_tags` in `do_journal.c:624-649` uses the same).
+### R10.3 Directory structures (`ext2_fs.h:239-275,1042-1123`; `csum.c:192-466`)
+| Structure | Layout | Checksum / coverage |
+|---|---|---|
+| dirent | `inode 0:4`, `rec_len 4:2` (min 8, multiple of 4; `rec_len` encoding for 64 KiB blocks via `ext2fs_set_rec_len`), `name_len 6:1`, `file_type 7:1` (low 3 bits: 0 unknown, 1 reg, 2 dir, 3 chr, 4 blk, 5 fifo, 6 sock, 7 symlink), `name 8:` ; min rec_len = `(name_len + 8 + 3) & ~3` | — |
+| leaf tail (metadata_csum) | last 12 bytes: `det_reserved_zero1 0:4 = 0`, `det_rec_len 4:2 = 12`, `det_reserved_name_len 6:2 = 0xDE00` (name_len 0, file_type 0xDE), `det_checksum 8:4`; the previous entry's rec_len ends at `blocksize - 12` | `crc32c(csum_seed, ino LE32, i_generation LE32, bytes 0 .. blocksize-12)` (the dir's own generation) |
+| dx root (block 0) | `.` dirent rec_len 12 (0:12); `..` dirent rec_len `blocksize - 12` (12:12 incl. name); `dx_root_info` at 24: `reserved_zero 4`, `hash_version 1` (0 legacy, 1 half_md4, 2 tea), `info_length 1 = 8`, `indirect_levels 1`, `unused_flags 1`; `dx_countlimit` at 32 (`limit 2`, `count 2`) overlays the first entry's hash; entries `{hash 4, block 4}` from 32 (the first entry's hash slot is the countlimit, its block at 36) | dx tail `{dt_reserved 4, dt_checksum 4}` at `32 + limit*8` |
+| dx node (index block) | fake dirent: `inode 0`, `rec_len = blocksize`, `name_len 0` (0:8); `dx_countlimit` at 8; entries from 8; tail at `8 + limit*8` | |
+| dx csum | `crc32c(csum_seed, ino LE32, gen LE32, bytes [0, count_offset + count*8), first 4 bytes of the dx tail, 4 zero bytes)` where `count_offset` 32 (root) or 8 (node); refused when `count_offset + limit*8 > blocksize - 8` | `csum.c:366-408` |
+| limits written by the library | without metadata_csum `limit = (blocksize - (32|8)) / 8`; with it minus one entry (8 bytes for the tail) | `link.c:514-516,534-536`; `ext2fs.h:2246-2248` |
+| inline dir | `i_block[0]` = parent ino (LE32, 0:4), then dirents from byte 4 in the 56 bytes left of `i_block`; entries beyond 60 bytes in the `system.data` xattr value | `newdir.c:98-126` |
+### R10.4 Inode extra fields (`inode.c:1062-1069`, `ext_attr.c:771-790`)
+`i_extra_isize` (128:2) must be a multiple of 4 for the xattr code (`& 3` -> corrupt); in-inode xattr magic lives at `128 + i_extra_isize`; `i_checksum_hi` (130) is covered only when `i_extra_isize >= 4`; the extra area ends at `s_inode_size`.
+### R10.5 Extended attribute structures (`ext2_ext_attr.h:18-58`)
+| Structure | Layout | Rules written by `ext2fs_xattrs_write` |
+|---|---|---|
+| block header 32 | `h_magic 0:4 = 0xEA020000`, `h_refcount 4:4`, `h_blocks 8:4 = 1`, `h_hash 12:4`, `h_checksum 16:4`, `h_reserved 20:12` | `h_hash` left 0 by debugfs; checksum `crc32c(csum_seed, blocknr LE64, whole block with h_checksum 0)` (`csum.c:129-180`; the inode number is not in the seed) |
+| entry 16 + name | `e_name_len 0:1`, `e_name_index 1:1`, `e_value_offs 2:2`, `e_value_inum 4:4`, `e_value_size 8:4`, `e_hash 12:4`, name at 16; entry length `(name_len + 16 + 3) & ~3`; list ends at a 4-byte zero word | values packed from the end of the region downward, each rounded up to 4; block: offsets from the block start; in-inode: offsets from the first entry; `e_hash`: name chars (unsigned) rotate-5 xor, then value as LE32 words rotate-16 xor (`ext_attr.c:48-73`), 0 in-inode, with `ea_inode` also the EA inode hash |
+| in-inode region | magic `0xEA020000` at `128 + extra_isize`, entries after it, `s_inode_size - 128 - extra_isize - 4` bytes | |
+### R10.6 MMP block: R3 and `ext2_fs.h:1158-1189`
+`mmp_magic 0:4 = 0x004D4D50`, `mmp_seq 4:4` (CLEAN 0xFF4D4D50, FSCK 0xE24D4D50, valid range `<= 0xE24D4D4F`), `mmp_time 8:8`, `mmp_nodename 16:64`, `mmp_bdevname 80:32`, `mmp_check_interval 112:2` (min 5), `mmp_pad1 114:2`, `mmp_pad2 116:904`, `mmp_checksum 1020:4`; checksum `crc32c(csum_seed, bytes 0..1019)` only with metadata_csum (the struct comment says "uuid+mmp_block"; the code covers uuid seed + the first 1020 bytes, `csum.c:43-48`). `s_mmp_update_interval` 0..300 (`ext2fs_mmp_init`: 0 -> 5, > 300 `INVALID_ARGUMENT` `mmp.c:260-264`; debugfs `ssv` has no such check).
+### R10.7 Orphan file block (`ext2_fs.h:1125-1131`; `L:fs/ext4/ext4.h:1530-1546`; `L:fs/ext4/orphan.c:520-565`; `E:lib/ext2fs/orphan.c:45-62`)
+Block = `(blocksize - 8)/4` LE32 inode slots, tail at `blocksize - 8`: `ob_magic 0x0b10ca04`, `ob_checksum`. Checksum (both implementations): `crc32c(csum_seed, orphan-file ino LE32, its i_generation LE32, physical block number LE64, first (blocksize-8) bytes)` (kernel `of_csum_seed = i_csum_seed`, `orphan.c:600`). mke2fs/tune2fs/resize2fs write these; **debugfs has no command that does** (`orphan_inodes` is a read-only listing, `do_orphan.c`).
+### R10.8 Fast commit area (`L:fs/ext4/fast_commit.h:11-71`; `E:lib/ext2fs/fast_commit.h` same bytes)
+Records are TLV `ext4_fc_tl {fc_tag LE16, fc_len LE16}` + value: `ADD_RANGE 1` {ino LE32, ex 12 = struct ext4_extent}; `DEL_RANGE 2` {ino, lblk, len}; `CREAT 3`/`LINK 4`/`UNLINK 5` {parent_ino LE32, ino LE32, name[]} (len = 8 + name length); `INODE 6` {ino LE32, raw inode}; `PAD 7`; `TAIL 8` {tid LE32, crc LE32}; `HEAD 9` {features LE32 (supported 0), tid LE32}. The area is the last `s_num_fc_blks` blocks of the journal (default 256, `kernel-jbd.h:62`). **No debugfs command writes fast-commit blocks** (`do_journal.c` handles descriptor, revoke, commit only); CRC coverage of the TAIL `unobserved` (not read).
+
+## R11. Base layouts (bases whose last writer is debugfs: `by: field-edit`)
+Common to all: debugfs never changes the image length (the library writes inside the existing blocks, `unobserved` only for an `ssv blocks_count` that names blocks beyond the file); primary superblock rewritten at close with a fresh `s_wtime` (and `s_kbytes_written` if non-zero), checksum fresh; **backup superblocks and non-meta_bg backup descriptor tables keep the mke2fs values** (C1). Inode record position: block `itable(g) + ((ino-1) % ipg) * isize / bs`, offset `((ino-1) % ipg) * isize % bs`, `g = (ino-1)/ipg` (`inode.c:966-983`); group descriptor `g` at descriptor-table byte `g * desc_size` (32, or `s_desc_size` with 64bit). The block/inode table positions come from the mke2fs trace (`itable`, bitmaps, journal, flex_bg).
+| Base | Steps and what debugfs leaves | Structures touched (offset:size) | Checksums |
+|---|---|---|---|
+| **EXT4-EXTENTS-983** (`mke2fs -O ^extent,^64bit`, then debugfs) | (1) `write <host> A` on an image without extents/inline: block-mapped inode **12** (first free `>= first_ino 11` in group 0 after lost+found 11; `traced`, `alloc.c:104-139`), `i_blocks` = 3 blocks in 512-byte units, `i_block[0..2]` direct blocks from the library goal, dirent type 1; (2) `feature extent`: `s_feature_incompat` (96:4) `|= 0x40`, nothing else; (3) `write <host> B`: now `extents` is on -> inode **13** with `EXTENTS_FL 0x80000` in `i_flags` (32:4) and a fresh empty header at 40 (`F3 0A`, entries 0, `eh_max 4`, depth 0) plus B's own data blocks mapped by it; (4) `sif B block[..]`, `sif B links_count 0`, `unlink B`: only the inode record and B's directory entry (rec_len merged into the previous entry, `inode` not zeroed unless offset 0). B's own data blocks stay marked in the block bitmap, inode 13 stays marked in the inode bitmap, `i_dtime` stays 0, `bg_free_*` as left by (3) | sb 96:4, inodes 12 and 13 (records, 256 or 128 bytes), root dir block(s), bitmaps via alloc stats | inode csum recomputed at each `sif`/`write`; sb csum at each close; **the root dir block keeps its tail csum** (unlink writes through `write_dir_block4`); each step is a separate session unless `-f` |
+| **EXT4-FILESIZE-007** (extents fs, empty regular file) | `write` of a host file (empty file: header only; a sparse host file: only data blocks copied) then `sif <ino> size <v>`: `i_size` 4:4 = low 32 bits, `i_size_high` 108:4 = high 32 (`5 GiB` = 0x1_4000_0000 -> 0x40000000 / 1; 2^32 -> 0 / 1). Nothing else (no `i_blocks`, no extent change). Needs `huge_file`? no: the library does not test features here | inode record | inode csum recomputed |
+| **EXT4-HTREE-010** (`dir_index` fs) | `ssv def_hash_version legacy|half_md4|tea` -> sb 252:1 = 0/1/2 (names only, R8.1). **debugfs cannot build the htree**: `link`/`mkdir`/`write` leave `EXT2_INDEX_FL` unset; only `dx_link` works on an already indexed dir. The "grow the directory" step needs `e2fsck -fD` or the kernel (that the rehash copies `s_def_hash_version` into `dx_root_info.hash_version` was not read here: `unobserved`); signedness: `s_flags` (352:4) bit 1 signed / 2 unsigned set by mke2fs, not by this edit | sb 252:1 | sb csum |
+| **EXT4-INODE-035** (any fs) | `feature imagic_inodes`: `s_feature_compat` (92:4) `|= 0x2`; `sif <dir> flags <old|0x2000>`: `i_flags` 32:4 (`EXT2_IMAGIC_FL 0x2000`) on the directory inode; no other change. The flag is not interpreted by any debugfs command | sb 92:4; inode 32:4 | sb csum; inode csum |
+| **EXT4-ORPHAN-941** (`mke2fs -O ^has_journal`, small image) | `write f` -> inode **12** (links 1, size = host size); `unlink f` -> directory entry gone (`inode` 0 if first in its block, else merged); `sif <12> links_count 0`; `sif <12> dtime 0` (parses as seconds 0 via the `fallback`, `util.c:231-235`); `ssv last_orphan 12` -> sb 232:4 = 12. The inode keeps its blocks, its bitmap bits and `EXTENTS_FL`; `i_dtime 0` ends the chain; no `s_state` change (the ORPHAN_FS bit 0x4 is not set by any of these) | sb 232:4; inode 12 (links 26:2, dtime 20:4); root dir block | inode csum, sb csum; `bg_free_inodes_count` still counts inode 12 as used |
+| **EXT4-SB-072** | `ssv first_ino 20` -> sb 84:4 = 20 (sb csum recomputed). Order matters for later `write`s: new inodes start at `max(first_ino, group start)` (`alloc.c:108-109`), existing inodes 11..19 (e.g. lost+found 11) stay | sb 84:4 | sb csum |
+| **EXT4-SB-074** (`-I 256`) | `ssv min_extra_isize 20` -> sb 348:2 = 20 (also `want_extra_isize` 350:2 on request); no per-inode change | sb 348:2 | sb csum |
+| **EXT4-SPECIALFILE-001** (variant both words non-zero) | `mknod n c|b <maj> <min>` (inode, `i_mode` = type bits only, `i_block[0..1]` per R4.3) then `sif <ino> block[0] <old>` / `block[1] <new>`: 40:4 and 44:4; `i_blocks` 0, `i_size` 0 | inode i_block 40:8 | inode csum |
+Worked numbers (smallest build): not derivable without the mke2fs layout of the chosen size/block size; the debugfs-side formulas above are exact. `unobserved`: the physical block numbers chosen for `write` data (allocator goal arithmetic is in the first trace section 8).
+
+## R12. Traps (new; numbering continues the first trace)
+24. **`debugfs -w` on an `mmp` volume** sleeps `2*ci+1` s (11 s default) at open, rewrites the MMP block (seq FSCK during the session, CLEAN at close, host/device name, time), and **`set_mmp_value seq/time/checksum` cannot persist**: seq is reset to CLEAN at close, time is always now, checksum always recomputed. Only a `-c` session leaves a `set_mmp_value seq <n>` edit. (R3)
+25. **`journal_open` on a `64bit` filesystem sets JBD2 `64BIT` on a clean journal**, so tags are 12 bytes (not 8) and revoke records 8 bytes, even when the route expects the 32-bit forms; use an fs made `^64bit` for 8-byte tags. (R6.1)
+26. **No `journal_close` = no journal superblock update** (no `s_start`), yet `needs_recovery` is set in the fs superblock. `journal_write -c` leaves written but uncommitted blocks. (R6.2/R6.3)
+27. **The descriptor UUID is written 12*tag_bytes bytes after the first tag** (byte 108 for 8-byte tags), not at byte 20; bytes 20..35 stay 0. A route that says "UUID at 20:16" describes the kernel layout, not debugfs output. (R6.3, `do_journal.c:355-357`)
+28. **Several `journal_write` in one session**: next transaction starts at `estimate+1`; with revoke blocks it overwrites the previous commit block. Use a `journal_close`/`journal_open` pair between transactions. (R6.2)
+29. **`debugfs link` does not expand a full directory; `write`/`mkdir`/`mknod`/`symlink` do.** `link` also never changes `i_links_count`. (C2)
+30. **`ssv def_hash_version <number>` is refused**; use `legacy|half_md4|tea|HASHALG_<n>`. The records EXT4-SB-1145 ("a number is accepted") describes the opposite. `hashstr.c:49-71`.
+31. **`mkdir`, `symlink`(slow), `write` on an `inline_data` volume create inline objects regardless of the inode size**; and **`ea_set` on a volume with neither `ext_attr` nor `inline_data` does nothing and prints nothing.**
+32. **Every command that writes a directory re-creates the tail checksum**; a route that wants a stale dir csum must `zap_block` last, and that block must not be touched by a later `link`/`unlink`/`mkdir` in the same directory.
+33. **`ea_set` writes `h_hash 0` in the block header and `e_hash 0` in in-inode entries** (the kernel writes a block hash and, for block entries, nonzero entry hashes; for in-inode entries the kernel also leaves 0). A record that needs a non-zero `h_hash` needs a byte edit or tune2fs.
+34. **`mknod` makes mode 0 permission bits** (type bits only), uid/gid 0; fifo and device share the `i_block[0..1] = 0` branch for major=minor=0.
+35. **Edits that make the next open fail** (R2 table): put them last or in a `-f` command file; `-c`, `-n` and `open -f` bypass only the rows marked.
+36. **`rm` is not `kill_file`**: `rm` decrements the link count and only kills at 0; `kill_file` leaves links, dirent and blocks fields, sets only `i_dtime` and frees bitmap bits.
+37. **`unlink` the first entry of a block leaves its name bytes and rec_len** (only `inode` is zeroed): a deleted-entry form, not an absorbed one; later entries are absorbed into the predecessor.
+38. **`debugfs -d` and `-D` mean something else than `mke2fs -d` and `e2fsck -D`** (R1).
+39. **Orphan-file blocks and fast-commit blocks cannot be produced by any debugfs command**; they need `zap_block`/byte edits with the checksums of R10.7 / R10.8.
+
+## Corrections
+
+**C1.** Existing, section 1 table row "Backups" (and the matching phrases in section 1.1 "backups" / "descriptors" and trap 6): "Flush then writes only the primary superblock and the primary descriptor blocks; **backup superblocks and backup descriptor tables stay as the earlier writer left them**".
+Right value: true for backup superblocks (`closefs.c:390`) and for the classic backup descriptor tables (`old_desc_blk` is written only when `!MASTER_SB_ONLY || i == 0`, `closefs.c:398-399`). **Not true with `meta_bg`**: `new_desc_blk` is written for every group that has one, with no `MASTER_SB_ONLY` test (`closefs.c:405-412`); `ext2fs_super_and_bgd_loc2` gives one to groups `g` with `g % desc_per_block` in `{0, 1, desc_per_block-1}` for meta groups `>= s_first_meta_bg` (`closefs.c:103-118`). So on a meta_bg volume all three copies of each meta-group descriptor block are rewritten from the in-memory table (they agree with the primary), and only backup superblocks and the descriptor tables of groups below `s_first_meta_bg` stay stale. `traced`.
+**C2.** Existing, section 5 table row `link <src> <name>` (`ln`): "... `ext2fs_link`: new dirent in the directory (rec_len split, file type byte ...; dir block checksum recomputed; **expands the directory if full**; htree dir -> `dx_link`)".
+Right value: `make_link` calls `ext2fs_link(current_fs, dir, dest, ino, ext2_file_type(mode))` with no `EXT2FS_LINK_EXPAND` (`debugfs.c:1530-1531`), so a full linear directory returns `EXT2_ET_DIR_NO_SPACE` (`link.c:671-673`) and nothing is written (message "make_link: No free space in the directory"). The expansion belongs to `write`, `mkdir`, `mknod` (they pass `link_append_flag`, initialised to `EXT2FS_LINK_EXPAND`, `create_inode.c:51,303,400,818`) and to `symlink` (explicit `ext2fs_expand_dir` on `DIR_NO_SPACE`, `create_inode.c:362-370`). An indexed directory grows through `dx_grow_tree` for every caller (`link.c:586-588`). `dx_link` is now `traced` (`link.c:557-600`), no longer `assumed`. `traced`.
+**C3 (completion, not a contradiction).** Existing, section 1 row "MMP": "with `mmp` feature and RW, open runs `ext2fs_mmp_start` (writes the MMP block, waits) (`unobserved` timing)". The sleeps, the intermediate seq values, the failure rules and the close-time `ext2fs_mmp_stop` rewrite are traced in R3 above; the delay is `2*ci+1` seconds (`min(2*ci+1, ci+60)`) per sleep.
