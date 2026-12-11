@@ -52,7 +52,9 @@ def removed_spans(old, new, min_chars):
         if tag in ("replace", "delete"):
             span = " ".join(a[max(0, i1 - 1):min(len(a), i2 + 1)])
             # Only spans that carry something concrete (an option, a path, a number, a field name), not plain prose.
-            if len(span) >= min_chars and re.search(r"[-_.\\/<>=:0-9\"']", span):
+            # Record IDs alone (a removed link) are not a fault to look for.
+            bare = re.sub(r"\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+\b", "", span)
+            if len(span) >= min_chars and re.search(r"[-_.\\/<>=:0-9\"']", bare):
                 yield span
 
 

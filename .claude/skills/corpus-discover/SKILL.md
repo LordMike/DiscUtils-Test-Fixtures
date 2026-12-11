@@ -188,7 +188,9 @@ found that after the builds, the largest class of error is what the reader does.
 open common reader where the reference is closed), trace branch by branch every check, refusal, repair and choice the area's records
 state an outcome for, into `traces/<reader>.md` like a writer trace, with compile-time switches (a check compiled in or out) and
 helpers outside the source paths that decide an outcome. The checker (e2fsck, `Test-VHD`) is a reader for this purpose. For a closed reference reader, the trace is the specification's
-reader rules (what a reader MUST, SHOULD or MAY do, and its footnotes); what neither states is `unobserved`.
+reader rules (what a reader MUST, SHOULD or MAY do, and its footnotes), plus every outcome the vendor documents for its closed
+reader and checker APIs (error codes, validation results, such as `ValidateVirtualHardDisk`), read page by page; what none of
+them states is `unobserved`.
 
 **Check units** (`fix` units, Sonnet, 10-15 records of one area, after the traces they need). The set is the area's live cases and
 invariants (an invariant's break is a build) plus every base they start from, whatever its area. Order the units so a base is checked
