@@ -22,7 +22,7 @@ Consequence for every route: the image the older driver writes to is **not** the
 - The ext3 routes that name `mkfs.ext4:-O` options as requires (`has_journal`, `^has_journal`, `dir_index`, `^metadata_csum`) are satisfiable only inside
   the ext3 feature set above. `mkfs.ext4:-I 256` / `-I 128` are accepted by both drivers (ext3: `sbi->s_inode_size` check only `fs/ext3/super.c:1880`). traced.
 - Neither driver mounts a volume without a journal unless `-o journal=<inum>` creates one: ext4 @v2.6.28 `fs/ext4/super.c:2279-2288`, ext3 @v4.2 `fs/ext3/super.c:2036-2044` ("no journal found ... failed_mount") traced. (ext4 no-journal mounting is later than v2.6.28; the cut-off tag for it is **unobserved**, not searched.)
-- ext4 @v2.6.28 gives extents to new files only with the mount option `-o extents` (`fs/ext4/ialloc.c:852-858` `test_opt(sb, EXTENTS)`, option `Opt_extents` `super.c:860`) traced; the `extent` feature flag alone does not. Whether the guard still exists at v3.1 and later was **not checked** (unobserved): the routes with era v3.1 and later (EXTENTS-611 and others) name the `extent` feature as their require and were not traced for this guard.
+- ext4 @v2.6.28 gives extents to new files when the mount option `extents` is on (`fs/ext4/ialloc.c:852-858` `test_opt(sb, EXTENTS)`, option `Opt_extents` `super.c:860`), and that option is set at mount whenever the volume has the `extent` feature (`super.c:1971-1972` @v2.6.28); @v2.6.29 `ialloc.c:931-934` tests the feature directly. So a volume with the `extent` feature gives new files `EXTENTS_FL` with no mount option (corrected in the trace round, w0-inode-1 re-review). Later tags were not traced for this guard.
 
 ### 0.2 mount-time superblock writes (all ext4 routes, read-write mount)
 
@@ -80,7 +80,7 @@ At v5.19 the same group is written with `memset(gdp, 0)`, `bg_flags` = BLOCK_UNI
 
 | Driver @tag | New-inode flag word | Pointer | Mark |
 |---|---|---|---|
-| ext4 v2.6.28, v2.6.29 | `i_flags = dir->i_flags & ~(INDEX_FL|EXTENTS_FL)`; symlink: also `&= ~(IMMUTABLE|APPEND)`; non-dir: `&= ~DIRSYNC` -> **TOPDIR_FL (0x20000) lands on files**; `EXTENTS_FL` then set only with `-o extents` | `ialloc.c:816-821, 852-858` @v2.6.28; `ialloc.c:892` @v2.6.29 | traced |
+| ext4 v2.6.28, v2.6.29 | `i_flags = dir->i_flags & ~(INDEX_FL|EXTENTS_FL)`; symlink: also `&= ~(IMMUTABLE|APPEND)`; non-dir: `&= ~DIRSYNC` -> **TOPDIR_FL (0x20000) lands on files**; `EXTENTS_FL` then set when the `extents` mount option is on, which the `extent` feature turns on at mount (`super.c:1971-1972` @v2.6.28; `ialloc.c:931-934` @v2.6.29 tests the feature) | `ialloc.c:816-821, 852-858` @v2.6.28; `ialloc.c:892` @v2.6.29 | traced |
 | ext4 v2.6.30 and later (v2.6.30, .32, .34, .39, v3.1, v3.4, v4.3 all checked) | `ext4_mask_flags(mode, dir->i_flags & EXT4_FL_INHERITED)`; TOPDIR is not in FL_INHERITED -> **TOPDIR never copied** | `ialloc.c:1005` @v2.6.30 ... `:1008-1009` @v4.3; `ext4.h:383-403` @v4.3 | traced |
 | ext3 v2.6.28 | `i_flags = dir->i_flags & ~EXT3_INDEX_FL` -> TOPDIR lands on files | `fs/ext3/ialloc.c:562` | traced |
 | ext3 v2.6.29 and later (v2.6.29, .30, .32, v4.2) | `ext3_mask_flags(mode, dir->i_flags & EXT3_FL_INHERITED)` -> no TOPDIR | `fs/ext3/ialloc.c:563` @v2.6.29; `:484-485` @v4.2 | traced |
@@ -340,7 +340,7 @@ mke2fs layout with `-O encrypt` (or none: the mount sets the feature, 13.1) on t
 
 1. **Every route's image must pass the old driver's feature check (0.1).** The current mkfs.ext4 profile (metadata_csum, 64bit, orphan_file, ...) is mounted read-only or refused by ext4 @v2.6.28 / v3.1 / v3.4 (no metadata_csum before v3.5), and by every ext3 route (extents, flex_bg, 64bit refuse the mount; metadata_csum, huge_file, dir_nlink, extra_isize, uninit_bg refuse read-write).
 2. **No journal, no mount**: ext4 @v2.6.28 and ext3 @v4.2 fail the mount of a volume without `has_journal` unless `-o journal=<inum>` creates one (so `^has_journal` alone never reaches the write).
-3. ext4 @v2.6.28 puts extents on new files only with `-o extents`.
+3. ext4 @v2.6.28 puts extents on new files when the `extents` mount option is on; the `extent` feature turns it on at mount (`super.c:1971-1972`).
 4. Online grow at v2.6.28 leaves `bg_flags = 0` and `bg_itable_unused = 0` on the added groups (no UNINIT flags); v5.19 sets BLOCK_UNINIT|INODE_UNINIT(|INODE_ZEROED). `s_overhead_clusters` is not touched by any of the resize calls; a following read-write mount rewrites it at v5.19.
 5. TOPDIR on a file exists only on ext4 v2.6.28/v2.6.29 and ext3 v2.6.28; v2.6.30 (ext4) and v2.6.29 (ext3) already mask it.
 6. `i_extra_isize` 28 is what the kernel writes up to v4.3 even when mke2fs set 32; from v4.4 it writes 32. The ext3 driver writes 4 (and no extra time fields).
