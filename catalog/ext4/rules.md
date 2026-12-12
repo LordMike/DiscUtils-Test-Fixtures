@@ -114,8 +114,10 @@ Record-format sections 4 and 6.
   an ioctl, a mount during a tool run, `e2label`'s new label and a debugfs command are actions (record-format section 4, C3).
 - Standard build host: not decided. A person names it (OS, kernel version, e2fsprogs build, modules) in `sources.json`
   `environment`, and sets up once the account that runs the reader and checker (record-format section 12, item 6); until then
-  `Host:` conditions are judged against "Linux with ext4 and loop devices, e2fsprogs v1.47.4". This is an open question for the user
-  (migration report).
+  `Host:` conditions are judged against "Linux with ext4 and loop devices, e2fsprogs v1.47.4". Direction (user, 2026-12-12; the
+  practicalities are settled in Phase 2): WSL with the kernel run in user space through LKL, with custom ext4 builds as needed;
+  crash and timing routes are produced by breaking in a debugger at the traced cut point or by a build patched to abort there
+  (SI-102).
 - Closed-writer base dumps: none (every ext4 writer is open).
 
 ## 5. Reference kinds
@@ -133,8 +135,7 @@ Record-format section 5. The closed list of references a field edit may use to l
 Edit values: integers in decimal or `0x` hexadecimal, stored little-endian as the field is on disk (the Hurd's fields included);
 byte strings as `0x` followed by the bytes in disk order; fills as "`<n>` bytes of `0x<nn>`". A value may be an expression of
 named fields of the base (`block size + 4`, `low 32 bits of <block number>`, `s_blocks_count / 2`) with integer arithmetic only;
-Phase 2 resolves it on the built base and records the number in `trigger`. These notations are the catalog's practice at
-migration, to be confirmed by the user (migration report).
+Phase 2 resolves it on the built base and records the number in `trigger` (confirmed, user, 2026-12-12).
 
 ## 6. Objects and granularity
 
