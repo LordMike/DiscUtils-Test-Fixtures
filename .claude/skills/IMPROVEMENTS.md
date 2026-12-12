@@ -2251,3 +2251,14 @@ quotacheck as an ext4 `foreign-creator` (C2) is an ext4 ruling for its `rules.md
 plus what no lint sees (A1 and A2 checker words, B1 route splits, B2 references, C1 route order, C4 and C5 rewording and retiring).
 `varied-pinned` can report only once `variants` name option keys: rerun the lint after that conversion. Fable reviews
 `record-format.md` once it is in place.
+
+### SI-102: ext4's Phase 2 environment: WSL with LKL and custom ext4 builds (open, direction set)
+**Found by** the ext4 v2 migration: `sources.json` `environment` was empty, and record-format C1 (crash and timing states are cases
+with a field-edit default route, the crash route as evidence) and C6 (a route that needs a specially built tool states it in `how`)
+assume a way to reach such states for real.
+**Direction** (user, 12 December 2026): WSL, with the Linux kernel run in user space through LKL (Linux Kernel Library), and custom
+ext4 builds along the way. Edge cases that need a crash, a timing window or a write cut short are produced either by attaching a
+debugger and breaking at the cut point a writer trace names, or by a build patched to abort there. The practicalities (LKL version
+and pinning, how e2fsprogs and the LKL tools see an image, the debugger setup, which variants to build) are settled when Phase 2
+starts, together with the build pilot (SI-097 as revised) and the e2fsck coverage build (SI-090 as revised).
+**Status.** Open. ext4 `rules.md` section 4 records the direction; `sources.json` `environment` is filled in when the host exists.
