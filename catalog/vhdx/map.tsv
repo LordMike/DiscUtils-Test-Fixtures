@@ -172,7 +172,7 @@ spec-layout	Offset|2.6.1.2 Metadata Table Entry|16:4	VHDX-META-004,VHDX-META-006
 spec-layout	PhysicalSectorSize|2.6.2.5 Physical Sector Size|0:4	VHDX-PARAM-011	
 spec-layout	Required|2.2.3.2 Region Table Entry|28:4	VHDX-REGION-001,VHDX-REGION-003,VHDX-REGION-008	
 spec-layout	Reserved2|2.6.1.1 Metadata Table Header|12:20	VHDX-META-001,VHDX-META-038	
-spec-layout	Reserved2|2.6.1.2 Metadata Table Entry|24:4	VHDX-META-001,VHDX-META-039	
+spec-layout	Reserved2|2.6.1.2 Metadata Table Entry|28:4	VHDX-META-001,VHDX-META-039	
 spec-layout	Reserved|2.2.2 Headers|80:4016	VHDX-HEADER-011,VHDX-PLOC-001	
 spec-layout	Reserved|2.2.3.1 Region Table Header|12:4	VHDX-PLOC-001,VHDX-REGION-006	
 spec-layout	Reserved|2.3.1.1 Entry Header|28:4	VHDX-LOG-003,VHDX-LOG-123,VHDX-PLOC-001	
