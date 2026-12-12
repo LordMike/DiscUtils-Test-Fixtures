@@ -28,7 +28,9 @@ catalog is assumed correct. Your job is to prove it wrong. Report **only** what 
 You have Read, Grep and Glob; assume you have no shell. The catalog's `.jsonl` files hold one record per line, often longer than
 Read shows, so never read records there: every live record is in `{view}/<ID>.json`, pretty-printed. Grep that folder (for a
 constant, field, function or option name) to find the records about something, then Read the files it names. Retired records are
-not there and are not to be reported. Read source files with Read, using offset and limit for your slice's lines.
+not there and are not to be reported. Read source files with Read, using offset and limit for your slice's lines. Keep your
+context small, since every turn re-reads it: cap each Grep (`head_limit` about 30), read trace and rules files only by the
+section a record cites, never whole, and read each file once rather than in many small pieces.
 
 ## Thoroughness
 

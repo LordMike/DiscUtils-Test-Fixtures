@@ -35,15 +35,25 @@ correct specification.
 
 ## How every phase runs
 
-Every phase skill runs as an orchestrator with workers (conventions section 0). The session that loads it coordinates on Opus and
-runs the queue through `driver.py`; Sonnet and Haiku workers do the reading, scripting and building, with the model named on every
-dispatch. Say so when you name the next skill, so the session starts in that mode.
+Every phase skill runs as an orchestrator with workers (conventions section 0). The session that loads it coordinates on Opus,
+for decisions only: it runs the queue through `driver.py`, reads status lines (`driver.py next`, `driver.py status --short`, the
+line `wave.py` prints, the workers' one-line replies), never unit outputs, and starts a fresh session per wave from
+`.corpus-work/<fs>/PROGRESS.md`, so its context stays bounded. Workers run on the smallest model that does the job, named on every
+dispatch: Haiku for mechanical units (review batches, skims, text cleanup, lint fixes, script runs), Sonnet for writing and
+checking, Opus only for corpus-audit's judges. Say so when you name the next skill, so the session starts in that mode.
 
-Each output goes through a fixed pipeline (produce, gates, one review, one settle, gates, one re-review of the changed records);
-later changes are fix units with explicit record lists, never redos; each step has a budget in `run-plan.json`. A run ends when its
-steps are done or their budgets are reached, with an honest report of what is left. Phase 1 has a pre-flight once the sources,
-anchors and writers are in: the default scope, a short pilot for format-specific exceptions, every scope question to the user at
-once, then one frozen rules file.
+**Anything reusable is a script.** Gates, merges, commits, packets, status, counts, sampling, sibling scans, ready checks and
+`PROGRESS.md` lines are done by the scripts in `tools/corpus/common/`; a step that an agent or the orchestrator would repeat becomes a
+script there. Every script prints as little as the job needs: one status or count line, details to a file read only when needed.
+Cost is context size times turns, so each unit reads a packet built by script (its records, the trace and rules sections they need,
+source excerpts), not whole files.
+
+Each output has a fixed end. Records checked against the build and reader traces while they are written (discover steps 4 and 4b,
+audit fix units) get a sampled re-review of each wave; other outputs go through produce, gates, one review, one settle, gates, one
+re-review of the changed records. Later changes are fix units with explicit record lists, never redos; each step has a budget in
+`run-plan.json`. A run ends when its steps are done or their budgets are reached, with an honest report of what is left. Phase 1 has
+a pre-flight once the sources, anchors and writers are in: the default scope, a short pilot for format-specific exceptions, every
+scope question to the user at once, then one frozen rules file.
 
 ## Work out the state
 
@@ -59,13 +69,13 @@ once, then one frozen rules file.
 | Coverage (recall aid) | `coverage.py` | Source files not yet triaged |
 | Invariants | `catalog/<fs>/invariants.jsonl` | Count, and invariant list items not mapped |
 | Version ledger | `catalog/<fs>/ledger.jsonl` | Change points without a row |
-| Run state | `.corpus-work/<fs>/STATE.md`, `run-plan.json`, `driver.py status` | A paused run: steps done, open units, open questions, budget used |
+| Run state | `.corpus-work/<fs>/PROGRESS.md`, `run-plan.json`, `driver.py status --short` | A paused run: steps done, open units, open questions, budget used |
 | Built and observed | `cases.jsonl` `proven`, `could-not-trigger` | Phase 2 progress |
 | Image plan | `catalog/<fs>/plan.json`, `not-covered.md` | Every `proven` case is in an image or listed |
 | Images | `dataset/<fs>/*.build.json` | Phase 3; compare against the plan |
 | Manifests and evidence | `dataset/<fs>/*.logical.jsonl`, `*.physical.jsonl`, `*.evidence.json` | Phase 4; cases not present in the built image |
 
-If `STATE.md` exists, read it first and resume from it and the driver's tables. Report the state as a short table: phase, state, the
+If `PROGRESS.md` exists, read it first and resume from it and the driver's tables. Report the state as a short table: phase, state, the
 one number that matters. The headline figure is **cases proven in a built image / cases in the catalog**.
 
 ## Choose the next step
