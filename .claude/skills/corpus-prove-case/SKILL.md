@@ -5,7 +5,7 @@ description: Phase 2, the building part of the conformance corpus - take one cas
 
 # Prove one case
 
-A case in the catalog is a discovered scenario with a build recipe. This skill is the building part of the corpus (Phase 2): it
+A case in the catalog is a discovered scenario with `build` routes. This skill is the building part of the corpus (Phase 2): it
 builds the scenario on a running system, proves it is on disk, and observes what the reference reader and checker do. That
 observation is where the corpus's facts are established; Phase 1's reading is a lead. It is where most surprises turn up, because
 drivers have thresholds and defaults that documentation does not mention.
@@ -31,7 +31,7 @@ the pinned format tools and the driver hosts closest to the pinned version, as s
 user to pick a single route; pick per case, closest to the pinned driver.
 
 When this skill is loaded to prove many cases, you are the orchestrator. Select the `hypothesis` cases, write one brief per case (the
-case record with its `build` recipe and pointers, the pinned versions, the environment to use, the attempt limit), starting from
+case record with its `build` routes and pointers, the pinned versions, the environment to use, the attempt limit), starting from
 [../_shared/brief-template.md](../_shared/brief-template.md), and dispatch. Each worker writes its scripts, its evidence and
 `.corpus-work/<fs>/prove/<CASE-ID>/out.json` with the outcome; a script unit runs `merge.py` to bring the outcomes into
 `cases.jsonl`. You do not write
@@ -56,7 +56,7 @@ on a copy of its base, since each is a different broken state.
 
 ## The loop
 
-1. **Read the case**: its `build` recipe, `requires`, `files`, `device`, and its pointers. Understand what on-disk form is being claimed, and what the nearest form without it
+1. **Read the case**: its `build` routes, `requires`, `files`, `device`, and its pointers. Understand what on-disk form is being claimed, and what the nearest form without it
    looks like.
 2. **Write the trigger**, `tools/corpus/<fs>/triggers/<CASE-ID>.sh`. It creates `subject` (has the case) and, wherever meaningful,
    `control` (the nearest object that does not).

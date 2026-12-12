@@ -111,9 +111,10 @@ no script builds it. Records spell writers as the list does; `lint-catalog.py` c
    objects and granularity). Fill in each answer the sources give into the `rules.md` section the checklist names; the others join
    the scope questions of item 5.
 3. **Run plan.** Write `.corpus-work/<fs>/run-plan.json` (conventions section 0, "Running the queue"): the steps, the areas, a
-   budget per step, the gates and review batches; steps 4 and 4b with `"review": "sample"` and `"packet": {"rules": ["rf2", "rf3",
-   "rf4", "rf5", "rf6", "rf7", "rf8", "2", "3", "4", "5", "7"], "traces": true}` (record-format sections as `rf<n>`, then the
-   format's own `rules.md` sections).
+   budget per step, the gates and review batches; steps 4 and 4b with `"review": "sample"` and `"packet": {"rules": ["rf2",
+   "rf4", "rf5", "rf6", "rf7", "rf8", "2", "3", "4", "5", "7"], "traces": true}` for case units and `["rf3", "rf4", "rf5", "rf7",
+   "rf8", "2", "3", "4", "5", "7"]` for invariant units (record-format sections as `rf<n>`, then the format's own `rules.md`
+   sections).
 4. **Pilot.** Run two areas through steps 3 to 5, traces included: one structural area and one state or log area (ext4:
    directories and the journal; VHDX: the log, and the metadata region with the BAT). Never a tool-options area. Collect every scope
    question the format raises (a wrapper format, a peer writer, a reserved field group, a migration path) and the rules the template

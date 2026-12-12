@@ -71,7 +71,7 @@ inferred from. One JSON object per line in `cases.jsonl`, sorted by ID:
 |---|---|
 | `id`, `area`, `feature` | Identity (conventions section 2). `area` is the discovery area that owns the record |
 | `scenario` | One line, no hedging: the on-disk form a reader meets. A case names one on-disk form; an operation is not a case (below). Uncertainty goes in `confidence` and `notes` |
-| `status` | `hypothesis` (not yet built; every record leaves Phase 1 so, or as `reader-only`), `reader-only` (no writer produces it, or none creates it; built by a field edit), `proven`, `could-not-trigger`, `not-relevant`, `retired`. Phase 2 sets the others |
+| `status` | `hypothesis` (not yet built; every record leaves Phase 1 so, or as `reader-only`), `reader-only` (no writer produces it, or none creates it; built by a field edit), `proven`, `could-not-trigger`, `not-relevant`, `retired`. Phase 2 sets the others (`proven`, `could-not-trigger` and `not-relevant` are defined in corpus-prove-case, Outcomes) |
 | `confidence` | `observed` (seen on a running system; Phase 2 sets it), `sourced` (a pointed-to source states it), `hypothesis` (inferred: from structure, from a reader's needs, from analogy, from memory). Never `sourced` from memory. Under a `reverse-engineered` authority, `sourced` needs two independent descriptions |
 | `build` | How Phase 2 builds it: one route or a list of routes (section 4) |
 | `requires` / `excludes` | The settings the packer keeps apart (section 6) |
@@ -100,17 +100,13 @@ older-writer routes follow as further routes. A history link still wanted betwee
 
 **One state, one record** (user, 2026-12-12, C5). An on-disk state is held by one record, placed by section 8. A second record of
 the same state is retired as `duplicate` (or `moved-to-invariant` / `moved-to-case`) with `moved_to`, and its route is kept as a
-further route of the survivor, with any worked numbers. Two rules that one record states are one rule, one record (section 3).
+further route of the survivor, with any worked numbers. Two records that state one rule are merged the same way: one rule, one record (section 3). The retired record's break becomes a
+further element of the survivor's `break` (section 4).
 
 **A case names an on-disk form.** An operation (resize, compact, convert, mirror), an observation of a program, or writer behaviour
 not visible on disk goes to `writer-recipes.jsonl`: `{"id": "<FS>-R-<NNN>", "what", "writer", "options", "pointers", "forms":
 ["<case IDs it produces>"]}`; the forms it leaves on disk are cases. A volume-wide setting whose every value a reader must handle is
 one case with `variants`.
-
-**What the lint leaves open.** `lint-catalog.py` does not check option keys against the recipe lists, does not restrict `files`
-roles or the shape of `build.options` elements, does not check field-edit references against the format's reference kinds, and
-treats an invariant's `expected.reader[].path` as optional. A stub's anchor keys go in `anchors` (the lint also accepts
-`anchor_keys`).
 
 ## 3. The invariant record
 
@@ -182,11 +178,11 @@ default route is the field edit that writes the same bytes; the crash, timing or
 further route names the cut point from a writer trace (after which write, before which), and the field edit equals the state at
 that point. A torn sector or a media fault is not a writer state.
 
-**A route that depends on the build host** (user, 2026-12-12, C6) states the condition in `how` after the lead word `Host:` (for
+**A route that depends on the build host or on how a tool is built (a test build, a compile-time switch)** (user, 2026-12-12, C6) states the condition in `how` after the lead word `Host:` (for
 example `Host: e2fsck's fs_proc_check must find ext4 (e2fsck/super.c:1252-1255)`), so environment setup can collect the conditions
 by script. It is kept when Phase 2's standard build host (section 13) meets it, dropped when no standard host can.
 
-**Actions go in `how`** (user, 2026-12-12, C3): an ioctl, a mount, a mount during a tool run, a test-build variable, a file
+**Actions go in `how`** (user, 2026-12-12, C3): an ioctl, a mount, a mount during a tool run, a fault-injection variable that acts at one moment, a file
 created. A setting goes in `requires` (section 6). A form that needs a feature another tool sets first names that tool in `how`. A
 probe value, or a size that only makes the form fit a small image, goes in `how`, labelled as a choice.
 
@@ -250,8 +246,9 @@ into one entry per token; an option argument or an environment value is `name=va
 - *Example:* `{"option": "mkfs.ext4:env", "value": "MKE2FS_FIRST_META_BG=1"}`; `^sparse_super` and `^resize_inode` as two entries.
 - An environment variable is spelled `<tool>:env` with the value `NAME=value`; a configuration key `<file>:<key>`
   (`mke2fs.conf:default_mntopts`). *Format-specific: in the catalog's `rules.md`* (the key mapping: which tools, which files).
-- **Packer conflict rule.** Two entries conflict when they have the same key and the same name before `=` with another value or
-  argument, or when one says `name` and the other `^name`.
+- **Packer conflict rule.** Two `requires` entries conflict when they have the same key and the same name before `=` with another
+  value or argument, or when one says `name` and the other `^name`. An `excludes` entry conflicts with a set option of the same key
+  and the same whole token, or with any token of that key when its value is `*`.
 
 **`requires`** lists only settings without which the form cannot arise; such a setting stays even when it is the tool's default
 (the builder passes it explicitly; user, ext4 run). The case's own lists describe the default route. A route that reaches the form
@@ -270,8 +267,9 @@ of its field-edit base, computed by script. A record writes only what its own ro
 **`variants`** (user, 2026-12-12, B4 and section 4 item 5): the values of one setting that must each appear in some image, so a
 reader meets every value. Machine-readable:
 
-- `{"setting": "<option key>", "values": ["<value>", ...]}`, the key spelled as in `requires` (a mount option as `mount:<option>`),
-  each value one token. *Example:* INLINE-004 `{"setting": "mkfs.ext4:-I", "values": ["256", "512", "1024"]}`.
+- `{"setting": "<option key>", "values": ["<value>", ...]}`, the key spelled as in `requires`, each value one token. A mount option
+  is `{"setting": "mount", "values": ["data=journal", "data=ordered"]}`, whole tokens; it matches a `{"mount"}` entry by the name
+  before `=`. *Example:* INLINE-004 `{"setting": "mkfs.ext4:-I", "values": ["256", "512", "1024"]}`.
 - A variant that is not a setting (a property no option chooses, such as the host's char signedness behind ext4's directory hash)
   stays prose under the key `prose`: `{"prose": "directory hash signedness", "values": ["signed", "unsigned"]}`.
 - **`requires` never lists a setting that `variants` varies.** Values that cannot give the form go in `excludes`; the value the
@@ -284,8 +282,9 @@ reader meets every value. Machine-readable:
 
 A case's `expected` is `{"reader": "<word>", "checker": "<word>", "logical_effect": "<prose>"}`; an invariant's is lists of
 entries (section 3). Write what the sources say the reference reader and checker do, or `unobserved` when they do not say; Phase 2
-observes and corrects it (section 10). The words describe three runs only: the mount or attach, the read of the subject, and the
-checker's one repair run (section 10). Other paths (an online ioctl, the checker's no-change output) go in prose (user, 2026-12-12,
+observes and corrects it (section 10). The words describe three runs only: the mount or attach, the read of the subject (and, for
+an invariant with a `write` entry, that one write), and the checker's one repair run (section 10). A format with no checker leaves
+`checker` out of a case's `expected`, as an invariant does; placement then reads the reader alone. Other paths (an online ioctl, the checker's no-change output) go in prose (user, 2026-12-12,
 A3). When the result depends on a mount option, a volume setting or a reader's choice, say which in prose, or put the choice in
 `reader_parameters`.
 
@@ -321,15 +320,14 @@ plus the diff of the logical manifest before and after that run.
 
 - **The verdict decides, not the writes** (A1). A repair run that replays a log and ends clean is `no-change`, the replay named in
   `logical_effect` (*example:* JOURNAL-042 `"checker": "no-change"`, effect "e2fsck replays tid 2 to its home blocks and ends with
-  exit 0"). An image comparison cannot decide the word: a checker such as e2fsck rewrites the superblock at the end of every repair
+  exit 0"). A message on a clean run is not `report-only`: an optimise offer or an informational line with a clean verdict is
+  `no-change`, quoted in `logical_effect` (EXTENTS-010). An image comparison cannot decide the word: a checker such as e2fsck rewrites the superblock at the end of every repair
   run.
 - **"A reader exposes" means "the logical manifest records"** (A2): content, names, sizes, timestamps, ownership, xattrs.
   Recomputing derived values (usage counts, epoch bits) or clearing state that holds nothing (an empty orphan file, a clean log) is
   `fix-no-loss`; a cleared entry whose name is lost (the inode reconnected under lost+found) or a changed date is
   `fix-discards-data`. Stored values outside the manifest (quota limits, grace times) are `fix-no-loss` unless the manifest records
   them.
-- **A message on a clean run is not `report-only`**: an optimise offer or an informational line with a clean verdict is
-  `no-change`, quoted in `logical_effect` (EXTENTS-010).
 - **Which word goes in which file** (A3). In a case, silence is `reads-as-valid` / `no-change` and a logged message with no other
   effect is `warn-continue`; `not-detected` is never used. In an invariant, a program that misses the break is `not-detected`, never
   `reads-as-valid` or `no-change`: on an invariant the word tells a test that a stricter reader may refuse, while `reads-as-valid`
@@ -408,15 +406,17 @@ is an invariant; JOURNAL-2404, an optimise offer with exit 0, is a `reader-only`
 **Routes and breaks built** (user, 2026-12-12, section 4 item 4):
 
 - the default route of every case, always;
-- each further writer route once, to confirm it reaches the form (section 4, B1); a route that does not is reported, not kept;
+- each further writer route once, to confirm it reaches the form (section 4, B1); a route that does not is reported, not kept. A crash, timing or repeat route
+  (section 4, C1) is evidence: it is tried once where the host allows and kept whether or not it reproduces;
 - every element of every `break`, since each is a different broken state.
 
 The record names the route used for the proof; the others' results go in `notes` or `expected.observed`.
 
 **Runs observed** (user, 2026-12-12, section 4 item 3), on a copy of the scratch image each:
 
-1. **The reader:** mount or attach, read the subject, with the case's `reader_parameters` and `lookup` vectors.
-2. **The checker:** one repair run, with the command line pinned per format (*format-specific: in the catalog's `rules.md`*; ext4
+1. **The reader:** mount or attach, read the subject, with the case's `reader_parameters` and `lookup` vectors; for an invariant
+   with a `write` entry, one write that reaches the check, named in the break's `how`, on a read-write mount.
+2. **The checker:** one repair run (the check run, for a checker that cannot repair), with the command line pinned per format (*format-specific: in the catalog's `rules.md`*; ext4
    `e2fsck -f -y`), recording its verdict and its output.
 3. **The logical manifest** of the image before and after that repair run, for the checker word (section 7).
 
@@ -475,7 +475,7 @@ to the user with the scope questions, and writes the answer into the `rules.md` 
 
 1. **The checker.** Is there one? Its repair command line, and the mapping of its verdicts (exit codes or results) to clean, fixed,
    problem left and aborted, with known edges (sections 7 and 10; `rules.md` section 3).
-2. **The log.** Is there a journal or log? What does a replay by the reader and by the checker count as (section 7, A1)?
+2. **The log.** Is there a journal or log? What does a replay by the reader and by the checker count as (section 7, A1; `rules.md` section 3)?
 3. **The writers.** Which tools are reference writers, common writers, foreign creators, debugging tools (never writers), and the
    reference reader (section 9; `rules.md` section 2)?
 4. **Reference kinds.** Which allocator-placed structures field edits must reach, and the closed list of reference kinds that
@@ -497,9 +497,16 @@ own rulings. Nothing in this file is repeated there.
 
 - **1, 2026-12-12** (user: "Apply proposed and fables edits"). First version. Moved here: the case record, writers and placement
   from conventions section 3; the record vocabulary from the glossary; the general sections 2 to 7 and 10 of the rules template;
-  the rulings of 2026-12-08 and 2026-12-11. New rulings: A1 to A6, B1 to B6, C1 and C3 to C6 of the ext4 questions; the checker
+  the rulings of 2026-12-08 and 2026-12-11. New rulings: A1 to A6, B1 to B6, C1 to C6 of the ext4 questions (C2: the general part); the checker
   words defined by the repair run's verdict and the manifest diff; the observed checker run; the routes and breaks Phase 2 builds;
   placement row 1 as a lead for a narrower rule; `variants` machine-readable; the pre-flight checklist. Migration of a catalog
   written before: name version 1 in `rules.md` and drop the general text there; run `lint-catalog.py` on `cases.jsonl`,
   `invariants.jsonl` and `rules.md`; a fix pass clears what it reports (checker words, past forms, `checksum` values, varied
-  settings in `requires`, prose `variants`, base cases in `requires`).
+  settings in `requires`, prose `variants`, base cases in `requires`). The lint does not find the records of A1, A2, B1, B3 (comma
+  values), C1, C3 (`{"mount": "rw"}`), C4, C5 and C6, or other spellings of environment keys; those come from the catalog's `open`
+  entries (ext4: 99 on 96 records).
+- **1, 2026-12-12, corrections** (Fable's review; no new rule, version stays 1). C5 sentence put right and the retired break kept
+  as a further element; the invariant's `write` run and the no-checker case added to sections 7 and 10; crash, timing and repeat
+  routes kept as evidence; fault-injection variable and tool build in sections 4; `variants` spells a mount option as
+  `{"setting": "mount"}`; the `excludes` conflict rule; the lint's open points moved to its docstring, the clean-run rule said
+  once.

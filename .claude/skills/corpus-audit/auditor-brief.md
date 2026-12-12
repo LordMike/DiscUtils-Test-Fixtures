@@ -15,7 +15,7 @@ You are attacking a conformance catalog for the {fs} disk format: `catalog/{fs}/
 variation table, and the tool traces in `catalog/{fs}/traces/` where present: what each tool's code does per option, which the
 builds rely on), built from the sources in `catalog/{fs}/sources.json` under the rules in `catalog/{fs}/rules.md`. The words are
 explained in `.claude/skills/_shared/glossary.md`; the record and its vocabulary are described in
-`.claude/skills/_shared/record-format.md`. The
+`.claude/skills/_shared/record-format.md` (sections 2 to 8). The
 catalog is assumed correct. Your job is to prove it wrong. Report **only** what is wrong or missing; do not report what is right.
 
 {kind_rules}

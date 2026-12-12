@@ -86,7 +86,8 @@ value, in [record-format.md](record-format.md); the rows below name a word and p
 |---|---|
 | Build method | How a case is made: by a writer, or by a field edit (debugging tools included) |
 | Field edit | A build that writes exact bytes at exact offsets into a base form (record-format sections 4 and 5) |
-| **Open: recipe** | Used three ways today: (1) a case's `build` entry ("a second option adds a recipe, not a case"); (2) a **writer recipe**, an operation that is not a case (resize, convert) kept in `writer-recipes.jsonl`; (3) the Phase 3 script that builds an image (`recipes/<image>.sh`). Until decided, always qualify: build entry, writer recipe, image recipe |
+| Route | One way to build a case: an entry of `build` (record-format section 4) |
+| **Open: recipe** | Used two ways today: (1) a **writer recipe**, an operation that is not a case (resize, convert) kept in `writer-recipes.jsonl`; (2) the Phase 3 script that builds an image (`recipes/<image>.sh`). Until decided, always qualify: writer recipe, image recipe |
 | **Open: build** | Used two ways: building one case on a scratch image (Phase 2, the `build` field) and building a corpus image (Phase 3, `corpus-build`). Until decided, say "build a case" or "build an image" |
 
 ## Running the work
