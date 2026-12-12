@@ -27,7 +27,7 @@ predates the migration).
     goes-read-only 22, read-only-only 13, unobserved 9.
   - Checker actions: fix-no-loss 202, fix-discards-data 130, abort 40, not-detected 34, report-only 20, unobserved 9.
 - **Writer recipes:** 97 (`writer-recipes.jsonl`).
-- **Ledger:** 89 rows; recorded as latest-tools-option 43, older-driver 30, latest-driver 8, none 8.
+- **Ledger:** 94 rows; recorded as latest-tools-option 43, older-driver 35, latest-driver 8, none 8.
 - **Variation:** 1659 rows over 14 objects (superblock 277, directory 165, inode 159, file mapping 158, journal 156, xattr set 121,
   allocation 112, encryption 89, fast commit 89, file name 88, orphan 73, quota 69, verity 57, mmp 46). Every live case is named
   in a row.
