@@ -1681,5 +1681,10 @@
     "decided_by": "user (2026-12-06)"
    }
   ]
+ },
+ "environment": {
+  "host": "Windows with the Hyper-V PowerShell module and the virtdisk API; qemu-img as the open secondary reader and writer",
+  "pinned": false,
+  "note": "versions to be pinned by a person when Phase 2 starts (rules.md section 4)"
  }
 }

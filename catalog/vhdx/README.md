@@ -79,24 +79,18 @@ IDs are permanent from this line on: never renumbered or reused.
 - The closed driver's behaviour is undocumented: almost every expected reader and checker action is `unobserved`, and 88 live
   cases and 21 live invariants rest on inference (`confidence: hypothesis`). Self-contradicting specification text (for example
   parent_linkage2) is recorded both ways as hypotheses; Phase 2 observation decides.
-- The spec-layout list (`spec-anchors.py`) counts a bit field from bit 0 of its own word, so the field after it gets a wrong offset
-  (Metadata Table Entry Reserved2 at 24:4, truly 28); `structure-extra` holds the right offsets (SI-092, still open).
 - Spec-silent rulings, for Phase 2 to observe: VHDX-INV-LAYOUT-105 (the specification never says a nonzero LogGuid with no entry
   must be refused; wave 5) and VHDX-INV-LAYOUT-014 (the rule says a region table copy with a bad checksum "is not valid", but the
   specification defines only the checksum, not validity or which copy a reader uses; wave 7; the rule's wording is not changed).
 - Question for the user: VHDX-DIFF-028, -036 and VHDX-PLOC-007 keep ValidateVirtualHardDisk `report-only` (audit wave 6
   rulings), while `traces/windows-api-outcomes.md` marks "a missing parent file is a broken link" as inferred, not stated; and
   GetVirtualDiskInformation's documented `ParentResolved = FALSE` has no action word in the catalog's checker vocabulary.
-- Question for the user: edit `offset` is counted from the start of the named structure in some records (VHDX-HEADER-005: 32)
-  and is an absolute file offset in others (VHDX-INV-DIFF-017, VHDX-SBM-027); both are self-consistent, but the catalog needs one
-  convention (audit waves 9 and 10).
 - `find-dups.py --done` reports 836 undecided candidate pairs (904 before this round), all on the pointer signal alone (records
   citing the same reader-rule lines); no unit has decided them.
-- VHDX-INV-LOG-002 (entry checksum) is broken on the third entry of three, which reads as valid on both paths like the records moved
-  to cases under version 3; it is kept an invariant because many breaks name it in `also_breaks` (a question for the user).
-- `rules.md` and some record notes still name the files from before the flat layout: `writers.tsv` is now `sources.json`
-  `writers`, `checkpoints.json` is `sources.json` `survey`, and `anchors/...` lists are regenerated into
-  `.corpus-work/vhdx/lists/`.
+- Record-format version 2 (rules version 4): an edit's `offset` is counted from the start of the structure named by its locator;
+  VHDX-INV-DIFF-017 and VHDX-SBM-027 still carry file offsets (fix pass). VHDX-INV-LOG-002's reader entries are `unobserved` (the
+  reader skips the invalid third entry and replays the first two: neither `not-detected` nor a refusal). `sources.json`
+  `environment` is not pinned and `traces/base-windows-virtual-disk-stack.md` is not written (rules.md section 4).
 
 ## For the next phase
 
