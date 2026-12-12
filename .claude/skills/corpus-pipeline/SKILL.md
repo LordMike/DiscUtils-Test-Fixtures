@@ -16,7 +16,7 @@ the record and the default scope.
 
 | Phase | Skills | What it does | Artefact |
 |---|---|---|---|
-| 1. Discover | `corpus-discover`, `corpus-invariants`, `corpus-version-survey`, then `corpus-audit` | Find every scenario a reader can meet, from the sources, with enough structure to build each one; then attack the catalog in waves until it stops breaking | `catalog/<fs>/`: cases, invariants, version ledger; audit numbers in the README |
+| 1. Discover | `corpus-discover`, `corpus-invariants`, `corpus-version-survey`, then `corpus-audit` | Find every scenario a reader can meet, from the sources, with enough structure to build each one; then attack the catalog in waves up to a wave limit | `catalog/<fs>/`: cases, invariants, version ledger; audit numbers in the README |
 | 2. Construct and observe | `corpus-prove-case`, `corpus-plan` | **The building part.** Build each scenario with the official programs on a running system, observe what the official reader and checker do, record the result; then pack the built cases into as few images as possible | Cases `proven` or `could-not-trigger` with triggers, proofs and observed behaviour; `plan.json` |
 | 3. Build images | `corpus-build` | Assemble the proven triggers into the planned images on the official driver | Images and build records |
 | 4. Describe | `corpus-describe` | Dump each image with independent oracles and check every planned case is present | Manifests and evidence |
@@ -35,10 +35,10 @@ correct specification.
 
 ## How every phase runs
 
-Every phase skill runs as an orchestrator with workers (conventions section 0). The session that loads it coordinates on Opus,
-for decisions only: it runs the queue through `driver.py`, reads status lines (`driver.py next`, `driver.py status --short`, the
-line `wave.py` prints, the workers' one-line replies), never unit outputs, and starts a fresh session per wave from
-`.corpus-work/<fs>/PROGRESS.md`, so its context stays bounded. Workers run on the smallest model that does the job, named on every
+Every phase skill runs as an orchestrator with workers (conventions section 0). The session that loads it decides on Opus
+(pre-flight, the rules file, questions, the report); each wave's queue loop (`driver.py next`, dispatch, `done`, `wave.py`) runs
+in a fresh Sonnet session started from `.corpus-work/<fs>/PROGRESS.md`, which reads status lines only and stops for an Opus session
+on a failed gate, a failed unit or a question (conventions section 0, "Models"). Workers run on the smallest model that does the job, named on every
 dispatch: Haiku for mechanical units (review batches, skims, text cleanup, lint fixes, script runs), Sonnet for writing and
 checking, Opus only for corpus-audit's judges. Say so when you name the next skill, so the session starts in that mode.
 
@@ -49,7 +49,8 @@ Cost is context size times turns, so each unit reads a packet built by script (i
 source excerpts), not whole files.
 
 Each output has a fixed end. Records checked against the build and reader traces while they are written (discover steps 4 and 4b,
-audit fix units) get a sampled re-review of each wave; other outputs go through produce, gates, one review, one settle, gates, one
+invariant elaboration, the survey's decisions, audit fix units) get a re-review, whole in the first wave and sampled after when
+the first wave's correction rate is below 10%; other outputs go through produce, gates, one review, one settle, gates, one
 re-review of the changed records. Later changes are fix units with explicit record lists, never redos; each step has a budget in
 `run-plan.json`. A run ends when its steps are done or their budgets are reached, with an honest report of what is left. Phase 1 has
 a pre-flight once the sources, anchors and writers are in: the default scope, a short pilot for format-specific exceptions, every
@@ -65,7 +66,7 @@ scope question to the user at once, then one frozen rules file.
 | Anchor mapping | `catalog/<fs>/map.tsv`, `unmapped-anchors.py` | Unmapped on-disk anchor keys are holes in the catalog |
 | Cases | `catalog/<fs>/cases.jsonl` | Count by `status` and by `confidence` |
 | Lint and pointers | `lint-catalog.py --done`, `check-citations.py` | No "Current as of" line is written while either reports anything |
-| Audit | README State, `.corpus-work/<fs>/audit/waves.tsv` | Waves run and their confirmed findings; no "Current as of" line until the stopping rule is met |
+| Audit | README State, `.corpus-work/<fs>/audit/waves.tsv` | Waves run and their confirmed findings; no "Current as of" line until the wave limit is reached |
 | Coverage (recall aid) | `coverage.py` | Source files not yet triaged |
 | Invariants | `catalog/<fs>/invariants.jsonl` | Count, and invariant list items not mapped |
 | Version ledger | `catalog/<fs>/ledger.jsonl` | Change points without a row |
@@ -86,8 +87,8 @@ Take the first line that applies:
    anchor keys, source files not yet triaged, or an open discover unit: `corpus-discover`.
 2. No ledger, or change points without a row: `corpus-version-survey`. No `invariants.jsonl`, or unmapped invariant list items:
    `corpus-invariants`. The two can run at once.
-2a. Steps 1 and 2 clean but the audit's stopping rule not met for the catalog as it is (no waves, slices never attacked, a recent
-   wave with a confirmed major finding, or more than about 50 records changed since the last wave): `corpus-audit`. A round of fixes
+2a. Steps 1 and 2 clean but the audit's wave limit (`rules.md` section 0) not reached, or a fix round without its targeted wave:
+   `corpus-audit`. After its first whole-catalog wave, the Phase 2 pilot (one area, default routes) runs with `corpus-prove-case`. A round of fixes
    that changed more than about 50 records also gets its sampled audit there.
 3. Cases in `hypothesis` or `reader-only`: `corpus-prove-case`, one worker per case, in parallel.
 4. Proven cases not in the plan: `corpus-plan`.
@@ -97,8 +98,8 @@ Take the first line that applies:
 8. Everything above is clean: `corpus-consume`, in the parser's own repository.
 
 Phase 1 is never finished for good: `README.md`'s "Current as of" line says which source versions the catalog is complete for, and a
-later run against newer tags updates it. Phase 2 may start on an area as soon as its Phase 1 checks above pass; Phase 1 does not wait
-for perfect records, only for the scenarios.
+later run against newer tags updates it. Phase 1 ends at the audit's wave limit, "accepted at the wave limit" (corpus-discover,
+"Done means"); a wrong claim left is Phase 2's to find by building. Before that, Phase 2 runs only the pilot area of corpus-audit.
 
 ## Things only a person decides
 

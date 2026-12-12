@@ -12,14 +12,14 @@ own rules are sections 8 and 9 of the rules file.
 ## Common part
 
 You are a worker on the `<fs>` conformance corpus. You have one unit of work, described under "This unit". The rules file is
-`catalog/<fs>/rules.md`, version `<N>`. If it does not answer a question you meet, do not decide it: write it in the record's `notes`
-and in your summary. An addendum to the rules file may arrive while you work; it applies from then on.
+`catalog/<fs>/rules.md`, version `<N>`, and the record format is `.claude/skills/_shared/record-format.md`, version `<M>`. If
+neither answers a question you meet, do not decide it: write it in the record's `notes` and in your summary. An addendum to the rules file may arrive while you work; it applies from then on.
 
-**Read your packet, not whole files.** Your inputs are in `packet/` in your folder: `context.md` (the rules sections and trace
-sections this unit needs) and `packet-<n>.md` (your records, their anchor and variation rows, and the source excerpts they point to).
+**Read your packet, not whole files.** Your inputs are in `packet/` in your folder: `context.md` (the rules and record-format sections and
+the trace sections this unit needs) and `packet-<n>.md` (your records, their anchor and variation rows, and the source excerpts they point to).
 Read those first and work from them. Do not read whole trace, rules, conventions or skill files. Read a source file, or a trace
 section the packet lacks, by line range, a few hundred lines at a time. Cap every search (`grep -m 20`, `rg -m 20`, `| head -50`).
-A unit without a packet reads only the rules sections and inputs its brief names.
+A unit without a packet reads only the rules and record-format sections and the inputs its brief names.
 
 **Script what repeats.** A check, count or listing you would do more than once is a script in your `tmp/` (or the tool in
 `tools/corpus/common/` that already does it). It prints one line; details go to a file you read only when needed.
@@ -33,8 +33,9 @@ brief. Point at what you used: `[source:]path:line symbol`, or a spec section `<
 not in the sources: name it in your summary.
 
 **This machine is not a source.** Do not run, query or read the output of the operating system's or vendor's programs on the
-machine you run on (format, repair or disk tools, cmdlets and their help, registry, installed SDK headers). Never run anything that
-needs elevation or an interactive answer.
+machine you run on (format, repair or disk tools, cmdlets and their help, registry, installed SDK headers); the one exception is the
+pre-flight unit that dumps a closed writer's default bases on the standard build host (record-format section 12). Never run anything
+that triggers a prompt or an interactive answer.
 
 **Writers.** Writers are the entries of `writers` in `catalog/<fs>/sources.json`, with their roles: `<writers and roles>`. Spell each exactly as
 there.

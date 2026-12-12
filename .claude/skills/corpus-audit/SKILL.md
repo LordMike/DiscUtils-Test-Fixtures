@@ -1,14 +1,15 @@
 ---
 name: corpus-audit
-description: Adversarial audit of a disk format conformance catalog, the last step of Phase 1 - waves of independent auditors, each seeded with a different starting point, attack the catalog from the sources (source code, or the specification for formats like VHDX) and report only what is wrong or missing; a script checks their quotes, judges rule on what is left, confirmed findings become fix units, and waves continue until they stop finding anything. Also the sampled audit of one round of changes (an error rate with an interval). Use this whenever a catalog is about to get its "Current as of" line, after any round that changed many records, or when someone asks how we know the catalog is correct, wants it verified, reviewed, red-teamed, attacked or spot-checked, or asks for an error rate.
+description: Adversarial audit of a disk format conformance catalog, the last step of Phase 1 - waves of independent auditors, each seeded with a different starting point, attack the catalog from the sources (source code, or the specification for formats like VHDX) and report only what is wrong or missing; a script checks their quotes, judges rule on what is left, confirmed findings become fix units, and waves run up to a wave limit set at pre-flight. Also the sampled audit of one round of changes (an error rate with an interval). Use this whenever a catalog is about to get its "Current as of" line, after any round that changed many records, or when someone asks how we know the catalog is correct, wants it verified, reviewed, red-teamed, attacked or spot-checked, or asks for an error rate.
 ---
 
-# Audit: attack the catalog until it stops breaking
+# Audit: attack the catalog, wave by wave, up to a limit
 
 Nobody can read a catalog of a thousand records and say it is right. This step gives the assurance a person can check instead: how
 many independent attacks were made on it, from where, what they found, and how the finds fell away wave after wave. The catalog is
 assumed correct; auditors look only for what is wrong or missing. Read [../_shared/conventions.md](../_shared/conventions.md) for
-roles, layout and the record, and [../_shared/glossary.md](../_shared/glossary.md) for the words.
+roles and layout, [../_shared/record-format.md](../_shared/record-format.md) for the record, its vocabulary and placement, and
+[../_shared/glossary.md](../_shared/glossary.md) for the other words.
 
 It runs in two modes:
 
@@ -32,7 +33,7 @@ Auditors check the catalog against the sources in `catalog/<fs>/sources.json`, n
 
 | Role | Model | Does |
 |---|---|---|
-| Orchestrator | Opus (the session that loaded this skill) | Seeds waves, dispatches, runs the scripts, queues fixes, decides when to stop, writes the README lines |
+| Orchestrator | Opus for decisions (seeding, stopping, the README lines); the wave's queue loop on Sonnet (conventions section 0, "Models") | Seeds waves, dispatches, runs the scripts, queues fixes, writes the README lines |
 | Auditor | Sonnet | Attacks its slice or records; writes `findings.jsonl` and `examined.tsv` |
 | Judge | Opus | Rules on each group of findings from the cited evidence alone |
 | Second judge | Opus | Rules blind on a sample of groups another judge ruled on |
@@ -54,21 +55,14 @@ Auditors that start from the same place find the same things. Every auditor of a
 - **Lens.** The angle of attack: a fuzzer author, a forensic examiner, an independent implementer, the checker's maintainer, someone
   porting to big-endian, a historian of versions, an image-builder, a boundary-hunter, and others (the list is in the script).
 - **Reading order.** Top down, bottom up, from the middle, definitions first, error paths first, least important first.
-- **Name and noise.** A random name and, with `--noise passage`, a passage of unrelated text placed before the task and framed as
-  irrelevant. This shifts where the model starts without telling it anything. Whether it adds diversity beyond material, lens and
-  order is not known: measure it (below) before relying on it. The noise file must be text we may use freely, for example a
-  public-domain book; ask the user before downloading one.
-- **Twins.** About 20% of source auditors get exactly another auditor's slices with a different lens, order, name and noise. How
-  often twins find the same problem estimates how much the auditors miss.
-
-To test whether noise helps: `--noise mix` (the default) gives a wave's auditors none, name and passage in turn, and a twin always a
-different mode from its primary. `audit-check.py --stats` prints findings, drops and confirmed findings per auditor for each mode;
-compare them over several waves (a single wave of 10 is too small to decide), and the twins' overlap. Once a mode is clearly best,
-use it alone. Record the result in `IMPROVEMENTS.md`.
+- **Name.** A random name. No noise passage (user, 2026-12-12, SI-096).
+- **Twins, first wave only.** About 20% of the first wave's source auditors get exactly another auditor's slices with a different
+  lens, order and name (`--twins 0.2`; later waves `--twins 0`). How often twins find the same problem is a first estimate of what
+  the auditors miss; the seeded calibration (`IMPROVEMENTS.md` SI-058) measures it properly.
 
 ## A wave
 
-1. **Seed.** `python tools/corpus/common/audit-seed.py --fs <fs> --wave <n> --auditors <k> --noise-file <f> [...]`. It also writes
+1. **Seed.** `python tools/corpus/common/audit-seed.py --fs <fs> --wave <n> --auditors <k> [--twins 0.2]`. It also writes
    one pretty-printed file per live record to `.corpus-work/<fs>/audit/view/`: auditors and judges read records there, because the
    catalog's lines are longer than the Read tool shows and subagents may have no shell. Start with 10 to 15 auditors; later waves
    may be larger once the false-claim rate and the cost per auditor are known.
@@ -91,7 +85,7 @@ use it alone. Record the result in `IMPROVEMENTS.md`.
    `.corpus-work/<fs>/audit/waves.tsv`.
 6. **Fix.** Confirmed `wrong` findings become fix units with the records in `fix-list.txt`; confirmed `missing` findings become new
    records through the step that owns them (corpus-discover elaboration, corpus-invariants, corpus-version-survey). Both go through
-   the gates and the sampled re-review of conventions section 0. `spec-silent` findings go to the README's For the next phase.
+   the driver, the gates and the re-review of conventions section 0, and can run the scripts their brief names. `spec-silent` findings go to the README's For the next phase.
    Brief each fix unit with [fix-brief.md](fix-brief.md): it applies the ruling in full, then searches the catalog for siblings
    with the same fault (same writer, option, mechanism or base) and fixes or lists them. The sampled re-review checks that each
    ruling is applied in full; a unit whose sample shows a ruling applied only in part is re-reviewed whole and goes back as
@@ -102,27 +96,32 @@ use it alone. Record the result in `IMPROVEMENTS.md`.
    should have caught them (table below). A type that recurs across waves, or one that is more than a third of a wave's major
    findings, is a process fault: say which step misses it and why, change that step's skill, and record it in `IMPROVEMENTS.md`.
    The audit is a check on the process; the records it fixes are its by-product.
-8. **Next wave or stop.**
+8. **Next wave, or stop at the wave limit** (below).
 
 **Targeted wave.** After a fix round or a new Phase 1 step on some areas, attack those areas at once to see whether the change left a
 class of error the next round must include: `audit-seed.py ... --records-match <regex on IDs> --sources-match <regex on
 tree:path>`. Source auditors get only matching slices and record auditors only matching records; the traces in
-`catalog/<fs>/traces/` are part of what they attack. A targeted wave does not count toward the stop rule.
+`catalog/<fs>/traces/` are part of what they attack. One targeted wave follows each fix round; it does not count toward the wave limit.
 
 | Error type | Step that should have caught it |
 |---|---|
 | `missing-form` | corpus-discover: anchor extraction (step 2) when the source construct is in no list; enumeration (step 3) when it is |
 | `wrong-layout` | corpus-discover elaboration (step 4: the in-unit check against the base layout) and the sampled re-review |
 | `wrong-behaviour` | corpus-discover step 3b (the reader trace) or step 4 (`expected` not derived from it); corpus-invariants for checks, repairs and breaks |
-| `unbuildable` | corpus-discover step 3b: the tool's trace (a guard, default or parameter rule missed), or step 4 (a trace not applied, a layout not worked out); Phase 2 would also catch it, later and dearer |
+| `unbuildable` | corpus-discover step 3b: the tool's trace (a guard, default or parameter rule missed), or step 4 (a trace not applied, a layout not worked out); the Phase 2 pilot measures it by building |
 | `wrong-version` | corpus-version-survey |
 | `wrong-placement` | the rules file and corpus-discover pre-flight (step 2c) |
 | `wrong-pointer` | the in-unit check and the re-reviews; `check-citations.py` checks only that the line exists |
 
-**Stop** when every slice has been attacked at least once and two waves in a row, each of at least 10 auditors, confirm no major
-finding. A major finding is one that changes a test: a wrong offset, size, value, version, placement, writer, option or expected
-behaviour, a build that cannot produce the form, or a missing form. Minor findings found on the way are fixed but do not keep the
-waves going.
+**Stop at the wave limit** (user, 2026-12-12, SI-096): the number of whole-catalog waves in `rules.md` section 0, set at pre-flight
+(default three), each followed by its fix round and one targeted wave. Then write "accepted at the wave limit" with the last wave's
+yield and hand over to Phase 2; what is left there fails on its first build. A major finding is one that changes a test: a wrong
+offset, size, value, version, placement, writer, option or expected behaviour, a build that cannot produce the form, or a missing
+form. Minor findings are fixed the same way.
+
+**Phase 2 pilot** (user, 2026-12-12, SI-097). After the first whole-catalog wave, Phase 2 (corpus-prove-case) builds the default
+routes of one pilot area per format; every route that fails to reach its form comes back as a fix unit with error type
+`unbuildable`. Its failure rate and cost per case go in the report.
 
 ## Sampled audit
 
@@ -136,9 +135,9 @@ waves going.
 ## Report
 
 In the README (conventions section 1), under State: the waves run, auditors per wave, confirmed findings per wave (major and minor),
-the last two waves' yield, the twins' estimate of what is still missed, and the latest sampled error rate. The "Current as of" line is
-written only when the stopping rule is met and the other done checks pass (corpus-discover, "Done means"). Known gaps lists the
-slices never attacked, if the run stopped before attacking them all.
+the last wave's yield, the first wave's twin estimate, the Phase 2 pilot's failure rate, and the latest sampled error rate. The
+"Current as of" line is written when the wave limit is reached and the other done checks pass (corpus-discover, "Done means"),
+with "accepted at the wave limit". Known gaps lists the slices never attacked.
 
 The wave folders under `.corpus-work/<fs>/audit/` are working material and are not committed; `waves.tsv` is the record of the run and
 its lines go into the README.

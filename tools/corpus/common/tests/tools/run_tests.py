@@ -277,6 +277,14 @@ check(p.returncode == 0 and "## 1. Scope" in cx and "## 4. The build recipe" in 
       and cx.startswith("Unit context: rules sections 1, 4; 2 trace section(s) from mkfs.md.")
       and "Trace sections: traces/mkfs.md:3-7" in (T / "u1" / "packet-1.md").read_text(encoding="utf-8"),
       "unit packet: context.md has the asked rules sections and the cited/named trace sections once", p)
+put(T / "record-format.md", "# Record format\n\n**Version:** 1\n\n## 2. The case record\ncase body\n\n## 7. Expected\nwords body\n")
+p = run(*u, "--out-dir", T / "u6", "--rules-sections", "rf7,4", "--record-format", T / "record-format.md")
+cx = (T / "u6" / "context.md").read_text(encoding="utf-8") if p.returncode == 0 else ""
+check(p.returncode == 0 and "## 7. Expected" in cx and "words body" in cx and "case body" not in cx and "## 4. The build recipe" in cx
+      and "**Version:** 1" in cx and cx.startswith("Unit context: rules sections rf7, 4;"),
+      "unit packet: rf<n> takes section n of record-format.md beside the rules.md sections", p)
+p = run(*u, "--out-dir", T / "u7", "--rules-sections", "rf9", "--record-format", T / "record-format.md")
+check(p.returncode == 2 and "no section" in p.stderr, "a missing record-format section exits 2", p)
 p = run(*u, "--out-dir", T / "u2", "--traces", "--trace-match", "extent")
 check(p.returncode == 0 and "## -O extent" in (T / "u2" / "context.md").read_text(encoding="utf-8"), "--trace-match adds the matching section", p)
 p = run(*u, "--out-dir", T / "u3", "--rules-sections", "4,9")

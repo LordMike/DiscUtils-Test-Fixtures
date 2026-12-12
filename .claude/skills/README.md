@@ -23,9 +23,13 @@ established. The goal of Phase 1 and its limit are at the top of [_shared/conven
 Shared reference material, read by several skills:
 
 - [_shared/conventions.md](_shared/conventions.md): the goal, roles, running the queue and the review pipeline, repository layout,
-  IDs, the case record, script contracts, the default scope of Phase 1.
-- [_shared/rules-template.md](_shared/rules-template.md): the start of each run's frozen rules file, with the variation-table
-  method.
+  IDs, where cases come from, script contracts, the default scope of Phase 1.
+- [_shared/record-format.md](_shared/record-format.md): the one source for the case and invariant records, their vocabulary with
+  the test for each value, placement, writers, what Phase 2 observes, the variation table and the pre-flight known questions;
+  versioned, with a change log.
+- [_shared/rules-template.md](_shared/rules-template.md): the start of each run's frozen rules file: only the format-specific
+  sections (writers, checker verdict mapping, key mapping, reference kinds, objects and granularity).
+- [_shared/glossary.md](_shared/glossary.md): the corpus's words outside the record.
 - [_shared/brief-template.md](_shared/brief-template.md): the text every worker brief starts from.
 - [_shared/environments.md](_shared/environments.md): how to get an origin driver to run (WSL2, LKL, QEMU, Windows VMs).
 - [IMPROVEMENTS.md](IMPROVEMENTS.md): issues found while running the skills, and the decision on each.

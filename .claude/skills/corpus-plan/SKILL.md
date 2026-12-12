@@ -42,8 +42,10 @@ propose a number with the trade-off (what the next image would buy) and ask. Do 
 
 1. **Collect the format-time axes.** From `requires`, `excludes` and `variants`, list every option fixed at format time (block size,
    inode size, feature flags, checksum type, journal placement, ...) and its values. Each value a case lists in `variants` is a value
-   some configuration must have. Everything needed here is in `cases.jsonl`; if it is not, the case goes back to Phase 1, not into
-   this plan as an assumption.
+   some configuration must have: a `setting` variant names the option key, a `prose` variant needs its build route read by hand.
+   Use each case's effective lists (its route's own, plus its field-edit base's) and the conflict rule of record-format section 6
+   (`*` in `excludes` means the option must be absent). Everything needed here is in `cases.jsonl`; if it is not, the case goes back
+   to Phase 1, not into this plan as an assumption.
 2. **Choose format configurations by pairwise covering.** Pick a small set of configurations such that every pair of option values
    appears together at least once, skipping pairs the catalog marks as excluded. This covers interactions between options without
    building every combination. Each configuration becomes the kitchen-sink image or a format variant.
@@ -84,7 +86,7 @@ propose a number with the trade-off (what the next image would buy) and ask. Do 
 }
 ```
 
-`device` and `files` come from the cases' `device` and `files` fields (conventions section 3): cases that need a different sector
+`device` and `files` come from the cases' `device` and `files` fields (record-format section 2): cases that need a different sector
 size or device length, or a different set of files (a parent, an extent, an external journal), go to an image that has them. An image
 of several files lists each with its role. A file's payload is opaque blocks: an image never requires a case of another format.
 

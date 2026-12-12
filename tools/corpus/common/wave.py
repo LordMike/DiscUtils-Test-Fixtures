@@ -3,7 +3,7 @@
 
 Usage, from the repository root:
     python tools/corpus/common/wave.py --fs <fs> --step S --into catalog/<fs>/<file>.jsonl --message TEXT
-           [--work .corpus-work/<fs>] [--every 4] [--no-commit]
+           [--work .corpus-work/<fs>] [--every 4] [--whole] [--no-commit]
 
   1. `driver.py merge-ready --step S`; refused -> `wave S: not ready: <reason>`, exit 1.
   2. merge.py over the step's done produce/fix/settle units (dispute units included) that have no MERGED file and whose gates did
@@ -11,7 +11,8 @@ Usage, from the repository root:
   3. sibling-scan.py catalog/<fs> --since <commit of the step's previous wave, else HEAD before the merge>; hits are written to
      <work>/<S>/wave-<n>.siblings.txt.
   4. unless --no-commit: git add catalog/<fs>; git commit "<fs> S wave <n>: <message>" (nothing staged: no commit).
-  5. `driver.py sample --step S --every N` when the step's plan has "review": "sample".
+  5. `driver.py sample --step S --every N` when the step's plan has "review": "sample"; `--whole` instead on the step's
+     first wave, or when --whole is given (the measured correction rate is 10% or more).
   6. one line appended to <work>/PROGRESS.md and printed:
      `- <date time> S wave <n>: merged <u> unit(s), <r> record(s), commit <short>, sibling hits <h>, sampled <m>; next: <status line>`
 <work>/<S>/waves.json lists the waves (wave, commit, units, records, siblings, sampled). The output of every tool goes to
@@ -50,6 +51,7 @@ def main(argv=None):
     ap.add_argument("--message", required=True)
     ap.add_argument("--work")
     ap.add_argument("--every", type=int, default=4)
+    ap.add_argument("--whole", action="store_true")
     ap.add_argument("--no-commit", action="store_true")
     a = ap.parse_args(argv)
     work, S = Path(a.work or f".corpus-work/{a.fs}"), a.step
@@ -95,7 +97,8 @@ def main(argv=None):
             commit = run(["git", "rev-parse", "HEAD"], log).stdout.strip()
     sampled = 0
     if state["plan"].get("steps", {}).get(S, {}).get("review") == "sample":
-        p = run(drv + ["sample", "--step", S, "--every", str(a.every)], log)
+        whole = a.whole or not waves   # the step's first wave is re-reviewed whole (SI-100 item 3)
+        p = run(drv + ["sample", "--step", S] + (["--whole"] if whole else ["--every", str(a.every)]), log)
         m = re.search(r"sampled (\d+) of", p.stdout)
         if p.returncode or not m:
             print(f"wave {S}: sample failed (exit {p.returncode}): {one_line(p.stderr or p.stdout)}; see {log}")

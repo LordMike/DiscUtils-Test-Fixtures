@@ -26,8 +26,8 @@ You are the orchestrator: you record the cut-off, write briefs, run the queue (c
 | 2. Change points | script unit `change-points.py` | `change-points/out.jsonl` | Haiku |
 | 3. Checkpoints | script unit `checkpoints.py` | `catalog/<fs>/sources.json` (`survey.releases`) | Haiku |
 | 4. Read checkpoints | one produce unit per checkpoint release | `<release>/out.jsonl` (past-form cases) | Sonnet |
-| 5. Decide | one produce unit per about 8 change points | `decide-<batch>/out.jsonl` | Sonnet |
-| Review | per produce unit: the pipeline of conventions section 0; the driver writes each batch's packets (no unit) | `<step>/<unit>.review-<i>/out.jsonl` | Haiku, Sonnet to settle |
+| 5. Decide | one produce unit per about 8 change points, each record checked in the unit against the writer and reader traces of the older release (corpus-discover step 3b, traced at that tag) | `decide-<batch>/out.jsonl` | Sonnet |
+| Review | step 5: `"review": "sample"` with the trace sections in the packet (conventions section 0, "Review rounds"; user, 2026-12-12, SI-082). Step 4: the full pipeline, whose reviewer asks which past forms are missing | `<step>/<unit>.re-review/`, `<step>/<unit>.review-<i>/` | Sonnet; Haiku review, Sonnet settle |
 | Merge | script unit `merge.py`; `set-open.py` for disputes and user questions | `cases.jsonl`, `ledger.jsonl` | Haiku |
 
 Every brief starts from [../_shared/brief-template.md](../_shared/brief-template.md).
@@ -71,7 +71,8 @@ each covers. If the list approaches one release per change point, new features h
 One worker per checkpoint release, with the change points it covers and the source at that tag (`fetch-sources.sh --tag <tag>`) or the
 documentation for that version. It finds code by symbol, not by today's file names.
 
-For each change point it writes the past form as a case (conventions section 3): the scenario, `build` with the older writer and
+For each change point it writes the past form as a case (record-format section 2: a form no writer produces at its latest
+release; a form the latest writer still writes is live, however deprecated, and gets an older-writer route instead): the scenario, `build` with the older writer and
 era, `superseded_by` naming the current case (and `supersedes` on the current case), pointers into that tag.
 
 It also runs the anchor extractors at that tag (`--at-tag`) and diffs them against today's lists by key; an item that differs and has
