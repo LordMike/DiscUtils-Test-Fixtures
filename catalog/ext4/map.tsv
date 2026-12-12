@@ -127,7 +127,7 @@ enums	EXT4_LINK_MAX|limit|65000	EXT4-LINK-003,EXT4-LINK-004,EXT4-LINK-006
 enums	EXT4_MAX_BLOCK_FILE_PHYS|limit|0xFFFFFFFF	not-relevant	moved to writer recipe EXT4-R-020
 enums	EXT4_MAX_BLOCK_LOG_SIZE|limit|16	EXT4-GEOM-002	
 enums	EXT4_MAX_CLUSTER_LOG_SIZE|limit|28	EXT4-BIGALLOC-005	
-enums	EXT4_MAX_LOGICAL_BLOCK|limit|0xFFFFFFFE	EXT4-FILESIZE-003,EXT4-FILESIZE-010	
+enums	EXT4_MAX_LOGICAL_BLOCK|limit|0xFFFFFFFE	EXT4-FILESIZE-003	
 enums	EXT4_MAX_REC_LEN|limit|((1<<16)-1)	EXT4-DIR-019,EXT4-DIR-020	
 enums	EXT4_MAX_SUPP_REV|rev|EXT4_DYNAMIC_REV	not-relevant	reader-side limit, never stored: compared with s_rev_level at linux:fs/ext4/super.c:3137; the over-limit rule is an invariant lead (in .corpus-work/ext4/review/settle-gaps2/leads.jsonl (rev_level above the supported maximum); the only writer is a raw rev_level edit the driver refuses)
 enums	EXT4_MIN_INLINE_DATA_SIZE|e2fsprogs:inline|((sizeof(__u32) * EXT2_N_BLOCKS))	EXT4-INLINE-001,EXT4-INLINE-002,EXT4-INLINE-003	
@@ -1899,7 +1899,7 @@ check-sites	fs/ext4/mballoc.c:ext4_mb_generate_buddy#1|ext4_grp_locked_error(|ex
 check-sites	fs/ext4/mballoc.c:ext4_mb_release_inode_pa#2|ext4_grp_locked_error(|ext4_grp_locked_error(sb, group, 0, 0, "free %u, pa_free %u",	not-relevant	not a volume form: in-memory preallocation (pa) accounting
 check-sites	fs/ext4/mballoc.c:ext4_mb_simple_scan_group#1|ext4_grp_locked_error(|ext4_grp_locked_error(ac->ac_sb, e4b->bd_group, 0, 0,	not-relevant	not a volume form: in-memory buddy counters of the allocator
 check-sites	fs/ext4/mballoc.c:mb_find_extent#1|ext4_grp_locked_error(|ext4_grp_locked_error(e4b->bd_sb, e4b->bd_group, 0, 0,	not-relevant	not a volume form: in-memory buddy cache inconsistency (corruption or bug in mb_find_extent)
-check-sites	fs/ext4/mballoc.c:mb_free_blocks#1|ext4_grp_locked_error(|ext4_grp_locked_error(sb, e4b->bd_group,	EXT4-INV-ALLOC-002,EXT4-INV-STATE-017	
+check-sites	fs/ext4/mballoc.c:mb_free_blocks#1|ext4_grp_locked_error(|ext4_grp_locked_error(sb, e4b->bd_group,	EXT4-INV-ALLOC-002	
 check-sites	fs/ext4/mballoc.c:mb_free_blocks_double#1|ext4_grp_locked_error(|ext4_grp_locked_error(sb, e4b->bd_group,	EXT4-INV-ALLOC-002	
 check-sites	fs/ext4/inode.c:ext4_do_writepages#1|ext4_msg(KERN_CRIT)|ext4_msg(inode->i_sb, KERN_CRIT, "%s: jbd2_start: "	not-relevant	not a volume form: journal handle start failure at runtime (writeback)
 check-sites	fs/ext4/inode.c:ext4_print_free_blocks#1|ext4_msg(KERN_CRIT)|ext4_msg(sb, KERN_CRIT, "Total free blocks count %lld",	not-relevant	not a volume form: diagnostic printout of memory counters (ext4_print_free_blocks)
@@ -2902,13 +2902,13 @@ problem-codes	PR_0_MOVE_JOURNAL|pass0|0x000028	not-relevant	case-side: EXT4-CONV
 problem-codes	PR_0_NONZERO_RESERVED_GDT_BLOCKS|pass0|0x00002E	EXT4-INV-LAYOUT-033	
 problem-codes	PR_0_NO_FRAGMENTS|pass0|0x000006	EXT4-INV-LAYOUT-004	
 problem-codes	PR_0_OPEN_FAILED|pass0|0x000044	EXT4-INV-SUPERBLOCK-001,EXT4-INV-SUPERBLOCK-002,EXT4-INV-LAYOUT-005,EXT4-INV-SUPERBLOCK-008,EXT4-INV-CSUM-001	
-problem-codes	PR_0_ORPHAN_ALREADY_CLEARED_BLOCK|pass0|0x000022	EXT4-INV-STATE-005,EXT4-INV-STATE-017	
+problem-codes	PR_0_ORPHAN_ALREADY_CLEARED_BLOCK|pass0|0x000022	EXT4-INV-STATE-005,EXT4-INV-ALLOC-002	
 problem-codes	PR_0_ORPHAN_CLEAR_INODE|pass0|0x000020	not-relevant	case-side: EXT4-ORPHAN-001
 problem-codes	PR_0_ORPHAN_FILE_BAD_CHECKSUM|pass0|0x000054	not-relevant	case-side: EXT4-ORPHAN-930
 problem-codes	PR_0_ORPHAN_FILE_BAD_MAGIC|pass0|0x000053	EXT4-INV-STATE-011	
 problem-codes	PR_0_ORPHAN_FILE_HOLE|pass0|0x000052	not-relevant	case-side: EXT4-INV-STATE-8160
 problem-codes	PR_0_ORPHAN_FILE_WRONG_SIZE|pass0|0x000055	EXT4-INV-STATE-009	
-problem-codes	PR_0_ORPHAN_ILLEGAL_BLOCK_NUM|pass0|0x000021	EXT4-INV-STATE-005,EXT4-INV-STATE-017	
+problem-codes	PR_0_ORPHAN_ILLEGAL_BLOCK_NUM|pass0|0x000021	EXT4-INV-STATE-005,EXT4-INV-ALLOC-002	
 problem-codes	PR_0_ORPHAN_ILLEGAL_HEAD_INODE|pass0|0x000023	EXT4-INV-STATE-001	
 problem-codes	PR_0_ORPHAN_ILLEGAL_INODE|pass0|0x000024	EXT4-INV-STATE-001	
 problem-codes	PR_0_QUOTA_INIT_CTX|pass0|0x00004C	not-relevant	not a volume form: library context allocation failure in e2fsck

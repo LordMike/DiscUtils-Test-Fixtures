@@ -107,7 +107,7 @@ allocation	damage-interrupted	directory entry naming an inode above the high-wat
 allocation	damage-interrupted	group 0 flagged BLOCK_UNINIT or INODE_UNINIT, or the last group BLOCK_UNINIT	invariant	fs/ext4/super.c ext4_check_descriptors	EXT4-INV-ALLOC-020, EXT4-INV-ALLOC-021, EXT4-INV-LAYOUT-024
 allocation	damage-interrupted	inode bitmap checksum mismatch	invariant	fs/ext4/bitmap.c ext4_inode_bitmap_csum_verify	EXT4-INV-ALLOC-006
 allocation	damage-interrupted	inode bitmap padding bits clear	invariant	fs/ext4/ialloc.c ext4_mark_bitmap_end	EXT4-INV-ALLOC-009
-allocation	damage-interrupted	orphan member whose inode or block bits are clear	invariant	fs/ext4/orphan.c ext4_process_orphan	EXT4-INV-STATE-002, EXT4-INV-STATE-005, EXT4-INV-STATE-017
+allocation	damage-interrupted	orphan member whose inode or block bits are clear	invariant	fs/ext4/orphan.c ext4_process_orphan	EXT4-INV-STATE-002,EXT4-INV-STATE-005,EXT4-INV-ALLOC-002
 allocation	damage-interrupted	resize stopped between superblock and descriptor updates, or while moving inode tables	case	resize/resize2fs.c	EXT4-RESIZE-937, EXT4-RESIZE-958
 allocation	damage-interrupted	torn commit: descriptor count written, bitmap block not (journal-less crash)	case	ext4 driver -o nojournal	EXT4-ALLOC-1093
 allocation	damage-interrupted	typical: undamaged, clean unmount	case	ext4 driver	EXT4-ALLOC-022
@@ -345,7 +345,7 @@ encryption	version-feature	typical: encrypt feature on, v2 policy AES-256-XTS an
 encryption	version-feature	v1 context on a casefolded directory (v1 cannot derive a dirhash key)	invariant	linux:fs/crypto/policy.c:224 fscrypt_supported_v1_policy	EXT4-INV-CRYPT-4000
 encryption	version-feature	v2 context (version byte 2, 40 bytes): key identifier, log2_data_unit_size and reserved bytes	case	linux:fs/crypto/fscrypt_private.h:78 struct fscrypt_context_v2	EXT4-CRYPT-015, EXT4-CRYPT-016
 encryption	redundancy	EXT4_ENCRYPT_FL set and no context xattr	case	e2fsprogs:e2fsck/encrypted_files.c:381 add_encrypted_file	EXT4-CRYPT-6013
-encryption	redundancy	context xattr present and EXT4_ENCRYPT_FL clear: the inode reads as unencrypted	case	linux:fs/ext4/xattr.c handler map (no handler for index 9)	EXT4-CRYPT-992
+encryption	redundancy	context xattr present and EXT4_ENCRYPT_FL clear: the inode reads as unencrypted	invariant	linux:fs/ext4/xattr.c handler map (no handler for index 9)	EXT4-INV-CRYPT-006
 encryption	redundancy	entry's inode has a policy different from the directory's, or none	invariant	e2fsprogs:e2fsck/pass2.c:993 check_encryption_policy	EXT4-INV-CRYPT-009
 encryption	redundancy	s_encryption_level non-zero on a volume with the encrypt feature	invariant	linux:fs/ext4/super.c:4833 ext4_check_feature_compatibility	EXT4-INV-CRYPT-014
 encryption	redundancy	special file carrying the flag and a context	case	e2fsprogs:e2fsck/pass2.c:952 needs_encryption	EXT4-CRYPT-996
@@ -356,7 +356,7 @@ encryption	damage-interrupted	EXT4_ENCRYPT_FL with no context xattr	case	e2fspro
 encryption	damage-interrupted	ciphertext name shorter than 16 bytes in an encrypted directory	invariant	e2fsprogs:e2fsck/pass2.c:557 encrypted_check_name	EXT4-INV-CRYPT-010
 encryption	damage-interrupted	context version byte 0, or 3 and above	invariant	e2fsprogs:e2fsck/encrypted_files.c:172 fscrypt_context_to_policy	EXT4-INV-CRYPT-003
 encryption	damage-interrupted	context xattr of the wrong size for its version, or empty	invariant	e2fsprogs:e2fsck/encrypted_files.c:178 fscrypt_context_to_policy	EXT4-INV-CRYPT-002
-encryption	damage-interrupted	encrypt flag set on an inode and the context set interrupted between the xattr and the flag (no journal): context without flag	case	linux:fs/ext4/crypto.c:171 ext4_set_context (xattr set, then flag)	EXT4-CRYPT-992
+encryption	damage-interrupted	encrypt flag set on an inode and the context set interrupted between the xattr and the flag (no journal): context without flag	invariant	linux:fs/ext4/crypto.c:171 ext4_set_context (xattr set, then flag)	EXT4-INV-CRYPT-006
 encryption	damage-interrupted	encrypted symlink with a bad length prefix or a NUL first character	invariant	linux:fs/crypto/hooks.c:387 fscrypt_get_symlink	EXT4-INV-CRYPT-011
 encryption	damage-interrupted	flags byte with an undefined bit or an exclusive combination	invariant	e2fsprogs:e2fsck/encrypted_files.c:185 fscrypt_context_to_policy	EXT4-INV-CRYPT-005
 encryption	damage-interrupted	journal inode carrying EXT4_ENCRYPT_FL	invariant	linux:fs/ext4/super.c:5948 ext4_get_journal_inode	EXT4-INV-JOURNAL-021
@@ -477,7 +477,7 @@ file mapping	length-count	extent ee_len 0 in a file no writer produced (the migr
 file mapping	length-count	extent that wraps past logical block 0xFFFFFFFF	out-of-limit	linux:fs/ext4/extents.c:364 ext4_valid_extent	EXT4-INV-EXTENTS-009
 file mapping	length-count	extent whose physical run crosses block 2^32 (ee_start_hi 0, run ends at or above 2^32)	invariant	linux:fs/ext4/extents.c:364 ext4_valid_extent	EXT4-INV-ALLOC-012
 file mapping	length-count	extent whose physical start is above block 2^32 (ee_start_hi non-zero)	case	ext4 driver	EXT4-EXTENTS-015
-file mapping	length-count	extent-mapped file whose only data block is the highest logical block, i_size at the limit	case	linux:fs/ext4/super.c:3467 ext4_max_size	EXT4-FILESIZE-010
+file mapping	length-count	extent-mapped file whose only data block is the highest logical block, i_size at the limit	case	linux:fs/ext4/super.c:3467 ext4_max_size	EXT4-FILESIZE-003
 file mapping	length-count	fast symlink of the largest size: 59-byte target, NUL in the last byte of the 60-byte i_block (fast side of the 60-byte boundary)	case	linux:fs/ext4/inode.c:151 ext4_inode_is_fast_symlink	EXT4-SYMLINK-002
 file mapping	length-count	index entry whose leaf block is above block 2^32 (ei_leaf_hi non-zero)	case	ext4 driver	EXT4-EXTENTS-016
 file mapping	length-count	initialized extent of the maximum length 32768 (ee_len 0x8000)	case	linux:fs/ext4/ext4_extents.h:149 EXT_INIT_MAX_LEN	EXT4-EXTENTS-017
@@ -692,7 +692,7 @@ file name	redundancy	two live entries with the same name	invariant	none: treated
 file name	redundancy	typical: one copy of the name in one entry	case	ext4 driver	EXT4-NAME-004
 file name	damage-interrupted	'.' entry damaged: wrong name_len, inode or padding byte	invariant	linux:fs/ext4/namei.c:2971 ext4_init_new_dir	EXT4-INV-DIR-006, EXT4-INV-DIR-007
 file name	damage-interrupted	'..' entry damaged: wrong name_len or zero inode	invariant	linux:fs/ext4/namei.c:2971 ext4_init_new_dir	EXT4-INV-DIR-008
-file name	damage-interrupted	encrypted and casefolded entry cut to the name's own rec_len by debugfs, no room for the hash	case	debugfs link	EXT4-DIR-6015
+file name	damage-interrupted	encrypted and casefolded entry cut to the name's own rec_len by debugfs, no room for the hash	invariant	debugfs link	EXT4-INV-DIR-2003
 file name	damage-interrupted	encrypted and casefolded entry whose rec_len leaves no room for the hash	invariant	linux:fs/ext4/ext4.h:2601 ext4_dir_rec_len	EXT4-INV-DIR-2003
 file name	damage-interrupted	encrypted and casefolded entry whose stored ext4_dir_entry_hash differs from the hash of the name	invariant	linux:fs/ext4/namei.c:1433 ext4_match	EXT4-INV-DIR-2350
 file name	damage-interrupted	name extends past the end of the block	invariant	linux:fs/ext4/dir.c:79 __ext4_check_dir_entry	EXT4-INV-DIR-002
@@ -720,7 +720,7 @@ inode	length-count	large record with i_extra_isize 20 (i_crtime present, i_crtim
 inode	length-count	large record with i_extra_isize 4: only i_extra_isize and i_checksum_hi, 32-bit timestamps, no creation time (the ext3 driver's form for new inodes on large-inode volumes)	case	linux:fs/ext4/ext4.h:869 EXT4_FITS_IN_INODE	EXT4-INODE-851, EXT4-TIME-014
 inode	length-count	large record with i_extra_isize 8, 12 or 16 (some of the ctime, mtime and atime extension words present, as variants)	case	linux:fs/ext4/ext4.h:869 EXT4_FITS_IN_INODE	EXT4-INODE-852
 inode	length-count	large record with i_extra_isize above 32: extra area longer than the known fields, in-inode xattr area starts later	case	linux:fs/ext4/inode.c:5547 __ext4_iget	EXT4-INODE-855
-inode	length-count	largest file the mapping format allows (block map and extent tree, huge_file on and off, block sizes as variants)	case	linux:fs/ext4/ext4.h:3570 ext4_get_maxbytes	EXT4-FILESIZE-001, EXT4-FILESIZE-002, EXT4-FILESIZE-003, EXT4-FILESIZE-004, EXT4-FILESIZE-010
+inode	length-count	largest file the mapping format allows (block map and extent tree, huge_file on and off, block sizes as variants)	case	linux:fs/ext4/ext4.h:3570 ext4_get_maxbytes	EXT4-FILESIZE-001,EXT4-FILESIZE-002,EXT4-FILESIZE-003,EXT4-FILESIZE-004
 inode	length-count	largest inodes per group: one full inode bitmap block (8 times the block size)	case	mke2fs	EXT4-GEOM-3050
 inode	length-count	past form: i_extra_isize 28 (fields through i_version_hi, no i_projid)	case	ext4 driver (era older:ext4 driver v4.3)	EXT4-INODE-003
 inode	length-count	record as large as the block size (upper limit of s_inode_size)	case	e2fsprogs:misc/mke2fs.c:2816 PRS (inode_size check)	EXT4-INODE-006
@@ -1115,7 +1115,7 @@ orphan	version-feature	typical: orphan_file on with metadata_csum (tail checksum
 orphan	redundancy	inode bitmap bit clear for an orphan member	invariant	fs/ext4/orphan.c ext4_orphan_get	EXT4-INV-STATE-002
 orphan	redundancy	inode off the list holds a leftover next-orphan pointer in i_dtime	invariant	fs/ext4/orphan.c ext4_orphan_add	EXT4-INV-INODES-034
 orphan	redundancy	orphan file holds entries but orphan_present is clear	invariant	none: treated as corruption	EXT4-INV-STATE-2003
-orphan	redundancy	orphan member blocks not marked in the block bitmap	invariant	fs/ext4/orphan.c ext4_process_orphan	EXT4-INV-STATE-005, EXT4-INV-STATE-017
+orphan	redundancy	orphan member blocks not marked in the block bitmap	invariant	fs/ext4/orphan.c ext4_process_orphan	EXT4-INV-STATE-005,EXT4-INV-ALLOC-002
 orphan	redundancy	orphan_present set and the file holds entries	case	ext4 driver	EXT4-ORPHAN-018
 orphan	redundancy	orphan_present set, file holds no entries	case	ext4 driver	EXT4-ORPHAN-019
 orphan	redundancy	typical: orphan_present and orphan file content agree (clean, none set)	case	ext4 driver	EXT4-ORPHAN-933
