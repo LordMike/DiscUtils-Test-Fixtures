@@ -2,10 +2,10 @@
 """Seed one wave of adversarial auditors for a catalog (corpus-audit): slices, starting points and one brief per auditor.
 
 Usage, from the repository root:
-    python tools/corpus/common/audit-seed.py --fs <fs> --wave <n> --auditors <k> [--seed <int>] [--twins 0.2]
+    python tools/corpus/common/audit-seed.py --fs <fs> --wave <n> --auditors <k> [--seed <int>] [--twins F]
         [--record-share 0.3] [--lines-per-auditor 2500] [--slice-lines 1500] [--records-per-auditor 25]
         [--records-match REGEX] [--sources-match REGEX]   (a targeted wave on chosen areas)
-        [--noise none|name|passage] [--noise-file FILE ...] [--noise-lines 30] [--model sonnet]
+        [--noise none|name] [--model sonnet]
         [--include-skipped] [--repo-root .] [--src-root "${CORPUS_SRC:-$HOME/.cache/corpus-src}"]
         [--template .claude/skills/corpus-audit/auditor-brief.md]
 
@@ -24,13 +24,11 @@ Two kinds of auditor:
           in reading lines of 40 characters, so a specification of long paragraphs is cut as finely as code.
   records gets --records-per-auditor live records drawn at random from cases, invariants and writer recipes, and asked to prove each
           wrong from the sources. --record-share of the auditors are of this kind.
---twins of the source auditors are twins: they get exactly the slices of another auditor of the wave, with a different starting point.
+--twins (default 0.2 in wave 1, 0 later; SI-096) of the source auditors are twins: they get exactly the slices of another auditor of the wave, with a different starting point.
 How often twins find the same problem estimates how much the auditors miss (audit-check.py --stats).
 
-Starting points: every auditor gets a seeded random name, a lens (the angle it attacks from), a reading order and, with --noise passage,
-a passage of --noise-lines consecutive lines from a random --noise-file (any text with no bearing on the task, for example a
-public-domain book), framed as irrelevant. --noise name gives the name only; none gives neither name nor passage; mix (the default)
-gives the auditors of a wave the three modes in turn, and a twin always a different mode from its primary, so one wave compares them. Lens and order are
+Starting points: every auditor gets a seeded random name (--noise name, the default; none gives the auditor ID), a lens (the angle it
+attacks from) and a reading order. The noise passage was dropped (user, 2026-12-12, SI-096). Lens and order are
 always given: they are the part of the starting point that does work.
 
 Writes .corpus-work/<fs>/audit/wave-<n>/wave.json (the seed and every auditor's assignment) and, per auditor,
@@ -44,7 +42,6 @@ import random
 import re
 import subprocess
 import sys
-from collections import Counter
 from pathlib import Path
 
 NAMES = """Abel Ada Agnes Alma Amos Anna Arne Astrid Bao Bea Bjorn Carmen Cyrus Dagny Dara Edda Elias Emeka Enzo Esther Ezra Farah
@@ -185,7 +182,7 @@ def main():
     ap.add_argument("--wave", type=int, required=True)
     ap.add_argument("--auditors", type=int, required=True)
     ap.add_argument("--seed", type=int)
-    ap.add_argument("--twins", type=float, default=0.2)
+    ap.add_argument("--twins", type=float)
     ap.add_argument("--record-share", type=float, default=0.3)
     ap.add_argument("--lines-per-auditor", type=int, default=2500)
     ap.add_argument("--slice-lines", type=int, default=1500)
@@ -194,9 +191,7 @@ def main():
     ap.add_argument("--records-match", help="targeted wave: only record IDs matching this regex")
     ap.add_argument("--sources-match", help="targeted wave: only source slices whose tree:path matches this regex")
     ap.add_argument("--records-per-auditor", type=int, default=25)
-    ap.add_argument("--noise", choices=["none", "name", "passage", "mix"], default="mix")
-    ap.add_argument("--noise-file", nargs="*", default=[])
-    ap.add_argument("--noise-lines", type=int, default=30)
+    ap.add_argument("--noise", choices=["none", "name"], default="name")
     ap.add_argument("--model", default="sonnet")
     ap.add_argument("--include-skipped", action="store_true")
     ap.add_argument("--repo-root", default=".")
@@ -213,14 +208,8 @@ def main():
     tpl_path = repo / a.template
     if not tpl_path.exists():
         die(f"no template {tpl_path}")
-    if a.noise in ("passage", "mix") and not a.noise_file:
-        die("--noise passage and mix need --noise-file (or use --noise name)")
-    noise_texts = []
-    for f in a.noise_file:
-        t = Path(f).read_text(encoding="utf-8", errors="replace").splitlines()
-        if len(t) < a.noise_lines:
-            die(f"{f} has fewer than {a.noise_lines} lines")
-        noise_texts.append(t)
+    if a.twins is None:
+        a.twins = 0.2 if a.wave == 1 else 0.0   # twins in the first wave only (SI-096)
 
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 31)
     rng = random.Random(seed)
@@ -330,28 +319,14 @@ def main():
                    "behaviour.",
     }
     wave_dir.mkdir(parents=True)
-    manifest = {"fs": a.fs, "wave": a.wave, "seed": seed, "noise": a.noise, "noise_files": a.noise_file,
+    manifest = {"fs": a.fs, "wave": a.wave, "seed": seed, "noise": a.noise,
                 "model": a.model, "auditors": []}
-    modes = ["none", "name", "passage"]
     for i, au in enumerate(auditors):
         aid = f"a{i + 1:02d}"
-        if a.noise != "mix":
-            mode = a.noise
-        elif "twin_of" in au:  # a twin never shares its primary's mode, so twin overlap compares modes; of the other two, the
-            used = Counter(x.get("mode") for x in auditors[:i])  # one used least so far, to keep the modes balanced
-            other = [m for m in modes if m != auditors[au["twin_of"]]["mode"]]
-            rng.shuffle(other)
-            mode = min(other, key=lambda m: used[m])
-        else:
-            mode = modes[i % 3]
-        au["mode"] = mode
+        mode = au["mode"] = a.noise
         name = names[i] if mode != "none" else aid
         lens, order = rng.choice(LENSES), rng.choice(ORDERS)
         noise = ""
-        if mode == "passage":
-            t = rng.choice(noise_texts)
-            s = rng.randrange(0, len(t) - a.noise_lines + 1)
-            noise = "\n".join(t[s:s + a.noise_lines])
         if au["kind"] == "source":
             assignment = "Your material (source slices, `tree:path:first-last` and the file on disk):\n" + "\n".join(
                 f"- `{x['key']}` ({x['path']})" for x in au["slices"])

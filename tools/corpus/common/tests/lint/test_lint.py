@@ -99,7 +99,7 @@ CASES = [
     ("cases.jsonl", case(0, confidence="sourced", pointers=[]), [], ["pointer-missing"]),
     ("cases.jsonl", case(1, confidence="hypothesis", pointers=[]), [], []),
     ("cases.jsonl", case(1, supersedes=["T-DIR-001"]), [], ["supersedes"]),
-    ("cases.jsonl", case(0, expected={"reader": "reads-as-valid", "observed": {"reader": "refuse-mount"}}), [], []),
+    ("cases.jsonl", case(0, expected={"reader": "reads-as-valid", "observed": {"reader": "refuses"}}), [], []),
     ("cases.jsonl", case(0, expected={"reader": "reads-as-valid", "observed": "refused"}), [], ["field-type"]),
     ("cases.jsonl", lambda recs: (recs[3]["build"].update(checksum="recomputed"), recs)[1], [], ["checksum"]),
     ("cases.jsonl", lambda recs: (recs[3]["build"].update(checksum="leave-stale"), recs)[1], [], []),
@@ -145,8 +145,17 @@ CASES = [
     ("invariants.jsonl", lambda recs: (recs[0].update(**{"break": [dict(recs[0]["break"], exercises=["read"]),
                                                                    dict(recs[1]["break"], exercises=["PR_2"])]}), recs)[1], [], []),
     ("invariants.jsonl", lambda recs: (recs[0].update(**{"break": [dict(recs[0]["break"], exercises=[])]}), recs)[1], [], ["break"]),
-    ("rules.md", text_edit("**Record format:** version 1. ", ""), [], ["rules-version"]),
-    ("rules.md", text_edit("version 1. **Changes", "version 0. **Changes"), [], ["rules-version"]),
+    ("invariants.jsonl", lambda recs: (recs[0].update(**{"break": [dict(recs[0]["break"], exercises=["mount"]),
+                                                                   dict(recs[1]["break"], exercises=["PR_2"])]}), recs)[1], [], ["break"]),
+    # record-format version 2
+    ("cases.jsonl", case(0, expected={"reader": "refuse-mount"}), [], ["reader-word"]),                           # SI-024
+    ("invariants.jsonl", case(0, expected={"reader": [{"path": "attach", "action": "refuses"}]}), [], []),
+    ("invariants.jsonl", case(0, expected={"reader": [{"path": "read", "action": "remount-ro"}]}), [], ["reader-word"]),
+    ("invariants.jsonl", lambda recs: (recs[0].update(**{"break": [recs[0]["break"], dict(recs[1]["break"], exercises=["read"])]}),
+        recs[0].update(expected={"reader": [{"path": "read", "action": "error-on-access", "element": 1}]}), recs)[-1], [], ["break"]),
+    ("invariants.jsonl", case(0, expected={"reader": [{"path": "read", "action": "error-on-access", "element": 0}]}), [], ["expected"]),
+    ("rules.md", text_edit("**Record format:** version 2. ", ""), [], ["rules-version"]),
+    ("rules.md", text_edit("version 2. **Changes", "version 1. **Changes"), [], ["rules-version"]),
     ("cases.jsonl", case(0, area="<del>"), ["--done"], ["field-missing"]),
     ("cases.jsonl", case(0, area="<del>"), [], []),
     ("cases.jsonl", case(1, interacts_with=["T-DIR-001", "T-DIR-001"]), [], ["link-dup"]),
@@ -302,6 +311,28 @@ def main():
         if code != 0:
             failures += 1
             print("FAIL out-of-scope recipe without writer-recipes.jsonl", rules, out)
+    # keys.tsv and locators.tsv (record-format version 2): checked against only when present
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = make_repo(tmp)
+        (folder / "keys.tsv").write_text("key\ttool\tkind\tpointer\nmke2fs:-O\tmke2fs\toption\tmke2fs.c:1\n", encoding="utf-8")
+        (folder / "locators.tsv").write_text("structure\tsize\tlocator\tkind\tpointer\ndx_countlimit\t8\tx\tfield\ta.c:1\n"
+                                             "s\t\tx\tfield\ta.c:1\ne\t8\tx\tfield\ta.c:1\n", encoding="utf-8")
+        for name, fn, expect in (("cases.jsonl", case(0), []),
+                                 ("cases.jsonl", case(0, requires=[{"option": "mke2fs:-X", "value": "1"}]), ["option-key"]),
+                                 ("cases.jsonl", case(0, variants=[{"setting": "mke2fs:-I", "values": ["256", "512"]}]), ["option-key"]),
+                                 ("cases.jsonl", build_edit(structure="t of group 3"), ["locator"]),
+                                 ("cases.jsonl", build_edit(structure="s of group 3"), []),
+                                 ("invariants.jsonl", lambda recs: (recs[0]["break"]["edits"][0].update(size=4), recs)[1], []),
+                                 ("invariants.jsonl", lambda recs: (recs[0]["break"]["edits"][0].update(offset=7), recs)[1], ["locator"])):
+            checks += 1
+            path = folder / name
+            saved = path.read_text(encoding="utf-8")
+            path.write_text(mutate_jsonl(saved, fn), encoding="utf-8")
+            code, rules, out = run(folder, name)
+            path.write_text(saved, encoding="utf-8")
+            if rules != expect:
+                failures += 1
+                print("FAIL keys/locators", name, expect, rules, out)
     # default output: no per-problem lines, one summary line, the problems in the report file
     with tempfile.TemporaryDirectory() as tmp:
         folder = make_repo(tmp)
