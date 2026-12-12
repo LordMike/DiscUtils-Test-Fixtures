@@ -32,6 +32,8 @@ Counts from the records (`rules.md` version 4 in force; the counts below predate
   in a row.
 - **Map:** 3252 rows over 10 lists. On-disk lists (6): 1510 keys, 1337 to records, 173 not-relevant. Invariant lists (4): 1742
   keys, 885 to records, 857 not-relevant. Recipe lists are not mapped.
+- **Audit:** five waves (10, 10, 10, 12, 12 auditors) confirmed 13, 35, 22, 11 and 3 findings (major 7, 28, 16, 7, 1). The stop
+  rule (two waves in a row with no confirmed major finding) is not met; see `.corpus-work/ext4/phase1-stop.md`.
 - **Decisions:** 1061 duplicate pairs decided (`dups-decided.tsv`); 142 source files set aside (`sources-skipped.tsv`).
 
 ## Known gaps
