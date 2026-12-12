@@ -117,7 +117,7 @@ Nothing in Phases 1 to 4 knows about DiscUtils. Their output is a general datase
 
 ## Phase 1: Discover
 
-Phase 1 produces the scenario catalog: a numbered list of every form a reader can meet on disk, each with a build recipe and pointers to where it comes from. It is a research step, designed to be rerun. Its goal, that no image in the wild falls outside the case set, and the limit of that goal are stated once, at the top of `.claude/skills/_shared/conventions.md`. Completeness is judged per object a reader resolves (a directory, an inode, a log), by a fixed set of dimensions of variation, each partitioned into classes with a case or an invariant; the dimensions and the boundary rule are in `.claude/skills/_shared/rules-template.md` section 10.
+Phase 1 produces the scenario catalog: a numbered list of every form a reader can meet on disk, each with a build recipe and pointers to where it comes from. It is a research step, designed to be rerun. Its goal, that no image in the wild falls outside the case set, and the limit of that goal are stated once, at the top of `.claude/skills/_shared/conventions.md`. Completeness is judged per object a reader resolves (a directory, an inode, a log), by a fixed set of dimensions of variation, each partitioned into classes with a case or an invariant; the dimensions and the boundary rule are in `.claude/skills/_shared/record-format.md` section 11.
 
 Cases come from on-disk meaning, not from what a tool can set: one case per value class a reader interprets differently, a representative plus edges for plain data, and a case per enum value only where the reader branches on it. Tool options, mount options and configuration are build recipes for those cases.
 
@@ -143,7 +143,7 @@ Phase 1 is never finished for good: each catalog's README says which source vers
 
 ### What each case records
 
-A record is structured where a script or Phase 2 consumes it, and prose everywhere else. The full schema is in `.claude/skills/_shared/conventions.md` section 3.
+A record is structured where a script or Phase 2 consumes it, and prose everywhere else. The full schema is in `.claude/skills/_shared/record-format.md` sections 2 and 3.
 
 | Field | Content |
 | --- | --- |

@@ -33,7 +33,7 @@ Unit kinds:
            resolved.tsv (`<placeholder><TAB><ID>`), which merge.py applies; merge-ready refuses while one is open
   sample steps ("review": "sample"): a produce or fix unit goes gate -> end ("checked in unit") and joins the step's pool; no review
            batches, no settle. `sample` takes the pooled outputs not yet sampled (once per wave), picks ceil(n/every) per area (at
-           least one), writes <step>/<unit>.sample-<k>.ids (up to --records IDs) and queues a re-review (sample) of those.
+           least one; with --whole every output and all its records, as a full re-review), writes <step>/<unit>.sample-<k>.ids (up to --records IDs) and queues a re-review (sample) of those.
            `done --errors-file F` (`ID<TAB>what is wrong`, may be empty or missing): errors on a sampled re-review queue a full
            re-review of the unit; on a full one a fix unit <unit>.rework (fix list = the error IDs, errors.tsv, brief and model of
            the root unit) that goes gate -> end and is not resampled; no errors finish the output.
@@ -650,13 +650,13 @@ def cmd_sample(d, a):
     picks = []
     for area in sorted(areas):
         items = sorted(areas[area], key=lambda p: p["root_unit"])
-        picks += rnd.sample(items, max(1, -(-len(items) // a.every)))
+        picks += items if a.whole else rnd.sample(items, max(1, -(-len(items) // a.every)))
     jobs, queued = [], 0
     for p in picks:
         recs = [json.loads(l) for l in Path(p["out"]).read_text(encoding="utf-8").splitlines() if l.strip()]
         if not recs:
             continue
-        chosen = sorted(rnd.sample(range(len(recs)), min(a.records, len(recs))))
+        chosen = range(len(recs)) if a.whole else sorted(rnd.sample(range(len(recs)), min(a.records, len(recs))))
         recs = [recs[i] for i in chosen]
         idf = d.work / p["step"] / f"{p['root_unit']}.sample-{k}.ids"
         idf.parent.mkdir(parents=True, exist_ok=True)
@@ -664,7 +664,7 @@ def cmd_sample(d, a):
         name = d.free(p["step"], f"{p['root_unit']}.re-review" if f"{p['step']}/{p['root_unit']}.re-review" not in s["units"]
                       else f"{p['root_unit']}.re-review-{k}")
         r = d.new("re-review", p["step"], p["area"], name, root=p["root"], root_unit=p["root_unit"], changed=str(idf),
-                  records=p["out"], sample=True)
+                  records=p["out"], sample=not a.whole)
         jobs.append((r, recs))
         queued += 1
     for (r, recs), (pks, err) in zip(jobs, d.build_packets([(recs, d.folder(r), {}) for r, recs in jobs])):
@@ -788,6 +788,7 @@ def main(argv=None):
     p.add_argument("--step", required=True)
     p.add_argument("--every", type=int, default=4)
     p.add_argument("--records", type=int, default=5)
+    p.add_argument("--whole", action="store_true")
     p.add_argument("--seed", type=int)
     sub.add_parser("merge-ready").add_argument("--step")
     p = sub.add_parser("budget")

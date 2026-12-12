@@ -1,17 +1,15 @@
 # Getting an origin driver to run
 
-An image is "origin built" when the filesystem's own driver code wrote it. How that code is hosted does not matter, as long as the
-build record says exactly which version it was. No route is mandatory: the rule is to get as close to the pinned origin driver as the
-case allows, and to record what was actually run.
+An image is "origin built" when the format's own driver code wrote it. Each format has **one pinned environment**, named at
+pre-flight in `sources.json` `environment` (the standard build host of record-format section 12): the hosts, the driver and tool
+versions, the checker run (user, 2026-12-12, SI-004). Every record is built and observed there, so a reader or checker word means
+the same in every record; a record that cannot be deviates and says so in `how` after `Host:`.
 
-- **Closest first.** Prefer the driver at the pinned version (`sources.json`) over whatever the host happens to run. A host kernel or
-  tool of another version is acceptable for a case only when the record says so, and a case whose cited behaviour is newer than the
-  host must use the pinned version.
-- **Combine routes.** One route rarely fits every case. For ext4, for example: WSL for the format tools and quick iteration, plus LKL
-  built from the pinned kernel tag to run that exact ext4 in userspace, plus a QEMU VM only for what needs a whole kernel (device
-  mapper crash states). Choose per case; do not stop and ask which single route to use.
-- **Set up once, by a worker.** Before proving starts, one worker builds the pinned format tools and the chosen driver hosts, writes
-  the setup as scripts in `tools/corpus/<fs>/env/`, and records the versions they report. Case workers use those scripts.
+- **The pinned environment.** For ext4: LKL built from the pinned kernel tag with e2fsprogs built from its pinned tag; a QEMU VM only
+  for what needs a whole kernel (device mapper crash states), named as part of the same environment. For VHDX: the row below.
+- **Set up once.** Before proving starts, one worker builds the pinned tools and driver hosts, writes the setup as scripts in
+  `tools/corpus/<fs>/env/`, and records the versions they report. What needs an administrator (a VM, a group membership) is done
+  once by a person (conventions section 0, SI-052). Case workers use those scripts and never trigger a prompt.
 - **Versions in every result.** Each proof and build records the driver version, the tools version and the route, as reported by the
   running code (`uname -r`, the LKL build's version string, `mkfs.ext4 -V`), not as intended.
 
@@ -23,6 +21,7 @@ case allows, and to record what was actually run.
 | A specific older or newer kernel | QEMU VM booting that kernel | Also runs inside WSL2 |
 | Crash states (`dm-log-writes`, `dm-flakey`) | QEMU VM | The host kernel may lack these modules |
 | NTFS, ReFS, exFAT | Windows VM, driven by `tools/lab` | See `tools/lab/README.md`; reuse its orchestrator and generators |
+| VHDX (and other image formats) | Windows host or VM with the Hyper-V module (`New-VHD`, `Mount-VHD`, `Test-VHD`); qemu-img at its pinned tag as the open reader and common writer | The unit's account is in Hyper-V Administrators, set up once by a person. Attach and `Test-VHD` give the reader and checker verdicts; record the Windows build and the module version. Triggers and proofs as in conventions section 4, "Image formats" |
 
 The notes on LKL and on which modules WSL2 ships are from memory. Check before relying on them, and record what you find here.
 

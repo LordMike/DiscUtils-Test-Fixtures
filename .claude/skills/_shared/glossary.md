@@ -4,6 +4,10 @@ The one place the corpus's words are defined. `DESIGN.md`, `conventions.md` and 
 document needs more detail it points here and adds it, it does not redefine. A term with two meanings in use today is marked
 **Open** with both meanings until the user decides.
 
+**Record vocabulary is not defined here.** The fields of a case and an invariant, their allowed values (statuses, reader and
+checker words, `checksum`, retirement reasons), past forms, placement and writer roles are defined once, with the test for each
+value, in [record-format.md](record-format.md); the rows below name a word and point to its section.
+
 ## Phases
 
 | Term | Meaning |
@@ -21,12 +25,12 @@ document needs more detail it points here and adds it, it does not redefine. A t
 | Feature | A capability of the format: extents, inline data, a differencing disk. Groups cases; not itself tested |
 | Case | One on-disk form a reader must handle, with an ID (`EXT4-SYMLINK-004`). The unit of coverage. Names a form, never an operation |
 | Form | What a case describes: the bytes and structures as they sit on disk. "Scenario" is the one-line text of a case's form (the `scenario` field); in prose, use case or form |
-| Past form | A form the latest writer no longer produces (`superseded_by` set, or `build.era` starting `older:`). Still a case, still built |
+| Past form | A form no writer produces at its latest release; still a case, still built (record-format section 2) |
 | State | A condition a whole image is in: clean, dirty journal, orphans present, mid-migration. An image holds exactly one |
-| Invariant | A rule every valid image obeys (a field range, a checksum, a non-overlap). A form that breaks one and that no writer produces is an invariant, not a case |
-| Break | The one targeted edit that violates an invariant, applied to a copy of a base form; how Phase 2 makes the failure image |
+| Invariant | A rule every valid image obeys (a field range, a checksum, a non-overlap); its record is in record-format section 3 |
+| Break | The targeted edit that violates an invariant, applied to a copy of a base form; how Phase 2 makes the failure image (record-format section 4) |
 | Variation | The ways an object can differ (name length, casing, directory format). `variation.tsv` lists them per object with the cases that cover each value; completeness is judged against it |
-| Variant | A volume-wide setting whose every value must appear in some image (`variants` field: hash signedness) |
+| Variant | A setting whose every value must appear in some image (the `variants` field, record-format section 6) |
 | Reserved group | The reserved or unused fields of one structure, taken together: one record per group |
 
 ## Who acts
@@ -34,9 +38,9 @@ document needs more detail it points here and adds it, it does not redefine. A t
 | Term | Meaning |
 |---|---|
 | Origin driver | The authoritative implementation of the format: the Linux kernel for ext4, Windows for NTFS and VHDX |
-| Writer | A program that produces forms. Roles: reference writer (the format's own driver and tools, and their predecessors), common writer (a peer a reader will meet, e.g. Disk2vhd), foreign creator (a tool outside the format that creates a form a reference writer then maintains). A debugging tool (debugfs, xfs_db) is never a writer; it is a build method |
-| Reader | A program that reads images. The reference reader decides where a form nobody writes goes (case or invariant) |
-| Checker | The format's consistency checker (e2fsck, xfs_repair). Its verdict counts with the reader's for placement |
+| Writer | A program that produces forms. Its roles, and why a debugging tool is never one, are in record-format section 9 |
+| Reader | A program that reads images. The reference reader decides where a form nobody writes goes (record-format section 8) |
+| Checker | The format's consistency checker (e2fsck, xfs_repair). Its verdict on one repair run gives its word (record-format sections 7 and 10) |
 | Parser under test | The reader being tested in Phase 5 (DiscUtils). Never a source of truth |
 | Oracle | A tool independent of the parser under test that reports what an image holds; used for proofs and manifests |
 | Era | When a form appeared or stopped: `latest`, or the older writer and release that still produces it |
@@ -45,10 +49,10 @@ document needs more detail it points here and adds it, it does not redefine. A t
 
 | Term | Meaning |
 |---|---|
-| Placement | Deciding whether a form is a case or an invariant (conventions section 3, "Where a form goes") |
-| Tolerated | The reference reader and checker both accept a form; it is a case, and a reader must accept it too |
-| Reader-only | A case no writer produces (or none creates); built by a field edit |
-| Invariant by transitivity | A form that fails only below the format (e.g. at the block device); still an invariant |
+| Placement | Deciding whether a form is a case or an invariant (record-format section 8) |
+| Tolerated | Accepted by both the reference reader and the checker; a case (record-format section 8) |
+| Reader-only | A case no writer produces (or none creates); built by a field edit (record-format section 2, `status`) |
+| Invariant by transitivity | A form that fails only below the format (e.g. at the block device); still an invariant (record-format section 8) |
 
 ## What is made
 
@@ -57,7 +61,8 @@ document needs more detail it points here and adds it, it does not redefine. A t
 | Catalog | `catalog/<fs>/`: cases, invariants, writer recipes, ledger, variation table, writers, rules, sources. The output of Phase 1 |
 | Catalog README | `catalog/<fs>/README.md`, the catalog's one living document: format, Current as of, State, Known gaps, For the next phase, and the feature registry (one line per feature prefix and invariant area). Every skill that changes the catalog updates its sections |
 | Current as of | The source versions a catalog is complete for, in its README. Phase 1 is never finished for good; this line is what "done" means, and IDs are permanent from the first one |
-| Rules file | `catalog/<fs>/rules.md`: the frozen scope and placement rulings for one format |
+| Rules file | `catalog/<fs>/rules.md`: the frozen scope and format-specific rulings for one format, naming the record-format version it follows |
+| Record format | `_shared/record-format.md`: the one source for the record, its vocabulary, placement and the general rulings, versioned |
 | Ledger | Version-survey records: format changes over time and what each decides (e.g. "older driver needed") |
 | Scratch image | A throwaway image made in Phase 2 to build and prove one case. Never shipped |
 | Subject / control | The scratch image with the case, and the nearest ordinary image without it; the proof must pass on one and fail on the other |
@@ -80,8 +85,9 @@ document needs more detail it points here and adds it, it does not redefine. A t
 | Term | Meaning |
 |---|---|
 | Build method | How a case is made: by a writer, or by a field edit (debugging tools included) |
-| Field edit | A build that writes exact bytes at exact offsets into a base form, with the checksum recomputed or left stale |
-| **Open: recipe** | Used three ways today: (1) a case's `build` entry ("a second option adds a recipe, not a case"); (2) a **writer recipe**, an operation that is not a case (resize, convert) kept in `writer-recipes.jsonl`; (3) the Phase 3 script that builds an image (`recipes/<image>.sh`). Until decided, always qualify: build entry, writer recipe, image recipe |
+| Field edit | A build that writes exact bytes at exact offsets into a base form (record-format sections 4 and 5) |
+| Route | One way to build a case: an entry of `build` (record-format section 4) |
+| **Open: recipe** | Used two ways today: (1) a **writer recipe**, an operation that is not a case (resize, convert) kept in `writer-recipes.jsonl`; (2) the Phase 3 script that builds an image (`recipes/<image>.sh`). Until decided, always qualify: writer recipe, image recipe |
 | **Open: build** | Used two ways: building one case on a scratch image (Phase 2, the `build` field) and building a corpus image (Phase 3, `corpus-build`). Until decided, say "build a case" or "build an image" |
 
 ## Running the work
@@ -101,11 +107,11 @@ document needs more detail it points here and adds it, it does not redefine. A t
 | Audit | Phase 1's last step (corpus-audit): independent agents attack the finished catalog from the sources and report only what is wrong or missing |
 | Auditor | A worker of one wave with one starting point; reports findings, never fixes |
 | Wave | One round of auditors seeded together, checked, judged and fixed before the next |
-| Starting point | What makes auditors differ: their material (source slices or records), lens, reading order, name and noise |
+| Starting point | What makes auditors differ: their material (source slices or records), lens, reading order and name |
 | Slice | A piece of one source file (up to about 1,500 lines, cut at a heading or blank line) given to a source auditor |
 | Lens | The angle an auditor attacks from (a fuzzer author, a historian of versions, an image-builder) |
-| Noise | Unrelated text put before an auditor's task, marked as irrelevant, to vary where the model starts |
-| Twin | An auditor given exactly another's slices with a different starting point; twins' overlap estimates what auditors miss |
+| Twin | An auditor of the first wave given exactly another's slices with a different starting point; twins' overlap is a first estimate of what auditors miss |
+| Wave limit | The number of whole-catalog audit waves after which Phase 1 is "accepted at the wave limit" (`rules.md` section 0, default three; corpus-audit) |
 | Finding | One claim that the catalog is wrong (`wrong`), lacks a form (`missing`) or misstates a specification (`silent`), with a verbatim source quote |
 | Group | Findings of several auditors about the same problem, judged once |
 | Judge | The Opus worker that rules on a group: confirmed (major or minor), rejected, or spec-silent |

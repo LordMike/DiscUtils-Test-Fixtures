@@ -6,7 +6,7 @@ Usage, from the repository root:
 Output is the lint's one summary line; its problems go to <work>/lint-report.txt (and --check's to variation-check.txt), or to stdout with --verbose.
 
 Reads every <work>/variation/<object>/rows.tsv (header `object<TAB>dimension<TAB>class<TAB>kind<TAB>basis<TAB>ids`, the columns of
-rules-template section 10). Identical rows are kept once; a row whose object, dimension and class repeat with other content stops the
+record-format section 11). Identical rows are kept once; a row whose object, dimension and class repeat with other content stops the
 assembly. Writes catalog/<fs>/variation.tsv sorted by object, dimension (members first, then the slugs in their fixed order) and class,
 then runs lint-catalog.py on it, which reports objects missing a dimension row, `n/a` rows without a reason, classes without IDs or
 with IDs that do not resolve, and dimensions without exactly one `typical:` class; with --done also the on-disk structs that are not a
