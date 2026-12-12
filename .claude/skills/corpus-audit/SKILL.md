@@ -8,7 +8,8 @@ description: Adversarial audit of a disk format conformance catalog, the last st
 Nobody can read a catalog of a thousand records and say it is right. This step gives the assurance a person can check instead: how
 many independent attacks were made on it, from where, what they found, and how the finds fell away wave after wave. The catalog is
 assumed correct; auditors look only for what is wrong or missing. Read [../_shared/conventions.md](../_shared/conventions.md) for
-roles, layout and the record, and [../_shared/glossary.md](../_shared/glossary.md) for the words.
+roles and layout, [../_shared/record-format.md](../_shared/record-format.md) for the record, its vocabulary and placement, and
+[../_shared/glossary.md](../_shared/glossary.md) for the other words.
 
 It runs in two modes:
 

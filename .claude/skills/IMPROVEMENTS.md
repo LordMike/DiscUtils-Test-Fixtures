@@ -100,6 +100,7 @@ Status values: `open` (not applied), `decided` (user decision recorded, not yet 
 | SI-091 | corpus-discover (anchors, on-disk lists) | Anchor lists give field layouts but not how to find each structure | deferred (idea) |
 | SI-092 | conventions (retired_reason), lint-catalog.py, set-open.py, spec-anchors | Tools cannot record an invariant moved to a case or clear an open entry | open |
 | SI-097 | corpus-discover (new step 4b), conventions (layout), rules-template (build recipe), corpus-audit (error table, targeted wave, briefs), audit-seed.py | Builds are written from what an option is for, not from what the tool's code does | applied (pilot pending) |
+| SI-101 | new _shared/record-format.md; conventions section 3, glossary, rules-template, brief-template, corpus-discover (pre-flight), corpus-invariants, corpus-prove-case, corpus-plan, corpus-version-survey, corpus-audit briefs; lint-catalog.py, packets.py | The record format is spread over three files that disagree, and 18 record questions had no ruling | applied (skills staged; tools 7f23ebc; catalog fix pass pending) |
 
 ---
 
@@ -2119,3 +2120,40 @@ rounds, and 15.4% to the step 4b trace round, which fixed 1,131 of the 1,348 ext
    (conventions section 0, "Models").
 Scripts: c45c9f4 (packets, driver, wave.py) and 62ed0cf (quiet default output for every script). Not measured yet: the next format's Phase 1 cost against ext4's; the audit's major findings per
 wave remain the measure of quality.
+
+### SI-101: one record format, and the user's rulings on the 18 ext4 record questions (applied; catalog fix pass pending)
+**Found by** the ext4 trace round (`open-user-summary.md`: 18 groups, 99 `open` entries on 96 records) and Fable's review of the
+draft rulings (12 December 2026). The record format lived in conventions section 3, the glossary and the rules template, and each
+catalog's `rules.md` copied template sections 2 to 10. "Past form" had three definitions (A4 exists because they disagreed),
+`excludes` was defined nowhere, no value of `expected` had a test (A1, A2, A3, A5), and 15 of the 18 rulings would each have landed
+in two or three files.
+**Decision** (user, 12 December 2026: "Apply proposed and fables edits", `.corpus-work/rulings/decisions.md`). Every proposal of
+`rulings-draft.md`, with Fable's recommendation for A1, A5 and B4, Fable's wording and counts elsewhere, and Fable's section 4
+items 1 and 3 to 7 as rulings. In short: a checker word is the verdict of one repair run plus the logical-manifest diff (a clean
+replay is `no-change`); placement counts any non-clean verdict as refusing; `not-detected` only in invariants; a form is past only
+when no writer produces it at its latest release; `checksum` always `recompute`, `leave-stale` or `none`; every route reaches the
+form in `scenario`; allocator-placed structures are reached by a closed list of reference kinds; settings, actions and host
+conditions are told apart; `excludes` defined, `*` for "absent", no varied setting pinned in `requires`, `variants`
+machine-readable; effective lists inherit from the field-edit base; `break` may be a list whose elements name what they exercise;
+crash states are cases with a field-edit default route; rules describe valid images; one state, one record; Phase 2 builds the
+default route, each further writer route once and every break element; the pre-flight answers a checklist of known questions.
+quotacheck as an ext4 `foreign-creator` (C2) is an ext4 ruling for its `rules.md`.
+**Change.**
+- New `_shared/record-format.md`, version 1 with a change log: the case and invariant records, build routes and breaks, field-edit
+  references and checksums, `requires` / `excludes` / `variants`, the expected words each with its observable test, placement,
+  writers, what Phase 2 builds and observes, the variation table, the pre-flight checklist, and what a `rules.md` fills in.
+- Conventions section 3 is a pointer plus the process that stays (who writes which field, the writers list, gaps go to the user);
+  the reviewer and settler instructions moved into section 0, "Review rounds". The glossary keeps words and points to the record
+  format. The rules template keeps only the format-specific sections (run facts and record-format version, scope, writers, checker
+  and verdict mapping, key mapping and build host, reference kinds, objects and granularity, format rulings).
+- corpus-prove-case observes one repair run (no longer the no-change run, which does not replay a log) and the manifest before and
+  after it, and builds further routes and break elements. corpus-discover's pre-flight goes through the checklist; its run-plan
+  packets name record-format sections as `rf<n>`. Every skill and brief that cited conventions section 3 cites the record format.
+- `lint-catalog.py` (7f23ebc) checks version 1 on live records and lints `rules.md` for the record-format version; `packets.py`
+  takes `rf<n>` sections. Run on both catalogs (`.corpus-work/skills-edit2/lint-after.txt`): ext4 883 new problems (487 prose
+  `variants`, 331 `checksum`, 28 past forms, 23 words by file, 13 base cases in `requires`, `rules.md` behind), VHDX 239 (159
+  `checksum`, 44 `variants`, 33 base cases in `requires`, 2 words by file, `rules.md` behind).
+**Open.** The catalog fix pass: both `rules.md` files name version 1 and drop the general text; the lint's list is its to-do list,
+plus what no lint sees (A1 and A2 checker words, B1 route splits, B2 references, C1 route order, C4 and C5 rewording and retiring).
+`varied-pinned` can report only once `variants` name option keys: rerun the lint after that conversion. Fable reviews
+`record-format.md` once it is in place.

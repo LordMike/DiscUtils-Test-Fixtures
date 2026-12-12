@@ -11,7 +11,11 @@ observation is where the corpus's facts are established; Phase 1's reading is a 
 drivers have thresholds and defaults that documentation does not mention.
 
 Read [../_shared/conventions.md](../_shared/conventions.md) for the trigger and proof contracts and the orchestrator and worker roles
-(section 0), and [../_shared/environments.md](../_shared/environments.md) for how to run the driver.
+(section 0), [../_shared/record-format.md](../_shared/record-format.md) for the record (section 2), its build routes and field
+edits (sections 4 and 5), the expected-result words and their tests (section 7) and what this phase builds and observes
+(section 10), and [../_shared/environments.md](../_shared/environments.md) for how to run the driver. The catalog's `rules.md`
+section 3 pins the checker's repair command and its verdict mapping, section 4 the standard build host, section 5 the reference
+kinds field edits use.
 
 ## Workers
 
@@ -43,6 +47,13 @@ showing that the official driver mounts and reads it without error. `producible_
 
 A worker that is given one case runs the loop directly.
 
+**How many routes** (record-format section 10). The loop runs on the case's default route (the first in `build`), always. Then
+each further writer route is built once, with its own scratch image and the same proof, to confirm it reaches the form; a route
+that does not is reported in `notes`, not kept as a route of the case (record-format section 4: every route reaches the form in
+`scenario`). A field edit that locates its structure by a reference (record-format section 5) resolves it read-only on the built
+base and records the resolved number in the trigger. An invariant's breaks are built the same way: every element of `break`, each
+on a copy of its base, since each is a different broken state.
+
 ## The loop
 
 1. **Read the case**: its `build` recipe, `requires`, `files`, `device`, and its pointers. Understand what on-disk form is being claimed, and what the nearest form without it
@@ -59,9 +70,18 @@ A worker that is given one case runs the loop directly.
    change the order of operations, add a sync, change a format option) and return to step 4 with a new scratch image.
    **If `control` passes:** the proof is too loose. Tighten it.
 7. **Stop** when `subject` exits 0 and `control` exits 1, or after five attempts.
-8. **Observe** the reference reader (mount or attach, read the subject, with the case's `reader_parameters` and `lookup` vectors) and
-   the checker in no-change mode on a copy. Record what they did in `expected.observed` with the fixed vocabulary, and set
-   `confidence: observed`. Where it differs from Phase 1's `expected`, the observation wins; say so in `notes`.
+8. **Observe**, each on its own copy of the scratch image (record-format section 10):
+   - the reference reader: mount or attach, read the subject, with the case's `reader_parameters` and `lookup` vectors;
+   - the checker: **one repair run** with the command line `rules.md` section 3 pins (ext4 `e2fsck -f -y`), keeping its verdict
+     (exit code or result) and its output; not a no-change run, which does not replay a log;
+   - the logical manifest of the copy before and after that repair run (the mounted walker, corpus-describe).
+   Turn them into words by the tests of record-format section 7: the reader word from the mount and read; the checker word from the
+   verdict through `rules.md`'s mapping (clean `no-change`, problem left `report-only`, aborted `abort`; fixed is `fix-no-loss` when
+   the two manifests are the same, `fix-discards-data` when they differ). Writes on a clean run (a log replay) go in
+   `logical_effect`, not in the word. Record them in `expected.observed`, and set `confidence: observed`. Where they differ from
+   Phase 1's `expected`, the observation wins; say so in `notes`. An observation that moves the form across the placement table
+   (record-format section 8: the checker's verdict is not clean on a form no writer produces) goes to the orchestrator as a
+   placement change, not into the record.
 
 Keep each attempt's trigger, dump and proof output in `.corpus-work/<fs>/prove/<CASE-ID>/attempt-<n>/`. The committed result is the
 trigger, the proof and the case record; the attempts are working material.
@@ -74,7 +94,8 @@ scratch image built without the trigger.
 
 ## Outcomes
 
-Every outcome records the driver version, tools version and route actually used, and sets `producible_by`.
+Every outcome records the driver version, tools version and route actually used, the result of each further route built (count
+built and confirmed), the checker command and verdict, and sets `producible_by`.
 
 **Proven.** Set `status: proven`, point `trigger` and `proof` at the scripts, and fill in anything the run taught you: the real
 threshold, a format option that turned out to be required (`requires`), a feature that prevents it (`excludes`).
@@ -97,7 +118,8 @@ nobody had listed, add it as a new `hypothesis` case; do not bend the current on
 
 ## Report
 
-One line per case: ID, outcome, attempts used, and the one thing learned that was not in the catalog before.
+One line per case: ID, outcome, attempts used, routes built and confirmed (for an invariant: break elements built), and the one
+thing learned that was not in the catalog before.
 
 Then update `catalog/<fs>/README.md` (conventions section 1; rewrite, never append): cases proven and could-not-trigger under State,
 what is still unbuilt under Known gaps, and remove from For the next phase what this batch has done.

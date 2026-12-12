@@ -71,7 +71,8 @@ each covers. If the list approaches one release per change point, new features h
 One worker per checkpoint release, with the change points it covers and the source at that tag (`fetch-sources.sh --tag <tag>`) or the
 documentation for that version. It finds code by symbol, not by today's file names.
 
-For each change point it writes the past form as a case (conventions section 3): the scenario, `build` with the older writer and
+For each change point it writes the past form as a case (record-format section 2: a form no writer produces at its latest
+release; a form the latest writer still writes is live, however deprecated, and gets an older-writer route instead): the scenario, `build` with the older writer and
 era, `superseded_by` naming the current case (and `supersedes` on the current case), pointers into that tag.
 
 It also runs the anchor extractors at that tag (`--at-tag`) and diffs them against today's lists by key; an item that differs and has

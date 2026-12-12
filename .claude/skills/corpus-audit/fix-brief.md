@@ -6,7 +6,8 @@ elsewhere. Never reference any path under a folder named `Work` on the N: drive.
 **Input.** `{folder}/given.jsonl` holds the records to fix, one per line; `{folder}/rulings.jsonl` holds the judges' rulings on them
 (`why`, `evidence`, `fix`). Records are easier to read pretty-printed in `.corpus-work/{fs}/audit/view/<ID>.json`. Sources and their
 cache folders are in `catalog/{fs}/sources.json`; placement and building rules are in `catalog/{fs}/rules.md` and
-`.claude/skills/_shared/conventions.md` section 3.
+`.claude/skills/_shared/record-format.md` (build routes and field edits sections 4 and 5, `requires` and `variants` section 6,
+expected words section 7, placement section 8).
 
 **1. Apply each ruling in full.** Read the evidence lines yourself before you change anything. A ruling's `fix` may touch several
 fields (`build`, `expected`, `variants`, `notes`, `requires`): change every one it names, and any other field of the same record the

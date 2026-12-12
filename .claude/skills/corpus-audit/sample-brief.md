@@ -2,8 +2,8 @@
 
 Another agent changed many records of the catalog in `catalog/{fs}/`. Your verdicts measure that round's error rate, so be independent
 and exact: judge each change against the sources and the rules, not against the agent's own notes. Rules: `catalog/{fs}/rules.md`;
-the record and the writer policy (a second writer or option is another `build` entry, not a case): `.claude/skills/_shared/conventions.md`
-section 3. Sources and their cache folders: `catalog/{fs}/sources.json`.
+the record and the writer policy (a second writer or option is another `build` route, not a case): `.claude/skills/_shared/record-format.md`
+sections 2 to 9. Sources and their cache folders: `catalog/{fs}/sources.json`.
 
 **The sample:** `{sample}`, one line per sampled change: `file`, `kind`, and either `id` with `before` and `after` (`before` null for an
 added record; `moved_to_record` for a retirement) or `row` (a `variation.tsv` row added or changed).

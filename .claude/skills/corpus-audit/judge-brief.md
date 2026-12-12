@@ -10,7 +10,8 @@ different claims, rule on the main one and say in `why` what you did with the ot
 
 **How to read.** Records are pretty-printed one per file in `.corpus-work/{fs}/audit/view/<ID>.json`; the catalog's `.jsonl` lines
 are too long to read whole. Sources and their cache folders are in `catalog/{fs}/sources.json`; the rules for placement and
-building are `catalog/{fs}/rules.md` and `.claude/skills/_shared/conventions.md` section 3. Read the cited lines, as much around
+building are `catalog/{fs}/rules.md` and `.claude/skills/_shared/record-format.md` (placement section 8, builds sections 4 to 6,
+expected words section 7). Read the cited lines, as much around
 them as you need, and any other source that decides the same thing. Use Read, Grep and Glob; assume you have no shell.
 Evidence must be text you have read in the cached sources: never a commit, mailing-list post or release you remember but cannot
 open. A finding that only such evidence would settle is `rejected` with why "cannot be settled from the cache".

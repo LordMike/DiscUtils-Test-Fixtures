@@ -1,7 +1,8 @@
 # Corpus conventions
 
 Shared by all `corpus-*` skills. `<fs>` is the lowercase format name (`ext4`, `btrfs`, `xfs`, `ntfs`, `vhdx`, ...), `<FS>` its
-uppercase form in IDs. Every term used here is defined in [glossary.md](glossary.md).
+uppercase form in IDs. Every term used here is defined in [glossary.md](glossary.md); the records, their vocabulary, placement and
+the general rulings are in [record-format.md](record-format.md).
 
 **What the corpus is.** A reader test plan for disk formats, not an encyclopedia. Phase 1 discovers the scenarios a reader can meet,
 with enough structure for Phase 2 to build each one. Phase 2 builds every scenario with the official programs on a running system and
@@ -98,8 +99,9 @@ map, an assembler such as `merge.py`) with no gates and no review. `done` of a s
 `given.jsonl`.
 
 **`run-plan.json`:** `concurrency`, and per step `units` and `hours` (its budget), `gates` (command lines; `{out}`, `{unit}`, `{fs}`,
-`{work}` are filled in), `review` (`full`, the default, or `sample`), `review_batches`, and `packet` (`rules`: the rules sections
-its units need; `traces`: true to add the trace sections their records name; `add --trace-match` gives a unit its area's sections).
+`{work}` are filled in), `review` (`full`, the default, or `sample`), `review_batches`, and `packet` (`rules`: the sections
+its units need, a number for a `rules.md` section and `rf<n>` for record-format section n; `traces`: true to add the trace sections
+their records name; `add --trace-match` gives a unit its area's sections).
 
 **What the driver does not do:** dispatch agents, read briefs or outputs, message workers, or decide anything. A failed gate, a
 failed unit or a question stops that output until the orchestrator acts.
@@ -130,9 +132,11 @@ rerun. Report units per model in each step's summary.
 
 ### The rules file
 
-One frozen, versioned rules file, `catalog/<fs>/rules.md`, is shared by every worker, reviewer and settler of the run. It starts from
-[rules-template.md](rules-template.md), is filled in at pre-flight from the default scope (section 7), the pilot's format-specific
-exceptions and the user's answers, and is frozen as version 1 before production starts. Every brief names its version.
+One frozen, versioned rules file, `catalog/<fs>/rules.md`, is shared by every worker, reviewer and settler of the run, beside the
+shared [record-format.md](record-format.md), whose version it names. It holds only what the record format leaves to the format
+(record-format section 13). It starts from [rules-template.md](rules-template.md), is filled in at pre-flight from the default scope
+(section 7), the known questions (record-format section 12), the pilot's format-specific exceptions and the user's answers, and is
+frozen as version 1 before production starts. Every brief names its version and the record-format version.
 
 After the freeze it changes only by a user decision: a new version, which the orchestrator sends to running workers as an addendum; a
 script unit migrates the finished records, and a fix unit re-reviews the records the migration changed. A reviewer or settler who
@@ -171,10 +175,31 @@ ends there.
 3. **One review** (Haiku, batches of about 20 records, from the packet). The driver builds each batch's packet when it queues the review (`batch.jsonl` and `packet-<n>.md` in the review unit's folder;
 `next` hands them out as `batch_records` and `packets`; on a failure `packets_error`, and `packets.py` can be run by hand): the records, the area's anchor
    slice, the pointed-to source excerpts (one copy per excerpt, split beyond 1,500 lines) and the objects' rows of `variation.tsv`;
-   not the worker's log. Answers as in the rules file, section 8.
-4. **One settle** (Sonnet), as in the rules file, section 9.
+   not the worker's log. Answers as in "What a reviewer does" below.
+4. **One settle** (Sonnet), as in "What a settler does" below.
 5. **Gates** on what the settle changed or added.
 6. **One re-review of the changed records**, and the output ends. There is no second settle.
+
+**What a reviewer does** (copied into each review brief). Review a batch for two things:
+
+1. **Missing scenarios.** For each object in the batch, with its rows of `variation.tsv`: could a real image fall outside every
+   class listed here? Go through the dimensions of record-format section 11, and check each boundary has a class on both sides. Each
+   yes is a missing case: one line, with the object, the dimension, the class and a pointer or the reasoning. Only classes some
+   source defines or a known writer produces count (the limit at the top of these conventions).
+2. **Buildable.** Per record: `buildable`; `not-buildable` with what Phase 2 would lack (an offset, an option key, a base form, a
+   file); or `not-a-scenario` (an operation, a duplicate, outside scope), with why.
+
+Do not judge whether a pointed-to line states the claim word for word; that is Phase 2's job. One JSON line per answer: `id` (or
+`new`), `answer`, `detail`. Do not start agents; do not read worker logs; run no format program. Reply once with the counts, write
+the `DONE` file, and stop. In the one re-review, also write `disputes.tsv` (`ID<TAB>question`, one line per disagreement still
+standing). A sampled re-review (records checked against the traces) asks the unit's own check questions of its records against the
+trace sections in the packet, recomputes the unit's worked numbers, and writes `errors.tsv` (`ID<TAB>what is wrong`, empty when
+none); the errors go back to the unit, not to the user.
+
+**What a settler does** (copied into each settle brief). Turn each missing scenario into a stub and add its `variation.tsv` row (or
+say why it is already covered, by ID). Complete each `not-buildable` record. Retire or move each `not-a-scenario` record, or
+overrule the reviewer and say why. Change only the records on the fix list; list other records that need the same fix by ID. A
+question the rules file and the record format do not answer goes to the user, not into a ruling.
 
 **Disputes.** A disagreement still standing after the re-review is not sent round again. The re-review lists them in a file, one
 `ID<TAB>question` per line; the orchestrator passes it to `driver.py done <unit> --disputes-file <file>`, and the driver queues a fix
@@ -197,12 +222,12 @@ reviewers catch) improve the skills, with the result in `IMPROVEMENTS.md`. A run
 ```
 catalog/<fs>/                 the committed catalog, flat, text only
   README.md                   the entrypoint and living state: format, current as of, state, known gaps, feature registry
-  rules.md                    the frozen scope and placement rulings, with version history
-  sources.json                sources at pinned versions and the authority; `writers` (section 3, "Writers"); `survey`, the
+  rules.md                    the frozen scope and format-specific rulings, with version history and the record-format version
+  sources.json                sources at pinned versions and the authority; `writers` (record-format section 9); `survey`, the
                               version cut-off and the releases the version survey read
   cases.jsonl                 the cases: one on-disk form a reader must handle per line
   invariants.jsonl            the invariants: one rule every valid image obeys per line, with its break (corpus-invariants)
-  writer-recipes.jsonl        operations and writer behaviour that are not on-disk forms, kept for Phase 2 (section 3)
+  writer-recipes.jsonl        operations and writer behaviour that are not on-disk forms, kept for Phase 2 (record-format section 2)
   traces/<tool>.md            what each tool's code does per option: guards, defaults, writes, base layouts (corpus-discover 3b)
   ledger.jsonl                format changes over time, one per line, with what each decides
   variation.tsv               per object, dimension and class: the case or invariant IDs (the completeness table)
@@ -275,7 +300,7 @@ catalog updates the sections it owns before it finishes, and rewrites them rathe
    version survey. Phase 1 writes it; Phase 2 removes what it has done.
 6. **Features.** The feature registry: one line per case feature prefix (`EXT4-SYMLINK`) and per invariant area (`EXT4-INV-DIR`),
    with the area that owns it and what it covers in a few words. A run that adds a prefix adds its line. No counts and no file list.
-7. **See also.** Links to `rules.md`, the glossary and these conventions.
+7. **See also.** Links to `rules.md`, the record format, the glossary and these conventions.
 
 Sections 1 to 5 together stay under about 150 lines; a section that grows past that is listing records instead of classes.
 **Which scripts are kept.** Fetch, extractors, the common tools and the plug-in are committed: a later run reruns them on a new
@@ -341,120 +366,22 @@ Ridge and El Torito) unless an extension is large enough to be a format of its o
 payload is opaque blocks (section 7). A codec is catalogued with the format that uses it; that is the orchestrator's call, which the
 user may overrule.
 
-## 3. The case record
+## 3. The records
 
-A record is structured where a script or Phase 2 consumes it, and prose everywhere else. One JSON object per line in `cases.jsonl`:
+The case and invariant records, their vocabulary, build routes, `requires` / `excludes` / `variants`, the expected-result words
+with their tests, placement ("Where a form goes"), writers and their roles, and what Phase 2 builds and observes are defined once in
+[record-format.md](record-format.md), at the version the catalog's `rules.md` names. They are not repeated here or in `rules.md`.
+A brief names the record-format sections its unit needs; a run plan's packet names them as `rf<n>` (section 0).
 
-```json
-{
-  "id": "EXT4-SYMLINK-004",
-  "area": "links",
-  "feature": "EXT4-SYMLINK",
-  "scenario": "Fast symlink that also owns an external xattr block",
-  "status": "hypothesis",
-  "confidence": "sourced",
-  "build": {"by": "writer", "writer": "ext4 driver", "options": [], "era": "latest",
-            "how": "mkfs with 128-byte inodes; create a short symlink, then set an xattr too large for the inode"},
-  "requires": [{"option": "mkfs.ext4:-I", "value": "128"}],
-  "excludes": [{"option": "mkfs.ext4:-O", "value": "inline_data"}],
-  "expected": {"reader": "reads-as-valid", "logical_effect": "readlink returns the short target; one xattr trusted.big"},
-  "variants": [],
-  "applies_to": ["symlink"],
-  "interacts_with": ["EXT4-SYMLINK-001", "EXT4-XATTR-002"],
-  "supersedes": null,
-  "superseded_by": null,
-  "pointers": ["linux:fs/ext4/inode.c:154 ext4_inode_is_fast_symlink"],
-  "notes": "A reader that decides fast-vs-slow from block count == 0 misreads this."
-}
-```
+What stays here is process:
 
-| Field | Meaning |
-|---|---|
-| `id`, `area`, `feature` | Identity. `area` is the discovery area that owns the record |
-| `scenario` | One line: the on-disk form a reader meets. A case names an on-disk form; an operation is not a case (below) |
-| `status` | `hypothesis` (not yet built; every record leaves Phase 1 so, or as `reader-only`), `reader-only` (no writer produces it, or none creates it; built by a field edit), `proven`, `could-not-trigger`, `not-relevant`, `retired`. Phase 2 sets the others |
-| `confidence` | How the scenario is known: `observed` (seen on a running system; Phase 2 sets it), `sourced` (a pointed-to source states it), `hypothesis` (inferred: from structure, from a reader's needs, from analogy). All three are welcome in Phase 1; the label just has to be honest |
-| `build` | How Phase 2 builds it. `{"by": "writer", "writer", "options", "era", "how"}`: the writer as `sources.json` `writers` spells it, its options (elements free: strings or objects, as the writer takes them), its era (`latest`, or `older:<writer> <release or era>` when the latest no longer writes it), and the steps in prose. Or `{"by": "field-edit", "base": "<case ID or 'fresh image'>", "edits": [{"structure", "field", "offset", "size", "value"}], "checksum": "recompute" or "leave-stale", "how"}`, with `checksum` when the edited structure has one. A field edit's offsets and sizes are exact and pointed to a layout table or struct: Phase 2 cannot guess them. When several writers or options reach the same form, `build` is a list of such recipes: a second option adds a recipe, not a case |
-| `requires` / `excludes` | Packed by script in Phase 2. Each entry is a format option `{"option": "<tool>:<option>", "value": "<value>"}` with the key from a recipe list (`.corpus-work/<fs>/lists/recipe/`), a mount option `{"mount": "<option>"}`, or a case of the same catalog `{"case": "<CASE-ID>"}`. Never free text, never another format's case. A build route may carry its own `requires` / `excludes`, which replace the case's for that route: the case's own lists describe the default route, which Phase 2 packs by; a route that reaches the form another way (the feature set later by a tune tool, so off at creation) states its own (user, 2026-12-11) |
-| `expected` | What the reference reader and checker do, in the fixed vocabulary, plus prose: `{"reader": "<action>", "checker": "<action>", "logical_effect": "<prose>"}`. Reader actions: `reads-as-valid`, `refuse-mount`, `mount-ro-only`, `error-on-access`, `remount-ro`, `warn-continue`, `uses-redundant-copy`, `refuses-attach`, `attaches-read-only`, `read-range-fails`, `not-detected`, `unobserved`. Checker actions: `no-change`, `fix-no-loss`, `fix-discards-data`, `report-only`, `abort`, `not-detected`, `unobserved`. Soft in Phase 1: use `unobserved` when the sources do not say. Phase 2 puts what it observed in `expected.observed` (an object); Phase 1 never writes it. Timestamps in `logical_effect` are raw, as stored |
-| `files` | Only when the image is more than one file: `[{"role": "image"}, {"role": "parent", "case": "VHDX-DIFF-001"}]`. Roles: `image`, `descriptor`, `extent`, `parent`, `log`, `journal`, or one the format names. Absent means one file, role `image` |
-| `device` | Only when where a structure sits depends on the device: `{"sector_size": 4096, "length": "<bytes, or 'grown by 1 MiB after creation'>"}` |
-| `reader_parameters` | Choices a reader makes that change the expected result: `{"oem_code_page": "cp437"}`, `{"prefer": "rock-ridge"}` |
-| `lookup` | Lookup vectors where name matching is the point: `[{"name": "README.TXT", "opens": "subject"}, {"name": "readme.txt", "absent": true}]` |
-| `variants` | Volume-wide settings for which every listed value must appear in some image: `[{"setting": "directory hash signedness", "values": ["signed", "unsigned"]}]` |
-| `applies_to` | Kinds of object the case can sit on; do not create one case per kind |
-| `interacts_with` | Cases whose form or reading logic changes in combination (a shared field or space). Mirrored by script |
-| `supersedes` / `superseded_by` | One ID each: a past form and the form that replaced it; the newer `supersedes` the older. Both get built. Mirrored by script. A **past form** is a record with `superseded_by` set or a `build.era` starting `older:` |
-| `pointers` | Where the scenario comes from: a lead for Phase 2 and the reviewer, not a proof; `check-citations.py` checks only that it exists. Each is one word, then free text (the symbol): `[source:]path:line[-line][@tag]` (the source name from `sources.json` when the path is ambiguous; `@tag` for a past form at an older tag), a spec section `<source> <section-number>` (a numbered heading of that source's text), a commit, or an anchor key. Paths with spaces are not supported. Empty only for `confidence: hypothesis`, which may point at the structure it reasons from |
-| `retired_reason`, `moved_to` | For `retired`: `wrong`, `duplicate` (`moved_to` the record kept, of the same kind), `out-of-scope` (outside section 7 or `rules.md`; an operation moved to `writer-recipes.jsonl` names the recipe in `moved_to`), `moved-to-invariant` (a case; `moved_to` the invariant), `moved-to-case` (an invariant; `moved_to` the case). Never for lack of a writer |
-| `notes` | Prose: rationale, history, the release that introduced it, what a reader gets wrong |
-| `open` | Only while something is unresolved: `[{"question": "<text>", "kind": "user" or "dispute", "unit": "<unit that raised it>"}]`, written by `set-open.py`. Removed when answered; no "Current as of" line is written while any record has one |
-
-Phase 2 writes `trigger`, `proof`, `producible_by` and `expected.observed` into the same record. Everything a later phase needs is in
-the record, never only in a worker's reply or a message to the user.
-
-**What the lint leaves open.** `lint-catalog.py` does not check `requires` option keys against the anchor lists, does not restrict
-`files` roles or the shape of `build.options` elements, and treats an invariant's `expected.reader[].path` as optional. A stub's
-anchor keys go in `anchors` (the lint also accepts `anchor_keys`). `variation.tsv` separates IDs with commas (the lint also accepts
-`;` and spaces).
-
-**A case names an on-disk form.** An operation (resize, compact, convert, mirror) or writer behaviour not visible on disk goes to
-`writer-recipes.jsonl` (`{"id": "<FS>-R-<NNN>", "what", "writer", "options", "pointers", "forms": ["<case IDs it produces>"]}`); the
-forms it leaves on disk are cases.
-
-### Writers
-
-`writers` in `sources.json` is a ranked set, with a role per entry:
-
-| Role | What it is | What it decides |
-|---|---|---|
-| `reference-writer` | The format's own driver and official tools, and predecessor drivers of the same format (ext3 up to v4.3 for ext4). For a format with no origin (MBR), the most widely used writer | its forms are cases; its era is what `build.era` names |
-| `common-writer` | A peer writer whose forms a reader will meet (another OS's driver, an independent formatter, the only writer of an extension) | its forms are cases; it never sets authority |
-| `reference-reader` | The reader whose behaviour decides where a form nobody writes goes: the format's own driver, or for a read-only format (SquashFS) the kernel reader | placement (below) |
-| `foreign-creator` | A tool outside the format's own that creates a form a reference writer then maintains (`quotacheck` creating quota files the kernel updates) | the starting file of a `reader-only` case |
-
-An open secondary implementation (a Linux driver of a Windows format, libyal) is a useful pointer, never the authority. A debugging
-tool (debugfs, xfs_db, a format's repair shell) is never a writer, whichever command is used: it is a build method, like a field
-edit (user, 2026-12-08: "Maybe debugfs is a horrible writer"). A form only a debugging tool makes counts as "no writer produces it"
-and is placed by the table below. An environment variable or configuration file of a writer counts as
-an option of it. Outside open-source implementations the work is best effort: discover the cases, build the images, observe.
-
-**The writers**, `writers` in `catalog/<fs>/sources.json`, are few and written by one worker (corpus-discover step 2b), no script.
-One object per entry with keys `writer option role era pointer`, and optionally `via` (prose: how the writer reaches the format,
-for example through a library), `paths` (the writer's source paths) and `until` (the last release that has a predecessor writer): one per writer (empty `option`), plus an option row only where a form needs an older writer or
-an option from a specific era. `era` is coarse: the first release or format version that has it, enough to choose a build
-environment; formats without release tags use the on-disk format version (`format-version:4.0`). Records spell writers as the list
-does; `lint-catalog.py` checks the header and that every writer a build recipe names is in it.
-
-### Where a form goes
-
-| What the programs in scope do with the form | Where it goes |
-|---|---|
-| A reference or common writer produces it | a case, built by that writer (if the reference reader refuses it, that is also an invariant lead) |
-| A `foreign-creator` creates it and a reference writer maintains it | a case, `reader-only` for its creation, built from a starting file made by the foreign tool or a field edit |
-| No writer produces it; the reference reader or checker refuses or repairs it | an invariant (corpus-invariants) |
-| No writer produces it; the reference reader reads it as valid | a case, `reader-only`, built by a field edit |
-| Wrong, a duplicate, outside scope, or an operation | retired, with `retired_reason` and `moved_to` |
-
-Retire a form only when no reader could meet it. "No writer produces it" is never a reason: decide by the table.
-
-How to read the table when the programs disagree (user, 2026-12-08, ext4 questions):
-
-- **The checker decides against the reader.** No writer produces the form, the reference reader accepts it, the checker refuses or
-  repairs it: an invariant. The reader's leniency is a fact in `notes`, not a behaviour to test.
-- **Failure further down the stack counts.** No writer produces the form and nothing in the format's own code checks it, but it can
-  only fail below the format (a write past the end of the device): an invariant, by transitivity. Do not fetch more sources to prove
-  the lower layer fails.
-- **Tolerated by both means tolerated.** The reference reader and the checker both accept the form (a reserved bit both ignore, a
-  field of another OS's layout, a size at the format's own limit): a case. The expected result is that the reader accepts it, as the
-  reference reader does.
-- **A limit of the host's API is not a refusal.** A system-call or library limit (a getxattr buffer cap) that stops a caller from
-  reading a value the reference reader accepts on disk is not the reader refusing the form.
-- **Reserved field groups follow the same split.** One record per field group, never per bit or value: a case where reader and
-  checker ignore non-zero bytes, an invariant where either refuses or repairs them.
-- **Spec-only formats.** The spec's words stand in for the programs: "must be ignored" on read is tolerated (a case); "must be" with
-  no read rule, and no writer that produces anything else, is an invariant.
-- Stay strict: these readings place a form that is already in the catalog. They are not a reason to enumerate new forms.
+- **Who writes which field.** Phase 1 writes the record; Phase 2 writes `trigger`, `proof`, `producible_by` and
+  `expected.observed`, and sets the statuses after `hypothesis` and `reader-only`. `open` entries are written only by `set-open.py`;
+  `interacts_with` and `supersedes` / `superseded_by` mirrors only by `lint-catalog.py --fix-symmetric`.
+- **The writers list** (`writers` in `sources.json`) is small and written by one worker (corpus-discover step 2b), no script;
+  `lint-catalog.py` checks the header and that every writer a build route names is in it.
+- **A gap in the record format** is a question for the user, raised on the records it touches as an `open` entry of kind `user`,
+  never settled by a worker, reviewer, settler or the orchestrator (section 0).
 
 ### Where cases come from: on-disk meaning
 

@@ -14,20 +14,22 @@ catalog counts rules, not bits: one record per rule. Random bit flips are left t
 As in discovery, recall comes first, and Phase 2 settles the behaviour by building each break. What must be exact is the break
 itself: the structure, field, offset, size and checksum handling, because Phase 2 runs it as written.
 
-Read [../_shared/conventions.md](../_shared/conventions.md) first: roles and the review pipeline (section 0), the record and the action
-vocabulary (section 3), the scope (section 7). The rules file's section 7 applies to every record.
+Read [../_shared/conventions.md](../_shared/conventions.md) first: roles and the review pipeline (section 0), the scope (section 7).
+The invariant record, its `break`, the reader and checker words and placement are in
+[../_shared/record-format.md](../_shared/record-format.md) (sections 3, 4, 5, 7 and 8) and apply to every record; the catalog's
+`rules.md` section 3 gives the checker's verdict mapping.
 
 ## Record behaviour, not a policy
 
 Whether a reader stops or carries on when a rule is broken is the reader's policy. The corpus records what the reference programs do,
 and a consumer derives its own policy. Per invariant:
 
-- **What the reference reader does**, per path where they differ (`read`, `write`, `mount`), from the vocabulary in conventions
-  section 3: `refuse-mount`, `mount-ro-only`, `error-on-access`, `remount-ro`, `warn-continue`, `uses-redundant-copy`,
-  `refuses-attach`, `attaches-read-only`, `read-range-fails`, `not-detected`, `unobserved`. A check made only on allocate, free or
+- **What the reference reader does**, per path where they differ (`read`, `write`, `mount`), in the reader words of record-format
+  section 7; a reader that misses the break is `not-detected`, never `reads-as-valid`. A check made only on allocate, free or
   lazy-init paths is a `write` entry. When it depends on a mount option or volume setting (ext4 `errors=`), say so in `depends_on`.
-- **What the checker does**, if the format has one: `fix-no-loss`, `fix-discards-data`, `report-only`, `abort`, `not-detected`,
-  `unobserved`, with the problem code where there is one. A checker entry is left out when the format has no checker.
+- **What the checker does** on its one repair run, if the format has one, in the checker words of record-format section 7 (the
+  verdict plus the manifest diff), with the problem code where there is one; a checker that ends clean is `not-detected`, never
+  `no-change`. A checker entry is left out when the format has no checker.
 
 Write what the sources say, with a pointer to the check site or the document; `unobserved` where they do not say. Phase 2 observes it.
 
@@ -42,7 +44,7 @@ can be mapped for completeness:
   function. A closed driver's documented error codes and event messages take their place.
 - **Specification requirements.** For a specification, `spec-anchors.py` writes the MUST, SHOULD and MAY sentences to
   `lists/invariant/spec-rules.tsv` (and the layout rows, which give the break offsets, to `lists/on-disk/spec-layout.tsv`). A MUST or
-  SHALL sentence about stored bytes maps to an invariant; SHOULD and MAY are leads (rules file section 7).
+  SHALL sentence about stored bytes maps to an invariant; SHOULD and MAY are leads (record-format section 3).
 - **Checksums and redundant copies.** Every checksummed structure is an invariant ("checksum matches"); every duplicated structure
   (backup header, second region table, footer copy) gives "the copies agree" and "one copy is bad", where `uses-redundant-copy` is the
   usual action.
@@ -72,33 +74,18 @@ discover. Every brief starts from [../_shared/brief-template.md](../_shared/brie
 
 ## The record
 
-One JSON object per line in `catalog/<fs>/invariants.jsonl`. IDs are `<FS>-INV-<AREA>-<NNN>`.
+One JSON object per line in `catalog/<fs>/invariants.jsonl`, IDs `<FS>-INV-<AREA>-<NNN>`, as record-format section 3 defines it,
+with its example. What matters most here:
 
-```json
-{
-  "id": "EXT4-INV-DIR-007",
-  "area": "dir",
-  "rule": "A directory entry's rec_len keeps the entry inside its block and is at least 12 plus the name length rounded up to 4",
-  "status": "hypothesis",
-  "confidence": "sourced",
-  "break": {"base": "EXT4-DIR-001",
-            "edits": [{"structure": "ext4_dir_entry_2", "field": "rec_len", "offset": 4, "size": 2, "value": "block size + 4"}],
-            "checksum": "stale: the directory block checksum is not recomputed",
-            "also_breaks": ["EXT4-INV-CSUM-004"],
-            "how": "second entry of the first directory block"},
-  "expected": {"reader": [{"path": "read", "action": "error-on-access", "depends_on": "errors="}],
-               "checker": [{"tool": "e2fsck", "action": "fix-discards-data", "problem": "PR_2_DIR_CORRUPTED"}]},
-  "applies_to_cases": ["EXT4-DIR-001"],
-  "examples": ["e2fsprogs tests/f_baddir"],
-  "pointers": ["fs/ext4/dir.c:92 __ext4_check_dir_entry", "e2fsck/problem.c:1569"],
-  "notes": ""
-}
-```
-
-`break` is one targeted edit on a copy of a corpus image form named in `base`; it is how Phase 2 builds the failure image. Its
-offsets and sizes come from the struct-field or layout anchors and are exact. It says what happens to the structure's checksum and
-lists in `also_breaks` the other invariants the edit breaks. A rule that no single edit can isolate keeps `also_breaks` and says why
-in `notes`. `confidence` and `pointers` are as in conventions section 3.
+- **`rule`** describes valid images: every form a writer produces stays inside it, and an exception stays only when it names the
+  writer-made case that would otherwise fall outside (record-format section 3).
+- **`break`** is how Phase 2 builds the failure image: one element, or a list of elements that are different broken states, each
+  naming in `exercises` the `expected` entries it exercises (record-format section 4). Its offsets and sizes come from the
+  struct-field or layout anchors and are exact; an allocator-placed structure is located by one of the format's reference kinds;
+  `checksum` is always `recompute`, `leave-stale` or `none` (record-format section 5). Its base is a case in which the edited
+  structure exists. It lists in `also_breaks` the other invariants the edit breaks; a rule that no single edit can isolate keeps
+  `also_breaks` and says why in `notes`.
+- **One rule, one record**; a form a writer produces is never an invariant (record-format sections 2 and 8).
 
 ## Done means
 
