@@ -218,6 +218,14 @@
    "paths": [
     "misc/"
    ]
+  },
+  {
+   "writer": "quotacheck",
+   "option": "",
+   "role": "foreign-creator",
+   "era": "quota-tools 3.0",
+   "pointer": "linux:fs/quota/quota_v2.c:75 v2_check_quota_file",
+   "via": "quota-tools (not an ext4 program): creates the visible aquota.user and aquota.group files that the kernel then maintains (QUOTA-010 to QUOTA-013). Its own source is not pinned in sources: the pointer is the kernel reader of the file it makes; its writes are not traced yet (rules.md section 2)."
   }
  ],
  "survey": {
