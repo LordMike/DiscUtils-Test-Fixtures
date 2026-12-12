@@ -72,6 +72,29 @@
    ]
   },
   {
+   "name": "quota-tools",
+   "kind": "git",
+   "repo": "https://git.kernel.org/pub/scm/utils/quota/quota-tools.git",
+   "tag": "v4.11",
+   "commit": "b3d30798d98efc5493e9f8331246561c3d7cacd9",
+   "history_from": "v4.11 only (user approved the download 2026-12-12)",
+   "paths": [
+    "quotacheck.c",
+    "quotaio.c",
+    "quotaio.h",
+    "quotaio_generic.c",
+    "quotaio_generic.h",
+    "quotaio_tree.c",
+    "quotaio_v2.c",
+    "quotaio_v2.h",
+    "quotaio_v1.c",
+    "quotaio_v1.h"
+   ],
+   "writer_notes": [
+    "quotacheck (quotacheck.c) and the quota file library it writes through (quotaio_*.c)"
+   ]
+  },
+  {
    "name": "e2fsprogs",
    "kind": "git",
    "repo": "https://git.kernel.org/pub/scm/fs/ext2/e2fsprogs.git",
@@ -224,8 +247,8 @@
    "option": "",
    "role": "foreign-creator",
    "era": "quota-tools 3.0",
-   "pointer": "linux:fs/quota/quota_v2.c:75 v2_check_quota_file",
-   "via": "quota-tools (not an ext4 program): creates the visible aquota.user and aquota.group files that the kernel then maintains (QUOTA-010 to QUOTA-013). Its own source is not pinned in sources: the pointer is the kernel reader of the file it makes; its writes are not traced yet (rules.md section 2)."
+   "pointer": "quota-tools:quotacheck.c main",
+   "via": "quota-tools v4.11 (not an ext4 program): creates the visible aquota.user and aquota.group files that the kernel then maintains (QUOTA-010 to QUOTA-013). Traced in traces/quotacheck.md; the kernel reader of the file is linux:fs/quota/quota_v2.c:75 v2_check_quota_file."
   }
  ],
  "survey": {
