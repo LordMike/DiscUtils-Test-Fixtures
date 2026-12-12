@@ -1,0 +1,85 @@
+structure	size	locator	kind	pointer
+File Type Identifier	65536	file offset 0	fixed offset	ms-vhdx 2.2.1
+Header section	1048576	file offset 0, the first 1 MB	fixed offset	ms-vhdx 2.2
+Log entry		`LogOffset` of the active header, plus the length of the earlier entries of the sequence (an entry at `LogOffset + <n>`)	log offset	ms-vhdx 2.3.1
+Log Entry		as Log entry	log offset	ms-vhdx 2.3.1
+Metadata region		`FileOffset` of the region table entry with the metadata GUID 8B7CA206-4790-4B9A-B8FE-575F050F886E	region by GUID	ms-vhdx 2.6
+Metadata Table Header	32	start of the metadata region	region by GUID	ms-vhdx 2.6.1.1
+Metadata Table Entry	32	entry n of the metadata table (32 bytes at 32 + 32*n)	region by GUID	ms-vhdx 2.6.1.2
+Metadata table		start of the metadata region (65536 bytes)	region by GUID	ms-vhdx 2.6.1
+Parent Locator item		metadata region start plus `Offset` of the metadata table entry with ItemID A8D35F2D-B30B-454D-ABF7-D3D84834AB0C	metadata item	ms-vhdx 2.6.2.6
+File Parameters item	8	metadata region start plus `Offset` of the entry with ItemID CAA16737-FA36-4D43-B3B6-33F0AA44E76B	metadata item	ms-vhdx 2.6.2.1
+Virtual Disk Size item	8	metadata region start plus `Offset` of the entry with ItemID 2FA54224-CD1B-4876-B211-5DBED83BF4B8	metadata item	ms-vhdx 2.6.2.2
+sector bitmap block	1048576	`FileOffset` (1 MB units) of the BAT entry of sector bitmap block n	BAT entry	ms-vhdx 2.5.1.2
+payload block		`FileOffset` (1 MB units) of the BAT entry of payload block n	BAT entry	ms-vhdx 2.5.1.1
+Parent locator item		as Parent Locator item: metadata region start plus `Offset` of the metadata table entry with the parent locator ItemID, then the header, entry n or key/value string inside the item	metadata item	ms-vhdx 2.6.2.6
+Parent Locator Header		as Parent Locator item: metadata region start plus `Offset` of the metadata table entry with the parent locator ItemID, then the header, entry n or key/value string inside the item	metadata item	ms-vhdx 2.6.2.6
+Parent Locator Entry		as Parent Locator item: metadata region start plus `Offset` of the metadata table entry with the parent locator ItemID, then the header, entry n or key/value string inside the item	metadata item	ms-vhdx 2.6.2.6
+Parent Locator entry		as Parent Locator item: metadata region start plus `Offset` of the metadata table entry with the parent locator ItemID, then the header, entry n or key/value string inside the item	metadata item	ms-vhdx 2.6.2.6
+Parent Locator metadata table entry		as Parent Locator item: metadata region start plus `Offset` of the metadata table entry with the parent locator ItemID, then the header, entry n or key/value string inside the item	metadata item	ms-vhdx 2.6.2.6
+Parent Locator		as Parent Locator item: metadata region start plus `Offset` of the metadata table entry with the parent locator ItemID, then the header, entry n or key/value string inside the item	metadata item	ms-vhdx 2.6.2.6
+relative_path value string		as Parent Locator item: metadata region start plus `Offset` of the metadata table entry with the parent locator ItemID, then the header, entry n or key/value string inside the item	metadata item	ms-vhdx 2.6.2.6
+volume_path value string		as Parent Locator item: metadata region start plus `Offset` of the metadata table entry with the parent locator ItemID, then the header, entry n or key/value string inside the item	metadata item	ms-vhdx 2.6.2.6
+absolute_win32_path value string		as Parent Locator item: metadata region start plus `Offset` of the metadata table entry with the parent locator ItemID, then the header, entry n or key/value string inside the item	metadata item	ms-vhdx 2.6.2.6
+User metadata item		metadata region start plus `Offset` of the metadata table entry with the item's ItemID (a table entry: 32 bytes at 32 + 32*n)	metadata item	ms-vhdx 2.6.2
+User item payload		metadata region start plus `Offset` of the metadata table entry with the item's ItemID (a table entry: 32 bytes at 32 + 32*n)	metadata item	ms-vhdx 2.6.2
+Virtual Disk ID item		metadata region start plus `Offset` of the metadata table entry with the item's ItemID (a table entry: 32 bytes at 32 + 32*n)	metadata item	ms-vhdx 2.6.2
+Logical Sector Size item		metadata region start plus `Offset` of the metadata table entry with the item's ItemID (a table entry: 32 bytes at 32 + 32*n)	metadata item	ms-vhdx 2.6.2
+Physical Sector Size item		metadata region start plus `Offset` of the metadata table entry with the item's ItemID (a table entry: 32 bytes at 32 + 32*n)	metadata item	ms-vhdx 2.6.2
+File Parameters metadata item		metadata region start plus `Offset` of the metadata table entry with the item's ItemID (a table entry: 32 bytes at 32 + 32*n)	metadata item	ms-vhdx 2.6.2
+Virtual Disk Size metadata item		metadata region start plus `Offset` of the metadata table entry with the item's ItemID (a table entry: 32 bytes at 32 + 32*n)	metadata item	ms-vhdx 2.6.2
+Physical Sector Size metadata item		metadata region start plus `Offset` of the metadata table entry with the item's ItemID (a table entry: 32 bytes at 32 + 32*n)	metadata item	ms-vhdx 2.6.2
+Logical Sector Size metadata item		metadata region start plus `Offset` of the metadata table entry with the item's ItemID (a table entry: 32 bytes at 32 + 32*n)	metadata item	ms-vhdx 2.6.2
+Old metadata slot		metadata region start plus `Offset` of the metadata table entry with the item's ItemID (a table entry: 32 bytes at 32 + 32*n)	metadata item	ms-vhdx 2.6.2
+Metadata Table entry		metadata region start plus `Offset` of the metadata table entry with the item's ItemID (a table entry: 32 bytes at 32 + 32*n)	metadata item	ms-vhdx 2.6.2
+Metadata table entry		metadata region start plus `Offset` of the metadata table entry with the item's ItemID (a table entry: 32 bytes at 32 + 32*n)	metadata item	ms-vhdx 2.6.2
+Entry		an entry, descriptor or data sector of the log: `LogOffset` of the active header plus the entry's position in the sequence	log offset	ms-vhdx 2.3.1
+Data sector		an entry, descriptor or data sector of the log: `LogOffset` of the active header plus the entry's position in the sequence	log offset	ms-vhdx 2.3.1
+Zero Descriptor		an entry, descriptor or data sector of the log: `LogOffset` of the active header plus the entry's position in the sequence	log offset	ms-vhdx 2.3.1
+Log region copy		an entry, descriptor or data sector of the log: `LogOffset` of the active header plus the entry's position in the sequence	log offset	ms-vhdx 2.3.1
+Old log area		an entry, descriptor or data sector of the log: `LogOffset` of the active header plus the entry's position in the sequence	log offset	ms-vhdx 2.3.1
+Log entry descriptor		an entry, descriptor or data sector of the log: `LogOffset` of the active header plus the entry's position in the sequence	log offset	ms-vhdx 2.3.1
+Data Descriptor		an entry, descriptor or data sector of the log: `LogOffset` of the active header plus the entry's position in the sequence	log offset	ms-vhdx 2.3.1
+Sector bitmap block		as the matching locator above (the BAT entry, block or table entry of the same name); a file tail or end is the bytes past the last structure, at the file length	BAT entry	ms-vhdx 2.5
+appended sector bitmap block		as the matching locator above (the BAT entry, block or table entry of the same name); a file tail or end is the bytes past the last structure, at the file length	BAT entry	ms-vhdx 2.5
+New sector bitmap block		as the matching locator above (the BAT entry, block or table entry of the same name); a file tail or end is the bytes past the last structure, at the file length	BAT entry	ms-vhdx 2.5
+New sector bitmap blocks		as the matching locator above (the BAT entry, block or table entry of the same name); a file tail or end is the bytes past the last structure, at the file length	BAT entry	ms-vhdx 2.5
+Old sector bitmap block		as the matching locator above (the BAT entry, block or table entry of the same name); a file tail or end is the bytes past the last structure, at the file length	BAT entry	ms-vhdx 2.5
+Unreferenced sector bitmap block		as the matching locator above (the BAT entry, block or table entry of the same name); a file tail or end is the bytes past the last structure, at the file length	BAT entry	ms-vhdx 2.5
+Payload block		as the matching locator above (the BAT entry, block or table entry of the same name); a file tail or end is the bytes past the last structure, at the file length	BAT entry	ms-vhdx 2.5
+appended payload block		as the matching locator above (the BAT entry, block or table entry of the same name); a file tail or end is the bytes past the last structure, at the file length	BAT entry	ms-vhdx 2.5
+BAT entry		as the matching locator above (the BAT entry, block or table entry of the same name); a file tail or end is the bytes past the last structure, at the file length	BAT entry	ms-vhdx 2.5
+BAT payload entry		as the matching locator above (the BAT entry, block or table entry of the same name); a file tail or end is the bytes past the last structure, at the file length	BAT entry	ms-vhdx 2.5
+Region Table Entry		as the matching locator above (the BAT entry, block or table entry of the same name); a file tail or end is the bytes past the last structure, at the file length	BAT entry	ms-vhdx 2.5
+Region Table 1 Header		as the matching locator above (the BAT entry, block or table entry of the same name); a file tail or end is the bytes past the last structure, at the file length	BAT entry	ms-vhdx 2.5
+Region Table 2 Header		as the matching locator above (the BAT entry, block or table entry of the same name); a file tail or end is the bytes past the last structure, at the file length	BAT entry	ms-vhdx 2.5
+Noncurrent header		as the matching locator above (the BAT entry, block or table entry of the same name); a file tail or end is the bytes past the last structure, at the file length	BAT entry	ms-vhdx 2.5
+file tail		as the matching locator above (the BAT entry, block or table entry of the same name); a file tail or end is the bytes past the last structure, at the file length	BAT entry	ms-vhdx 2.5
+file end		as the matching locator above (the BAT entry, block or table entry of the same name); a file tail or end is the bytes past the last structure, at the file length	BAT entry	ms-vhdx 2.5
+file		as the matching locator above (the BAT entry, block or table entry of the same name); a file tail or end is the bytes past the last structure, at the file length	BAT entry	ms-vhdx 2.5
+File		as the matching locator above (the BAT entry, block or table entry of the same name); a file tail or end is the bytes past the last structure, at the file length	BAT entry	ms-vhdx 2.5
+[second image		as the matching locator above (the BAT entry, block or table entry of the same name); a file tail or end is the bytes past the last structure, at the file length	BAT entry	ms-vhdx 2.5
+parent.vhdx		the file of the chain with this name; the structure inside it follows (for example `mid.vhdx Header 1`)	file in chain	ms-vhdx 2.4
+base.vhdx		the file of the chain with this name; the structure inside it follows (for example `mid.vhdx Header 1`)	file in chain	ms-vhdx 2.4
+mid.vhdx		the file of the chain with this name; the structure inside it follows (for example `mid.vhdx Header 1`)	file in chain	ms-vhdx 2.4
+child.vhdx		the file of the chain with this name; the structure inside it follows (for example `mid.vhdx Header 1`)	file in chain	ms-vhdx 2.4
+leaf.vhdx		the file of the chain with this name; the structure inside it follows (for example `mid.vhdx Header 1`)	file in chain	ms-vhdx 2.4
+Header 1		file offset 65536 (the Header 1 slot)	fixed offset	ms-vhdx 2.2.2
+Header 2		file offset 131072 (the Header 2 slot)	fixed offset	ms-vhdx 2.2.2
+Region Table 1		file offset 196608 (the table slot)	fixed offset	ms-vhdx 2.2.3
+Region Table 2		file offset 262144	fixed offset	ms-vhdx 2.2.3
+BAT region		`FileOffset` of the region table entry with the BAT GUID 2DC27766-F623-4200-9D64-115E9BFD4A08	region by GUID	ms-vhdx 2.5
+BAT Entry		entry n of the BAT region (8 bytes at 8*n)	region by GUID	ms-vhdx 2.5.1
+Head entry		the log entry at the head of the sequence: `LogOffset` of the active header plus the lengths of the earlier entries	log offset	ms-vhdx 2.3.1
+Head entry header		the log entry at the head of the sequence: `LogOffset` of the active header plus the lengths of the earlier entries	log offset	ms-vhdx 2.3.1
+Key string		as the structure the name belongs to: a key or value string of a Parent Locator entry, a metadata item or table entries, the current header, a BAT entry, or the unused bytes after a structure	metadata item	ms-vhdx 2.6
+key string		as the structure the name belongs to: a key or value string of a Parent Locator entry, a metadata item or table entries, the current header, a BAT entry, or the unused bytes after a structure	metadata item	ms-vhdx 2.6
+parent_linkage value string		as the structure the name belongs to: a key or value string of a Parent Locator entry, a metadata item or table entries, the current header, a BAT entry, or the unused bytes after a structure	metadata item	ms-vhdx 2.6
+Virtual Disk Size		as the structure the name belongs to: a key or value string of a Parent Locator entry, a metadata item or table entries, the current header, a BAT entry, or the unused bytes after a structure	metadata item	ms-vhdx 2.6
+Known items		as the structure the name belongs to: a key or value string of a Parent Locator entry, a metadata item or table entries, the current header, a BAT entry, or the unused bytes after a structure	metadata item	ms-vhdx 2.6
+Metadata Table Entries		as the structure the name belongs to: a key or value string of a Parent Locator entry, a metadata item or table entries, the current header, a BAT entry, or the unused bytes after a structure	metadata item	ms-vhdx 2.6
+Header		as the structure the name belongs to: a key or value string of a Parent Locator entry, a metadata item or table entries, the current header, a BAT entry, or the unused bytes after a structure	metadata item	ms-vhdx 2.6
+BAT sector bitmap entry		as the structure the name belongs to: a key or value string of a Parent Locator entry, a metadata item or table entries, the current header, a BAT entry, or the unused bytes after a structure	metadata item	ms-vhdx 2.6
+slack		as the structure the name belongs to: a key or value string of a Parent Locator entry, a metadata item or table entries, the current header, a BAT entry, or the unused bytes after a structure	metadata item	ms-vhdx 2.6
+File:		a part of the file or of a second image built from the same base, named in the edit; the structure inside it follows	file in chain	ms-vhdx 2.4
+Variant image		a part of the file or of a second image built from the same base, named in the edit; the structure inside it follows	file in chain	ms-vhdx 2.4
