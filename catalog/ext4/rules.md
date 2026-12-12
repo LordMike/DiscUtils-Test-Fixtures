@@ -60,9 +60,8 @@ Record-format section 9. The entries are `writers` in `catalog/ext4/sources.json
 - Common writers: none.
 - Foreign creators: `quotacheck` of quota-tools (user, 2026-12-12, C2): it creates the visible `aquota.user` and `aquota.group`
   files that the kernel then maintains (QUOTA-010 to QUOTA-013, past forms of the quota files). Its cases are `reader-only` for
-  their creation, built from a starting file made by quotacheck or by a field edit. The quota-tools source is not pinned in
-  `sources.json` yet, so the writer's entry points at the kernel reader of the file it makes and its writes are not traced: a
-  source-pinning and trace unit is open (migration report).
+  their creation, built from a starting file made by quotacheck or by a field edit. The quota-tools source is pinned in
+  `sources.json` (v4.11, user approved the download 2026-12-12) and its writes are traced in `traces/quotacheck.md`.
 - Reference reader: the ext4 driver (`reader` entry).
 - Debugging tools (never writers; build methods): debugfs (every command: write, mkdir, link, journal_write, set_*), zap_block
   and any binary editor (a byte write at an offset). A form only they make is "no writer produces it" and is placed by

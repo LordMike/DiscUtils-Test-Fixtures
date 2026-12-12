@@ -14,19 +14,20 @@ v2.6.28 and e2fsprogs v1.41.0. Checks passed on 2026-12-10. IDs are permanent fr
 
 ## State
 
-Counts from the records (`rules.md` version 4 in force; the counts below predate the build-trace round).
+Counts from the records after the record-format 2 migration and the follow-up (`rules.md` version 5 in force; the audit line below
+predates the migration).
 
-- **Cases:** 1439 records. Live 945: 837 `hypothesis`, 108 `reader-only`; confidence `sourced` 815, `hypothesis` 130; 79 live
-  past forms. Retired 494: duplicate 216, out-of-scope 190, moved-to-invariant 84, wrong 4. Build recipes: 1406 by a writer, 252
-  by a field edit. 23 cases and 2 invariants carry an `open` dispute (below).
-- **Invariants:** 458 records. Live 314: ALLOC 22, BLOCKMAP 4, CONVERT 1, CRYPT 13, CSUM 5, DIR 21, EXTENTS 23, FASTCOMMIT 8,
-  HTREE 24, INLINE 9, INODES 24, JOURNAL 35, LAYOUT 32, LINKS 11, MMP 5, OWNER 1, QUOTA 15, STATE 15, SUPERBLOCK 11, VERITY 8,
-  XATTR 27. Retired 144: duplicate 70, moved-to-case 67, out-of-scope 5, wrong 2.
-  - Reader actions (entries of live invariants): error-on-access 228, not-detected 169, refuse-mount 86, warn-continue 39,
-    remount-ro 24, mount-ro-only 13, unobserved 4, reads-as-valid 2.
-  - Checker actions: fix-no-loss 182, fix-discards-data 130, not-detected 47, abort 40, report-only 17, unobserved 4.
+- **Cases:** 1442 records. Live 945: 841 `hypothesis`, 104 `reader-only`; confidence `sourced` 817, `hypothesis` 128; 41 live
+  past forms (a `superseded_by` link). Retired 497: duplicate 216, out-of-scope 190, moved-to-invariant 87, wrong 4. Build
+  routes: 2086 by a writer, 415 by a field edit. One case (QUOTA-004) carries an `open` entry, kept by design.
+- **Invariants:** 459 records. Live 314: ALLOC 22, BLOCKMAP 4, CONVERT 1, CRYPT 13, CSUM 5, DIR 21, EXTENTS 23, FASTCOMMIT 8,
+  HTREE 24, INLINE 9, INODES 24, JOURNAL 35, LAYOUT 32, LINKS 11, MMP 5, OWNER 1, QUOTA 16, STATE 14, SUPERBLOCK 11, VERITY 8,
+  XATTR 27. Retired 145: duplicate 71, moved-to-case 67, out-of-scope 5, wrong 2.
+  - Reader actions (entries of live invariants): error-on-access 235, not-detected 178, refuses 83, warn-continue 33,
+    goes-read-only 22, read-only-only 13, unobserved 9.
+  - Checker actions: fix-no-loss 202, fix-discards-data 130, abort 40, not-detected 34, report-only 20, unobserved 9.
 - **Writer recipes:** 97 (`writer-recipes.jsonl`).
-- **Ledger:** 87 rows; recorded as latest-tools-option 42, older-driver 29, latest-driver 8, none 8.
+- **Ledger:** 89 rows; recorded as latest-tools-option 43, older-driver 30, latest-driver 8, none 8.
 - **Variation:** 1659 rows over 14 objects (superblock 277, directory 165, inode 159, file mapping 158, journal 156, xattr set 121,
   allocation 112, encryption 89, fast commit 89, file name 88, orphan 73, quota 69, verity 57, mmp 46). Every live case is named
   in a row.
