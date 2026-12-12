@@ -90,6 +90,10 @@ def main():
                         value = f"b{state['bit']}:{size}" if state["bit"] is not None else f"b?:{size}"
                         state["bit"] = None if state["bit"] is None else state["bit"] + size
                     else:
+                        if state["bit"]:
+                            # a byte-sized row after a bit field group starts after the bytes the group fills
+                            state["byte"] = None if state["byte"] is None else state["byte"] + (state["bit"] + 7) // 8
+                            state["bit"] = 0
                         value = f"{state['byte']}:{size}" if state["byte"] is not None else f"?:{size}"
                         state["byte"] = None if state["byte"] is None else state["byte"] + size
                 else:
