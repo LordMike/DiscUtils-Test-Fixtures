@@ -49,16 +49,17 @@ the brief names, and returns one summary of a few lines: what it wrote, counts, 
 
 ```
 .corpus-work/<fs>/run-plan.json                   the run plan driver.py reads (below); never called plan.json
-.corpus-work/<fs>/STATE.md                        the orchestrator's state file
+.corpus-work/<fs>/PROGRESS.md                     the run's state: decisions, open questions, one line per wave (wave.py)
 .corpus-work/<fs>/briefs/<step>-<unit>.md         one brief per unit
 .corpus-work/<fs>/<step>/<unit>/out.jsonl         the unit's output, merged into the catalog files by merge.py
 .corpus-work/<fs>/<step>/<unit>/log.md            the worker's log, appended as it works
 .corpus-work/<fs>/<step>/<unit>/tmp/              the worker's temporary files
 .corpus-work/<fs>/<step>/<unit>/DONE              written once the worker has sent its summary
+.corpus-work/<fs>/<step>/<unit>/packet/          the unit's packet: packet-<n>.md and context.md (packets.py, by the driver)
 .corpus-work/<fs>/<step>/<unit>/given.jsonl       settle and fix units: the records the unit was given (by the driver)
 .corpus-work/<fs>/<step>/<unit>/fix-list.txt      settle and fix units: the record IDs it may change (`+ID` for a new record)
 .corpus-work/<fs>/<step>/<unit>.review-<i>/       review batch i of the unit's output; its out.jsonl holds the answers
-.corpus-work/<fs>/<step>/<unit>.settle/           the settle of that output; <unit>.re-review/ its one re-review
+.corpus-work/<fs>/<step>/<unit>.settle/           the settle of that output; <unit>.re-review/ its one re-review (sampled or not)
 .corpus-work/<fs>/driver/                         driver.py's queue, locks and event log
 ```
 
@@ -66,31 +67,45 @@ Text every brief repeats is in [brief-template.md](brief-template.md); copy it i
 
 ### Running the queue
 
+**Anything reusable is a script.** Gates, merges, commits, packets, status, counts, sampling, sibling scans, ready checks and
+`PROGRESS.md` lines are done by the scripts in `tools/corpus/common/`, never by hand; a step that an agent or the orchestrator would
+repeat becomes a script there. Every script prints as little as the job needs: one status or count line on stdout, details to a file
+read only when needed.
+
 `tools/corpus/common/driver.py` holds the queue, so the orchestrator's context holds decisions, not bookkeeping. The orchestrator
 writes `run-plan.json`, runs `driver.py init --plan .corpus-work/<fs>/run-plan.json` once and `driver.py add` per unit, then loops:
 
-1. `driver.py next`: the units ready to run, one JSON line each (unit, kind, folder, brief, model).
+1. `driver.py next`: the units ready to run, one JSON line each (unit, kind, folder, brief, model, packets). It runs ready gates
+   itself and builds each unit's packet (`packet/` in its folder) when its step's plan names one.
 2. Dispatch each as an Agent with its brief and its model, then `driver.py start <unit>`. The folder lock refuses a second writer, and
    a unit with `DONE` never runs again.
-3. When the summary arrives: `driver.py done <unit>` (a re-review with disputes left adds `--disputes-file <file>`, below), or
+3. When the one-line reply arrives: `driver.py done <unit>` (a re-review adds `--errors-file` or `--disputes-file`, below), or
    `driver.py fail <unit> --reason <text>`. `done` reaps the unit's recorded processes, runs the step's gates and queues the next pass
    of the pipeline. After a failed gate is fixed in the unit, `driver.py retry-gate <unit>` reruns the gates.
-4. `driver.py status`: one table per step (done, running, failed, budget used), open questions and exceptions, and a concurrency
-   suggestion from the units' wall time (start to done) as the driver measured it.
+4. When a wave's units are done: `wave.py --fs <fs> --step <step> --into <catalog file> --message <text>` merges them, runs the sibling
+   scan, commits, draws the re-review sample and appends one line to `PROGRESS.md`; it prints that line.
+5. `driver.py status --short`: one line per step and one per kind of exception; plain `status` gives the tables when a line needs
+   explaining.
 
-**Unit kinds.** `produce` writes records and goes through the review pipeline; `settle` is queued by the driver when an output's
+**The orchestrator reads status lines, not outputs.** It reads the lines above and the workers' one-line replies, never a unit's
+`out.jsonl`, log or review answers. Its context grows with every wave, so it ends its session after each wave's `wave.py` line and the
+next session starts from `PROGRESS.md`, the run plan and `driver.py status --short`.
+
+**Unit kinds.** `produce` writes records and goes through its step's review (below); `settle` is queued by the driver when an output's
 reviews are back; `fix` changes the records on its list; `xref` is queued by the driver for the owning area of each `ref:`
 placeholder and writes `resolved.tsv` (`<placeholder><TAB><ID>`); `script` writes or runs a script (fetch, an extractor, an anchor
 map, an assembler such as `merge.py`) with no gates and no review. `done` of a settle or fix unit runs `check-fix-scope.py` against
 `given.jsonl`.
 
 **`run-plan.json`:** `concurrency`, and per step `units` and `hours` (its budget), `gates` (command lines; `{out}`, `{unit}`, `{fs}`,
-`{work}` are filled in) and `review_batches`.
+`{work}` are filled in), `review` (`full`, the default, or `sample`), `review_batches`, and `packet` (`rules`: the rules sections
+its units need; `traces`: true to add the trace sections their records name; `add --trace-match` gives a unit its area's sections).
 
 **What the driver does not do:** dispatch agents, read briefs or outputs, message workers, or decide anything. A failed gate, a
 failed unit or a question stops that output until the orchestrator acts.
 
-**Unit sizes.** Small units fit a small model's context, fail cheaply and hold few errors. Defaults: elaboration 10 to 15 records; a
+**Unit sizes.** Small units fit a small model's context, fail cheaply and hold few errors. Cost is context size times turns, so a
+unit reads its packet, not whole files (brief template, "Read your packet"). Defaults: elaboration 10 to 15 records; a
 review batch about 20 records; a settle one area or about 8 change points; a fix unit the records on its list. A unit that runs far
 past its siblings is split, not waited on.
 
@@ -99,18 +114,19 @@ is already in), checks each unit's record count against its log, replaces the `r
 with `lint-catalog.py --fix-symmetric`. It refuses while an xref unit of the step is open.
 
 **Models.** The orchestrator is the one session on the large model (Opus) and never does unit work. Every dispatch names its model;
-a dispatch without one inherits Opus by accident.
+a dispatch without one inherits Opus by accident. Use the smallest model that does the job:
 
 | Work | Model |
 |---|---|
-| Coordinating: pre-flight, briefs, the rules file, questions to the user, the report | Opus (the orchestrator only) |
-| Enumerating and elaborating scenarios; the variation step; settling; fix units | Sonnet |
+| Orchestration decisions: pre-flight, briefs, the rules file, questions to the user, the report | Opus (the orchestrator only) |
+| corpus-audit's judges | Opus |
+| Writing and checking: enumerating, tracing, elaborating, check units, the variation step, settling, re-reviews, fix units, auditors | Sonnet |
 | Writing and debugging scripts: fetchers, extractors, triggers, proofs, walkers | Sonnet |
-| Review batches; coverage skims; map gap filling; script units that only run a shipped tool | Haiku |
+| Mechanical units: review batches against a packet, coverage skims, map gap filling, text cleanup, lint fixes, script units that only run a shipped tool | Haiku |
 
 Never dispatch an Opus worker; a unit that seems to need one is too large or too vague. The one exception is corpus-audit's judges,
-whose rulings on auditors' findings are the quality gate of Phase 1 (auditors there are Sonnet). A worker that ran short of room has its unit
-split and the rest rerun. Report units per model in each step's summary.
+whose rulings on auditors' findings are the quality gate of Phase 1. A worker that ran short of room has its unit split and the rest
+rerun. Report units per model in each step's summary.
 
 ### The rules file
 
@@ -124,8 +140,8 @@ finds a gap writes a question, not a ruling.
 
 ### State and budget
 
-`.corpus-work/<fs>/STATE.md` stays short: steps done, the user's decisions and open questions, the rules file version, known
-problems. The steps, budgets and gates are in `run-plan.json`; the queue is in the driver's files. A paused run resumes from all three.
+`.corpus-work/<fs>/PROGRESS.md` stays short: steps done, the user's decisions and open questions, the rules file version, known
+problems, and the line `wave.py` appends per wave. The steps, budgets and gates are in `run-plan.json`; the queue is in the driver's files. A paused run resumes from all three.
 
 Reaching a step's budget ends the step: the driver hands out nothing new in it, running units finish and merge, and the report says
 what is left. A usage budget the user sets (a stop line) works the same way across the run, with a margin for the running units. A
@@ -135,13 +151,24 @@ budget comes from the user in the orchestrator's own session.
 
 Review asks two questions of a step's output: **could a real image fall outside every class listed here** (a yes is a missing
 case), **and can each record be built** from what it says. It does not ask whether a pointed-to line says exactly what the record
-says; Phase 2 finds that out by building and observing. Every output goes through one fixed pipeline, so a step has an end:
+says; Phase 2 finds that out by building and observing. A step's `review` in the run plan picks one of two pipelines, each with an
+end.
+
+**Sampled re-review** (`review: sample`): for records checked against the traces while they are written (corpus-discover steps 4
+and 4b) and for corpus-audit's fix units. The unit's own check replaces the review and the settle. Produce or fix, then gates, and the output waits
+for its wave. `wave.py` (through `driver.py sample --every 4`) then picks one in four of the wave's units, at least one per area, and
+queues a Sonnet re-review of a few records of each, with the trace sections in its packet. The re-review writes `errors.tsv`
+(`ID<TAB>what is wrong`, empty when none) for `driver.py done --errors-file`: a sample with errors queues a re-review of the whole
+unit, and a whole-unit re-review with errors queues the unit's `rework` fix unit with those records. A unit whose sample is clean
+ends there.
+
+**Full pipeline** (`review: full`, the default) for the other produce steps:
 
 1. **Produce.** A worker writes its unit.
 2. **Gates, by script:** the step's `gates`, normally `lint-catalog.py`, `check-citations.py` and `find-dups.py`; as a per-unit gate,
    `find-dups.py catalog/<fs>/cases.jsonl --new {out}` compares only the unit's records with the catalog and each other. A unit
    that fails a gate is fixed, then `driver.py retry-gate`.
-3. **One review** (Haiku, batches of about 20 records). The driver builds each batch's packet when it queues the review (`batch.jsonl` and `packet-<n>.md` in the review unit's folder;
+3. **One review** (Haiku, batches of about 20 records, from the packet). The driver builds each batch's packet when it queues the review (`batch.jsonl` and `packet-<n>.md` in the review unit's folder;
 `next` hands them out as `batch_records` and `packets`; on a failure `packets_error`, and `packets.py` can be run by hand): the records, the area's anchor
    slice, the pointed-to source excerpts (one copy per excerpt, split beyond 1,500 lines) and the objects' rows of `variation.tsv`;
    not the worker's log. Answers as in the rules file, section 8.
@@ -176,7 +203,7 @@ catalog/<fs>/                 the committed catalog, flat, text only
   cases.jsonl                 the cases: one on-disk form a reader must handle per line
   invariants.jsonl            the invariants: one rule every valid image obeys per line, with its break (corpus-invariants)
   writer-recipes.jsonl        operations and writer behaviour that are not on-disk forms, kept for Phase 2 (section 3)
-  traces/<tool>.md            what each tool's code does per option: guards, defaults, writes, base layouts (corpus-discover 4b)
+  traces/<tool>.md            what each tool's code does per option: guards, defaults, writes, base layouts (corpus-discover 3b)
   ledger.jsonl                format changes over time, one per line, with what each decides
   variation.tsv               per object, dimension and class: the case or invariant IDs (the completeness table)
   map.tsv                     list, key, cases, not_relevant_reason: every extracted list item to record IDs or a reason

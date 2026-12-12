@@ -5,8 +5,9 @@ For every record that changed since REV, each string field is word-diffed agains
 span (with one word of context on each side) is searched in all live records as they are now. A hit is a record that
 still says what a fix took out of another one: check it for the same error.
 
-    python sibling-scan.py catalog/vhdx --since 4fabbe9 [--max-hits 25] [--min-chars 12]
+    python sibling-scan.py catalog/vhdx --since 4fabbe9 [--max-hits 25] [--min-chars 12] [--out FILE] [--verbose]
 
+The hits go to --out (default .corpus-work/<fs>/siblings.txt), or to stdout with --verbose; the default output is one line on stderr.
 Exit 0 always; the output is a list to check, not a verdict.
 """
 import argparse, difflib, json, os, re, subprocess, sys
@@ -64,7 +65,9 @@ def main():
     ap.add_argument("--since", required=True, help="git revision before the fixes")
     ap.add_argument("--max-hits", type=int, default=25, help="skip spans found in more records than this (boilerplate)")
     ap.add_argument("--min-chars", type=int, default=12)
-    a = ap.parse_args()
+    ap.add_argument("--out", help="hits file (default .corpus-work/<fs>/siblings.txt)")
+    ap.add_argument("--verbose", action="store_true", help="print the hits to stdout instead")
+    a =ap.parse_args()
 
     root = subprocess.run(["git", "-C", a.catalog, "rev-parse", "--show-toplevel"], capture_output=True, text=True,
                           check=True).stdout.strip()
@@ -95,18 +98,27 @@ def main():
                 for span in removed_spans(s, n, a.min_chars):
                     spans[norm(span)].add(rid)
 
-    found = 0
+    found, out = 0, []
     for span, fixed in sorted(spans.items()):
         hits = [(i, p) for i, ls in texts.items() for p, t in ls if span in t and i not in fixed]
         ids = sorted({i for i, _ in hits})
         if not ids or len(ids) > a.max_hits:
             continue
         found += 1
-        print(f"removed from {', '.join(sorted(fixed))}: \"{span}\"")
+        out.append(f"removed from {', '.join(sorted(fixed))}: \"{span}\"")
         for i in ids:
-            print(f"  still in {i}: {', '.join(sorted({p for j, p in hits if j == i}))}")
+            out.append(f"  still in {i}: {', '.join(sorted({p for j, p in hits if j == i}))}")
+    where = ""
+    if out and a.verbose:
+        print("\n".join(out))
+    elif out:
+        dest = a.out or os.path.join(root, ".corpus-work", os.path.basename(os.path.abspath(a.catalog)), "siblings.txt")
+        os.makedirs(os.path.dirname(dest) or ".", exist_ok=True)
+        with open(dest, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("\n".join(out) + "\n")
+        where = f"; hits in {dest}"
     print(f"{len(spans)} removed spans from {sum(1 for i in now if i in old and old[i] != now[i])} changed records; "
-          f"{found} still present elsewhere", file=sys.stderr)
+          f"{found} still present elsewhere{where}", file=sys.stderr)
 
 
 if __name__ == "__main__":

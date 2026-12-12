@@ -10,7 +10,8 @@ Usage:
              <repo>/.corpus-work/<fs>/lists/on-disk for the catalog DIR = <repo>/catalog/<fs>)
 
 Needs only Python 3.8 or later. Exits 1 when anything is reported, 2 on unreadable input. Several files may be given. Each problem
-prints as `file:line ID: where: message [rule]`; stderr ends with the problem count per rule.
+goes as `file:line ID: where: message [rule]` to the report file (--report FILE, default .corpus-work/<fs>/lint-report.txt), or to stdout with
+--verbose; the default output is one line on stderr, the problem count per rule and the report path.
 
 It checks shape and vocabulary of what is present, that every link resolves (and is not retired), and file-level rules (duplicate
 IDs, every .jsonl sorted by ID, supersedes and interacts_with symmetry, one ID in supersedes/superseded_by). A live record whose
@@ -121,9 +122,8 @@ class Report:
     def add(self, file, line, rid, rule, where, msg):
         self.items.append((file, line, rid, rule, where, msg))
 
-    def emit(self):
-        for file, line, rid, rule, where, msg in self.items:
-            print(f"{file}:{line} {rid}: {where + ': ' if where else ''}{msg} [{rule}]")
+    def lines(self):
+        return [f"{file}:{line} {rid}: {where + ': ' if where else ''}{msg} [{rule}]" for file, line, rid, rule, where, msg in self.items]
 
 
 def read_text(path):
@@ -978,6 +978,8 @@ def main():
     ap.add_argument("--catalog")
     ap.add_argument("--anchors")
     ap.add_argument("--kind", choices=sorted(set(FILES.values())))
+    ap.add_argument("--verbose", action="store_true")
+    ap.add_argument("--report")
     a = ap.parse_args()
     done = a.done or a.proved
     report, total = Report(), 0
@@ -1003,9 +1005,16 @@ def main():
                 total += lint_tsv(path, kind, ctx, done, report)
         except UnicodeDecodeError as error:
             die(f"{f}: not UTF-8 ({error})")
-    report.emit()
     rules = Counter(item[3] for item in report.items)
-    print(f"{total} record(s), {len(report.items)} problem(s)" + (": " + ", ".join(f"{k}={v}" for k, v in sorted(rules.items())) if rules else ""),
+    where = ""
+    if report.items and a.verbose:
+        print("\n".join(report.lines()))
+    elif report.items:
+        rep = Path(a.report) if a.report else gitrel.work_dir(a.catalog or Path(a.files[0]).parent) / "lint-report.txt"
+        rep.parent.mkdir(parents=True, exist_ok=True)
+        rep.write_text("\n".join(report.lines()) + "\n", encoding="utf-8")
+        where = f"; details in {rep}"
+    print(f"{total} record(s), {len(report.items)} problem(s)" + (": " + ", ".join(f"{k}={v}" for k, v in sorted(rules.items())) if rules else "") + where,
           file=sys.stderr)
     sys.exit(1 if report.items else 0)
 

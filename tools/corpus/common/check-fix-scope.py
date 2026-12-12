@@ -3,7 +3,8 @@
 
 Usage:
     python tools/corpus/common/check-fix-scope.py --fix-list <list> --before <before.jsonl> --after <after.jsonl>
-           [--allow-new] [--open-only] [--changed-out <file>]
+           [--allow-new] [--open-only] [--changed-out <file>] [--verbose]
+(--verbose: every OUT-OF-SCOPE and UNTOUCHED line; by default at most 5 of each, then a count)
 
 Fix list: one record ID per line (`#` comments and blank lines ignored); `+<ID>` allows a new record with that ID (a fix that splits a
 record). --allow-new allows any new record (a settle adds stubs for missing scenarios). Records are matched by `id`; a record is
@@ -54,7 +55,8 @@ def main():
     ap.add_argument("--allow-new", action="store_true")
     ap.add_argument("--open-only", action="store_true")
     ap.add_argument("--changed-out")
-    a = ap.parse_args()
+    ap.add_argument("--verbose", action="store_true")
+    a =ap.parse_args()
     listed, new = set(), set()
     with open(a.fix_list, encoding="utf-8") as fh:
         for line in fh:
@@ -84,10 +86,16 @@ def main():
                 bad.append(f"OUT-OF-SCOPE {rid}: changed beyond appending `open` entries of kind dispute")
             else:
                 changed.append(rid)
-    for rid in sorted((listed | new) - set(changed)):
+    untouched = sorted((listed | new) - set(changed))
+    cap = None if a.verbose else 5
+    for rid in untouched[:cap]:
         print(f"UNTOUCHED {rid}", file=sys.stderr)
-    for line in bad:
+    if cap and len(untouched) > cap:
+        print(f"UNTOUCHED ... {len(untouched) - cap} more (--verbose lists all)", file=sys.stderr)
+    for line in bad[:cap]:
         print(line)
+    if cap and len(bad) > cap:
+        print(f"OUT-OF-SCOPE ... {len(bad) - cap} more (--verbose lists all)")
     if a.changed_out:
         with open(a.changed_out, "w", encoding="utf-8", newline="\n") as fh:
             fh.write("".join(f"{r}\n" for r in changed))

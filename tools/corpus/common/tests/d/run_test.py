@@ -262,6 +262,89 @@ t0 = time.time()
 drv("status")
 check(time.time() - t0 < 10 and not (W / "driver" / "driver.lock").exists(), "a lock whose pid is dead is stale and taken over")
 
+# --- a "sample" step: produce -> gate -> end, no review; sample, errors-file, rework, status --short
+def make(step, unit, area, ids, tag="v1"):
+    drv("add", "--kind", "produce", "--step", step, "--area", area, "--unit", unit)
+    nxt()
+    drv("start", f"{step}/{unit}")
+    write(f"{step}/{unit}", [{"id": i, "scenario": tag} for i in ids])
+    drv("done", f"{step}/{unit}")
+
+
+p = json.loads((W / "run-plan.json").read_text(encoding="utf-8"))
+p["steps"]["samp"] = {"gates": [gate], "review": "sample"}
+(W / "run-plan.json").write_text(json.dumps(p), encoding="utf-8")
+st = state()
+st["plan"], st["concurrency"] = p, 50
+(W / "driver" / "state.json").write_text(json.dumps(st), encoding="utf-8")
+for i in range(1, 6):
+    make("samp", f"x{i}", "x", [f"T-X{i}-{j:03d}" for j in range(1, 4)])
+make("samp", "y1", "y", ["T-Y1-001", "T-Y1-002"])
+nxt()
+us = units()
+check(not any(k.startswith("samp/") and us[k]["kind"] in ("review", "settle", "re-review") for k in us)
+      and all(us[f"samp/x{i}.gate-produce"]["status"] == "done" for i in range(1, 6)), "a sample step: no review batches after the gate")
+check(sum(1 for f in state()["finished"] if f["output"].startswith("samp/") and f["why"] == "checked in unit") == 6
+      and len(state()["pool"]) == 6, "each produce output finishes as `checked in unit` and joins the pool")
+check("samp done=" in drv("status", "--short").stdout and "sample pool: 6 unsampled in samp" in drv("status", "--short").stdout,
+      "status --short: a step line and the sample pool line")
+out = drv("sample", "--step", "samp", "--every", "4", "--records", "2", "--seed", "3").stdout
+check("sampled 3 of 6 unit(s) in 2 area(s)" in out, "sample picks ceil(n/every) per area, at least one: 2 of 5 and 1 of 1")
+rrs = [u for u in units().values() if u["kind"] == "re-review" and u["step"] == "samp"]
+check(len(rrs) == 3 and {u["area"] for u in rrs} == {"x", "y"} and all(u["sample"] for u in rrs), "the sampled units got a re-review each")
+ids = {u["id"]: Path(u["changed"]).read_text().split() for u in rrs}
+check(all(len(v) == 2 and Path(u["changed"]).name.startswith(u["root_unit"] + ".sample-1") for u, v in
+          ((u, ids[u["id"]]) for u in rrs)) and all(p["sampled"] for p in state()["pool"]), "up to --records IDs written; the whole pool is marked")
+check("sampled 0 of 0" in drv("sample", "--step", "samp").stdout, "a wave is sampled once")
+got = {u["id"]: u for u in nxt() if u["kind"] == "re-review"}
+r0 = rrs[0]
+check(got[r0["id"]].get("packets") and all(Path(f).is_file() for f in got[r0["id"]]["packets"]), "a sampled re-review is handed out with packets")
+drv("start", r0["id"])
+(W / "e.tsv").write_text("", encoding="utf-8")
+drv("done", r0["id"], "--errors-file", str(W / "none.tsv"))
+check(any(f["output"] == r0["root"] and f["why"] == "no errors in the sample" for f in state()["finished"]), "no errors: the output finishes")
+r1 = rrs[1]
+drv("start", r1["id"])
+bad = ids[r1["id"]][0]
+(W / "e.tsv").write_text(f"{bad}\tthe scenario is wrong\n", encoding="utf-8")
+drv("done", r1["id"], "--errors-file", str(W / "e.tsv"))
+full = units()[f"samp/{r1['root_unit']}.re-review-full"]
+check(not full["sample"] and len(Path(full["changed"]).read_text().split()) == len(ids_all := [
+    json.loads(l)["id"] for l in (W / "samp" / r1["root_unit"] / "out.jsonl").read_text().splitlines()]), "errors on a sample queue a full re-review")
+nxt()
+drv("start", full["id"])
+drv("done", full["id"], "--errors-file", str(W / "e.tsv"))
+rw = units()[f"samp/{r1['root_unit']}.rework"]
+check(rw["kind"] == "fix" and Path(rw["fix_list"]).read_text().split() == [bad] and Path(rw["errors"]).read_text() == (W / "e.tsv").read_text()
+      and "rework" in drv("status", "--short").stdout, "errors on a full re-review queue a rework fix unit")
+check(any(u["id"] == rw["id"] for u in nxt()), "the rework unit is handed out")
+drv("start", rw["id"])
+write(rw["id"], [{"id": i, "scenario": "v2" if i == bad else "v1"} for i in ids_all])
+drv("done", rw["id"])
+nxt()
+check(units()[rw["id"] + ".gate-fix"]["status"] == "done" and not any(u["kind"] == "re-review" and u["id"].startswith(rw["id"]) for u in units().values())
+      and any(f["output"] == r1["root"] and f["why"] == "checked in unit" for f in state()["finished"]) and len(state()["pool"]) == 6,
+      "the rework goes gate -> end and is not pooled again")
+
+# --- unit packets: a step with a `packet` plan builds <folder>/packet/ when next hands the unit out
+p["steps"]["pk"] = {"gates": [], "packet": {"rules": ["4"], "traces": True}}
+(W / "run-plan.json").write_text(json.dumps(p), encoding="utf-8")
+st = state()
+st["plan"], st["concurrency"] = p, 50
+(W / "driver" / "state.json").write_text(json.dumps(st), encoding="utf-8")
+(W / "catalog" / "t" / "rules.md").write_text("# Rules\n\n## 4. Quotes\n\nQuote the source.\n\n## 5. Other\n\nx\n", encoding="utf-8")
+(W / "catalog" / "t" / "traces").mkdir()
+(W / "catalog" / "t" / "traces" / "a.md").write_text("# T\n\n## foo flow\n\nfoo happens here\n", encoding="utf-8")
+(W / "given-pk.jsonl").write_text(json.dumps({"id": "T-PK-001", "scenario": "p"}) + "\n", encoding="utf-8")
+drv("add", "--kind", "produce", "--step", "pk", "--area", "p", "--unit", "p1", "--records", str(W / "given-pk.jsonl"),
+    "--trace-match", "foo", "--trace-match", "bar")
+check(units()["pk/p1"]["trace_match"] == ["foo", "bar"], "add --trace-match is stored on the unit")
+h = [u for u in nxt() if u["id"] == "pk/p1"][0]
+check(not h.get("packets_error") and h.get("packets") and all(Path(f).is_file() and "packet" in Path(f).parts for f in h["packets"]),
+      f"a produce unit with --records gets unit packets: {h.get('packets_error')}")
+check(h["packets"][-1].endswith("context.md") and "Quote the source" in Path(h["packets"][-1]).read_text(encoding="utf-8")
+      and "foo happens" in Path(h["packets"][-1]).read_text(encoding="utf-8"), "the unit's context.md (rules, matched trace) is handed out")
+
 # --- concurrency from unit wall time measured by the driver
 st = state()
 now = time.time()

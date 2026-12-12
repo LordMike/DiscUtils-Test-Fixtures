@@ -39,7 +39,9 @@ Auditors check the catalog against the sources in `catalog/<fs>/sources.json`, n
 | Fixer | Sonnet | A fix unit (conventions section 0) for the records of confirmed findings |
 
 Judges are the one Opus worker in the corpus (an exception to conventions section 0): their ruling is the quality gate, and ruling is
-judgement. No judge rules on findings it wrote. The orchestrator does not read source or rule on findings itself.
+judgement. No judge rules on findings it wrote. The orchestrator does not read source or rule on findings itself. It reads only the
+scripts' lines (`audit-check.py`, `audit-check.py --stats`, `driver.py status --short`, `wave.py`) and the workers' one-line
+replies, never findings, verdicts or fix outputs, and runs each wave in a fresh session started from `.corpus-work/<fs>/PROGRESS.md`.
 
 ## Starting points
 
@@ -89,12 +91,12 @@ use it alone. Record the result in `IMPROVEMENTS.md`.
    `.corpus-work/<fs>/audit/waves.tsv`.
 6. **Fix.** Confirmed `wrong` findings become fix units with the records in `fix-list.txt`; confirmed `missing` findings become new
    records through the step that owns them (corpus-discover elaboration, corpus-invariants, corpus-version-survey). Both go through
-   the gates and the one review of conventions section 0. `spec-silent` findings go to the README's For the next phase.
+   the gates and the sampled re-review of conventions section 0. `spec-silent` findings go to the README's For the next phase.
    Brief each fix unit with [fix-brief.md](fix-brief.md): it applies the ruling in full, then searches the catalog for siblings
-   with the same fault (same writer, option, mechanism or base) and fixes or lists them. Its re-review checks that each ruling is
-   applied in full; a ruling applied only in part goes back to the same unit once, as unfinished work, not as a dispute.
-   After the fixes are merged, run `tools/corpus/common/sibling-scan.py catalog/<fs> --since <commit before the fixes>`: it lists
-   records that still carry text a fix removed from another. Hand the hits to one fix unit to check against the same rulings
+   with the same fault (same writer, option, mechanism or base) and fixes or lists them. The sampled re-review checks that each
+   ruling is applied in full; a unit whose sample shows a ruling applied only in part is re-reviewed whole and goes back as
+   `rework`, not as a dispute. `wave.py` merges the fixes, commits, and runs `sibling-scan.py catalog/<fs> --since <commit before
+   the fixes>`: it lists records that still carry text a fix removed from another. Hand the hits to one fix unit to check against the same rulings
    (fix, or say in one line why the text is right there).
 7. **Learn.** Count the confirmed findings by error type (the stats print them) and read them as faults of the Phase 1 step that
    should have caught them (table below). A type that recurs across waves, or one that is more than a third of a wave's major
@@ -110,12 +112,12 @@ tree:path>`. Source auditors get only matching slices and record auditors only m
 | Error type | Step that should have caught it |
 |---|---|
 | `missing-form` | corpus-discover: anchor extraction (step 2) when the source construct is in no list; enumeration (step 3) when it is |
-| `wrong-layout` | corpus-discover elaboration (step 4) and its review |
-| `wrong-behaviour` | corpus-discover step 4b (the reader trace, or the check unit not deriving `expected` from it); corpus-invariants for checks, repairs and breaks |
-| `unbuildable` | corpus-discover step 4b: the tool's trace (a guard, default or parameter rule missed) or the check unit (a trace not applied, a layout not worked out); Phase 2 would also catch it, later and dearer |
+| `wrong-layout` | corpus-discover elaboration (step 4: the in-unit check against the base layout) and the sampled re-review |
+| `wrong-behaviour` | corpus-discover step 3b (the reader trace) or step 4 (`expected` not derived from it); corpus-invariants for checks, repairs and breaks |
+| `unbuildable` | corpus-discover step 3b: the tool's trace (a guard, default or parameter rule missed), or step 4 (a trace not applied, a layout not worked out); Phase 2 would also catch it, later and dearer |
 | `wrong-version` | corpus-version-survey |
 | `wrong-placement` | the rules file and corpus-discover pre-flight (step 2c) |
-| `wrong-pointer` | the review rounds; `check-citations.py` checks only that the line exists |
+| `wrong-pointer` | the in-unit check and the re-reviews; `check-citations.py` checks only that the line exists |
 
 **Stop** when every slice has been attacked at least once and two waves in a row, each of at least 10 auditors, confirm no major
 finding. A major finding is one that changes a test: a wrong offset, size, value, version, placement, writer, option or expected

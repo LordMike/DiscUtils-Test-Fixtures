@@ -2084,3 +2084,38 @@ writes `changed-ids.txt`, no longer `fix-list.txt`, which is the driver's scope 
 granularity); an `also_breaks` missing a second rule that the edited offset breaks (a script could pair edited offsets with the
 structures other invariants protect); BAT counts in prose (4b prose numbers). The step 7 record of the VHDX worker could not be
 written here (headless permissions); this entry carries it.
+
+### SI-099: does the process beat blind scenarios? (open)
+User, 11 December 2026: deferred until Phase 1 is done. Have a model with no catalog write about 50 ext4 and 50 VHDX DiscUtils
+scenarios. Judges sort each one: covered by the catalog, a catalog gap, unbuildable, or wrong expected result. In Phase 2, count
+which DiscUtils bugs came from records a blind list would also have had.
+
+### SI-100: speed up the pipeline for the next filesystem (applied, see the closing note below)
+User, 11 December 2026: evaluate before starting a third format. Candidates:
+- Trace the builds (step 4b) before elaboration, not as a whole-catalog fix round afterwards (304 of 366 VHDX records needed fixes).
+- Fewer orchestration layers.
+- Close the driver gaps the workers bypassed: `init --force` to add steps, unit budgets, the merge queue.
+- Workers ending their turn early at a usage limit.
+- How many audit waves are really needed.
+
+**Closed** (12 December 2026) by the token analysis of 2,684 transcripts (`.corpus-work/token-analysis/token-analysis.md`). Cost is
+context size times turns: 13,562 M cache-read tokens against 94 M output; an average subagent builds about 190k tokens of context over
+37 turns. Spend went 20.0% to coordination (23 orchestrator sessions, about 247 turns each), 16.7% to the pre-trace review and settle
+rounds, and 15.4% to the step 4b trace round, which fixed 1,131 of the 1,348 ext4 records those rounds had passed (84%). Changes:
+1. **Trace first.** corpus-discover's traces are now step 3b, before elaboration; step 4 writes each record against the trace
+   sections of its route and reader and does the old 4b check while writing. Steps 4 and 4b have no review batch and no settle.
+   Step 4b is now only the rerun path for records written before their traces existed.
+2. **Context diet.** `packets.py` builds a unit packet (`--rules-sections`, `--traces`, `--trace-match`): the unit's records,
+   the trace sections they name or that cover the area, the rules sections it needs, and the source excerpts, in `context.md` and
+   `packet-<n>.md`; the driver builds it from `run-plan.json` `packet`. The brief template says to read the packet, read sources
+   by line range, cap searches, and never read whole trace, rules, conventions or skill files.
+3. **Sampled re-review.** `review: sample` steps: `driver.py sample` re-reviews one in four of a wave's units (at least one per
+   area); `done --errors-file` escalates a sample with errors to the whole unit, and a whole unit with errors to a `rework` fix
+   unit (conventions section 0, "Review rounds").
+4. **Cheaper coordination.** `wave.py` merges a wave, runs the sibling scan, commits, samples, and appends one line to
+   `PROGRESS.md` (was `STATE.md`); `driver.py status --short` gives one line per step. The orchestrator reads status lines and
+   one-line replies only, and starts a fresh session per wave. Reusable steps are scripts that print one line (user, 12 December).
+5. **Right-size models.** Haiku for mechanical units, Sonnet for writing and checking, Opus for orchestration decisions and judges
+   (conventions section 0, "Models").
+Scripts: c45c9f4 (packets, driver, wave.py) and 62ed0cf (quiet default output for every script). Not measured yet: the next format's Phase 1 cost against ext4's; the audit's major findings per
+wave remain the measure of quality.

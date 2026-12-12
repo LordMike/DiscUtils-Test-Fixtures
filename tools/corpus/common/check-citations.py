@@ -2,7 +2,8 @@
 """Check that every pointer of a catalog file exists in the pinned sources (existence only, no quote or claim checking).
 
 Usage:
-    python tools/corpus/common/check-citations.py FILE_OR_DIR... [--sources catalog/<fs>/sources.json] [--src-root DIR]
+    python tools/corpus/common/check-citations.py FILE_OR_DIR... [--sources catalog/<fs>/sources.json] [--src-root DIR] [--verbose] [--report FILE]
+    default output: one summary line on stderr; the problems go to --report (default .corpus-work/citation-problems.txt) or to stdout with --verbose
     e.g. catalog/<fs> .corpus-work/<fs>/lists --sources catalog/<fs>/sources.json
 
 Needs Python 3.8 or later and git. FILE is a .jsonl catalog file (the `pointers` list of each record: cases, invariants,
@@ -286,6 +287,8 @@ def main():
     ap.add_argument("--sources")
     ap.add_argument("--src-root", default=os.environ.get("CORPUS_SRC") or str(Path.home() / ".cache" / "corpus-src"))
     ap.add_argument("--repo-root", default=".")
+    ap.add_argument("--verbose", action="store_true")
+    ap.add_argument("--report")
     a = ap.parse_args()
     files = collect(a.files)
     if not files:
@@ -314,10 +317,16 @@ def main():
                     problems.append(f"{path.name}:{line} {rid}: {where} '{pointer[:70]}': {msg}")
     finally:
         trees.close()
-    for p in problems:
-        print(p)
+    where = ""
+    if problems and a.verbose:
+        print("\n".join(problems))
+    elif problems:
+        rep = Path(a.report or Path(a.repo_root) / ".corpus-work" / "citation-problems.txt")
+        rep.parent.mkdir(parents=True, exist_ok=True)
+        rep.write_text("\n".join(problems) + "\n", encoding="utf-8")
+        where = f"; details in {rep}"
     print(f"{total} pointer(s): {counts['file']} file, {counts['section']} section, {counts['commit']} commit and "
-          f"{counts['anchor key']} anchor key (the last two not checked); {len(problems)} problem(s)", file=sys.stderr)
+          f"{counts['anchor key']} anchor key (the last two not checked); {len(problems)} problem(s)" + where, file=sys.stderr)
     sys.exit(1 if problems else 0)
 
 

@@ -2,7 +2,8 @@
 """Assemble catalog/<fs>/variation.tsv from the variation units' row files, then check it.
 
 Usage, from the repository root:
-    python tools/corpus/common/variation.py --fs <fs> [--work .corpus-work/<fs>] [--repo-root .] [--done]
+    python tools/corpus/common/variation.py --fs <fs> [--work .corpus-work/<fs>] [--repo-root .] [--done] [--verbose]
+Output is the lint's one summary line; its problems go to <work>/lint-report.txt (and --check's to variation-check.txt), or to stdout with --verbose.
 
 Reads every <work>/variation/<object>/rows.tsv (header `object<TAB>dimension<TAB>class<TAB>kind<TAB>basis<TAB>ids`, the columns of
 rules-template section 10). Identical rows are kept once; a row whose object, dimension and class repeat with other content stops the
@@ -32,17 +33,19 @@ def main():
     ap.add_argument("--repo-root", default=".")
     ap.add_argument("--done", action="store_true")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--verbose", action="store_true")
     a = ap.parse_args()
     out = Path(a.repo_root) / "catalog" / a.fs / "variation.tsv"
-    lint = [sys.executable, str(HERE / "lint-catalog.py"), str(out)] + (["--done"] if a.done else [])
+    work = Path(a.work or Path(a.repo_root) / ".corpus-work" / a.fs)
+    lint = [sys.executable, str(HERE / "lint-catalog.py"), str(out), "--report", str(work / "lint-report.txt")] + (["--done"] if a.done else []) \
+        + (["--verbose"] if a.verbose else [])
     if a.check:
         if not out.is_file():
             print(f"error: no {out}", file=sys.stderr)
             return 2
-        bad = check_rows(out)
+        bad = check_rows(out, work, a.verbose)
         rc = subprocess.run(lint).returncode
         return max(rc, 1 if bad else 0)
-    work = Path(a.work or Path(a.repo_root) / ".corpus-work" / a.fs)
     files = sorted((work / "variation").glob("*/rows.tsv"))
     if not files:
         print(f"error: no {work / 'variation'}/<object>/rows.tsv", file=sys.stderr)
@@ -76,7 +79,7 @@ def rank(c):
     return c[0], ORDER.index(c[1]) if c[1] in ORDER else len(ORDER), c[1], c[2]
 
 
-def check_rows(path):
+def check_rows(path, work, verbose):
     """--check: what the assembly would refuse or change in a committed table, printed one per line; True when any"""
     lines = path.read_text(encoding="utf-8").splitlines()
     problems, seen, rows = [], {}, []
@@ -96,8 +99,13 @@ def check_rows(path):
         rows.append(cells)
     if rows != sorted(rows, key=rank):
         problems.append(f"{path}: rows are not in order (object, dimension in the fixed order, class)")
-    for p in problems:
-        print(p)
+    if problems and verbose:
+        print("\n".join(problems))
+    elif problems:
+        rep = Path(work) / "variation-check.txt"
+        rep.parent.mkdir(parents=True, exist_ok=True)
+        rep.write_text("\n".join(problems) + "\n", encoding="utf-8")
+        print(f"{len(problems)} table problem(s); details in {rep}", file=sys.stderr)
     return bool(problems)
 
 

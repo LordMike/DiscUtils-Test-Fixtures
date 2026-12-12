@@ -3,7 +3,7 @@
 
 Usage, from the repository root (Python 3.9 or later; no plug-in, no git):
     python tools/corpus/common/unmapped-anchors.py --fs <fs> [--repo-root .]
-        [--lists-dir .corpus-work/<fs>/lists/on-disk] [--map catalog/<fs>/map.tsv]
+        [--lists-dir .corpus-work/<fs>/lists/on-disk] [--map catalog/<fs>/map.tsv] [--verbose] [--report FILE]
     python tools/corpus/common/unmapped-anchors.py --fs <fs> --lists-dir .corpus-work/<fs>/lists/invariant
 
 Reads every *.tsv list in --lists-dir (the list is the file stem; header with item, group, value and key, where key is the full
@@ -14,7 +14,8 @@ One map.tsv holds the rows of every list: only rows whose `list` is a stem in --
 folder under lists/ is a BAD-ROW). Only on-disk and invariant lists are checked; the recipe lists in lists/recipe/ (tool options,
 config keys, environment, mount options, ioctls) are build vocabulary and are never mapped. For invariant lists (a --lists-dir
 named `invariant`) the IDs are invariant IDs.
-Prints `UNMAPPED <list> <key>` for each list row with no map row, `UNKNOWN-ID <list> <key> <id>` for each mapped ID in no record
+Reports (to --report, default .corpus-work/<fs>/unmapped-<on-disk|invariant>.txt; to stdout with --verbose; the default output is one
+summary line) `UNMAPPED <list> <key>` for each list row with no map row, `UNKNOWN-ID <list> <key> <id>` for each mapped ID in no record
 file (or of the wrong kind for an invariant list), `BAD-ROW` for a row with no cases, `not-relevant` without a reason, a `ref:`
 placeholder left in the map (an open xref unit of driver.py), a second row for one key, or a key no list has. Rows that agree in
 item, group and value share one key (warned on stderr). Exit 1 when anything is printed or an input is missing.
@@ -48,6 +49,8 @@ def main():
     ap.add_argument("--fs", required=True)
     ap.add_argument("--lists-dir")
     ap.add_argument("--map")
+    ap.add_argument("--verbose", action="store_true")
+    ap.add_argument("--report")
     args = ap.parse_args()
     catalog = Path(args.repo_root) / "catalog" / args.fs
     lists_dir = Path(args.lists_dir) if args.lists_dir else gitrel.lists_dir(catalog, "on-disk")
@@ -102,9 +105,15 @@ def main():
             out += [f"UNKNOWN-ID {lst} {key} {p}" for p in parts if p not in known or (invariant_map and not INV_ID.match(p))]
     for lst in sorted(anchors):
         out += [f"UNMAPPED {lst} {key}" for key in sorted(anchors[lst]) if (lst, key) not in mapped]
-    for line in out:
-        print(line)
-    print(f"{sum(len(v) for v in anchors.values())} key(s) in {len(anchors)} list(s), {len(mapped)} mapped, {len(out)} problem(s)",
+    where = ""
+    if out and args.verbose:
+        print("\n".join(out))
+    elif out:
+        rep = Path(args.report) if args.report else gitrel.work_dir(catalog) / f"unmapped-{lists_dir.name}.txt"
+        rep.parent.mkdir(parents=True, exist_ok=True)
+        rep.write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+        where = f"; details in {rep}"
+    print(f"{sum(len(v) for v in anchors.values())} key(s) in {len(anchors)} list(s), {len(mapped)} mapped, {len(out)} problem(s)" + where,
           file=sys.stderr)
     return 1 if out else 0
 

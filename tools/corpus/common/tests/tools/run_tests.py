@@ -86,13 +86,16 @@ put(CAT / "invariants.jsonl", jl([{"id": "T-INV-DIR-001", "rule": "rec_len stays
 
 # ---- gitrel: plug-in optional, a broken plug-in is one line
 p = run("unmapped-anchors.py", "--fs", "t")
+check(p.returncode == 1 and not p.stdout and len(p.stderr.splitlines()) == 1 and (W / "unmapped-on-disk.txt").is_file(),
+      "unmapped-anchors: default output is one summary line, the problems in a report file", p)
+p = run("unmapped-anchors.py", "--fs", "t", "--verbose")
 check(p.returncode == 1 and "UNMAPPED structs dx_root.b|dx_root|4:4" in p.stdout and "Traceback" not in p.stderr,
       "unmapped-anchors runs with no plug-in and reports an unmapped on-disk key", p)
 check("BAD-ROW map.tsv:3: no row dx_root.a|dx_root" in p.stdout, "a map row whose key is not the full key is a BAD-ROW", p)
 check("options" not in p.stdout, "recipe lists are never mapped")
 check("codes" not in p.stdout and "BAD-ROW map.tsv:5: no row A|b|c in list nolist" in p.stdout,
       "map rows of another lists folder are left to its run; a row of no list is a BAD-ROW", p)
-p = run("unmapped-anchors.py", "--fs", "t", "--lists-dir", LISTS / "invariant")
+p = run("unmapped-anchors.py", "--fs", "t", "--lists-dir", LISTS / "invariant", "--verbose")
 check("UNKNOWN-ID codes PR_1|p1|1 T-DIR-001" in p.stdout and "structs" not in p.stdout,
       "--lists-dir: invariant list keys are checked against the same map.tsv and must name invariant IDs", p)
 put(LISTS / "on-disk" / "bad.tsv", "item\tgroup\tvalue\tkey\nA\tg\t1\tA|g\n")
@@ -119,6 +122,9 @@ check(p.returncode == 0 and lay[0].startswith("item\tgroup\tvalue\tkey") and "Fl
 put(REPO / ".corpus-work" / "t" / "dir" / "a" / "log.md", "READ drv:fs/read.c\nRUN x\nREAD drv:fs/nope.c\nRECORDS 1\n")
 put(CAT / "sources-skipped.tsv", "tree\tpath\treason\nspec\tspec.txt\tread whole by the spec unit\n")
 p = run("coverage.py", "--fs", "t", "--presort", T / "presort.tsv", "--report-out", T / "cov.tsv")
+check(p.returncode == 1 and not p.stdout and "UNCOVERED drv:fs/other.c" in (W / "uncovered.txt").read_text(encoding="utf-8")
+      and "uncovered ->" in p.stderr, "coverage: default output is the summary line, the uncovered files in a file", p)
+p = run("coverage.py", "--fs", "t", "--presort", T / "presort.tsv", "--report-out", T / "cov.tsv", "--verbose")
 rep = (T / "cov.tsv").read_text(encoding="utf-8")
 check(p.returncode == 1 and p.stdout.strip() == "UNCOVERED drv:fs/other.c" and "drv\tfs/dir.c\tpointed" in rep
       and "drv\tfs/dir.h\tpointed" in rep and "drv\tfs/read.c\tread" in rep and "spec\tspec.txt\tpointed,skipped" in rep
@@ -136,32 +142,41 @@ put(CAT / "sources-skipped.tsv", "tree\tpath\treason\nspec\tspec.txt\tread whole
 # ---- triage-uncovered and follow-includes, no plug-in
 put(REPO / "unc.txt", "UNCOVERED drv:fs/other.c\nUNCOVERED drv:fs/dir.c\n")
 p = run("triage-uncovered.py", "--fs", "t", "--uncovered", "unc.txt", "--src-root", SRC)
+check(p.returncode == 0 and not p.stdout and len(p.stderr.splitlines()) == 1 and "dx_root" in (W / "triage.tsv").read_text(encoding="utf-8"),
+      "triage-uncovered: default output is one summary line, the table in a file", p)
+p = run("triage-uncovered.py", "--fs", "t", "--uncovered", "unc.txt", "--src-root", SRC, "--verbose")
 check(p.returncode == 0 and "fs/dir.c\t" in p.stdout and "dx_root" in p.stdout, "triage-uncovered flags a file naming an on-disk struct", p)
 p = run("follow-includes.py", "--fs", "t", "--src-root", SRC)
+check(p.returncode == 1 and not p.stdout and len(p.stderr.splitlines()) == 1 and "lib/util.h" in (W / "includes.tsv").read_text(encoding="utf-8"),
+      "follow-includes: default output is one summary line, the list in a file", p)
+p = run("follow-includes.py", "--fs", "t", "--src-root", SRC, "--verbose")
 check(p.returncode == 1 and "lib/util.h" in p.stdout, "follow-includes runs without a plug-in", p)
 
 # ---- find-dups: scenario/rule text, pointers, decisions, --done
-p = run("find-dups.py", CAT / "cases.jsonl", CAT / "invariants.jsonl")
+p = run("find-dups.py", CAT / "cases.jsonl", CAT / "invariants.jsonl", "--out", T / "dups.tsv")
+check(not p.stdout and len(p.stderr.splitlines()) == 1 and "T-DIR-001\tT-XA-001\tpointers+text" in (T / "dups.tsv").read_text(encoding="utf-8"),
+      "find-dups: default output is one summary line, the pairs in a file", p)
+p = run("find-dups.py", CAT / "cases.jsonl", CAT / "invariants.jsonl", "--verbose")
 check("T-DIR-001\tT-XA-001\tpointers+text" in p.stdout, "find-dups pairs records on scenario text and overlapping pointers", p)
 put(CAT / "dups-decided.tsv", "a\tb\tdecision\n")
 check(run("find-dups.py", CAT / "cases.jsonl", "--decisions", CAT / "dups-decided.tsv", "--done").returncode == 1,
       "--done exits 1 on an undecided pair")
 put(CAT / "dups-decided.tsv", "a\tb\tdecision\nT-XA-001\tT-DIR-001\tkeep-apart\n")
-p = run("find-dups.py", CAT / "cases.jsonl", "--decisions", CAT / "dups-decided.tsv", "--done")
+p = run("find-dups.py", CAT / "cases.jsonl", "--decisions", CAT / "dups-decided.tsv", "--done", "--verbose")
 check(p.returncode == 0 and "T-XA-001" not in p.stdout, "a decided pair (either order) is left out and --done passes", p)
 put(T / "fd.jsonl", jl([{"id": "T-A-001", "feature": "T-A", "scenario": "Sparse file with a hole at the end"},
                         {"id": "T-A-002", "feature": "T-A", "scenario": "Sparse file with a hole at the end."},
                         {"id": "T-B-001", "feature": "T-B", "scenario": "Sparse file with a hole at the start"},
                         {"id": "T-C-001", "feature": "T-C", "scenario": "Journal checksum v3 in the superblock"}]))
-p = run("find-dups.py", T / "fd.jsonl")
+p = run("find-dups.py", T / "fd.jsonl", "--verbose")
 pairs = [l.split("\t")[:2] for l in p.stdout.splitlines()[1:]]
 check(["T-A-001", "T-A-002"] not in pairs and ["T-A-001", "T-B-001"] in pairs and ["T-A-002", "T-B-001"] in pairs and len(pairs) == 2,
       "find-dups skips a same-area pair before scoring and keeps the cross-area ones", p)
-check(run("find-dups.py", T / "fd.jsonl", "--all-areas").stdout == run("find-dups.py", T / "fd.jsonl", "--all-areas",
-      "--exhaustive").stdout and "T-A-001\tT-A-002" in run("find-dups.py", T / "fd.jsonl", "--all-areas").stdout,
+check(run("find-dups.py", T / "fd.jsonl", "--all-areas", "--verbose").stdout == run("find-dups.py", T / "fd.jsonl", "--all-areas",
+      "--exhaustive", "--verbose").stdout and "T-A-001\tT-A-002" in run("find-dups.py", T / "fd.jsonl", "--all-areas", "--verbose").stdout,
       "--all-areas lists the same-area pair; the candidate filter equals --exhaustive")
 put(T / "fd-new.jsonl", jl([{"id": "T-C-002", "feature": "T-C2", "scenario": "Journal checksum v3 in the super block"}]))
-p = run("find-dups.py", T / "fd.jsonl", "--new", T / "fd-new.jsonl")
+p = run("find-dups.py", T / "fd.jsonl", "--new", T / "fd-new.jsonl", "--verbose")
 check(p.returncode == 0 and [l.split("\t")[:2] for l in p.stdout.splitlines()[1:]] == [["T-C-001", "T-C-002"]],
       "find-dups --new lists only pairs with a record of the new file", p)
 
@@ -227,6 +242,18 @@ rep = (T / "ub.tsv").read_text().splitlines()
 check(p.returncode == 0 and "matched\tP1-1\tP2-1\tT-DIR-001" in rep[1] and "matched 1, only-pass-1 1, only-pass-2 1" in p.stderr,
       "union matches an anchorless pair on near-equal text only, never an anchored stub without a shared key", p)
 
+check(len(p.stderr.splitlines()) == 1 and not p.stdout, "union: default output is one summary line", p)
+
+# ---- check-fix-scope: at most a few lines by default, all with --verbose
+put(T / "fs-list.txt", "T-A-000\n")
+put(T / "fs-before.jsonl", jl([{"id": f"T-A-{n:03d}", "x": 1} for n in range(8)]))
+put(T / "fs-after.jsonl", jl([{"id": f"T-A-{n:03d}", "x": 2} for n in range(8)]))
+fs_args = ["check-fix-scope.py", "--fix-list", T / "fs-list.txt", "--before", T / "fs-before.jsonl", "--after", T / "fs-after.jsonl"]
+p = run(*fs_args)
+check(p.returncode == 1 and len((p.stdout + p.stderr).splitlines()) <= 8 and "more (--verbose" in p.stdout, "check-fix-scope: default output is capped", p)
+p = run(*fs_args, "--verbose")
+check(p.returncode == 1 and p.stdout.count("OUT-OF-SCOPE") == 7, "check-fix-scope --verbose lists every out-of-scope record", p)
+
 # ---- packets
 put(T / "batch.jsonl", jl([cases[0], cases[3], {"id": "T-S-001", "scenario": "s", "pointers": ["spec 2.1"], "anchors": ["dx_root.a|dx_root|0:4"]}]))
 put(CAT / "variation.tsv", "object\tdimension\tclass\tkind\tbasis\tids\ndirectory\tlength-count\ttypical: one\tcase\tx\tT-DIR-001\n")
@@ -237,16 +264,42 @@ check(p.returncode == 0 and pk.count("### drv:fs/dir.c:") == 1 and "Signature (8
 p = run("packets.py", "--fs", "t", "--records", T / "batch.jsonl", "--out-dir", T / "pk2", "--src-root", SRC, "--max-lines", "15")
 check(len(list((T / "pk2").glob("packet-*.md"))) >= 2, "packets split at the line cap", p)
 
+# unit packets: context.md with rules sections and trace sections
+put(CAT / "rules.md", "# Rules for t (version 1)\n\nintro\n\n## 1. Scope\nscope body\n\n## 4. The build recipe\nrecipe body\n\n## 8. Reviewers\nreviewer body\n")
+put(CAT / "traces" / "mkfs.md", "# mkfs\n\n## -O bigalloc\nbigalloc body\n### guards\nguard body\n\n## -O extent\nextent body\n\n## base fresh-4k\nbase body\n")
+put(T / "unit.jsonl", jl([{"id": "T-U-001", "scenario": "s", "requires": [{"option": "mkfs:-O", "value": "bigalloc"}]},
+                          {"id": "T-U-002", "scenario": "s", "pointers": ["traces/mkfs.md:12"]}]))
+u = ["packets.py", "--fs", "t", "--records", T / "unit.jsonl", "--src-root", SRC]
+p = run(*u, "--out-dir", T / "u1", "--rules-sections", "1,4", "--traces")
+cx = (T / "u1" / "context.md").read_text(encoding="utf-8") if p.returncode == 0 else ""
+check(p.returncode == 0 and "## 1. Scope" in cx and "## 4. The build recipe" in cx and "## 8." not in cx and "(version 1)" in cx
+      and "## -O bigalloc" in cx and "## base fresh-4k" in cx and "-O extent" not in cx and cx.count("guard body") == 1
+      and cx.startswith("Unit context: rules sections 1, 4; 2 trace section(s) from mkfs.md.")
+      and "Trace sections: traces/mkfs.md:3-7" in (T / "u1" / "packet-1.md").read_text(encoding="utf-8"),
+      "unit packet: context.md has the asked rules sections and the cited/named trace sections once", p)
+p = run(*u, "--out-dir", T / "u2", "--traces", "--trace-match", "extent")
+check(p.returncode == 0 and "## -O extent" in (T / "u2" / "context.md").read_text(encoding="utf-8"), "--trace-match adds the matching section", p)
+p = run(*u, "--out-dir", T / "u3", "--rules-sections", "4,9")
+check(p.returncode == 2 and "no section" in p.stderr and "Traceback" not in p.stderr, "a missing rules section exits 2", p)
+p = run(*u, "--out-dir", T / "u4", "--traces", "--max-section-lines", "2")
+check(p.returncode == 0 and "(cut at 2 lines: read traces/mkfs.md lines 5-7 by range" in (T / "u4" / "context.md").read_text(encoding="utf-8"),
+      "a long trace section is cut with a range hint", p)
+p = run(*u, "--out-dir", T / "u5")
+check(p.returncode == 0 and not (T / "u5" / "context.md").exists(), "no context.md without --rules-sections or --traces", p)
+
 # ---- variation
 dims = ["length-count", "encoding-case", "representation", "nesting-depth", "ordering", "holes-sparse", "version-feature", "redundancy"]
 rows = "object\tdimension\tclass\tkind\tbasis\tids\ndirectory\tmembers\tdx_root\tn/a\tstruct anchors\t\n" + "".join(
     f"directory\t{d}\ttypical: x\tcase\tdrv driver\tT-DIR-001\n" for d in dims)
 put(W / "variation" / "directory" / "rows.tsv", rows)
 p = run("variation.py", "--fs", "t")
+check(p.returncode == 1 and not p.stdout and len(p.stderr.splitlines()) == 2 and (W / "lint-report.txt").is_file(),
+      "variation: default output is two lines, the lint's problems in a report file", p)
+p = run("variation.py", "--fs", "t", "--verbose")
 check(p.returncode == 1 and "damage-interrupted: no row for this dimension" in p.stdout and (CAT / "variation.tsv").is_file(),
       "variation assembles the table and reports an object missing a dimension", p)
 put(W / "variation" / "directory" / "rows.tsv", rows + "directory\tdamage-interrupted\tn/a\tn/a\tnot considered\t\n")
-p = run("variation.py", "--fs", "t")
+p = run("variation.py", "--fs", "t", "--verbose")
 check(p.returncode == 1 and "n/a needs a reason" in p.stdout, "variation reports an n/a row without a reason", p)
 put(W / "variation" / "directory" / "rows.tsv", rows + "directory\tdamage-interrupted\tn/a\tn/a\tno damage form\t\n")
 p = run("variation.py", "--fs", "t", "--done")
@@ -257,7 +310,7 @@ check(p.returncode == 0, "variation --check passes the committed table without t
 vt = (CAT / "variation.tsv").read_text(encoding="utf-8")
 bad = "".join(l + "\n" for l in vt.splitlines() if "damage-interrupted" not in l)
 put(CAT / "variation.tsv", bad + "directory\tlength-count\ttypical: x\tcase\tdrv driver\tT-DIR-001\n")
-p = run("variation.py", "--fs", "t", "--check")
+p = run("variation.py", "--fs", "t", "--check", "--verbose")
 check(p.returncode == 1 and "damage-interrupted: no row for this dimension" in p.stdout and "is also on line" in p.stdout
       and (CAT / "variation.tsv").read_text(encoding="utf-8") == bad + "directory\tlength-count\ttypical: x\tcase\tdrv driver\tT-DIR-001\n",
       "variation --check reports the lint's problems and a repeated row, and leaves the table as it is", p)
