@@ -74,10 +74,10 @@ CASES = [
     ("cases.jsonl", case(0, expected={"reader": "reads-as-valid", "checker": "repair"}), [], ["vocab"]),
     ("cases.jsonl", case(0, expected={"reader": "reads-as-valid", "reads": 1}), [], ["field-unknown"]),
     ("cases.jsonl", case(0, build={"by": "magic"}), [], ["vocab"]),
-    ("cases.jsonl", case(0, build={"by": "writer", "writer": "nobody", "options": [], "era": "latest", "how": "x"}), [], ["writer"]),
+    ("cases.jsonl", case(1, build={"by": "writer", "writer": "nobody", "options": [], "era": "latest", "how": "x"}), [], ["writer"]),
     ("cases.jsonl", case(0, build={"by": "writer", "writer": "mke2fs", "options": [], "era": "oldest", "how": "x"}), [], ["build"]),
     ("cases.jsonl", case(0, build={"by": "writer", "writer": "mke2fs", "options": [], "era": "older:nobody v1", "how": "x"}), [], ["writer"]),
-    ("cases.jsonl", case(0, build={"by": "writer", "writer": "mke2fs", "options": [], "era": "latest"}), [], ["build"]),
+    ("cases.jsonl", case(1, build={"by": "writer", "writer": "mke2fs", "options": [], "era": "latest"}), [], ["build"]),
     ("cases.jsonl", case(0, requires=[{"option": "mke2fs", "value": "x"}]), [], ["requires"]),
     ("cases.jsonl", case(0, requires=[{"free": "text"}]), [], ["requires"]),
     ("cases.jsonl", case(0, requires=[{"case": "T-DIR-999"}]), [], ["link-missing"]),
@@ -101,8 +101,41 @@ CASES = [
     ("cases.jsonl", case(1, supersedes=["T-DIR-001"]), [], ["supersedes"]),
     ("cases.jsonl", case(0, expected={"reader": "reads-as-valid", "observed": {"reader": "refuse-mount"}}), [], []),
     ("cases.jsonl", case(0, expected={"reader": "reads-as-valid", "observed": "refused"}), [], ["field-type"]),
-    ("cases.jsonl", lambda recs: (recs[3]["build"].update(checksum="recomputed"), recs)[1], [], ["vocab"]),
+    ("cases.jsonl", lambda recs: (recs[3]["build"].update(checksum="recomputed"), recs)[1], [], ["checksum"]),
     ("cases.jsonl", lambda recs: (recs[3]["build"].update(checksum="leave-stale"), recs)[1], [], []),
+    # record-format version 1
+    ("cases.jsonl", lambda recs: (recs[3]["build"].pop("checksum"), recs)[1], [], ["checksum"]),                  # A6
+    ("cases.jsonl", lambda recs: (recs[1]["build"][0].update(checksum="none: no csum"), recs)[1], [], ["checksum"]),
+    ("cases.jsonl", case(0, expected={"reader": "not-detected"}), [], ["word-by-file"]),                           # A3
+    ("cases.jsonl", case(0, expected={"reader": "reads-as-valid", "checker": "not-detected"}), [], ["word-by-file"]),
+    ("cases.jsonl", case(2, expected={"reader": "not-detected"}), [], []),                                         # retired: not checked
+    ("cases.jsonl", case(2, variants=[{"setting": "hash signedness", "values": ["a", "b"]}]), [], []),
+    ("cases.jsonl", lambda recs: (recs[0]["build"].update(era="latest"), recs)[1], [], ["past-form"]),            # A4: superseded_by
+    ("cases.jsonl", lambda recs: (recs[1]["build"].reverse(), recs[1]["build"].append(
+        {"by": "writer", "writer": "ext4 driver", "options": [], "era": "latest", "how": "x"}), recs)[-1], [], ["past-form"]),
+    ("cases.jsonl", lambda recs: (recs[3].update(scenario="Past form: resize leftovers", build=[recs[3]["build"],
+        {"by": "writer", "writer": "ext4 driver", "options": [], "era": "latest", "how": "x"}]), recs)[1], [], ["past-form"]),
+    ("cases.jsonl", case(0, variants=[{"setting": "hash signedness", "values": ["a", "b"]}]), [], ["variants"]),     # machine-readable
+    ("cases.jsonl", case(0, variants=[{"setting": "mke2fs:-I", "prose": "x", "values": ["256"]}]), [], ["variants"]),
+    ("cases.jsonl", case(0, variants=[{"setting": "mke2fs:-I", "values": ["256", "512"]}]), [], []),
+    ("cases.jsonl", case(0, variants=[{"setting": "mke2fs:-O", "values": ["dir_index", "^dir_index"]}]), [], ["varied-pinned"]),  # B4
+    ("cases.jsonl", case(0, variants=[{"setting": "mke2fs:-O", "values": ["metadata_csum", "^metadata_csum"]}]), [], []),
+    ("cases.jsonl", case(0, variants=[{"setting": "mke2fs:-O", "values": ["dir_index", "extent"]}]), [], ["varied-pinned"]),
+    ("cases.jsonl", case(0, variants=[{"setting": "mount:noacl", "values": ["on", "off"]}]), [], ["varied-pinned"]),
+    ("cases.jsonl", case(1, requires=[{"case": "T-DIR-001"}]), [], ["base-in-requires"]),                         # B5
+    ("cases.jsonl", lambda recs: (recs[1]["build"][0].update(requires=[{"case": "T-DIR-001"}]), recs)[1], [], ["base-in-requires"]),
+    ("cases.jsonl", case(0, excludes=[{"option": "mke2fs:-L", "value": "*"}]), [], []),
+    ("invariants.jsonl", lambda recs: (recs[0]["break"].update(checksum="stale: not recomputed"), recs)[1], [], ["checksum"]),
+    ("invariants.jsonl", lambda recs: (recs[1]["break"].pop("checksum"), recs)[1], [], ["checksum"]),
+    ("invariants.jsonl", case(0, expected={"reader": [{"action": "reads-as-valid"}]}), [], ["word-by-file"]),
+    ("invariants.jsonl", case(0, expected={"reader": [{"action": "not-detected"}], "checker": [{"tool": "e2fsck", "action": "no-change"}]}),
+     [], ["word-by-file"]),
+    ("invariants.jsonl", lambda recs: (recs[0].update(**{"break": [recs[0]["break"], recs[1]["break"]]}), recs)[1], [], ["break"]),  # B6
+    ("invariants.jsonl", lambda recs: (recs[0].update(**{"break": [dict(recs[0]["break"], exercises=["read"]),
+                                                                   dict(recs[1]["break"], exercises=["PR_2"])]}), recs)[1], [], []),
+    ("invariants.jsonl", lambda recs: (recs[0].update(**{"break": [dict(recs[0]["break"], exercises=[])]}), recs)[1], [], ["break"]),
+    ("rules.md", text_edit("**Record format:** version 1. ", ""), [], ["rules-version"]),
+    ("rules.md", text_edit("version 1. **Changes", "version 0. **Changes"), [], ["rules-version"]),
     ("cases.jsonl", case(0, area="<del>"), ["--done"], ["field-missing"]),
     ("cases.jsonl", case(0, area="<del>"), [], []),
     ("cases.jsonl", case(1, interacts_with=["T-DIR-001", "T-DIR-001"]), [], ["link-dup"]),
@@ -152,7 +185,7 @@ CASES = [
     ("sources.json", text_edit('"era": "v3.0"', '"era": ""'), [], ["field-missing"]),
     ("sources.json", text_edit('"pointer": "quota/quotacheck.c:1"', '"pointer": ""'), ["--done"], ["field-missing"]),
     ("sources.json", text_edit('"pointer": "quota/quotacheck.c:1"', '"pointer": ""'), [], []),
-    ("cases.jsonl", case(0, build={"by": "writer", "writer": "quotacheck", "options": [], "era": "latest", "how": "x"}), [], []),
+    ("cases.jsonl", case(1, build={"by": "writer", "writer": "quotacheck", "options": [], "era": "latest", "how": "x"}), [], []),
     ("variation.tsv", lambda t: t + "directory\tordering\tsorted\tcase\tx\tT-DIR-404\n", [], ["link-missing", "variation"]),
     ("variation.tsv", text_edit("zero entries\tcase\text4 driver\tT-DIR-001", "zero entries\tcase\text4 driver\t"), [], ["variation"]),
     ("variation.tsv", text_edit("T-DIR-002,T-DIR-001", "T-DIR-003"), [], ["link-retired"]),
@@ -217,7 +250,7 @@ CASES = [
 def main():
     failures, checks = 0, 0
     good_files = ("cases.jsonl", "invariants.jsonl", "writer-recipes.jsonl", "ledger.jsonl", "variation.tsv", "map.tsv", "sources.json",
-                  "README.md")
+                  "README.md", "rules.md")
     with tempfile.TemporaryDirectory() as tmp:
         folder = make_repo(tmp)
         for name in good_files:
