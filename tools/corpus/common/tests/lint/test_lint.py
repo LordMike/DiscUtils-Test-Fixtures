@@ -121,7 +121,17 @@ CASES = [
     ("cases.jsonl", case(0, variants=[{"setting": "mke2fs:-O", "values": ["dir_index", "^dir_index"]}]), [], ["varied-pinned"]),  # B4
     ("cases.jsonl", case(0, variants=[{"setting": "mke2fs:-O", "values": ["metadata_csum", "^metadata_csum"]}]), [], []),
     ("cases.jsonl", case(0, variants=[{"setting": "mke2fs:-O", "values": ["dir_index", "extent"]}]), [], ["varied-pinned"]),
-    ("cases.jsonl", case(0, variants=[{"setting": "mount:noacl", "values": ["on", "off"]}]), [], ["varied-pinned"]),
+    ("cases.jsonl", case(0, variants=[{"setting": "mount", "values": ["noacl", "acl"]}], requires=[{"mount": "noacl"}]), [], ["varied-pinned"]),
+    ("cases.jsonl", case(0, variants=[{"setting": "mount", "values": ["data=journal", "data=ordered"]}],      # mount by name before =
+                         requires=[{"mount": "data=writeback"}]), [], ["varied-pinned"]),
+    ("cases.jsonl", case(0, variants=[{"setting": "mount", "values": ["data=journal", "data=ordered"]}],
+                         requires=[{"mount": "noacl"}]), [], []),
+    ("cases.jsonl", case(0, requires=[{"option": "mke2fs:-O", "value": "a,b"}]), [], ["requires-token"]),            # B3, C3
+    ("cases.jsonl", case(0, requires=[{"mount": "rw"}]), [], ["requires-token"]),
+    ("cases.jsonl", case(0, requires=[{"mount": "ro,noacl"}]), [], ["requires-token"]),
+    ("cases.jsonl", case(0, requires=[{"option": "mke2fs:MKE2FS_FIRST_META_BG", "value": "1"}]), [], ["requires-token"]),
+    ("cases.jsonl", case(0, requires=[{"option": "mke2fs:env", "value": "MKE2FS_FIRST_META_BG=1"}]), [], []),
+    ("cases.jsonl", case(0, requires=[{"option": "mke2fs.conf:default_mntopts", "value": "acl"}, {"mount": "ro"}]), [], []),
     ("cases.jsonl", case(1, requires=[{"case": "T-DIR-001"}]), [], ["base-in-requires"]),                         # B5
     ("cases.jsonl", lambda recs: (recs[1]["build"][0].update(requires=[{"case": "T-DIR-001"}]), recs)[1], [], ["base-in-requires"]),
     ("cases.jsonl", case(0, excludes=[{"option": "mke2fs:-L", "value": "*"}]), [], []),
@@ -130,6 +140,7 @@ CASES = [
     ("invariants.jsonl", case(0, expected={"reader": [{"action": "reads-as-valid"}]}), [], ["word-by-file"]),
     ("invariants.jsonl", case(0, expected={"reader": [{"action": "not-detected"}], "checker": [{"tool": "e2fsck", "action": "no-change"}]}),
      [], ["word-by-file"]),
+    ("invariants.jsonl", case(0, expected={"reader": [{"action": "reads-as-valid"}]}, **{"break": "<del>"}), [], ["word-by-file"]),  # no break yet
     ("invariants.jsonl", lambda recs: (recs[0].update(**{"break": [recs[0]["break"], recs[1]["break"]]}), recs)[1], [], ["break"]),  # B6
     ("invariants.jsonl", lambda recs: (recs[0].update(**{"break": [dict(recs[0]["break"], exercises=["read"]),
                                                                    dict(recs[1]["break"], exercises=["PR_2"])]}), recs)[1], [], []),
