@@ -5,20 +5,23 @@ itself; the driver never calls a model, never dispatches, and never sends anythi
 Usage (from the repository root; every command takes --fs <fs> and --work <dir>, default .corpus-work/<fs>):
     driver.py init     [--plan <work>/run-plan.json] [--concurrency N] [--force]
     driver.py add      --kind produce|fix|settle|xref|script --step S --area A --unit U [--brief B] [--model M]
-                       [--fix-list L] [--before X] [--ref PLACEHOLDER] [--after UNIT ...]
-    driver.py next     [--max N]        ready units up to the concurrency, one JSON object per line; runs ready gates itself
+                       [--fix-list L] [--before X] [--ref PLACEHOLDER] [--after UNIT ...] [--records FILE] [--trace-match REGEX ...]
+    driver.py next    [--max N]        ready units up to the concurrency, one JSON object per line; runs ready gates itself
                                         (with driver.lock released while their commands run) and builds review packets
     driver.py start    ID [--pid P ...] lock the unit folder (a second writer is refused); record PIDs the unit starts
-    driver.py done     ID [--disputes-file F]
+    driver.py done     ID [--disputes-file F] [--errors-file F]
     driver.py fail     ID --reason TEXT
     driver.py retry-gate ID             re-run a failed gate (ID: the gate or the unit it checks) after the output was fixed
     driver.py question ID TEXT          record a question for the user (questions.md and the log)
-    driver.py status                    one table per step, failures, open xrefs, disputes, a concurrency suggestion
+    driver.py status [--short]          one table per step, failures, open xrefs, disputes, a concurrency suggestion; --short: one
+                                        line per step, then a line each for failures, questions, disputes, sample pool, rework
+    driver.py sample   --step S [--every 4] [--records 5] [--seed N]   queue re-reviews of a sample of the step's pooled outputs
     driver.py merge-ready [--step S]    exit 1 while a unit of the step or any xref unit is open
     driver.py budget   --step S [--units N] [--hours H]
 
 Run plan, <work>/run-plan.json: {"concurrency": N, "steps": {"<step>": {"gates": ["<command>", ...], "review_batches": N,
 "units": N, "hours": H}}}. Every step of a produce, fix or settle unit must be in it with a `gates` list (empty only on purpose).
+A step may also have "review": "sample" (default "full") and "packet": {"rules": ["4"], "traces": true}.
 A gate command may use {out} (the output checked), {unit} (the gate's folder), {fs} and {work}; it runs from the current folder.
 
 Unit kinds:
@@ -28,6 +31,12 @@ Unit kinds:
   fix      added with --fix-list (record IDs, `+ID` for a new record) and --before (the records it is given); then gate -> re-review
   xref     one per `ref:<area>/<description>` placeholder in a finished produce, settle or fix output; the worker writes
            resolved.tsv (`<placeholder><TAB><ID>`), which merge.py applies; merge-ready refuses while one is open
+  sample steps ("review": "sample"): a produce or fix unit goes gate -> end ("checked in unit") and joins the step's pool; no review
+           batches, no settle. `sample` takes the pooled outputs not yet sampled (once per wave), picks ceil(n/every) per area (at
+           least one), writes <step>/<unit>.sample-<k>.ids (up to --records IDs) and queues a re-review (sample) of those.
+           `done --errors-file F` (`ID<TAB>what is wrong`, may be empty or missing): errors on a sampled re-review queue a full
+           re-review of the unit; on a full one a fix unit <unit>.rework (fix list = the error IDs, errors.tsv, brief and model of
+           the root unit) that goes gate -> end and is not resampled; no errors finish the output.
   script   a fetch, extractor, map or assembler run: no gates, no review
 `done` of a settle or fix unit runs check-fix-scope.py (--before = given.jsonl, record IDs only, a settle may add records) and fails
 the unit on a change outside its list; the changed IDs (changed.txt) go to the re-review. There is one re-review and no second
@@ -38,7 +47,8 @@ A gate that fails fails its gate unit and stops that output; fix the output and 
 the gate is marked running and saved, its commands run, and the result is recorded only if the gate is still that run; a gate left
 running by a driver call that died is taken by `retry-gate`. When a produce output passes its gate, the driver splits its records
 into the step's review_batches (in order, equal parts) and writes each review unit's batch.jsonl and packet-<n>.md (packets.py, from
-the current folder as the repository root); `next` hands a review out with `batch_records` and `packets` (or `packets_error`).
+the current folder as the repository root); `next` hands a review out with `batch_records` and `packets` (or `packets_error`). A produce, fix or settle unit of a step with a
+`packet` plan and records (given.jsonl; produce: `add --records`) gets <folder>/packet/ built when `next` hands it out (`packets`).
 driver.lock holds the pid of its holder; it is stale when that process is gone or the lock is older than an hour.
 state.json is written only when a command changed it; `status` and `merge-ready` never write it.
 `done` and `fail` kill the processes recorded with `start --pid` that are still alive (logged as reap).
@@ -53,6 +63,7 @@ Exit codes: 0 ok, 1 refused (lock held, gate or scope failure, not merge-ready),
 import argparse
 import json
 import os
+import random
 import re
 import shlex
 import shutil
@@ -220,18 +231,31 @@ class Driver:
 
     # ---- pipeline
     def add_gate(self, u, then, changed=None):
-        return self.new("gate", u["step"], u["area"], f"{u['root_unit']}.gate-{u['kind']}", deps=[u["id"]], root=u["root"],
+        return self.new("gate", u["step"], u["area"], f"{u['unit'] if u.get('rework') else u['root_unit']}.gate-{u['kind']}", deps=[u["id"]], root=u["root"],
                         root_unit=u["root_unit"], then=then, out=str(self.folder(u) / "out.jsonl"), changed=changed)
 
-    def advance(self, u, disputes=None, packets=None):
+    def free(self, step, unit):
+        """unit, or unit-2, unit-3 ... when the name is taken"""
+        name, i = unit, 2
+        while f"{step}/{name}" in self.s["units"]:
+            name, i = f"{unit}-{i}", i + 1
+        return name
+
+    def advance(self, u, disputes=None, packets=None, errors=None):
         """queue what follows u in its output's fixed pipeline"""
         k = u["kind"]
+        sample = self.step_plan(u["step"]).get("review") == "sample"
         if k == "produce":
-            self.add_gate(u, "review")
+            self.add_gate(u, "end" if sample else "review")
         elif k in ("settle", "fix") and u.get("disputes_of"):
             self.finish(u, f"{len(Path(u['fix_list']).read_text(encoding='utf-8').split())} dispute(s) recorded as open entries")
         elif k in ("settle", "fix"):
-            self.add_gate(u, "re-review", changed=str(self.folder(u) / "changed.txt"))
+            self.add_gate(u, "end" if sample else "re-review", changed=str(self.folder(u) / "changed.txt"))
+        elif k == "gate" and u["then"] == "end":
+            self.finish(u, "checked in unit")
+            if not self.s["units"][u["deps"][0]].get("rework"):
+                self.s.setdefault("pool", []).append(dict(step=u["step"], area=u["area"], root=u["root"], root_unit=u["root_unit"],
+                                                          out=u["out"], sampled=False))
         elif k == "gate" and u["then"] == "review":
             n = max(1, int(self.step_plan(u["step"]).get("review_batches", 1)))
             for i in range(1, n + 1):
@@ -264,8 +288,23 @@ class Driver:
                               f'"{self.folder(dpu) / "disputes.tsv"}" --kind dispute --unit {u["id"]} '
                               f'--out "{self.folder(dpu) / "out.jsonl"}"')
                 self.s["open"].append(dict(output=u["root"], unit=dpu["id"], ids=ids))
+            elif sample and errors:
+                ids = list(dict.fromkeys(line.split("\t", 1)[0] for line in errors))
+                if u.get("sample"):
+                    r = self.new("re-review", u["step"], u["area"], self.free(u["step"], f"{u['root_unit']}.re-review-full"),
+                                 root=u["root"], root_unit=u["root_unit"], records=u["records"], sample=False)
+                    (self.folder(r) / "changed.txt").write_text("".join(f"{i}\n" for i in ids_in(u["records"])), encoding="utf-8")
+                    r["changed"] = str(self.folder(r) / "changed.txt")
+                    self.set_packets(r, [json.loads(l) for l in Path(u["records"]).read_text(encoding="utf-8").splitlines() if l.strip()])
+                else:
+                    rt = self.s["units"].get(u["root"], {})
+                    fx = self.new("fix", u["step"], u["area"], self.free(u["step"], f"{u['root_unit']}.rework"), root=u["root"],
+                                  root_unit=u["root_unit"], rework=True, brief=rt.get("brief"), model=rt.get("model"))
+                    self.given(fx, u["records"], ids)
+                    (self.folder(fx) / "errors.tsv").write_text("".join(l + "\n" for l in errors), encoding="utf-8")
+                    fx["errors"] = str(self.folder(fx) / "errors.tsv")
             else:
-                self.finish(u, "no disputes left")
+                self.finish(u, "no errors in the sample" if u.get("sample") else "no disputes left")
 
     def finish(self, u, why):
         self.s["finished"].append(dict(output=u["root"], why=why, t=time.time()))
@@ -340,6 +379,35 @@ class Driver:
             if ctx:
                 ctx.close()
         return got
+
+    def build_packets(self, jobs):
+        """[(records, folder, packets.build kwargs)] -> [([packet files], error or None)], one packets.Context for all"""
+        import packets
+        got, ctx = [], None
+        try:
+            for recs, folder, kw in jobs:
+                folder.mkdir(parents=True, exist_ok=True)
+                for old in list(folder.glob("packet-*.md")) + [folder / "context.md"]:
+                    old.unlink(missing_ok=True)
+                err = None
+                try:
+                    ctx = ctx or packets.Context(self.s["fs"])
+                    packets.build(ctx, recs, folder, **kw)
+                except (packets.G.Fail, OSError, ValueError, TypeError) as e:
+                    err = f"packets.py: {e}"
+                pks = sorted(folder.glob("packet-*.md"), key=lambda p: int(p.stem.split("-")[1]))
+                got.append(([str(p) for p in pks], err))
+        finally:
+            if ctx:
+                ctx.close()
+        return got
+
+    def set_packets(self, u, recs, sub="", **kw):
+        """build the packets of recs into u's folder (or its `sub` folder), record `packets` or `packets_error` on u"""
+        ((pks, err),) = self.build_packets([(recs, self.folder(u) / sub, kw)])
+        u["packets"], u["packets_error"] = pks or None, err
+        if err:
+            self.log("packets-failed", id=u["id"], error=err)
 
     def xrefs(self, u):
         out = self.folder(u) / "out.jsonl"
@@ -417,8 +485,13 @@ def cmd_add(d, a):
     for dep in a.after or []:
         if dep not in d.s["units"]:
             raise Refused(f"--after {dep}: no such unit")
-    u = d.new(a.kind, a.step, a.area, a.unit, deps=a.after or [], brief=a.brief, model=a.model, ref=a.ref)
+    if a.records and a.kind != "produce":
+        raise Refused("--records belongs to a produce unit (fix and settle units are given --before)")
+    u = d.new(a.kind, a.step, a.area, a.unit, deps=a.after or [], brief=a.brief, model=a.model, ref=a.ref,
+              trace_match=a.trace_match or None)
     u["root"] = u["id"]
+    if a.records:
+        shutil.copyfile(a.records, d.folder(u) / "given.jsonl")
     if a.kind == "fix":
         listed = [l.split("#", 1)[0].strip() for l in Path(a.fix_list).read_text(encoding="utf-8").splitlines()]
         d.given(u, a.before, [x for x in listed if x])
@@ -447,8 +520,14 @@ def cmd_next(d, a):
             continue
         u["status"] = "ready"
         slots -= 1
+        pk, given = d.step_plan(u["step"]).get("packet"), d.folder(u) / "given.jsonl"
+        if pk and given.is_file() and u["kind"] in ("produce", "fix", "settle") and not u.get("disputes_of"):
+            d.set_packets(u, [json.loads(l) for l in given.read_text(encoding="utf-8").splitlines() if l.strip()], sub="packet",
+                          rules=tuple(pk.get("rules", ())), traces=bool(pk.get("traces")), trace_match=tuple(u.get("trace_match") or ()))
+            if (d.folder(u) / "packet" / "context.md").is_file() and u["packets"] is not None:
+                u["packets"].append(str(d.folder(u) / "packet" / "context.md"))
         keys = ("brief", "model", "before", "fix_list", "changed", "records", "reviews", "batch", "batch_records", "packets",
-                "packets_error", "ref", "run")
+                "packets_error", "ref", "run", "errors", "sample")
         print(json.dumps(dict(id=u["id"], kind=u["kind"], area=u["area"], folder=str(d.folder(u)),
                               **{k: u[k] for k in keys if u.get(k) is not None})))
         d.log("handed-out", id=u["id"])
@@ -495,6 +574,15 @@ def cmd_done(d, a):
         bad = [l for l in disputes if len(l.split("\t", 1)) != 2 or not l.split("\t", 1)[1].strip()]
         if bad:
             raise Refused(f"{a.disputes_file}: lines must be ID<TAB>question: {bad[0][:80]}")
+    errors = None
+    if a.errors_file:
+        if u["kind"] != "re-review":
+            raise Refused("--errors-file belongs to a re-review")
+        f = Path(a.errors_file)
+        errors = [l.rstrip("\r") for l in f.read_text(encoding="utf-8").splitlines() if l.strip()] if f.is_file() else []
+        bad = [l for l in errors if len(l.split("\t", 1)) != 2 or not l.split("\t", 1)[1].strip()]
+        if bad:
+            raise Refused(f"{a.errors_file}: lines must be ID<TAB>what is wrong: {bad[0][:80]}")
     if u["kind"] == "xref":
         res = d.folder(u) / "resolved.tsv"
         if not res.is_file() or not any(l.split("\t")[0] == u["ref"] for l in res.read_text(encoding="utf-8").splitlines()):
@@ -515,7 +603,7 @@ def cmd_done(d, a):
     d.log("done", id=a.id, disputes=len(disputes or []))
     if u["kind"] in ("produce", "settle", "fix"):
         d.xrefs(u)
-    d.advance(u, disputes=disputes)
+    d.advance(u, disputes=disputes, errors=errors)
     print(f"{a.id} done")
 
 
@@ -549,7 +637,77 @@ def cmd_question(d, a):
     print(f"Q{len(d.s['questions'])} raised in {d.work / 'questions.md'}")
 
 
+def cmd_sample(d, a):
+    """queue re-reviews of a sample of the step's pooled outputs not yet sampled; every pooled output of the call is marked"""
+    s = d.need()
+    pool = [p for p in s.get("pool", []) if p["step"] == a.step and not p.get("sampled")]
+    calls = s.setdefault("samples", {})
+    k = calls.get(a.step, 0) + 1
+    rnd = random.Random(f"{a.step}:{k if a.seed is None else a.seed}")
+    areas = {}
+    for p in pool:
+        areas.setdefault(p["area"], []).append(p)
+    picks = []
+    for area in sorted(areas):
+        items = sorted(areas[area], key=lambda p: p["root_unit"])
+        picks += rnd.sample(items, max(1, -(-len(items) // a.every)))
+    jobs, queued = [], 0
+    for p in picks:
+        recs = [json.loads(l) for l in Path(p["out"]).read_text(encoding="utf-8").splitlines() if l.strip()]
+        if not recs:
+            continue
+        chosen = sorted(rnd.sample(range(len(recs)), min(a.records, len(recs))))
+        recs = [recs[i] for i in chosen]
+        idf = d.work / p["step"] / f"{p['root_unit']}.sample-{k}.ids"
+        idf.parent.mkdir(parents=True, exist_ok=True)
+        idf.write_text("".join(f"{r['id']}\n" for r in recs), encoding="utf-8")
+        name = d.free(p["step"], f"{p['root_unit']}.re-review" if f"{p['step']}/{p['root_unit']}.re-review" not in s["units"]
+                      else f"{p['root_unit']}.re-review-{k}")
+        r = d.new("re-review", p["step"], p["area"], name, root=p["root"], root_unit=p["root_unit"], changed=str(idf),
+                  records=p["out"], sample=True)
+        jobs.append((r, recs))
+        queued += 1
+    for (r, recs), (pks, err) in zip(jobs, d.build_packets([(recs, d.folder(r), {}) for r, recs in jobs])):
+        r["packets"], r["packets_error"] = pks or None, err
+        if err:
+            d.log("packets-failed", id=r["id"], error=err)
+        print(f"queued {r['id']} ({r['area']}): {len(recs)} record(s) of {r['records']}")
+    for p in pool:
+        p["sampled"] = True
+    if pool:
+        calls[a.step] = k
+    d.log("sample", step=a.step, units=queued, pool=len(pool))
+    print(f"sampled {queued} of {len(pool)} unit(s) in {len(areas)} area(s)")
+
+
+def cmd_status_short(d):
+    s = d.need()
+    counts, by_step = d.step_counts(), {}
+    for u in s["units"].values():
+        by_step.setdefault(u["step"], []).append(u)
+    for st, us in sorted(by_step.items()):
+        c = {k: sum(1 for u in us if u["status"] == k) for k in ("queued", "ready", "running", "done", "failed")}
+        ok, started, hours, b = d.budget_left(st, counts)
+        print(f"{st} done={c['done']} running={c['running']} queued={c['queued'] + c['ready']} failed={c['failed']} "
+              f"budget={started}/{b.get('units', '-')}u {hours:.1f}/{b.get('hours', '-')}h" + ("" if ok else " stopped"))
+    failed = [u["id"] for u in s["units"].values() if u["status"] == "failed"]
+    if failed:
+        print(f"failed: {', '.join(failed[:10])}{' ...' if len(failed) > 10 else ''}")
+    if s["questions"]:
+        print(f"questions: {len(s['questions'])} open (questions.md)")
+    if s["open"]:
+        print(f"disputes: {sum(len(o['ids']) for o in s['open'])}")
+    pool = [p for p in s.get("pool", []) if not p.get("sampled")]
+    if pool:
+        print(f"sample pool: {len(pool)} unsampled in {', '.join(sorted({p['step'] for p in pool}))}")
+    rw = [u["id"] for u in s["units"].values() if u.get("rework") and u["kind"] == "fix" and u["status"] in OPEN]
+    if rw:
+        print(f"rework: {', '.join(rw[:10])}{' ...' if len(rw) > 10 else ''}")
+
+
 def cmd_status(d, a):
+    if a.short:
+        return cmd_status_short(d)
     s = d.need()
     print(f"concurrency {s['concurrency']}; questions {len(s['questions'])}; outputs finished {len(s['finished'])}; "
           f"open disputes {sum(len(o['ids']) for o in s['open'])} in {len(s['open'])} output(s)")
@@ -608,6 +766,8 @@ def main(argv=None):
     for o in ("--brief", "--model", "--fix-list", "--before", "--ref"):
         p.add_argument(o)
     p.add_argument("--after", nargs="*")
+    p.add_argument("--records")
+    p.add_argument("--trace-match", action="append")
     sub.add_parser("next").add_argument("--max", type=int)
     p = sub.add_parser("start")
     p.add_argument("id")
@@ -615,6 +775,7 @@ def main(argv=None):
     p = sub.add_parser("done")
     p.add_argument("id")
     p.add_argument("--disputes-file")
+    p.add_argument("--errors-file")
     p = sub.add_parser("fail")
     p.add_argument("id")
     p.add_argument("--reason", required=True)
@@ -622,7 +783,12 @@ def main(argv=None):
     p = sub.add_parser("question")
     p.add_argument("id")
     p.add_argument("text")
-    sub.add_parser("status")
+    sub.add_parser("status").add_argument("--short", action="store_true")
+    p = sub.add_parser("sample")
+    p.add_argument("--step", required=True)
+    p.add_argument("--every", type=int, default=4)
+    p.add_argument("--records", type=int, default=5)
+    p.add_argument("--seed", type=int)
     sub.add_parser("merge-ready").add_argument("--step")
     p = sub.add_parser("budget")
     p.add_argument("--step", required=True)

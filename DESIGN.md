@@ -369,7 +369,9 @@ missing scenarios. So Phase 1 now spends its effort on recall and leaves truth t
   scenario is recorded even without a source. Exactness is kept where Phase 2 runs the record as written: field-edit offsets and
   sizes, option keys, the files of an image.
 - **Review asks what is missing and whether each record can be built.** A fixed pipeline per output: scripts check schema, links and
-  that pointers exist; one small-model review; one settle; one re-review of what changed. Anything still disputed goes to a person.
+  that pointers exist; one small-model review; one settle; one re-review of what changed. Records are written against traces of the
+  tools that build and read them, checked while written, and a sample of each wave is re-reviewed instead (SI-100). Anything still
+  disputed goes to a person.
   There are no whole-area redos: every later change is a fix unit with an explicit list of records, checked by script.
 - **A frozen scope.** A default scope implied by naming the format, a short pilot for exceptions, every scope question asked at once,
   then one frozen rules file. A budget per step ends a step that runs long, with an honest report.

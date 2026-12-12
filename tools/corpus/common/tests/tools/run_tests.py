@@ -237,6 +237,29 @@ check(p.returncode == 0 and pk.count("### drv:fs/dir.c:") == 1 and "Signature (8
 p = run("packets.py", "--fs", "t", "--records", T / "batch.jsonl", "--out-dir", T / "pk2", "--src-root", SRC, "--max-lines", "15")
 check(len(list((T / "pk2").glob("packet-*.md"))) >= 2, "packets split at the line cap", p)
 
+# unit packets: context.md with rules sections and trace sections
+put(CAT / "rules.md", "# Rules for t (version 1)\n\nintro\n\n## 1. Scope\nscope body\n\n## 4. The build recipe\nrecipe body\n\n## 8. Reviewers\nreviewer body\n")
+put(CAT / "traces" / "mkfs.md", "# mkfs\n\n## -O bigalloc\nbigalloc body\n### guards\nguard body\n\n## -O extent\nextent body\n\n## base fresh-4k\nbase body\n")
+put(T / "unit.jsonl", jl([{"id": "T-U-001", "scenario": "s", "requires": [{"option": "mkfs:-O", "value": "bigalloc"}]},
+                          {"id": "T-U-002", "scenario": "s", "pointers": ["traces/mkfs.md:12"]}]))
+u = ["packets.py", "--fs", "t", "--records", T / "unit.jsonl", "--src-root", SRC]
+p = run(*u, "--out-dir", T / "u1", "--rules-sections", "1,4", "--traces")
+cx = (T / "u1" / "context.md").read_text(encoding="utf-8") if p.returncode == 0 else ""
+check(p.returncode == 0 and "## 1. Scope" in cx and "## 4. The build recipe" in cx and "## 8." not in cx and "(version 1)" in cx
+      and "## -O bigalloc" in cx and "## base fresh-4k" in cx and "-O extent" not in cx and cx.count("guard body") == 1
+      and cx.startswith("Unit context: rules sections 1, 4; 2 trace section(s) from mkfs.md.")
+      and "Trace sections: traces/mkfs.md:3-7" in (T / "u1" / "packet-1.md").read_text(encoding="utf-8"),
+      "unit packet: context.md has the asked rules sections and the cited/named trace sections once", p)
+p = run(*u, "--out-dir", T / "u2", "--traces", "--trace-match", "extent")
+check(p.returncode == 0 and "## -O extent" in (T / "u2" / "context.md").read_text(encoding="utf-8"), "--trace-match adds the matching section", p)
+p = run(*u, "--out-dir", T / "u3", "--rules-sections", "4,9")
+check(p.returncode == 2 and "no section" in p.stderr and "Traceback" not in p.stderr, "a missing rules section exits 2", p)
+p = run(*u, "--out-dir", T / "u4", "--traces", "--max-section-lines", "2")
+check(p.returncode == 0 and "(cut at 2 lines: read traces/mkfs.md lines 5-7 by range" in (T / "u4" / "context.md").read_text(encoding="utf-8"),
+      "a long trace section is cut with a range hint", p)
+p = run(*u, "--out-dir", T / "u5")
+check(p.returncode == 0 and not (T / "u5" / "context.md").exists(), "no context.md without --rules-sections or --traces", p)
+
 # ---- variation
 dims = ["length-count", "encoding-case", "representation", "nesting-depth", "ordering", "holes-sparse", "version-feature", "redundancy"]
 rows = "object\tdimension\tclass\tkind\tbasis\tids\ndirectory\tmembers\tdx_root\tn/a\tstruct anchors\t\n" + "".join(
