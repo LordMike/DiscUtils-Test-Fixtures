@@ -56,8 +56,13 @@ def main():
         lists.mkdir()
         (lists / "e.tsv").write_text("item\tgroup\tvalue\tref\nA\tg\t1\tdrv:fs/a.c:2\nB\tg\t2\tdrv:fs/a.c:9\n", encoding="utf-8")
         p = subprocess.run([sys.executable, "-I", str(TOOL), str(cat / "cases.jsonl"), str(cat / "sources.json"), str(lists),
-                            "--src-root", str(root)], capture_output=True, text=True, cwd=tmp)
+                            "--src-root", str(root), "--verbose"], capture_output=True, text=True, cwd=tmp)
         out = p.stdout
+        # default output: the summary line only, the problems in the report file
+        q = subprocess.run([sys.executable, "-I", str(TOOL), str(cat / "cases.jsonl"), str(cat / "sources.json"), str(lists),
+                            "--src-root", str(root), "--report", str(tmp / "rep.txt")], capture_output=True, text=True, cwd=tmp)
+        if q.returncode != 1 or q.stdout or len(q.stderr.splitlines()) != 1 or "T-A-002" not in (tmp / "rep.txt").read_text(encoding="utf-8"):
+            failures += 1; print("FAIL default output is not one line plus a report file", q.stdout, q.stderr)
         for g in good:
             if f"'{g[:70]}'" in out:
                 failures += 1; print("FAIL good pointer reported:", g)

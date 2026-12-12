@@ -4,6 +4,7 @@
 Usage:
     python tools/corpus/common/find-dups.py catalog/<fs>/cases.jsonl [more.jsonl ...] [--text-ratio 0.80] [--pointer-overlap 0.5]
            [--all-areas] [--include-retired] [--decisions catalog/<fs>/dups-decided.tsv] [--done] [--new FILE] [--exhaustive]
+           [--out FILE] [--verbose]
 
 The text of a record is its `scenario` (cases) or `rule` (invariants); a record with no text gets no text signal. Two signals,
 either one makes a candidate:
@@ -22,8 +23,8 @@ Speed (SI-095): pairs of one area are skipped before scoring (unless --all-areas
 is exact (prefix filtering on an inverted index); the text ratio is scored for pairs sharing half the smaller word set, or a rare
 word (in at most max(25, n/20) records) up to a one-letter edit, or where either record has no rare word. That is not provably
 lossless (a pair can reach the ratio while every rare word differs by more than one letter); --exhaustive scores every pair.
-Output, tab separated with a header: id_a, id_b, signals, text_ratio, shared_pointers, text_a, text_b; strongest first. Summary on
-stderr. Exit 0 (a candidate is a question, not an error) unless --done finds an undecided pair; 2 on bad input. Python 3.9+, stdlib.
+Output, tab separated with a header: id_a, id_b, signals, text_ratio, shared_pointers, text_a, text_b; strongest first; written to --out
+(default .corpus-work/<fs>/dups.tsv when there are pairs; to stdout with --verbose and no --out). One summary line on stderr. Exit 0 (a candidate is a question, not an error) unless --done finds an undecided pair; 2 on bad input. Python 3.9+, stdlib.
 """
 import argparse
 import difflib
@@ -35,6 +36,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gitrel  # noqa: E402
 from gitrel import parse_pointer  # noqa: E402
 
 
@@ -138,7 +140,9 @@ def main():
     ap.add_argument("--done", action="store_true")
     ap.add_argument("--new")
     ap.add_argument("--exhaustive", action="store_true")
-    a = ap.parse_args()
+    ap.add_argument("--out")
+    ap.add_argument("--verbose", action="store_true")
+    a =ap.parse_args()
     recs, new = [], None
     for n, f in enumerate(a.files + ([a.new] if a.new else [])):
         try:
@@ -210,11 +214,18 @@ def main():
         ratio = difflib.SequenceMatcher(None, info[x][1], info[y][1]).ratio()
         out.append((len(sig), len(shared.get((x, y), ())), ratio, x, y, "+".join(sorted(sig)), text_of(info[x][0]), text_of(info[y][0])))
     out.sort(key=lambda r: (-r[0], -r[1], -r[2], r[3], r[4]))
-    print("id_a\tid_b\tsignals\ttext_ratio\tshared_pointers\ttext_a\ttext_b")
-    for _k, n, ratio, x, y, sig, ta, tb in out:
-        print(f"{x}\t{y}\t{sig}\t{ratio:.2f}\t{n}\t{ta[:100]}\t{tb[:100]}")
+    table = "id_a\tid_b\tsignals\ttext_ratio\tshared_pointers\ttext_a\ttext_b\n" + "".join(
+        f"{x}\t{y}\t{sig}\t{ratio:.2f}\t{n}\t{ta[:100]}\t{tb[:100]}\n" for _k, n, ratio, x, y, sig, ta, tb in out)
+    where = ""
+    if a.verbose and not a.out:
+        print(table, end="")
+    elif out or a.out:
+        dest = Path(a.out) if a.out else gitrel.work_dir(Path(a.files[0]).resolve().parent) / "dups.tsv"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(table, encoding="utf-8", newline="\n")
+        where = f"; pairs in {dest}"
     print(f"{len(info)} record(s), {len(out)} undecided candidate pair(s) ({sum(1 for r in out if r[0] == 2)} on both signals), "
-          f"{len(decided)} decided", file=sys.stderr)
+          f"{len(decided)} decided{where}", file=sys.stderr)
     return 1 if a.done and out else 0
 
 

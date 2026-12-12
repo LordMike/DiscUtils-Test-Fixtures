@@ -590,7 +590,7 @@ def cmd_done(d, a):
     if u["kind"] in ("settle", "fix"):
         out = d.folder(u) / "out.jsonl"
         p = subprocess.run([sys.executable, str(HERE / "check-fix-scope.py"), "--fix-list", u["fix_list"], "--before", u["before"],
-                            "--after", str(out), "--changed-out", str(d.folder(u) / "changed.txt")]
+                            "--after", str(out), "--changed-out", str(d.folder(u) / "changed.txt"), "--verbose"]
                            + (["--allow-new"] if u.get("allow_new") else []) + (["--open-only"] if u.get("disputes_of") else []),
                            capture_output=True, text=True)
         (d.folder(u) / "fix-scope.log").write_text(p.stdout + p.stderr, encoding="utf-8")

@@ -3,6 +3,7 @@
 
 Usage, from the repository root:
     python tools/corpus/common/follow-includes.py --fs <fs> [--repo-root .] [--src-root "${CORPUS_SRC:-$HOME/.cache/corpus-src}"]
+        [--out FILE] [--verbose]
 
 For every git source of catalog/<fs>/sources.json, every C file (.c, .h) under its `paths` at its tag is read (one `git cat-file
 --batch` per checkout) and its `#include` lines are followed one level: `#include "x.h"` is looked up beside the including file, then
@@ -10,7 +11,7 @@ under the include roots; `#include <x/y.h>` under the include roots only. Includ
 (tools/corpus/<fs>/plugin.py, INCLUDE_ROOTS {tree: [dir/, ...]}; default: the tree's top level and include/). A header that exists in
 the tree and is not under the source's `paths` is listed; one that exists nowhere in the tree (libc, generated, another project) is
 counted, not listed.
-Output, tab separated with a header: tree, header, included_by (count), first includer; most-included first. The orchestrator
+Output (to --out, default .corpus-work/<fs>/includes.tsv; to stdout with --verbose; stderr gets one summary line), tab separated with a header: tree, header, included_by (count), first includer; most-included first. The orchestrator
 adds the headers that define on-disk structures or constants the sources use, and leaves kernel or library plumbing out. Exit 1 when any header is listed (add it to
 `paths`, or record why not), 0 when none, 2 on bad input. Python 3.9+, git.
 """
@@ -41,6 +42,8 @@ def main():
     ap.add_argument("--fs", required=True)
     ap.add_argument("--repo-root", default=".")
     ap.add_argument("--src-root", default=str(G.corpus_root()))
+    ap.add_argument("--out")
+    ap.add_argument("--verbose", action="store_true")
     a = ap.parse_args()
     catalog = Path(a.repo_root) / "catalog" / a.fs
     plugin = G.load_plugin(a.fs)
@@ -83,11 +86,17 @@ def main():
         for h, by in sorted(missing.items()):
             found.append((name, h, len(by), by[0]))
     found.sort(key=lambda r: (r[0], -r[2], r[1]))
-    print("tree\theader\tincluded_by\tfirst_includer")
-    for r in found:
-        print("\t".join(map(str, r)))
+    table = "tree\theader\tincluded_by\tfirst_includer\n" + "".join("\t".join(map(str, r)) + "\n" for r in found)
+    where = ""
+    if a.verbose and not a.out:
+        print(table, end="")
+    else:
+        dest = Path(a.out or Path(a.repo_root) / ".corpus-work" / a.fs / "includes.tsv")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(table, encoding="utf-8", newline="\n")
+        where = f"; list in {dest}"
     print(f"{len(found)} header(s) included from the sources and not under their paths; {outside} include(s) resolve to no file "
-          f"of the tree (libc, generated or another project)", file=sys.stderr)
+          f"of the tree (libc, generated or another project){where}", file=sys.stderr)
     return 1 if found else 0
 
 

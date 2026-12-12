@@ -2,7 +2,8 @@
 """Union of the two enumeration passes: match their stubs, measure recall, allocate the IDs.
 
 Usage:
-    python tools/corpus/common/union.py --fs <FS> --pass1 P1.jsonl [...] --pass2 P2.jsonl [...] --out union.jsonl
+    python tools/corpus/common/union.py --fs <FS> --pass1 P1.jsonl [...] --pass2 P2.jsonl [...] --out union.jsonl [--report FILE] [--verbose]
+    (one summary line on stderr; --verbose adds the matched/only-pass counts per feature file)
            [--existing catalog/<fs>/cases.jsonl] [--feature <FS>-<FEATURE>] [--report union.tsv] [--ratio 0.6]
 
 Stubs carry a provisional key (`P1-<n>` in pass 1, `P2-<n>` in pass 2) as `id`, a one-line `scenario`, their anchor keys in `anchors`
@@ -61,6 +62,7 @@ def main():
     ap.add_argument("--existing")
     ap.add_argument("--feature")
     ap.add_argument("--report")
+    ap.add_argument("--verbose", action="store_true")
     ap.add_argument("--ratio", type=float, default=0.6)
     a = ap.parse_args()
     try:
@@ -134,9 +136,12 @@ def main():
     if a.report:
         Path(a.report).write_text("status\tp1\tp2\tid\tfeature\tscenario\n" + "".join("\t".join(r) + "\n" for r in rows),
                                   encoding="utf-8", newline="\n")
-    for f, c in sorted(stats.items()):
-        print(f"{f}: matched {c['matched']}, only-pass-1 {c['only-pass-1']}, only-pass-2 {c['only-pass-2']}", file=sys.stderr)
-    print(f"{len(merged)} record(s) from {len(p1)} pass-1 and {len(p2)} pass-2 stub(s) -> {a.out}", file=sys.stderr)
+    if a.verbose:
+        for f, c in sorted(stats.items()):
+            print(f"{f}: matched {c['matched']}, only-pass-1 {c['only-pass-1']}, only-pass-2 {c['only-pass-2']}", file=sys.stderr)
+    tot = {k: sum(c[k] for c in stats.values()) for k in ("matched", "only-pass-1", "only-pass-2")}
+    print(f"{len(merged)} record(s) from {len(p1)} pass-1 and {len(p2)} pass-2 stub(s) (matched {tot['matched']}, only-pass-1 "
+          f"{tot['only-pass-1']}, only-pass-2 {tot['only-pass-2']}) -> {a.out}", file=sys.stderr)
     return 0
 
 

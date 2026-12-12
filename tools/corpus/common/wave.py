@@ -79,7 +79,7 @@ def main(argv=None):
         if p.returncode:
             print(f"wave {S}: merge failed (exit {p.returncode}): {one_line(p.stderr)}; see {log}")
             return 1
-    hits, sc = 0, run([sys.executable, str(HERE / "sibling-scan.py"), f"catalog/{a.fs}", "--since", since], log)
+    hits, sc = 0, run([sys.executable, str(HERE / "sibling-scan.py"), f"catalog/{a.fs}", "--since", since, "--verbose"], log)
     (sdir / f"wave-{n}.siblings.txt").write_text(sc.stdout, encoding="utf-8")
     if sc.returncode:
         print(f"wave {S}: sibling-scan failed (exit {sc.returncode}); see {log}")
