@@ -14,7 +14,7 @@ v2.6.28 and e2fsprogs v1.41.0. Checks passed on 2026-12-10. IDs are permanent fr
 
 ## State
 
-Counts from the records (`rules.md` version 3 in force).
+Counts from the records (`rules.md` version 4 in force; the counts below predate the build-trace round).
 
 - **Cases:** 1439 records. Live 945: 837 `hypothesis`, 108 `reader-only`; confidence `sourced` 815, `hypothesis` 130; 79 live
   past forms. Retired 494: duplicate 216, out-of-scope 190, moved-to-invariant 84, wrong 4. Build recipes: 1406 by a writer, 252
@@ -38,14 +38,14 @@ Counts from the records (`rules.md` version 3 in force).
 
 Known limits for the versions above, for a later run to take up:
 
-- Build traces (corpus-discover step 4b) exist only for the quota and extents areas: `traces/` holds mke2fs, tune2fs, e2fsck,
-  fuse2fs (with e2fsdroid), debugfs, and the ext4 driver's quota and extent paths. The other areas' builds are not yet checked
-  against traced code. 25 quota and extents records carry an `open` dispute from the check's re-review, so the "Current as of"
-  line above holds for everything else. Most of these disputes (QUOTA-016, -017, -018, -020, -022, -024, -025, -027, -030, -031,
-  -034) need one user decision: whether `requires` applies to every build recipe of a record or only to one. Today it applies
-  to the whole record, and a tune2fs or visible-quota-file route needs the volume made without `-O quota`. The others are listed
-  in each record's `open` entry. The traces could not follow older e2fsprogs (v1.41 to v1.46.3) or linux (v2.6.39, v3.6, v3.9)
-  trees, which are not fetched, nor quota-tools (`quotacheck`, `quotaon`, `setquota`).
+- Build traces (corpus-discover step 4b) cover every area: `traces/` holds 13 writer traces and 12 reader traces, and every live
+  case and invariant was checked against them (rules version 4). 83 cases and 14 invariants carry an `open` question for the user
+  (18 question groups: the checker value of a journal replay, fix-no-loss against fix-discards-data, field edits naming an
+  allocator-chosen block, `requires` without a slot for a value or an absent option, whether a field-edit record inherits its
+  base's `requires`, and others); each is in the record's `open` entry. EXT4-INV-LAYOUT-029 has no build. The traces could not
+  follow quota-tools (`quotacheck`, `quotaon`, `setquota`).
+- `variation.tsv` lists lazy_bg and snapshot_bitmap under EXT4-SB-801, but EXT4-INV-SUPERBLOCK-801 says e2fsck refuses them; the
+  row should name the invariant.
 
 - `sources.json`: the per-source `writer_notes` still describe debugfs as a writer (pre-version-3 text); the top-level `writers`
   entries carry `paths` (and `until` for the ext3 driver).
