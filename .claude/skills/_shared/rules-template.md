@@ -74,7 +74,7 @@ Format-specific exceptions (from the pilot, each answered by the user):
 - A build route that reaches the form another way than the default (a feature set later by a tune tool, so off at creation) carries
   its own `requires` / `excludes`, which replace the case's for that route. (user, 2026-12-11)
 - A form that needs a feature another tool sets first names that tool in `build.how`.
-- Every build is checked against the trace of its tool (`traces/<tool>.md`, corpus-discover step 4b): its guards, defaults and
+- Every build is checked against the trace of its tool (`traces/<tool>.md`, corpus-discover step 3b): its guards, defaults and
   parameter rules for a writer route; the base layout and every layout rule for a field edit.
 
 ## 5. Expected result
@@ -124,7 +124,9 @@ Review a batch for two things:
 Do not judge whether a pointed-to line states the claim word for word; that is Phase 2's job. One JSON line per answer: `id` (or
 `new`), `answer`, `detail`. Do not start agents; do not read worker logs; run no format program. Reply once with the counts, write
 your `DONE` file, and stop. In the one re-review, also write `disputes.tsv` (`ID<TAB>question`, one line per disagreement still
-standing); it goes to the user (conventions section 0, "Disputes").
+standing); it goes to the user (conventions section 0, "Disputes"). A sampled re-review (records checked against the traces) asks
+the unit's own check questions of its records against the trace sections in the packet, recomputes the unit's worked numbers, and
+writes `errors.tsv` (`ID<TAB>what is wrong`, empty when none); the errors go back to the unit, not to the user.
 
 ## 9. Settlers
 

@@ -5,6 +5,8 @@ Usage, from the repository root:
     python tools/corpus/common/audit-check.py --fs <fs> --wave <n> [--batch 15] [--repo-root .]
         [--src-root "${CORPUS_SRC:-$HOME/.cache/corpus-src}"]
     python tools/corpus/common/audit-check.py --fs <fs> --wave <n> --stats [--repo-root .]
+    --verbose: print the detail lines (dropped reasons in check mode; the full numbers in stats mode); by default they go to
+    wave-<n>/dropped-reasons.txt and wave-<n>/stats.txt and the output is the summary line.
 
 Python 3.9+, stdlib only.
 
@@ -217,8 +219,12 @@ def check(a):
     reasons = Counter(f["reason"] for f in checked if f["status"] == "dropped")
     print(f"wave {a.wave}: {len(checked)} findings from {len(manifest['auditors']) - len(not_done)} auditors; "
           f"{sum(reasons.values())} dropped by check; {len(glines)} groups in {nb if glines else 0} judge batches")
-    for r, c in reasons.most_common():
-        print(f"  dropped {c}: {r}")
+    rl = [f"  dropped {c}: {r}" for r, c in reasons.most_common()]
+    (wave_dir / "dropped-reasons.txt").write_text("\n".join(rl) + "\n" if rl else "", encoding="utf-8")
+    if rl and a.verbose:
+        print("\n".join(rl))
+    elif rl:
+        print(f"dropped reasons in {wave_dir / 'dropped-reasons.txt'}")
     if not_done:
         print("not done (skipped): " + " ".join(not_done))
     if short:
@@ -271,11 +277,12 @@ def stats(a):
     line = (f"wave {a.wave}\tauditors {len(manifest['auditors'])}\tfindings {len(checked)}\tdropped {dropped}\tgroups {len(groups)}\t"
             f"confirmed {len(conf)} (major {sev.get('major', 0)}, minor {sev.get('minor', 0)})\trejected {vc.get('rejected', 0)}\t"
             f"spec-silent {vc.get('spec-silent', 0)}\tunjudged {len(missing)}")
-    print(line.replace("\t", "; "))
-    print("confirmed groups by auditor kind (a group found by both kinds counts in each): "
-          + ", ".join(f"{k} {c}" for k, c in by_kind.most_common()))
+    det = []  # the detail lines: written to <wave>/stats.txt, printed with --verbose
+    det.append(line.replace("\t", "; "))
+    det.append("confirmed groups by auditor kind (a group found by both kinds counts in each): "
+               + ", ".join(f"{k} {c}" for k, c in by_kind.most_common()))
     for l, c in by_lens.most_common():
-        print(f"  lens {c}: {l}")
+        det.append(f"  lens {c}: {l}")
     # per noise mode: findings written, dropped by check, confirmed groups found (major), per auditor
     mode_of = {au["auditor"]: au.get("noise_mode", manifest.get("noise")) for au in manifest["auditors"]}
     per = defaultdict(lambda: [0, 0, 0, 0, 0])  # auditors, findings, dropped, confirmed, major
@@ -287,16 +294,16 @@ def stats(a):
         per[mode_of[f["auditor"]]][1] += 1
         per[mode_of[f["auditor"]]][2] += f["status"] == "dropped"
     for mode, (n, fi, dr, co, ma) in sorted(per.items()):
-        print(f"noise {mode}: {n} auditors, {fi} findings ({dr} dropped by check), {co} confirmed ({ma} major) summed over its "
-              f"auditors (a group two of them found counts twice), {co / n:.1f} confirmed per auditor")
+        det.append(f"noise {mode}: {n} auditors, {fi} findings ({dr} dropped by check), {co} confirmed ({ma} major) summed over its "
+                   f"auditors (a group two of them found counts twice), {co / n:.1f} confirmed per auditor")
     cov = [au.get("covered") for au in manifest["auditors"] if au.get("covered")]
     if cov:
-        print("material examined in full: " + ", ".join(f"{au['auditor']} {au['covered']}" for au in manifest["auditors"]
-                                                         if au.get("covered")))
+        det.append("material examined in full: " + ", ".join(f"{au['auditor']} {au['covered']}" for au in manifest["auditors"]
+                                                              if au.get("covered")))
     # what kind of error, among confirmed groups; the skill maps each to the Phase 1 step that should have caught it
     et = Counter((verdicts[g].get("error_type") or "?", verdicts[g].get("severity")) for g in conf)
     if et:
-        print("confirmed by error type: " + ", ".join(f"{t} {s} {c}" for (t, s), c in sorted(et.items())))
+        det.append("confirmed by error type: " + ", ".join(f"{t} {s} {c}" for (t, s), c in sorted(et.items())))
     # the blind second judge
     sv = {v["group"]: v for v in load_jsonl(wave_dir / "judge" / "second-verdicts.jsonl")}
     first = {}  # the first judges' rulings as made, if a third judge replaced some (verdicts-<j>.first.jsonl)
@@ -306,22 +313,29 @@ def stats(a):
     if sv and first:
         same_first = sum(1 for g, v in sv.items() if g in first and
                          (v.get("verdict"), v.get("severity")) == (first[g].get("verdict"), first[g].get("severity")))
-        print(f"second judge against the first rulings as made: same verdict and severity {same_first}/{len(sv)}")
+        det.append(f"second judge against the first rulings as made: same verdict and severity {same_first}/{len(sv)}")
     if sv:
         agree = sum(1 for g, v in sv.items() if g in verdicts and
                     (v.get("verdict"), v.get("severity")) == (verdicts[g].get("verdict"), verdicts[g].get("severity")))
         same_verdict = sum(1 for g, v in sv.items() if g in verdicts and v.get("verdict") == verdicts[g].get("verdict"))
         differ = [g for g, v in sv.items() if g in verdicts and
                   (v.get("verdict"), v.get("severity")) != (verdicts[g].get("verdict"), verdicts[g].get("severity"))]
-        print(f"second judge: same verdict {same_verdict}/{len(sv)}, same verdict and severity {agree}/{len(sv)}"
-              + (f"; a third judge rules on {', '.join(differ)}" if differ else ""))
+        det.append(f"second judge: same verdict {same_verdict}/{len(sv)}, same verdict and severity {agree}/{len(sv)}"
+                   + (f"; a third judge rules on {', '.join(differ)}" if differ else ""))
+        if differ:
+            print(f"a third judge rules on {', '.join(differ)}")
         line += f"\tsecond {same_verdict}/{len(sv)}"
     if n1 or n2:
         est = chapman(n1, n2, m)
         union = n1 + n2 - m
-        print(f"twins: first twin {n1}, second twin {n2}, both {m}; estimated confirmed problems in the twins' slices {est:.1f}, "
-              f"of which neither found about {max(0.0, est - union):.1f}")
+        det.append(f"twins: first twin {n1}, second twin {n2}, both {m}; estimated confirmed problems in the twins' slices {est:.1f}, "
+                   f"of which neither found about {max(0.0, est - union):.1f}")
         line += f"\ttwins {n1}/{n2}/{m}\tmissed-est {max(0.0, est - union):.1f}"
+    (wave_dir / "stats.txt").write_text("\n".join(det) + "\n", encoding="utf-8")
+    if a.verbose:
+        print("\n".join(det))
+    else:
+        print(line.replace("\t", "; ") + f"; details in {wave_dir / 'stats.txt'}")
     if not missing:
         wt = audit / "waves.tsv"
         old = [l for l in (wt.read_text(encoding="utf-8").splitlines() if wt.exists() else []) if not l.startswith(f"wave {a.wave}\t")]
@@ -336,6 +350,7 @@ def main():
     ap.add_argument("--fs", required=True)
     ap.add_argument("--wave", type=int, required=True)
     ap.add_argument("--stats", action="store_true")
+    ap.add_argument("--verbose", action="store_true")
     ap.add_argument("--batch", type=int, default=15)
     ap.add_argument("--repo-root", default=".")
     ap.add_argument("--src-root", default=os.environ.get("CORPUS_SRC", str(Path.home() / ".cache/corpus-src")))

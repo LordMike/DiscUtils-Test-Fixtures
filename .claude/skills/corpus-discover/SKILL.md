@@ -10,13 +10,16 @@ numbered case that says how to build it. Do not look at any parser's code to dec
 format has it. The goal, its limit, and why recall beats proof are at the top of
 [../_shared/conventions.md](../_shared/conventions.md); completeness is measured by `catalog/<fs>/variation.tsv` (step 5).
 
-Read the conventions first: roles, running the queue and the review pipeline (section 0), layout (section 1), the record (section 3),
-the default scope (section 7).
+Read the conventions first: roles, running the queue and review (section 0), layout (section 1), the record (section 3), the
+default scope (section 7).
 
 ## Workers
 
 You are the orchestrator. You choose the sources, write briefs, run the queue, read the driver's tables and exceptions, and report.
-You do not read the source yourself, and you make no rulings: a question the rules file does not answer goes to the user.
+You do not read the source yourself, and you make no rulings: a question the rules file does not answer goes to the user. You
+read status lines only (`driver.py next`, `driver.py status --short`, the line `wave.py` prints and the workers' one-line replies),
+never unit outputs, and you run each wave in a fresh session started from `.corpus-work/<fs>/PROGRESS.md` (conventions section 0,
+"Running the queue").
 
 | Step | Unit (kind) | Writes (worker output under `.corpus-work/<fs>/`) | Model |
 |---|---|---|---|
@@ -27,16 +30,18 @@ You do not read the source yourself, and you make no rulings: a question the rul
 | 2c. Pre-flight | (orchestrator), then the pilot: two areas through steps 3-5 | `catalog/<fs>/rules.md`, `run-plan.json` | - / Sonnet |
 | 3. Enumerate | two produce units per area, sliced differently | `enumerate-<pass>/<area>/out.jsonl` (stubs, provisional keys) | Sonnet |
 | 3. Union | script unit: `union.py`, then `find-dups.py --decisions`; one produce unit per area decides the pairs | IDs, `catalog/<fs>/dups-decided.tsv` | Haiku / Sonnet |
-| 4. Elaborate | one produce unit per 10-15 stubs | `elaborate/<unit>/out.jsonl` | Sonnet |
-| 4b. Trace builds | one trace unit per tool area and per reader area; one check unit per 10-15 records | `catalog/<fs>/traces/<tool>.md`; `trace-check/<unit>/out.jsonl` | Sonnet |
+| 3b. Trace | one trace unit per tool area and per reader area | `catalog/<fs>/traces/<tool>.md` | Sonnet |
+| 4. Elaborate | one produce unit per 10-15 stubs, written and checked against the traces | `elaborate/<unit>/out.jsonl` | Sonnet |
+| 4b. Check (rerun path) | one check unit per 10-15 records written before their traces existed | `trace-check/<unit>/out.jsonl` | Sonnet |
 | 5. Variation | one produce unit per object; script unit `variation.py` | `variation/<object>/rows.tsv`, then `catalog/<fs>/variation.tsv` | Sonnet / Haiku |
 | 6. Interactions | one produce unit per shared resource | `interactions/<resource>/out.jsonl` | Sonnet |
 | 7. Map | script unit `unmapped-anchors.py`; one produce unit per list with unmapped keys | `map/<list>/out.tsv` | Haiku |
 | 8. Coverage | script units `coverage.py`, `triage-uncovered.py`; a skim per directory; one reading unit per flagged group | `coverage/...` | Haiku / Sonnet |
-| Review | per produce unit: the pipeline of conventions section 0; the driver writes each batch's packets (no unit) | `<step>/<unit>.review-<i>/out.jsonl` | Haiku, Sonnet to settle |
-| Merge | script unit `merge.py` per finished step; `set-open.py` for disputes and user questions | the catalog files | Haiku |
+| Review | steps 4 and 4b: the sampled re-review; other produce units: the pipeline of conventions section 0 (packets by the driver) | `<step>/<unit>.re-review/`, `<step>/<unit>.review-<i>/` | Sonnet; Haiku review, Sonnet settle |
+| Waves | `wave.py` per wave of a step: merge, sibling scan, commit, sample, one status line; `set-open.py` for disputes and user questions | the catalog files, `PROGRESS.md` | script |
 
-Every brief starts from [../_shared/brief-template.md](../_shared/brief-template.md).
+Every brief starts from [../_shared/brief-template.md](../_shared/brief-template.md). Units read a packet the driver builds from
+`run-plan.json` (`packet`: the rules sections; `traces`), not whole files; give each unit of steps 4 and 4b its area's `--trace-match`.
 
 ## 1. Authority, sources and writers (orchestrator), then fetch (script unit)
 
@@ -100,8 +105,9 @@ no script builds it. Records spell writers as the list does; `lint-catalog.py` c
 1. **Scope.** The default scope is conventions section 7: naming the format implies it. Write `catalog/<fs>/rules.md` from
    [../_shared/rules-template.md](../_shared/rules-template.md). Decide the format family (conventions section 2).
 2. **Run plan.** Write `.corpus-work/<fs>/run-plan.json` (conventions section 0, "Running the queue"): the steps, the areas, a
-   budget per step, the gates and review batches.
-3. **Pilot.** Run two areas through steps 3 to 5 with the review pipeline: one structural area and one state or log area (ext4:
+   budget per step, the gates and review batches; steps 4 and 4b with `"review": "sample"` and `"packet": {"rules": ["2", "3", "4",
+   "5", "6"], "traces": true}`.
+3. **Pilot.** Run two areas through steps 3 to 5, traces included: one structural area and one state or log area (ext4:
    directories and the journal; VHDX: the log, and the metadata region with the BAT). Never a tool-options area. Collect every scope
    question the format raises (a wrapper format, a peer writer, a reserved field group, a migration path) and the rules the template
    lacks.
@@ -138,32 +144,15 @@ case in another area (`interacts_with`, `requires`), it writes `ref:<area>/<shor
 turns each placeholder into an xref unit for the owning area, which resolves it to an ID or adds the stub; `merge.py` replaces the
 placeholders and refuses while one is open.
 
-## 4. Elaborate the stubs (10 to 15 records per unit)
+## 3b. Trace the builds and the readers (one trace unit per tool area and per reader area)
 
-Each unit fills the record fields of conventions section 3 for 10 to 15 stubs of one area. It adds no IDs: a scenario it finds
-without a stub goes in its summary as a lead and becomes a stub by the same route as a cross-area reference.
+Audits found that half the major errors were builds that cannot produce their form (an option whose code has a precondition the
+build left out, a parameter not allowed in that mode, a base whose layout differs from what the build assumed, a field edit that
+breaks a second rule), and that the next largest class is what the reader does. Records written before the traces existed were
+mostly rewritten once they did (ext4: 1,131 of 1,348). So the traces come before elaboration: the union's stubs, their anchors and
+pointers name the tools, options, bases and reader areas to trace.
 
-What matters most:
-
-- **`build`.** How Phase 2 makes it: the writer and options and the era, or the field edit with exact offsets from the anchors. A
-  form no writer produces is still a case (`reader-only`, built by a field edit) or an invariant: conventions section 3, "Where a
-  form goes".
-- **`requires` / `excludes`** with option keys from the recipe lists; `variants` for volume-wide settings; `files`, `device`,
-  `reader_parameters` and `lookup` where they apply.
-- **`expected`**: what the sources say the reference reader and checker do, or `unobserved`.
-- **Past forms.** When code or documents say "in the past we did X" (a compatibility branch, a legacy flag, a fallback for old
-  volumes), record the past form and the current form, linked by `supersedes` / `superseded_by`, the past one with an `older:` era.
-- **Version-dependent items** (a changed default, a removed option, a migration) go as a line to `.corpus-work/<fs>/ledger-candidates.jsonl` for the
-  version survey.
-- **`confidence`** honestly: `sourced` or `hypothesis`. A scenario without a source is still recorded.
-
-## 4b. Trace the builds (one trace unit per tool area, then one check unit per 10-15 cases)
-
-Audits found that half the major errors were builds that cannot produce their form: an option whose code has a precondition the
-build left out, a parameter not allowed in that mode, a base image whose size or layout differs from what the build assumed, a field
-edit that breaks a second rule. Elaboration writes builds from what an option is for; this step reads what the tool's code does.
-
-**Trace units** (Sonnet, one per tool area: a tool and the options the area's builds use). For each option or operation, read its
+**Trace units** (Sonnet, one per tool area: a tool and the options the area's stubs use). For each option or operation, read its
 code from the entry point to the write and record in `<unit>/trace.md` (the orchestrator copies it to
 `catalog/<fs>/traces/<tool>.md`), with a pointer for every claim:
 - the path from the option to the write: the functions on the way;
@@ -177,22 +166,46 @@ A tool with no code to read (a closed writer) is traced from its documentation t
 behaviour nothing states is marked `unobserved` for Phase 2. A build with an `older:` era is traced at the tag it names (fetch it
 into the cache); if it cannot be fetched, the build is `unobserved`, said so in the trace.
 
+**Sections.** A trace has one `##` heading per option, operation, base or reader check, named by its option key, value, case ID
+or check, so that `packets.py --traces` hands each unit only the sections its records name and those its area's `--trace-match`
+selects.
+
 **Base layouts.** For every base a field edit starts from (a case ID or a fresh image with named options), the trace of its writer
 gives the layout: each structure with offset, size and checksum, and the file length. Record it in the tool's trace under the base.
 "A fresh image" without a named writer and options is not a base: name them. When the only writer of a base is closed and its layout
 is `unobserved`, rebase the edit on an open writer's traced base where the form allows it; otherwise state each offset as an
 expression of named fields of the base (rules section 4), never as a literal.
 
-**Reader traces** (Sonnet, one per reader area: the reader code the area's `expected` results and invariant checks rely on). Audits
-found that after the builds, the largest class of error is what the reader does. For an open reader (the reference reader, or an
-open common reader where the reference is closed), trace branch by branch every check, refusal, repair and choice the area's records
-state an outcome for, into `traces/<reader>.md` like a writer trace, with compile-time switches (a check compiled in or out) and
-helpers outside the source paths that decide an outcome. The checker (e2fsck, `Test-VHD`) is a reader for this purpose. For a closed reference reader, the trace is the specification's
-reader rules (what a reader MUST, SHOULD or MAY do, and its footnotes); what neither states is `unobserved`.
+**Reader traces** (Sonnet, one per reader area: the reader code the area's `expected` results and invariant checks rely on). For an
+open reader (the reference reader, or an open common reader where the reference is closed), trace branch by branch every check,
+refusal, repair and choice the area's stubs need an outcome for, into `traces/<reader>.md` like a writer trace, with compile-time
+switches (a check compiled in or out) and helpers outside the source paths that decide an outcome. The checker (e2fsck,
+`Test-VHD`) is a reader for this purpose. For a closed reference reader, the trace is the specification's reader rules (what a
+reader MUST, SHOULD or MAY do, and its footnotes), plus every outcome the vendor documents for its closed reader and checker APIs
+(error codes, validation results, such as `ValidateVirtualHardDisk`), read page by page; what none of them states is `unobserved`.
 
-**Check units** (`fix` units, Sonnet, 10-15 records of one area, after the traces they need). The set is the area's live cases and
-invariants (an invariant's break is a build) plus every base they start from, whatever its area. Order the units so a base is checked
-before the records built on it, or give each unit the bases finished units changed. For each record:
+## 4. Elaborate against the traces (10 to 15 records per unit)
+
+Each unit fills the record fields of conventions section 3 for 10 to 15 stubs of one area, from its packet: the stubs, the trace
+sections they name and those of the area, the rules sections, and the source excerpts. It adds no IDs: a scenario it finds without
+a stub goes in its summary as a lead and becomes a stub by the same route as a cross-area reference. A stub whose tool or reader
+has no trace yet waits for its trace unit.
+
+What matters most:
+
+- **`build`.** How Phase 2 makes it: the writer and options and the era, or the field edit with exact offsets from the anchors. A
+  form no writer produces is still a case (`reader-only`, built by a field edit) or an invariant: conventions section 3, "Where a
+  form goes".
+- **`requires` / `excludes`** with option keys from the recipe lists; `variants` for volume-wide settings; `files`, `device`,
+  `reader_parameters` and `lookup` where they apply.
+- **`expected`**: what the reader traces say the reference reader and checker do, or `unobserved`.
+- **Past forms.** When code or documents say "in the past we did X" (a compatibility branch, a legacy flag, a fallback for old
+  volumes), record the past form and the current form, linked by `supersedes` / `superseded_by`, the past one with an `older:` era.
+- **Version-dependent items** (a changed default, a removed option, a migration) go as a line to `.corpus-work/<fs>/ledger-candidates.jsonl` for the
+  version survey.
+- **`confidence`** honestly: `sourced` or `hypothesis`. A scenario without a source is still recorded.
+
+**Check while writing.** Before `DONE`, the unit asks of each record, against the trace sections, and fixes what fails:
 - **every step of every route**, the parent and base creation steps included and prose steps too: each guard, default and
   parameter rule holds for this record's options, `requires`, `variants` and the defaults they pull in; the result is the form the
   record names, not a neighbour (one extent where the case wants an empty root);
@@ -203,18 +216,24 @@ before the records built on it, or give each unit the bases finished units chang
   it leaves open ("any multiple of 1 MB", "below L") against the layout rules' bounds;
 - **`expected`** follows, branch by branch, from the reader traces for the image this build makes; a claim the traces cannot settle
   is `unobserved`, not guessed.
-A record that fails is fixed in the unit's `out.jsonl` (changed or replaced route, added `requires`, moved edit, corrected
-`expected`) with the trace pointer, or, if no tool can make the form, turned into a field-edit build. **A fix is held to the same
-questions as the record it replaces:** write out the worked numbers of every route you add (blocks written, what a punch or split
-leaves, a size at a threshold) and check them against the trace. Never conclude that no writer makes a form because the traces do
-not show one: a path the traces do not cover is `unobserved`. A form any trace shows and no record covers goes in the summary as
-a lead (step 4). The unit's summary lists, per record, `ok`, `fixed` or
-`unbuildable: <why>`. The review asks the same questions of the same traces, on Sonnet, with each record's before and after side by
-side and the unit's worked numbers to recompute; a re-review's correction is applied as unfinished work of the same unit, not
-opened as a dispute. The driver queues a check unit as `fix` with a `given.jsonl` of its records only, never the whole catalog
-file; the per-record results go to `results.tsv`, which the driver does not overwrite. After each wave of check units is merged,
-`tools/corpus/common/sibling-scan.py catalog/<fs> --since <commit before the wave>` lists records that still carry text a fix
-removed from another; the hits go to the next wave's units (or one unit after the last wave) to fix or clear in one line each.
+Write out the worked numbers of every route (blocks written, what a punch or split leaves, a size at a threshold) in `log.md` for
+the re-review to recompute. If no tool can make the form, make it a field-edit build. Never conclude that no writer makes a form
+because the traces do not show one: a path the traces do not cover is `unobserved`. A form any trace shows and no record covers goes
+in the summary as a lead. The summary counts, per record, `ok`, `fixed` or `unbuildable: <why>` (the list goes to `results.tsv`).
+
+## 4b. Check records written before their traces (rerun path)
+
+Records elaborated before their trace existed (an older run, a trace added or corrected since, a record of corpus-invariants or the
+version survey whose tool was traced later) are brought up to date by check units (`fix` units, Sonnet, 10-15 records of one area):
+step 4's check on the records as they stand. The set is those records plus every base they start from, whatever its area. Order the
+units so a base is checked before the records built on it, or give each unit the bases finished units changed. A record that fails
+is fixed in the unit's `out.jsonl` (changed or replaced route, added `requires`, moved edit, corrected `expected`), or turned into a
+field-edit build. The driver queues a check unit as `fix` with a `given.jsonl` of its records only, never the whole catalog file; the
+per-record results go to `results.tsv`, which the driver does not overwrite. A first run on a new format does not need this step.
+
+**After each wave** of step 4 or 4b, `wave.py --step <step>` merges the wave, commits it, runs `sibling-scan.py catalog/<fs> --since
+<the wave's base commit>` (records that still carry text a fix removed from another; the hits go to the next wave's units, or one
+unit after the last wave, to fix or clear in one line each) and draws the wave's re-review sample.
 
 ## 5. Partition each object's variation (one unit per object)
 
@@ -256,8 +275,17 @@ under the `paths` is triaged once, and nothing is set aside by a rule fixed in a
 
 ## Review
 
-Every produce unit of steps 2b to 8 goes through the pipeline of conventions section 0, "Review rounds"; settle each area as soon as
-its reviews are back. Later changes are fix units; no area is redone.
+**Steps 4 and 4b** have no review batch and no settle: the record is checked against the traces while it is written. What replaces
+the pre-trace review rounds:
+1. the in-unit check (step 4);
+2. the sampled re-review (conventions section 0, "Review rounds"): after each wave, a sample of the wave's units is re-reviewed on
+   Sonnet with the same questions and the same trace sections, each record's before and after side by side and the unit's worked
+   numbers recomputed; a unit whose sample shows errors is re-reviewed whole, and its errors go back to it as a `rework` fix unit,
+   not as disputes;
+3. corpus-audit, which measures what is left.
+
+**Steps 2b, 3 and 5 to 8** go through the pipeline of conventions section 0, "Review rounds", whose review asks the completeness
+question. Later changes are fix units; no area is redone.
 
 ## Done means
 
@@ -275,7 +303,7 @@ case). The rest is checked by script:
   for every case feature prefix and invariant area in use, none for one that is not
 - `unmapped-anchors.py` reports nothing
 - `coverage.py` reports every file under `paths` triaged: read, or in `sources-skipped.tsv` with a reason
-- `driver.py status` shows no open unit, and every settle and fix unit passed `check-fix-scope.py`
+- `driver.py status --short` shows no open unit and no unsampled wave, and every settle and fix unit passed `check-fix-scope.py`
 - `rules.md` is frozen and every record was written under its current version
 - `catalog/<fs>/` holds only the files listed in conventions section 1; kept scripts run from a fresh shell with only `CORPUS_SRC` set
 - nothing a later phase needs exists only in a reply
@@ -288,7 +316,8 @@ A step that reached its budget first is not done: the report says so, with what 
 
 1. Update `sources.json`; run `fetch-sources.sh`, `follow-includes.py` and the anchor scripts, and diff the lists against
    `map.tsv` by key. One worker checks `writers` in `sources.json` against the new sources.
-2. Enumerate stubs for the unmapped keys and for the areas whose source changed; elaborate and review them as above.
+2. Enumerate stubs for the unmapped keys and for the areas whose source changed; trace the changed tools and readers (step 3b),
+   elaborate the new stubs (step 4), and bring the records whose traces changed up to date (step 4b).
 3. Append new cases with new IDs. Once the catalog has a "Current as of" line, never renumber; retire what is wrong.
 
 ## Report

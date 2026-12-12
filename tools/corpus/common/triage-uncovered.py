@@ -4,7 +4,7 @@ so a reading worker (Sonnet) reads only flagged files and the rest go to a cheap
 
 Usage, from the repository root:
     python tools/corpus/common/triage-uncovered.py --fs <fs> --uncovered <coverage stdout | presort.tsv | report.tsv> \
-        [--out triage.tsv] [--min-score 1] [--repo-root .] [--src-root "${CORPUS_SRC:-$HOME/.cache/corpus-src}"]
+        [--out triage.tsv] [--verbose] [--min-score 1] [--repo-root .] [--src-root "${CORPUS_SRC:-$HOME/.cache/corpus-src}"]
 
 Input: the output of coverage.py (`UNCOVERED <tree>:<path>` lines), its --presort file or its --report-out file (rows whose status is
 `uncovered`). Each file is read at the tag of its source in catalog/<fs>/sources.json, through one `git cat-file --batch` per
@@ -23,7 +23,7 @@ Signals per file (each counts once per distinct name):
              file beside a sample in the same directory (its expected results) gets the signal `sample-dir`
 score = distinct anchor names + distinct prose names + distinct library calls (capped at 3) + bio calls (capped at 5) + 3 per writer command line (capped at 9) + 5 for a
 sample, 2 for sample-dir. A file is flagged at --min-score (default 1). Output, tab separated with a header: tree, path, lines, score, flagged (yes/no),
-signals (the names found, first 8). Summary on stderr: files, flagged, per signal. Exit 0; 2 on bad input.
+signals (the names found, first 8). The table goes to --out (default .corpus-work/<fs>/triage.tsv), to stdout with --verbose and no --out. Summary on stderr: files, flagged, per signal. Exit 0; 2 on bad input.
 The plug-in is optional; names used (each defaults to no match): derived_names, LIBRARY_API, BLOCK_IO, WRITER_COMMAND, SAMPLE_FILE.
 """
 import argparse
@@ -89,6 +89,7 @@ def main():
     ap.add_argument("--fs", required=True)
     ap.add_argument("--uncovered", required=True)
     ap.add_argument("--out")
+    ap.add_argument("--verbose", action="store_true")
     ap.add_argument("--min-score", type=int, default=1)
     ap.add_argument("--repo-root", default=".")
     ap.add_argument("--src-root", default=str(G.corpus_root()))
@@ -165,13 +166,17 @@ def main():
     for b in batches.values():
         b.close()
     out = "tree\tpath\tlines\tscore\tflagged\tsignals\n" + "".join("\t".join(r) + "\n" for r in rows)
-    if a.out:
-        Path(a.out).write_text(out, encoding="utf-8", newline="\n")
-    else:
+    where = ""
+    if a.verbose and not a.out:
         sys.stdout.write(out)
+    else:
+        dest = Path(a.out or Path(a.repo_root) / ".corpus-work" / a.fs / "triage.tsv")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(out, encoding="utf-8", newline="\n")
+        where = f" -> {dest}"
     flagged = sum(1 for r in rows if r[4] == "yes")
     print(f"{len(rows)} uncovered file(s), {flagged} flagged (min score {a.min_score}); files per signal: {per}; "
-          f"{len(ident)} anchor names, {len(prose)} prose names", file=sys.stderr)
+          f"{len(ident)} anchor names, {len(prose)} prose names{where}", file=sys.stderr)
     return 0
 
 

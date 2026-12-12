@@ -21,7 +21,7 @@ def make_repo(tmp, lists=True):
 
 
 def run(folder, name, *flags):
-    p = subprocess.run([sys.executable, "-I", str(TOOL), str(folder / name), *flags], capture_output=True, text=True)
+    p = subprocess.run([sys.executable, "-I", str(TOOL), str(folder / name), "--verbose", *flags], capture_output=True, text=True)
     rules = sorted({line.rsplit("[", 1)[1].rstrip("]") for line in p.stdout.splitlines() if line.endswith("]")})
     return p.returncode, rules, p.stdout + p.stderr
 
@@ -258,6 +258,18 @@ def main():
         if code != 0:
             failures += 1
             print("FAIL out-of-scope recipe without writer-recipes.jsonl", rules, out)
+    # default output: no per-problem lines, one summary line, the problems in the report file
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = make_repo(tmp)
+        path = folder / "cases.jsonl"
+        path.write_text(mutate_jsonl(path.read_text(encoding="utf-8"), case(0, status="bogus")), encoding="utf-8")
+        rep = Path(tmp) / "rep.txt"
+        p = subprocess.run([sys.executable, "-I", str(TOOL), str(path), "--report", str(rep)], capture_output=True, text=True)
+        checks += 1
+        if p.returncode != 1 or p.stdout or len((p.stdout + p.stderr).splitlines()) != 1 or not rep.is_file() \
+                or not rep.read_text(encoding="utf-8").strip():
+            failures += 1
+            print("FAIL default output is not one line with a report file:", p.stdout, p.stderr)
     # --fix-symmetric
     with tempfile.TemporaryDirectory() as tmp:
         folder = make_repo(tmp)

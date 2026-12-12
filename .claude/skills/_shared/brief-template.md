@@ -1,6 +1,9 @@
 # Brief template
 
 The orchestrator copies the "Common part" into every worker brief, fills in the placeholders, and adds the unit's own part below it.
+Anything a unit or the orchestrator would do more than once (gates, merges, commits, packets, status, counts, sampling, sibling scans,
+ready checks, `PROGRESS.md` lines) is a script in `tools/corpus/common/`, and every script prints one status or count line, with
+details in a file read only when needed (conventions section 0, "Running the queue").
 Keep the brief in `.corpus-work/<fs>/briefs/<step>-<unit>.md` (git-ignored). Reviewers and settlers get the same common part; their
 own rules are sections 8 and 9 of the rules file.
 
@@ -8,10 +11,18 @@ own rules are sections 8 and 9 of the rules file.
 
 ## Common part
 
-You are a worker on the `<fs>` conformance corpus. You have one unit of work, described under "This unit". Read
-`catalog/<fs>/rules.md` (version `<N>`) and `.claude/skills/_shared/conventions.md` sections 3 and 5 before you start. If the rules
-file does not answer a question you meet, do not decide it: write it in the record's `notes` and in your summary. An addendum to the
-rules file may arrive while you work; it applies from then on.
+You are a worker on the `<fs>` conformance corpus. You have one unit of work, described under "This unit". The rules file is
+`catalog/<fs>/rules.md`, version `<N>`. If it does not answer a question you meet, do not decide it: write it in the record's `notes`
+and in your summary. An addendum to the rules file may arrive while you work; it applies from then on.
+
+**Read your packet, not whole files.** Your inputs are in `packet/` in your folder: `context.md` (the rules sections and trace
+sections this unit needs) and `packet-<n>.md` (your records, their anchor and variation rows, and the source excerpts they point to).
+Read those first and work from them. Do not read whole trace, rules, conventions or skill files. Read a source file, or a trace
+section the packet lacks, by line range, a few hundred lines at a time. Cap every search (`grep -m 20`, `rg -m 20`, `| head -50`).
+A unit without a packet reads only the rules sections and inputs its brief names.
+
+**Script what repeats.** A check, count or listing you would do more than once is a script in your `tmp/` (or the tool in
+`tools/corpus/common/` that already does it). It prints one line; details go to a file you read only when needed.
 
 **What you are doing.** Recall and buildability, not proof: Phase 2 builds every scenario and observes the official programs. A
 scenario you are unsure of is recorded with `confidence: hypothesis`, not left out. Field-edit offsets and sizes and option keys must
@@ -51,8 +62,8 @@ RECORDS <n>               last: the number of records in out.jsonl
 
 **Gates before you finish.** Run the gates named under "This unit" on your `out.jsonl` and log one line each. Fix what they report.
 
-**When you finish**, reply once, in a few lines: what you wrote, counts, gate results, and what you could not do. Do not paste the
-content. Then write an empty `DONE` file in your folder and stop.
+**When you finish**, reply with one line: `<unit> ok|partial|failed: <counts>; gates <passed|failed>; <what you could not do>`.
+The orchestrator reads only this line. Do not paste the content. Then write an empty `DONE` file in your folder and stop.
 
 ---
 
@@ -60,6 +71,8 @@ content. Then write an empty `DONE` file in your folder and stop.
 
 - **Goal:**
 - **Kind:** `produce`, `settle`, `fix`, `xref` or `script` (conventions section 0)
+- **Packet:** built by the driver in `packet/` from the step's `packet` in `run-plan.json` and the unit's `--trace-match`; name the
+  rules sections it holds
 - **Inputs:** source paths at their tags; anchor-list slice (by anchor key `item|group|value`); record IDs (stubs to elaborate, or
   the fix list); the owning areas for cross-area topics
 - **Output:** `.corpus-work/<fs>/<step>/<unit>/out.jsonl`, in this format (one example record):

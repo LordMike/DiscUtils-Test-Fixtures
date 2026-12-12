@@ -4,6 +4,7 @@
 Usage, from the repository root:
     python tools/corpus/common/coverage.py --fs <fs> [--repo-root .] [--src-root "${CORPUS_SRC:-$HOME/.cache/corpus-src}"]
         [--logs .corpus-work/<fs>] [--records FILE ...] [--presort presort.tsv] [--report-out coverage.tsv]
+        [--uncovered-out FILE] [--verbose]
 
 Python 3.9 or later and git (git sources: one `git ls-tree` per path and one `git cat-file --batch` per checkout; document sources
 are read from <src-root>/<name>/<version>/). The plug-in is optional: BLOCK_IO (regex of block-I/O calls, for --presort; default none).
@@ -15,7 +16,8 @@ A file counts as
   read      a worker log line `READ <source>:<path>` (anything may follow) names it: every log.md under --logs, recursively
             (default .corpus-work/<fs> when it exists). <source> is a source name or its cache folder name;
   skipped   catalog/<fs>/sources-skipped.tsv (header `tree<TAB>path<TAB>reason`; a path ending in `/` covers the directory).
-Pointers are not checked here (check-citations.py does that). Prints `UNCOVERED <tree>:<path>` for every other file; warnings on
+Pointers are not checked here (check-citations.py does that). Writes `UNCOVERED <tree>:<path>` for every other file to --uncovered-out
+(default .corpus-work/<fs>/uncovered.txt; with --verbose to stdout instead); the default output is one summary line; warnings on
 stderr for READ lines and skipped rows that match no file. Exit 1 while any file is uncovered or an input is missing.
 
 --presort OUT writes, for each uncovered file, `tree<TAB>path<TAB>lines<TAB>anchor_hits<TAB>bio_hits`: uses of the C-identifier items of
@@ -124,6 +126,8 @@ def main():
     ap.add_argument("--records", nargs="+")
     ap.add_argument("--presort")
     ap.add_argument("--report-out")
+    ap.add_argument("--uncovered-out")
+    ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()
     plugin = gitrel.load_plugin(args.fs)
     bio = re.compile(getattr(plugin, "BLOCK_IO", r"(?!x)x"))
@@ -202,11 +206,17 @@ def main():
         if row not in used:
             print(f"warning: sources-skipped.tsv row {row[0]}:{row[1]} matches no file", file=sys.stderr)
     uncovered = [k for k, v in status.items() if v == "uncovered"]
-    for tree, path in uncovered:
-        print(f"UNCOVERED {tree}:{path}")
+    where = ""
+    if uncovered and args.verbose:
+        print("".join(f"UNCOVERED {tree}:{path}\n" for tree, path in uncovered), end="")
+    elif uncovered:
+        unc = Path(args.uncovered_out or repo_root / ".corpus-work" / args.fs / "uncovered.txt")
+        unc.parent.mkdir(parents=True, exist_ok=True)
+        unc.write_text("".join(f"UNCOVERED {tree}:{path}\n" for tree, path in uncovered), encoding="utf-8", newline="\n")
+        where = f" -> {unc}"
     counts = {m: sum(1 for v in status.values() if m in v.split(",")) for m in ("pointed", "read", "skipped")}
     print(f"{len(status)} file(s): {counts['pointed']} pointed, {counts['read']} read, {counts['skipped']} skipped, "
-          f"{len(uncovered)} uncovered", file=sys.stderr)
+          f"{len(uncovered)} uncovered{where}", file=sys.stderr)
     if args.report_out:
         Path(args.report_out).write_text("tree\tpath\tstatus\n" + "".join(f"{k[0]}\t{k[1]}\t{v}\n" for k, v in status.items()),
                                          encoding="utf-8", newline="\n")
