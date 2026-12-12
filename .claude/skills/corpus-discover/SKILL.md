@@ -38,7 +38,7 @@ never unit outputs, and you run each wave in a fresh session started from `.corp
 | 6. Interactions | one produce unit per shared resource | `interactions/<resource>/out.jsonl` | Sonnet |
 | 7. Map | script unit `unmapped-anchors.py`; one produce unit per list with unmapped keys | `map/<list>/out.tsv` | Haiku |
 | 8. Coverage | script units `coverage.py`, `triage-uncovered.py`; a skim per directory; one reading unit per flagged group | `coverage/...` | Haiku / Sonnet |
-| Review | steps 4 and 4b: the sampled re-review; other produce units: the pipeline of conventions section 0 (packets by the driver) | `<step>/<unit>.re-review/`, `<step>/<unit>.review-<i>/` | Sonnet; Haiku review, Sonnet settle |
+| Review | steps 4 and 4b: the re-review, whole in the first wave, then sampled; other produce units: the pipeline of conventions section 0 (packets by the driver) | `<step>/<unit>.re-review/`, `<step>/<unit>.review-<i>/` | Sonnet; Haiku review, Sonnet settle |
 | Waves | `wave.py` per wave of a step: merge, sibling scan, commit, sample, one status line; `set-open.py` for disputes and user questions | the catalog files, `PROGRESS.md` | script |
 
 Every brief starts from [../_shared/brief-template.md](../_shared/brief-template.md). Units read a packet the driver builds from
@@ -84,7 +84,8 @@ parts allowed: `mkfs.ext4|-O|bigalloc`, `feature-flags|incompat|EXTENTS`) and a 
   types). Every key maps to a case or a reason (step 7).
 - **`.corpus-work/<fs>/lists/recipe/*.tsv` are hints**: format-time and tune options, debugging-tool commands, mount options, ioctls,
   configuration keys, environment variables. They give `build` and `requires` their vocabulary and may point at a meaning no on-disk
-  list shows yet. They are not mapped.
+  list shows yet. They are not mapped. The keys records may spell are committed as `catalog/<fs>/keys.tsv` at pre-flight
+  (record-format section 6); the lint checks every key against it.
 - **For a specification**, `spec-anchors.py` writes the layout-table rows (field, offset, size) to `lists/on-disk/spec-layout.tsv`,
   the struct-field list and the source of field-edit offsets, and the MUST, SHOULD and MAY sentences to
   `.corpus-work/<fs>/lists/invariant/spec-rules.tsv` for corpus-invariants.
@@ -98,7 +99,8 @@ input gives one "not present at <tag>" row instead of a failure. Struct offsets 
 ## 2b. Write the writers (one worker)
 
 One worker writes `writers` in `catalog/<fs>/sources.json` (record-format section 9): an entry per writer the sources name, with its role,
-coarse era and a pointer, plus an option entry only where a form needs an older writer or an option from a specific era. It is small;
+coarse era and a pointer, plus an option entry only where a form needs an older writer or an option from a specific era. Peer writers
+a reader meets (another OS's driver, an independent formatter) are `common-writer` entries, each traced like any writer. It is small;
 no script builds it. Records spell writers as the list does; `lint-catalog.py` checks it.
 
 ## 2c. Pre-flight: scope, pilot, frozen rules (orchestrator)
@@ -107,11 +109,13 @@ no script builds it. Records spell writers as the list does; `lint-catalog.py` c
    [../_shared/rules-template.md](../_shared/rules-template.md), naming the current record-format version. Decide the format
    family (conventions section 2).
 2. **Known questions.** Go through the checklist of record-format section 12 (the checker and its verdict mapping, the log and
-   what a replay counts as, the writers and debugging tools, the reference kinds, the key spelling, the standard build host, the
-   objects and granularity). Fill in each answer the sources give into the `rules.md` section the checklist names; the others join
-   the scope questions of item 5.
+   what a replay counts as, the writers, peer writers and debugging tools, the reference kinds and edit values, the key spelling,
+   the standard build host, the objects and granularity). Fill in each answer the sources give into the `rules.md` section the
+   checklist names; the others join the scope questions of item 5. Write `keys.tsv` and `locators.tsv`, name the pinned environment
+   in `sources.json` `environment`, set the audit wave limit in `rules.md` section 0, and for a closed writer queue the script unit
+   that dumps its default bases (record-format section 12, item 6).
 3. **Run plan.** Write `.corpus-work/<fs>/run-plan.json` (conventions section 0, "Running the queue"): the steps, the areas, a
-   budget per step, the gates and review batches; steps 4 and 4b with `"review": "sample"` and `"packet": {"rules": ["rf2",
+   budget per step, the gates and review batches; steps 4 and 4b with `"review": "sample"` (the first wave is re-reviewed whole) and `"packet": {"rules": ["rf2",
    "rf4", "rf5", "rf6", "rf7", "rf8", "2", "3", "4", "5", "7"], "traces": true}` for case units and `["rf3", "rf4", "rf5", "rf7",
    "rf8", "2", "3", "4", "5", "7"]` for invariant units (record-format sections as `rf<n>`, then the format's own `rules.md`
    sections).
@@ -184,8 +188,9 @@ selects.
 **Base layouts.** For every base a field edit starts from (a case ID or a fresh image with named options), the trace of its writer
 gives the layout: each structure with offset, size and checksum, and the file length. Record it in the tool's trace under the base.
 "A fresh image" without a named writer and options is not a base: name them. When the only writer of a base is closed and its layout
-is `unobserved`, rebase the edit on an open writer's traced base where the form allows it; otherwise state each offset as an
-expression of named fields of the base (record-format section 5), never as a literal.
+is `unobserved` and no base dump exists (`traces/base-<writer>.md`), rebase the edit on an open writer's traced base where the form
+allows it; otherwise locate the structure by one of the format's reference kinds and its `locators.tsv` row (record-format section
+5), never by a literal offset.
 
 **Reader traces** (Sonnet, one per reader area: the reader code the area's `expected` results and invariant checks rely on). For an
 open reader (the reference reader, or an open common reader where the reference is closed), trace branch by branch every check,
@@ -295,10 +300,11 @@ under the `paths` is triaged once, and nothing is set aside by a rule fixed in a
 **Steps 4 and 4b** have no review batch and no settle: the record is checked against the traces while it is written. What replaces
 the pre-trace review rounds:
 1. the in-unit check (step 4);
-2. the sampled re-review (conventions section 0, "Review rounds"): after each wave, a sample of the wave's units is re-reviewed on
-   Sonnet with the same questions and the same trace sections, each record's before and after side by side and the unit's worked
-   numbers recomputed; a unit whose sample shows errors is re-reviewed whole, and its errors go back to it as a `rework` fix unit,
-   not as disputes;
+2. the re-review (conventions section 0, "Review rounds"): the step's first wave is re-reviewed whole, on Sonnet with the same
+   questions and the same trace sections, each record's before and after side by side and the unit's worked numbers recomputed.
+   Its correction rate (records corrected over records re-reviewed) decides the rest: below 10%, later waves are sampled (one unit
+   in four, a few records each; a unit whose sample shows errors is re-reviewed whole); 10% or more, fix the brief or the traces
+   and re-review the next wave whole too (`wave.py --whole`). Errors go back as a `rework` fix unit, not as disputes;
 3. corpus-audit, which measures what is left.
 
 **Steps 2b, 3 and 5 to 8** go through the pipeline of conventions section 0, "Review rounds", whose review asks the completeness
@@ -325,8 +331,9 @@ case). The rest is checked by script:
   every record was written under its current version
 - `catalog/<fs>/` holds only the files listed in conventions section 1; kept scripts run from a fresh shell with only `CORPUS_SRC` set
 - nothing a later phase needs exists only in a reply
-- corpus-audit's stopping rule is met for the catalog as it is (every slice attacked, two waves in a row with no confirmed major
-  finding); it runs after corpus-invariants and corpus-version-survey, and its fixes go back through this skill's gates
+- corpus-audit reached the wave limit of `rules.md` section 0 (default three whole-catalog waves, plus one targeted wave per fix
+  round) and the report says "accepted at the wave limit" with the last wave's yield; it runs after corpus-invariants and
+  corpus-version-survey, its fixes go back through this skill's gates, and what it leaves is Phase 2's to find
 
 A step that reached its budget first is not done: the report says so, with what is left.
 

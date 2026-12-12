@@ -63,9 +63,9 @@ The extractors follow corpus-discover step 2.
 | 1. Lists | one script unit per source list above | its extractor (in `tools/corpus/<fs>/invariants/`), its TSV in `.corpus-work/<fs>/lists/invariant/` | Sonnet |
 | 2. Enumerate | two produce units per area: by list item and by structure | `enumerate-<pass>/<area>/out.jsonl` (stubs, provisional keys) | Sonnet |
 | 2. Union | script unit: `union.py`, then `find-dups.py --decisions`; one produce unit per area decides the pairs | IDs, `dups-decided.tsv` | Haiku / Sonnet |
-| 3. Elaborate | one produce unit per 10-15 stubs | `elaborate/<unit>/out.jsonl` | Sonnet |
+| 3. Elaborate | one produce unit per 10-15 stubs, after the reader traces (corpus-discover step 3b): `expected.reader` and `expected.checker` from `traces/reader-*.md`, the break from the base layouts, each record checked against them in the unit as in corpus-discover step 4b | `elaborate/<unit>/out.jsonl` | Sonnet |
 | 4. Map | script unit `unmapped-anchors.py --fs <fs> --lists-dir .corpus-work/<fs>/lists/invariant`; one produce unit per list with unmapped keys | `map-<list>/out.tsv` | Haiku |
-| Review | per produce unit: the pipeline of conventions section 0; the driver writes each batch's packets (no unit). The reviewer asks which broken rules are missing and whether each break can be built as written | `<step>/<unit>.review-<i>/out.jsonl` | Haiku, Sonnet to settle |
+| Review | step 3: `"review": "sample"` with the trace sections in the packet (conventions section 0, "Review rounds"; user, 2026-12-12, SI-082). Steps 2 and 4: the full pipeline, whose reviewer asks which broken rules are missing | `<step>/<unit>.re-review/`, `<step>/<unit>.review-<i>/` | Sonnet; Haiku review, Sonnet settle |
 | Merge | script unit `merge.py`; `set-open.py` for disputes and user questions | `invariants.jsonl`, `map.tsv` | Haiku |
 
 Enumeration works as in corpus-discover step 3: a stub is a provisional key, the rule in one line, its list keys and one pointer;

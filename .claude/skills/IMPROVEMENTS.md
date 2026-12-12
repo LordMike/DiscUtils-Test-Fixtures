@@ -10,7 +10,7 @@ Status values: `open` (not applied), `decided` (user decision recorded, not yet 
 | SI-001 | corpus-discover, conventions | Pinned source checkouts live in a temp folder | applied (59940d7, 2877c80) |
 | SI-002 | corpus-discover | No list of which source paths to fetch | applied (2877c80) |
 | SI-003 | corpus-discover | No default rule for choosing the pins | applied (2877c80) |
-| SI-004 | environments, corpus-prove-case | Installed format tools differ from the pinned version | applied (2877c80) |
+| SI-004 | environments, corpus-prove-case | Installed format tools differ from the pinned version | applied (2877c80); revised 2026-12-12 |
 | SI-005 | corpus-discover | Version-dependent findings only go into the final report | applied (454d628, 2877c80) |
 | SI-006 | corpus-discover | No guidance on agent models or parallelism | applied (8f05568) |
 | SI-007 | repository | "Phase 1" cannot be found from `main` | applied (2877c80) |
@@ -30,9 +30,9 @@ Status values: `open` (not applied), `decided` (user decision recorded, not yet 
 | SI-021 | new skill corpus-invariants, conventions, DESIGN | No place for failure cases (corrupt volumes, strict vs lenient) | applied (5ce91e4) |
 | SI-022 | corpus-discover (step 2), corpus-invariants (step 1), conventions section 5 | Whole-tree libclang scan never finishes; worker fills in guessed names | applied (9cd257d) |
 | SI-023 | corpus-version-survey (steps 2-3) | Every `since` counted as a change point, so checkpoints approach one release each | applied (11337a0) |
-| SI-024 | corpus-invariants (strict and lenient) | Class rule does not cover checks that only fire on write paths | applied (9cd257d) |
+| SI-024 | corpus-invariants (strict and lenient) | Class rule does not cover checks that only fire on write paths | applied (9cd257d); revised 2026-12-12 |
 | SI-025 | _shared/conventions (section 0, workers) | A worker cleared the shared output folder other workers write to | applied (9cd257d) |
-| SI-026 | conventions (`since`, `written_by`), corpus-discover | No definition of a "writer", so `since` means different things in different cases | applied (9cd257d) |
+| SI-026 | conventions (`since`, `written_by`), corpus-discover | No definition of a "writer", so `since` means different things in different cases | retired (2026-12-12, SI-060/SI-071) |
 | SI-027 | conventions (status), corpus-discover, corpus-invariants | No rule for where a form goes: feature case, invariant, or retired | applied (9cd257d) |
 | SI-028 | conventions (case record) | `written_by` holds one range and is mostly left empty | applied (9cd257d) |
 | SI-029 | corpus-version-survey (steps 2, 5) | Ledger rows are per change point and tag, not per change | applied (9cd257d) |
@@ -41,10 +41,10 @@ Status values: `open` (not applied), `decided` (user decision recorded, not yet 
 | SI-032 | corpus-version-survey (steps 1, 3) | Stable back-ports and point releases between checkpoints are out of view | applied (9cd257d) |
 | SI-033 | conventions (layout), all skills | Which scripts are kept, and they must run on another machine | applied (9cd257d) |
 | SI-034 | conventions section 5, all skills, lint | Gaps pass silently: guesses, empty fields and "not found" look like results | applied (9cd257d) |
-| SI-035 | conventions section 0 and 5, every skill's steps and Done means | No required review: second-reader checks were improvised by the session | applied (9cd257d) |
-| SI-036 | conventions section 0, corpus-pipeline | Model split not explicit: orchestrator model unnamed, dispatches could inherit Opus | applied (69f2da6) |
+| SI-035 | conventions section 0 and 5, every skill's steps and Done means | No required review: second-reader checks were improvised by the session | superseded (SI-056, SI-082, SI-100) |
+| SI-036 | conventions section 0, corpus-pipeline | Model split not explicit: orchestrator model unnamed, dispatches could inherit Opus | applied (69f2da6); revised 2026-12-12 |
 | SI-037 | conventions, corpus-invariants, corpus-discover, corpus-version-survey, common scripts | Record shapes and checks assume an open-source Linux driver with git history | applied (0a147fd) |
-| SI-038 | conventions section 3, corpus-discover | debugfs's ordinary commands are not covered by the definition of a writer | applied (c6cb255) |
+| SI-038 | conventions section 3, corpus-discover | debugfs's ordinary commands are not covered by the definition of a writer | reversed (ext4 rules version 3: debugging tools are never writers) |
 | SI-039 | conventions section 3 | No rule for a form first written by an unofficial tool and then kept by the official driver | applied (db57f73 + fix round) |
 | SI-040 | corpus-discover (step 1), conventions section 3 | The predecessor driver is a writer but not in the source paths | applied (db57f73 + fix round) |
 | SI-041 | corpus-discover (step 1) | The source path list is found one missing header at a time | applied (db57f73 + fix round) |
@@ -57,14 +57,14 @@ Status values: `open` (not applied), `decided` (user decision recorded, not yet 
 | SI-048 | conventions section 0, corpus-pipeline | No budget pacing or orchestrator state file | applied (7f14343) |
 | SI-049 | corpus-discover (coverage), brief template | Worker coverage records are lost when a worker's context is compacted | applied (7f14343) |
 | SI-050 | conventions section 0, brief template | A finished worker re-sends its report | applied (7f14343) |
-| SI-051 | conventions section 1, corpus-discover, corpus-version-survey, corpus-invariants, brief template | Closed-driver Phase 1 read the session's own machine as a source | applied (e2efa86) |
-| SI-052 | conventions section 0, brief template | A worker ran a program that needs elevation, prompting the user | applied (e2efa86) |
+| SI-051 | conventions section 1, corpus-discover, corpus-version-survey, corpus-invariants, brief template | Closed-driver Phase 1 read the session's own machine as a source | applied (e2efa86); revised 2026-12-12 |
+| SI-052 | conventions section 0, brief template | A worker ran a program that needs elevation, prompting the user | applied (e2efa86); revised 2026-12-12 |
 | SI-053 | corpus-discover (step 1) | Phase 1 does not start by naming the authoritative source of the format | applied (9ff33cb) |
 | SI-054 | conventions section 1 (sources) | A specification's errata and revisions were treated as separate sources | applied (9ff33cb) |
 | SI-055 | conventions sections 3 and 5, corpus-invariants, lint | Closed-driver behaviour only observation can show would block Done | applied (9ff33cb) |
 | SI-056 | conventions section 0, corpus-pipeline, brief template, review packets | The 1% review rule cannot be met, and redos do not converge | applied (db57f73 + fix round) |
 | SI-057 | tools/corpus/common/check-citations.py, ext4 since_recheck.py, conventions section 1 (kept scripts) | The checks start one git process per citation | partly applied (f4a3946) |
-| SI-058 | conventions section 0 ("Review rounds"), corpus-pipeline | The catalog's correctness is never measured | applied (db57f73 + fix round) |
+| SI-058 | conventions section 0 ("Review rounds"), corpus-pipeline | The catalog's correctness is never measured | revised 2026-12-12: calibration to run once |
 | SI-059 | conventions section 3, corpus-discover (new step 2b), lint; tooling | Models write fields a script can derive | superseded (SI-083) |
 | SI-060 | corpus-pipeline, corpus-discover (new step 0), new _shared/rules-template.md | Scope rules are decided mid-run | applied (db57f73 + fix round) |
 | SI-061 | corpus-discover (steps 3-5), corpus-invariants (step 2) | Enumeration and elaboration are one step | applied (db57f73 + fix round) |
@@ -76,11 +76,11 @@ Status values: `open` (not applied), `decided` (user decision recorded, not yet 
 | SI-067 | corpus-discover (step 2), corpus-invariants, corpus-version-survey | Spec-only formats have no mechanical anchors or dating | superseded (SI-083) |
 | SI-068 | conventions section 0, corpus-pipeline | The orchestrator runs the queue in its own context | applied (db57f73 + fix round) |
 | SI-069 | conventions section 0, _shared/brief-template.md | Unit size and machine load are not managed | applied (db57f73 + fix round) |
-| SI-070 | conventions section 4 (trigger, proof, subject/control), corpus-describe sections 2-5, case applies_to | Phases 2-4 assume a mountable file tree | deferred |
+| SI-070 | conventions section 4 (trigger, proof, subject/control), corpus-describe sections 2-5, case applies_to | Phases 2-4 assume a mountable file tree | revised 2026-12-12 (decided for image formats) |
 | SI-071 | conventions section 3 ("Writers", "Where a form goes"), corpus-discover step 1 | "One official driver" does not fit formats with peer writers or no origin | applied (db57f73 + fix round) |
 | SI-072 | corpus-build section 2, DESIGN ("Deterministic file content") | Seeded random file content defeats compression, dedup and zero detection | deferred |
 | SI-073 | corpus-discover step 1, conventions (basis) | No authority class for reverse-engineered formats | applied (db57f73 + fix round) |
-| SI-074 | _shared/environments.md, conventions section 4, corpus-describe section 3 | Oracles and environments exist only for Linux and Windows filesystems | deferred |
+| SI-074 | _shared/environments.md, conventions section 4, corpus-describe section 3 | Oracles and environments exist only for Linux and Windows filesystems | revised 2026-12-12 (decided for image formats) |
 | SI-075 | case requires, plan.json, dataset layout, corpus-describe | Layers, views and multi-file images cannot be expressed | applied (db57f73 + fix round) |
 | SI-076 | conventions section 4, corpus-plan, corpus-build section 4 | Mastered and read-only formats have no trigger model | deferred |
 | SI-077 | conventions (since, written_by, version_signal), corpus-version-survey | Versions assume release tags or OS builds | applied (db57f73 + fix round) |
@@ -88,7 +88,7 @@ Status values: `open` (not applied), `decided` (user decision recorded, not yet 
 | SI-079 | plan.json format, corpus-describe volume record, DESIGN schema | Device and reader parameters are missing | applied (db57f73 + fix round) |
 | SI-080 | conventions section 2 (IDs per <FS>), corpus-prove-case, review rounds | No rule for format families and shared sub-catalogs | applied (db57f73 + fix round) |
 | SI-081 | corpus-discover (step 1 sources, coverage step), corpus-version-survey (step 5 brief) | The coverage and ledger steps spend work a rule could save | applied (db57f73 + fix round) |
-| SI-082 | conventions section 0 ("Review rounds"), corpus-pipeline, all Phase 1 skills ("Done means") | Review, settle and fix loop on every new output, so the run has no end | applied (db57f73 + fix round) |
+| SI-082 | conventions section 0 ("Review rounds"), corpus-pipeline, all Phase 1 skills ("Done means") | Review, settle and fix loop on every new output, so the run has no end | applied (db57f73 + fix round); revised 2026-12-12 |
 | SI-083 | DESIGN, corpus-pipeline (main skill), all Phase 1 skills, conventions, common tools | Phase 1 tries to prove every claim instead of discovering cases | applied (db57f73 + fix round) |
 | SI-084 | conventions (anchor lists, where a form goes), corpus-discover (anchors, mapping, coverage), unmapped-anchors | Tool options are treated as a source of cases instead of build recipes | applied (db57f73 + fix round) |
 | SI-085 | corpus-pipeline (main skill), conventions, corpus-discover (reader-driven step, Done means), review | No completeness criterion for the case set | applied (db57f73 + fix round) |
@@ -96,10 +96,17 @@ Status values: `open` (not applied), `decided` (user decision recorded, not yet 
 | SI-087 | corpus-discover and corpus-invariants ("Done means"), find-dups.py | Duplicates across areas are never decided | open |
 | SI-088 | tools/corpus/common/variation.py | variation.py reads unit folders as objects and checks work rows, not the catalog | open |
 | SI-089 | corpus-pipeline, driver.py, brief-template | Orchestrators hand-edit driver state, settle disputes in extra rounds, and cannot write report.md as subagents | open |
-| SI-090 | corpus-pipeline (Phase 2 idea) | No objective measure of Phase 1 completeness | deferred (idea, noted in corpus-pipeline) |
-| SI-091 | corpus-discover (anchors, on-disk lists) | Anchor lists give field layouts but not how to find each structure | deferred (idea) |
+| SI-090 | corpus-pipeline (Phase 2 idea) | No objective measure of Phase 1 completeness | deferred (idea, noted in corpus-pipeline); revised 2026-12-12 |
+| SI-091 | corpus-discover (anchors, on-disk lists) | Anchor lists give field layouts but not how to find each structure | deferred (idea); revised 2026-12-12 |
 | SI-092 | conventions (retired_reason), lint-catalog.py, set-open.py, spec-anchors | Tools cannot record an invariant moved to a case or clear an open entry | open |
-| SI-097 | corpus-discover (new step 4b), conventions (layout), rules-template (build recipe), corpus-audit (error table, targeted wave, briefs), audit-seed.py | Builds are written from what an option is for, not from what the tool's code does | applied (pilot pending) |
+| SI-093 | conventions sections 1, 2 and 7; corpus-discover, corpus-invariants, corpus-version-survey, corpus-pipeline "Report" | Phase 1 leaves no entrypoint, no "done" line, and a report that reads as a log | applied (README is the catalog's one living document) |
+| SI-094 | conventions sections 1 and 3; Phase 1 skills; templates; common tools | The catalog commits work files and nests folders it does not need | applied (flat `catalog/<fs>/`); revised 2026-12-12 |
+| SI-095 | conventions sections 0 and 3; Phase 1 skills; `union.py`, `find-dups.py`, `driver.py`, `merge.py`, `packets.py` and other common tools | The corpus tools scale badly and the driver can lose a write | applied |
+| SI-096 | new corpus-audit; corpus-pipeline; corpus-discover ("Done means"); conventions section 0; audit tools | Nothing measures whether the catalog is true, and nobody can read it all | applied; revised 2026-12-12 (wave limit) |
+| SI-097 | corpus-discover (new step 4b), conventions (layout), rules-template (build recipe), corpus-audit (error table, targeted wave, briefs), audit-seed.py | Builds are written from what an option is for, not from what the tool's code does | both pilots ran; revised 2026-12-12 |
+| SI-098 | corpus-audit (step 6), corpus-discover (step 4b), `sibling-scan.py`, fix-brief | A fix reaches the record judged, not its siblings | applied (`sibling-scan.py` after each merged wave) |
+| SI-099 | corpus-audit (idea) | Does the process beat blind scenarios? | open; revised 2026-12-12: baseline to run now |
+| SI-100 | corpus-discover, conventions section 0, packets.py, driver.py, wave.py | Speed up the pipeline for the next filesystem | applied (c45c9f4, 62ed0cf); revised 2026-12-12 |
 | SI-101 | new _shared/record-format.md; conventions section 3, glossary, rules-template, brief-template, corpus-discover (pre-flight), corpus-invariants, corpus-prove-case, corpus-plan, corpus-version-survey, corpus-audit briefs; lint-catalog.py, packets.py | The record format is spread over three files that disagree, and 18 record questions had no ruling | applied (skills staged; tools 7f23ebc; catalog fix pass pending) |
 
 ---
@@ -190,6 +197,9 @@ virtme-ng, and use the host kernel only for cases its version is recorded as cov
 `_shared/environments.md` and corpus-prove-case, with one worker that sets the environment up before the per-case workers start.
 
 **Applied (2877c80), per the user's answer:** no single route is prescribed; get as close to the pinned origin driver as possible and record what ran. `environments.md` now says so, adds building the format tools from the pinned tag and LKL built from the pinned kernel tag, and gives ext4 as WSL plus LKL (QEMU only where a whole kernel is needed). One worker sets up `tools/corpus/<fs>/env/` before proving; corpus-prove-case says not to ask the user to pick a route.
+
+**Revised 2026-12-12 (user, after Fable's review):** one pinned environment per format, named in `sources.json` (`environment`) at
+pre-flight. A record may deviate and says so in `how` after `Host:`.
 
 ## SI-005: Version-dependent findings only go into the final report
 
@@ -413,6 +423,8 @@ checks); the research brief now says to write identifiers in backticks and to sa
 
 **Revised (2877c80), per the user:** proving stays out of Phase 1. Phase 1 (discover and version survey) ends with a document nobody has to doubt: every claim cited from a source actually read, none from memory, no source skipped. Cases leave it as `hypothesis` (cited, not yet produced). Phase 2 is now "Prove and plan": corpus-prove-case then corpus-plan. The lint runs plain at the end of Phase 1 and with `--proved` (renamed from `--final`) at the end of proving. Records make no forecast about producibility. New rule and check: every file under the pinned `paths` is read by some worker or listed in `sources-skipped.tsv` with a reason. DESIGN.md, the skills README and corpus-pipeline follow the new phase split.
 
+**Note (2026-12-12, Fable's review):** Phase 1 ends at the wave limit (SI-096 revised); a wrong claim left is Phase 2's to find (SI-083); `incomplete` blocks Done only for records not yet written.
+
 ## SI-013: Parallel areas duplicate shared topics and guess each other's IDs
 
 **Skill:** corpus-discover (step 3 briefs, and the merge)
@@ -486,6 +498,8 @@ taken silently by an agent looks the same in the files as a decision the user ma
 carry on with independent work and ask again. corpus-version-survey step 1: same, and record who gave the cut-off. (The proving
 environment is no longer a question at all, after SI-004.)
 
+**Note (2026-12-12, Fable's review):** a pre-flight answer the user delegates is marked "(orchestrator, delegated by the user)" and is a user ruling; an orchestrator's inference (as SI-080's codec placement) goes to the user as a question at the next pre-flight or report.
+
 ## SI-016: Tool prerequisites unlisted; orchestrator installs them itself
 
 **Skill:** `_shared/environments.md`, corpus-discover (step 2), conventions section 0
@@ -505,6 +519,8 @@ orchestrator, not a worker.
   into `$HOME/.local`.
 - Make environment setup a worker unit in discover too (step 2 needs the parser), writing `tools/corpus/<fs>/env/` scripts, and have
   the orchestrator only check its report. Ask the user only for what needs root.
+
+**Decision (user, 5 December 2026, recorded with SI-033, which "takes in SI-016"):** the prerequisites list and the setup worker unit were adopted as proposed; applied in 9cd257d.
 
 ## SI-017: "Pin broadly" plus "read every file" makes coverage expensive
 
@@ -599,6 +615,8 @@ covered by a case. It is the structured files plus a reduced report. Everything 
   One-off helpers are not kept.
 - "Done means" gains a check that `catalog/<fs>/` holds only the listed files.
 - Correction: the ext4 report was written by a worker, not generated by a script; nothing regenerates it today.
+
+**Note (2026-12-12, Fable's review):** a catalog README never sends the reader to `.corpus-work/`; what a resumer needs (open-question groups, decisions) goes in the README or `rules.md` (the catalog fix passes move it).
 
 ## SI-020: No rule for test suites: nearly all e2fsprogs test directories go to full reading
 
@@ -730,6 +748,11 @@ The `expected` strict/lenient field and the class table in corpus-invariants go.
 later (for DiscUtils, a driver mode that follows the kernel column). The session's 16 "class readings" and report questions 17 to
 21, 31 and 32 become moot; the facts behind them are kept.
 
+**Revised 2026-12-12 (user, after Fable's review):** reader words become a small general set with tests, the entry point in `path`
+(record-format version 2, section 7): `refuses` replaces `refuse-mount` and `refuses-attach`; `read-only-only` replaces
+`mount-ro-only` and `attaches-read-only`; `goes-read-only` replaces `remount-ro`; `error-on-access` absorbs `read-range-fails`.
+Paths are `mount`, `attach`, `open`, `read`, `write`. One scripted migration: `tools/corpus/common/migrate-reader-words.py`.
+
 ## SI-025: A worker cleared the shared output folder other workers write to
 
 **Skill:** _shared/conventions.md (section 0, orchestrator and workers)
@@ -786,6 +809,10 @@ with a tool that cannot write them, and the change points and checkpoints shift 
 - The "per-filesystem decision on out-of-tree writers" in the proposal is dropped: the rule is the same for every filesystem. The
   official set is named per filesystem in `sources.json`.
 - Where an out-of-tree form still goes (retired, invariant, or a case the official driver reads) is SI-027.
+
+**Revised 2026-12-12 (user, after Fable's review):** retired in favour of SI-060 item 1 and SI-071: peer writers are in scope as
+`common-writer`. ext4's pre-flight writers question is asked again (which peer writers does a reader meet, for example Android's
+make_ext4fs, FreeBSD's ext2fs). Action to run.
 
 ## SI-027: No rule for where a form goes: feature case, invariant, or retired
 
@@ -946,6 +973,8 @@ be reusable over time, by a later run on a different machine.
 - **Done means** for Phase 1 gains: the kept scripts run from a clean clone with only the documented setup (checked by running the
   checks and one extractor from a fresh shell with nothing but `CORPUS_SRC` set).
 
+**Note (2026-12-12, Fable's review):** "merge, apply and packet plumbing is not kept" is superseded by SI-066, SI-068 and SI-100 (`driver.py`, `merge.py`, `packets.py`, `wave.py` are committed common tools).
+
 ## SI-034: Gaps pass silently: guesses, empty fields and "not found" look like results
 
 **Skill:** conventions section 5, every skill's "Done means", `lint-catalog.py`, all scripts
@@ -986,6 +1015,8 @@ could not do. The hedge lint only covers wording; it does not cover data that is
 - **Lint grows with it:** required fields may not be null (SI-028 makes `written_by` required); `incomplete` is a status the
   `--proved` and Phase 1 Done checks count; a negative claim without `searched` is an error.
 - **Done means** in every skill states the counts: records found, checked-absent, incomplete (must be 0 or raised as questions).
+
+**Note (2026-12-12, Fable's review):** Phase 1 ends at the wave limit (SI-096 revised); a wrong claim left is Phase 2's to find (SI-083); `incomplete` blocks Done only for records not yet written.
 
 ## SI-035: No required review: second-reader checks were improvised by the session
 
@@ -1036,6 +1067,8 @@ or how far to push work down to Haiku.
 - Haiku for every step with a clear rule and a checkable answer (reviews, triage, gap filling); a step moves from Sonnet to Haiku
   when its review rounds show Haiku meets the 1% rule.
 - Many small units, up to 15 at once with the queue kept full; a step's summary reports units per model.
+
+**Revised 2026-12-12 (user, after Fable's review):** same as SI-100 item 5: Opus sessions for decisions; the queue loop runs on Sonnet.
 
 ## SI-037: Record shapes and checks assume an open-source Linux driver with git history
 
@@ -1253,6 +1286,10 @@ reads published documents only, at a recorded version. Nothing on the session's 
 programs are observed in a VM with a recorded OS build, from Phase 2 on; a claim only an observation could settle is `incomplete` and
 listed for Phase 2. Applied in e2efa86.
 
+**Revised 2026-12-12 (user, after Fable's review):** one exception at pre-flight, closed writers only: a script unit builds each
+default base on the standard build host and dumps its structure offsets into a trace marked observed (`traces/base-<writer>.md`).
+Reader and checker behaviour stays for Phase 2.
+
 ## SI-052: A worker ran a program that needs elevation, prompting the user
 
 **Skill:** conventions section 0 (workers), brief template
@@ -1263,6 +1300,9 @@ UAC prompt on the user's screen. The brief forbade creating disks but not elevat
 
 **Decision (user, 6 December 2026).** Accepted with SI-051. Workers run nothing that needs elevation or an interactive answer; such a
 step is reported, not attempted. Applied in e2efa86.
+
+**Revised 2026-12-12 (user, after Fable's review):** narrowed: no prompts ever, but the standard build host may be set up once by a
+person so the unit's account can run the format's reader and checker (a VM, or membership of Hyper-V Administrators).
 
 ## SI-053: Phase 1 does not start by naming the authoritative source of the format
 
@@ -1358,6 +1398,8 @@ in 9ff33cb.
 
 **Decision (user, 7-8 December 2026):** never redo a whole area. User: "If we went at a lower detail and said 'fix these 4 cases only', then we can have at most 4 new errors." A fix unit gets an explicit list of records (or claims); a script rejects any change outside the list; only changed claims are re-reviewed. Also adopted: direction 1 (freeze settled claims), 3 (claim names its phrase, checked by script; see SI-065), 5 (per-record and non-citation rates), 6 (one shared rules file, addenda to running workers), 7 (packet size and one copy per excerpt). Direction 4 replaced by SI-058 and SI-082.
 
+**Note (2026-12-12, Fable's review):** every fix unit, audit fix units included, is re-reviewed once and can run the scripts (Bash) it needs; ext4 wave 5 `a5fix-1` was an exception to correct.
+
 ## SI-057: The checks start one git process per citation
 
 **Skill:** `tools/corpus/common/check-citations.py`, ext4 `since_recheck.py`, conventions section 1 (kept scripts)
@@ -1394,6 +1436,9 @@ were overruled; 141 verdicts were `cannot tell`.
 - acceptance: no open S1 and a 95% upper bound of at most 1% on S1 (about 300 sampled claims with none found); S2 and S3 reported.
 Agrees with SI-056 directions 1, 2, 4-7. **Decision (user, 7-8 December 2026):** seeded errors are a few one-off calibration tests used to improve the skills (what reviewers catch, per field class, decides models and packet design), not a gate inside every run. No per-run blind audit with a statistical bar; quality per run is bounded by SI-082's fixed passes and limits.
 
+**Revised 2026-12-12 (user, after Fable's review):** still not per run, but the seeded calibration runs once now: a script plants
+about 20 known errors in a copy of one area and counts what the auditors and step 4's in-unit check catch. Action to run.
+
 ## SI-059: Models write fields a script can derive
 
 **Skill:** conventions section 3, corpus-discover (new step 2b), lint; tooling
@@ -1423,6 +1468,8 @@ were still open at the end of ext4 (SB-360/361 reserved fields, container format
 user every scope question at once, then freeze one versioned rules file for worker, reviewer and settler. Seed the template from VHDX
 `lessons-r3.md` (mostly format-generic). Later changes are scripted migrations with re-review of changed claims only; the orchestrator
 makes no rulings mid-run. **Decision (user, 7-8 December 2026):** user asked for a sharper scope so that naming a format implies it. Adopted a default scope in conventions plus a short pilot for format-specific exceptions, then one frozen, versioned rules file for worker, reviewer and settler; later changes by scripted migration with re-review of changed claims only; the orchestrator never rules. Default scope of Phase 1 for <format>: (1) IN: every on-disk form a reader can meet in an image, whoever wrote it (official driver and tools, predecessor drivers of the same format, peer writers) and crash, interrupted-operation and corrupt states; (2) IN: volumes migrated or converted from an older version of the same format; (3) OUT: any other format that wraps or carries it (qcow2, e2image, Android sparse, a container holding a filesystem), each its own run; a format's payload is opaque blocks (see SI-075); (4) OUT as cases: writer behaviour a reader cannot observe (allocation policy, ordering, timing), kept in a writer-recipe list for Phase 2; (5) reserved or unused fields: one invariant per field group, never a case per value; (6) time: from the first release that could write the format to the pinned latest; (7) anything else is a question for the user, record `incomplete` until answered. This answers the two open ext4 questions: container formats out; SB-360/361 become one invariant.
+
+**Note (2026-12-12, Fable's review):** a pre-flight answer the user delegates is marked "(orchestrator, delegated by the user)" and is a user ruling; an orchestrator's inference (as SI-080's codec placement) goes to the user as a question at the next pre-flight or report.
 
 ## SI-061: Enumeration and elaboration are one step
 
@@ -1579,6 +1626,10 @@ tree.
 **Proposed change.** A `kind` per format in `sources.json` (filesystem, container, partition table, archive, database), each with its
 own trigger/proof contract and logical-manifest core. **Decision (user, 7-8 December 2026):** Phase 2 concern. User: Phase 2 will always require mounting (Linux capabilities, Windows with admin, or a Windows VM with disks mounted from outside); "we'll find a way". Priority now: Phase 1 scenarios and cases as close to perfect as possible.
 
+**Revised 2026-12-12 (user, after Fable's review):** decided for image formats before VHDX Phase 2: a trigger is a writer command
+or a field edit on a named base, a proof a structure dump plus the reader's and checker's verdicts; `_shared/environments.md` has a
+VHDX row (Windows host with the Hyper-V module; qemu-img as the open reader). SI-072 and SI-076 stay deferred.
+
 ## SI-071: "One official driver" does not fit formats with peer writers or no origin
 
 **Skill:** conventions section 3 ("Writers", "Where a form goes"), corpus-discover step 1; extends SI-039, SI-053
@@ -1624,6 +1675,10 @@ guess as oracle). `Mount-VHD`, `diskpart`, `sudo mount` clash with the no-elevat
 **Proposed change.** An oracle registry per format (tool, pedigree, code shared with the reader under test) and a "sole or third-party
 oracle" evidence grade; environment rows for macOS, Hyper-V, VMware, VirtualBox, DISM and media emulation; a pre-elevated build host
 that workers call. **Decision (user, 7-8 December 2026):** with SI-070 (Phase 2 environments and oracles).
+
+**Revised 2026-12-12 (user, after Fable's review):** decided for image formats before VHDX Phase 2, with SI-070:
+`_shared/environments.md` has a VHDX row (Windows host with the Hyper-V module; qemu-img as the open reader). SI-072 and SI-076
+stay deferred.
 
 ## SI-075: Layers, views and multi-file images cannot be expressed
 
@@ -1741,6 +1796,10 @@ that cannot say "done" cannot be scheduled across dozens of formats.
 - A run budget in the plan (units or hours per step); reaching it ends the step with an honest report of what is left.
 
 **Decision (user, 7-8 December 2026):** as proposed: fixed passes, one re-review of changed claims then `incomplete` to the user, gates before review, a budget per step. User: "we definitely need limits. Hopefully we can improve the skills so much that we don't hit them."
+
+**Revised 2026-12-12 (user, after Fable's review):** corpus-invariants and corpus-version-survey move to the trace-first shape
+(written after the traces, checked in the unit, `review: sample` per SI-100 item 3). The full produce/Haiku review/Sonnet settle
+pipeline stays only for discover steps 2b, 3 and 5 to 8 (the completeness questions).
 
 ## SI-083: Phase 1 tries to prove every claim instead of discovering cases
 
@@ -1886,6 +1945,11 @@ reference reader never meets, or closed-source formats.
 
 **Decision (user, 8 December 2026):** "Make it an undefined bit of phase 2. More of an idea we might need to act on. We'll always have
 to do what we can since the absolute best would be a spec like VHDX which was correct." Noted in corpus-pipeline as an idea, not a step.
+
+**Revised 2026-12-12 (user, after Fable's review):** coverage defined for the open checker only: e2fsck built with gcov, run over the
+pilot's images, uncovered branches that read on-disk bytes triaged (`tools/corpus/common/coverage.py` and `triage-uncovered.py`).
+Kernel coverage stays an idea. Action to run after the pilot.
+
 ## SI-091: Anchor lists give field layouts but not how to find each structure
 
 **Skill:** corpus-discover (anchors, `anchors/on-disk/`)
@@ -1904,6 +1968,11 @@ section), one row per structure, not per case. Hex-editor templates themselves a
 
 **Decision (user, 8 December 2026):** "It's out of scope. It's just a thing we could consider for phase 1 - identifying enough info
 (where to find it) to do such a task." Recorded as an idea; not applied.
+
+**Revised 2026-12-12 (user, after Fable's review):** adopted in minimal form: `catalog/<fs>/locators.tsv`, one row per structure
+(columns `structure size locator kind pointer`): the expression over named fields that finds it and its reference kind. A field
+edit's `structure` starts with a locator row's name; the lint checks it when the file exists (record-format version 2, section 5).
+
 ## SI-092: Tools cannot record an invariant moved to a case or clear an open entry
 
 **Skill:** conventions (`retired_reason`), lint-catalog.py, set-open.py, VHDX spec-layout anchors
@@ -1918,6 +1987,8 @@ alone); the true offset is 28, as `structure-extra.tsv` has it.
 script for bit-field words and rerun it.
 **Applied in part (9 December 2026):** `moved-to-case` is in the vocabulary and the lint (ported from ext4-attempt-2). The VHDX anchor fix is still open; `set-open.py
 --clear` is in (SI-095).
+
+**Still open (2026-12-12, Fable's review):** the VHDX spec-layout list puts Metadata Table Entry Reserved2 at offset 24 (truly 28), and the VHDX `rules.md` still names `writers.tsv` and `anchors/...` (fix in the VHDX fix pass).
 
 ## SI-093: Phase 1 leaves no entrypoint, no "done" line, and a report that reads as a log
 
@@ -1942,6 +2013,9 @@ no record depends on a payload's contents or names another catalog's IDs. Existi
 `README.md` is the catalog's one living document, with sections Format, Current as of, State, Known gaps, For the next phase,
 Features (the feature registry) and See also; sections 1 to 5 stay under about 150 lines. Each skill that changes the catalog
 (discover, invariants, version survey, prove-case, plan, build, describe) updates the sections it owns before it finishes.
+
+**Note (2026-12-12, Fable's review):** a catalog README never sends the reader to `.corpus-work/`; what a resumer needs (open-question groups, decisions) goes in the README or `rules.md` (the catalog fix passes move it).
+
 ## SI-094: The catalog commits work files and nests folders it does not need
 
 **Skill:** conventions sections 1 and 3; corpus-discover, corpus-invariants, corpus-version-survey, corpus-pipeline; templates; the
@@ -1960,6 +2034,10 @@ for work, and always generate/handle it from scratch."
 writer recipes, ledger, variation, `map.tsv` (both maps), duplicate decisions, skipped sources. Extracted lists go to
 `.corpus-work/<fs>/lists/{on-disk,recipe,invariant}/` and ledger candidates to `.corpus-work/<fs>/`, regenerated each run.
 Conventions section 1 states the rule for what is committed. Existing catalogs are converted at their next run.
+
+**Revised 2026-12-12 (user, after Fable's review):** the recipe key lists are committed as `catalog/<fs>/keys.tsv` (the option keys
+records spell in `requires`, `excludes`, `variants` and routes), and the lint checks keys against it when present; other lists stay
+regenerated work files.
 
 ## SI-095: The corpus tools scale badly and the driver can lose a write
 
@@ -2028,6 +2106,10 @@ weighted error rate with an interval, and a full review of any kind of change ab
 **Open.** Whether noise text adds diversity beyond material, lens and order is untested; the skill says how to measure it (twins'
 overlap and confirmed findings per auditor, one wave each way). The stopping rule's numbers are first guesses for the pilot.
 
+**Revised 2026-12-12 (user, after Fable's review):** the wave limit is set at pre-flight, default three whole-catalog waves plus one
+targeted wave on what each fix round touched; then stop, write "accepted at the wave limit" with the last wave's yield, and hand
+over to Phase 2. The auditor noise passage is dropped; lens and order variation stay; twins only in the first wave.
+
 ## SI-097: Builds are written from what an option is for, not from what the tool's code does
 
 **Skill:** corpus-discover (new step 4b "Trace the builds", workers table); conventions section 2 layout (`traces/<tool>.md`);
@@ -2072,6 +2154,9 @@ pilot's 25 disputes).
 **Open.** Whether traces should be structured: the VHDX pilot suggests a JSONL of parameter sets and mandatory options per tool, so a
 script can catch a missing mandatory option in a sub-step; layouts and guards stay prose.
 
+**Revised 2026-12-12 (user, after Fable's review):** traces stay first (SI-100); after the first audit wave, a Phase 2 pilot on one
+area per format (default routes only), and what fails comes back as fix units. Action to run: the pilot.
+
 ### SI-098: a fix reaches the record judged, not its siblings
 **Found by** VHDX audit waves 4 and 5 (11 December 2026). After the whole-catalog step 4b round, majors fell 13, 4, 4, 2 over waves
 2 to 5. Of wave 4's four majors, two were the same fault left in a sibling of a record already fixed (VHDX-DIFF-025 kept the relative
@@ -2090,6 +2175,9 @@ written here (headless permissions); this entry carries it.
 User, 11 December 2026: deferred until Phase 1 is done. Have a model with no catalog write about 50 ext4 and 50 VHDX DiscUtils
 scenarios. Judges sort each one: covered by the catalog, a catalog gap, unbuildable, or wrong expected result. In Phase 2, count
 which DiscUtils bugs came from records a blind list would also have had.
+
+**Revised 2026-12-12 (user, after Fable's review):** run the blind-scenario baseline now on both catalogs (50 scenarios per format,
+one judge sorts covered, missing or out of scope). Action to run.
 
 ### SI-100: speed up the pipeline for the next filesystem (applied, see the closing note below)
 User, 11 December 2026: evaluate before starting a third format. Candidates:
@@ -2120,6 +2208,12 @@ rounds, and 15.4% to the step 4b trace round, which fixed 1,131 of the 1,348 ext
    (conventions section 0, "Models").
 Scripts: c45c9f4 (packets, driver, wave.py) and 62ed0cf (quiet default output for every script). Not measured yet: the next format's Phase 1 cost against ext4's; the audit's major findings per
 wave remain the measure of quality.
+
+**Revised 2026-12-12 (user, after Fable's review):** item 3 revised: the first wave of steps 4 and 4b in each format is re-reviewed
+whole (`review: all`); sampling (`review: sample`) only when the measured correction rate is below about 10%, else fix the brief or
+traces first. Item 5 revised (with SI-036): Opus sessions for decisions (pre-flight, rules file, questions, report); the queue loop
+(`next`, dispatch, `done`, `wave.py`) runs on Sonnet, one session per wave; a failed gate, failed unit or question stops the loop
+for an Opus session.
 
 ### SI-101: one record format, and the user's rulings on the 18 ext4 record questions (applied; catalog fix pass pending)
 **Found by** the ext4 trace round (`open-user-summary.md`: 18 groups, 99 `open` entries on 96 records) and Fable's review of the

@@ -1,6 +1,6 @@
 # Record format
 
-**Version:** 1, 2026-12-12. The one source for the catalog's records and their vocabulary: every field of a case and an
+**Version:** 2, 2026-12-12. The one source for the catalog's records and their vocabulary: every field of a case and an
 invariant, every allowed value with the test Phase 2 uses to observe it, placement, writers, and the general rulings. Changes are
 listed in section 14.
 
@@ -30,7 +30,7 @@ answer goes to the user (conventions section 0, "The orchestrator never rules").
 
 ## 1. Versions and the rules file
 
-- Each catalog's `rules.md` names the record-format version it follows in its header (`**Record format:** version 1`) and holds
+- Each catalog's `rules.md` names the record-format version it follows in its header (`**Record format:** version 2`) and holds
   only what this file leaves to the format (section 13). `lint-catalog.py` reports a `rules.md` that names an older version or none;
   the change log (section 14) says what changed since.
 - A new version of this file comes only from a user decision. Catalogs behind it are migrated by a script unit and a fix pass, as a
@@ -137,8 +137,8 @@ One JSON object per line in `invariants.jsonl`, IDs `<FS>-INV-<AREA>-<NNN>`:
 |---|---|
 | `rule` | One sentence a test can break: the structure, the field, the condition (below) |
 | `break` | How Phase 2 makes the failure image: one element or a list (section 4) |
-| `expected.reader` | One entry per path where the reader differs: `{"path": "read" / "write" / "mount", "action", "depends_on"}`, actions from section 7. A check made only on allocate, free or lazy-init paths is a `write` entry. `depends_on` names the mount option or volume setting the action depends on (ext4 `errors=`). At least one entry |
-| `expected.checker` | `[{"tool", "action", "problem"}]`, with the problem code where there is one. Left out when the format has no checker |
+| `expected.reader` | One entry per path where the reader differs: `{"path", "action", "depends_on"}`, the path one of `mount`, `attach`, `open`, `read`, `write`, actions from section 7. An entry that holds for one element of a `break` list only names it: `"element": <index in break>`. A check made only on allocate, free or lazy-init paths is a `write` entry. `depends_on` names the mount option or volume setting the action depends on (ext4 `errors=`). At least one entry |
+| `expected.checker` | `[{"tool", "action", "problem"}]`, with the problem code where there is one, and `element` as for the reader. Left out when the format has no checker |
 | `applies_to_cases` | The cases whose form the rule constrains |
 | `examples` | Test-suite images that break the rule (e2fsprogs `tests/f_baddir`) |
 | other fields | `id`, `area`, `status`, `confidence`, `pointers`, `retired_reason`, `moved_to`, `notes`, `open` as in section 2 |
@@ -165,7 +165,7 @@ a qualifier no program needs is dropped ("on a volume marked valid"); a program 
 - `{"by": "field-edit", "base", "edits", "checksum", "how"}`: a base form (a case ID, or `fresh image` with its writer and options
   named in `how`), each edit `{"structure", "field", "offset", "size", "value"}`, and the checksum handling (section 5).
 
-A route may carry its own `requires` / `excludes`, which replace the case's for that route (section 6; user, 2026-12-11).
+A route may carry its own `requires` / `excludes`; its effective lists are computed as section 6 says (B5).
 
 **Every route reaches the form in `scenario`** (user, 2026-12-12, B1). A route belongs to a case only when it leaves the same
 on-disk form, which the reader and checker treat the same way; a case has one `expected`. A route that leaves a different form is
@@ -192,7 +192,8 @@ parameter rules for a writer route; the base layout and every layout rule for a 
 **`break`** (invariants) is one element or a list (user, 2026-12-12, B6). An element is `{"base", "edits", "checksum",
 "also_breaks", "how"}`, exact as a field-edit route, on a copy of `base`; the first is the default. Elements are different broken
 states, not routes to one state: in a list, each element names in `exercises` the `expected` entries it exercises (a reader path
-such as `read`, a checker problem such as `PR_1_BAD_I_SIZE`). `also_breaks` lists the other invariants the edit breaks (a stale
+such as `read`, a checker problem such as `PR_1_BAD_I_SIZE`); each value is a path or problem of some `expected` entry. Two
+elements that give different actions on one path each get an entry naming its `element` (section 3). `also_breaks` lists the other invariants the edit breaks (a stale
 checksum is the usual one); a rule that no single edit can isolate keeps `also_breaks` and says why in `notes`. A second edit that
 breaks another rule belongs to that rule's record. `how` states what the image must already hold for the edit to make sense (free
 space, a count limit).
@@ -216,6 +217,16 @@ the built base, and `offset` and `size` inside that structure stay exact.
 - The reference kinds are a closed list per format, so the builder implements each kind once. *Format-specific: in the catalog's
   `rules.md`* (for ext4: the block named by a field of an inode; the block mapping file offset `<n>` of inode `<n>`).
 
+**Locators** (user, 2026-12-12, SI-091). `catalog/<fs>/locators.tsv` has one row per structure an edit reaches, columns
+`structure size locator kind pointer`: the structure's name, its size in bytes (empty when it varies), the expression over named
+fields that finds it, and its reference kind. *Examples:* `inode table` found by "`bg_inode_table` of descriptor g"; `metadata
+table` found by "`FileOffset` of the region entry with the metadata GUID". An edit's `structure` starts with a locator's name and
+adds the instance (`inode table of group 3`); `offset` plus `size` stay inside the locator's `size`. *Lint:* checks both when the
+file exists.
+
+**Values.** An edit's `value` follows the format's edit-value notation (integers and byte order, byte strings, fills) and is an
+expression of named fields of the base only where `rules.md` allows it. *Format-specific: in the catalog's `rules.md`* section 5.
+
 **`checksum`** is always present on a field edit, route or break (user, 2026-12-12, A6):
 
 | Value | Meaning | Test |
@@ -236,7 +247,9 @@ must keep apart between cases; a plain read-write mount (`{"mount": "rw"}`) is n
 
 **Entries.** Each entry is one of:
 
-- a format option `{"option": "<tool>:<option>", "value": "<value>"}`, the key from a recipe list (`.corpus-work/<fs>/lists/recipe/`);
+- a format option `{"option": "<tool>:<option>", "value": "<value>"}`, the key a row of `catalog/<fs>/keys.tsv` (columns
+  `key tool kind pointer`, kind `option`, `env` or `config`; committed, made from the recipe lists at pre-flight; user, 2026-12-12,
+  SI-094). *Lint:* every key in `requires`, `excludes`, `variants` and a route's lists is a row, when the file exists;
 - a mount option `{"mount": "<option>"}`;
 - a case of the same catalog `{"case": "<CASE-ID>"}`.
 
@@ -252,8 +265,8 @@ into one entry per token; an option argument or an environment value is `name=va
 
 **`requires`** lists only settings without which the form cannot arise; such a setting stays even when it is the tool's default
 (the builder passes it explicitly; user, ext4 run). The case's own lists describe the default route. A route that reaches the form
-another way (the feature set later by a tune tool, so off at creation) states its own lists, which replace the case's for that route
-(user, 2026-12-11). Either-or is two routes, each with its own lists.
+another way (the feature set later by a tune tool, so off at creation) states its own lists (user, 2026-12-11), which enter the
+effective lists below in place of the case's. Either-or is two routes, each with its own lists.
 
 **`excludes`** (user, 2026-12-12, B4): settings with which the form cannot arise; the packer never puts the case in an image that
 sets one. The value `*` means any value, so `excludes` with `*` says "the option must be absent".
@@ -288,25 +301,26 @@ an invariant with a `write` entry, that one write), and the checker's one repair
 A3). When the result depends on a mount option, a volume setting or a reader's choice, say which in prose, or put the choice in
 `reader_parameters`.
 
-**Reader words**, with the test Phase 2 uses:
+**Reader words** (user, 2026-12-12, SI-024), with the test Phase 2 uses. The words are general; the entry point is the path
+(`mount`, `attach` or `open` for the open step, `read`, `write`): an invariant's entry names it in `path`, a case's word is about
+the format's open step and the read of the subject. *Format-specific: in the catalog's `rules.md`* section 3 (the open step's
+command and the read: ext4 mount and file reads, VHDX attach and range reads).
 
 | Word | Meaning | Test |
 |---|---|---|
-| `reads-as-valid` | the reader accepts the form and exposes it | mount or attach succeeds; reading the subject gives `logical_effect`; nothing in the kernel or event log about it |
+| `reads-as-valid` | the reader accepts the form and exposes it | the open step succeeds; reading the subject gives `logical_effect`; nothing in the kernel or event log about it |
 | `warn-continue` | the reader logs a message and otherwise reads as valid | as `reads-as-valid`, with a message in the log |
-| `refuse-mount` | mounting fails | the mount command fails |
-| `mount-ro-only` | only a read-only mount is allowed | a read-write mount fails or comes up read-only; a read-only mount succeeds |
-| `error-on-access` | mount succeeds, access to the object fails | reading the subject returns an error (EIO, EFSCORRUPTED, EFSBADCRC or the platform's) |
-| `remount-ro` | the reader switches the volume to read-only on meeting it | after the access the mount is read-only |
+| `refuses` | the open step fails | the mount, attach or open command fails |
+| `read-only-only` | only a read-only open is allowed | a read-write open fails or comes up read-only; a read-only open succeeds |
+| `error-on-access` | the open succeeds, access to the object or range fails | reading the subject returns an error (EIO, EFSCORRUPTED, EFSBADCRC or the platform's) |
+| `goes-read-only` | the reader switches the volume to read-only on meeting it | after the access the volume is read-only |
 | `uses-redundant-copy` | the reader reads a second copy instead | reading succeeds with the content of the redundant copy |
-| `refuses-attach` | a container format: attaching the virtual disk fails | the attach call fails |
-| `attaches-read-only` | attach succeeds read-only only | a read-write attach fails, a read-only attach succeeds |
-| `read-range-fails` | attach succeeds; reading a range of the virtual disk fails | a read of the range returns an error |
 | `not-detected` | **invariants only**: the reader does not notice the break | the reader behaves as on the unbroken base |
 | `unobserved` | the sources do not say | none; Phase 2 replaces it |
 
 **Checker words** (user, 2026-12-12, section 4 item 1): a checker word is the checker's verdict on its repair run (section 10)
-plus the diff of the logical manifest before and after that run.
+plus the diff of the logical manifest before and after that run. The manifest before is the image's own; when the reader cannot
+give one (the open step refused, the walk fails), it is the manifest of the field edit's base.
 
 | Word | Meaning | Test (verdict; manifest) |
 |---|---|---|
@@ -359,6 +373,9 @@ placed by what the reference reader or checker does, as the table says; the rule
 pass. A line it prints or a change it makes while still ending clean (an optimise offer, an informational message, a replay) is
 tolerated and quoted in `logical_effect`. Phase 2 decides from the verdict alone (*example:* CRYPT-992, a pass 2 fix with exit 1,
 is an invariant; JOURNAL-2404, an optimise offer with exit 0, is a `reader-only` case with `"checker": "no-change"`).
+
+**Refuses, for the reader** (user, 2026-12-12): any word of section 7 other than `reads-as-valid` and `warn-continue`, on the
+open step or the read.
 
 **When the programs disagree** (user, 2026-12-08):
 
@@ -418,7 +435,8 @@ The record names the route used for the proof; the others' results go in `notes`
    with a `write` entry, one write that reaches the check, named in the break's `how`, on a read-write mount.
 2. **The checker:** one repair run (the check run, for a checker that cannot repair), with the command line pinned per format (*format-specific: in the catalog's `rules.md`*; ext4
    `e2fsck -f -y`), recording its verdict and its output.
-3. **The logical manifest** of the image before and after that repair run, for the checker word (section 7).
+3. **The logical manifest** of the image before and after that repair run, for the checker word (section 7); before, the field
+   edit's base's manifest when the reader cannot give the image's own.
 
 The observation goes in `expected.observed` with the words of section 7, and `confidence` becomes `observed`. Where it differs from
 Phase 1's `expected`, the observation wins and `notes` says so. Every word of section 7 is decided from these runs alone.
@@ -478,12 +496,17 @@ to the user with the scope questions, and writes the answer into the `rules.md` 
 2. **The log.** Is there a journal or log? What does a replay by the reader and by the checker count as (section 7, A1; `rules.md` section 3)?
 3. **The writers.** Which tools are reference writers, common writers, foreign creators, debugging tools (never writers), and the
    reference reader (section 9; `rules.md` section 2)?
-4. **Reference kinds.** Which allocator-placed structures field edits must reach, and the closed list of reference kinds that
-   locate them (section 5; `rules.md` section 5).
+4. **Reference kinds and edit values.** Which allocator-placed structures field edits must reach, the closed list of reference
+   kinds that locate them, and `locators.tsv`; the edit-value notation (integers and byte order, byte strings, fills) and whether a
+   value may be an expression of named fields of the base (section 5; `rules.md` section 5).
 5. **Key spelling.** The option keys of each tool, the environment and configuration keys and the tool each belongs to, and which
-   of them are settings rather than actions (section 6; `rules.md` section 4).
-6. **The standard build host.** The host Phase 2 builds on (OS, kernel or driver version, loaded modules), against which `Host:`
-   conditions are judged (section 4; `rules.md` section 4).
+   of them are settings rather than actions, written to `keys.tsv` (section 6; `rules.md` section 4).
+6. **The standard build host.** The one pinned environment Phase 2 builds and observes on (OS, kernel or driver version, tool
+   versions, loaded modules), named in `sources.json` `environment`, against which `Host:` conditions are judged; a record that
+   deviates says so after `Host:` (user, 2026-12-12, SI-004; section 4; `rules.md` section 4). A person may set it up once so the
+   unit's account runs the reader and checker without prompts (SI-052). For a closed writer, a script unit builds each default base
+   there and dumps its structure offsets into `traces/base-<writer>.md`, marked observed (SI-051); reader and checker behaviour
+   stays for Phase 2.
 7. **Objects and granularity.** The objects of the variation table and what one case is (section 11; `rules.md` section 6).
 
 ## 13. Format-specific: what the catalog's `rules.md` fills in
@@ -510,3 +533,13 @@ own rulings. Nothing in this file is repeated there.
   routes kept as evidence; fault-injection variable and tool build in sections 4; `variants` spells a mount option as
   `{"setting": "mount"}`; the `excludes` conflict rule; the lint's open points moved to its docstring, the clean-run rule said
   once.
+- **2, 2026-12-12** (user: "Apply all of it", after Fable's reviews). The manifest before a repair run is the base's when the reader
+  cannot give the image's own (sections 7 and 10); "refuses" for the reader defined (section 8); the edit-value notation and value
+  expressions asked at pre-flight (sections 5 and 12); an `expected` entry may name its break `element`, and each `exercises` value
+  is a path or problem of an entry (sections 3 and 4); `locators.tsv` (section 5, SI-091); committed `keys.tsv` (section 6,
+  SI-094); general reader words with the entry point in `path` (section 7, SI-024); the pinned environment, the once-set-up host
+  and closed-writer base dumps (section 12, SI-004, SI-051, SI-052). Migration: name version 2 in `rules.md`; run
+  `migrate-reader-words.py` on `cases.jsonl` and `invariants.jsonl` (`refuse-mount` and `refuses-attach` to `refuses`,
+  `mount-ro-only` and `attaches-read-only` to `read-only-only`, `remount-ro` to `goes-read-only`, `read-range-fails` to
+  `error-on-access`); fill `rules.md` sections 3 and 5 and `sources.json` `environment`; write `keys.tsv` and `locators.tsv`; a fix
+  pass clears what the lint then reports.

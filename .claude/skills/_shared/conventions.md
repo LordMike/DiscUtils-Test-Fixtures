@@ -32,7 +32,8 @@ material a worker was given is not. When something needs looking up in the sourc
 
 **The orchestrator never rules.** Scope comes from section 7 and the frozen rules file. A question they do not answer goes to the
 user; the records it touches carry it in `open` until the answer comes. The orchestrator does not settle it by choosing, not even
-by taking its own recommended option.
+by taking its own recommended option. An answer the user delegates is marked "(orchestrator, delegated by the user, <date>)" and
+counts as the user's; an inference the orchestrator makes without that goes to the user as a question.
 
 **A worker** is a subagent with one bounded unit. It gets a brief and only the inputs that unit needs, writes its result to the files
 the brief names, and returns one summary of a few lines: what it wrote, counts, and what it could not do. Then it writes an empty
@@ -40,7 +41,9 @@ the brief names, and returns one summary of a few lines: what it wrote, counts, 
 
 - writes only inside its own folder, `.corpus-work/<fs>/<step>/<unit>/`, and never deletes or rewrites a file it did not create.
   Temporary files go in `<unit>/tmp/`, never in `$TEMP`, `/tmp` or another shared place;
-- runs nothing that needs elevation or an interactive answer (an administrator prompt, a `sudo` password, a confirmation dialog);
+- never triggers a prompt or an interactive answer (an administrator prompt, a `sudo` password, a confirmation dialog). The
+  standard build host may be set up once by a person so that the unit's account runs the format's reader and checker without one (a
+  VM, or membership of Hyper-V Administrators; user, 2026-12-12, SI-052);
 - starts no background process that outlives the unit; `driver.py done` kills what is left of the processes the unit recorded;
 - appends to `log.md` as it works, in the format of the brief template ("Log as you go"); its context may be compacted mid-unit,
   and `coverage.py` reads the log's `READ` lines;
@@ -115,12 +118,15 @@ past its siblings is split, not waited on.
 is already in), checks each unit's record count against its log, replaces the `ref:` placeholders the xref units resolved, and ends
 with `lint-catalog.py --fix-symmetric`. It refuses while an xref unit of the step is open.
 
-**Models.** The orchestrator is the one session on the large model (Opus) and never does unit work. Every dispatch names its model;
-a dispatch without one inherits Opus by accident. Use the smallest model that does the job:
+**Models.** The orchestrator's decisions run in Opus sessions and never do unit work. The queue loop above (`next`, dispatch,
+`done`, `wave.py`) runs on Sonnet, one session per wave; a failed gate, a failed unit or a question ends that session and the next
+is an Opus session (user, 2026-12-12, SI-100 item 5). Every dispatch names its model; a dispatch without one inherits the session's
+model by accident. Use the smallest model that does the job:
 
 | Work | Model |
 |---|---|
-| Orchestration decisions: pre-flight, briefs, the rules file, questions to the user, the report | Opus (the orchestrator only) |
+| Orchestration decisions: pre-flight, briefs, the rules file, questions to the user, the report | Opus (orchestrator sessions only) |
+| The queue loop of one wave | Sonnet (one session per wave) |
 | corpus-audit's judges | Opus |
 | Writing and checking: enumerating, tracing, elaborating, check units, the variation step, settling, re-reviews, fix units, auditors | Sonnet |
 | Writing and debugging scripts: fetchers, extractors, triggers, proofs, walkers | Sonnet |
@@ -159,12 +165,16 @@ says; Phase 2 finds that out by building and observing. A step's `review` in the
 end.
 
 **Sampled re-review** (`review: sample`): for records checked against the traces while they are written (corpus-discover steps 4
-and 4b) and for corpus-audit's fix units. The unit's own check replaces the review and the settle. Produce or fix, then gates, and the output waits
-for its wave. `wave.py` (through `driver.py sample --every 4`) then picks one in four of the wave's units, at least one per area, and
-queues a Sonnet re-review of a few records of each, with the trace sections in its packet. The re-review writes `errors.tsv`
+and 4b, corpus-invariants, corpus-version-survey) and for corpus-audit's fix units. The unit's own check replaces the review and the
+settle. Produce or fix, then gates, and the output waits for its wave. The step's first wave is re-reviewed whole (`wave.py` passes
+`driver.py sample --whole`); its correction rate (records corrected over records re-reviewed) decides the rest (user, 2026-12-12,
+SI-100 item 3). Below about 10%, `wave.py` (through `driver.py sample --every 4`) picks one in four of each later wave's units, at
+least one per area, and queues a Sonnet re-review of a few records of each, with the trace sections in its packet. At 10% or more,
+the brief or the traces are fixed before the next wave, which is re-reviewed whole again (`wave.py --whole`). The re-review writes `errors.tsv`
 (`ID<TAB>what is wrong`, empty when none) for `driver.py done --errors-file`: a sample with errors queues a re-review of the whole
 unit, and a whole-unit re-review with errors queues the unit's `rework` fix unit with those records. A unit whose sample is clean
-ends there.
+ends there. Every fix unit, an audit fix unit included, goes through the driver, can run the scripts its brief names, and is
+re-reviewed once.
 
 **Full pipeline** (`review: full`, the default) for the other produce steps:
 
@@ -292,7 +302,8 @@ catalog updates the sections it owns before it finishes, and rewrites them rathe
    rulings stay in `rules.md`); from Phase 2 on, cases proven and could-not-trigger, and images planned, built and described.
    Each skill rewrites the counts it changes.
 4. **Known gaps.** What the catalog does not yet cover for the versions in "Current as of", and for a paused run what is left, in
-   enough detail to resume from the repository alone (`.corpus-work/` may be gone). Stated per class, not per record ("21
+   enough detail to resume from the repository alone (`.corpus-work/` may be gone): the README never sends the reader to a work
+   file; open-question groups and decisions a resumer needs are written here or in `rules.md`. Stated per class, not per record ("21
    superblock cases still one per value", not 21 lines); the detail is in the records' `open` and `notes`. Each skill rewrites what
    it left and removes what it closed.
 5. **For the next phase.** Build environments and older writers needed, foreign-creator tools, images to keep before a migrating
@@ -421,6 +432,12 @@ assemble triggers without understanding them.
 
 A proof must exit 0 on `subject` and 1 on `control`. A proof that passes on both proves nothing.
 
+**Image formats** (VHDX and other formats that are not mounted as a file tree; user, 2026-12-12, SI-070 and SI-074). The trigger
+is a writer command (`New-VHD`, `qemu-img create`) or a field edit on a named base, with `$IMG` as its output and no `$MNT`. The
+proof is a structure dump of `$IMG` (the format's dumper, or a script over the spec layout) plus the reader's and the checker's
+verdicts (record-format section 10); `subject` and `control` are two images, the case's and its base's. The environments are in
+[environments.md](environments.md).
+
 ## 5. Rules that keep agent work honest
 
 - **Recall first.** A scenario a reader can meet is recorded even when no source states it outright: with `confidence: hypothesis`
@@ -472,8 +489,8 @@ recorded in `rules.md`.
    compact, convert). They go to `writer-recipes.jsonl` for Phase 2.
 5. **Cases come from on-disk meaning** (section 3); tool, mount and configuration options are build recipes, and options with no
    on-disk effect are out of scope.
-6. **Reserved or unused fields:** one invariant per field group (what the reference reader and checker do with non-zero bytes there),
-   never a case per field or per value.
+6. **Reserved or unused fields:** one record per field group, never per field or per value: a case where the reference reader and
+   checker ignore non-zero bytes there, an invariant where either refuses or repairs them (record-format section 8).
 7. **Time:** from the first release that could write the format to the pinned latest. That is the default cut-off; a later one is a
    user decision made at pre-flight.
 8. **Anything else** is a question for the user, asked at once; the records it touches note the question until it is answered.

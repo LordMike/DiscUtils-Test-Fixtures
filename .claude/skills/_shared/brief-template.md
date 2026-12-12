@@ -33,8 +33,9 @@ brief. Point at what you used: `[source:]path:line symbol`, or a spec section `<
 not in the sources: name it in your summary.
 
 **This machine is not a source.** Do not run, query or read the output of the operating system's or vendor's programs on the
-machine you run on (format, repair or disk tools, cmdlets and their help, registry, installed SDK headers). Never run anything that
-needs elevation or an interactive answer.
+machine you run on (format, repair or disk tools, cmdlets and their help, registry, installed SDK headers); the one exception is the
+pre-flight unit that dumps a closed writer's default bases on the standard build host (record-format section 12). Never run anything
+that triggers a prompt or an interactive answer.
 
 **Writers.** Writers are the entries of `writers` in `catalog/<fs>/sources.json`, with their roles: `<writers and roles>`. Spell each exactly as
 there.

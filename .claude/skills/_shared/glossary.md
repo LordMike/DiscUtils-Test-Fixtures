@@ -107,11 +107,11 @@ value, in [record-format.md](record-format.md); the rows below name a word and p
 | Audit | Phase 1's last step (corpus-audit): independent agents attack the finished catalog from the sources and report only what is wrong or missing |
 | Auditor | A worker of one wave with one starting point; reports findings, never fixes |
 | Wave | One round of auditors seeded together, checked, judged and fixed before the next |
-| Starting point | What makes auditors differ: their material (source slices or records), lens, reading order, name and noise |
+| Starting point | What makes auditors differ: their material (source slices or records), lens, reading order and name |
 | Slice | A piece of one source file (up to about 1,500 lines, cut at a heading or blank line) given to a source auditor |
 | Lens | The angle an auditor attacks from (a fuzzer author, a historian of versions, an image-builder) |
-| Noise | Unrelated text put before an auditor's task, marked as irrelevant, to vary where the model starts |
-| Twin | An auditor given exactly another's slices with a different starting point; twins' overlap estimates what auditors miss |
+| Twin | An auditor of the first wave given exactly another's slices with a different starting point; twins' overlap is a first estimate of what auditors miss |
+| Wave limit | The number of whole-catalog audit waves after which Phase 1 is "accepted at the wave limit" (`rules.md` section 0, default three; corpus-audit) |
 | Finding | One claim that the catalog is wrong (`wrong`), lacks a form (`missing`) or misstates a specification (`silent`), with a verbatim source quote |
 | Group | Findings of several auditors about the same problem, judged once |
 | Judge | The Opus worker that rules on a group: confirmed (major or minor), rejected, or spec-silent |
